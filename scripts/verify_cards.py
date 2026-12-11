@@ -13,7 +13,11 @@ For each pack in content/packs/<id>/ this script:
       - predict cards: the printed text must equal `answer`;
       - cards with `error`: the code must crash with exactly that error,
         and a predict card's answer must then be "Error";
-      - cards with `stdin`: that text is typed in for any input() calls.
+      - cards with `stdin`: that text is typed in for any input() calls;
+      - true/false cards with `proof`: the hidden proof code must print the
+        card's answer, True or False.
+  * checks the look fields: topic colours against src/palette.json, doodles
+    against src/doodles/doodles.json, and moods.
 
 Exit code 1 if anything is wrong, so CI fails.
 
@@ -32,15 +36,23 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PACKS_DIR = ROOT / "content" / "packs"
 
-CARD_TYPES = {"fact", "syntax", "predict", "quiz"}
+PALETTE = set(json.loads((ROOT / "src" / "palette.json").read_text(encoding="utf-8")))
+DOODLES = set(json.loads((ROOT / "src" / "doodles" / "doodles.json").read_text(encoding="utf-8")))
+MOODS = {"arcade", "zine"}
+
+CARD_TYPES = {"fact", "syntax", "predict", "quiz", "truefalse"}
 COMMON_REQUIRED = {"id", "type", "topic", "level", "hook"}
 REQUIRED_BY_TYPE = {
     "fact": {"body"},
     "syntax": {"code", "body"},
     "predict": {"code", "options", "answer", "explanation"},
     "quiz": {"options", "answer", "explanation"},
+    "truefalse": {"answer", "explanation"},
 }
-OPTIONAL_FIELDS = {"body", "code", "output", "options", "answer", "explanation", "error", "stdin", "tags"}
+OPTIONAL_FIELDS = {
+    "body", "code", "output", "options", "answer", "explanation", "error", "stdin", "tags",
+    "mood", "note", "doodle", "proof",
+}
 ALLOWED_TAGS = {"try-it"}
 
 HOOK_MAX_WORDS = 12
@@ -50,6 +62,7 @@ EXPLANATION_MAX_WORDS = 40
 CODE_MAX_LINES = 5
 CODE_WARN_LINE_CHARS = 34  # wider lines need sideways scrolling on a phone
 MAX_OPTION_CHARS = 60
+NOTE_MAX_WORDS = 6
 RUN_TIMEOUT_SECONDS = 5
 
 # How to run a card's code, per pack runner. The code is passed as the last argument.
@@ -115,7 +128,7 @@ def check_fields(card: dict, where: str, topic_ids: set[str], report: Report) ->
     for field in sorted(card.keys() - COMMON_REQUIRED - OPTIONAL_FIELDS):
         report.error(where, f"unknown field '{field}' (typo?)")
 
-    for field in ("id", "topic", "hook", "body", "code", "output", "answer", "explanation", "error", "stdin"):
+    for field in ("id", "topic", "hook", "body", "code", "output", "answer", "explanation", "error", "stdin", "note", "proof"):
         if field in card and not isinstance(card[field], str):
             report.error(where, f"'{field}' must be text")
     if not isinstance(card.get("level"), int) or isinstance(card.get("level"), bool) or card.get("level", 0) < 1:
@@ -177,12 +190,39 @@ def check_fields(card: dict, where: str, topic_ids: set[str], report: Report) ->
                 if t not in ALLOWED_TAGS:
                     report.error(where, f"unknown tag {t!r} (known: {sorted(ALLOWED_TAGS)})")
 
+    if ctype == "truefalse":
+        if "options" in card:
+            report.error(where, "true/false cards have no 'options': the choices are always True and False")
+        if card.get("answer") not in ("True", "False"):
+            report.error(where, f"answer must be \"True\" or \"False\", got {card.get('answer')!r}")
+    elif "proof" in card:
+        report.error(where, "'proof' is only for true/false cards")
+    if "mood" in card and card["mood"] not in MOODS:
+        report.error(where, f"unknown mood {card['mood']!r} (known: {sorted(MOODS)})")
+    if "doodle" in card and card["doodle"] not in DOODLES:
+        report.error(where, f"unknown doodle {card['doodle']!r} (known: {sorted(DOODLES)})")
+    note = card.get("note")
+    if isinstance(note, str) and word_count(note) > NOTE_MAX_WORDS:
+        report.error(where, f"note has {word_count(note)} words (max {NOTE_MAX_WORDS}): it's a scribble in the margin")
+
     if ctype == "predict" and "error" in card and card.get("answer") != "Error":
         report.error(where, "this code is meant to crash, so the answer must be \"Error\"")
     if ctype in ("fact", "quiz") and "output" in card and "code" not in card:
         report.error(where, "'output' without 'code'")
     if "stdin" in card and "code" not in card:
         report.error(where, "'stdin' without 'code'")
+
+
+def check_proof(card: dict, where: str, runner: list[str], report: Report) -> None:
+    """A true/false card's hidden proof must print the card's answer."""
+    proof = card.get("proof")
+    if not isinstance(proof, str):
+        return
+    status, stdout, stderr = run_code(runner, proof, None)
+    if status != 0:
+        report.error(where, f"proof crashed: {stderr.strip().splitlines()[-1] if stderr.strip() else 'exit ' + str(status)}")
+    elif printed(stdout) != card.get("answer"):
+        report.error(where, f"proof printed {printed(stdout)!r}, but the card's answer is {card.get('answer')!r}")
 
 
 def check_code(card: dict, where: str, runner: list[str], report: Report, show: bool) -> None:
@@ -238,6 +278,16 @@ def check_pack(pack_dir: Path, seen_ids: dict[str, str], report: Report, show: b
     topic_ids = {t.get("id") for t in topics}
     if len(topic_ids) != len(topics):
         report.error(where_pack, "two topics share an id")
+    for t in topics:
+        colors = t.get("colors", [])
+        if not isinstance(colors, list) or not colors:
+            report.error(where_pack, f"topic {t.get('id')!r} needs a list of 'colors'")
+        else:
+            for c in colors:
+                if c not in PALETTE:
+                    report.error(where_pack, f"topic {t.get('id')!r}: unknown colour {c!r} (known: {sorted(PALETTE)})")
+        if "mood" in t and t["mood"] not in MOODS:
+            report.error(where_pack, f"topic {t.get('id')!r}: unknown mood {t['mood']!r}")
 
     runner_name = pack.get("runner")
     runner = RUNNERS.get(runner_name) if runner_name else None
@@ -299,6 +349,7 @@ def check_pack(pack_dir: Path, seen_ids: dict[str, str], report: Report, show: b
             check_fields(card, where, topic_ids, report)
             if runner and card.get("type") in CARD_TYPES:
                 check_code(card, where, runner, report, show)
+                check_proof(card, where, runner, report)
             elif "code" in card and not runner:
                 report.warn(where, "pack has no runner, so this code wasn't run")
     return count

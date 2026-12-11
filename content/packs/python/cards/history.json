@@ -4,6 +4,7 @@
     "type": "fact",
     "topic": "history",
     "level": 1,
+    "doodle": "snake",
     "hook": "Python is named after a comedy show, not a snake.",
     "body": "Its creator, Guido van Rossum, was reading scripts from *Monty Python's Flying Circus*, a 1970s British comedy show. He wanted a name that was short, unique and slightly mysterious. The snake logo came later."
   },
@@ -28,6 +29,7 @@
     "type": "fact",
     "topic": "history",
     "level": 1,
+    "doodle": "book",
     "hook": "Type one secret line and Python shares its philosophy.",
     "body": "Run `import this` and Python prints *The Zen of Python*: 19 short rules written by Tim Peters. Two favourites: \"Simple is better than complex\" and \"Readability counts.\""
   },
@@ -52,6 +54,7 @@
     "type": "fact",
     "topic": "history",
     "level": 1,
+    "doodle": "speech",
     "hook": "\"Hello, world\" is older than Python itself.",
     "body": "Printing \"hello, world\" as a first program was made famous by a 1978 book about the C language, by Brian Kernighan and Dennis Ritchie. Programmers in almost every language still start this way."
   }

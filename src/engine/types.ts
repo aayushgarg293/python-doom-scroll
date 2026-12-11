@@ -4,7 +4,14 @@
  * card against these rules before it ships.
  */
 
-export type CardType = 'fact' | 'syntax' | 'predict' | 'quiz';
+export type CardType = 'fact' | 'syntax' | 'predict' | 'quiz' | 'truefalse';
+
+/**
+ * A card's costume. Most cards wear the app's home look; a mood dresses a card
+ * differently when its content calls for it (neon for games, a paper zine for
+ * history). It changes the look and sounds, never the content.
+ */
+export type Mood = 'arcade' | 'zine';
 
 export type CardTag = 'try-it';
 
@@ -14,7 +21,7 @@ export interface Card {
   type: CardType;
   topic: string;
   level: number;
-  /** The one curious line shown first. */
+  /** The one curious line shown first. On a true/false card, the statement to judge. */
   hook: string;
   /** The deeper explanation, shown on demand. Light markdown: `code`, **bold**, *italic*. */
   body?: string;
@@ -22,9 +29,9 @@ export interface Card {
   code?: string;
   /** What the code prints (syntax cards). Verified by running it. */
   output?: string;
-  /** Choices for predict and quiz cards. */
+  /** Choices for predict and quiz cards. True/false cards have none: their choices are always True and False. */
   options?: string[];
-  /** The correct option, written out exactly as it appears in `options`. */
+  /** The correct option, written out exactly as it appears in `options` ("True" or "False" on a true/false card). */
   answer?: string;
   /** One line on *why* the answer is right. */
   explanation?: string;
@@ -33,12 +40,22 @@ export interface Card {
   /** Pretend typing for code that asks the user for input. */
   stdin?: string;
   tags?: CardTag[];
+  /** Overrides the topic's mood for this one card. */
+  mood?: Mood;
+  /** A short handwritten aside, like a note in the margin ("look at the P!"). */
+  note?: string;
+  /** Which doodle to draw on the card (a name from src/doodles/doodles.json). */
+  doodle?: string;
 }
 
 export interface Topic {
   id: string;
   title: string;
   order?: number;
+  /** The topic's card colours (names from src/palette.json); its cards take turns using them. */
+  colors?: string[];
+  /** A mood every card in this topic wears, unless a card sets its own. */
+  mood?: Mood;
 }
 
 export interface PackManifest {

@@ -4,16 +4,51 @@
   "runner": "python",
   "idPrefix": "py-",
   "topics": [
-    { "id": "basics", "title": "Meet Python", "order": 1 },
-    { "id": "variables", "title": "Variables", "order": 2 }
+    {
+      "id": "basics",
+      "title": "Meet Python",
+      "order": 1,
+      "colors": [
+        "mint",
+        "neel",
+        "sindoor"
+      ]
+    },
+    {
+      "id": "variables",
+      "title": "Variables",
+      "order": 2,
+      "colors": [
+        "haldi",
+        "gulabi",
+        "peacock"
+      ]
+    }
   ],
   "sprinkleTopics": [
-    { "id": "history", "title": "Python history" }
+    {
+      "id": "history",
+      "title": "Python ki kahani",
+      "colors": [
+        "cobalt"
+      ],
+      "mood": "zine"
+    },
+    {
+      "id": "world",
+      "title": "Python in the wild",
+      "colors": [
+        "cobalt",
+        "neel",
+        "sindoor"
+      ]
+    }
   ],
   "sprinkleEvery": 4,
   "cardFiles": [
     "cards/01-basics.json",
     "cards/02-variables.json",
-    "cards/history.json"
+    "cards/history.json",
+    "cards/world.json"
   ]
 }

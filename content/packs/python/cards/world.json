@@ -1,0 +1,39 @@
+[
+  {
+    "id": "py-world-001",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "mood": "arcade",
+    "doodle": "game",
+    "hook": "You can make real games with Python.",
+    "body": "`pygame` is a free add-on for Python that draws pictures, plays sounds and reads your keys. People have been making games with it since 2000. A small guessing game is waiting on your path too."
+  },
+  {
+    "id": "py-world-002",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "heart",
+    "hook": "Instagram's servers speak Python.",
+    "body": "A large part of the code behind Instagram runs on Python, using a free toolkit called **Django**. Big companies pick Python because it's quick to write and easy for a whole team to read."
+  },
+  {
+    "id": "py-world-003",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "sparkle",
+    "hook": "Python helped make the first photo of a black hole.",
+    "body": "In 2019, astronomers shared the first image of a black hole. Turning mountains of telescope data into that picture took lots of software, and much of it was Python, using free libraries like **NumPy** and **Matplotlib**."
+  },
+  {
+    "id": "py-world-004",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "The \"Pi\" in Raspberry Pi is a nod to Python.",
+    "body": "Raspberry Pi is a tiny, cheap computer made for learning to code. Its makers have said the *Pi* comes from Python, the language they wanted beginners to start with."
+  }
+]

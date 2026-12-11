@@ -13,6 +13,7 @@ const TYPE_LABELS: Record<CardType, string> = {
   syntax: 'Learn',
   predict: 'What does this print?',
   quiz: 'Quick quiz',
+  truefalse: 'True or false?',
 };
 
 /** Below this page height, cards use smaller type so the longest ones still fit. */
