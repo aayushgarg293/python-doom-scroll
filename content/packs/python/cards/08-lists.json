@@ -1,1 +1,461 @@
-[]
+[
+  {
+    "id": "py-lists-001",
+    "type": "syntax",
+    "topic": "lists",
+    "level": 1,
+    "doodle": "cricket",
+    "hook": "Three teams in three variables? One list holds them all.",
+    "code": "teams = [\"CSK\", \"MI\", \"RCB\"]\nprint(teams)",
+    "output": "['CSK', 'MI', 'RCB']",
+    "body": "A **list** keeps many values under one name, so you don't need `team1`, `team2`, `team3`. Square brackets `[ ]` hold it together and commas separate the values. Each value in a list is called an **item**. When Python prints a list, it shows text in single quotes. That's just its style."
+  },
+  {
+    "id": "py-lists-002",
+    "type": "quiz",
+    "topic": "lists",
+    "level": 1,
+    "doodle": "samosa",
+    "hook": "Only one of these makes a list of three snacks.",
+    "options": [
+      "snacks = [\"samosa\", \"poha\", \"idli\"]",
+      "snacks = [\"samosa\" \"poha\" \"idli\"]",
+      "snacks = [samosa, poha, idli]",
+      "snacks = \"samosa, poha, idli\""
+    ],
+    "answer": "snacks = [\"samosa\", \"poha\", \"idli\"]",
+    "explanation": "You need square brackets, quotes around each word and commas between items. Without commas the words glue into one; without quotes Python hunts for variables; without brackets it's one string."
+  },
+  {
+    "id": "py-lists-003",
+    "type": "truefalse",
+    "topic": "lists",
+    "level": 1,
+    "hook": "One list can hold a name, an age and a height together.",
+    "answer": "True",
+    "explanation": "Lists aren't fussy: [\"Riya\", 16, 5.2] is fine. A list can even hold nothing at all: [] is an empty list, waiting to be filled.",
+    "proof": "riya = [\"Riya\", 16, 5.2]\nprint(type(riya) == list)"
+  },
+  {
+    "id": "py-lists-004",
+    "type": "syntax",
+    "topic": "lists",
+    "level": 1,
+    "hook": "Every item has a seat number, and the first seat is 0.",
+    "note": "just like strings!",
+    "code": "teams = [\"CSK\", \"MI\", \"RCB\"]\nprint(teams[0])\nprint(teams[-1])",
+    "output": "CSK\nRCB",
+    "body": "An item's position is called its **index**. As with letters in a string, counting starts at 0, so `teams[0]` is the first item and `teams[1]` the second. `[-1]` counts from the end, so it always gives the last item, however long the list grows."
+  },
+  {
+    "id": "py-lists-005",
+    "type": "predict",
+    "topic": "lists",
+    "level": 1,
+    "doodle": "speech",
+    "hook": "Riya is second in the queue. Does [2] find her?",
+    "note": "count from 0",
+    "code": "queue = [\"Arjun\", \"Riya\", \"Kabir\"]\nprint(queue[2])",
+    "options": [
+      "Arjun",
+      "Riya",
+      "Kabir",
+      "Error"
+    ],
+    "answer": "Kabir",
+    "explanation": "Counting starts at 0, so [2] is the third item: Kabir. Riya, the second person, sits at queue[1]."
+  },
+  {
+    "id": "py-lists-006",
+    "type": "syntax",
+    "topic": "lists",
+    "level": 1,
+    "hook": "len() counted letters. It counts list items too.",
+    "code": "squad = [\"Rohit\", \"Gill\", \"Pant\"]\nprint(len(squad))",
+    "output": "3",
+    "body": "`len()` tells you how many items a list has. A handy fact: since counting starts at 0, the last item's index is always one less than `len()`. Three players sit at positions 0, 1 and 2."
+  },
+  {
+    "id": "py-lists-007",
+    "type": "bug",
+    "topic": "lists",
+    "level": 1,
+    "hook": "This should print the last player. Instead it crashes.",
+    "code": "squad = [\"Rohit\", \"Gill\", \"Pant\"]\nlast = squad[len(squad)]\nprint(last)",
+    "fix": "squad = [\"Rohit\", \"Gill\", \"Pant\"]\nlast = squad[len(squad) - 1]\nprint(last)",
+    "error": "IndexError",
+    "explanation": "len(squad) is 3, but the positions only go 0, 1, 2. Asking for position 3 is past the end. Subtract 1, or simply use squad[-1]."
+  },
+  {
+    "id": "py-lists-008",
+    "type": "predict",
+    "topic": "lists",
+    "level": 1,
+    "hook": "The second score was wrong. Fix just that one.",
+    "code": "scores = [45, 70, 88]\nscores[1] = 90\nprint(scores)",
+    "options": [
+      "[90, 70, 88]",
+      "[45, 90, 88]",
+      "[45, 70, 90]",
+      "Error"
+    ],
+    "answer": "[45, 90, 88]",
+    "explanation": "scores[1] is the second item, so 70 is replaced by 90. The other items stay where they were.",
+    "body": "Put an index on the left of `=` to swap that one item for a new value. Lists can change after you make them. Strings can't: you can read `name[0]`, but you can't replace it."
+  },
+  {
+    "id": "py-lists-009",
+    "type": "bug",
+    "topic": "lists",
+    "level": 1,
+    "hook": "Trying to capitalise Riya's name crashes the program.",
+    "code": "name = \"riya\"\nname[0] = \"R\"\nprint(name)",
+    "fix": "name = \"riya\"\nname = \"R\" + name[1:]\nprint(name)",
+    "error": "TypeError",
+    "explanation": "Lists let you swap an item, but strings can't be changed in place. Build a new string instead: \"R\" plus the rest of the old name, name[1:]."
+  },
+  {
+    "id": "py-lists-010",
+    "type": "syntax",
+    "topic": "lists",
+    "level": 1,
+    "doodle": "samosa",
+    "hook": "One more snack for the plate? .append() adds it.",
+    "code": "snacks = [\"samosa\", \"poha\"]\nsnacks.append(\"jalebi\")\nprint(snacks)",
+    "output": "['samosa', 'poha', 'jalebi']",
+    "body": "A **method** is an action that belongs to a value, written after a dot, like `.upper()` on strings. `.append()` adds one item to the end of a list. It changes the list itself, so you don't need to save anything with `=`."
+  },
+  {
+    "id": "py-lists-011",
+    "type": "predict",
+    "topic": "lists",
+    "level": 1,
+    "doodle": "cricket",
+    "hook": "Add a team and save the result. What gets printed?",
+    "code": "teams = [\"CSK\", \"MI\"]\nteams = teams.append(\"RCB\")\nprint(teams)",
+    "options": [
+      "['CSK', 'MI', 'RCB']",
+      "['CSK', 'MI']",
+      "None",
+      "Error"
+    ],
+    "answer": "None",
+    "explanation": ".append() changes the list and hands back None, Python's word for nothing. Saving that into teams throws the list away. Just write teams.append(\"RCB\").",
+    "body": "This is the opposite of string methods. `name.upper()` gives back a new string, so you save it. `teams.append()` changes the list where it stands and gives back `None`."
+  },
+  {
+    "id": "py-lists-012",
+    "type": "quiz",
+    "topic": "lists",
+    "level": 1,
+    "doodle": "train",
+    "hook": "Goa just made the trip list. Which line adds it?",
+    "options": [
+      "cities.append(\"Goa\")",
+      "cities.add(\"Goa\")",
+      "cities + \"Goa\"",
+      "append(cities, \"Goa\")"
+    ],
+    "answer": "cities.append(\"Goa\")",
+    "explanation": "append is a list method, so it goes after the list name and a dot. Lists have no .add(), and + can't glue text onto a list."
+  },
+  {
+    "id": "py-lists-013",
+    "type": "truefalse",
+    "topic": "lists",
+    "level": 1,
+    "hook": "queue.insert(0, \"Riya\") puts Riya at the front of the queue.",
+    "answer": "True",
+    "explanation": ".insert() takes a position, then the item. Position 0 is the front, and everyone else shifts one place back to make room.",
+    "proof": "queue = [\"Arjun\", \"Kabir\"]\nqueue.insert(0, \"Riya\")\nprint(queue[0] == \"Riya\")"
+  },
+  {
+    "id": "py-lists-014",
+    "type": "syntax",
+    "topic": "lists",
+    "level": 1,
+    "hook": "Two ways to take things out: by value or from the end.",
+    "code": "snacks = [\"dosa\", \"poha\", \"idli\"]\nsnacks.remove(\"poha\")\nsnacks.pop()\nprint(snacks)",
+    "output": "['dosa']",
+    "body": "`.remove(\"poha\")` searches for that value and takes it out. `.pop()` takes out the last item, whatever it is. Give pop an index, like `.pop(0)`, and it takes that position instead."
+  },
+  {
+    "id": "py-lists-015",
+    "type": "predict",
+    "topic": "lists",
+    "level": 1,
+    "doodle": "cricket",
+    "hook": "Two 4s in Virat's over. Which one does remove() take?",
+    "note": "which 4 goes?",
+    "code": "virat_runs = [4, 6, 4, 1]\nvirat_runs.remove(4)\nprint(virat_runs)",
+    "options": [
+      "[6, 4, 1]",
+      "[4, 6, 1]",
+      "[6, 1]",
+      "Error"
+    ],
+    "answer": "[6, 4, 1]",
+    "explanation": ".remove() searches from the front and takes out only the first match. The second 4 stays put."
+  },
+  {
+    "id": "py-lists-016",
+    "type": "bug",
+    "topic": "lists",
+    "level": 1,
+    "hook": "Cancel the samosa, keep the chai. Why the crash?",
+    "code": "order = [\"samosa\", \"chai\"]\norder.remove(\"Samosa\")\nprint(order)",
+    "fix": "order = [\"samosa\", \"chai\"]\norder.remove(\"samosa\")\nprint(order)",
+    "error": "ValueError",
+    "explanation": "To Python, \"Samosa\" with a capital S is a different word, so it isn't in the list. Removing a value that isn't there gives a ValueError."
+  },
+  {
+    "id": "py-lists-017",
+    "type": "predict",
+    "topic": "lists",
+    "level": 1,
+    "hook": "pop() takes the last plate. Can you catch it?",
+    "code": "plates = [\"idli\", \"dosa\", \"vada\"]\ntaken = plates.pop()\nprint(taken)\nprint(len(plates))",
+    "options": [
+      "vada\n2",
+      "vada\n3",
+      "idli\n2",
+      "None\n2"
+    ],
+    "answer": "vada\n2",
+    "explanation": "Unlike .append(), .pop() hands back the item it removed, so taken holds \"vada\". The list is left with 2 items."
+  },
+  {
+    "id": "py-lists-018",
+    "type": "predict",
+    "topic": "lists",
+    "level": 1,
+    "doodle": "question",
+    "hook": "Is paneer on the menu? Python can check.",
+    "code": "menu = [\"dosa\", \"idli\", \"poha\"]\nif \"paneer\" in menu:\n    print(\"Order it\")\nelse:\n    print(\"Not today\")",
+    "options": [
+      "Order it",
+      "Not today",
+      "Order it\nNot today",
+      "Error"
+    ],
+    "answer": "Not today",
+    "explanation": "in checks whether a value is one of the list's items, giving True or False. \"paneer\" isn't there, so the else block runs."
+  },
+  {
+    "id": "py-lists-019",
+    "type": "truefalse",
+    "topic": "lists",
+    "level": 1,
+    "hook": "\"Pu\" in [\"Pune\", \"Goa\"] is True, since Pune starts with Pu.",
+    "answer": "False",
+    "explanation": "On a list, in checks whole items, not bits of them. \"Pu\" isn't an item, so it's False. On a string, \"Pu\" in \"Pune\" would be True.",
+    "proof": "print(\"Pu\" in [\"Pune\", \"Goa\"])"
+  },
+  {
+    "id": "py-lists-020",
+    "type": "quiz",
+    "topic": "lists",
+    "level": 1,
+    "hook": "Which slice gives just the two middle teams?",
+    "code": "teams = [\"CSK\", \"MI\", \"RCB\", \"DC\"]",
+    "options": [
+      "teams[1:3]",
+      "teams[1:2]",
+      "teams[2:3]",
+      "teams[2:4]"
+    ],
+    "answer": "teams[1:3]",
+    "explanation": "Slices work on lists just as on strings. [1:3] starts at position 1 and stops just before 3, giving ['MI', 'RCB']."
+  },
+  {
+    "id": "py-lists-021",
+    "type": "predict",
+    "topic": "lists",
+    "level": 1,
+    "doodle": "chai",
+    "hook": "Add two lists of chai cups. Do the numbers add up?",
+    "code": "morning = [2, 3]\nevening = [4]\nprint(morning + evening)",
+    "options": [
+      "[2, 3, 4]",
+      "[9]",
+      "[6, 7]",
+      "Error"
+    ],
+    "answer": "[2, 3, 4]",
+    "explanation": "+ on lists joins them end to end, just as it glues strings. It never adds up the numbers inside."
+  },
+  {
+    "id": "py-lists-022",
+    "type": "truefalse",
+    "topic": "lists",
+    "level": 1,
+    "doodle": "sparkle",
+    "hook": "[\"chai\"] * 3 gives [\"chai\", \"chai\", \"chai\"].",
+    "answer": "True",
+    "explanation": "* repeats a list that many times, just as \"ha\" * 3 repeats a string. You get one list with three items.",
+    "proof": "print([\"chai\"] * 3 == [\"chai\", \"chai\", \"chai\"])"
+  },
+  {
+    "id": "py-lists-023",
+    "type": "syntax",
+    "topic": "lists",
+    "level": 1,
+    "hook": "One word puts your marks in order, smallest first.",
+    "code": "marks = [72, 95, 60]\nmarks.sort()\nprint(marks)",
+    "output": "[60, 72, 95]",
+    "body": "`.sort()` rearranges the list itself, from smallest to biggest. Text sorts A to Z. Like `.append()`, it changes the list where it stands. The old order is gone."
+  },
+  {
+    "id": "py-lists-024",
+    "type": "bug",
+    "topic": "lists",
+    "level": 1,
+    "hook": "These marks should print in order. Instead you get None.",
+    "code": "marks = [72, 95, 60]\nmarks = marks.sort()\nprint(marks)",
+    "fix": "marks = [72, 95, 60]\nmarks.sort()\nprint(marks)",
+    "output": "None",
+    "explanation": ".sort() sorts the list in place and hands back None. Saving that with marks = throws the sorted list away. Call marks.sort() on its own."
+  },
+  {
+    "id": "py-lists-025",
+    "type": "predict",
+    "topic": "lists",
+    "level": 1,
+    "hook": "sorted() made a sorted copy. Is the original still the same?",
+    "code": "cities = [\"Pune\", \"Agra\", \"Goa\"]\nordered = sorted(cities)\nprint(cities[0])",
+    "options": [
+      "Pune",
+      "Agra",
+      "Goa",
+      "Error"
+    ],
+    "answer": "Pune",
+    "explanation": "sorted() builds a brand-new sorted list and leaves the original alone. cities[0] is still Pune; ordered[0] would be Agra."
+  },
+  {
+    "id": "py-lists-026",
+    "type": "syntax",
+    "topic": "lists",
+    "level": 1,
+    "doodle": "cricket",
+    "hook": "Best score, worst score, total: three tiny words.",
+    "code": "virat_runs = [45, 102, 7, 76]\nprint(max(virat_runs))\nprint(min(virat_runs))\nprint(sum(virat_runs))",
+    "output": "102\n7\n230",
+    "body": "`max()` finds the biggest item, `min()` the smallest, and `sum()` adds them all up. No counting by hand, however long the list."
+  },
+  {
+    "id": "py-lists-027",
+    "type": "truefalse",
+    "topic": "lists",
+    "level": 1,
+    "hook": "sum([\"chai\", \"samosa\"]) glues the words together.",
+    "answer": "False",
+    "explanation": "sum() only adds numbers. Give it words and it crashes with a TypeError. To glue words, use + on the strings instead.",
+    "proof": "try:\n    sum([\"chai\", \"samosa\"])\n    print(True)\nexcept TypeError:\n    print(False)"
+  },
+  {
+    "id": "py-lists-028",
+    "type": "quiz",
+    "topic": "lists",
+    "level": 1,
+    "hook": "Which line finds the average of the marks?",
+    "options": [
+      "sum(marks) / len(marks)",
+      "max(marks) / min(marks)",
+      "len(marks) / sum(marks)",
+      "sum(marks) / 2"
+    ],
+    "answer": "sum(marks) / len(marks)",
+    "explanation": "An average is the total divided by how many there are. sum() gives the total and len() gives the count."
+  },
+  {
+    "id": "py-lists-029",
+    "type": "syntax",
+    "topic": "lists",
+    "level": 1,
+    "doodle": "chai",
+    "hook": "Turn a sentence into a list of words, and back.",
+    "code": "line = \"chai samosa jalebi\"\nwords = line.split()\nprint(words)\nprint(\" + \".join(words))",
+    "output": "['chai', 'samosa', 'jalebi']\nchai + samosa + jalebi",
+    "body": "`.split()` cuts text at the spaces and gives back a list of the pieces. `.join()` does the opposite: the text before the dot becomes the glue between the items. `\" \".join(words)` would rebuild the sentence."
+  },
+  {
+    "id": "py-lists-030",
+    "type": "predict",
+    "topic": "lists",
+    "level": 1,
+    "hook": "They type 40 50. What's the total?",
+    "note": "what does split give?",
+    "code": "scores = input().split()\nprint(scores[0] + scores[1])",
+    "stdin": "40 50",
+    "options": [
+      "90",
+      "4050",
+      "40 50",
+      "Error"
+    ],
+    "answer": "4050",
+    "explanation": ".split() gives a list of text pieces, not numbers. \"40\" + \"50\" glues the text. Wrap each in int() to add them."
+  },
+  {
+    "id": "py-lists-031",
+    "type": "predict",
+    "topic": "lists",
+    "level": 2,
+    "hook": "Two names, one list. Add to one, print the other.",
+    "code": "riya = [\"chai\", \"poha\"]\narjun = riya\narjun.append(\"dosa\")\nprint(riya)",
+    "options": [
+      "['chai', 'poha']",
+      "['chai', 'poha', 'dosa']",
+      "['dosa']",
+      "Error"
+    ],
+    "answer": "['chai', 'poha', 'dosa']",
+    "explanation": "arjun = riya doesn't copy the list. It gives the same list a second name, so a change through either name shows up in both.",
+    "body": "Remember copying a number? Changing `chai` later left `samosa` alone, because `chai = 8` points the name at a new value. `.append()` doesn't make a new list: it changes the one list both names share."
+  },
+  {
+    "id": "py-lists-032",
+    "type": "bug",
+    "topic": "lists",
+    "level": 2,
+    "hook": "Riya copies the list for her trip. Home's list grew too.",
+    "code": "home = [\"milk\", \"rice\"]\ntrip = home\ntrip.append(\"chips\")\nprint(home)",
+    "fix": "home = [\"milk\", \"rice\"]\ntrip = home.copy()\ntrip.append(\"chips\")\nprint(home)",
+    "output": "['milk', 'rice', 'chips']",
+    "explanation": "trip = home only gives the same list a second name. .copy() makes a brand-new list with the same items, so changes to trip stay in trip."
+  },
+  {
+    "id": "py-lists-033",
+    "type": "predict",
+    "topic": "lists",
+    "level": 2,
+    "mood": "arcade",
+    "doodle": "game",
+    "hook": "Boss round: add, sort, slice. Which marks survive?",
+    "code": "marks = [55, 91, 78]\nmarks.append(99)\nmarks.sort()\nprint(marks[1:3])",
+    "options": [
+      "[78, 91]",
+      "[91, 78]",
+      "[91, 99]",
+      "[78, 91, 99]"
+    ],
+    "answer": "[78, 91]",
+    "explanation": "append makes it [55, 91, 78, 99], and sort makes it [55, 78, 91, 99]. [1:3] takes positions 1 and 2: 78 and 91."
+  },
+  {
+    "id": "py-lists-034",
+    "type": "syntax",
+    "topic": "lists",
+    "level": 1,
+    "doodle": "rocket",
+    "hook": "Your turn: build a shopping list that grows.",
+    "code": "shopping = [\"milk\"]\nshopping.append(input(\"Add: \"))\nshopping.sort()\nprint(shopping)\nprint(len(shopping), \"items\")",
+    "stdin": "bread",
+    "output": "Add: bread\n['bread', 'milk']\n2 items",
+    "body": "Save this as `shopping.py` and run it. `input()` runs first, and whatever you type goes straight into the list. Bonus: copy the append line so you can add three things, then `.remove()` one of them. Next topic, loops let you add as many as you like.",
+    "tags": [
+      "try-it"
+    ]
+  }
+]
