@@ -213,6 +213,53 @@ Needs the `series` card type (version 1).
 
 ---
 
+## After the beginner path: later stages
+
+Topics 1–17 make someone a beginner who can write small programs. The
+stages below take them further, in the same feed and the same card style.
+They get their own detailed maps when we reach them; this is the outline,
+so the earlier topics can set them up.
+
+**Stage 2: Thinking like a programmer**
+- Comprehensions, `lambda`, `*args`, more on scope
+- **Object-oriented programming:** classes and objects, `__init__`, methods,
+  `self`, attributes, inheritance (light), when a class helps and when it doesn't
+- Recursion, plus algorithm basics (searching, sorting, "how slow is this?",
+  big O in plain words). Deeper data structures and algorithms go in a
+  separate DSA pack later.
+- Packages, `pip`, virtual environments
+
+**Stage 3: Good habits**
+- Naming, PEP 8 style, comments vs docstrings
+- Small functions, don't repeat yourself, readable over clever
+- Debugging: reading tracebacks, print debugging, a debugger
+- Testing basics: `assert`, then a first `pytest` test
+- Type hints (light)
+
+**Stage 4: How Python works inside**
+- Names vs objects: variables are labels, `id()`, `is` vs `==`
+- Mutable vs immutable, and why `b = a` shares a list (set up in topic 8)
+- Memory: reference counting, garbage collection
+- From source to bytecode: what happens when you press Run (`dis`), CPython,
+  the GIL in plain words
+- Why `0.1 + 0.2` isn't `0.3` (set up in topic 3)
+
+**Stage 5: Python's famous libraries**
+- **NumPy:** arrays, maths on whole arrays at once, shapes
+- **pandas:** tables of data, reading a CSV file, filtering, grouping
+- **Matplotlib:** line, bar and scatter charts
+- Then a few fun ones: `requests` (the web), `pygame` (games)
+
+**Engine work these stages will need**
+- CI installs NumPy, pandas and Matplotlib so the checker can run those cards.
+- Chart cards: the checker runs the code, saves the chart as an image, and
+  the card shows that image. Charts are real too, never drawn by hand.
+- Internals cards print things that change between Python versions (sizes,
+  reference counts, bytecode), so the checker pins one Python version and
+  those cards say which.
+
+---
+
 ## Questions for Aayush
 
 1. **Code length.** Cards allow 5 lines of code. Loops and functions often
