@@ -17,7 +17,10 @@ For each pack in content/packs/<id>/ this script:
         When input() shows a prompt, the typed text is echoed after it, the
         way a terminal shows it ("Your name? Riya" on its own line);
       - true/false cards with `proof`: the hidden proof code must print the
-        card's answer, True or False.
+        card's answer, True or False;
+      - bug cards: `fix` is `code` with exactly one line changed. The broken
+        code must crash with `error`, or print `output` (its wrong result);
+        the fix must run without crashing and behave differently.
   * checks the look fields: topic colours against src/palette.json, doodles
     against src/doodles/doodles.json, and moods.
 
@@ -42,7 +45,7 @@ PALETTE = set(json.loads((ROOT / "src" / "palette.json").read_text(encoding="utf
 DOODLES = set(json.loads((ROOT / "src" / "doodles" / "doodles.json").read_text(encoding="utf-8")))
 MOODS = {"arcade", "zine"}
 
-CARD_TYPES = {"fact", "syntax", "predict", "quiz", "truefalse"}
+CARD_TYPES = {"fact", "syntax", "predict", "quiz", "truefalse", "bug"}
 COMMON_REQUIRED = {"id", "type", "topic", "level", "hook"}
 REQUIRED_BY_TYPE = {
     "fact": {"body"},
@@ -50,10 +53,11 @@ REQUIRED_BY_TYPE = {
     "predict": {"code", "options", "answer", "explanation"},
     "quiz": {"options", "answer", "explanation"},
     "truefalse": {"answer", "explanation"},
+    "bug": {"code", "fix", "explanation"},
 }
 OPTIONAL_FIELDS = {
     "body", "code", "output", "options", "answer", "explanation", "error", "stdin", "tags",
-    "mood", "note", "doodle", "proof",
+    "mood", "note", "doodle", "proof", "fix",
 }
 ALLOWED_TAGS = {"try-it"}
 
@@ -61,7 +65,7 @@ HOOK_MAX_WORDS = 12
 BODY_WARN_WORDS = 60
 BODY_MAX_WORDS = 75
 EXPLANATION_MAX_WORDS = 40
-CODE_MAX_LINES = 5
+CODE_MAX_LINES = 7
 CODE_WARN_LINE_CHARS = 34  # wider lines need sideways scrolling on a phone
 MAX_OPTION_CHARS = 60
 NOTE_MAX_WORDS = 6
@@ -148,7 +152,7 @@ def check_fields(card: dict, where: str, topic_ids: set[str], report: Report) ->
     for field in sorted(card.keys() - COMMON_REQUIRED - OPTIONAL_FIELDS):
         report.error(where, f"unknown field '{field}' (typo?)")
 
-    for field in ("id", "topic", "hook", "body", "code", "output", "answer", "explanation", "error", "stdin", "note", "proof"):
+    for field in ("id", "topic", "hook", "body", "code", "output", "answer", "explanation", "error", "stdin", "note", "proof", "fix"):
         if field in card and not isinstance(card[field], str):
             report.error(where, f"'{field}' must be text")
     if not isinstance(card.get("level"), int) or isinstance(card.get("level"), bool) or card.get("level", 0) < 1:
@@ -225,6 +229,24 @@ def check_fields(card: dict, where: str, topic_ids: set[str], report: Report) ->
     if isinstance(note, str) and word_count(note) > NOTE_MAX_WORDS:
         report.error(where, f"note has {word_count(note)} words (max {NOTE_MAX_WORDS}): it's a scribble in the margin")
 
+    if ctype == "bug":
+        for field in ("options", "answer"):
+            if field in card:
+                report.error(where, f"bug cards have no '{field}': the answer is the line that changed in 'fix'")
+        if "error" not in card and "output" not in card:
+            report.error(where, "a bug card needs 'error' (how it crashes) or 'output' (what it wrongly prints, \"\" for nothing)")
+        code, fix = card.get("code"), card.get("fix")
+        if isinstance(code, str) and isinstance(fix, str):
+            code_lines, fix_lines = code.split("\n"), fix.split("\n")
+            if len(code_lines) != len(fix_lines):
+                report.error(where, "'fix' must have the same number of lines as 'code'")
+            else:
+                changed = [n for n, (a, b) in enumerate(zip(code_lines, fix_lines), 1) if a != b]
+                if len(changed) != 1:
+                    report.error(where, f"'fix' must change exactly one line of 'code', it changes {len(changed)}")
+    elif "fix" in card:
+        report.error(where, "'fix' is only for bug cards")
+
     if ctype == "predict" and "error" in card and card.get("answer") != "Error":
         report.error(where, "this code is meant to crash, so the answer must be \"Error\"")
     if ctype in ("fact", "quiz") and "output" in card and "code" not in card:
@@ -277,6 +299,17 @@ def check_code(card: dict, where: str, runner: list[str], report: Report, show: 
             report.error(where, f"Python printed {shown!r}, but the card says {card['output']!r}")
     elif ctype == "syntax" and not expected_error and shown:
         report.error(where, f"Python printed {shown!r}; add it as the card's 'output'")
+
+    fix = card.get("fix")
+    if ctype == "bug" and isinstance(fix, str):
+        fix_status, fix_stdout, fix_stderr = run_code(runner, fix, card.get("stdin"))
+        if show:
+            print(f"--- {where} (fixed)\n{printed(fix_stdout)}")
+        if fix_status != 0:
+            last = fix_stderr.strip().splitlines()[-1] if fix_stderr.strip() else "exit " + str(fix_status)
+            report.error(where, f"the fixed code doesn't work either: {last}")
+        elif not expected_error and printed(fix_stdout) == shown:
+            report.error(where, f"the fixed code prints the same as the broken code ({shown!r}), so there's no visible bug")
 
 
 def check_pack(pack_dir: Path, seen_ids: dict[str, str], report: Report, show: bool) -> int:

@@ -58,8 +58,17 @@ export function CodeBlock({ code, skin, language, stdin, compact }: Props) {
   );
 }
 
-/** What a syntax card's code prints, as a sticker under the code. */
-export function OutputBlock({ output, error, skin, compact }: { output?: string; error?: string; skin: Skin; compact?: boolean }) {
+interface OutputProps {
+  output?: string;
+  error?: string;
+  skin: Skin;
+  compact?: boolean;
+  /** Defaults to OUTPUT. */
+  label?: string;
+}
+
+/** What a card's code prints (or how it crashes), as a sticker under the code. */
+export function OutputBlock({ output, error, skin, compact, label = 'OUTPUT' }: OutputProps) {
   const arcade = skin.name === 'arcade';
   return (
     <View
@@ -71,8 +80,11 @@ export function OutputBlock({ output, error, skin, compact }: { output?: string;
         compact && styles.outputCompact,
       ]}
     >
-      <Text style={[styles.outputLabel, { color: arcade ? '#39FF88' : 'rgba(28,20,16,0.6)' }]}>OUTPUT</Text>
+      <Text style={[styles.outputLabel, { color: arcade ? '#39FF88' : 'rgba(28,20,16,0.6)' }]}>{label}</Text>
       {output ? <Text style={[styles.outputText, { color: arcade ? '#C9FFE0' : ink }]}>{output}</Text> : null}
+      {output === '' && !error ? (
+        <Text style={[styles.outputText, styles.nothing, { color: arcade ? '#C9FFE0' : ink }]}>prints nothing</Text>
+      ) : null}
       {error ? <Text style={[styles.outputText, { color: arcade ? '#FF3EA5' : '#B0281F' }]}>crashes: {error}</Text> : null}
     </View>
   );
@@ -110,4 +122,5 @@ const styles = StyleSheet.create({
   outputCompact: { marginTop: 10, paddingVertical: 6 },
   outputLabel: { fontFamily: fonts.display, fontSize: 11, letterSpacing: 1.2, marginBottom: 2 },
   outputText: { fontFamily: fonts.monoBold, fontSize: 18, lineHeight: 26 },
+  nothing: { fontFamily: fonts.hand, opacity: 0.75 },
 });

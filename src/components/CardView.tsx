@@ -1,11 +1,13 @@
 import { memo, useCallback, useMemo, useRef, useState } from 'react';
 import { LayoutAnimation, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View, type ScrollViewInstance } from 'react-native';
 
+import { answerOf, bugLine } from '../engine/answer';
 import type { CardProgress } from '../engine/progress';
 import type { Card, CardType, Mood } from '../engine/types';
 import { playSound } from '../sound';
 import { fonts, skinFor, type Skin } from '../theme';
 import { AnswerOptions } from './AnswerOptions';
+import { BugCode } from './BugCode';
 import { CardHeader } from './CardHeader';
 import { CodeBlock, OutputBlock } from './CodeBlock';
 import { Doodle } from './Doodle';
@@ -23,6 +25,7 @@ const DEFAULT_DOODLE: Record<CardType, string> = {
   predict: 'question',
   quiz: 'question',
   truefalse: 'speech',
+  bug: 'bug',
 };
 
 export interface CardViewProps {
@@ -57,6 +60,12 @@ function revealSpace(card: Card, answered: boolean, expanded: boolean, width: nu
   const charsPerLine = Math.max(20, (width - 48) / (compact ? 8.4 : 9.4));
   const lineHeight = compact ? 22 : 25;
   const lines = (text?: string) => (text ? Math.ceil(text.length / charsPerLine) : 0);
+  if (card.type === 'bug') {
+    if (answered) return 0;
+    // The fixed line and the verdict replace the "tap the line" hint.
+    const verdict = 18 + 40 + 8 + lines(card.explanation) * lineHeight + (card.body ? 36 : 0);
+    return Math.max(0, verdict + (compact ? 64 : 72) - 32);
+  }
   const answerable = card.type === 'predict' || card.type === 'quiz' || card.type === 'truefalse';
   if (answerable) {
     if (answered) return 0;
@@ -103,7 +112,7 @@ function CardViewInner(props: CardViewProps) {
   const isTryIt = card.tags?.includes('try-it') ?? false;
   const chosen = progress?.chosen;
   const answered = chosen !== undefined;
-  const correct = answered && chosen === card.answer;
+  const correct = answered && chosen === answerOf(card);
   const size = hookSize(card, skin, compact);
   const doodle = card.doodle ?? (isTryIt ? 'rocket' : DEFAULT_DOODLE[card.type]);
   const pixel = skin.name === 'arcade';
@@ -113,7 +122,7 @@ function CardViewInner(props: CardViewProps) {
 
   const answer = useCallback(
     (option: string) => {
-      const right = option === card.answer;
+      const right = option === answerOf(card);
       playSound(card.type === 'truefalse' ? 'whoosh' : skin.sounds.tap);
       playSound(right ? skin.sounds.right : skin.sounds.wrong, card.type === 'truefalse' ? 150 : 90);
       // The verdict grows the card; glide everything into its new place instead of jumping.
@@ -203,7 +212,11 @@ function CardViewInner(props: CardViewProps) {
               </Text>
             ) : null}
 
-            {card.code ? (
+            {card.type === 'bug' ? (
+              <View style={[styles.block, compact && styles.blockCompact]}>
+                <BugCode card={card} skin={skin} language={language} chosen={chosen} onAnswer={answer} compact={compact} note={note} />
+              </View>
+            ) : card.code ? (
               <View style={[styles.block, compact && styles.blockCompact]}>
                 <CodeBlock code={card.code} skin={skin} language={language} stdin={card.stdin} compact={compact} />
                 {note}
@@ -225,14 +238,14 @@ function CardViewInner(props: CardViewProps) {
               </View>
             ) : null}
 
-            {answered && (card.type === 'predict' || card.type === 'quiz' || card.type === 'truefalse') ? (
+            {answered && (card.type === 'predict' || card.type === 'quiz' || card.type === 'truefalse' || card.type === 'bug') ? (
               <Verdict
                 cardId={card.id}
                 skin={skin}
                 correct={correct}
-                answer={card.answer}
+                answer={card.type === 'bug' ? `line ${bugLine(card)}` : card.answer}
                 explanation={card.explanation}
-                error={card.error}
+                error={card.type === 'bug' ? undefined : card.error}
                 body={card.body}
                 combo={freshAnswer ? combo : undefined}
                 fresh={freshAnswer}

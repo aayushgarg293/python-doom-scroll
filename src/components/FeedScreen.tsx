@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Platform, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { answerOf } from '../engine/answer';
 import { assignColors, buildFeed, cardMood, topicTitles } from '../engine/feed';
 import { stats as countStats } from '../engine/progress';
 import type { Card, Pack } from '../engine/types';
@@ -58,7 +59,7 @@ export function FeedScreen({ pack }: { pack: Pack }) {
   const onAnswer = useCallback(
     (card: Card, option: string) => {
       answer(card, option);
-      const right = option === card.answer;
+      const right = option === answerOf(card);
       comboRef.current = right ? comboRef.current + 1 : 0;
       setBestCombo((best) => Math.max(best, comboRef.current));
       if (native) {

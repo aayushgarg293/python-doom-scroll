@@ -89,6 +89,7 @@ const HOME_LABELS: Skin['labels'] = {
   predict: 'WHAT DOES THIS PRINT?',
   quiz: 'QUICK QUIZ',
   truefalse: 'TRUE OR FALSE?',
+  bug: 'SPOT THE BUG',
   'try-it': 'TRY IT YOURSELF',
 };
 
@@ -165,6 +166,7 @@ const ARCADE: Skin = {
     predict: '> BOSS QUESTION',
     quiz: '> QUIZ ROUND',
     truefalse: '> TRUE OR FALSE?',
+    bug: '> BUG HUNT',
     'try-it': '> SIDE QUEST',
   },
   moreLabel: 'PRESS START ▶',
@@ -205,6 +207,7 @@ const ZINE: Skin = {
     predict: 'What does this print?',
     quiz: 'Quick quiz',
     truefalse: 'True or false?',
+    bug: 'Spot the bug',
     'try-it': 'Try it yourself',
   },
   moreLabel: 'Tell me more ↓',

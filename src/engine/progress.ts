@@ -1,9 +1,10 @@
+import { answerOf } from './answer';
 import type { Card } from './types';
 
 /** What we remember about one card, keyed by its stable id. */
 export interface CardProgress {
   seen: boolean;
-  /** The option picked on the first try (predict and quiz cards). */
+  /** The reply on the first try: the option picked, or a bug card's tapped line number. */
   chosen?: string;
   correct?: boolean;
   answeredAt?: number;
@@ -63,7 +64,7 @@ export function recordAnswer(progress: PackProgress, card: Card, chosen: string,
     ...progress,
     cards: {
       ...progress.cards,
-      [card.id]: { ...current, seen: true, chosen, correct: chosen === card.answer, answeredAt: now },
+      [card.id]: { ...current, seen: true, chosen, correct: chosen === answerOf(card), answeredAt: now },
     },
   };
 }

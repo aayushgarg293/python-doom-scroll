@@ -4,7 +4,7 @@
  * card against these rules before it ships.
  */
 
-export type CardType = 'fact' | 'syntax' | 'predict' | 'quiz' | 'truefalse';
+export type CardType = 'fact' | 'syntax' | 'predict' | 'quiz' | 'truefalse' | 'bug';
 
 /**
  * A card's costume. Most cards wear the app's home look; a mood dresses a card
@@ -27,7 +27,7 @@ export interface Card {
   body?: string;
   /** A short code example. */
   code?: string;
-  /** What the code prints (syntax cards). Verified by running it. */
+  /** What the code prints (syntax cards), or what a bug card's broken code wrongly prints. Verified by running it. */
   output?: string;
   /** Choices for predict and quiz cards. True/false cards have none: their choices are always True and False. */
   options?: string[];
@@ -37,6 +37,8 @@ export interface Card {
   explanation?: string;
   /** The error the code is meant to crash with, e.g. "NameError". */
   error?: string;
+  /** Bug cards: `code` with exactly one line corrected. The changed line is the bug the reader taps. */
+  fix?: string;
   /** Pretend typing for code that asks the user for input. */
   stdin?: string;
   tags?: CardTag[];
