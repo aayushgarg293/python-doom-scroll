@@ -1,1 +1,399 @@
-[]
+[
+  {
+    "id": "py-strings-001",
+    "type": "syntax",
+    "topic": "strings",
+    "level": 1,
+    "hook": "Programmers call text a \"string\". Here's why.",
+    "code": "dish = \"masala dosa\"\nprint(dish)",
+    "output": "masala dosa",
+    "body": "Text inside quotes is called a **string**. Picture letters threaded one after another, like beads on a string. The quotes mark where it starts and ends, and they don't get printed. Spaces, digits and symbols inside the quotes all belong to the string."
+  },
+  {
+    "id": "py-strings-002",
+    "type": "quiz",
+    "topic": "strings",
+    "level": 1,
+    "hook": "Only one of these is a string. Can you spot it?",
+    "options": [
+      "\"42\"",
+      "42",
+      "4.2",
+      "chai_count"
+    ],
+    "answer": "\"42\"",
+    "explanation": "Quotes make a string. \"42\" is text that just looks like a number. 42 and 4.2 are numbers, and chai_count is a variable name."
+  },
+  {
+    "id": "py-strings-003",
+    "type": "syntax",
+    "topic": "strings",
+    "level": 1,
+    "hook": "The plus sign has a second job: gluing text together.",
+    "code": "first = \"Riya\"\nlast = \"Sharma\"\nprint(first + \" \" + last)",
+    "output": "Riya Sharma",
+    "body": "With numbers, `+` adds. With strings, it joins them end to end. Python puts nothing in between, not even a space. So we glue in `\" \"`, a tiny string holding just one space."
+  },
+  {
+    "id": "py-strings-004",
+    "type": "predict",
+    "topic": "strings",
+    "level": 1,
+    "doodle": "chai",
+    "hook": "Joining two words. So where did the space go?",
+    "note": "+ never adds spaces",
+    "code": "food = \"chai\"\nprint(\"I love\" + food)",
+    "options": [
+      "I love chai",
+      "I lovechai",
+      "I love + chai",
+      "Error"
+    ],
+    "answer": "I lovechai",
+    "explanation": "+ joins strings exactly as they are. \"I love\" has no space at the end, so the words bump into each other. Write \"I love \" instead."
+  },
+  {
+    "id": "py-strings-005",
+    "type": "truefalse",
+    "topic": "strings",
+    "level": 1,
+    "doodle": "sparkle",
+    "hook": "Multiplying \"ha\" by 3 gives you hahaha.",
+    "answer": "True",
+    "explanation": "* repeats a string that many times, with no spaces in between. So \"ha\" * 3 is \"hahaha\".",
+    "proof": "print(\"ha\" * 3 == \"hahaha\")"
+  },
+  {
+    "id": "py-strings-006",
+    "type": "truefalse",
+    "topic": "strings",
+    "level": 1,
+    "hook": "\"5\" + \"5\" gives you 10.",
+    "answer": "False",
+    "explanation": "With quotes, both 5s are strings, so + joins them into \"55\". Python only adds when they are real numbers: 5 + 5 is 10.",
+    "proof": "print(\"5\" + \"5\" == 10)"
+  },
+  {
+    "id": "py-strings-007",
+    "type": "predict",
+    "topic": "strings",
+    "level": 1,
+    "doodle": "cricket",
+    "hook": "Gluing a number onto text. Will Python allow it?",
+    "code": "runs = 82\nprint(\"Runs: \" + runs)",
+    "error": "TypeError",
+    "options": [
+      "Runs: 82",
+      "Runs: runs",
+      "Runs:82",
+      "Error"
+    ],
+    "answer": "Error",
+    "explanation": "+ can join two strings or add two numbers, but it won't mix a string with a number. Python stops with a TypeError.",
+    "body": "A **type** is the kind of a value: text, whole number, decimal number. A `TypeError` means a value was the wrong kind for the job. The fix is one small word: `str()`."
+  },
+  {
+    "id": "py-strings-008",
+    "type": "syntax",
+    "topic": "strings",
+    "level": 1,
+    "doodle": "cricket",
+    "hook": "One tiny word turns a number into text.",
+    "code": "runs = 82\nprint(\"Runs: \" + str(runs))",
+    "output": "Runs: 82",
+    "body": "`str()` makes a string version of a number: 82 becomes \"82\". Now both sides of `+` are strings, so they join happily. The variable `runs` still holds the number 82."
+  },
+  {
+    "id": "py-strings-009",
+    "type": "quiz",
+    "topic": "strings",
+    "level": 1,
+    "hook": "Which of these lines prints Age: 21 without crashing?",
+    "options": [
+      "print(\"Age: \" + str(21))",
+      "print(\"Age: \" + 21)",
+      "print(str(\"Age: \") + 21)",
+      "print(\"Age: \" + 2 + 1)"
+    ],
+    "answer": "print(\"Age: \" + str(21))",
+    "explanation": "str() must wrap the number, turning 21 into \"21\". The other lines all try to + a string and a number, which is a TypeError."
+  },
+  {
+    "id": "py-strings-010",
+    "type": "predict",
+    "topic": "strings",
+    "level": 1,
+    "hook": "Python can count letters for you. How many here?",
+    "note": "spaces are characters too",
+    "code": "print(len(\"Hi Riya\"))",
+    "options": [
+      "6",
+      "7",
+      "2",
+      "Error"
+    ],
+    "answer": "7",
+    "explanation": "len() counts every character: 2 in Hi, 1 space, then 4 in Riya. That makes 7.",
+    "body": "`len()` is short for *length*. A **character** is any single letter, digit, space or symbol. `len()` counts them all."
+  },
+  {
+    "id": "py-strings-011",
+    "type": "truefalse",
+    "topic": "strings",
+    "level": 1,
+    "hook": "Two quotes with nothing between them still make a string.",
+    "answer": "True",
+    "explanation": "\"\" is the empty string: a string with no characters at all. Its len() is 0. It is handy as a blank starting point.",
+    "proof": "empty = \"\"\nprint(type(empty) == str and len(empty) == 0)"
+  },
+  {
+    "id": "py-strings-012",
+    "type": "syntax",
+    "topic": "strings",
+    "level": 1,
+    "hook": "Put an f before the quotes, and variables slide right in.",
+    "code": "name = \"Riya\"\ncity = \"Pune\"\nprint(f\"{name} lives in {city}\")",
+    "output": "Riya lives in Pune",
+    "body": "This is an **f-string** (the f stands for *formatted*). Inside it, `{curly brackets}` hold a variable name, and Python swaps in its value. Numbers work too, with no `str()` needed. It's the neatest way to mix text and values."
+  },
+  {
+    "id": "py-strings-013",
+    "type": "predict",
+    "topic": "strings",
+    "level": 1,
+    "hook": "This line was meant to cheer for India. Did it?",
+    "note": "look before the quotes",
+    "code": "team = \"India\"\nprint(\"Go {team}!\")",
+    "options": [
+      "Go India!",
+      "Go {team}!",
+      "Go team!",
+      "Error"
+    ],
+    "answer": "Go {team}!",
+    "explanation": "Without an f in front, it's a plain string. Python prints the curly brackets and the word team exactly as typed."
+  },
+  {
+    "id": "py-strings-014",
+    "type": "truefalse",
+    "topic": "strings",
+    "level": 1,
+    "doodle": "samosa",
+    "hook": "You can do maths inside an f-string's curly brackets.",
+    "answer": "True",
+    "explanation": "Python works out whatever is inside the brackets first. With price = 15, f\"Total: {price * 2}\" becomes Total: 30.",
+    "proof": "price = 15\nprint(f\"Total: {price * 2}\" == \"Total: 30\")"
+  },
+  {
+    "id": "py-strings-015",
+    "type": "predict",
+    "topic": "strings",
+    "level": 1,
+    "hook": "An apostrophe sneaks into single quotes. Trouble ahead?",
+    "code": "print('Riya's phone')",
+    "error": "SyntaxError",
+    "options": [
+      "Riya's phone",
+      "Riyas phone",
+      "Riya",
+      "Error"
+    ],
+    "answer": "Error",
+    "explanation": "The ' in Riya's ends the string early. Python sees 'Riya' followed by leftover junk, so it refuses to run.",
+    "body": "Fix it with the other kind of quote: `\"Riya's phone\"`. Double quotes outside, an apostrophe inside, no clash."
+  },
+  {
+    "id": "py-strings-016",
+    "type": "truefalse",
+    "topic": "strings",
+    "level": 1,
+    "doodle": "chai",
+    "hook": "Single quotes can sit happily inside double-quoted text.",
+    "answer": "True",
+    "explanation": "A string only ends at the same kind of quote that started it. So \"It's chai time\" works, and so does 'She said \"wow\"'.",
+    "proof": "print(\"It's chai time\" == \"It\" + \"'\" + \"s chai time\")"
+  },
+  {
+    "id": "py-strings-017",
+    "type": "predict",
+    "topic": "strings",
+    "level": 1,
+    "doodle": "train",
+    "hook": "There's a secret code hiding inside this text.",
+    "code": "print(\"Mumbai\\nDelhi\\nGoa\")",
+    "options": [
+      "Mumbai\nDelhi\nGoa",
+      "Mumbai\\nDelhi\\nGoa",
+      "Mumbai Delhi Goa",
+      "Error"
+    ],
+    "answer": "Mumbai\nDelhi\nGoa",
+    "explanation": "\\n means new line. Python doesn't print it; it jumps to the next line instead.",
+    "body": "The backslash `\\` tells Python \"the next letter is special\". Together, `\\n` counts as one character: a line break."
+  },
+  {
+    "id": "py-strings-018",
+    "type": "syntax",
+    "topic": "strings",
+    "level": 1,
+    "hook": "Python starts counting at zero, and it trips everyone up.",
+    "note": "counting starts at 0",
+    "code": "city = \"Kochi\"\nprint(city[0])",
+    "output": "K",
+    "body": "Square brackets after a string pick out one character by its position, called its **index**. The first character is at index 0, the second at 1, and so on. So in Kochi, `[0]` is K and `[1]` is o."
+  },
+  {
+    "id": "py-strings-019",
+    "type": "predict",
+    "topic": "strings",
+    "level": 1,
+    "doodle": "samosa",
+    "hook": "Which letter lives at position 2?",
+    "code": "snack = \"samosa\"\nprint(snack[2])",
+    "options": [
+      "a",
+      "m",
+      "o",
+      "s"
+    ],
+    "answer": "m",
+    "explanation": "Count from 0: s is 0, a is 1, m is 2. If you picked a, you counted from 1, like most humans!"
+  },
+  {
+    "id": "py-strings-020",
+    "type": "quiz",
+    "topic": "strings",
+    "level": 1,
+    "hook": "Which of these grabs the last letter of any city?",
+    "options": [
+      "city[-1]",
+      "city[0]",
+      "city[last]",
+      "city[1]"
+    ],
+    "answer": "city[-1]",
+    "explanation": "Negative numbers count from the end. [-1] is the last character, [-2] the one before it, however long the word is.",
+    "body": "So if `city = \"Jaipur\"`, then `city[-1]` is r and `city[-2]` is u. No need to count the letters first."
+  },
+  {
+    "id": "py-strings-021",
+    "type": "truefalse",
+    "topic": "strings",
+    "level": 1,
+    "hook": "Ask for a letter past the end, and Python prints nothing.",
+    "answer": "False",
+    "explanation": "Python stops with an IndexError, its way of saying \"no such position\". \"idli\" has positions 0 to 3, so \"idli\"[4] doesn't exist.",
+    "proof": "try:\n    print(\"idli\"[4])\n    print(True)\nexcept IndexError:\n    print(False)"
+  },
+  {
+    "id": "py-strings-022",
+    "type": "syntax",
+    "topic": "strings",
+    "level": 1,
+    "hook": "Grab a slice of a word, like a slice of cake.",
+    "code": "city = \"Chandigarh\"\nprint(city[0:5])\nprint(city[:5])",
+    "output": "Chand\nChand",
+    "body": "`[start:stop]` is a **slice**: the characters from start up to, *but not including*, stop. So `[0:5]` gives indexes 0 to 4. Leave out the start and Python begins at 0, so `[:5]` is the same."
+  },
+  {
+    "id": "py-strings-023",
+    "type": "predict",
+    "topic": "strings",
+    "level": 1,
+    "doodle": "train",
+    "hook": "The stop number in a slice is a sneaky one.",
+    "code": "train = \"Rajdhani\"\nprint(train[:4])",
+    "options": [
+      "Rajd",
+      "Rajdh",
+      "Raj",
+      "Error"
+    ],
+    "answer": "Rajd",
+    "explanation": "[:4] starts at 0 and stops just before index 4. You get indexes 0, 1, 2 and 3: R, a, j, d."
+  },
+  {
+    "id": "py-strings-024",
+    "type": "predict",
+    "topic": "strings",
+    "level": 1,
+    "hook": "Make your text shout or whisper with one word.",
+    "code": "dish = \"Pav Bhaji\"\nprint(dish.upper())\nprint(dish.lower())",
+    "options": [
+      "PAV BHAJI\npav bhaji",
+      "Pav Bhaji\nPav Bhaji",
+      "PAV BHAJI\nPav Bhaji",
+      "Error"
+    ],
+    "answer": "PAV BHAJI\npav bhaji",
+    "explanation": ".upper() turns every letter into a capital. .lower() makes every letter small.",
+    "body": "The dot means \"do this to the string\". Actions attached like this are called **methods**. Don't forget the `()` at the end: that's what tells Python to actually do it."
+  },
+  {
+    "id": "py-strings-025",
+    "type": "predict",
+    "topic": "strings",
+    "level": 1,
+    "doodle": "chai",
+    "hook": "Swap one word for another without retyping anything.",
+    "code": "msg = \"I love tea\"\nprint(msg.replace(\"tea\", \"chai\"))",
+    "options": [
+      "I love chai",
+      "I love tea",
+      "I love teachai",
+      "Error"
+    ],
+    "answer": "I love chai",
+    "explanation": ".replace(old, new) finds \"tea\" and puts \"chai\" in its place.",
+    "body": "`.replace()` swaps *every* match, not just the first one. It cares about capitals too, so it would leave \"Tea\" alone."
+  },
+  {
+    "id": "py-strings-026",
+    "type": "predict",
+    "topic": "strings",
+    "level": 1,
+    "hook": "Shout the name, then print it. Is it loud?",
+    "note": "nothing saved the result",
+    "code": "name = \"arjun\"\nname.upper()\nprint(name)",
+    "options": [
+      "arjun",
+      "ARJUN",
+      "Arjun",
+      "Error"
+    ],
+    "answer": "arjun",
+    "explanation": ".upper() made a new capital copy, but nothing stored it. A string can't be changed in place, so name still holds \"arjun\".",
+    "body": "To keep the loud version, save it: `name = name.upper()`. Every string method works like this: it hands back a new string and leaves the old one alone."
+  },
+  {
+    "id": "py-strings-027",
+    "type": "predict",
+    "topic": "strings",
+    "level": 2,
+    "mood": "arcade",
+    "doodle": "game",
+    "hook": "Boss round: slice it, shout it, repeat it.",
+    "code": "sport = \"cricket\"\nprint(sport[:3].upper() * 2)",
+    "options": [
+      "CRICRI",
+      "CRI CRI",
+      "CRICKETCRICKET",
+      "cricri"
+    ],
+    "answer": "CRICRI",
+    "explanation": "Work left to right: [:3] gives \"cri\", .upper() makes it \"CRI\", and * 2 repeats it with no space: CRICRI."
+  },
+  {
+    "id": "py-strings-028",
+    "type": "syntax",
+    "topic": "strings",
+    "level": 1,
+    "hook": "Your turn: make Python shout your name and count it.",
+    "code": "name = \"Riya\"\nsize = len(name)\nprint(name.upper())\nprint(f\"{name}: {size} letters\")",
+    "output": "RIYA\nRiya: 4 letters",
+    "body": "Make a file called `name.py`, put in your own name and run it. Then play: try `name[0]`, `name[-1]` or `.replace()`. Break something on purpose and read the error. That's how it sticks.",
+    "tags": [
+      "try-it"
+    ]
+  }
+]
