@@ -23,6 +23,56 @@
         "gulabi",
         "peacock"
       ]
+    },
+    {
+      "id": "numbers",
+      "title": "Numbers",
+      "order": 3,
+      "colors": [
+        "cobalt",
+        "haldi",
+        "mint"
+      ]
+    },
+    {
+      "id": "strings",
+      "title": "Strings",
+      "order": 4,
+      "colors": [
+        "gulabi",
+        "neel",
+        "haldi"
+      ]
+    },
+    {
+      "id": "input",
+      "title": "Input",
+      "order": 5,
+      "colors": [
+        "peacock",
+        "haldi",
+        "cobalt"
+      ]
+    },
+    {
+      "id": "comparisons",
+      "title": "Comparisons",
+      "order": 6,
+      "colors": [
+        "mint",
+        "gulabi",
+        "neel"
+      ]
+    },
+    {
+      "id": "ifelse",
+      "title": "if / else",
+      "order": 7,
+      "colors": [
+        "sindoor",
+        "haldi",
+        "peacock"
+      ]
     }
   ],
   "sprinkleTopics": [
@@ -44,10 +94,15 @@
       ]
     }
   ],
-  "sprinkleEvery": 4,
+  "sprinkleEvery": 5,
   "cardFiles": [
     "cards/01-basics.json",
     "cards/02-variables.json",
+    "cards/03-numbers.json",
+    "cards/04-strings.json",
+    "cards/05-input.json",
+    "cards/06-comparisons.json",
+    "cards/07-ifelse.json",
     "cards/history.json",
     "cards/world.json"
   ]

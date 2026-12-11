@@ -1,0 +1,387 @@
+[
+  {
+    "id": "py-numbers-001",
+    "type": "syntax",
+    "topic": "numbers",
+    "level": 1,
+    "doodle": "chai",
+    "hook": "Python sorts numbers into two kinds. Can you spot them?",
+    "code": "chai_cups = 3\nchai_price = 12.5\nprint(chai_cups)\nprint(chai_price)",
+    "output": "3\n12.5",
+    "body": "Whole numbers like `3` are called **integers** (`int` for short). Numbers with a decimal point, like `12.5`, are called **floats**. Python keeps track of which kind every number is, and that changes how some maths behaves."
+  },
+  {
+    "id": "py-numbers-002",
+    "type": "quiz",
+    "topic": "numbers",
+    "level": 1,
+    "hook": "Only one of these is a float. Which one?",
+    "options": [
+      "12.0",
+      "12",
+      "-12",
+      "1200"
+    ],
+    "answer": "12.0",
+    "explanation": "A float is any number written with a decimal point, even when only a 0 comes after it."
+  },
+  {
+    "id": "py-numbers-003",
+    "type": "truefalse",
+    "topic": "numbers",
+    "level": 1,
+    "hook": "To Python, 7.0 is a whole number.",
+    "answer": "False",
+    "explanation": "The decimal point makes 7.0 a float. It's worth the same as 7, but Python stores it as the other kind of number.",
+    "proof": "print(type(7.0) == int)"
+  },
+  {
+    "id": "py-numbers-004",
+    "type": "predict",
+    "topic": "numbers",
+    "level": 1,
+    "doodle": "samosa",
+    "hook": "Four samosas, 15 rupees each. What's the bill?",
+    "code": "samosas = 4\nprice = 15\nprint(samosas * price)",
+    "options": [
+      "60",
+      "19",
+      "4 * 15",
+      "Error"
+    ],
+    "answer": "60",
+    "explanation": "In Python, * means multiply, so 4 * 15 is 60.",
+    "body": "Your keyboard has no × key, so Python uses `*` to multiply. Adding is `+` and taking away is `-`, just like at school. The letter x won't work: Python would think it's a variable's name."
+  },
+  {
+    "id": "py-numbers-005",
+    "type": "syntax",
+    "topic": "numbers",
+    "level": 1,
+    "hook": "Ten divided by two. Python's answer looks a little odd.",
+    "code": "print(10 / 2)",
+    "output": "5.0",
+    "body": "A single `/` always gives a float, even when the numbers divide evenly. The `.0` just means \"this is a decimal number\". The value is still exactly 5."
+  },
+  {
+    "id": "py-numbers-006",
+    "type": "predict",
+    "topic": "numbers",
+    "level": 1,
+    "hook": "Three friends split a 90-rupee auto ride. Who pays what?",
+    "note": "one slash",
+    "code": "auto_fare = 90\nprint(auto_fare / 3)",
+    "options": [
+      "30",
+      "30.0",
+      "3",
+      "Error"
+    ],
+    "answer": "30.0",
+    "explanation": "A single / always gives a decimal number, even when it divides evenly. So 90 / 3 is 30.0, not 30."
+  },
+  {
+    "id": "py-numbers-007",
+    "type": "predict",
+    "topic": "numbers",
+    "level": 1,
+    "hook": "Seventeen mangoes, boxes of five. How many full boxes?",
+    "note": "two slashes!",
+    "code": "mangoes = 17\nprint(mangoes // 5)",
+    "options": [
+      "3",
+      "3.4",
+      "4",
+      "2"
+    ],
+    "answer": "3",
+    "explanation": "// divides and throws away everything after the decimal point. 17 / 5 is 3.4, so 17 // 5 is just 3.",
+    "body": "`//` is called **floor division**. It's perfect for \"how many whole groups?\" questions: full boxes, full teams, full overs."
+  },
+  {
+    "id": "py-numbers-008",
+    "type": "syntax",
+    "topic": "numbers",
+    "level": 1,
+    "hook": "In Python, % has nothing to do with percentages.",
+    "code": "mangoes = 17\nprint(mangoes % 5)",
+    "output": "2",
+    "body": "`%` gives the **remainder**: what's left over after dividing. Pack 17 mangoes into boxes of 5 and you fill 3 boxes, with 2 mangoes left over. So `17 % 5` is 2."
+  },
+  {
+    "id": "py-numbers-009",
+    "type": "predict",
+    "topic": "numbers",
+    "level": 1,
+    "hook": "Ten sweets, three friends. How many are left over?",
+    "code": "jalebis = 10\nfriends = 3\nprint(jalebis % friends)",
+    "options": [
+      "1",
+      "3",
+      "0",
+      "Error"
+    ],
+    "answer": "1",
+    "explanation": "Each friend gets 3, which uses up 9. % gives what's left over: 10 % 3 is 1."
+  },
+  {
+    "id": "py-numbers-010",
+    "type": "truefalse",
+    "topic": "numbers",
+    "level": 1,
+    "hook": "If a number % 2 gives 0, that number is even.",
+    "answer": "True",
+    "explanation": "Even numbers split into pairs with nothing left over. Odd numbers always leave 1, so 7 % 2 is 1.",
+    "proof": "evens = [n % 2 for n in (2, 8, 40)]\nodds = [n % 2 for n in (3, 7, 41)]\nprint(evens == [0, 0, 0] and odds == [1, 1, 1])"
+  },
+  {
+    "id": "py-numbers-011",
+    "type": "quiz",
+    "topic": "numbers",
+    "level": 1,
+    "hook": "You only want full boxes. Which divide do you use?",
+    "options": [
+      "//",
+      "/",
+      "%",
+      "**"
+    ],
+    "answer": "//",
+    "explanation": "// divides and keeps only the whole part. / keeps the decimals, and % gives just the leftovers."
+  },
+  {
+    "id": "py-numbers-012",
+    "type": "predict",
+    "topic": "numbers",
+    "level": 1,
+    "doodle": "star",
+    "hook": "One star multiplies. So what do two stars do?",
+    "note": "two stars!",
+    "code": "print(2 ** 3)",
+    "options": [
+      "8",
+      "6",
+      "23",
+      "Error"
+    ],
+    "answer": "8",
+    "explanation": "** means \"to the power of\". 2 ** 3 is 2 × 2 × 2, which is 8.",
+    "body": "Powers grow fast. `10 ** 3` is a thousand, and `10 ** 6` is a million. Mixing up `*` and `**` is an easy slip, so look twice."
+  },
+  {
+    "id": "py-numbers-013",
+    "type": "syntax",
+    "topic": "numbers",
+    "level": 1,
+    "hook": "Python does maths in the same order you learned at school.",
+    "code": "print(2 + 3 * 4)",
+    "output": "14",
+    "body": "Remember BODMAS? Python follows the same rules: **brackets** first, then powers (`**`), then `*` and `/`, then `+` and `-`. So `3 * 4` happens first, and then 2 is added."
+  },
+  {
+    "id": "py-numbers-014",
+    "type": "predict",
+    "topic": "numbers",
+    "level": 1,
+    "hook": "Brackets around the plus. What does Python print now?",
+    "code": "print((2 + 3) * 4)",
+    "options": [
+      "20",
+      "14",
+      "24",
+      "Error"
+    ],
+    "answer": "20",
+    "explanation": "Brackets always go first, so 2 + 3 makes 5. Then 5 * 4 is 20."
+  },
+  {
+    "id": "py-numbers-015",
+    "type": "quiz",
+    "topic": "numbers",
+    "level": 1,
+    "hook": "In 10 - 2 * 3, what does Python do first?",
+    "options": [
+      "2 * 3",
+      "10 - 2",
+      "Both at the same time",
+      "Whichever comes first, left to right"
+    ],
+    "answer": "2 * 3",
+    "explanation": "* comes before - in the order of operations. So Python does 2 * 3 = 6, then 10 - 6 = 4."
+  },
+  {
+    "id": "py-numbers-016",
+    "type": "truefalse",
+    "topic": "numbers",
+    "level": 1,
+    "hook": "A whole number plus a decimal always gives a decimal.",
+    "answer": "True",
+    "explanation": "Once a float joins the sum, the answer is a float too. 4 + 1.0 gives 5.0, not 5.",
+    "proof": "print(type(4 + 1.0) == float and type(9 - 0.5) == float)"
+  },
+  {
+    "id": "py-numbers-017",
+    "type": "syntax",
+    "topic": "numbers",
+    "level": 1,
+    "doodle": "cricket",
+    "hook": "A shortcut for adding to a variable you already have.",
+    "code": "virat_runs = 50\nvirat_runs += 4\nprint(virat_runs)",
+    "output": "54",
+    "body": "`virat_runs += 4` is short for `virat_runs = virat_runs + 4`. Python adds 4, then stores the result back in the same name. There's `-=` for taking away, too."
+  },
+  {
+    "id": "py-numbers-018",
+    "type": "predict",
+    "topic": "numbers",
+    "level": 1,
+    "doodle": "train",
+    "hook": "Two metro rides later, what's left on the card?",
+    "code": "metro_card = 200\nmetro_card -= 35\nmetro_card -= 35\nprint(metro_card)",
+    "options": [
+      "130",
+      "165",
+      "200",
+      "Error"
+    ],
+    "answer": "130",
+    "explanation": "-= takes away and stores the result. 200 - 35 is 165, then 165 - 35 is 130."
+  },
+  {
+    "id": "py-numbers-019",
+    "type": "truefalse",
+    "topic": "numbers",
+    "level": 1,
+    "hook": "To Python, 1_00_000 and 100000 are different numbers.",
+    "answer": "False",
+    "explanation": "Python ignores underscores between digits. They're only there to help your eyes, so both mean a hundred thousand.",
+    "proof": "print(1_00_000 != 100000)",
+    "body": "Group the digits however you like: `1_000_000`, or Indian style, `10_00_000`. Commas won't work, though. In code, a comma already means something else."
+  },
+  {
+    "id": "py-numbers-020",
+    "type": "predict",
+    "topic": "numbers",
+    "level": 2,
+    "hook": "Writing a thousand the way you would on paper.",
+    "note": "watch that comma",
+    "code": "print(1,000)",
+    "options": [
+      "1000",
+      "1,000",
+      "1 0",
+      "Error"
+    ],
+    "answer": "1 0",
+    "explanation": "The comma splits it into two values: 1 and 000, which is just 0. print() shows both, with a space between.",
+    "body": "In code, write big numbers with underscores instead: `1_000`. Commas belong between separate values."
+  },
+  {
+    "id": "py-numbers-021",
+    "type": "truefalse",
+    "topic": "numbers",
+    "level": 1,
+    "doodle": "rocket",
+    "hook": "Python can work out 2 ** 100 exactly, all 31 digits.",
+    "answer": "True",
+    "explanation": "Python's whole numbers grow as big as they need to. Where a calculator gives up, Python prints every digit: 1267650600228229401496703205376.",
+    "proof": "print(len(str(2 ** 100)) == 31)"
+  },
+  {
+    "id": "py-numbers-022",
+    "type": "predict",
+    "topic": "numbers",
+    "level": 2,
+    "hook": "Add 0.1 and 0.2. Surely Python can't get this wrong?",
+    "code": "print(0.1 + 0.2)",
+    "options": [
+      "0.3",
+      "0.30000000000000004",
+      "0.30",
+      "Error"
+    ],
+    "answer": "0.30000000000000004",
+    "explanation": "Computers store decimals as ones and zeros, and 0.1 can't be stored exactly. The tiny error shows up when you add.",
+    "body": "This isn't a Python bug: almost every programming language does it. When you need a tidy answer, like money, round it off with `round()`."
+  },
+  {
+    "id": "py-numbers-023",
+    "type": "syntax",
+    "topic": "numbers",
+    "level": 1,
+    "hook": "Too many decimals? One command tidies them up.",
+    "code": "petrol = 104.7731\nprint(round(petrol, 2))\nprint(round(petrol))",
+    "output": "104.77\n105",
+    "body": "`round(number, 2)` keeps 2 digits after the decimal point. Leave out the 2 and you get the nearest whole number. Like `print()`, `round()` is a command that comes built into Python."
+  },
+  {
+    "id": "py-numbers-024",
+    "type": "truefalse",
+    "topic": "numbers",
+    "level": 2,
+    "hook": "round(2.5) gives 3, just like at school.",
+    "answer": "False",
+    "explanation": "When a number is exactly half way, Python rounds to the nearest even number. So round(2.5) is 2, but round(3.5) is 4.",
+    "proof": "print(round(2.5) == 3)"
+  },
+  {
+    "id": "py-numbers-025",
+    "type": "syntax",
+    "topic": "numbers",
+    "level": 1,
+    "hook": "Want to know how far, not which way? Try abs().",
+    "code": "shimla_temp = -4\nprint(abs(shimla_temp))",
+    "output": "4",
+    "body": "`abs()` gives a number's distance from zero, called its **absolute value**. A minus number loses its minus sign, and a plus number stays the same. Handy for gaps, like how far apart two scores are."
+  },
+  {
+    "id": "py-numbers-026",
+    "type": "predict",
+    "topic": "numbers",
+    "level": 1,
+    "hook": "Twelve sweets shared among zero kids. What happens?",
+    "code": "laddoos = 12\nkids = 0\nprint(laddoos / kids)",
+    "error": "ZeroDivisionError",
+    "options": [
+      "0",
+      "12",
+      "0.0",
+      "Error"
+    ],
+    "answer": "Error",
+    "explanation": "Dividing by zero has no answer in maths, so Python stops with a ZeroDivisionError.",
+    "body": "`//` and `%` crash the same way. Read the last line of the error: Python names exactly what went wrong."
+  },
+  {
+    "id": "py-numbers-027",
+    "type": "predict",
+    "topic": "numbers",
+    "level": 2,
+    "mood": "arcade",
+    "doodle": "game",
+    "hook": "Boss level: powers, order and leftovers in one go.",
+    "code": "coins = 2 + 3 ** 2 * 2\ncoins -= 5\nprint(coins % 4)",
+    "options": [
+      "3",
+      "1",
+      "15",
+      "3.75"
+    ],
+    "answer": "3",
+    "explanation": "Powers first: 3 ** 2 is 9. Then 9 * 2 is 18, plus 2 makes 20. Take away 5 for 15, and 15 % 4 leaves 3."
+  },
+  {
+    "id": "py-numbers-028",
+    "type": "syntax",
+    "topic": "numbers",
+    "level": 1,
+    "doodle": "chai",
+    "hook": "Your turn: build a tiny bill splitter.",
+    "code": "chai = 3 * 12\nsamosas = 2 * 15\ntotal = chai + samosas\nprint(\"Total:\", total)\nprint(\"Each pays:\", total / 2)",
+    "output": "Total: 66\nEach pays: 33.0",
+    "body": "Make a file called `bill.py`, type this in and run it. Then change the prices, or split between three friends. Try `//` and `%` too: who pays what, and what's left over?",
+    "tags": [
+      "try-it"
+    ]
+  }
+]
