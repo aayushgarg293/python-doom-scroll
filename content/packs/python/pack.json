@@ -73,6 +73,36 @@
         "haldi",
         "peacock"
       ]
+    },
+    {
+      "id": "lists",
+      "title": "Lists",
+      "order": 8,
+      "colors": [
+        "peacock",
+        "gulabi",
+        "haldi"
+      ]
+    },
+    {
+      "id": "forloops",
+      "title": "for loops",
+      "order": 9,
+      "colors": [
+        "cobalt",
+        "sindoor",
+        "mint"
+      ]
+    },
+    {
+      "id": "whileloops",
+      "title": "while loops",
+      "order": 10,
+      "colors": [
+        "neel",
+        "haldi",
+        "gulabi"
+      ]
     }
   ],
   "sprinkleTopics": [
@@ -92,6 +122,15 @@
         "neel",
         "sindoor"
       ]
+    },
+    {
+      "id": "stories",
+      "title": "Computing stories",
+      "colors": [
+        "sindoor",
+        "peacock",
+        "neel"
+      ]
     }
   ],
   "sprinkleEvery": 5,
@@ -103,7 +142,11 @@
     "cards/05-input.json",
     "cards/06-comparisons.json",
     "cards/07-ifelse.json",
+    "cards/08-lists.json",
+    "cards/09-forloops.json",
+    "cards/10-whileloops.json",
     "cards/history.json",
-    "cards/world.json"
+    "cards/world.json",
+    "cards/stories.json"
   ]
 }

@@ -10,12 +10,16 @@ import strings from './cards/04-strings.json';
 import input from './cards/05-input.json';
 import comparisons from './cards/06-comparisons.json';
 import ifelse from './cards/07-ifelse.json';
+import lists from './cards/08-lists.json';
+import forloops from './cards/09-forloops.json';
+import whileloops from './cards/10-whileloops.json';
 import history from './cards/history.json';
+import stories from './cards/stories.json';
 import world from './cards/world.json';
 
 const pythonPack: Pack = {
   manifest: manifest as PackManifest,
-  cards: [...basics, ...variables, ...numbers, ...strings, ...input, ...comparisons, ...ifelse, ...history, ...world] as Card[],
+  cards: [...basics, ...variables, ...numbers, ...strings, ...input, ...comparisons, ...ifelse, ...lists, ...forloops, ...whileloops, ...history, ...world, ...stories] as Card[],
 };
 
 export default pythonPack;
