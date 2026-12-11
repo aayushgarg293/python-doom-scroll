@@ -26,8 +26,10 @@ let started = false;
 function start() {
   if (started) return;
   started = true;
-  // Short effects: never pause the user's music, and stay quiet when the phone is on silent.
-  setAudioModeAsync({ playsInSilentMode: false, interruptionMode: 'mixWithOthers' }).catch(() => undefined);
+  // Short effects that never pause the user's music. They follow the media volume, like
+  // reels do, so they still play with the ringer on vibrate; the mute switch on every card
+  // turns them off.
+  setAudioModeAsync({ playsInSilentMode: true, interruptionMode: 'mixWithOthers' }).catch(() => undefined);
   for (const [name, source] of Object.entries(SOURCES) as [SoundName, number][]) {
     try {
       players.set(name, createAudioPlayer(source));

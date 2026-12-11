@@ -28,12 +28,12 @@ export function Verdict({ cardId, skin, correct, answer, explanation, error, bod
   const [stamp] = useState(() => new Animated.Value(fresh ? 0 : 1));
   useEffect(() => {
     if (!fresh) return;
-    Animated.timing(stamp, { toValue: 1, duration: 380, easing: Easing.out(Easing.back(2.2)), useNativeDriver: true }).start();
+    Animated.timing(stamp, { toValue: 1, duration: 260, easing: Easing.out(Easing.quad), useNativeDriver: true }).start();
   }, [fresh, stamp]);
 
   const swatch = correct ? skin.stampRight : skin.stampWrong;
   let words = pickFor(cardId, correct ? skin.verdicts.right : skin.verdicts.wrong);
-  if (!correct && answer && answer.length <= 12 && skin.name !== 'arcade') words = `${words} it's ${answer}`;
+  if (!correct && answer && answer.length <= 12 && skin.name !== 'arcade') words = `${words}, it's ${answer}`;
   const pixel = skin.name === 'arcade';
 
   return (
@@ -43,8 +43,8 @@ export function Verdict({ cardId, skin, correct, answer, explanation, error, bod
           style={{
             opacity: stamp,
             transform: [
-              { rotate: '-4deg' },
-              { scale: stamp.interpolate({ inputRange: [0, 1], outputRange: [1.7, 1] }) },
+              { rotate: '-2deg' },
+              { scale: stamp.interpolate({ inputRange: [0, 1], outputRange: [0.92, 1] }) },
             ],
           }}
         >
@@ -98,8 +98,8 @@ const styles = StyleSheet.create({
   wrap: { marginTop: 18 },
   wrapCompact: { marginTop: 12 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 8, flexWrap: 'wrap' },
-  stamp: { fontFamily: fonts.hand, fontSize: 26, lineHeight: 40, paddingHorizontal: 14, borderRadius: 10, overflow: 'hidden' },
-  stampCompact: { fontSize: 22, lineHeight: 34 },
+  stamp: { fontFamily: fonts.hand, fontSize: 22, lineHeight: 34, paddingHorizontal: 12, borderRadius: 8, overflow: 'hidden' },
+  stampCompact: { fontSize: 19, lineHeight: 30 },
   stampPixel: { fontFamily: fonts.pixel, fontSize: 15, lineHeight: 22, paddingHorizontal: 12, paddingVertical: 8 },
   combo: { fontFamily: fonts.display, fontSize: 13, letterSpacing: 0.8, paddingHorizontal: 10, paddingVertical: 4, borderRadius: 999, overflow: 'hidden' },
   error: { fontSize: 16, marginTop: 10, opacity: 0.85 },

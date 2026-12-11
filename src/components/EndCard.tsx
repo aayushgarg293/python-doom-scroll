@@ -36,7 +36,7 @@ export function EndCard({ height, insetTop, insetBottom, total, stats, streak, b
         <Doodle name="sparkle" size={48} color={paletteHex('gulabi')} play={active} delay={300} />
         <Doodle name="heart" size={56} color={paletteHex('mint')} play={active} delay={600} />
       </View>
-      <Text style={styles.title}>Khatam! You reached the end, for now.</Text>
+      <Text style={styles.title}>That&apos;s the end, for now.</Text>
       <View style={styles.chips}>
         {chips.map((c, i) => (
           <View key={c.label} style={[styles.chip, { backgroundColor: c.color, transform: [{ rotate: i % 2 ? '1.5deg' : '-1.5deg' }] }]}>

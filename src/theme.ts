@@ -92,9 +92,10 @@ const HOME_LABELS: Skin['labels'] = {
   'try-it': 'TRY IT YOURSELF',
 };
 
+// Plain and quiet on purpose: the answer is the star, not the stamp.
 const HOME_VERDICTS = {
-  right: ['ekdum sahi!', 'nailed it!', 'sahi pakde!', 'boom!'],
-  wrong: ['arre nahi!', 'almost!', 'oops!', 'so close!'],
+  right: ['Correct'],
+  wrong: ['Not quite'],
 };
 
 /** The home look: a bold poster in the card's topic colour. */
@@ -168,7 +169,7 @@ const ARCADE: Skin = {
   },
   moreLabel: 'PRESS START ▶',
   explainLabel: 'PRESS START ▶',
-  verdicts: { right: ['LEVEL UP!', 'PERFECT!', 'COMBO!'], wrong: ['HIT!', 'GAME OVER?', 'MISSED!'] },
+  verdicts: { right: ['LEVEL UP!'], wrong: ['MISSED!'] },
   sounds: { tap: 'blip', right: 'levelup', wrong: 'hit', open: 'coin' },
   statusBar: 'light',
 };
@@ -199,16 +200,16 @@ const ZINE: Skin = {
   doodle: '#1F1A16',
   accent: '#C8372D',
   labels: {
-    fact: 'Pata hai?',
-    syntax: 'Seekho',
-    predict: 'Batao, kya chhapega?',
-    quiz: 'Quiz time',
-    truefalse: 'Sach ya jhooth?',
-    'try-it': 'Ab tum karo',
+    fact: 'Did you know?',
+    syntax: 'Learn',
+    predict: 'What does this print?',
+    quiz: 'Quick quiz',
+    truefalse: 'True or false?',
+    'try-it': 'Try it yourself',
   },
-  moreLabel: 'Aur batao ↓',
-  explainLabel: 'Samjhao ↓',
-  verdicts: { right: ['ekdum sahi!', 'sahi pakde!', 'shabash!'], wrong: ['arre nahi!', 'pakde gaye!', 'oops!'] },
+  moreLabel: 'Tell me more ↓',
+  explainLabel: 'Explain it ↓',
+  verdicts: HOME_VERDICTS,
   sounds: { tap: 'tabla', right: 'manjira', wrong: 'thump', open: 'tabla' },
   statusBar: 'dark',
 };
