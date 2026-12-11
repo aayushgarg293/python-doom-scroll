@@ -1,0 +1,169 @@
+[
+  {
+    "id": "py-history-001",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "snake",
+    "hook": "Python is named after a comedy show, not a snake.",
+    "body": "Its creator, Guido van Rossum, was reading scripts from *Monty Python's Flying Circus*, a 1970s British comedy show. He wanted a name that was short, unique and slightly mysterious. The snake logo came later."
+  },
+  {
+    "id": "py-history-002",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "Python started as a Christmas holiday side project.",
+    "body": "In December 1989, Guido van Rossum began writing Python to keep himself busy over the holidays. The first public version came out in February 1991."
+  },
+  {
+    "id": "py-history-003",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "Python is older than Java and JavaScript.",
+    "body": "Python's first release was in 1991. Java and JavaScript both arrived in 1995. Python just took longer to become famous, and today it's one of the most used languages in the world."
+  },
+  {
+    "id": "py-history-004",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "book",
+    "hook": "Type one secret line and Python shares its philosophy.",
+    "body": "Run `import this` and Python prints *The Zen of Python*: 19 short rules written by Tim Peters. Two favourites: \"Simple is better than complex\" and \"Readability counts.\""
+  },
+  {
+    "id": "py-history-005",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "Python once broke its own code on purpose.",
+    "body": "Python 3 arrived in 2008 and fixed old design mistakes, but most Python 2 code wouldn't run on it. The switch took over ten years; Python 2 was retired in 2020. Even `print` changed: it got its brackets."
+  },
+  {
+    "id": "py-history-006",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "Python's creator had a funny job title for decades.",
+    "body": "Guido van Rossum was known as Python's \"Benevolent Dictator For Life\": he had the final say on every change. He stepped down in 2018, and a five-person steering council now guides Python."
+  },
+  {
+    "id": "py-history-007",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "speech",
+    "hook": "\"Hello, world\" is older than Python itself.",
+    "body": "Printing \"hello, world\" as a first program was made famous by a 1978 book about the C language, by Brian Kernighan and Dennis Ritchie. Programmers in almost every language still start this way."
+  },
+  {
+    "id": "py-history-008",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "speech",
+    "hook": "Python's first public release was posted on a message board.",
+    "body": "In February 1991, Guido van Rossum shared version 0.9.0 on Usenet, an early internet discussion board. Anyone could download it. Version 1.0 followed in January 1994."
+  },
+  {
+    "id": "py-history-009",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "book",
+    "hook": "Python grew out of a language almost nobody remembers.",
+    "body": "Before Python, Guido helped build a teaching language called **ABC** at a research institute in Amsterdam. ABC never caught on, but Python borrowed its best ideas, like using indentation to group lines."
+  },
+  {
+    "id": "py-history-010",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "samosa",
+    "hook": "Python's examples talk about spam and eggs.",
+    "body": "Many coding tutorials use made-up names like *foo* and *bar*. Python's own tutorial uses *spam* and *eggs* instead, a nod to a famous Monty Python sketch where a café serves spam with everything."
+  },
+  {
+    "id": "py-history-011",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "question",
+    "hook": "The Zen of Python has a missing twentieth rule.",
+    "body": "In 1999, programmer Tim Peters wrote down the guiding ideas behind Python. He said there were 20 of them, but wrote only 19, leaving the last one for Guido to fill in. It's still blank."
+  },
+  {
+    "id": "py-history-012",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "star",
+    "hook": "Python's way of sorting was so good that Java borrowed it.",
+    "body": "In 2002, Tim Peters designed **Timsort** for Python. It's quick on real-life data, which is often partly in order already. Java and Android later adopted it too."
+  },
+  {
+    "id": "py-history-013",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "Every big change to Python starts as a written proposal.",
+    "body": "Ideas for Python are written up as a **PEP**, a Python Enhancement Proposal, and discussed in public. PEP 8 is the style guide: it's why Python names look like `chai_count`."
+  },
+  {
+    "id": "py-history-014",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "heart",
+    "hook": "Python is now steered by an elected group of five.",
+    "body": "In 2018, Guido stepped down as Python's final decision-maker. Since 2019, the Python community elects a five-person **Steering Council** to make the big calls together."
+  },
+  {
+    "id": "py-history-015",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "rocket",
+    "hook": "Python's creator came out of retirement to join Microsoft.",
+    "body": "Guido worked at Google and then Dropbox. He retired in 2019, got bored within a year, and joined Microsoft in 2020 to help make Python faster."
+  },
+  {
+    "id": "py-history-016",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "sparkle",
+    "hook": "One silly import line opens a comic in your browser.",
+    "body": "Type `import antigravity` and run it. Python opens a famous xkcd web comic in which a stick figure learns Python and flies away. Python's makers love a hidden joke."
+  },
+  {
+    "id": "py-history-017",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "speech",
+    "hook": "Ask Python for curly brackets and it answers: not a chance.",
+    "body": "Many languages group lines with `{ }`. Python uses indentation instead. Run `from __future__ import braces` and Python replies with an error that says *not a chance*. It's a joke built into the language."
+  },
+  {
+    "id": "py-history-018",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "book",
+    "hook": "Python 2 was officially retired on New Year's Day 2020.",
+    "body": "Python 3 came out in 2008, but moving old code took years. Python's team kept fixing Python 2 until 1 January 2020, then stopped for good. Everything you learn here is Python 3."
+  },
+  {
+    "id": "py-history-019",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "Python comes with \"batteries included\".",
+    "body": "That's the Python motto for its huge built-in toolbox, called the **standard library**. Maths, dates, random numbers, files, even web pages: lots of it works straight away, with nothing extra to download."
+  }
+]

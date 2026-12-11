@@ -1,0 +1,393 @@
+[
+  {
+    "id": "py-whileloops-001",
+    "type": "syntax",
+    "topic": "whileloops",
+    "level": 1,
+    "doodle": "arrow",
+    "hook": "Meet while: the loop that keeps going while something's true.",
+    "code": "count = 1\nwhile count <= 3:\n    print(count)\n    count += 1",
+    "output": "1\n2\n3",
+    "body": "`while` works like an `if` that repeats. It checks the **condition** (the True-or-False question, here *is count 3 or less?*). True: run the indented lines, then go back up and check again. False: the loop is over. Each trip through the indented lines is called a **round**."
+  },
+  {
+    "id": "py-whileloops-002",
+    "type": "predict",
+    "topic": "whileloops",
+    "level": 1,
+    "doodle": "rocket",
+    "hook": "Countdown to launch. What shows up before Go!?",
+    "code": "count = 3\nwhile count > 0:\n    print(count)\n    count -= 1\nprint(\"Go!\")",
+    "options": [
+      "3\n2\n1\nGo!",
+      "3\n2\n1\n0\nGo!",
+      "Go!",
+      "3\nGo!"
+    ],
+    "answer": "3\n2\n1\nGo!",
+    "explanation": "count goes 3, 2, 1. After 1 it becomes 0, and 0 > 0 is False, so the loop ends and Go! prints."
+  },
+  {
+    "id": "py-whileloops-003",
+    "type": "truefalse",
+    "topic": "whileloops",
+    "level": 1,
+    "hook": "A while loop checks its condition only once, at the start.",
+    "answer": "False",
+    "explanation": "It checks before every single round. That's how it notices the moment the condition turns False, and stops.",
+    "proof": "checks = []\ndef ok(n):\n    checks.append(n)\n    return n < 3\nn = 0\nwhile ok(n):\n    n += 1\nprint(len(checks) == 1)"
+  },
+  {
+    "id": "py-whileloops-004",
+    "type": "quiz",
+    "topic": "whileloops",
+    "level": 1,
+    "doodle": "question",
+    "hook": "So when does a while loop finally stop?",
+    "options": [
+      "When its condition becomes False",
+      "After exactly 10 rounds",
+      "When Python reaches the last line",
+      "When its condition becomes True"
+    ],
+    "answer": "When its condition becomes False",
+    "explanation": "while keeps going as long as the condition is True. The first check that gives False ends the loop."
+  },
+  {
+    "id": "py-whileloops-005",
+    "type": "syntax",
+    "topic": "whileloops",
+    "level": 1,
+    "doodle": "chai",
+    "hook": "One small line stops this loop from running forever.",
+    "note": "this line is the brake",
+    "code": "cups = 0\nwhile cups < 3:\n    print(\"Pour chai\")\n    cups += 1",
+    "output": "Pour chai\nPour chai\nPour chai",
+    "body": "`cups += 1` moves cups closer to 3 each round. Without it, cups stays 0, `cups < 3` stays True, and the loop never ends. That's an **endless loop** (also called an infinite loop). Every while loop needs something inside that changes its condition."
+  },
+  {
+    "id": "py-whileloops-006",
+    "type": "quiz",
+    "topic": "whileloops",
+    "level": 1,
+    "hook": "Only one of these loops never stops. Which one?",
+    "options": [
+      "cups = 0\nwhile cups < 3:\n    cups += 1",
+      "cups = 0\nwhile cups < 3:\n    print(cups)",
+      "cups = 5\nwhile cups < 3:\n    print(cups)",
+      "cups = 0\nwhile cups < 3:\n    cups += 2"
+    ],
+    "answer": "cups = 0\nwhile cups < 3:\n    print(cups)",
+    "explanation": "Nothing in that loop changes cups, so cups < 3 stays True forever: an endless loop. The others change cups, or never start."
+  },
+  {
+    "id": "py-whileloops-007",
+    "type": "truefalse",
+    "topic": "whileloops",
+    "level": 1,
+    "hook": "Stuck in an endless loop? Ctrl+C stops your program.",
+    "answer": "True",
+    "explanation": "Pressing Ctrl+C in the terminal interrupts the running program, and Python stops with a KeyboardInterrupt message. Then fix the loop and run it again."
+  },
+  {
+    "id": "py-whileloops-008",
+    "type": "predict",
+    "topic": "whileloops",
+    "level": 1,
+    "doodle": "cricket",
+    "hook": "The loop says 3. How many overs really print?",
+    "note": "< isn't <=",
+    "code": "over = 1\nwhile over < 3:\n    print(\"Over\", over)\n    over += 1",
+    "options": [
+      "Over 1\nOver 2",
+      "Over 1\nOver 2\nOver 3",
+      "Over 0\nOver 1\nOver 2",
+      "Over 1"
+    ],
+    "answer": "Over 1\nOver 2",
+    "explanation": "When over reaches 3, 3 < 3 is False, so the loop stops before printing it. Use <= 3 to include Over 3."
+  },
+  {
+    "id": "py-whileloops-009",
+    "type": "bug",
+    "topic": "whileloops",
+    "level": 1,
+    "hook": "The train has 4 stations. Station 4 never shows up.",
+    "code": "stop = 1\nwhile stop < 4:\n    print(\"Station\", stop)\n    stop += 1",
+    "fix": "stop = 1\nwhile stop <= 4:\n    print(\"Station\", stop)\n    stop += 1",
+    "output": "Station 1\nStation 2\nStation 3",
+    "explanation": "Once stop reaches 4, stop < 4 is False, so the last station gets skipped. stop <= 4 lets 4 in too."
+  },
+  {
+    "id": "py-whileloops-010",
+    "type": "predict",
+    "topic": "whileloops",
+    "level": 1,
+    "hook": "The tank is empty. Does the car drive at all?",
+    "code": "fuel = 0\nwhile fuel > 0:\n    print(\"Driving\")\n    fuel -= 1\nprint(\"Out of petrol\")",
+    "options": [
+      "Driving\nOut of petrol",
+      "Out of petrol",
+      "Driving",
+      "Error"
+    ],
+    "answer": "Out of petrol",
+    "explanation": "0 > 0 is False at the very first check, so the loop body never runs. Python jumps straight to the line after the loop."
+  },
+  {
+    "id": "py-whileloops-011",
+    "type": "truefalse",
+    "topic": "whileloops",
+    "level": 1,
+    "hook": "A while loop always runs its body at least once.",
+    "answer": "False",
+    "explanation": "If the condition is False at the first check, the body is skipped completely. Zero rounds is allowed.",
+    "proof": "rounds = 0\nwhile 5 < 3:\n    rounds += 1\nprint(rounds >= 1)"
+  },
+  {
+    "id": "py-whileloops-012",
+    "type": "bug",
+    "topic": "whileloops",
+    "level": 1,
+    "hook": "This countdown should show 3, 2, 1. It shows nothing.",
+    "code": "count = 3\nwhile count < 0:\n    print(count)\n    count -= 1",
+    "fix": "count = 3\nwhile count > 0:\n    print(count)\n    count -= 1",
+    "output": "",
+    "explanation": "count starts at 3, and 3 < 0 is False, so the loop never starts. count > 0 stays True until count hits 0."
+  },
+  {
+    "id": "py-whileloops-013",
+    "type": "quiz",
+    "topic": "whileloops",
+    "level": 1,
+    "doodle": "question",
+    "hook": "Pick the job where a while loop beats a for loop.",
+    "options": [
+      "Print every name in a list",
+      "Count from 1 to 10",
+      "Keep asking until the password is right",
+      "Add up five prices"
+    ],
+    "answer": "Keep asking until the password is right",
+    "explanation": "Nobody knows how many tries it will take. while repeats until something happens; for suits a count you already know.",
+    "body": "Rule of thumb: **for** when you know the rounds in advance (a list, a `range()`). **while** when you don't, and need to keep going *until* something happens: a right answer, a target reached, someone typing quit."
+  },
+  {
+    "id": "py-whileloops-014",
+    "type": "truefalse",
+    "topic": "whileloops",
+    "level": 1,
+    "hook": "Any count a for loop with range() does, while can too.",
+    "answer": "True",
+    "explanation": "Start a counter, check it in the condition, add 1 each round. A for loop with range() just does those steps for you.",
+    "proof": "a = []\nfor n in range(5):\n    a.append(n)\nb = []\nn = 0\nwhile n < 5:\n    b.append(n)\n    n += 1\nprint(a == b)"
+  },
+  {
+    "id": "py-whileloops-015",
+    "type": "syntax",
+    "topic": "whileloops",
+    "level": 1,
+    "doodle": "star",
+    "hook": "How many weeks to save 500? Let the loop find out.",
+    "code": "savings = 0\nweeks = 0\nwhile savings < 500:\n    savings += 200\n    weeks += 1\nprint(weeks, \"weeks\")",
+    "output": "3 weeks",
+    "body": "You don't know the number of rounds in advance, so `while` fits. Each round adds 200 and counts a week: 200, 400, 600. At 600, `savings < 500` turns False and the loop hands you the answer."
+  },
+  {
+    "id": "py-whileloops-016",
+    "type": "predict",
+    "topic": "whileloops",
+    "level": 1,
+    "doodle": "sparkle",
+    "hook": "One grain of rice, doubled each day. When does it pass 10?",
+    "code": "grains = 1\nday = 1\nwhile grains <= 10:\n    grains = grains * 2\n    day += 1\nprint(day, grains)",
+    "options": [
+      "5 16",
+      "4 8",
+      "4 16",
+      "5 10"
+    ],
+    "answer": "5 16",
+    "explanation": "grains goes 1, 2, 4, 8, 16 while day counts up to 5. Only 16 is past 10, so the loop stops there.",
+    "body": "This is the old chessboard legend: one grain on the first square, doubled on each of the 64 squares. A `while` loop like this one shows how fast doubling gets out of hand."
+  },
+  {
+    "id": "py-whileloops-017",
+    "type": "predict",
+    "topic": "whileloops",
+    "level": 2,
+    "hook": "Jumping by 2 towards 5. Where does it land?",
+    "note": "it checks only between jumps",
+    "code": "steps = 0\nwhile steps < 5:\n    steps += 2\nprint(steps)",
+    "options": [
+      "4",
+      "5",
+      "6",
+      "Error"
+    ],
+    "answer": "6",
+    "explanation": "steps goes 2, 4, 6. At 4, 4 < 5 is still True, so it jumps once more. The check happens only before each round."
+  },
+  {
+    "id": "py-whileloops-018",
+    "type": "syntax",
+    "topic": "whileloops",
+    "level": 1,
+    "doodle": "samosa",
+    "hook": "Keep taking orders until someone types quit.",
+    "code": "order = input()\nwhile order != \"quit\":\n    print(\"Added\", order)\n    order = input()\nprint(\"Bill coming!\")",
+    "stdin": "chai\nsamosa\nquit",
+    "output": "Added chai\nAdded samosa\nBill coming!",
+    "body": "The loop doesn't know how many orders are coming; it just checks the latest one. `input()` appears twice: once before the loop, so the first check has something to look at, and once at the end of each round, to read the next order."
+  },
+  {
+    "id": "py-whileloops-019",
+    "type": "predict",
+    "topic": "whileloops",
+    "level": 1,
+    "doodle": "cricket",
+    "hook": "Type runs ball by ball, then 0 to stop. Total?",
+    "code": "total = 0\nruns = int(input())\nwhile runs != 0:\n    total += runs\n    runs = int(input())\nprint(total)",
+    "stdin": "4\n6\n1\n0",
+    "options": [
+      "11",
+      "10",
+      "4",
+      "0"
+    ],
+    "answer": "11",
+    "explanation": "4, 6 and 1 get added up: 11. Typing 0 makes runs != 0 False, so the loop stops without adding it."
+  },
+  {
+    "id": "py-whileloops-020",
+    "type": "bug",
+    "topic": "whileloops",
+    "level": 1,
+    "hook": "Should list each order until you type quit. Nothing prints.",
+    "code": "order = input()\nwhile order == \"quit\":\n    print(\"Added\", order)\n    order = input()",
+    "fix": "order = input()\nwhile order != \"quit\":\n    print(\"Added\", order)\n    order = input()",
+    "stdin": "chai\nquit",
+    "output": "",
+    "explanation": "== runs the loop only when you DID type quit. You typed chai, so it never starts. != means keep going while it isn't quit."
+  },
+  {
+    "id": "py-whileloops-021",
+    "type": "syntax",
+    "topic": "whileloops",
+    "level": 1,
+    "doodle": "train",
+    "hook": "while True runs forever... unless you break out.",
+    "code": "while True:\n    city = input()\n    if city == \"quit\":\n        break\n    print(\"Visiting\", city)\nprint(\"Trip over!\")",
+    "stdin": "Goa\nPune\nquit",
+    "output": "Visiting Goa\nVisiting Pune\nTrip over!",
+    "body": "`while True:` has a condition that is always True, so on its own it would never stop. `break` is the exit door: it leaves the loop **right now**, skipping the rest of the round. Python carries on with the line after the loop."
+  },
+  {
+    "id": "py-whileloops-022",
+    "type": "predict",
+    "topic": "whileloops",
+    "level": 1,
+    "hook": "The loop allows 5 rounds. How many numbers print?",
+    "code": "count = 1\nwhile count <= 5:\n    if count == 3:\n        break\n    print(count)\n    count += 1",
+    "options": [
+      "1\n2",
+      "1\n2\n3",
+      "1\n2\n4\n5",
+      "1\n2\n3\n4\n5"
+    ],
+    "answer": "1\n2",
+    "explanation": "When count is 3, break runs before the print, so 3 never shows. The loop ends right there, even though 5 rounds were allowed."
+  },
+  {
+    "id": "py-whileloops-023",
+    "type": "truefalse",
+    "topic": "whileloops",
+    "level": 1,
+    "hook": "break skips only the current round, then the loop carries on.",
+    "answer": "False",
+    "explanation": "break leaves the whole loop at once. Skipping just one round is a different word's job: continue, coming up next.",
+    "proof": "rounds = 0\nwhile rounds < 5:\n    rounds += 1\n    break\nprint(rounds > 1)"
+  },
+  {
+    "id": "py-whileloops-024",
+    "type": "bug",
+    "topic": "whileloops",
+    "level": 2,
+    "hook": "Should find seat 7 and cheer. Quits silently on round one.",
+    "code": "seat = 4\nwhile seat < 10:\n    if seat == 7:\n        print(\"Found seat 7!\")\n    break\n    seat += 1",
+    "fix": "seat = 4\nwhile seat < 10:\n    if seat == 7:\n        print(\"Found seat 7!\")\n        break\n    seat += 1",
+    "output": "",
+    "explanation": "break isn't indented under the if, so it runs in the very first round and ends the loop. Indent it so it only runs once seat 7 is found."
+  },
+  {
+    "id": "py-whileloops-025",
+    "type": "syntax",
+    "topic": "whileloops",
+    "level": 1,
+    "hook": "This lift skips floor 3 without stopping. Meet continue.",
+    "code": "floor = 0\nwhile floor < 5:\n    floor += 1\n    if floor == 3:\n        continue\n    print(\"Floor\", floor)",
+    "output": "Floor 1\nFloor 2\nFloor 4\nFloor 5",
+    "body": "`continue` jumps straight back to the condition check, skipping whatever is left of this round. The loop itself keeps going. Notice `floor += 1` comes *before* `continue`. Put it after, and floor would get stuck at 3: an endless loop."
+  },
+  {
+    "id": "py-whileloops-026",
+    "type": "predict",
+    "topic": "whileloops",
+    "level": 1,
+    "hook": "continue works in for loops too. Does Wide! ever print?",
+    "note": "rest of the round: skipped",
+    "code": "for ball in range(1, 5):\n    if ball == 2:\n        continue\n        print(\"Wide!\")\n    print(\"Ball\", ball)",
+    "options": [
+      "Ball 1\nBall 3\nBall 4",
+      "Ball 1\nWide!\nBall 3\nBall 4",
+      "Ball 1\nBall 2\nBall 3\nBall 4",
+      "Ball 1"
+    ],
+    "answer": "Ball 1\nBall 3\nBall 4",
+    "explanation": "At ball 2, continue jumps to the next round straight away. print(\"Wide!\") sits after it, so it can never run."
+  },
+  {
+    "id": "py-whileloops-027",
+    "type": "bug",
+    "topic": "whileloops",
+    "level": 1,
+    "hook": "Shop shuts at token 3. Why are 4 and 5 served?",
+    "code": "token = 0\nwhile token < 5:\n    token += 1\n    if token == 3:\n        continue\n    print(\"Token\", token)",
+    "fix": "token = 0\nwhile token < 5:\n    token += 1\n    if token == 3:\n        break\n    print(\"Token\", token)",
+    "output": "Token 1\nToken 2\nToken 4\nToken 5",
+    "explanation": "continue only skips token 3's round, then the loop carries on. break leaves the loop for good, so nothing after token 2 gets served."
+  },
+  {
+    "id": "py-whileloops-028",
+    "type": "predict",
+    "topic": "whileloops",
+    "level": 2,
+    "mood": "arcade",
+    "doodle": "game",
+    "hook": "Boss level: climb 4, slip 1. Where does the snail stop?",
+    "code": "height = 0\nwhile True:\n    height += 4\n    if height > 10:\n        break\n    height -= 1\nprint(height)",
+    "options": [
+      "13",
+      "12",
+      "10",
+      "9"
+    ],
+    "answer": "13",
+    "explanation": "Round by round: up to 4, slip to 3; up to 7, slip to 6; up to 10, slip to 9 (10 > 10 is False). Then 13 breaks out before it can slip."
+  },
+  {
+    "id": "py-whileloops-029",
+    "type": "syntax",
+    "topic": "whileloops",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "Your first real game: guess the secret number.",
+    "code": "secret = 7\nguess = int(input(\"Guess? \"))\nwhile guess != secret:\n    print(\"Nope, try again\")\n    guess = int(input(\"Guess? \"))\nprint(\"You got it!\")",
+    "stdin": "3\n9\n7",
+    "output": "Guess? 3\nNope, try again\nGuess? 9\nNope, try again\nGuess? 7\nYou got it!",
+    "body": "Save this as `guess.py`, run it, and keep guessing until you hit 7. Then level it up: add an `if` inside the loop that prints *Too high* or *Too low*, or count your tries with a variable and print it at the end.",
+    "tags": [
+      "try-it"
+    ]
+  }
+]

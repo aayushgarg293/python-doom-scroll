@@ -1,0 +1,126 @@
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
+
+import { tokenizeLine } from '../engine/highlight';
+import { typedLines } from '../engine/typed';
+import { fonts, ink, type Skin } from '../theme';
+
+interface Props {
+  code: string;
+  skin: Skin;
+  language?: string;
+  /** Typed-in text for code that calls input(). */
+  stdin?: string;
+  compact?: boolean;
+}
+
+export function CodeBlock({ code, skin, language, stdin, compact }: Props) {
+  const lines = code.split('\n');
+  const c = skin.code;
+  return (
+    <View style={c.paper ? styles.paperWrap : null}>
+      {c.paper ? <View style={styles.tape} /> : null}
+      <View
+        style={[
+          styles.box,
+          { backgroundColor: c.bg },
+          c.border ? { borderWidth: 2, borderColor: c.border, borderRadius: 4, boxShadow: `0 0 16px ${c.border}55` } : null,
+          c.paper ? styles.paper : null,
+          compact && styles.boxCompact,
+        ]}
+      >
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.scroll}>
+          <View>
+            {lines.map((line, i) => (
+              <Text key={i} style={[styles.code, { color: c.text }, compact && styles.codeCompact]}>
+                {tokenizeLine(line, language).map((t, j) => (
+                  <Text key={j} style={{ color: c.colors[t.kind], fontStyle: t.kind === 'comment' ? 'italic' : 'normal' }}>
+                    {t.text}
+                  </Text>
+                ))}
+                {line === '' ? ' ' : null}
+              </Text>
+            ))}
+          </View>
+        </ScrollView>
+        {stdin !== undefined ? (
+          <Text style={[styles.stdin, { color: c.colors.comment }]}>
+            You type:{' '}
+            {typedLines(stdin).map((line, i) => (
+              <Text key={i}>
+                {i > 0 ? ', then ' : null}
+                <Text style={{ color: c.colors.number }}>{line}</Text>
+              </Text>
+            ))}
+          </Text>
+        ) : null}
+      </View>
+    </View>
+  );
+}
+
+interface OutputProps {
+  output?: string;
+  error?: string;
+  skin: Skin;
+  compact?: boolean;
+  /** Defaults to OUTPUT. */
+  label?: string;
+}
+
+/** What a card's code prints (or how it crashes), as a sticker under the code. */
+export function OutputBlock({ output, error, skin, compact, label = 'OUTPUT' }: OutputProps) {
+  const arcade = skin.name === 'arcade';
+  return (
+    <View
+      style={[
+        styles.output,
+        arcade
+          ? { backgroundColor: '#07070C', borderColor: '#39FF88', boxShadow: '0 0 12px rgba(57,255,136,0.4)' }
+          : { backgroundColor: '#FFF4E4', borderColor: ink, boxShadow: `4px 4px 0px ${ink}` },
+        compact && styles.outputCompact,
+      ]}
+    >
+      <Text style={[styles.outputLabel, { color: arcade ? '#39FF88' : 'rgba(28,20,16,0.6)' }]}>{label}</Text>
+      {output ? <Text style={[styles.outputText, { color: arcade ? '#C9FFE0' : ink }]}>{output}</Text> : null}
+      {output === '' && !error ? (
+        <Text style={[styles.outputText, styles.nothing, { color: arcade ? '#C9FFE0' : ink }]}>prints nothing</Text>
+      ) : null}
+      {error ? <Text style={[styles.outputText, { color: arcade ? '#FF3EA5' : '#B0281F' }]}>crashes: {error}</Text> : null}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  paperWrap: { paddingTop: 10 },
+  tape: {
+    position: 'absolute',
+    top: 0,
+    left: '38%',
+    width: 84,
+    height: 22,
+    backgroundColor: 'rgba(226,161,43,0.55)',
+    transform: [{ rotate: '-4deg' }],
+    zIndex: 2,
+  },
+  box: { borderRadius: 16, paddingVertical: 14 },
+  paper: { borderRadius: 4, transform: [{ rotate: '-0.8deg' }], boxShadow: '0 8px 16px rgba(60,40,10,0.16)' },
+  boxCompact: { paddingVertical: 10 },
+  scroll: { paddingHorizontal: 16 },
+  code: { fontFamily: fonts.mono, fontSize: 17, lineHeight: 27 },
+  codeCompact: { fontSize: 15, lineHeight: 23 },
+  stdin: { fontFamily: fonts.mono, fontSize: 14, marginTop: 10, paddingHorizontal: 16 },
+  output: {
+    alignSelf: 'flex-start',
+    minWidth: 120,
+    marginTop: 14,
+    borderWidth: 3,
+    borderRadius: 14,
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+    transform: [{ rotate: '-1.5deg' }],
+  },
+  outputCompact: { marginTop: 10, paddingVertical: 6 },
+  outputLabel: { fontFamily: fonts.display, fontSize: 11, letterSpacing: 1.2, marginBottom: 2 },
+  outputText: { fontFamily: fonts.monoBold, fontSize: 18, lineHeight: 26 },
+  nothing: { fontFamily: fonts.hand, opacity: 0.75 },
+});

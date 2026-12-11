@@ -15,7 +15,7 @@ Owner: Aayush (aayushgarg293). He is also the first user: he's learning Python f
 
 ## Tech decisions (already made)
 
-- **React Native + Expo (TypeScript).** One codebase for Android + iOS. Aayush is strong in JS/TS (Node, Next.js). Test on his phone via Expo Go during development.
+- **React Native + Expo (TypeScript).** One codebase for Android + iOS. Aayush is strong in JS/TS (Node, Next.js). Test on his phone via Expo Go, or the preview APK that CI publishes (same setup as Large Print Word Search).
 - **Android first** for the public launch (Play Store); iOS later.
 - **Offline-first.** Content ships as JSON inside the app. No backend in v0/v1.
 - **Progress stored on device** (AsyncStorage or expo-sqlite). Supabase sync can come later; don't build accounts now.
@@ -29,35 +29,57 @@ v0 (build these first):
 - `syntax`: one concept in ~10 seconds, with a 1–5 line example
 - `predict`: "What does this print?" Show code, user picks from options, reveal + explanation
 - `quiz`: multiple choice on a concept
+- `truefalse` (added after v0): a statement on a paper chit; drag it left for False, right for True (or tap the buttons)
+- `bug` (added in wave 1): spot the bug. Numbered code lines; tap the broken one, then see the fixed line
 
 v1:
-- `bug`: spot-the-bug, tap the broken line
 - `run`: editable snippet, run it with Pyodide, see output
 - `series`: multi-part story cards ("Part 2/5: how Python runs your code")
 
-## Card schema (draft — refine as needed, keep it pack-agnostic)
+## Card schema (v0, implemented; keep it pack-agnostic)
+
+Types live in `src/engine/types.ts`; `scripts/verify_cards.py` enforces them.
 
 ```json
 {
-  "id": "py-variables-003",
-  "pack": "python",
+  "id": "py-variables-002",
   "type": "predict",
   "topic": "variables",
   "level": 1,
   "hook": "One variable, two values. Which one wins?",
-  "body": "Short explanation shown after expanding / answering. Markdown allowed.",
   "code": "chai_count = 2\nchai_count = 3\nprint(chai_count)",
   "options": ["2", "3", "5", "Error"],
-  "answer": 1,
-  "verifiedOutput": "3",
+  "answer": "3",
   "explanation": "A variable holds only its latest value. The second line replaced 2 with 3.",
-  "tags": ["beginner", "assignment"],
-  "seriesId": null,
-  "seriesPart": null
+  "body": "Optional deeper text behind \"Tell me more\". Light markdown: `code`, **bold**, *italic*."
 }
 ```
 
+- `answer` is the correct option **written out as text**, not an index. For `predict` it must equal what Python really prints.
+- `output` (syntax cards): what the code prints, shown under the code. Verified.
+- `error`: the code is meant to crash with this exception (e.g. `"NameError"`). A predict card's answer is then `"Error"`. Verified.
+- `stdin`: pretend typing fed to `input()` calls, also shown on the card ("You type: 5, then 5"; spaces at the ends show as ␣). When `input("Prompt? ")` shows a prompt, the checker echoes the typed text after it, as a terminal does, so `output` reads `"Prompt? 5\n…"`.
+- `tags`: currently only `"try-it"` (a "now try this in a real file" nudge).
+- `truefalse` cards: `hook` is the statement, `answer` is `"True"` or `"False"`, no `options`. Optional `proof`: hidden code the checker runs, which must print the answer (`print(...)` → `True`/`False`). Add one whenever the claim can be shown in code.
+- Look fields (any card): `mood` (`"arcade"` or `"zine"`, see Design), `note` (a handwritten margin scribble, ≤ 6 words, e.g. "look at the P!"), `doodle` (a name from `src/doodles/doodles.json`; defaults by card type).
+- No `pack` field: a card's pack is its folder. Each pack has `content/packs/<id>/pack.json` (name, topic path in order, sprinkle topics like history, `sprinkleEvery`, `cardFiles`) and an `index.ts` that imports every card file. Every topic lists its `colors` (names from `src/palette.json`) and may set a `mood` for all its cards.
+- `bug` cards: `fix` is `code` with exactly one line changed; that line is the answer (the app works it out, so no `options`/`answer`). The card shows the symptom: `error` (it crashes) or `output` (what it wrongly prints, `""` for nothing). The checker runs both versions: the broken one must fail that way, the fix must run and behave differently.
+- Required per type: fact → hook, body; syntax → hook, code, body (+ output if it prints); predict → code, options, answer, explanation; quiz → options, answer, explanation; truefalse → answer, explanation; bug → code, fix, explanation (+ error or output).
+
 Fields that don't apply to a type are simply omitted. Give each card a stable `id`, since progress is keyed on it.
+
+## Design (chosen: "D", home look + moods)
+
+Decided with Aayush on a mockup canvas (four directions compared; D won). Keep to it.
+
+- **Home look:** each card is a bold full-colour poster in its **topic's colours** (cards in a topic take turns, never the same colour twice in a row). Big Bricolage Grotesque hooks, dark code blocks, tilted sticker-style answer buttons with hard shadows, handwritten (Kalam) verdict stamps and margin notes, light print grain.
+- **Code font:** JetBrains Mono with its ligatures removed (`assets/fonts/`, made by `scripts/make_code_font.py`), so `>=` and `!=` never turn into ≥ and ≠ that a beginner can't type.
+- **Palette** (`src/palette.json`): haldi, sindoor, peacock, neel, gulabi, cobalt, mint, ink. Topic colours: Meet Python = mint/neel/sindoor, Variables = haldi/gulabi/peacock; pick 3 for each new topic.
+- **Moods** change the costume, never the bones (same header, label, hook, buttons): `arcade` (neon CRT, pixel-font labels only, chiptune sounds) for games/"level up" content; `zine` (paper, tape, Rozha One hooks, tabla/manjira sounds) for history and stories. Aim for roughly 1 card in 8 wearing a mood.
+- **Doodles** are drawn in code (`src/doodles/doodles.json`, measured by `scripts/measure_doodles.js`) and draw themselves when a card comes on screen. AI-made illustrations only for a few hero images (chapter covers, app icon), in a matching style.
+- **Sounds** are synthesised by `scripts/make_sounds.py` (pop/bell/thump at home; blip/levelup/hit in arcade; tabla/manjira in zine), with a mute switch on every card.
+- **No Hindi/Hinglish phrases in the UI for now** (Aayush's call: he'll decide later, while using the app, where a light touch fits). Verdicts are plain and quiet ("Correct", "Not quite, it's 3"). Indian-flavoured names in code examples (`chai_count`, `samosa_price`) stay, per the writing style.
+- **Nothing on a card moves while you read it.** Revealing an answer or "tell me more" only adds below; the question and options keep their place.
 
 ## Beginner topic path (Python pack)
 
@@ -81,11 +103,13 @@ Fields that don't apply to a type are simply omitted. Give each card a stable `i
 
 History & fun-fact cards are sprinkled throughout and aren't tied to the path.
 
+After topic 17, later stages continue in the same feed (outline in `content/packs/python/PLAN.md`): thinking like a programmer (OOP, comprehensions, recursion, algorithm basics), good habits (style, debugging, testing), how Python works inside (names vs objects, memory, bytecode), and famous libraries (NumPy, pandas, Matplotlib). Deep data structures and algorithms get their own pack.
+
 ## Writing style for cards
 
 - Hook: ≤ 12 words, curiosity-driven, no jargon.
 - Body: ≤ ~60 words. Short sentences.
-- Code: 1–5 lines, everyday names with a light Indian flavour (`chai_count`, `virat_runs`, `train_seats`, `samosa_price`), never `foo`/`x` unless the card is about naming.
+- Code: 1–7 lines (aim for 5), everyday names with a light Indian flavour (`chai_count`, `virat_runs`, `train_seats`, `samosa_price`), never `foo`/`x` unless the card is about naming.
 - Friendly, a little playful, never condescending.
 - Every `predict`/`quiz` card has a one-line explanation of *why*.
 
@@ -96,9 +120,8 @@ History & fun-fact cards are sprinkled throughout and aren't tied to the path.
 
 ## Content pipeline
 
-- Cards live in `content/packs/python/*.json` (split by topic).
-- Write a script (`scripts/verify_cards.py`) that runs every card's `code` with real Python, compares stdout to `verifiedOutput`, and checks that `answer` points to the matching option for `predict` cards. CI/precommit should fail on any mismatch.
-- Also check: unique ids, required fields per type, no duplicate hooks.
+- Cards live in `content/packs/python/cards/*.json` (split by topic), listed in `pack.json` and imported in the pack's `index.ts`.
+- `scripts/verify_cards.py` (`npm run cards`) runs every card's `code` with real Python and checks printed output against `answer`/`output`, crashes against `error`, plus unique ids, required/unknown fields, duplicate hooks and the writing limits. `--show` prints what each card's code prints. CI fails on any error.
 - Generate content in batches by topic. Quality over quantity: grow to ~200 → ~1,000 → 5,000 only after the formats feel good in daily use.
 
 ## Roadmap
@@ -112,7 +135,7 @@ History & fun-fact cards are sprinkled throughout and aren't tied to the path.
 - Dark theme, big readable monospace code blocks, works one-handed
 
 **Version 1**
-- `bug`, `run` (Pyodide WebView), `series` cards
+- `run` (Pyodide WebView), `series` cards
 - Spaced-repetition review + level progression
 - Topic map / progress screen, streaks
 - Grow to ~1,000 cards (full path)

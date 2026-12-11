@@ -1,0 +1,335 @@
+import { memo, useCallback, useMemo, useRef, useState } from 'react';
+import { LayoutAnimation, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View, type ScrollViewInstance } from 'react-native';
+
+import { answerOf, bugLine } from '../engine/answer';
+import type { CardProgress } from '../engine/progress';
+import type { Card, CardType, Mood } from '../engine/types';
+import { playSound } from '../sound';
+import { fonts, skinFor, type Skin } from '../theme';
+import { AnswerOptions } from './AnswerOptions';
+import { BugCode } from './BugCode';
+import { CardHeader } from './CardHeader';
+import { CodeBlock, OutputBlock } from './CodeBlock';
+import { Doodle } from './Doodle';
+import { RichText } from './RichText';
+import { Texture } from './Texture';
+import { TrueFalse } from './TrueFalse';
+import { Verdict } from './Verdict';
+
+/** Below this page height, cards use smaller type so the longest ones still fit. */
+const COMPACT_BELOW = 760;
+
+const DEFAULT_DOODLE: Record<CardType, string> = {
+  fact: 'star',
+  syntax: 'idea',
+  predict: 'question',
+  quiz: 'question',
+  truefalse: 'speech',
+  bug: 'bug',
+};
+
+export interface CardViewProps {
+  card: Card;
+  language?: string;
+  progress?: CardProgress;
+  colorKey: string;
+  mood?: Mood;
+  /** 1-based place in the feed, and the feed's length. */
+  position: number;
+  total: number;
+  topicTitle: string;
+  streak: number;
+  soundOn: boolean;
+  onToggleSound: () => void;
+  /** This card is the one on screen: its doodles draw in. */
+  active: boolean;
+  height: number;
+  insetTop: number;
+  insetBottom: number;
+  showSwipeHint: boolean;
+  /** Saves the answer and returns the right-answers-in-a-row count. */
+  onAnswer: (card: Card, option: string) => number;
+}
+
+/**
+ * Roughly how much taller a card gets once its hidden part shows (the verdict
+ * after an answer, or the body behind "Explain it"). Cards are placed so this
+ * space is already free below them: revealing never pushes anything up.
+ */
+function revealSpace(card: Card, answered: boolean, expanded: boolean, width: number, compact: boolean): number {
+  const charsPerLine = Math.max(20, (width - 48) / (compact ? 8.4 : 9.4));
+  const lineHeight = compact ? 22 : 25;
+  const lines = (text?: string) => (text ? Math.ceil(text.length / charsPerLine) : 0);
+  if (card.type === 'bug') {
+    if (answered) return 0;
+    // The fixed line and the verdict replace the "tap the line" hint.
+    const verdict = 18 + 40 + 8 + lines(card.explanation) * lineHeight + (card.body ? 36 : 0);
+    return Math.max(0, verdict + (compact ? 64 : 72) - 32);
+  }
+  const answerable = card.type === 'predict' || card.type === 'quiz' || card.type === 'truefalse';
+  if (answerable) {
+    if (answered) return 0;
+    const verdict = 18 + 40 + 8 + lines(card.explanation) * lineHeight + (card.error ? 30 : 0) + (card.body ? 36 : 0);
+    // A true/false card drops its buttons and hint when answered, which frees some room.
+    return Math.max(0, card.type === 'truefalse' ? verdict - 112 : verdict);
+  }
+  if (card.body && !expanded) {
+    const body = 22 + lines(card.body) * (compact ? 23 : 27);
+    return Math.max(0, body - 74);
+  }
+  return 0;
+}
+
+/** Hook size by length, so short hooks shout and long ones still fit. */
+function hookSize(card: Card, skin: Skin, compact: boolean): number {
+  const n = card.hook.length;
+  let size = n <= 32 ? 42 : n <= 48 ? 38 : n <= 64 ? 34 : 30;
+  if (card.type === 'fact') size += 2;
+  if (card.type === 'truefalse') size = n <= 48 ? 32 : 28;
+  size *= skin.hookScale;
+  return Math.round(compact ? size * 0.8 : size);
+}
+
+function CardViewInner(props: CardViewProps) {
+  const { card, language, progress, colorKey, mood, height, insetTop, insetBottom, active, onAnswer } = props;
+  const skin = useMemo(() => skinFor(mood, colorKey), [mood, colorKey]);
+  const compact = height < COMPACT_BELOW;
+  const [expanded, setExpanded] = useState(false);
+  // Answers given while this card is on screen animate; ones restored from an earlier visit don't.
+  const [freshAnswer, setFreshAnswer] = useState(false);
+  const [combo, setCombo] = useState(0);
+  // Safety net for small screens: if a card is still too tall, it scrolls on its own.
+  const [boxHeight, setBoxHeight] = useState(0);
+  const [contentHeight, setContentHeight] = useState(0);
+  const overflow = boxHeight > 0 && contentHeight > boxHeight + 1;
+  const scrollRef = useRef<ScrollViewInstance>(null);
+  const { width } = useWindowDimensions();
+  // The content's height and free space below it, measured once when the card first lays out.
+  // Its top position is fixed from then on.
+  const [placement, setPlacement] = useState<{ content: number; reserve: number } | null>(null);
+
+  const isFact = card.type === 'fact';
+  const isTryIt = card.tags?.includes('try-it') ?? false;
+  const chosen = progress?.chosen;
+  const answered = chosen !== undefined;
+  const correct = answered && chosen === answerOf(card);
+  const size = hookSize(card, skin, compact);
+  const doodle = card.doodle ?? (isTryIt ? 'rocket' : DEFAULT_DOODLE[card.type]);
+  const pixel = skin.name === 'arcade';
+  // A little above the middle of the screen, counting the space the reveal will need.
+  const topPad =
+    placement && boxHeight > 0 ? Math.max(16, Math.round((boxHeight - placement.content - placement.reserve) * 0.42)) : 16;
+
+  const answer = useCallback(
+    (option: string) => {
+      const right = option === answerOf(card);
+      playSound(card.type === 'truefalse' ? 'whoosh' : skin.sounds.tap);
+      playSound(right ? skin.sounds.right : skin.sounds.wrong, card.type === 'truefalse' ? 150 : 90);
+      // The verdict grows the card; glide everything into its new place instead of jumping.
+      LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
+      setFreshAnswer(true);
+      setCombo(onAnswer(card, option));
+    },
+    [card, skin, onAnswer],
+  );
+
+  const expand = () => {
+    playSound(skin.sounds.open);
+    LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
+    setExpanded(true);
+  };
+
+  const note = card.note ? (
+    <View style={[styles.note, { backgroundColor: skin.note.bg }]}>
+      <Text style={[styles.noteText, { color: skin.note.text }]}>{card.note}</Text>
+    </View>
+  ) : null;
+
+  return (
+    <View style={[styles.page, { height, backgroundColor: skin.background }]}>
+      <Texture kind={skin.texture} />
+      <View style={[styles.inner, { paddingTop: insetTop + 8, paddingBottom: insetBottom + 14 }]}>
+        <CardHeader
+          skin={skin}
+          topicTitle={props.topicTitle}
+          position={props.position}
+          total={props.total}
+          streak={props.streak}
+          soundOn={props.soundOn}
+          onToggleSound={props.onToggleSound}
+        />
+        <ScrollView
+          ref={scrollRef}
+          style={styles.scroller}
+          contentContainerStyle={[styles.content, { paddingTop: topPad, opacity: placement && boxHeight > 0 ? 1 : 0 }]}
+          scrollEnabled={overflow}
+          nestedScrollEnabled
+          showsVerticalScrollIndicator={overflow}
+          onLayout={(e) => setBoxHeight(e.nativeEvent.layout.height)}
+          onContentSizeChange={(_, h) => {
+            // A newly shown answer or explanation on an overflowing card: bring it into view.
+            if (h > contentHeight && contentHeight > 0 && h > boxHeight) scrollRef.current?.scrollToEnd({ animated: true });
+            setContentHeight(h);
+          }}
+        >
+          <View
+            onLayout={(e) => {
+              const h = e.nativeEvent.layout.height;
+              setPlacement((p) => p ?? { content: h, reserve: revealSpace(card, answered, expanded, width, compact) });
+            }}
+          >
+            {isFact ? (
+              <Doodle
+                name={doodle}
+                size={compact ? 84 : 112}
+                color={skin.doodle}
+                play={active}
+                duration={900}
+                strokeWidth={2.6}
+                style={[styles.heroDoodle, pixel && styles.glow]}
+              />
+            ) : null}
+
+            <View style={styles.labelRow}>
+              <Label skin={skin} text={isTryIt ? skin.labels['try-it'] : skin.labels[card.type]} />
+              {!isFact ? <Doodle name={doodle} size={compact ? 40 : 50} color={skin.doodle} play={active} delay={150} /> : null}
+            </View>
+
+            {card.type !== 'truefalse' ? (
+              <Text
+                style={[
+                  styles.hook,
+                  {
+                    color: skin.ink,
+                    fontFamily: skin.hookFont,
+                    fontSize: size,
+                    lineHeight: Math.round(size * (skin.hookFont === fonts.serif ? 1.12 : 1.04)),
+                  },
+                  skin.hookGlow ? { textShadowColor: skin.hookGlow, textShadowRadius: 16 } : null,
+                ]}
+              >
+                {card.hook}
+              </Text>
+            ) : null}
+
+            {card.type === 'bug' ? (
+              <View style={[styles.block, compact && styles.blockCompact]}>
+                <BugCode card={card} skin={skin} language={language} chosen={chosen} onAnswer={answer} compact={compact} note={note} />
+              </View>
+            ) : card.code ? (
+              <View style={[styles.block, compact && styles.blockCompact]}>
+                <CodeBlock code={card.code} skin={skin} language={language} stdin={card.stdin} compact={compact} />
+                {note}
+                {card.type === 'syntax' ? <OutputBlock output={card.output} error={card.error} skin={skin} compact={compact} /> : null}
+              </View>
+            ) : null}
+
+            {card.type === 'truefalse' ? (
+              <View style={[styles.block, compact && styles.blockCompact]}>
+                <TrueFalse card={card} skin={skin} chosen={chosen} size={size} compact={compact} onAnswer={answer} />
+                {!card.code ? note : null}
+              </View>
+            ) : null}
+
+            {card.type === 'predict' || card.type === 'quiz' ? (
+              <View style={[styles.block, compact && styles.blockCompact]}>
+                {!card.code ? note : null}
+                <AnswerOptions card={card} skin={skin} chosen={chosen} onAnswer={answer} compact={compact} />
+              </View>
+            ) : null}
+
+            {answered && (card.type === 'predict' || card.type === 'quiz' || card.type === 'truefalse' || card.type === 'bug') ? (
+              <Verdict
+                cardId={card.id}
+                skin={skin}
+                correct={correct}
+                answer={card.type === 'bug' ? `line ${bugLine(card)}` : card.answer}
+                explanation={card.explanation}
+                error={card.type === 'bug' ? undefined : card.error}
+                body={card.body}
+                combo={freshAnswer ? combo : undefined}
+                fresh={freshAnswer}
+                compact={compact}
+                onOpen={() => playSound(skin.sounds.open)}
+              />
+            ) : null}
+
+            {(card.type === 'fact' || card.type === 'syntax') && card.body ? (
+              expanded ? (
+                <RichText style={[styles.body, { color: skin.ink, fontFamily: skin.textFont }, compact && styles.bodyCompact]} skin={skin}>
+                  {card.body}
+                </RichText>
+              ) : (
+                <Pressable
+                  onPress={expand}
+                  hitSlop={8}
+                  accessibilityRole="button"
+                  style={({ pressed }) => [
+                    styles.expand,
+                    { backgroundColor: skin.button.bg },
+                    pixel ? styles.expandPixel : null,
+                    pressed && styles.pressed,
+                  ]}
+                >
+                  <Text style={[styles.expandText, { color: skin.button.text, fontFamily: skin.button.font }, pixel && styles.expandTextPixel]}>
+                    {isFact ? skin.moreLabel : skin.explainLabel}
+                  </Text>
+                </Pressable>
+              )
+            ) : null}
+          </View>
+        </ScrollView>
+
+        {props.showSwipeHint ? <Text style={[styles.swipeHint, { color: skin.inkSoft }]}>swipe up for the next card ↑</Text> : null}
+      </View>
+    </View>
+  );
+}
+
+function Label({ skin, text }: { skin: Skin; text: string }) {
+  if (skin.chip.outlined) {
+    return (
+      <Text style={[styles.chipOutlined, { color: skin.chip.text, borderColor: skin.chip.text, fontFamily: skin.chip.font }]}>{text}</Text>
+    );
+  }
+  if (skin.name === 'arcade') {
+    return <Text style={[styles.chipPixel, { color: skin.chip.text, fontFamily: skin.chip.font }]}>{text}</Text>;
+  }
+  return <Text style={[styles.chip, { backgroundColor: skin.chip.bg, color: skin.chip.text, fontFamily: skin.chip.font }]}>{text}</Text>;
+}
+
+export const CardView = memo(CardViewInner);
+
+const styles = StyleSheet.create({
+  page: { overflow: 'hidden' },
+  inner: { flex: 1, paddingHorizontal: 24 },
+  scroller: { flex: 1 },
+  content: { flexGrow: 1, paddingBottom: 40 },
+  heroDoodle: { marginBottom: 10, marginLeft: -6 },
+  glow: { filter: 'drop-shadow(0px 0px 6px rgba(52,230,255,0.8))' },
+  labelRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 14, minHeight: 40 },
+  chip: { fontSize: 13, letterSpacing: 1, paddingHorizontal: 12, paddingVertical: 6, borderRadius: 8, overflow: 'hidden' },
+  chipOutlined: { fontSize: 18, borderWidth: 2.5, borderRadius: 999, paddingHorizontal: 14, paddingTop: 2, transform: [{ rotate: '-4deg' }] },
+  chipPixel: { fontSize: 11, lineHeight: 18, textShadowColor: 'rgba(57,255,136,0.7)', textShadowRadius: 10 },
+  hook: { letterSpacing: -0.6 },
+  block: { marginTop: 22 },
+  blockCompact: { marginTop: 14 },
+  note: {
+    alignSelf: 'flex-end',
+    marginTop: -14,
+    marginRight: -4,
+    paddingHorizontal: 10,
+    borderRadius: 6,
+    transform: [{ rotate: '-4deg' }],
+    zIndex: 3,
+  },
+  noteText: { fontFamily: fonts.hand, fontSize: 17, lineHeight: 26 },
+  body: { fontSize: 19, lineHeight: 27, marginTop: 22 },
+  bodyCompact: { fontSize: 16, lineHeight: 23, marginTop: 14 },
+  expand: { alignSelf: 'flex-start', marginTop: 24, borderRadius: 999, paddingHorizontal: 22, minHeight: 50, justifyContent: 'center' },
+  expandPixel: { borderRadius: 8, boxShadow: '0 0 18px rgba(57,255,136,0.55)' },
+  expandText: { fontSize: 18 },
+  expandTextPixel: { fontSize: 12 },
+  pressed: { opacity: 0.85, transform: [{ scale: 0.97 }] },
+  swipeHint: { fontFamily: fonts.hand, textAlign: 'center', fontSize: 16, paddingTop: 6 },
+});

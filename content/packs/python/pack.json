@@ -1,0 +1,152 @@
+{
+  "id": "python",
+  "name": "Python",
+  "runner": "python",
+  "idPrefix": "py-",
+  "topics": [
+    {
+      "id": "basics",
+      "title": "Meet Python",
+      "order": 1,
+      "colors": [
+        "mint",
+        "neel",
+        "sindoor"
+      ]
+    },
+    {
+      "id": "variables",
+      "title": "Variables",
+      "order": 2,
+      "colors": [
+        "haldi",
+        "gulabi",
+        "peacock"
+      ]
+    },
+    {
+      "id": "numbers",
+      "title": "Numbers",
+      "order": 3,
+      "colors": [
+        "cobalt",
+        "haldi",
+        "mint"
+      ]
+    },
+    {
+      "id": "strings",
+      "title": "Strings",
+      "order": 4,
+      "colors": [
+        "gulabi",
+        "neel",
+        "haldi"
+      ]
+    },
+    {
+      "id": "input",
+      "title": "Input",
+      "order": 5,
+      "colors": [
+        "peacock",
+        "haldi",
+        "cobalt"
+      ]
+    },
+    {
+      "id": "comparisons",
+      "title": "Comparisons",
+      "order": 6,
+      "colors": [
+        "mint",
+        "gulabi",
+        "neel"
+      ]
+    },
+    {
+      "id": "ifelse",
+      "title": "if / else",
+      "order": 7,
+      "colors": [
+        "sindoor",
+        "haldi",
+        "peacock"
+      ]
+    },
+    {
+      "id": "lists",
+      "title": "Lists",
+      "order": 8,
+      "colors": [
+        "peacock",
+        "gulabi",
+        "haldi"
+      ]
+    },
+    {
+      "id": "forloops",
+      "title": "for loops",
+      "order": 9,
+      "colors": [
+        "cobalt",
+        "sindoor",
+        "mint"
+      ]
+    },
+    {
+      "id": "whileloops",
+      "title": "while loops",
+      "order": 10,
+      "colors": [
+        "neel",
+        "haldi",
+        "gulabi"
+      ]
+    }
+  ],
+  "sprinkleTopics": [
+    {
+      "id": "history",
+      "title": "Python's story",
+      "colors": [
+        "cobalt"
+      ],
+      "mood": "zine"
+    },
+    {
+      "id": "world",
+      "title": "Python in the wild",
+      "colors": [
+        "cobalt",
+        "neel",
+        "sindoor"
+      ]
+    },
+    {
+      "id": "stories",
+      "title": "Computing stories",
+      "colors": [
+        "sindoor",
+        "peacock",
+        "neel"
+      ]
+    }
+  ],
+  "sprinkleEvery": 5,
+  "cardFiles": [
+    "cards/01-basics.json",
+    "cards/02-variables.json",
+    "cards/03-numbers.json",
+    "cards/04-strings.json",
+    "cards/05-input.json",
+    "cards/06-comparisons.json",
+    "cards/07-ifelse.json",
+    "cards/08-lists.json",
+    "cards/09-forloops.json",
+    "cards/10-whileloops.json",
+    "cards/history.json",
+    "cards/world.json",
+    "cards/stories.json"
+  ]
+}

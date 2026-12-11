@@ -1,0 +1,138 @@
+[
+  {
+    "id": "py-world-001",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "mood": "arcade",
+    "doodle": "game",
+    "hook": "You can make real games with Python.",
+    "body": "`pygame` is a free add-on for Python that draws pictures, plays sounds and reads your keys. People have been making games with it since 2000. A small guessing game is waiting on your path too."
+  },
+  {
+    "id": "py-world-002",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "heart",
+    "hook": "Instagram's servers speak Python.",
+    "body": "A large part of the code behind Instagram runs on Python, using a free toolkit called **Django**. Big companies pick Python because it's quick to write and easy for a whole team to read."
+  },
+  {
+    "id": "py-world-003",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "sparkle",
+    "hook": "Python helped make the first photo of a black hole.",
+    "body": "In 2019, astronomers shared the first image of a black hole. Turning mountains of telescope data into that picture took lots of software, and much of it was Python, using free libraries like **NumPy** and **Matplotlib**."
+  },
+  {
+    "id": "py-world-004",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "The \"Pi\" in Raspberry Pi is a nod to Python.",
+    "body": "Raspberry Pi is a tiny, cheap computer made for learning to code. Its makers have said the *Pi* comes from Python, the language they wanted beginners to start with."
+  },
+  {
+    "id": "py-world-005",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "Many of today's AI tools are built with Python.",
+    "body": "Popular toolkits for training AI, like **PyTorch** and **TensorFlow**, are used from Python. So when people build chatbots, photo filters or translation apps, Python is often the language holding it all together."
+  },
+  {
+    "id": "py-world-006",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "speech",
+    "hook": "Reddit was rewritten in Python months after it launched.",
+    "body": "Reddit's founders first built the site in a language called Lisp. In late 2005 they rewrote the whole thing in Python, which they found quicker to work with."
+  },
+  {
+    "id": "py-world-007",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "star",
+    "hook": "3D artists use Python to add superpowers to Blender.",
+    "body": "Blender is a free app for 3D models and animation. You can write small Python scripts inside it to automate boring jobs or build brand-new tools."
+  },
+  {
+    "id": "py-world-008",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "heart",
+    "hook": "Netflix uses Python behind the scenes.",
+    "body": "Netflix engineers use Python for lots of jobs you never see: moving huge amounts of data, security tools, and working out what's popular."
+  },
+  {
+    "id": "py-world-009",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "book",
+    "hook": "Dropbox's desktop app was built with Python.",
+    "body": "Dropbox used Python to build its app for computers, the part that quietly keeps your files in sync. It even hired Guido van Rossum, who joined in 2013."
+  },
+  {
+    "id": "py-world-010",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "rocket",
+    "hook": "There's a Python small enough to run on a coin-sized chip.",
+    "body": "**MicroPython** is a tiny version of Python made to run on small computer chips, the kind inside robots, sensors and smart lights. It started as a crowdfunded project in 2013."
+  },
+  {
+    "id": "py-world-011",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "star",
+    "hook": "Python topped a famous language-popularity chart in 2021.",
+    "body": "The TIOBE index ranks programming languages every month by how much people search for them. In October 2021, Python reached number one for the first time."
+  },
+  {
+    "id": "py-world-012",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "star",
+    "hook": "Python became the most-used language on GitHub in 2024.",
+    "body": "GitHub is where millions of people share their code. Its yearly report in 2024 found Python had overtaken JavaScript as the language used most there, boosted by AI and data science."
+  },
+  {
+    "id": "py-world-013",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "book",
+    "hook": "Jupyter, a favourite tool of scientists, hides three languages in its name.",
+    "body": "Jupyter notebooks mix code, notes and charts on one page. The name is built from **Ju**lia, **Py**thon and **R**, three languages people use for science and data."
+  },
+  {
+    "id": "py-world-014",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "heart",
+    "hook": "Python's data toolkit pandas isn't named after the animal.",
+    "body": "**pandas** is the go-to Python tool for working with tables of data, like a supercharged spreadsheet. Its name comes from *panel data*, a term for tables of numbers measured over time."
+  },
+  {
+    "id": "py-world-015",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "rocket",
+    "hook": "Python has a free library of over 500,000 add-ons.",
+    "body": "It's called **PyPI**, the Python Package Index. People share ready-made code there for games, websites, AI and more. One command, `pip install`, downloads any of them."
+  }
+]

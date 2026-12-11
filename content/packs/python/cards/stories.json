@@ -1,0 +1,182 @@
+[
+  {
+    "id": "py-stories-001",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "book",
+    "hook": "The first computer program was written before computers existed.",
+    "body": "In 1843, mathematician **Ada Lovelace** published steps for calculating special numbers on Charles Babbage's *Analytical Engine*, a machine that was designed but never finished. It's often called the first computer program."
+  },
+  {
+    "id": "py-stories-002",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "bug",
+    "hook": "A real moth once got stuck inside a computer.",
+    "body": "In 1947, engineers working on the Harvard Mark II found a moth trapped in a part of the machine. They taped it into their logbook as the \"first actual case of bug being found\". Engineers already said \"bug\", but the moth made it famous."
+  },
+  {
+    "id": "py-stories-003",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "Grace Hopper taught computers to understand words, not just numbers.",
+    "body": "In the 1950s, Grace Hopper built one of the first **compilers**: a program that turns human-friendly code into the numbers a machine runs. Her ideas led to COBOL, a language some banks still use today."
+  },
+  {
+    "id": "py-stories-004",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "rocket",
+    "hook": "The Moon landing code, printed out, stood taller than its author.",
+    "body": "Margaret Hamilton led the team writing software for NASA's Apollo missions. A famous 1969 photo shows her standing next to a stack of printed code as tall as she is."
+  },
+  {
+    "id": "py-stories-005",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "heart",
+    "hook": "The word \"computer\" used to be a job title.",
+    "body": "Before machines did the maths, people did. Teams of human \"computers\" worked out sums by hand for science and space flight. At NASA, Katherine Johnson's calculations helped send astronauts into orbit."
+  },
+  {
+    "id": "py-stories-006",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "star",
+    "hook": "One of the first big computers weighed as much as five elephants.",
+    "body": "ENIAC, finished in 1945, filled a large room and weighed about 27 tonnes. Six women programmed it by plugging cables and setting switches, with no screen and no keyboard."
+  },
+  {
+    "id": "py-stories-007",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "Alan Turing imagined the computer before anyone built one.",
+    "body": "In 1936, Alan Turing described a \"universal machine\" that could carry out any set of instructions you gave it. That idea is the basis of every computer and phone today."
+  },
+  {
+    "id": "py-stories-008",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "sparkle",
+    "hook": "Everything on your phone is stored as 0s and 1s.",
+    "body": "Photos, songs, this card: all of it is long rows of 0s and 1s. Each one is called a **bit**, short for *binary digit*. Mathematician John Tukey came up with the word in the 1940s."
+  },
+  {
+    "id": "py-stories-009",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "book",
+    "hook": "A byte is spelled with a y on purpose.",
+    "body": "A **byte** is a group of 8 bits, enough to store one letter. Werner Buchholz named it at IBM in 1956, and chose the y so nobody would mix up *byte* and *bit*."
+  },
+  {
+    "id": "py-stories-010",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "game",
+    "hook": "The first computer mouse was a wooden box with two wheels.",
+    "body": "Douglas Engelbart and his team built it in the 1960s. In a 1968 demo, he showed a mouse, linked pages and video calls, decades before most homes had a computer."
+  },
+  {
+    "id": "py-stories-011",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "speech",
+    "hook": "The world's first website is still online.",
+    "body": "Tim Berners-Lee made it at CERN, a science lab in Switzerland, around 1991. It explained what the World Wide Web was. You can still visit it at info.cern.ch."
+  },
+  {
+    "id": "py-stories-012",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "heart",
+    "hook": "The smiley :-) was invented on a university message board.",
+    "body": "In 1982, computer scientist Scott Fahlman suggested typing :-) to mark jokes, so people wouldn't take them seriously. Emojis grew from ideas like this."
+  },
+  {
+    "id": "py-stories-013",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "rocket",
+    "hook": "A student's hobby project now runs most of the internet.",
+    "body": "In 1991, 21-year-old Linus Torvalds started **Linux** \"just as a hobby\". Today Linux runs most web servers and supercomputers, and Android phones are built on it."
+  },
+  {
+    "id": "py-stories-014",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "tick",
+    "hook": "The tool coders use to save every version was built in weeks.",
+    "body": "In 2005, Linus Torvalds wrote **Git**, a tool that keeps a history of every change to your code. It took him a few weeks. Today almost every coding team uses it."
+  },
+  {
+    "id": "py-stories-015",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "snake",
+    "hook": "The first computer worm just said hello and moved on.",
+    "body": "In 1971, a test program called Creeper hopped between computers on ARPANET, an early network, printing \"I'M THE CREEPER: CATCH ME IF YOU CAN\". It did no harm, and another program was written to chase it."
+  },
+  {
+    "id": "py-stories-016",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "game",
+    "hook": "One of the first video games was about spaceships.",
+    "body": "In 1962, students at MIT made *Spacewar!*: two ships shooting at each other around a star. It ran on a PDP-1, a computer about the size of a few fridges."
+  },
+  {
+    "id": "py-stories-017",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "arrow",
+    "hook": "Computer chips kept doubling in power for decades.",
+    "body": "In 1965, Gordon Moore noticed that chips were fitting twice as many parts every year or two. This became known as **Moore's law**, and it held for about fifty years."
+  },
+  {
+    "id": "py-stories-018",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "bug",
+    "hook": "The year 2000 scared programmers around the world.",
+    "body": "Old programs saved years as two digits, so 1999 was 99. When 2000 arrived, 00 might look like 1900. Teams spent years fixing it, and this was called the **Y2K bug**."
+  },
+  {
+    "id": "py-stories-019",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "star",
+    "hook": "Shakuntala Devi beat computers at multiplying huge numbers.",
+    "body": "In 1980, she multiplied two 13-digit numbers in her head in 28 seconds. Her answer was right, and it earned a place in the Guinness Book of Records."
+  },
+  {
+    "id": "py-stories-020",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "circle",
+    "hook": "Every computer relies on an idea written down in India in 628.",
+    "body": "That year, the mathematician Brahmagupta set out rules for calculating with **zero** as a real number. Computers store everything using just two digits, 0 and 1, so they couldn't work without it."
+  }
+]

@@ -1,0 +1,231 @@
+[
+  {
+    "id": "py-variables-001",
+    "type": "syntax",
+    "topic": "variables",
+    "level": 1,
+    "doodle": "chai",
+    "hook": "Give a value a name, and Python remembers it.",
+    "code": "chai_price = 10\nprint(chai_price)",
+    "output": "10",
+    "body": "`chai_price` is a **variable**: a name that stores a value. The `=` means \"store this\", not \"equals\" like in maths. Later, when you use the name, Python fills in the value."
+  },
+  {
+    "id": "py-variables-002",
+    "type": "predict",
+    "topic": "variables",
+    "level": 1,
+    "doodle": "chai",
+    "hook": "One variable, two values. Which one wins?",
+    "note": "the last one wins",
+    "code": "chai_count = 2\nchai_count = 3\nprint(chai_count)",
+    "options": [
+      "2",
+      "3",
+      "5",
+      "Error"
+    ],
+    "answer": "3",
+    "explanation": "A variable holds only its latest value. The second line replaced 2 with 3."
+  },
+  {
+    "id": "py-variables-003",
+    "type": "predict",
+    "topic": "variables",
+    "level": 1,
+    "doodle": "samosa",
+    "hook": "Quotes around a variable's name. What gets printed?",
+    "code": "samosa = \"tasty\"\nprint(\"samosa\")",
+    "options": [
+      "tasty",
+      "samosa",
+      "\"samosa\"",
+      "Error"
+    ],
+    "answer": "samosa",
+    "explanation": "With quotes, \"samosa\" is just text. Python prints the word itself, not what the variable holds."
+  },
+  {
+    "id": "py-variables-004",
+    "type": "syntax",
+    "topic": "variables",
+    "level": 1,
+    "hook": "Variables can hold words too, not just numbers.",
+    "code": "city = \"Jaipur\"\nprint(\"I live in\", city)",
+    "output": "I live in Jaipur",
+    "body": "Wrap text in quotes and store it just like a number. Then print it next to other text using a comma."
+  },
+  {
+    "id": "py-variables-014",
+    "type": "truefalse",
+    "topic": "variables",
+    "level": 1,
+    "hook": "2nd_chai is a perfectly good variable name.",
+    "note": "look at the start",
+    "answer": "False",
+    "explanation": "Names can't start with a number. Python stops with a SyntaxError. chai_2 works fine.",
+    "proof": "try:\n    compile(\"2nd_chai = 1\", \"card\", \"exec\")\n    print(True)\nexcept SyntaxError:\n    print(False)"
+  },
+  {
+    "id": "py-variables-005",
+    "type": "quiz",
+    "topic": "variables",
+    "level": 1,
+    "hook": "In Python, = doesn't mean \"equals\". So what does it do?",
+    "options": [
+      "Stores the right side in the name on the left",
+      "Checks whether two things are equal",
+      "Adds two numbers together",
+      "Draws a line on the screen"
+    ],
+    "answer": "Stores the right side in the name on the left",
+    "explanation": "= is called assignment: it puts a value into a variable.",
+    "body": "Checking whether two things are equal uses a double `==`. You'll meet it later, when your code starts making decisions."
+  },
+  {
+    "id": "py-variables-006",
+    "type": "predict",
+    "topic": "variables",
+    "level": 1,
+    "doodle": "train",
+    "hook": "A variable that uses itself. Confusing or clever?",
+    "note": "right side first",
+    "code": "train_seats = 72\ntrain_seats = train_seats - 2\nprint(train_seats)",
+    "options": [
+      "72",
+      "70",
+      "2",
+      "Error"
+    ],
+    "answer": "70",
+    "explanation": "Python works out the right side first (72 - 2 = 70), then stores the result back in train_seats."
+  },
+  {
+    "id": "py-variables-007",
+    "type": "predict",
+    "topic": "variables",
+    "level": 1,
+    "doodle": "cricket",
+    "hook": "Using a variable one line too early. What happens?",
+    "code": "print(virat_runs)\nvirat_runs = 82",
+    "error": "NameError",
+    "options": [
+      "82",
+      "0",
+      "virat_runs",
+      "Error"
+    ],
+    "answer": "Error",
+    "explanation": "Python runs top to bottom. On line 1, virat_runs doesn't exist yet, so Python stops with a NameError."
+  },
+  {
+    "id": "py-variables-008",
+    "type": "quiz",
+    "topic": "variables",
+    "level": 1,
+    "hook": "Only one of these is a legal variable name.",
+    "options": [
+      "chai_count",
+      "chai count",
+      "2chai",
+      "chai-count"
+    ],
+    "answer": "chai_count",
+    "explanation": "Names can use letters, numbers and _, but no spaces or dashes, and they can't start with a number."
+  },
+  {
+    "id": "py-variables-015",
+    "type": "truefalse",
+    "topic": "variables",
+    "level": 1,
+    "hook": "A variable that holds text can later hold a number.",
+    "answer": "True",
+    "explanation": "A variable is just a name. You can point it at any kind of value, and swap it whenever you like.",
+    "proof": "order = \"chai\"\norder = 2\nprint(order == 2)"
+  },
+  {
+    "id": "py-variables-009",
+    "type": "syntax",
+    "topic": "variables",
+    "level": 1,
+    "doodle": "samosa",
+    "hook": "Python programmers have a favourite way to write names.",
+    "code": "samosa_price = 15\nprint(samosa_price)",
+    "output": "15",
+    "body": "Use lowercase words joined by underscores. This style is called **snake_case**. A clear name like `samosa_price` tells future-you exactly what's inside."
+  },
+  {
+    "id": "py-variables-010",
+    "type": "predict",
+    "topic": "variables",
+    "level": 1,
+    "hook": "Two variables that look almost exactly the same.",
+    "note": "capital S!",
+    "code": "score = 10\nScore = 20\nprint(score)",
+    "options": [
+      "10",
+      "20",
+      "30",
+      "Error"
+    ],
+    "answer": "10",
+    "explanation": "score and Score are different names, because Python is case-sensitive. print(score) shows the lowercase one."
+  },
+  {
+    "id": "py-variables-011",
+    "type": "predict",
+    "topic": "variables",
+    "level": 2,
+    "doodle": "cricket",
+    "hook": "Three changes to one variable. Can you keep up?",
+    "code": "runs = 4\nruns = runs + 6\nruns = runs + 1\nprint(runs)",
+    "options": [
+      "4",
+      "10",
+      "11",
+      "1"
+    ],
+    "answer": "11",
+    "explanation": "Follow it line by line: runs is 4, then 4 + 6 = 10, then 10 + 1 = 11."
+  },
+  {
+    "id": "py-variables-016",
+    "type": "truefalse",
+    "topic": "variables",
+    "level": 1,
+    "doodle": "chai",
+    "hook": "chai = 2 asks Python whether chai equals 2.",
+    "answer": "False",
+    "explanation": "A single = stores a value. Asking \"is it equal?\" uses ==, which you'll meet soon."
+  },
+  {
+    "id": "py-variables-012",
+    "type": "predict",
+    "topic": "variables",
+    "level": 2,
+    "doodle": "chai",
+    "hook": "Copy a value, then change the original. Who changes?",
+    "code": "chai = 5\nsamosa = chai\nchai = 8\nprint(samosa)",
+    "options": [
+      "5",
+      "8",
+      "13",
+      "Error"
+    ],
+    "answer": "5",
+    "explanation": "samosa = chai copies the value 5 at that moment. Changing chai afterwards doesn't touch samosa."
+  },
+  {
+    "id": "py-variables-013",
+    "type": "syntax",
+    "topic": "variables",
+    "level": 1,
+    "hook": "Your turn: store your own name and age.",
+    "code": "name = \"Riya\"\nage = 21\nprint(name, \"is\", age)",
+    "output": "Riya is 21",
+    "body": "Make a file called `me.py`, swap in your own name and age, and run it. Then change the age and run it again. Watch the output change with it.",
+    "tags": [
+      "try-it"
+    ]
+  }
+]
