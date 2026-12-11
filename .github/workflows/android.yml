@@ -93,12 +93,23 @@ jobs:
         working-directory: android
         run: ./gradlew assembleRelease --no-daemon --stacktrace -PreactNativeArchitectures=${{ env.APK_ARCHS }}
 
-      - name: Check the APK carries v1, v2 and v3 signatures
-        # Some phones (seen on Vivo) refuse APKs without the old v1 signature.
+      - name: Re-sign the APK with v1, v2 and v3 signatures
+        # Some phones (seen on a Vivo X300) refuse APKs without the old v1 (JAR)
+        # signature. Gradle never adds v1 when minSdk is 24 or higher, so the APK
+        # is aligned and signed again here with the same debug key, forcing v1 on.
         run: |
+          set -euo pipefail
           src=$(ls android/app/build/outputs/apk/release/*.apk | head -n 1)
-          apksigner=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -n 1)apksigner
-          "$apksigner" verify --verbose "$src" | tee verify.txt
+          tools=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -n 1)
+          "${tools}zipalign" -f -P 16 4 "$src" aligned.apk
+          "${tools}apksigner" sign \
+            --ks android/app/debug.keystore --ks-pass pass:android \
+            --ks-key-alias androiddebugkey --key-pass pass:android \
+            --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true \
+            --out "$src" aligned.apk
+          "${tools}zipalign" -c -P 16 4 "$src"
+          # --min-sdk-version 21 makes apksigner report v1 too (it skips v1 for minSdk 24+).
+          "${tools}apksigner" verify --verbose --min-sdk-version 21 "$src" | tee verify.txt
           for v in 1 2 3; do
             grep -q "Verified using v${v} scheme (.*): true" verify.txt || { echo "::error::APK is missing the v${v} signature"; exit 1; }
           done
