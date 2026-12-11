@@ -10,6 +10,8 @@ Built with React Native + Expo (SDK 58, TypeScript). Android first. See [`CLAUDE
 
 **Preview APK (easiest).** Every push builds an Android APK. Open the repo's **Releases → preview** page on your Android phone, tap the `.apk`, and allow installs from your browser when asked.
 
+Preview APKs are signed with the app's own **preview key**, not Expo's shared debug key: some phones (a Vivo X300 for one) refuse to install APKs signed with that public key. See [Preview signing key](#preview-signing-key).
+
 **Expo Go (for quick changes).**
 
 ```bash
@@ -70,6 +72,17 @@ All checks (cards, types, lint, tests):
 ```bash
 npm run check
 ```
+
+## Preview signing key
+
+CI signs every preview APK with this app's own key (`CN=Python Doom Scroll Preview`), kept in two repository secrets (Settings → Secrets and variables → Actions):
+
+| Secret | Value |
+|---|---|
+| `PREVIEW_KEYSTORE_BASE64` | the PKCS12 keystore, base64-encoded (key alias `preview`) |
+| `PREVIEW_KEYSTORE_PASSWORD` | its password |
+
+Without them the APK job fails on purpose. Keep a private backup of the keystore: if it's lost, a new key means uninstalling the app (and its progress) once. This key is only for preview builds; the Play Store release will get its own upload key.
 
 ## Project layout
 

@@ -89,30 +89,42 @@ jobs:
       - name: Generate the native Android project
         run: npx expo prebuild --platform android --clean --no-install
 
-      - name: Build release APK (signed with the debug key)
+      - name: Build release APK
         working-directory: android
         run: ./gradlew assembleRelease --no-daemon --stacktrace -PreactNativeArchitectures=${{ env.APK_ARCHS }}
 
-      - name: Re-sign the APK with v1, v2 and v3 signatures
-        # Some phones (seen on a Vivo X300) refuse APKs without the old v1 (JAR)
-        # signature. Gradle never adds v1 when minSdk is 24 or higher, so the APK
-        # is aligned and signed again here with the same debug key, forcing v1 on.
+      - name: Sign the APK with the app's own preview key
+        # Gradle signs with Expo's shared debug key, which is public and used by
+        # thousands of apps; a Vivo X300 refuses to install APKs signed with it.
+        # So the APK is aligned and signed again with this app's own key, kept in
+        # two repository secrets, with v1, v2 and v3 signatures all switched on
+        # (Gradle never adds v1 when minSdk is 24 or higher).
+        env:
+          PREVIEW_KEYSTORE_BASE64: ${{ secrets.PREVIEW_KEYSTORE_BASE64 }}
+          PREVIEW_KEYSTORE_PASSWORD: ${{ secrets.PREVIEW_KEYSTORE_PASSWORD }}
         run: |
           set -euo pipefail
+          if [ -z "$PREVIEW_KEYSTORE_BASE64" ] || [ -z "$PREVIEW_KEYSTORE_PASSWORD" ]; then
+            echo "::error::The PREVIEW_KEYSTORE_BASE64 and PREVIEW_KEYSTORE_PASSWORD repository secrets are not set. See README → Preview signing key."
+            exit 1
+          fi
+          ks="$RUNNER_TEMP/preview.keystore"
+          echo "$PREVIEW_KEYSTORE_BASE64" | base64 --decode > "$ks"
+          trap 'rm -f "$ks"' EXIT
           src=$(ls android/app/build/outputs/apk/release/*.apk | head -n 1)
           tools=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -n 1)
           "${tools}zipalign" -f -P 16 4 "$src" aligned.apk
           "${tools}apksigner" sign \
-            --ks android/app/debug.keystore --ks-pass pass:android \
-            --ks-key-alias androiddebugkey --key-pass pass:android \
+            --ks "$ks" --ks-key-alias preview --ks-pass env:PREVIEW_KEYSTORE_PASSWORD \
             --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true \
             --out "$src" aligned.apk
           "${tools}zipalign" -c -P 16 4 "$src"
           # --min-sdk-version 21 makes apksigner report v1 too (it skips v1 for minSdk 24+).
-          "${tools}apksigner" verify --verbose --min-sdk-version 21 "$src" | tee verify.txt
+          "${tools}apksigner" verify --verbose --print-certs --min-sdk-version 21 "$src" | tee verify.txt
           for v in 1 2 3; do
             grep -q "Verified using v${v} scheme (.*): true" verify.txt || { echo "::error::APK is missing the v${v} signature"; exit 1; }
           done
+          grep -q "CN=Python Doom Scroll Preview" verify.txt || { echo "::error::APK isn't signed with the preview key"; exit 1; }
 
       - name: Name the APK
         run: |
@@ -158,7 +170,7 @@ jobs:
             echo
             echo "**Install:** open this page on your Android phone, tap the .apk file below, and allow installs from your browser when asked."
             echo
-            echo "Signed with a debug key: for testing, not for the Play Store."
+            echo "Signed with the preview key: for testing, not for the Play Store."
           } > notes.md
           gh release create preview "$apk" \
             --prerelease \
