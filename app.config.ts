@@ -46,6 +46,7 @@ const config: ExpoConfig = {
         backgroundColor: BACKGROUND,
       },
     ],
+    './plugins/withAllApkSignatures',
   ],
 };
 

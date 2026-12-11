@@ -93,6 +93,16 @@ jobs:
         working-directory: android
         run: ./gradlew assembleRelease --no-daemon --stacktrace -PreactNativeArchitectures=${{ env.APK_ARCHS }}
 
+      - name: Check the APK carries v1, v2 and v3 signatures
+        # Some phones (seen on Vivo) refuse APKs without the old v1 signature.
+        run: |
+          src=$(ls android/app/build/outputs/apk/release/*.apk | head -n 1)
+          apksigner=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -n 1)apksigner
+          "$apksigner" verify --verbose "$src" | tee verify.txt
+          for v in 1 2 3; do
+            grep -q "Verified using v${v} scheme (.*): true" verify.txt || { echo "::error::APK is missing the v${v} signature"; exit 1; }
+          done
+
       - name: Name the APK
         run: |
           src=$(ls android/app/build/outputs/apk/release/*.apk | head -n 1)
