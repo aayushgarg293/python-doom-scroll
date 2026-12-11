@@ -1,0 +1,19 @@
+{
+  "id": "python",
+  "name": "Python",
+  "runner": "python",
+  "idPrefix": "py-",
+  "topics": [
+    { "id": "basics", "title": "Meet Python", "order": 1 },
+    { "id": "variables", "title": "Variables", "order": 2 }
+  ],
+  "sprinkleTopics": [
+    { "id": "history", "title": "Python history" }
+  ],
+  "sprinkleEvery": 4,
+  "cardFiles": [
+    "cards/01-basics.json",
+    "cards/02-variables.json",
+    "cards/history.json"
+  ]
+}

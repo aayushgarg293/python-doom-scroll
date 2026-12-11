@@ -1,0 +1,330 @@
+#!/usr/bin/env python3
+"""Check every content pack before it ships.
+
+For each pack in content/packs/<id>/ this script:
+  * checks the pack manifest (pack.json) and that every card file is listed
+    in it and imported by the pack's index.ts;
+  * checks each card's fields: required ones per type, no unknown ones,
+    unique ids, unique hooks, valid topic, options and answer, and the
+    writing limits from CLAUDE.md (hook words, body words, code lines);
+  * runs every card's code with real Python (packs with "runner": "python")
+    and compares what it printed with the card:
+      - syntax cards: the printed text must equal `output`;
+      - predict cards: the printed text must equal `answer`;
+      - cards with `error`: the code must crash with exactly that error,
+        and a predict card's answer must then be "Error";
+      - cards with `stdin`: that text is typed in for any input() calls.
+
+Exit code 1 if anything is wrong, so CI fails.
+
+Usage:
+  python3 scripts/verify_cards.py          # check everything
+  python3 scripts/verify_cards.py --show   # also print what each card's code prints
+"""
+
+from __future__ import annotations
+
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+PACKS_DIR = ROOT / "content" / "packs"
+
+CARD_TYPES = {"fact", "syntax", "predict", "quiz"}
+COMMON_REQUIRED = {"id", "type", "topic", "level", "hook"}
+REQUIRED_BY_TYPE = {
+    "fact": {"body"},
+    "syntax": {"code", "body"},
+    "predict": {"code", "options", "answer", "explanation"},
+    "quiz": {"options", "answer", "explanation"},
+}
+OPTIONAL_FIELDS = {"body", "code", "output", "options", "answer", "explanation", "error", "stdin", "tags"}
+ALLOWED_TAGS = {"try-it"}
+
+HOOK_MAX_WORDS = 12
+BODY_WARN_WORDS = 60
+BODY_MAX_WORDS = 75
+EXPLANATION_MAX_WORDS = 40
+CODE_MAX_LINES = 5
+CODE_WARN_LINE_CHARS = 34  # wider lines need sideways scrolling on a phone
+MAX_OPTION_CHARS = 60
+RUN_TIMEOUT_SECONDS = 5
+
+# How to run a card's code, per pack runner. The code is passed as the last argument.
+RUNNERS = {
+    "python": [sys.executable, "-I", "-c"],
+}
+
+
+class Report:
+    def __init__(self) -> None:
+        self.errors: list[str] = []
+        self.warnings: list[str] = []
+
+    def error(self, where: str, msg: str) -> None:
+        self.errors.append(f"{where}: {msg}")
+
+    def warn(self, where: str, msg: str) -> None:
+        self.warnings.append(f"{where}: {msg}")
+
+
+def word_count(text: str) -> int:
+    return len(text.split())
+
+
+def run_code(runner: list[str], code: str, stdin: str | None) -> tuple[int, str, str]:
+    """Run code and return (exit code, stdout, stderr). Exit code -1 means it timed out."""
+    try:
+        done = subprocess.run(
+            [*runner, code],
+            input=stdin if stdin is not None else "",
+            capture_output=True,
+            text=True,
+            timeout=RUN_TIMEOUT_SECONDS,
+            cwd=ROOT,
+        )
+    except subprocess.TimeoutExpired:
+        return -1, "", f"timed out after {RUN_TIMEOUT_SECONDS}s"
+    return done.returncode, done.stdout, done.stderr
+
+
+def error_name(stderr: str) -> str:
+    """The exception name from a Python traceback, e.g. 'NameError'."""
+    lines = [line for line in stderr.strip().splitlines() if line.strip()]
+    if not lines:
+        return ""
+    return lines[-1].split(":", 1)[0].strip()
+
+
+def printed(stdout: str) -> str:
+    """What the user sees: the printed text without the final newline."""
+    return stdout[:-1] if stdout.endswith("\n") else stdout
+
+
+def check_fields(card: dict, where: str, topic_ids: set[str], report: Report) -> None:
+    ctype = card.get("type")
+    if ctype not in CARD_TYPES:
+        report.error(where, f"type must be one of {sorted(CARD_TYPES)}, got {ctype!r}")
+        return
+
+    required = COMMON_REQUIRED | REQUIRED_BY_TYPE[ctype]
+    for field in sorted(required - card.keys()):
+        report.error(where, f"missing field '{field}' (needed for {ctype} cards)")
+    for field in sorted(card.keys() - COMMON_REQUIRED - OPTIONAL_FIELDS):
+        report.error(where, f"unknown field '{field}' (typo?)")
+
+    for field in ("id", "topic", "hook", "body", "code", "output", "answer", "explanation", "error", "stdin"):
+        if field in card and not isinstance(card[field], str):
+            report.error(where, f"'{field}' must be text")
+    if not isinstance(card.get("level"), int) or isinstance(card.get("level"), bool) or card.get("level", 0) < 1:
+        report.error(where, "'level' must be a whole number, 1 or more")
+    if card.get("topic") not in topic_ids:
+        report.error(where, f"topic {card.get('topic')!r} isn't in pack.json")
+
+    hook = card.get("hook", "")
+    if isinstance(hook, str):
+        if not hook.strip():
+            report.error(where, "hook is empty")
+        elif word_count(hook) > HOOK_MAX_WORDS:
+            report.error(where, f"hook has {word_count(hook)} words (max {HOOK_MAX_WORDS})")
+
+    body = card.get("body")
+    if isinstance(body, str):
+        words = word_count(body)
+        if words > BODY_MAX_WORDS:
+            report.error(where, f"body has {words} words (max {BODY_MAX_WORDS})")
+        elif words > BODY_WARN_WORDS:
+            report.warn(where, f"body has {words} words (aim for {BODY_WARN_WORDS} or fewer)")
+
+    explanation = card.get("explanation")
+    if isinstance(explanation, str) and word_count(explanation) > EXPLANATION_MAX_WORDS:
+        report.error(where, f"explanation has {word_count(explanation)} words (max {EXPLANATION_MAX_WORDS})")
+
+    code = card.get("code")
+    if isinstance(code, str):
+        lines = code.split("\n")
+        if len(lines) > CODE_MAX_LINES:
+            report.error(where, f"code has {len(lines)} lines (max {CODE_MAX_LINES})")
+        for n, line in enumerate(lines, 1):
+            if len(line) > CODE_WARN_LINE_CHARS:
+                report.warn(where, f"code line {n} is {len(line)} characters; it may scroll sideways on a phone")
+
+    if "options" in card:
+        options = card["options"]
+        if not isinstance(options, list) or not all(isinstance(o, str) for o in options):
+            report.error(where, "'options' must be a list of text")
+        else:
+            if not 2 <= len(options) <= 4:
+                report.error(where, f"needs 2 to 4 options, has {len(options)}")
+            if len(set(options)) != len(options):
+                report.error(where, "two options are the same")
+            for o in options:
+                if not o.strip():
+                    report.error(where, "an option is empty")
+                if len(o) > MAX_OPTION_CHARS:
+                    report.error(where, f"option is too long ({len(o)} chars): {o!r}")
+            if "answer" in card and card["answer"] not in options:
+                report.error(where, f"answer {card['answer']!r} isn't one of the options")
+
+    if "tags" in card:
+        tags = card["tags"]
+        if not isinstance(tags, list) or not all(isinstance(t, str) for t in tags):
+            report.error(where, "'tags' must be a list of text")
+        else:
+            for t in tags:
+                if t not in ALLOWED_TAGS:
+                    report.error(where, f"unknown tag {t!r} (known: {sorted(ALLOWED_TAGS)})")
+
+    if ctype == "predict" and "error" in card and card.get("answer") != "Error":
+        report.error(where, "this code is meant to crash, so the answer must be \"Error\"")
+    if ctype in ("fact", "quiz") and "output" in card and "code" not in card:
+        report.error(where, "'output' without 'code'")
+    if "stdin" in card and "code" not in card:
+        report.error(where, "'stdin' without 'code'")
+
+
+def check_code(card: dict, where: str, runner: list[str], report: Report, show: bool) -> None:
+    code = card.get("code")
+    if not isinstance(code, str):
+        return
+    status, stdout, stderr = run_code(runner, code, card.get("stdin"))
+    shown = printed(stdout)
+    if show:
+        print(f"--- {where}\n{shown}" + (f"\n[crashed: {error_name(stderr)}]" if status != 0 else ""))
+
+    if status == -1:
+        report.error(where, stderr)
+        return
+
+    expected_error = card.get("error")
+    if expected_error:
+        if status == 0:
+            report.error(where, f"code was meant to crash with {expected_error}, but it ran fine and printed {shown!r}")
+        elif error_name(stderr) != expected_error:
+            report.error(where, f"code crashed with {error_name(stderr) or 'unknown error'}, not {expected_error}")
+    elif status != 0:
+        report.error(where, f"code crashed: {stderr.strip().splitlines()[-1] if stderr.strip() else 'exit ' + str(status)}")
+        return
+
+    ctype = card["type"]
+    if ctype == "predict" and not expected_error:
+        if shown != card.get("answer"):
+            report.error(where, f"Python printed {shown!r}, but the card's answer is {card.get('answer')!r}")
+    if "output" in card:
+        if shown != card["output"]:
+            report.error(where, f"Python printed {shown!r}, but the card says {card['output']!r}")
+    elif ctype == "syntax" and not expected_error and shown:
+        report.error(where, f"Python printed {shown!r}; add it as the card's 'output'")
+
+
+def check_pack(pack_dir: Path, seen_ids: dict[str, str], report: Report, show: bool) -> int:
+    manifest_path = pack_dir / "pack.json"
+    where_pack = str(manifest_path.relative_to(ROOT))
+    try:
+        pack = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        report.error(where_pack, f"can't read: {exc}")
+        return 0
+
+    for field in ("id", "name", "topics", "cardFiles"):
+        if field not in pack:
+            report.error(where_pack, f"missing field '{field}'")
+    if pack.get("id") != pack_dir.name:
+        report.error(where_pack, f"id {pack.get('id')!r} must match the folder name {pack_dir.name!r}")
+
+    topics = pack.get("topics", []) + pack.get("sprinkleTopics", [])
+    topic_ids = {t.get("id") for t in topics}
+    if len(topic_ids) != len(topics):
+        report.error(where_pack, "two topics share an id")
+
+    runner_name = pack.get("runner")
+    runner = RUNNERS.get(runner_name) if runner_name else None
+    if runner_name and runner is None:
+        report.error(where_pack, f"unknown runner {runner_name!r} (known: {sorted(RUNNERS)})")
+
+    listed = list(pack.get("cardFiles", []))
+    on_disk = sorted(str(p.relative_to(pack_dir)) for p in (pack_dir / "cards").glob("*.json"))
+    for path in on_disk:
+        if path not in listed:
+            report.error(where_pack, f"{path} exists but isn't in cardFiles")
+    for path in listed:
+        if path not in on_disk:
+            report.error(where_pack, f"cardFiles lists {path}, which doesn't exist")
+
+    index_path = pack_dir / "index.ts"
+    index_src = index_path.read_text(encoding="utf-8") if index_path.exists() else ""
+    if not index_src:
+        report.error(str(index_path.relative_to(ROOT)), "missing: the app loads the pack through this file")
+    for path in listed:
+        if index_src and f"'./{path}'" not in index_src:
+            report.error(str(index_path.relative_to(ROOT)), f"doesn't import ./{path}, so the app won't see those cards")
+
+    id_prefix = pack.get("idPrefix", "")
+    hooks: dict[str, str] = {}
+    count = 0
+    for rel in listed:
+        file_path = pack_dir / rel
+        if not file_path.exists():
+            continue
+        where_file = str(file_path.relative_to(ROOT))
+        try:
+            cards = json.loads(file_path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as exc:
+            report.error(where_file, f"not valid JSON: {exc}")
+            continue
+        if not isinstance(cards, list):
+            report.error(where_file, "must be a list of cards")
+            continue
+        for i, card in enumerate(cards):
+            if not isinstance(card, dict):
+                report.error(f"{where_file}[{i}]", "card must be an object")
+                continue
+            count += 1
+            card_id = card.get("id", f"#{i}")
+            where = f"{where_file} {card_id}"
+            if isinstance(card_id, str):
+                if not card_id.startswith(id_prefix):
+                    report.error(where, f"id must start with {id_prefix!r}")
+                if card_id in seen_ids:
+                    report.error(where, f"duplicate id (also in {seen_ids[card_id]})")
+                seen_ids[card_id] = where_file
+            hook = card.get("hook")
+            if isinstance(hook, str):
+                key = " ".join(hook.lower().split())
+                if key in hooks:
+                    report.error(where, f"same hook as {hooks[key]}")
+                hooks[key] = str(card_id)
+            check_fields(card, where, topic_ids, report)
+            if runner and card.get("type") in CARD_TYPES:
+                check_code(card, where, runner, report, show)
+            elif "code" in card and not runner:
+                report.warn(where, "pack has no runner, so this code wasn't run")
+    return count
+
+
+def main() -> int:
+    show = "--show" in sys.argv[1:]
+    report = Report()
+    seen_ids: dict[str, str] = {}
+    pack_dirs = sorted(p.parent for p in PACKS_DIR.glob("*/pack.json"))
+    if not pack_dirs:
+        print(f"No packs found in {PACKS_DIR}")
+        return 1
+
+    total = 0
+    for pack_dir in pack_dirs:
+        total += check_pack(pack_dir, seen_ids, report, show)
+
+    for w in report.warnings:
+        print(f"warning  {w}")
+    for e in report.errors:
+        print(f"ERROR    {e}")
+    print(f"\nChecked {total} cards in {len(pack_dirs)} pack(s): "
+          f"{len(report.errors)} error(s), {len(report.warnings)} warning(s).")
+    return 1 if report.errors else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

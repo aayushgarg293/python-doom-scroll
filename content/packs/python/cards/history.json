@@ -1,0 +1,58 @@
+[
+  {
+    "id": "py-history-001",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "Python is named after a comedy show, not a snake.",
+    "body": "Its creator, Guido van Rossum, was reading scripts from *Monty Python's Flying Circus*, a 1970s British comedy show. He wanted a name that was short, unique and slightly mysterious. The snake logo came later."
+  },
+  {
+    "id": "py-history-002",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "Python started as a Christmas holiday side project.",
+    "body": "In December 1989, Guido van Rossum began writing Python to keep himself busy over the holidays. The first public version came out in February 1991."
+  },
+  {
+    "id": "py-history-003",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "Python is older than Java and JavaScript.",
+    "body": "Python's first release was in 1991. Java and JavaScript both arrived in 1995. Python just took longer to become famous, and today it's one of the most used languages in the world."
+  },
+  {
+    "id": "py-history-004",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "Type one secret line and Python shares its philosophy.",
+    "body": "Run `import this` and Python prints *The Zen of Python*: 19 short rules written by Tim Peters. Two favourites: \"Simple is better than complex\" and \"Readability counts.\""
+  },
+  {
+    "id": "py-history-005",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "Python once broke its own code on purpose.",
+    "body": "Python 3 arrived in 2008 and fixed old design mistakes, but most Python 2 code wouldn't run on it. The switch took over ten years; Python 2 was retired in 2020. Even `print` changed: it got its brackets."
+  },
+  {
+    "id": "py-history-006",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "Python's creator had a funny job title for decades.",
+    "body": "Guido van Rossum was known as Python's \"Benevolent Dictator For Life\": he had the final say on every change. He stepped down in 2018, and a five-person steering council now guides Python."
+  },
+  {
+    "id": "py-history-007",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "\"Hello, world\" is older than Python itself.",
+    "body": "Printing \"hello, world\" as a first program was made famous by a 1978 book about the C language, by Brian Kernighan and Dennis Ritchie. Programmers in almost every language still start this way."
+  }
+]
