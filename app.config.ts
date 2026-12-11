@@ -1,6 +1,6 @@
 import type { ExpoConfig } from 'expo/config';
 
-const BACKGROUND = '#0E1116';
+const BACKGROUND = '#1C1410';
 
 const config: ExpoConfig = {
   name: 'Python Doom Scroll',

@@ -29,6 +29,7 @@ v0 (build these first):
 - `syntax`: one concept in ~10 seconds, with a 1–5 line example
 - `predict`: "What does this print?" Show code, user picks from options, reveal + explanation
 - `quiz`: multiple choice on a concept
+- `truefalse` (added after v0): a statement on a paper chit; drag it left for False, right for True (or tap the buttons)
 
 v1:
 - `bug`: spot-the-bug, tap the broken line
@@ -59,10 +60,23 @@ Types live in `src/engine/types.ts`; `scripts/verify_cards.py` enforces them.
 - `error`: the code is meant to crash with this exception (e.g. `"NameError"`). A predict card's answer is then `"Error"`. Verified.
 - `stdin`: pretend typing fed to `input()` calls, also shown on the card.
 - `tags`: currently only `"try-it"` (a "now try this in a real file" nudge).
-- No `pack` field: a card's pack is its folder. Each pack has `content/packs/<id>/pack.json` (name, topic path in order, sprinkle topics like history, `sprinkleEvery`, `cardFiles`) and an `index.ts` that imports every card file.
-- Required per type: fact → hook, body; syntax → hook, code, body (+ output if it prints); predict → code, options, answer, explanation; quiz → options, answer, explanation.
+- `truefalse` cards: `hook` is the statement, `answer` is `"True"` or `"False"`, no `options`. Optional `proof`: hidden code the checker runs, which must print the answer (`print(...)` → `True`/`False`). Add one whenever the claim can be shown in code.
+- Look fields (any card): `mood` (`"arcade"` or `"zine"`, see Design), `note` (a handwritten margin scribble, ≤ 6 words, e.g. "look at the P!"), `doodle` (a name from `src/doodles/doodles.json`; defaults by card type).
+- No `pack` field: a card's pack is its folder. Each pack has `content/packs/<id>/pack.json` (name, topic path in order, sprinkle topics like history, `sprinkleEvery`, `cardFiles`) and an `index.ts` that imports every card file. Every topic lists its `colors` (names from `src/palette.json`) and may set a `mood` for all its cards.
+- Required per type: fact → hook, body; syntax → hook, code, body (+ output if it prints); predict → code, options, answer, explanation; quiz → options, answer, explanation; truefalse → answer, explanation.
 
 Fields that don't apply to a type are simply omitted. Give each card a stable `id`, since progress is keyed on it.
+
+## Design (chosen: "D", home look + moods)
+
+Decided with Aayush on a mockup canvas (four directions compared; D won). Keep to it.
+
+- **Home look:** each card is a bold full-colour poster in its **topic's colours** (cards in a topic take turns, never the same colour twice in a row). Big Bricolage Grotesque hooks, dark code blocks, tilted sticker-style answer buttons with hard shadows, handwritten (Kalam) verdict stamps and margin notes, light print grain.
+- **Palette** (`src/palette.json`): haldi, sindoor, peacock, neel, gulabi, cobalt, mint, ink. Topic colours: Meet Python = mint/neel/sindoor, Variables = haldi/gulabi/peacock; pick 3 for each new topic.
+- **Moods** change the costume, never the bones (same header, label, hook, buttons): `arcade` (neon CRT, pixel-font labels only, chiptune sounds) for games/"level up" content; `zine` (paper, tape, Rozha One hooks, tabla/manjira sounds) for history and stories. Aim for roughly 1 card in 8 wearing a mood.
+- **Doodles** are drawn in code (`src/doodles/doodles.json`, measured by `scripts/measure_doodles.js`) and draw themselves when a card comes on screen. AI-made illustrations only for a few hero images (chapter covers, app icon), in a matching style.
+- **Sounds** are synthesised by `scripts/make_sounds.py` (pop/bell/thump at home; blip/levelup/hit in arcade; tabla/manjira in zine), with a mute switch on every card.
+- Hinglish flavour in stamps and zine labels ("ekdum sahi!", "Pata hai?"), English everywhere teaching happens.
 
 ## Beginner topic path (Python pack)
 

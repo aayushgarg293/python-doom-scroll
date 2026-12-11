@@ -12,4 +12,10 @@ module.exports = defineConfig([
     },
   },
   { rules: { 'react-hooks/exhaustive-deps': 'error', 'no-console': ['warn', { allow: ['warn', 'error'] }] } },
+  {
+    // Node scripts run outside the app and report to the terminal.
+    files: ['scripts/**/*.js'],
+    languageOptions: { globals: { __dirname: 'readonly', require: 'readonly', process: 'readonly' } },
+    rules: { 'no-console': 'off' },
+  },
 ]);

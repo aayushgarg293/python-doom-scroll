@@ -45,7 +45,7 @@ Cards are JSON files in `content/packs/python/cards/`. A "what does this print?"
 | Field | What it's for |
 |---|---|
 | `id` | Never changes; progress is saved against it |
-| `type` | `fact`, `syntax` (learn), `predict` (what does this print?), `quiz` |
+| `type` | `fact`, `syntax` (learn), `predict` (what does this print?), `quiz`, `truefalse` |
 | `hook` | The one curious line shown first (12 words max) |
 | `code` | 1–5 lines of Python |
 | `options`, `answer` | The choices, and the right one written out exactly |
@@ -54,6 +54,10 @@ Cards are JSON files in `content/packs/python/cards/`. A "what does this print?"
 | `stdin` | Pretend typing, for code that uses `input()` |
 | `explanation` | One line on *why* (predict and quiz) |
 | `body` | The deeper explanation behind "Explain it" / "Tell me more" |
+| `proof` | True/false cards: hidden code that must print the answer (`True` or `False`) |
+| `mood` | `arcade` or `zine`: dresses this card in a different look and sounds |
+| `note` | A short handwritten note in the margin |
+| `doodle` | Which hand-drawn doodle to show (see `src/doodles/doodles.json`) |
 
 ## The card checker
 
@@ -87,8 +91,14 @@ Without them the APK job fails on purpose. Keep a private backup of the keystore
 ## Project layout
 
 ```
-content/packs/<pack>/      pack.json (topic path), index.ts, cards/*.json
+content/packs/<pack>/      pack.json (topic path and colours), index.ts, cards/*.json
 src/engine/                card types, feed order, progress, code colouring (no Python-specific logic)
-src/components/            the feed screen and card views
+src/components/            the feed screen, pager and card views
+src/theme.ts               the home look and the moods (colours, fonts, words, sounds)
+src/palette.json           the colour names topics use
+src/doodles/doodles.json   hand-drawn doodles as SVG strokes
+assets/sounds/             sound effects, made by scripts/make_sounds.py
 scripts/verify_cards.py    the card checker
+scripts/make_sounds.py     synthesises the sound effects
+scripts/measure_doodles.js measures doodle strokes after editing them
 ```
