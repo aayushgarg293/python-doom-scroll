@@ -26,8 +26,8 @@ export const fonts = {
   hand: 'Kalam_700Bold',
   serif: 'RozhaOne_400Regular',
   pixel: 'PressStart2P_400Regular',
-  mono: 'JetBrainsMono_400Regular',
-  monoBold: 'JetBrainsMono_700Bold',
+  mono: 'JetBrainsMonoNL_Regular',
+  monoBold: 'JetBrainsMonoNL_Bold',
 };
 
 export type Texture = 'grain' | 'paper' | 'crt';

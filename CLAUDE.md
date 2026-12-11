@@ -72,6 +72,7 @@ Fields that don't apply to a type are simply omitted. Give each card a stable `i
 Decided with Aayush on a mockup canvas (four directions compared; D won). Keep to it.
 
 - **Home look:** each card is a bold full-colour poster in its **topic's colours** (cards in a topic take turns, never the same colour twice in a row). Big Bricolage Grotesque hooks, dark code blocks, tilted sticker-style answer buttons with hard shadows, handwritten (Kalam) verdict stamps and margin notes, light print grain.
+- **Code font:** JetBrains Mono with its ligatures removed (`assets/fonts/`, made by `scripts/make_code_font.py`), so `>=` and `!=` never turn into ≥ and ≠ that a beginner can't type.
 - **Palette** (`src/palette.json`): haldi, sindoor, peacock, neel, gulabi, cobalt, mint, ink. Topic colours: Meet Python = mint/neel/sindoor, Variables = haldi/gulabi/peacock; pick 3 for each new topic.
 - **Moods** change the costume, never the bones (same header, label, hook, buttons): `arcade` (neon CRT, pixel-font labels only, chiptune sounds) for games/"level up" content; `zine` (paper, tape, Rozha One hooks, tabla/manjira sounds) for history and stories. Aim for roughly 1 card in 8 wearing a mood.
 - **Doodles** are drawn in code (`src/doodles/doodles.json`, measured by `scripts/measure_doodles.js`) and draw themselves when a card comes on screen. AI-made illustrations only for a few hero images (chapter covers, app icon), in a matching style.
