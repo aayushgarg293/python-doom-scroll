@@ -1,0 +1,146 @@
+name: Checks + Android preview
+
+on:
+  push:
+    branches: ['**']
+    paths-ignore:
+      - '**/*.md'
+  pull_request:
+  workflow_dispatch:
+
+# A newer push to the same branch cancels the run that is still going.
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  NODE_OPTIONS: --max-old-space-size=4096
+  # Preview APKs only ever go on real phones (ARM).
+  APK_ARCHS: armeabi-v7a,arm64-v8a
+
+jobs:
+  checks:
+    name: Cards + code checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+
+      - name: Verify every card with real Python
+        run: python scripts/verify_cards.py
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: lts/*
+          cache: npm
+
+      - run: npm ci
+
+      - name: Type check
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Unit tests
+        run: npm test -- --ci
+
+  apk:
+    name: Preview APK
+    needs: checks
+    # Pull requests from forks only get the checks.
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: lts/*
+          cache: npm
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v5
+        with:
+          cache-read-only: false
+
+      - name: Give Gradle more memory
+        run: |
+          mkdir -p ~/.gradle
+          echo "org.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8" >> ~/.gradle/gradle.properties
+
+      - run: npm ci
+
+      - name: Set the version code
+        run: echo "ANDROID_VERSION_CODE=${GITHUB_RUN_NUMBER}" >> "$GITHUB_ENV"
+
+      - name: Generate the native Android project
+        run: npx expo prebuild --platform android --clean --no-install
+
+      - name: Build release APK (signed with the debug key)
+        working-directory: android
+        run: ./gradlew assembleRelease --no-daemon --stacktrace -PreactNativeArchitectures=${{ env.APK_ARCHS }}
+
+      - name: Name the APK
+        run: |
+          src=$(ls android/app/build/outputs/apk/release/*.apk | head -n 1)
+          mkdir -p dist-apk
+          cp "$src" "dist-apk/python-doom-scroll-${GITHUB_RUN_NUMBER}-${GITHUB_SHA::7}.apk"
+          ls -lh dist-apk
+
+      - uses: actions/upload-artifact@v5
+        with:
+          name: preview-apk
+          path: dist-apk/*.apk
+          if-no-files-found: error
+          retention-days: 30
+
+  preview-release:
+    name: Publish "preview" pre-release
+    needs: apk
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    concurrency:
+      group: preview-release
+      cancel-in-progress: false
+    steps:
+      - uses: actions/download-artifact@v5
+        with:
+          name: preview-apk
+          path: dist-apk
+
+      - name: Replace the preview release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          apk=$(ls dist-apk/*.apk | head -n 1)
+          gh release delete preview --cleanup-tag --yes || true
+          gh api -X DELETE "repos/${GH_REPO}/git/refs/tags/preview" 2>/dev/null || true
+          {
+            echo "Latest preview build from \`${GITHUB_REF_NAME}\` at ${GITHUB_SHA::7} (run #${GITHUB_RUN_NUMBER})."
+            echo
+            echo "**Install:** open this page on your Android phone, tap the .apk file below, and allow installs from your browser when asked."
+            echo
+            echo "Signed with a debug key: for testing, not for the Play Store."
+          } > notes.md
+          gh release create preview "$apk" \
+            --prerelease \
+            --target "$GITHUB_SHA" \
+            --title "Preview build #${GITHUB_RUN_NUMBER}" \
+            --notes-file notes.md
