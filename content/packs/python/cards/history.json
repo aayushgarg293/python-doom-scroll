@@ -129,5 +129,41 @@
     "doodle": "rocket",
     "hook": "Python's creator came out of retirement to join Microsoft.",
     "body": "Guido worked at Google and then Dropbox. He retired in 2019, got bored within a year, and joined Microsoft in 2020 to help make Python faster."
+  },
+  {
+    "id": "py-history-016",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "sparkle",
+    "hook": "One silly import line opens a comic in your browser.",
+    "body": "Type `import antigravity` and run it. Python opens a famous xkcd web comic in which a stick figure learns Python and flies away. Python's makers love a hidden joke."
+  },
+  {
+    "id": "py-history-017",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "speech",
+    "hook": "Ask Python for curly brackets and it answers: not a chance.",
+    "body": "Many languages group lines with `{ }`. Python uses indentation instead. Run `from __future__ import braces` and Python replies with an error that says *not a chance*. It's a joke built into the language."
+  },
+  {
+    "id": "py-history-018",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "book",
+    "hook": "Python 2 was officially retired on New Year's Day 2020.",
+    "body": "Python 3 came out in 2008, but moving old code took years. Python's team kept fixing Python 2 until 1 January 2020, then stopped for good. Everything you learn here is Python 3."
+  },
+  {
+    "id": "py-history-019",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "Python comes with \"batteries included\".",
+    "body": "That's the Python motto for its huge built-in toolbox, called the **standard library**. Maths, dates, random numbers, files, even web pages: lots of it works straight away, with nothing extra to download."
   }
 ]

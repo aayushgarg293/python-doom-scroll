@@ -98,5 +98,41 @@
     "doodle": "star",
     "hook": "Python topped a famous language-popularity chart in 2021.",
     "body": "The TIOBE index ranks programming languages every month by how much people search for them. In October 2021, Python reached number one for the first time."
+  },
+  {
+    "id": "py-world-012",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "star",
+    "hook": "Python became the most-used language on GitHub in 2024.",
+    "body": "GitHub is where millions of people share their code. Its yearly report in 2024 found Python had overtaken JavaScript as the language used most there, boosted by AI and data science."
+  },
+  {
+    "id": "py-world-013",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "book",
+    "hook": "Jupyter, a favourite tool of scientists, hides three languages in its name.",
+    "body": "Jupyter notebooks mix code, notes and charts on one page. The name is built from **Ju**lia, **Py**thon and **R**, three languages people use for science and data."
+  },
+  {
+    "id": "py-world-014",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "heart",
+    "hook": "Python's data toolkit pandas isn't named after the animal.",
+    "body": "**pandas** is the go-to Python tool for working with tables of data, like a supercharged spreadsheet. Its name comes from *panel data*, a term for tables of numbers measured over time."
+  },
+  {
+    "id": "py-world-015",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "rocket",
+    "hook": "Python has a free library of over 500,000 add-ons.",
+    "body": "It's called **PyPI**, the Python Package Index. People share ready-made code there for games, websites, AI and more. One command, `pip install`, downloads any of them."
   }
 ]
