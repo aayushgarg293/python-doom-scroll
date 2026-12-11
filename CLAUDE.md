@@ -30,9 +30,9 @@ v0 (build these first):
 - `predict`: "What does this print?" Show code, user picks from options, reveal + explanation
 - `quiz`: multiple choice on a concept
 - `truefalse` (added after v0): a statement on a paper chit; drag it left for False, right for True (or tap the buttons)
+- `bug` (added in wave 1): spot the bug. Numbered code lines; tap the broken one, then see the fixed line
 
 v1:
-- `bug`: spot-the-bug, tap the broken line
 - `run`: editable snippet, run it with Pyodide, see output
 - `series`: multi-part story cards ("Part 2/5: how Python runs your code")
 
@@ -63,7 +63,8 @@ Types live in `src/engine/types.ts`; `scripts/verify_cards.py` enforces them.
 - `truefalse` cards: `hook` is the statement, `answer` is `"True"` or `"False"`, no `options`. Optional `proof`: hidden code the checker runs, which must print the answer (`print(...)` → `True`/`False`). Add one whenever the claim can be shown in code.
 - Look fields (any card): `mood` (`"arcade"` or `"zine"`, see Design), `note` (a handwritten margin scribble, ≤ 6 words, e.g. "look at the P!"), `doodle` (a name from `src/doodles/doodles.json`; defaults by card type).
 - No `pack` field: a card's pack is its folder. Each pack has `content/packs/<id>/pack.json` (name, topic path in order, sprinkle topics like history, `sprinkleEvery`, `cardFiles`) and an `index.ts` that imports every card file. Every topic lists its `colors` (names from `src/palette.json`) and may set a `mood` for all its cards.
-- Required per type: fact → hook, body; syntax → hook, code, body (+ output if it prints); predict → code, options, answer, explanation; quiz → options, answer, explanation; truefalse → answer, explanation.
+- `bug` cards: `fix` is `code` with exactly one line changed; that line is the answer (the app works it out, so no `options`/`answer`). The card shows the symptom: `error` (it crashes) or `output` (what it wrongly prints, `""` for nothing). The checker runs both versions: the broken one must fail that way, the fix must run and behave differently.
+- Required per type: fact → hook, body; syntax → hook, code, body (+ output if it prints); predict → code, options, answer, explanation; quiz → options, answer, explanation; truefalse → answer, explanation; bug → code, fix, explanation (+ error or output).
 
 Fields that don't apply to a type are simply omitted. Give each card a stable `id`, since progress is keyed on it.
 
@@ -108,7 +109,7 @@ After topic 17, later stages continue in the same feed (outline in `content/pack
 
 - Hook: ≤ 12 words, curiosity-driven, no jargon.
 - Body: ≤ ~60 words. Short sentences.
-- Code: 1–5 lines, everyday names with a light Indian flavour (`chai_count`, `virat_runs`, `train_seats`, `samosa_price`), never `foo`/`x` unless the card is about naming.
+- Code: 1–7 lines (aim for 5), everyday names with a light Indian flavour (`chai_count`, `virat_runs`, `train_seats`, `samosa_price`), never `foo`/`x` unless the card is about naming.
 - Friendly, a little playful, never condescending.
 - Every `predict`/`quiz` card has a one-line explanation of *why*.
 
@@ -134,7 +135,7 @@ After topic 17, later stages continue in the same feed (outline in `content/pack
 - Dark theme, big readable monospace code blocks, works one-handed
 
 **Version 1**
-- `bug`, `run` (Pyodide WebView), `series` cards
+- `run` (Pyodide WebView), `series` cards
 - Spaced-repetition review + level progression
 - Topic map / progress screen, streaks
 - Grow to ~1,000 cards (full path)
