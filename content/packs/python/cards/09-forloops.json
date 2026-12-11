@@ -1,1 +1,491 @@
-[]
+[
+  {
+    "id": "py-forloops-001",
+    "type": "syntax",
+    "topic": "forloops",
+    "level": 1,
+    "doodle": "cricket",
+    "hook": "Do the same thing to every item, without copy-pasting.",
+    "code": "team = [\"Rohit\", \"Virat\", \"Gill\"]\nfor player in team:\n    print(player)",
+    "output": "Rohit\nVirat\nGill",
+    "body": "This is a **loop**: code that repeats. `for player in team:` means *take each item in team, one at a time, and call it player*. The indented line runs once per item, so three names give three prints. The colon and the indent work just like with `if`."
+  },
+  {
+    "id": "py-forloops-002",
+    "type": "predict",
+    "topic": "forloops",
+    "level": 1,
+    "doodle": "train",
+    "hook": "Three stations, one print line. What shows up?",
+    "code": "stations = [\"Pune\", \"Agra\", \"Goa\"]\nfor station in stations:\n    print(\"Next stop:\", station)",
+    "options": [
+      "Next stop: Pune",
+      "Next stop: Pune\nNext stop: Agra\nNext stop: Goa",
+      "Next stop: station\nNext stop: station\nNext stop: station",
+      "Next stop: Goa"
+    ],
+    "answer": "Next stop: Pune\nNext stop: Agra\nNext stop: Goa",
+    "explanation": "The indented line runs once for each item, and station holds a new item every time. Three stations, three lines.",
+    "body": "Each trip through a loop is called a **round**. Programmers also call it an *iteration*, a fancy word for one repeat."
+  },
+  {
+    "id": "py-forloops-003",
+    "type": "quiz",
+    "topic": "forloops",
+    "level": 1,
+    "doodle": "question",
+    "hook": "In for snack in snacks:, what exactly is snack?",
+    "options": [
+      "The whole list",
+      "One item, a new one each round",
+      "A copy of the whole list",
+      "A word Python already knows"
+    ],
+    "answer": "One item, a new one each round",
+    "explanation": "snack is the loop variable: a name that holds one item at a time. Each round, Python puts the next item from snacks into it."
+  },
+  {
+    "id": "py-forloops-004",
+    "type": "truefalse",
+    "topic": "forloops",
+    "level": 1,
+    "hook": "The loop variable must be the list's name without the s.",
+    "answer": "False",
+    "explanation": "Any name works: for banana in players: runs fine. Still, pick a name that describes one item, like player, so the code reads well.",
+    "proof": "players = [\"Rohit\", \"Virat\"]\nseen = []\nfor banana in players:\n    seen.append(banana)\nprint(seen != players)"
+  },
+  {
+    "id": "py-forloops-005",
+    "type": "predict",
+    "topic": "forloops",
+    "level": 1,
+    "doodle": "chai",
+    "note": "it's just a label",
+    "hook": "The loop variable is called chai. What gets printed?",
+    "code": "snacks = [\"poha\", \"idli\", \"vada\"]\nfor chai in snacks:\n    print(chai)",
+    "options": [
+      "chai\nchai\nchai",
+      "poha\nidli\nvada",
+      "snacks",
+      "Error"
+    ],
+    "answer": "poha\nidli\nvada",
+    "explanation": "The name after for is just a label you pick. Python fills it with each item from snacks in turn, whatever it's called."
+  },
+  {
+    "id": "py-forloops-006",
+    "type": "syntax",
+    "topic": "forloops",
+    "level": 1,
+    "hook": "Which lines repeat? The spaces at the start decide.",
+    "code": "for run in [4, 6, 1]:\n    print(\"Runs:\", run)\nprint(\"Over finished\")",
+    "output": "Runs: 4\nRuns: 6\nRuns: 1\nOver finished",
+    "body": "Same rule as `if`: every line indented under the `for` belongs to the loop and repeats each round. The first line back at the left edge isn't part of it, so it runs once, after the loop has finished."
+  },
+  {
+    "id": "py-forloops-007",
+    "type": "bug",
+    "topic": "forloops",
+    "level": 1,
+    "hook": "\"All aboard!\" should print once, at the end. It doesn't.",
+    "code": "names = [\"Riya\", \"Arjun\", \"Meera\"]\nfor name in names:\n    print(name, \"boarded\")\n    print(\"All aboard!\")",
+    "fix": "names = [\"Riya\", \"Arjun\", \"Meera\"]\nfor name in names:\n    print(name, \"boarded\")\nprint(\"All aboard!\")",
+    "output": "Riya boarded\nAll aboard!\nArjun boarded\nAll aboard!\nMeera boarded\nAll aboard!",
+    "explanation": "The last line is indented, so it's inside the loop and runs every round. Move it back to the left edge and it runs once, after the loop ends."
+  },
+  {
+    "id": "py-forloops-008",
+    "type": "bug",
+    "topic": "forloops",
+    "level": 1,
+    "hook": "Python won't even start this loop. Which line is broken?",
+    "code": "scores = [6, 4, 10]\nfor score in scores\n    print(score)",
+    "fix": "scores = [6, 4, 10]\nfor score in scores:\n    print(score)",
+    "error": "SyntaxError",
+    "explanation": "A for line must end with a colon, just like an if line. Without it, Python stops with a SyntaxError before running anything."
+  },
+  {
+    "id": "py-forloops-009",
+    "type": "predict",
+    "topic": "forloops",
+    "level": 1,
+    "hook": "Loop over a word instead of a list. What comes out?",
+    "code": "for letter in \"chai\":\n    print(letter)",
+    "options": [
+      "chai",
+      "c\nh\na\ni",
+      "c",
+      "Error"
+    ],
+    "answer": "c\nh\na\ni",
+    "explanation": "A string is a row of letters, so a for loop visits them one by one. Each round, letter holds the next one."
+  },
+  {
+    "id": "py-forloops-010",
+    "type": "truefalse",
+    "topic": "forloops",
+    "level": 1,
+    "hook": "A loop over a sentence skips the spaces.",
+    "answer": "False",
+    "explanation": "A space is a character like any other. A loop over \"hi there\" runs 8 times, and one of those rounds hands you a space.",
+    "proof": "spaces = 0\nfor letter in \"hi there\":\n    if letter == \" \":\n        spaces += 1\nprint(spaces == 0)"
+  },
+  {
+    "id": "py-forloops-011",
+    "type": "syntax",
+    "topic": "forloops",
+    "level": 1,
+    "hook": "range(5) gives five numbers. They're not the ones you'd guess.",
+    "code": "for number in range(5):\n    print(number)",
+    "output": "0\n1\n2\n3\n4",
+    "body": "`range(5)` makes the numbers 0, 1, 2, 3, 4. It starts at 0 (like string positions) and stops *before* 5. That's still five numbers, so the loop runs five times. Handy whenever you want something repeated a set number of times."
+  },
+  {
+    "id": "py-forloops-012",
+    "type": "truefalse",
+    "topic": "forloops",
+    "level": 1,
+    "hook": "range(3) gives you the numbers 1, 2 and 3.",
+    "answer": "False",
+    "explanation": "range(3) gives 0, 1 and 2. It starts at 0 and stops just before 3. Still three numbers, so a loop over it runs three times.",
+    "proof": "print(list(range(3)) == [1, 2, 3])"
+  },
+  {
+    "id": "py-forloops-013",
+    "type": "bug",
+    "topic": "forloops",
+    "level": 1,
+    "hook": "Stir the chai three times, it says. Python refuses.",
+    "code": "for turn in 3:\n    print(\"Stir the chai\")",
+    "fix": "for turn in range(3):\n    print(\"Stir the chai\")",
+    "error": "TypeError",
+    "explanation": "A for loop needs something with items in it, like a list, a string or a range. A plain 3 has no items. range(3) turns it into three rounds."
+  },
+  {
+    "id": "py-forloops-014",
+    "type": "predict",
+    "topic": "forloops",
+    "level": 1,
+    "hook": "Give range a starting number too. Where does it begin?",
+    "code": "for day in range(1, 4):\n    print(\"Day\", day)",
+    "options": [
+      "Day 1\nDay 2\nDay 3",
+      "Day 1\nDay 2\nDay 3\nDay 4",
+      "Day 0\nDay 1\nDay 2\nDay 3",
+      "Day 1\nDay 4"
+    ],
+    "answer": "Day 1\nDay 2\nDay 3",
+    "explanation": "range(1, 4) starts at 1 and stops just before 4. The first number is where to start; the second is where to stop, and it's never included."
+  },
+  {
+    "id": "py-forloops-015",
+    "type": "truefalse",
+    "topic": "forloops",
+    "level": 1,
+    "hook": "range(5) and range(0, 5) give exactly the same numbers.",
+    "answer": "True",
+    "explanation": "With one number, range starts at 0 by itself. range(0, 5) just says it out loud. Both give 0, 1, 2, 3, 4.",
+    "proof": "print(list(range(5)) == list(range(0, 5)))"
+  },
+  {
+    "id": "py-forloops-016",
+    "type": "quiz",
+    "topic": "forloops",
+    "level": 1,
+    "hook": "A third number inside range. What does range(2, 11, 2) give?",
+    "options": [
+      "2, 4, 6, 8",
+      "0, 2, 4, 6, 8, 10",
+      "2, 4, 6, 8, 10",
+      "2, 11, 2"
+    ],
+    "answer": "2, 4, 6, 8, 10",
+    "explanation": "The third number is the step: how far to jump each time. Start at 2, jump by 2, stop before 11. So 10 makes it in."
+  },
+  {
+    "id": "py-forloops-017",
+    "type": "predict",
+    "topic": "forloops",
+    "level": 1,
+    "doodle": "rocket",
+    "hook": "Counting backwards for a launch. Does 0 get printed?",
+    "code": "for count in range(3, 0, -1):\n    print(count)\nprint(\"Liftoff!\")",
+    "options": [
+      "3\n2\n1\n0\nLiftoff!",
+      "3\n2\n1\nLiftoff!",
+      "1\n2\n3\nLiftoff!",
+      "Liftoff!"
+    ],
+    "answer": "3\n2\n1\nLiftoff!",
+    "explanation": "A step of -1 counts down: 3, 2, 1. The stop number is never included, even going backwards, so 0 doesn't print."
+  },
+  {
+    "id": "py-forloops-018",
+    "type": "bug",
+    "topic": "forloops",
+    "level": 1,
+    "hook": "An over has six balls. Why does this stop at five?",
+    "code": "for ball in range(1, 6):\n    print(\"Ball\", ball)\nprint(\"Over!\")",
+    "fix": "for ball in range(1, 7):\n    print(\"Ball\", ball)\nprint(\"Over!\")",
+    "output": "Ball 1\nBall 2\nBall 3\nBall 4\nBall 5\nOver!",
+    "explanation": "range stops just before its second number, so range(1, 6) ends at 5. To include 6, the stop must be one more: range(1, 7)."
+  },
+  {
+    "id": "py-forloops-019",
+    "type": "syntax",
+    "topic": "forloops",
+    "level": 1,
+    "doodle": "samosa",
+    "hook": "How a shopkeeper adds up your bill, the loop way.",
+    "code": "prices = [20, 15, 40]\ntotal = 0\nfor price in prices:\n    total += price\nprint(total)",
+    "output": "75",
+    "body": "This is a **running total**. Start `total` at 0, before the loop. Each round, `total += price` adds the next price on: 20, then 35, then 75. The `print` sits outside the loop, so it runs once, at the end."
+  },
+  {
+    "id": "py-forloops-020",
+    "type": "predict",
+    "topic": "forloops",
+    "level": 1,
+    "note": "where does total start?",
+    "hook": "Adding up three bills. What's the total, really?",
+    "code": "bills = [120, 80, 50]\nfor bill in bills:\n    total = 0\n    total += bill\nprint(total)",
+    "options": [
+      "250",
+      "120",
+      "50",
+      "0"
+    ],
+    "answer": "50",
+    "explanation": "total = 0 sits inside the loop, so it wipes total back to 0 every round. Only the last bill, 50, survives. Put total = 0 before the loop."
+  },
+  {
+    "id": "py-forloops-021",
+    "type": "bug",
+    "topic": "forloops",
+    "level": 1,
+    "hook": "Four, six and one make 11. So why does it say 12?",
+    "code": "runs = [4, 6, 1]\ntotal = 1\nfor run in runs:\n    total += run\nprint(total)",
+    "fix": "runs = [4, 6, 1]\ntotal = 0\nfor run in runs:\n    total += run\nprint(total)",
+    "output": "12",
+    "explanation": "A running total must start at 0. Starting at 1 sneaks an extra run into the sum before the loop even begins."
+  },
+  {
+    "id": "py-forloops-022",
+    "type": "predict",
+    "topic": "forloops",
+    "level": 1,
+    "doodle": "tick",
+    "hook": "Count only the passing marks. What number comes out?",
+    "code": "marks = [35, 72, 90, 28]\npassed = 0\nfor mark in marks:\n    if mark >= 40:\n        passed += 1\nprint(passed)",
+    "options": [
+      "4",
+      "2",
+      "162",
+      "0"
+    ],
+    "answer": "2",
+    "explanation": "Each round, the if checks one mark. Only 72 and 90 are 40 or more, so passed goes up by 1 twice.",
+    "body": "An `if` inside a loop lets you **count** only the items that match. Look at the double indent: `passed += 1` belongs to the `if`, and the `if` belongs to the loop."
+  },
+  {
+    "id": "py-forloops-023",
+    "type": "syntax",
+    "topic": "forloops",
+    "level": 1,
+    "hook": "Pick out just the cheap snacks into a brand-new list.",
+    "code": "prices = [30, 120, 15, 90]\ncheap = []\nfor price in prices:\n    if price < 50:\n        cheap.append(price)\nprint(cheap)",
+    "output": "[30, 15]",
+    "body": "Start with an empty list, `[]`, before the loop. Each round, the `if` checks one price, and `.append()` adds it to `cheap` only if it passes. This is called **filtering**: keeping just the items you want. The original `prices` list doesn't change."
+  },
+  {
+    "id": "py-forloops-024",
+    "type": "quiz",
+    "topic": "forloops",
+    "level": 1,
+    "hook": "Filling a new list in a loop. Where does [] go?",
+    "options": [
+      "Inside the loop",
+      "Before the loop",
+      "After the loop",
+      "Anywhere, it makes no difference"
+    ],
+    "answer": "Before the loop",
+    "explanation": "Inside the loop, it gets emptied again every round, just like total = 0. After the loop is too late: .append() would crash, since the list doesn't exist yet."
+  },
+  {
+    "id": "py-forloops-025",
+    "type": "truefalse",
+    "topic": "forloops",
+    "level": 1,
+    "hook": "A loop over an empty list still runs its block once.",
+    "answer": "False",
+    "explanation": "No items means no rounds. The indented lines are skipped, and Python moves straight on to whatever comes after the loop.",
+    "proof": "rounds = 0\nfor item in []:\n    rounds += 1\nprint(rounds == 1)"
+  },
+  {
+    "id": "py-forloops-026",
+    "type": "syntax",
+    "topic": "forloops",
+    "level": 1,
+    "doodle": "speech",
+    "hook": "Make print stay on the same line instead of jumping down.",
+    "code": "for letter in \"Riya\":\n    print(letter, end=\" \")\nprint(\"!\")",
+    "output": "R i y a !",
+    "body": "Normally `print()` finishes with a new line, so each print starts lower down. `end=\" \"` tells it to finish with a space instead, so everything stays on one line. The last `print` comes after the loop and adds the `!`."
+  },
+  {
+    "id": "py-forloops-027",
+    "type": "predict",
+    "topic": "forloops",
+    "level": 1,
+    "note": "count the plus signs",
+    "hook": "Plus signs between numbers. What exactly does it print?",
+    "code": "for number in range(1, 4):\n    print(number, end=\"+\")",
+    "options": [
+      "1+2+3",
+      "6",
+      "1+2+3+",
+      "1\n2\n3"
+    ],
+    "answer": "1+2+3+",
+    "explanation": "end=\"+\" goes after every print, including the last one. And it's just text, so nothing gets added up: no 6."
+  },
+  {
+    "id": "py-forloops-028",
+    "type": "predict",
+    "topic": "forloops",
+    "level": 1,
+    "hook": "Grab the first letter of each name. What word appears?",
+    "code": "names = [\"Riya\", \"Arjun\", \"Meera\"]\ninitials = \"\"\nfor name in names:\n    initials += name[0]\nprint(initials)",
+    "options": [
+      "R",
+      "RiyaArjunMeera",
+      "RAM",
+      "MAR"
+    ],
+    "answer": "RAM",
+    "explanation": "initials starts empty. Each round, += glues one first letter onto the end: R, then RA, then RAM.",
+    "body": "**Building up a string** works like a running total, but with text. Start with `\"\"`, empty text, before the loop, and add a piece each round."
+  },
+  {
+    "id": "py-forloops-029",
+    "type": "predict",
+    "topic": "forloops",
+    "level": 1,
+    "hook": "Positions and names, side by side. What does this print?",
+    "code": "team = [\"Rohit\", \"Virat\", \"Gill\"]\nfor i in range(len(team)):\n    print(i, team[i])",
+    "options": [
+      "1 Rohit\n2 Virat\n3 Gill",
+      "0 Rohit\n1 Virat\n2 Gill",
+      "Rohit\nVirat\nGill",
+      "Error"
+    ],
+    "answer": "0 Rohit\n1 Virat\n2 Gill",
+    "explanation": "len(team) is 3, so range(3) gives 0, 1, 2. Each round, team[i] grabs the name at that position.",
+    "body": "`i` is a habit programmers everywhere share: short for *index*, which means position. Use `range(len(...))` when you need each item's position as well as the item."
+  },
+  {
+    "id": "py-forloops-030",
+    "type": "quiz",
+    "topic": "forloops",
+    "level": 1,
+    "hook": "A list holds 4 snacks. What does range(len(snacks)) give?",
+    "options": [
+      "1, 2, 3, 4",
+      "0, 1, 2, 3, 4",
+      "4",
+      "0, 1, 2, 3"
+    ],
+    "answer": "0, 1, 2, 3",
+    "explanation": "len(snacks) is 4, and range(4) gives 0 to 3. Those are exactly the positions of the 4 snacks, since the first one sits at 0."
+  },
+  {
+    "id": "py-forloops-031",
+    "type": "predict",
+    "topic": "forloops",
+    "level": 1,
+    "hook": "enumerate hands over two things each round. What prints?",
+    "code": "menu = [\"poha\", \"vada\"]\nfor spot, dish in enumerate(menu):\n    print(spot, dish)",
+    "options": [
+      "0 poha\n1 vada",
+      "1 poha\n2 vada",
+      "poha\nvada",
+      "Error"
+    ],
+    "answer": "0 poha\n1 vada",
+    "explanation": "enumerate gives each item along with its position. Positions start at 0, so poha comes with 0 and vada with 1.",
+    "body": "Two names after `for`, split by a comma: the first gets the position, the second gets the item. It does the same job as `range(len(...))`, but reads more easily."
+  },
+  {
+    "id": "py-forloops-032",
+    "type": "predict",
+    "topic": "forloops",
+    "level": 2,
+    "note": "did the list change?",
+    "hook": "Double every price in the list. Did it work?",
+    "code": "prices = [10, 20, 30]\nfor price in prices:\n    price = price * 2\nprint(prices)",
+    "options": [
+      "[20, 40, 60]",
+      "[10, 20, 30]",
+      "60",
+      "Error"
+    ],
+    "answer": "[10, 20, 30]",
+    "explanation": "price only holds each number for a moment. Giving it a new value doesn't reach back into the list, so prices stays as it was."
+  },
+  {
+    "id": "py-forloops-033",
+    "type": "bug",
+    "topic": "forloops",
+    "level": 2,
+    "hook": "Now with positions. The prices still refuse to double.",
+    "code": "prices = [10, 20, 30]\nfor i in range(len(prices)):\n    price = prices[i] * 2\nprint(prices)",
+    "fix": "prices = [10, 20, 30]\nfor i in range(len(prices)):\n    prices[i] = prices[i] * 2\nprint(prices)",
+    "output": "[10, 20, 30]",
+    "explanation": "Line 3 stores the doubled number in a new name, price, and the list never hears about it. prices[i] = ... puts it back into the list at that position."
+  },
+  {
+    "id": "py-forloops-034",
+    "type": "syntax",
+    "topic": "forloops",
+    "level": 2,
+    "doodle": "chai",
+    "hook": "A loop inside a loop: every flavour in every size.",
+    "code": "flavours = [\"masala\", \"ginger\"]\nsizes = [\"small\", \"large\"]\nfor flavour in flavours:\n    for size in sizes:\n        print(size, flavour)",
+    "output": "small masala\nlarge masala\nsmall ginger\nlarge ginger",
+    "body": "The outer loop picks a flavour. Then the inner loop runs **all the way through** for that flavour, before the outer loop moves on. 2 flavours × 2 sizes = 4 prints. See the second indent: `print` belongs to the inner loop."
+  },
+  {
+    "id": "py-forloops-035",
+    "type": "predict",
+    "topic": "forloops",
+    "level": 2,
+    "mood": "arcade",
+    "doodle": "game",
+    "hook": "Boss round: a loop inside a loop. What's the final count?",
+    "code": "count = 0\nfor row in range(3):\n    for seat in range(4):\n        count += 1\n    count += 1\nprint(count)",
+    "options": [
+      "12",
+      "7",
+      "15",
+      "16"
+    ],
+    "answer": "15",
+    "explanation": "The inner line runs 4 times for each of the 3 rows: 12. The second count += 1 sits only in the outer loop, so it runs 3 times. 12 + 3 = 15."
+  },
+  {
+    "id": "py-forloops-036",
+    "type": "syntax",
+    "topic": "forloops",
+    "level": 1,
+    "doodle": "star",
+    "hook": "Your turn: print the times table of any number.",
+    "code": "num = int(input(\"Which table? \"))\nfor step in range(1, 6):\n    line = f\"{num} x {step} = \"\n    print(line + str(num * step))",
+    "stdin": "7",
+    "output": "Which table? 7\n7 x 1 = 7\n7 x 2 = 14\n7 x 3 = 21\n7 x 4 = 28\n7 x 5 = 35",
+    "body": "Save this as `table.py` and run it. Type any number you like. Each round builds one line of the table. Then change `range(1, 6)` to `range(1, 11)` for the full table, up to 10.",
+    "tags": [
+      "try-it"
+    ]
+  }
+]
