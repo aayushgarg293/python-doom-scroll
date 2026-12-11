@@ -5,7 +5,7 @@ never coded and has just finished topics 1–7 (print, variables, numbers,
 strings, input, comparisons, if/else). Each idea builds only on what came
 before it. The writers work from this file, so change it here first.
 
-**Status:** draft for Aayush to skim. Topics 1–7 are done (206 cards, including facts).
+**Status:** topics 1–10 done (wave 1 shipped: 325 cards, including facts). Next: wave 2.
 
 ## How each topic is built
 
