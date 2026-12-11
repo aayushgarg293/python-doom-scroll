@@ -58,7 +58,7 @@ Types live in `src/engine/types.ts`; `scripts/verify_cards.py` enforces them.
 - `answer` is the correct option **written out as text**, not an index. For `predict` it must equal what Python really prints.
 - `output` (syntax cards): what the code prints, shown under the code. Verified.
 - `error`: the code is meant to crash with this exception (e.g. `"NameError"`). A predict card's answer is then `"Error"`. Verified.
-- `stdin`: pretend typing fed to `input()` calls, also shown on the card.
+- `stdin`: pretend typing fed to `input()` calls, also shown on the card ("You type: 5, then 5"; spaces at the ends show as ␣). When `input("Prompt? ")` shows a prompt, the checker echoes the typed text after it, as a terminal does, so `output` reads `"Prompt? 5\n…"`.
 - `tags`: currently only `"try-it"` (a "now try this in a real file" nudge).
 - `truefalse` cards: `hook` is the statement, `answer` is `"True"` or `"False"`, no `options`. Optional `proof`: hidden code the checker runs, which must print the answer (`print(...)` → `True`/`False`). Add one whenever the claim can be shown in code.
 - Look fields (any card): `mood` (`"arcade"` or `"zine"`, see Design), `note` (a handwritten margin scribble, ≤ 6 words, e.g. "look at the P!"), `doodle` (a name from `src/doodles/doodles.json`; defaults by card type).

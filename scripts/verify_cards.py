@@ -13,7 +13,9 @@ For each pack in content/packs/<id>/ this script:
       - predict cards: the printed text must equal `answer`;
       - cards with `error`: the code must crash with exactly that error,
         and a predict card's answer must then be "Error";
-      - cards with `stdin`: that text is typed in for any input() calls;
+      - cards with `stdin`: that text is typed in for any input() calls.
+        When input() shows a prompt, the typed text is echoed after it, the
+        way a terminal shows it ("Your name? Riya" on its own line);
       - true/false cards with `proof`: the hidden proof code must print the
         card's answer, True or False.
   * checks the look fields: topic colours against src/palette.json, doodles
@@ -87,8 +89,26 @@ def word_count(text: str) -> int:
     return len(text.split())
 
 
+# Typed input isn't echoed when it comes from a pipe. A terminal shows it after
+# the prompt, so the checker echoes it too, keeping `output` what a learner sees.
+# (Prompt-less input() isn't echoed: the card's "You type" line shows it.)
+ECHO_PRELUDE = (
+    "import builtins as _b\n"
+    "def _echo_input(prompt='', _read=_b.input):\n"
+    "    if not prompt:\n"
+    "        return _read()\n"
+    "    typed = _read(prompt)\n"
+    "    print(typed)\n"
+    "    return typed\n"
+    "_b.input = _echo_input\n"
+    "del _b, _echo_input\n"
+)
+
+
 def run_code(runner: list[str], code: str, stdin: str | None) -> tuple[int, str, str]:
     """Run code and return (exit code, stdout, stderr). Exit code -1 means it timed out."""
+    if stdin is not None and runner == RUNNERS["python"]:
+        code = ECHO_PRELUDE + code
     try:
         done = subprocess.run(
             [*runner, code],

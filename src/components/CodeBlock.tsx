@@ -1,6 +1,7 @@
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { tokenizeLine } from '../engine/highlight';
+import { typedLines } from '../engine/typed';
 import { fonts, ink, type Skin } from '../theme';
 
 interface Props {
@@ -43,7 +44,13 @@ export function CodeBlock({ code, skin, language, stdin, compact }: Props) {
         </ScrollView>
         {stdin !== undefined ? (
           <Text style={[styles.stdin, { color: c.colors.comment }]}>
-            You type: <Text style={{ color: c.colors.number }}>{stdin}</Text>
+            You type:{' '}
+            {typedLines(stdin).map((line, i) => (
+              <Text key={i}>
+                {i > 0 ? ', then ' : null}
+                <Text style={{ color: c.colors.number }}>{line}</Text>
+              </Text>
+            ))}
           </Text>
         ) : null}
       </View>
