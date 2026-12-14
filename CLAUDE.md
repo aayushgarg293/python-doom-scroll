@@ -59,6 +59,7 @@ Types live in `src/engine/types.ts`; `scripts/verify_cards.py` enforces them.
 - `output` (syntax cards): what the code prints, shown under the code. Verified.
 - `error`: the code is meant to crash with this exception (e.g. `"NameError"`). A predict card's answer is then `"Error"`. Verified.
 - `stdin`: pretend typing fed to `input()` calls, also shown on the card ("You type: 5, then 5"; spaces at the ends show as ␣). When `input("Prompt? ")` shows a prompt, the checker echoes the typed text after it, as a terminal does, so `output` reads `"Prompt? 5\n…"`.
+- `files`: pretend text files that exist before the code runs (`{"orders.txt": "chai\nsamosa\n"}`), shown above the code as little notes. At most 2 files, plain names, ≤ 6 lines each. Every card's code (and fix and proof) runs in a fresh, empty temporary folder holding just those files.
 - `tags`: currently only `"try-it"` (a "now try this in a real file" nudge).
 - `truefalse` cards: `hook` is the statement, `answer` is `"True"` or `"False"`, no `options`. Optional `proof`: hidden code the checker runs, which must print the answer (`print(...)` → `True`/`False`). Add one whenever the claim can be shown in code.
 - Look fields (any card): `mood` (`"arcade"` or `"zine"`, see Design), `note` (a handwritten margin scribble, ≤ 6 words, e.g. "look at the P!"), `doodle` (a name from `src/doodles/doodles.json`; defaults by card type).
@@ -121,7 +122,7 @@ After topic 17, later stages continue in the same feed (outline in `content/pack
 ## Content pipeline
 
 - Cards live in `content/packs/python/cards/*.json` (split by topic), listed in `pack.json` and imported in the pack's `index.ts`.
-- `scripts/verify_cards.py` (`npm run cards`) runs every card's `code` with real Python and checks printed output against `answer`/`output`, crashes against `error`, plus unique ids, required/unknown fields, duplicate hooks and the writing limits. `--show` prints what each card's code prints. CI fails on any error.
+- `scripts/verify_cards.py` (`npm run cards`) runs every card's `code` with real Python and checks printed output against `answer`/`output`, crashes against `error`, plus unique ids, required/unknown fields, duplicate hooks and the writing limits. Code that uses `random` or sets runs 12 times and must print the same thing every time (print `sorted(...)`, `len(...)` or an always-true check, never a raw random value or a set of words). `--show` prints what each card's code prints. CI fails on any error.
 - Generate content in batches by topic. Quality over quantity: grow to ~200 → ~1,000 → 5,000 only after the formats feel good in daily use.
 
 ## Roadmap

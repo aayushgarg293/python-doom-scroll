@@ -41,6 +41,8 @@ export interface Card {
   fix?: string;
   /** Pretend typing for code that asks the user for input. */
   stdin?: string;
+  /** Pretend files that exist before the code runs (file name → its text), shown above the code. */
+  files?: Record<string, string>;
   tags?: CardTag[];
   /** Overrides the topic's mood for this one card. */
   mood?: Mood;

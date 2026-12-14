@@ -9,7 +9,7 @@ import { fonts, skinFor, type Skin } from '../theme';
 import { AnswerOptions } from './AnswerOptions';
 import { BugCode } from './BugCode';
 import { CardHeader } from './CardHeader';
-import { CodeBlock, OutputBlock } from './CodeBlock';
+import { CodeBlock, FilesBlock, OutputBlock } from './CodeBlock';
 import { Doodle } from './Doodle';
 import { RichText } from './RichText';
 import { Texture } from './Texture';
@@ -214,10 +214,12 @@ function CardViewInner(props: CardViewProps) {
 
             {card.type === 'bug' ? (
               <View style={[styles.block, compact && styles.blockCompact]}>
+                {card.files ? <FilesBlock files={card.files} skin={skin} compact={compact} /> : null}
                 <BugCode card={card} skin={skin} language={language} chosen={chosen} onAnswer={answer} compact={compact} note={note} />
               </View>
             ) : card.code ? (
               <View style={[styles.block, compact && styles.blockCompact]}>
+                {card.files ? <FilesBlock files={card.files} skin={skin} compact={compact} /> : null}
                 <CodeBlock code={card.code} skin={skin} language={language} stdin={card.stdin} compact={compact} />
                 {note}
                 {card.type === 'syntax' ? <OutputBlock output={card.output} error={card.error} skin={skin} compact={compact} /> : null}

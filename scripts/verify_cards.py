@@ -13,6 +13,11 @@ For each pack in content/packs/<id>/ this script:
       - predict cards: the printed text must equal `answer`;
       - cards with `error`: the code must crash with exactly that error,
         and a predict card's answer must then be "Error";
+      - every run happens in a fresh, empty temporary folder; a card's `files`
+        (pretend files, name -> contents) are written there first;
+      - code that uses `random` or builds a set is run several times and must
+        print the same thing every time (a set of words can print in a
+        different order on each run), so a card can't be right only by luck;
       - cards with `stdin`: that text is typed in for any input() calls.
         When input() shows a prompt, the typed text is echoed after it, the
         way a terminal shows it ("Your name? Riya" on its own line);
@@ -34,8 +39,10 @@ Usage:
 from __future__ import annotations
 
 import json
+import re
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -57,7 +64,7 @@ REQUIRED_BY_TYPE = {
 }
 OPTIONAL_FIELDS = {
     "body", "code", "output", "options", "answer", "explanation", "error", "stdin", "tags",
-    "mood", "note", "doodle", "proof", "fix",
+    "mood", "note", "doodle", "proof", "fix", "files",
 }
 ALLOWED_TAGS = {"try-it"}
 
@@ -70,6 +77,12 @@ CODE_WARN_LINE_CHARS = 34  # wider lines need sideways scrolling on a phone
 MAX_OPTION_CHARS = 60
 NOTE_MAX_WORDS = 6
 RUN_TIMEOUT_SECONDS = 5
+REPEAT_RUNS = 12  # code using random or sets must print the same thing this many times
+# random, set(), a set literal like {"chai", "tea"} (no colon, so not a dictionary), .add(
+UNSTEADY = re.compile(r"""\brandom\b|\bset\(|\{\s*["'][^{}:]*\}|\.add\(""")
+MAX_FILES = 2
+FILE_MAX_LINES = 6
+FILE_NAME = re.compile(r"^[A-Za-z0-9_][A-Za-z0-9_.-]*$")
 
 # How to run a card's code, per pack runner. The code is passed as the last argument.
 RUNNERS = {
@@ -109,22 +122,44 @@ ECHO_PRELUDE = (
 )
 
 
-def run_code(runner: list[str], code: str, stdin: str | None) -> tuple[int, str, str]:
-    """Run code and return (exit code, stdout, stderr). Exit code -1 means it timed out."""
+def run_once(runner: list[str], code: str, stdin: str | None, files: dict | None) -> tuple[int, str, str]:
+    """Run code in a fresh temporary folder holding the card's files.
+    Returns (exit code, stdout, stderr); exit code -1 means it timed out."""
     if stdin is not None and runner == RUNNERS["python"]:
         code = ECHO_PRELUDE + code
-    try:
-        done = subprocess.run(
-            [*runner, code],
-            input=stdin if stdin is not None else "",
-            capture_output=True,
-            text=True,
-            timeout=RUN_TIMEOUT_SECONDS,
-            cwd=ROOT,
-        )
-    except subprocess.TimeoutExpired:
-        return -1, "", f"timed out after {RUN_TIMEOUT_SECONDS}s"
+    with tempfile.TemporaryDirectory(prefix="card-") as folder:
+        for name, contents in (files or {}).items():
+            if isinstance(name, str) and isinstance(contents, str) and FILE_NAME.match(name):  # never outside the folder
+                (Path(folder) / name).write_text(contents, encoding="utf-8")
+        try:
+            done = subprocess.run(
+                [*runner, code],
+                input=stdin if stdin is not None else "",
+                capture_output=True,
+                text=True,
+                timeout=RUN_TIMEOUT_SECONDS,
+                cwd=folder,
+            )
+        except subprocess.TimeoutExpired:
+            return -1, "", f"timed out after {RUN_TIMEOUT_SECONDS}s"
     return done.returncode, done.stdout, done.stderr
+
+
+def run_code(
+    runner: list[str], code: str, stdin: str | None, files: dict | None = None, where: str = "", report: "Report | None" = None
+) -> tuple[int, str, str]:
+    """Like run_once, but code using random or sets runs several times and must behave the same each time."""
+    result = run_once(runner, code, stdin, files)
+    if report is not None and UNSTEADY.search(code):
+        for _ in range(REPEAT_RUNS - 1):
+            again = run_once(runner, code, stdin, files)
+            if again[:2] != result[:2]:
+                report.error(
+                    where,
+                    "printed different things on different runs (random, or a set's order): print only what never changes",
+                )
+                break
+    return result
 
 
 def error_name(stderr: str) -> str:
@@ -254,13 +289,32 @@ def check_fields(card: dict, where: str, topic_ids: set[str], report: Report) ->
     if "stdin" in card and "code" not in card:
         report.error(where, "'stdin' without 'code'")
 
+    if "files" in card:
+        files = card["files"]
+        if "code" not in card and "proof" not in card:
+            report.error(where, "'files' without 'code'")
+        if not isinstance(files, dict) or not files or not all(isinstance(k, str) and isinstance(v, str) for k, v in files.items()):
+            report.error(where, "'files' must map file names to their text, e.g. {\"notes.txt\": \"chai\\nsamosa\\n\"}")
+        else:
+            if len(files) > MAX_FILES:
+                report.error(where, f"at most {MAX_FILES} files fit on a card")
+            for name, contents in files.items():
+                if not FILE_NAME.match(name):
+                    report.error(where, f"file name {name!r} must be a plain name like notes.txt (no folders)")
+                lines = contents.rstrip("\n").split("\n")
+                if len(lines) > FILE_MAX_LINES:
+                    report.error(where, f"{name} has {len(lines)} lines (max {FILE_MAX_LINES})")
+                for n, line in enumerate(lines, 1):
+                    if len(line) > CODE_WARN_LINE_CHARS:
+                        report.warn(where, f"{name} line {n} is {len(line)} characters; it may scroll sideways on a phone")
+
 
 def check_proof(card: dict, where: str, runner: list[str], report: Report) -> None:
     """A true/false card's hidden proof must print the card's answer."""
     proof = card.get("proof")
     if not isinstance(proof, str):
         return
-    status, stdout, stderr = run_code(runner, proof, None)
+    status, stdout, stderr = run_code(runner, proof, None, card.get("files"), f"{where} (proof)", report)
     if status != 0:
         report.error(where, f"proof crashed: {stderr.strip().splitlines()[-1] if stderr.strip() else 'exit ' + str(status)}")
     elif printed(stdout) != card.get("answer"):
@@ -271,7 +325,7 @@ def check_code(card: dict, where: str, runner: list[str], report: Report, show: 
     code = card.get("code")
     if not isinstance(code, str):
         return
-    status, stdout, stderr = run_code(runner, code, card.get("stdin"))
+    status, stdout, stderr = run_code(runner, code, card.get("stdin"), card.get("files"), where, report)
     shown = printed(stdout)
     if show:
         print(f"--- {where}\n{shown}" + (f"\n[crashed: {error_name(stderr)}]" if status != 0 else ""))
@@ -302,7 +356,7 @@ def check_code(card: dict, where: str, runner: list[str], report: Report, show: 
 
     fix = card.get("fix")
     if ctype == "bug" and isinstance(fix, str):
-        fix_status, fix_stdout, fix_stderr = run_code(runner, fix, card.get("stdin"))
+        fix_status, fix_stdout, fix_stderr = run_code(runner, fix, card.get("stdin"), card.get("files"), f"{where} (fix)", report)
         if show:
             print(f"--- {where} (fixed)\n{printed(fix_stdout)}")
         if fix_status != 0:

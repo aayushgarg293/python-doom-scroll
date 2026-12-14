@@ -47,11 +47,13 @@ Cards are JSON files in `content/packs/python/cards/`. A "what does this print?"
 | `id` | Never changes; progress is saved against it |
 | `type` | `fact`, `syntax` (learn), `predict` (what does this print?), `quiz`, `truefalse` |
 | `hook` | The one curious line shown first (12 words max) |
-| `code` | 1–5 lines of Python |
+| `code` | 1–7 lines of Python |
 | `options`, `answer` | The choices, and the right one written out exactly |
 | `output` | What a `syntax` card's code prints |
 | `error` | The code is meant to crash with this error, e.g. `NameError` |
 | `stdin` | Pretend typing, for code that uses `input()` |
+| `files` | Pretend text files the code reads (file name → text), shown above the code |
+| `fix` | Bug cards: the code with its one broken line corrected |
 | `explanation` | One line on *why* (predict and quiz) |
 | `body` | The deeper explanation behind "Explain it" / "Tell me more" |
 | `proof` | True/false cards: hidden code that must print the answer (`True` or `False`) |

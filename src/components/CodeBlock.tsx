@@ -58,6 +58,49 @@ export function CodeBlock({ code, skin, language, stdin, compact }: Props) {
   );
 }
 
+interface FilesProps {
+  files: Record<string, string>;
+  skin: Skin;
+  compact?: boolean;
+}
+
+/** The text files a card's code works with, pinned above the code like little notes. */
+export function FilesBlock({ files, skin, compact }: FilesProps) {
+  const arcade = skin.name === 'arcade';
+  return (
+    <View style={[styles.files, compact && styles.filesCompact]}>
+      {Object.entries(files).map(([name, text], i) => {
+        // A file's last line usually ends in a new line; showing it would only add a blank row.
+        const shown = text.endsWith('\n') ? text.slice(0, -1) : text;
+        return (
+          <View
+            key={name}
+            style={[
+              styles.file,
+              arcade
+                ? { backgroundColor: '#07070C', borderColor: '#4FD8FF', boxShadow: '0 0 12px rgba(79,216,255,0.35)' }
+                : { backgroundColor: '#FFFDF6', borderColor: ink, boxShadow: `3px 3px 0px ${ink}` },
+              { transform: [{ rotate: i % 2 ? '1deg' : '-1deg' }] },
+            ]}
+          >
+            <Text
+              style={[styles.fileName, { color: arcade ? '#4FD8FF' : 'rgba(28,20,16,0.65)' }]}
+              accessibilityLabel={`File ${name}`}
+            >
+              FILE: {name}
+            </Text>
+            {text === '' ? (
+              <Text style={[styles.fileText, styles.nothing, { color: arcade ? '#C9F4FF' : ink }]}>empty</Text>
+            ) : (
+              <Text style={[styles.fileText, { color: arcade ? '#C9F4FF' : ink }, compact && styles.fileTextCompact]}>{shown}</Text>
+            )}
+          </View>
+        );
+      })}
+    </View>
+  );
+}
+
 interface OutputProps {
   output?: string;
   error?: string;
@@ -122,5 +165,11 @@ const styles = StyleSheet.create({
   outputCompact: { marginTop: 10, paddingVertical: 6 },
   outputLabel: { fontFamily: fonts.display, fontSize: 11, letterSpacing: 1.2, marginBottom: 2 },
   outputText: { fontFamily: fonts.monoBold, fontSize: 18, lineHeight: 26 },
+  files: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, marginBottom: 14 },
+  filesCompact: { marginBottom: 10, gap: 8 },
+  file: { borderWidth: 2, borderRadius: 6, paddingHorizontal: 12, paddingVertical: 6, maxWidth: '100%' },
+  fileName: { fontFamily: fonts.display, fontSize: 11, letterSpacing: 1.2, marginBottom: 2 },
+  fileText: { fontFamily: fonts.mono, fontSize: 15, lineHeight: 22 },
+  fileTextCompact: { fontSize: 13, lineHeight: 19 },
   nothing: { fontFamily: fonts.hand, opacity: 0.75 },
 });
