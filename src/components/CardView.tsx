@@ -212,6 +212,13 @@ function CardViewInner(props: CardViewProps) {
               </Text>
             ) : null}
 
+            {card.files && !card.code ? (
+              // Files a hidden proof uses (true/false), shown even when the card has no code.
+              <View style={[styles.block, compact && styles.blockCompact]}>
+                <FilesBlock files={card.files} skin={skin} compact={compact} />
+              </View>
+            ) : null}
+
             {card.type === 'bug' ? (
               <View style={[styles.block, compact && styles.blockCompact]}>
                 {card.files ? <FilesBlock files={card.files} skin={skin} compact={compact} /> : null}
