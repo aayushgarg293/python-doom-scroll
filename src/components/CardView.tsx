@@ -324,13 +324,15 @@ function Label({ skin, text }: { skin: Skin; text: string }) {
 /** "GUESS THE NUMBER · PART 2/5" and a dot per part, above a series card's label. */
 function SeriesStrip({ place, skin }: { place: SeriesPlace; skin: Skin }) {
   const pixel = skin.name === 'arcade';
+  const text = { color: skin.ink, fontFamily: pixel ? fonts.pixel : fonts.display };
   return (
     <View style={styles.series} accessibilityLabel={`${place.title}, part ${place.part} of ${place.of}`}>
-      <Text
-        numberOfLines={1}
-        style={[styles.seriesText, { color: skin.ink, fontFamily: pixel ? fonts.pixel : fonts.display }, pixel && styles.seriesPixel]}
-      >
-        {place.title.toUpperCase()} · PART {place.part}/{place.of}
+      {/* The title may shorten on a narrow screen; the part number never does. */}
+      <Text numberOfLines={1} style={[styles.seriesText, styles.seriesTitle, text, pixel && styles.seriesPixel]}>
+        {place.title.toUpperCase()}
+      </Text>
+      <Text numberOfLines={1} style={[styles.seriesText, styles.seriesPart, text, pixel && styles.seriesPixel]}>
+        PART {place.part}/{place.of}
       </Text>
       <View style={styles.dots}>
         {Array.from({ length: place.of }, (_, i) => (
@@ -350,8 +352,10 @@ const styles = StyleSheet.create({
   content: { flexGrow: 1, paddingBottom: 40 },
   heroDoodle: { marginBottom: 10, marginLeft: -6 },
   glow: { filter: 'drop-shadow(0px 0px 6px rgba(52,230,255,0.8))' },
-  series: { flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 12 },
-  seriesText: { flexShrink: 1, fontSize: 12, letterSpacing: 1.2 },
+  series: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 12 },
+  seriesText: { fontSize: 12, letterSpacing: 1.2 },
+  seriesTitle: { flexShrink: 1 },
+  seriesPart: { flexShrink: 0 },
   seriesPixel: { fontSize: 9, lineHeight: 14 },
   dots: { flexDirection: 'row', gap: 5 },
   dot: { width: 9, height: 9, borderRadius: 5, borderWidth: 1.5 },
