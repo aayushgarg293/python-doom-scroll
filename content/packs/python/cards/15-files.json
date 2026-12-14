@@ -1,1 +1,339 @@
-[]
+[
+  {
+    "id": "py-files-001",
+    "type": "syntax",
+    "topic": "files",
+    "level": 1,
+    "doodle": "book",
+    "hook": "Your code can open a file and read every word.",
+    "files": {
+      "notes.txt": "Buy milk\nCall Riya"
+    },
+    "code": "with open(\"notes.txt\") as f:\n    text = f.read()\nprint(text)",
+    "output": "Buy milk\nCall Riya",
+    "body": "A **file** is text saved on your device, like `notes.txt`. `open()` finds it, and `f` is just a name for the open file. `f.read()` **reads** all its text into one string. `with` opens the file and closes it for you when the indented block ends."
+  },
+  {
+    "id": "py-files-002",
+    "type": "quiz",
+    "topic": "files",
+    "level": 1,
+    "doodle": "question",
+    "hook": "Why do coders open files using with?",
+    "options": [
+      "It closes the file for you when the block ends",
+      "It makes the file read faster",
+      "It creates the file if it's missing",
+      "It deletes the file afterwards"
+    ],
+    "answer": "It closes the file for you when the block ends",
+    "explanation": "An open file should be closed when you're done. with does that by itself as soon as the indented block finishes, even if something goes wrong."
+  },
+  {
+    "id": "py-files-003",
+    "type": "predict",
+    "topic": "files",
+    "level": 1,
+    "hook": "There's no menu.txt here. What happens?",
+    "code": "with open(\"menu.txt\") as f:\n    print(f.read())",
+    "options": [
+      "Error",
+      "Nothing prints",
+      "An empty line"
+    ],
+    "answer": "Error",
+    "error": "FileNotFoundError",
+    "explanation": "Reading a file that isn't there crashes with FileNotFoundError. Reading never creates a file.",
+    "body": "**FileNotFoundError** is just another error name, like `NameError`. Python looks for the file in the same folder your program runs in. A typo in the name, or a file saved somewhere else, gives this error."
+  },
+  {
+    "id": "py-files-004",
+    "type": "syntax",
+    "topic": "files",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "No menu file? Catch it, and say something friendly instead.",
+    "code": "try:\n    with open(\"menu.txt\") as f:\n        print(f.read())\nexcept FileNotFoundError:\n    print(\"No menu yet!\")",
+    "output": "No menu yet!",
+    "body": "A missing file is an error like any other, so `try`/`except` can catch it. Python tries to open `menu.txt`, fails, and jumps to the `except` block instead of crashing. Handy for files that might not exist yet."
+  },
+  {
+    "id": "py-files-005",
+    "type": "bug",
+    "topic": "files",
+    "level": 1,
+    "hook": "The orders file is right there. Python can't find it.",
+    "files": {
+      "orders.txt": "chai\nsamosa\nvada"
+    },
+    "code": "with open(\"order.txt\") as f:\n    print(f.read())",
+    "fix": "with open(\"orders.txt\") as f:\n    print(f.read())",
+    "error": "FileNotFoundError",
+    "explanation": "The file is orders.txt, with an s. The name in open() must match exactly, or Python goes looking for a file that doesn't exist."
+  },
+  {
+    "id": "py-files-006",
+    "type": "predict",
+    "topic": "files",
+    "level": 1,
+    "doodle": "samosa",
+    "hook": "Three orders, read one line at a time. What prints?",
+    "files": {
+      "orders.txt": "chai\nsamosa\nvada"
+    },
+    "code": "with open(\"orders.txt\") as f:\n    for line in f:\n        print(line)",
+    "options": [
+      "chai\nsamosa\nvada",
+      "chai\n\nsamosa\n\nvada",
+      "chaisamosavada",
+      "Error"
+    ],
+    "answer": "chai\n\nsamosa\n\nvada",
+    "explanation": "chai and samosa keep the hidden new line from the file, and print adds its own, so a blank line appears after each.",
+    "body": "`for line in f:` hands you the file one line at a time. A line break in a file is a real, hidden character: the **new line character**, written `\\n`. It stays stuck to the end of each line you read, and `print` adds its own on top."
+  },
+  {
+    "id": "py-files-007",
+    "type": "truefalse",
+    "topic": "files",
+    "level": 1,
+    "note": "the sneaky \\n",
+    "hook": "A line read from a file can be longer than it looks.",
+    "files": {
+      "orders.txt": "chai\nsamosa\n"
+    },
+    "answer": "True",
+    "explanation": "The line chai comes back as chai plus a hidden new line character, so len() says 5, not 4.",
+    "proof": "with open(\"orders.txt\") as f:\n    for line in f:\n        print(len(line) == 5)\n        break"
+  },
+  {
+    "id": "py-files-008",
+    "type": "syntax",
+    "topic": "files",
+    "level": 1,
+    "doodle": "sparkle",
+    "hook": "One small word removes those surprise blank lines.",
+    "files": {
+      "orders.txt": "chai\nsamosa\nvada\n"
+    },
+    "code": "with open(\"orders.txt\") as f:\n    for line in f:\n        print(line.strip())",
+    "output": "chai\nsamosa\nvada",
+    "body": "`.strip()` gives back the text with the new line, and any spaces, cut off both ends. Spaces in the middle stay: `\"  masala chai \\n\".strip()` is `\"masala chai\"`. Use it on almost every line you read from a file."
+  },
+  {
+    "id": "py-files-009",
+    "type": "bug",
+    "topic": "files",
+    "level": 1,
+    "hook": "Two chai orders in the file. The count says zero.",
+    "files": {
+      "orders.txt": "chai\nsamosa\nchai\n"
+    },
+    "code": "count = 0\nwith open(\"orders.txt\") as f:\n    for line in f:\n        if line == \"chai\":\n            count += 1\nprint(count)",
+    "fix": "count = 0\nwith open(\"orders.txt\") as f:\n    for line in f:\n        if line.strip() == \"chai\":\n            count += 1\nprint(count)",
+    "output": "0",
+    "explanation": "Each line arrives as chai plus a hidden new line, which isn't equal to chai. Strip it first, then compare."
+  },
+  {
+    "id": "py-files-010",
+    "type": "syntax",
+    "topic": "files",
+    "level": 1,
+    "doodle": "arrow",
+    "hook": "Your program can write its own file, too.",
+    "code": "with open(\"diary.txt\", \"w\") as f:\n    f.write(\"Had chai at 5\")\nwith open(\"diary.txt\") as f:\n    print(f.read())",
+    "output": "Had chai at 5",
+    "body": "The second thing inside `open()` is the **mode**: what you plan to do. `\"w\"` means **write**. If `diary.txt` doesn't exist, Python creates it. `f.write()` puts your text in. With no mode, Python just reads, so the last two lines read it back."
+  },
+  {
+    "id": "py-files-011",
+    "type": "predict",
+    "topic": "files",
+    "level": 1,
+    "hook": "The to-do list had three jobs. Then one more was written.",
+    "files": {
+      "todo.txt": "buy milk\ncall Riya\nbook train"
+    },
+    "code": "with open(\"todo.txt\", \"w\") as f:\n    f.write(\"pay rent\")\nwith open(\"todo.txt\") as f:\n    print(f.read())",
+    "options": [
+      "pay rent",
+      "buy milk\ncall Riya\nbook train\npay rent",
+      "buy milk\ncall Riya\nbook train",
+      "Error"
+    ],
+    "answer": "pay rent",
+    "explanation": "\"w\" wipes the file clean the moment it opens, before anything is written. The three old jobs are gone for good.",
+    "body": "This is the most common file mistake. `\"w\"` always starts from an empty file, so whatever was there is lost. There's no undo. To add to the end and keep the old lines, you need a different mode (coming up next)."
+  },
+  {
+    "id": "py-files-012",
+    "type": "truefalse",
+    "topic": "files",
+    "level": 1,
+    "hook": "Opening a file with \"w\" but writing nothing leaves it unchanged.",
+    "files": {
+      "todo.txt": "buy milk\ncall Riya\n"
+    },
+    "answer": "False",
+    "explanation": "Just opening with \"w\" wipes the file, even if you never call write(). You'd be left with an empty file.",
+    "proof": "with open(\"todo.txt\", \"w\") as f:\n    pass\nwith open(\"todo.txt\") as f:\n    text = f.read()\nprint(text == \"buy milk\\ncall Riya\\n\")"
+  },
+  {
+    "id": "py-files-013",
+    "type": "syntax",
+    "topic": "files",
+    "level": 1,
+    "doodle": "star",
+    "note": "a = add to the end",
+    "hook": "Add to a file without losing what's already there.",
+    "files": {
+      "diary.txt": "Mon: chai\n"
+    },
+    "code": "with open(\"diary.txt\", \"a\") as f:\n    f.write(\"Tue: samosa\\n\")\nwith open(\"diary.txt\") as f:\n    print(f.read().strip())",
+    "output": "Mon: chai\nTue: samosa",
+    "body": "Mode `\"a\"` means **append**: add to the end. The old lines stay, and your new text goes after them. Like `\"w\"`, it creates the file if it's missing. The `\\n` ends the new line, so the next entry starts on a fresh one."
+  },
+  {
+    "id": "py-files-014",
+    "type": "bug",
+    "topic": "files",
+    "level": 1,
+    "hook": "Adding Gill's score. Where did Virat and Rohit go?",
+    "files": {
+      "scores.txt": "Virat 82\nRohit 45\n"
+    },
+    "code": "with open(\"scores.txt\", \"w\") as f:\n    f.write(\"Gill 61\\n\")\nwith open(\"scores.txt\") as f:\n    print(f.read().strip())",
+    "fix": "with open(\"scores.txt\", \"a\") as f:\n    f.write(\"Gill 61\\n\")\nwith open(\"scores.txt\") as f:\n    print(f.read().strip())",
+    "output": "Gill 61",
+    "explanation": "\"w\" wipes the file before writing, so the old scores vanished. \"a\" appends: Gill's score goes after the others."
+  },
+  {
+    "id": "py-files-015",
+    "type": "quiz",
+    "topic": "files",
+    "level": 1,
+    "doodle": "train",
+    "hook": "Your train journey log grows every day. Which mode?",
+    "options": [
+      "\"a\" (append)",
+      "\"w\" (write)",
+      "No mode (just read)"
+    ],
+    "answer": "\"a\" (append)",
+    "explanation": "\"a\" keeps the old entries and adds new ones at the end. \"w\" would wipe yesterday's log every time."
+  },
+  {
+    "id": "py-files-016",
+    "type": "predict",
+    "topic": "files",
+    "level": 1,
+    "doodle": "chai",
+    "hook": "Two items written to the menu. How does the file look?",
+    "code": "with open(\"menu.txt\", \"w\") as f:\n    f.write(\"chai\")\n    f.write(\"samosa\")\nwith open(\"menu.txt\") as f:\n    print(f.read())",
+    "options": [
+      "chai\nsamosa",
+      "chaisamosa",
+      "chai samosa",
+      "samosa"
+    ],
+    "answer": "chaisamosa",
+    "explanation": "write() adds exactly what you give it: no space, no new line. Write \"chai\\n\" to end the line yourself."
+  },
+  {
+    "id": "py-files-017",
+    "type": "bug",
+    "topic": "files",
+    "level": 1,
+    "hook": "Saving Virat's score crashes before it reaches the file.",
+    "code": "runs = 183\nwith open(\"score.txt\", \"w\") as f:\n    f.write(runs)\nwith open(\"score.txt\") as f:\n    print(f.read())",
+    "fix": "runs = 183\nwith open(\"score.txt\", \"w\") as f:\n    f.write(str(runs))\nwith open(\"score.txt\") as f:\n    print(f.read())",
+    "error": "TypeError",
+    "explanation": "write() only takes text. 183 is a number, so it's a TypeError. str(runs) turns it into the text \"183\" first."
+  },
+  {
+    "id": "py-files-018",
+    "type": "predict",
+    "topic": "files",
+    "level": 2,
+    "hook": "One line in this file is empty. Does it still count?",
+    "files": {
+      "orders.txt": "chai\n\nsamosa\n"
+    },
+    "code": "count = 0\nwith open(\"orders.txt\") as f:\n    for line in f:\n        count += 1\nprint(count)",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "Error"
+    ],
+    "answer": "3",
+    "explanation": "The empty line isn't really empty: it holds a new line character. The loop counts it like any other line."
+  },
+  {
+    "id": "py-files-019",
+    "type": "truefalse",
+    "topic": "files",
+    "level": 1,
+    "hook": "A number read from a file arrives as a number.",
+    "files": {
+      "runs.txt": "45"
+    },
+    "answer": "False",
+    "explanation": "Everything read from a text file is text. \"45\" + \"45\" would give \"4545\". Use int() to turn it into a number.",
+    "proof": "with open(\"runs.txt\") as f:\n    runs = f.read()\nprint(type(runs) == int)"
+  },
+  {
+    "id": "py-files-020",
+    "type": "predict",
+    "topic": "files",
+    "level": 2,
+    "doodle": "cricket",
+    "note": "int() ignores the \\n",
+    "hook": "Three innings, one per line. What's the total?",
+    "files": {
+      "runs.txt": "45\n82\n12\n"
+    },
+    "code": "total = 0\nwith open(\"runs.txt\") as f:\n    for line in f:\n        total += int(line)\nprint(total)",
+    "options": [
+      "139",
+      "458212",
+      "3",
+      "Error"
+    ],
+    "answer": "139",
+    "explanation": "int() turns each line's text into a number, and it doesn't mind the new line at the end. So it's 45 + 82 + 12."
+  },
+  {
+    "id": "py-files-021",
+    "type": "predict",
+    "topic": "files",
+    "level": 2,
+    "mood": "arcade",
+    "doodle": "game",
+    "hook": "Three days logged in a loop. What survives in the file?",
+    "code": "log = \"log.txt\"\nfor day in [\"Mon\", \"Tue\", \"Wed\"]:\n    with open(log, \"w\") as f:\n        f.write(day)\nwith open(log) as f:\n    print(f.read())",
+    "options": [
+      "MonTueWed",
+      "Mon\nTue\nWed",
+      "Wed",
+      "Mon"
+    ],
+    "answer": "Wed",
+    "explanation": "The file is opened with \"w\" inside the loop, so every pass wipes it first. Only the last day is left. Open it once, before the loop, to keep all three."
+  },
+  {
+    "id": "py-files-022",
+    "type": "syntax",
+    "topic": "files",
+    "level": 1,
+    "doodle": "rocket",
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Build a diary that remembers, even after your program ends.",
+    "stdin": "Learnt files",
+    "code": "entry = input(\"Today? \")\nwith open(\"diary.txt\", \"a\") as f:\n    f.write(entry + \"\\n\")\nwith open(\"diary.txt\") as f:\n    print(f.read().strip())",
+    "output": "Today? Learnt files\nLearnt files",
+    "body": "Save this as `diary.py` and run it. Then run it again and type something new. Both lines are there: the file lives on your computer after the program stops. Open `diary.txt` in any text editor to see it grow."
+  }
+]
