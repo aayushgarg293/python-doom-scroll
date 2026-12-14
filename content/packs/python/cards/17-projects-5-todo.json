@@ -1,1 +1,146 @@
-[]
+[
+  {
+    "id": "py-projects-todo-01",
+    "type": "syntax",
+    "topic": "projects",
+    "series": "todo",
+    "level": 1,
+    "doodle": "tick",
+    "hook": "Last project: a to-do list that never forgets.",
+    "code": "jobs = [\"buy milk\", \"call Riya\"]\nfor job in jobs:\n    print(\"-\", job)",
+    "output": "- buy milk\n- call Riya",
+    "body": "Every to-do app starts as a plain list of jobs. Here a loop prints each one with a dash in front. There's a catch: when the program ends, the list vanishes. By the end of this series your jobs will live in a file and come back every time you run it."
+  },
+  {
+    "id": "py-projects-todo-02",
+    "type": "predict",
+    "topic": "projects",
+    "series": "todo",
+    "level": 1,
+    "doodle": "speech",
+    "hook": "Type a new job and the list grows. What prints?",
+    "code": "jobs = [\"buy milk\", \"call Riya\"]\njob = input(\"New job? \")\njobs.append(job)\nprint(jobs)",
+    "stdin": "pay rent",
+    "added": [
+      2,
+      3
+    ],
+    "options": [
+      "New job? pay rent\n['buy milk', 'call Riya', 'pay rent']",
+      "New job? pay rent\n['pay rent', 'buy milk', 'call Riya']",
+      "New job? pay rent\n['buy milk', 'call Riya']",
+      "Error"
+    ],
+    "answer": "New job? pay rent\n['buy milk', 'call Riya', 'pay rent']",
+    "explanation": "input() hands back what you typed, and .append() adds it to the end of the list, so pay rent comes last."
+  },
+  {
+    "id": "py-projects-todo-03",
+    "type": "syntax",
+    "topic": "projects",
+    "series": "todo",
+    "level": 1,
+    "doodle": "arrow",
+    "note": "one job per line",
+    "hook": "Save the new job to a file, so it outlives the program.",
+    "files": {
+      "todo.txt": "buy milk\ncall Riya\n"
+    },
+    "code": "job = \"pay rent\"\nwith open(\"todo.txt\", \"a\") as f:\n    f.write(job + \"\\n\")\nwith open(\"todo.txt\") as f:\n    print(f.read().strip())",
+    "added": [
+      2,
+      3
+    ],
+    "output": "buy milk\ncall Riya\npay rent",
+    "body": "`\"a\"` **appends**: the new job goes on the end and the old ones stay. `write()` adds no new line by itself, so `+ \"\\n\"` gives each job its own line. The last two lines just peek inside `todo.txt` to prove it worked."
+  },
+  {
+    "id": "py-projects-todo-04",
+    "type": "bug",
+    "topic": "projects",
+    "series": "todo",
+    "level": 1,
+    "hook": "The file says call Riya. The list check says False.",
+    "files": {
+      "todo.txt": "buy milk\ncall Riya\n"
+    },
+    "code": "jobs = []\nwith open(\"todo.txt\") as f:\n    for line in f:\n        jobs.append(line)\nprint(\"call Riya\" in jobs)",
+    "fix": "jobs = []\nwith open(\"todo.txt\") as f:\n    for line in f:\n        jobs.append(line.strip())\nprint(\"call Riya\" in jobs)",
+    "output": "False",
+    "explanation": "Each line arrives with a hidden new line stuck to its end, so the list holds call Riya plus \\n. Strip it before adding.",
+    "body": "This is how the program loads its jobs on start: read `todo.txt` line by line and put each line in the list. Every saved job comes back, as long as you `.strip()` it."
+  },
+  {
+    "id": "py-projects-todo-05",
+    "type": "predict",
+    "topic": "projects",
+    "series": "todo",
+    "level": 1,
+    "doodle": "star",
+    "hook": "Load the saved jobs and number them. What prints?",
+    "files": {
+      "todo.txt": "buy milk\ncall Riya\npay rent\n"
+    },
+    "code": "jobs = []\nwith open(\"todo.txt\") as f:\n    for line in f:\n        jobs.append(line.strip())\nfor n, job in enumerate(jobs, 1):\n    print(f\"{n}. {job}\")",
+    "added": [
+      5,
+      6
+    ],
+    "options": [
+      "1. buy milk\n2. call Riya\n3. pay rent",
+      "0. buy milk\n1. call Riya\n2. pay rent",
+      "1. buy milk\n1. call Riya\n1. pay rent",
+      "buy milk\ncall Riya\npay rent"
+    ],
+    "answer": "1. buy milk\n2. call Riya\n3. pay rent",
+    "explanation": "The 1 in enumerate(jobs, 1) makes the count start at 1 instead of 0, so the first job is number 1.",
+    "body": "`enumerate` hands over a number and a job each round. On its own it counts from 0, which looks odd on a to-do list. The second value, `1`, tells it where to start counting."
+  },
+  {
+    "id": "py-projects-todo-06",
+    "type": "predict",
+    "topic": "projects",
+    "series": "todo",
+    "level": 2,
+    "note": "w wipes, then rewrites",
+    "hook": "Milk's bought. Tick it off and rewrite the file. What's left?",
+    "files": {
+      "todo.txt": "buy milk\ncall Riya\n"
+    },
+    "code": "jobs = [\"buy milk\", \"call Riya\"]\njobs.remove(\"buy milk\")\nwith open(\"todo.txt\", \"w\") as f:\n    for job in jobs:\n        f.write(job + \"\\n\")\nwith open(\"todo.txt\") as f:\n    print(f.read().strip())",
+    "added": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "options": [
+      "call Riya",
+      "buy milk\ncall Riya",
+      "buy milk\ncall Riya\ncall Riya",
+      "Nothing prints"
+    ],
+    "answer": "call Riya",
+    "explanation": ".remove() takes buy milk out of the list. Then \"w\" wipes the file and writes back only what's left.",
+    "body": "Adding a job only touches the end of the file, so `\"a\"` was right. Ticking one off changes the middle, so save the **whole list** again with `\"w\"`. With `\"a\"` here, call Riya would end up in the file twice."
+  },
+  {
+    "id": "py-projects-todo-07",
+    "type": "syntax",
+    "topic": "projects",
+    "series": "todo",
+    "level": 1,
+    "doodle": "rocket",
+    "tags": [
+      "try-it"
+    ],
+    "hook": "The whole to-do app, start to finish. You built this.",
+    "files": {
+      "todo.txt": "buy milk\ncall Riya\n"
+    },
+    "stdin": "book tickets",
+    "code": "job = input(\"New job? \")\nwith open(\"todo.txt\", \"a\") as f:\n    f.write(job + \"\\n\")\n\njobs = []\nwith open(\"todo.txt\") as f:\n    for line in f:\n        jobs.append(line.strip())\nprint(\"Your to-do list:\")\nfor n, job in enumerate(jobs, 1):\n    print(f\"{n}. {job}\")",
+    "output": "New job? book tickets\nYour to-do list:\n1. buy milk\n2. call Riya\n3. book tickets",
+    "body": "Save this as `todo.py` and run it a few times. Each run adds a job to `todo.txt`, and the list grows between runs: a program that **remembers**. It saves first, so `\"a\"` creates the file on the very first run. Next, try ticking a job off: ask which number is done, remove it, rewrite with `\"w\"`."
+  }
+]
