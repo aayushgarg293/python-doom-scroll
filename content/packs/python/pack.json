@@ -123,6 +123,46 @@
         "sindoor",
         "haldi"
       ]
+    },
+    {
+      "id": "tuplessets",
+      "title": "Tuples & sets",
+      "order": 13,
+      "colors": [
+        "neel",
+        "gulabi",
+        "mint"
+      ]
+    },
+    {
+      "id": "errors",
+      "title": "Errors",
+      "order": 14,
+      "colors": [
+        "sindoor",
+        "cobalt",
+        "haldi"
+      ]
+    },
+    {
+      "id": "files",
+      "title": "Files",
+      "order": 15,
+      "colors": [
+        "peacock",
+        "mint",
+        "gulabi"
+      ]
+    },
+    {
+      "id": "modules",
+      "title": "Modules",
+      "order": 16,
+      "colors": [
+        "haldi",
+        "neel",
+        "sindoor"
+      ]
     }
   ],
   "sprinkleTopics": [
@@ -167,6 +207,10 @@
     "cards/10-whileloops.json",
     "cards/11-functions.json",
     "cards/12-dictionaries.json",
+    "cards/13-tuplessets.json",
+    "cards/14-errors.json",
+    "cards/15-files.json",
+    "cards/16-modules.json",
     "cards/history.json",
     "cards/world.json",
     "cards/stories.json"
