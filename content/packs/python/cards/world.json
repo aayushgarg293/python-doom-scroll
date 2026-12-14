@@ -224,5 +224,32 @@
     "doodle": "star",
     "hook": "Early YouTube was built mostly with Python.",
     "body": "In its early years, much of YouTube's website was written in Python. Its engineers said Python was fast enough for the site and let them build new features very quickly."
+  },
+  {
+    "id": "py-world-026",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "star",
+    "hook": "Python helped hear two black holes collide.",
+    "body": "In 2015, the LIGO observatories detected gravitational waves for the first time: ripples in space from two black holes merging. Scientists used Python to analyse the signals, and the discovery won a Nobel Prize in 2017."
+  },
+  {
+    "id": "py-world-027",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "game",
+    "hook": "Raspberry Pi owners could control Minecraft with Python.",
+    "body": "Minecraft: Pi Edition, released in 2013, came with a Python interface. Kids could write a few lines to build towers, teleport or place blocks, which made it a favourite first coding project."
+  },
+  {
+    "id": "py-world-028",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "Google has used Python since its early days.",
+    "body": "Peter Norvig, a director of research at Google, once said Python had been an important part of Google since the beginning. Many of its internal tools and scripts were written in it."
   }
 ]

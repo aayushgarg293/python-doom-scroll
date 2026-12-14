@@ -264,5 +264,23 @@
     "doodle": "idea",
     "hook": "Python coders have a motto: ask forgiveness, not permission.",
     "body": "Python's official glossary calls it **EAFP**: just try the risky thing, and catch the error if it fails, instead of checking everything first. The saying is usually credited to Grace Hopper."
+  },
+  {
+    "id": "py-history-031",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "snake",
+    "hook": "The Python you download is mostly written in C.",
+    "body": "The standard Python, called **CPython**, is a program written mostly in the C language. It reads your code and runs it. Other versions exist too, such as PyPy, which is written in Python itself."
+  },
+  {
+    "id": "py-history-032",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "speech",
+    "hook": "The first big Python conference, PyCon, began in 2003.",
+    "body": "The first PyCon was held in Washington, D.C., in 2003. Today there are PyCons all over the world, run by volunteers, where people share talks, projects and their first code."
   }
 ]

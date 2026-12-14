@@ -277,5 +277,32 @@
     "doodle": "tick",
     "hook": "Computer passwords were invented so people could share one machine.",
     "body": "Around 1961 at MIT, a system called CTSS let many people use one big computer. Fernando Corbató's team gave each user a password, so their files stayed private."
+  },
+  {
+    "id": "py-stories-032",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "book",
+    "hook": "The word \"software\" was first printed in 1958.",
+    "body": "Statistician John Tukey used it in a 1958 article to mean the programs that run on a computer, as opposed to the machine, the hardware. Before that, there wasn't a common word for it."
+  },
+  {
+    "id": "py-stories-033",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "game",
+    "hook": "One of the first video games was tennis on a tiny screen.",
+    "body": "In 1958, physicist William Higinbotham built *Tennis for Two* for a visitors' day at Brookhaven National Laboratory. It showed a ball bouncing over a net on a small round oscilloscope screen."
+  },
+  {
+    "id": "py-stories-034",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "Cut, copy and paste were made popular by one computer scientist.",
+    "body": "At Xerox PARC in the 1970s, Larry Tesler made cut, copy and paste easy to use in a text editor. Today almost every app has them, and coders use them all day."
   }
 ]
