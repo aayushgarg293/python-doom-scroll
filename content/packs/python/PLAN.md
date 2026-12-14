@@ -5,7 +5,7 @@ never coded and has just finished topics 1–7 (print, variables, numbers,
 strings, input, comparisons, if/else). Each idea builds only on what came
 before it. The writers work from this file, so change it here first.
 
-**Status:** topics 1–12 done (waves 1 and 2 shipped: 411 cards, including facts). Next: wave 3.
+**Status:** topics 1–16 done (waves 1–3 shipped: 523 cards, including facts). Next: wave 4 (mini-projects, with the `series` card type).
 
 ## How each topic is built
 

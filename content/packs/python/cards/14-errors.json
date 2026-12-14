@@ -1,1 +1,359 @@
-[]
+[
+  {
+    "id": "py-errors-001",
+    "type": "syntax",
+    "topic": "errors",
+    "level": 1,
+    "doodle": "arrow",
+    "note": "start at the bottom",
+    "hook": "Red error text isn't scary. Read it from the bottom.",
+    "code": "age = int(\"twenty\")\nprint(\"Age:\", age)",
+    "error": "ValueError",
+    "body": "When Python crashes, it prints an **error message**, also called a **traceback**. Skip to its last line: `ValueError: invalid literal for int()...` That's the error's name, then a short message saying *what* went wrong. Just above it, `line 1` tells you *where*. Every programmer sees these daily."
+  },
+  {
+    "id": "py-errors-002",
+    "type": "quiz",
+    "topic": "errors",
+    "level": 1,
+    "doodle": "question",
+    "hook": "You print score, but never made it. Which last line appears?",
+    "options": [
+      "NameError: name 'score' is not defined",
+      "ValueError: invalid literal for int()",
+      "TypeError: 'score' is not a number",
+      "IndexError: list index out of range"
+    ],
+    "answer": "NameError: name 'score' is not defined",
+    "explanation": "Python doesn't know a name you never created, so it's a NameError. The message after the colon even names the culprit: score."
+  },
+  {
+    "id": "py-errors-003",
+    "type": "truefalse",
+    "topic": "errors",
+    "level": 1,
+    "hook": "An error's last line names what went wrong.",
+    "answer": "True",
+    "explanation": "The last line starts with the error's name, like ValueError or NameError, then a short message. Read it first, before the rest.",
+    "proof": "import traceback\ntry:\n    int(\"abc\")\nexcept ValueError:\n    last = traceback.format_exc().strip().splitlines()[-1]\nprint(last.startswith(\"ValueError:\"))"
+  },
+  {
+    "id": "py-errors-004",
+    "type": "predict",
+    "topic": "errors",
+    "level": 1,
+    "hook": "Two marks in the list. Python is asked for a third.",
+    "code": "marks = [90, 85]\nprint(marks[2])",
+    "options": [
+      "85",
+      "0",
+      "None",
+      "Error"
+    ],
+    "answer": "Error",
+    "error": "IndexError",
+    "explanation": "Positions start at 0, so this list only has 0 and 1. Asking for position 2 crashes with an IndexError: list index out of range."
+  },
+  {
+    "id": "py-errors-005",
+    "type": "quiz",
+    "topic": "errors",
+    "level": 1,
+    "doodle": "samosa",
+    "hook": "menu[\"dosa\"], but there's no dosa on the menu. Which error?",
+    "options": [
+      "KeyError",
+      "IndexError",
+      "NameError",
+      "ValueError"
+    ],
+    "answer": "KeyError",
+    "explanation": "Dictionaries look things up by key. A missing key gives a KeyError, and its message shows the key: 'dosa'. menu.get(\"dosa\") avoids the crash."
+  },
+  {
+    "id": "py-errors-006",
+    "type": "syntax",
+    "topic": "errors",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "Catch a crash before it stops your whole program.",
+    "code": "try:\n    age = int(\"twenty\")\n    print(\"Age:\", age)\nexcept ValueError:\n    print(\"Please type digits\")",
+    "output": "Please type digits",
+    "body": "An **exception** is another word for an error. `try:` means \"try these indented lines\". If one crashes with a ValueError, Python jumps to `except ValueError:` and runs its lines instead of stopping. Handling an error like this is called **catching** it."
+  },
+  {
+    "id": "py-errors-007",
+    "type": "predict",
+    "topic": "errors",
+    "level": 1,
+    "hook": "This time Riya types 90. Does except still run?",
+    "code": "marks = input()\ntry:\n    print(int(marks) + 5)\nexcept ValueError:\n    print(\"Not a number\")",
+    "stdin": "90",
+    "options": [
+      "95",
+      "Not a number",
+      "95\nNot a number",
+      "905"
+    ],
+    "answer": "95",
+    "explanation": "except runs only when try crashes. \"90\" turns into 90 just fine, so 95 prints and the except block is skipped."
+  },
+  {
+    "id": "py-errors-008",
+    "type": "truefalse",
+    "topic": "errors",
+    "level": 1,
+    "hook": "After a crash inside try, the lines below it still run.",
+    "answer": "False",
+    "explanation": "Python leaves the try block at the crashing line and jumps straight to except. Anything after that line inside try is skipped.",
+    "proof": "steps = []\ntry:\n    int(\"abc\")\n    steps.append(\"after\")\nexcept ValueError:\n    pass\nprint(\"after\" in steps)"
+  },
+  {
+    "id": "py-errors-009",
+    "type": "predict",
+    "topic": "errors",
+    "level": 1,
+    "note": "try can't guard line 1",
+    "hook": "Riya types abc. The try is right there, so we're safe?",
+    "code": "age = int(input())\ntry:\n    print(\"Next year:\", age + 1)\nexcept ValueError:\n    print(\"Digits only\")",
+    "stdin": "abc",
+    "options": [
+      "Digits only",
+      "Next year: abc1",
+      "Next year: 1",
+      "Error"
+    ],
+    "answer": "Error",
+    "error": "ValueError",
+    "explanation": "The crash happens on line 1, before Python even reaches try. try only guards the lines indented under it, so put the risky int(input()) inside."
+  },
+  {
+    "id": "py-errors-010",
+    "type": "syntax",
+    "topic": "errors",
+    "level": 1,
+    "doodle": "chai",
+    "hook": "After except, your program simply carries on.",
+    "code": "try:\n    cups = int(\"two\")\nexcept ValueError:\n    cups = 1\nprint(\"Cups:\", cups)",
+    "output": "Cups: 1",
+    "body": "Without `try`, the crash would end everything and the last line would never run. Here, `except` sets a safe backup value. Then Python continues with the next line after the except block, as if nothing had happened."
+  },
+  {
+    "id": "py-errors-011",
+    "type": "predict",
+    "topic": "errors",
+    "level": 1,
+    "doodle": "cricket",
+    "hook": "One bad ball in the over. Does the loop survive?",
+    "code": "for runs in [\"4\", \"six\", \"1\"]:\n    try:\n        print(int(runs))\n    except ValueError:\n        print(\"Skip\")\nprint(\"Over done\")",
+    "options": [
+      "4\nSkip\n1\nOver done",
+      "4\nSkip",
+      "4\nsix\n1\nOver done",
+      "Error"
+    ],
+    "answer": "4\nSkip\n1\nOver done",
+    "explanation": "\"six\" is a word, so int() fails and except prints Skip. The loop then moves on to \"1\", and the last line runs too."
+  },
+  {
+    "id": "py-errors-012",
+    "type": "bug",
+    "topic": "errors",
+    "level": 2,
+    "hook": "The message promises 1 cup. Then a NameError crashes it.",
+    "code": "text = input()\ntry:\n    cups = int(text)\nexcept ValueError:\n    print(\"Using 1 cup\")\nprint(\"Cups:\", cups)",
+    "fix": "text = input()\ntry:\n    cups = int(text)\nexcept ValueError:\n    cups = 1\nprint(\"Cups:\", cups)",
+    "stdin": "two",
+    "error": "NameError",
+    "explanation": "When int() fails, cups is never made, and line 5 only talks about it. Setting cups = 1 there gives the last line a value to print."
+  },
+  {
+    "id": "py-errors-013",
+    "type": "syntax",
+    "topic": "errors",
+    "level": 1,
+    "hook": "Name the error you expect, and your typos still show up.",
+    "code": "try:\n    marks = int(\"90\")\n    print(marsk + 5)\nexcept ValueError:\n    print(\"Type digits\")",
+    "error": "NameError",
+    "body": "`except ValueError:` catches only ValueErrors. Here the real problem is a typo, `marsk`, so Python crashes with a NameError that points right at it. Good! You want mistakes in your own code to shout, so you can fix them."
+  },
+  {
+    "id": "py-errors-014",
+    "type": "predict",
+    "topic": "errors",
+    "level": 1,
+    "note": "the typo got swallowed",
+    "hook": "No error name after except. What does Riya see?",
+    "code": "try:\n    marks = int(\"90\")\n    print(marsk + 5)\nexcept:\n    print(\"Type digits\")",
+    "options": [
+      "95",
+      "Type digits",
+      "90",
+      "Error"
+    ],
+    "answer": "Type digits",
+    "explanation": "A bare except: catches every error, even the marsk typo. So the message wrongly blames the typing, and the real bug stays hidden."
+  },
+  {
+    "id": "py-errors-015",
+    "type": "truefalse",
+    "topic": "errors",
+    "level": 1,
+    "hook": "A bare except: catches only the error you had in mind.",
+    "answer": "False",
+    "explanation": "With no name, except catches every kind of error, typos included. Write the name, like except ValueError:, to catch just that one.",
+    "proof": "caught = False\ntry:\n    print(totl)\nexcept:\n    caught = True\nprint(not caught)"
+  },
+  {
+    "id": "py-errors-016",
+    "type": "quiz",
+    "topic": "errors",
+    "level": 1,
+    "hook": "Which except fits best around int(input())?",
+    "options": [
+      "except ValueError:",
+      "except:",
+      "except NameError:",
+      "except TypeError:"
+    ],
+    "answer": "except ValueError:",
+    "explanation": "int() on bad text gives a ValueError. Naming it catches just that problem, while typos and other bugs still show up."
+  },
+  {
+    "id": "py-errors-017",
+    "type": "bug",
+    "topic": "errors",
+    "level": 1,
+    "hook": "Should say Digits only. Crashes with a ValueError anyway.",
+    "code": "age = input(\"Age? \")\ntry:\n    print(int(age) + 1)\nexcept KeyError:\n    print(\"Digits only\")",
+    "fix": "age = input(\"Age? \")\ntry:\n    print(int(age) + 1)\nexcept ValueError:\n    print(\"Digits only\")",
+    "stdin": "ten",
+    "error": "ValueError",
+    "explanation": "int(\"ten\") causes a ValueError, but this except only watches for KeyError. A different name doesn't match, so the crash goes straight through."
+  },
+  {
+    "id": "py-errors-018",
+    "type": "bug",
+    "topic": "errors",
+    "level": 1,
+    "hook": "Typed 0 people. The message blames the wrong thing.",
+    "code": "people = int(input())\ntry:\n    print(\"Each:\", 900 / people)\nexcept ZeroDivisionError:\n    print(\"Type digits only\")",
+    "fix": "people = int(input())\ntry:\n    print(\"Each:\", 900 / people)\nexcept ZeroDivisionError:\n    print(\"Need 1 or more people\")",
+    "stdin": "0",
+    "output": "Type digits only",
+    "explanation": "0 is made of digits, so the typing was fine. The real problem is dividing by zero, and a clear message tells the person exactly what to change."
+  },
+  {
+    "id": "py-errors-019",
+    "type": "syntax",
+    "topic": "errors",
+    "level": 1,
+    "doodle": "circle",
+    "hook": "Keep asking until they type a real number.",
+    "code": "while True:\n    try:\n        age = int(input(\"Age? \"))\n        break\n    except ValueError:\n        print(\"Digits only\")\nprint(\"Age:\", age)",
+    "stdin": "abc\n15",
+    "output": "Age? abc\nDigits only\nAge? 15\nAge: 15",
+    "body": "`while True` repeats until `break`. If `int()` fails, `except` prints a hint and the loop goes round to ask again. Once a real number arrives, the next line, `break`, runs and ends the loop. Letters can't crash this program any more."
+  },
+  {
+    "id": "py-errors-020",
+    "type": "predict",
+    "topic": "errors",
+    "level": 2,
+    "note": "2.5 isn't a whole number",
+    "hook": "Three answers typed. How many times does it say Again?",
+    "code": "while True:\n    try:\n        marks = int(input())\n        break\n    except ValueError:\n        print(\"Again\")\nprint(\"Got\", marks)",
+    "stdin": "ninety\n2.5\n90",
+    "options": [
+      "Got 90",
+      "Again\nGot 90",
+      "Again\nAgain\nGot 90",
+      "Got 2.5"
+    ],
+    "answer": "Again\nAgain\nGot 90",
+    "explanation": "\"ninety\" is letters and \"2.5\" isn't a whole number, so int() fails twice. Only 90 works and reaches break."
+  },
+  {
+    "id": "py-errors-021",
+    "type": "bug",
+    "topic": "errors",
+    "level": 2,
+    "hook": "Should keep asking until you type a number. Gives up instead.",
+    "code": "while True:\n    try:\n        age = int(input(\"Age? \"))\n        print(\"Age saved:\", age)\n        break\n    except ValueError:\n        break",
+    "fix": "while True:\n    try:\n        age = int(input(\"Age? \"))\n        print(\"Age saved:\", age)\n        break\n    except ValueError:\n        print(\"Digits only\")",
+    "stdin": "abc\n15",
+    "output": "Age? abc",
+    "explanation": "break in except ends the loop on the very first bad answer. Only try should break, after a good number. Print a hint there instead, and the loop asks again."
+  },
+  {
+    "id": "py-errors-022",
+    "type": "syntax",
+    "topic": "errors",
+    "level": 2,
+    "hook": "else runs only when try had no error at all.",
+    "code": "try:\n    bill = int(input())\nexcept ValueError:\n    print(\"Bad bill\")\nelse:\n    print(\"Bill:\", bill + 20)",
+    "stdin": "100",
+    "output": "Bill: 120",
+    "body": "After the `except` block, an `else:` block runs only if nothing in `try` crashed. It keeps the `try` small: just the risky line. Its cousin `finally:` runs at the very end no matter what, error or not. Good for a goodbye or a tidy-up."
+  },
+  {
+    "id": "py-errors-023",
+    "type": "predict",
+    "topic": "errors",
+    "level": 1,
+    "doodle": "star",
+    "hook": "An error, an except and a finally. What prints?",
+    "code": "try:\n    print(100 / 0)\nexcept ZeroDivisionError:\n    print(\"Can't divide\")\nfinally:\n    print(\"Thank you!\")",
+    "options": [
+      "Can't divide",
+      "Thank you!",
+      "Can't divide\nThank you!",
+      "Error"
+    ],
+    "answer": "Can't divide\nThank you!",
+    "explanation": "100 / 0 crashes, so except prints its message. finally runs last no matter what, so Thank you! prints too."
+  },
+  {
+    "id": "py-errors-024",
+    "type": "truefalse",
+    "topic": "errors",
+    "level": 1,
+    "hook": "finally runs only when something goes wrong.",
+    "answer": "False",
+    "explanation": "finally runs every time: after a crash that was caught, and after a try that went fine. That's what makes it good for goodbyes and tidy-ups.",
+    "proof": "ran = []\ntry:\n    total = 10 + 5\nfinally:\n    ran.append(\"finally\")\nprint(ran == [])"
+  },
+  {
+    "id": "py-errors-025",
+    "type": "predict",
+    "topic": "errors",
+    "level": 2,
+    "mood": "arcade",
+    "doodle": "game",
+    "hook": "Boss level: one loop, two excepts. Who catches what?",
+    "code": "for people in [\"4\", \"two\", \"0\"]:\n    try:\n        print(100 // int(people))\n    except ValueError:\n        print(\"Digits only\")\n    except ZeroDivisionError:\n        print(\"Nobody?\")",
+    "options": [
+      "25\nDigits only\nNobody?",
+      "25\nDigits only",
+      "25\nDigits only\nDigits only",
+      "Error"
+    ],
+    "answer": "25\nDigits only\nNobody?",
+    "explanation": "100 // 4 is 25. \"two\" fails int(), so the ValueError block runs. 0 can't divide, so the ZeroDivisionError block catches it. One try can have several excepts."
+  },
+  {
+    "id": "py-errors-026",
+    "type": "syntax",
+    "topic": "errors",
+    "level": 1,
+    "doodle": "rocket",
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Now build an age asker that nobody can crash.",
+    "code": "while True:\n    try:\n        age = int(input(\"Age? \"))\n        break\n    except ValueError:\n        print(\"Digits only!\")\nprint(\"In 10 years:\", age + 10)",
+    "stdin": "twenty\n20",
+    "output": "Age? twenty\nDigits only!\nAge? 20\nIn 10 years: 30",
+    "body": "Copy this into a file called `age.py` and run it. Type words, a typo or a blank line: it never crashes, it just asks again. Then grow it: ask for a bill and a number of people, split it, and catch `ZeroDivisionError` when someone types 0."
+  }
+]
