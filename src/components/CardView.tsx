@@ -236,7 +236,8 @@ function CardViewInner(props: CardViewProps) {
             {card.type === 'truefalse' ? (
               <View style={[styles.block, compact && styles.blockCompact]}>
                 <TrueFalse card={card} skin={skin} chosen={chosen} size={size} compact={compact} onAnswer={answer} />
-                {!card.code ? note : null}
+                {/* The note tucks up under what is above it; leave room so it clears the drag hint. */}
+                {!card.code && note ? <View style={styles.noteGap}>{note}</View> : null}
               </View>
             ) : null}
 
@@ -332,6 +333,7 @@ const styles = StyleSheet.create({
     transform: [{ rotate: '-4deg' }],
     zIndex: 3,
   },
+  noteGap: { paddingTop: 18 },
   noteText: { fontFamily: fonts.hand, fontSize: 17, lineHeight: 26 },
   body: { fontSize: 19, lineHeight: 27, marginTop: 22 },
   bodyCompact: { fontSize: 16, lineHeight: 23, marginTop: 14 },
