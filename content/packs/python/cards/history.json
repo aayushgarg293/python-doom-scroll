@@ -210,5 +210,59 @@
     "doodle": "speech",
     "hook": "One argument about a tiny symbol made Guido step down.",
     "body": "In 2018, a heated debate over adding the `:=` operator to Python wore Guido van Rossum out. After it was accepted, he gave up his role as Python's final decision-maker."
+  },
+  {
+    "id": "py-history-025",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "book",
+    "hook": "Python 3 arrived in 2008, then took a decade to win.",
+    "body": "Python 3.0 came out in December 2008. It broke some old code, so many teams stayed on Python 2 for years. Only around 2020, when Python 2 was retired, did nearly everyone switch."
+  },
+  {
+    "id": "py-history-026",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "samosa",
+    "hook": "Python's add-on shop was once nicknamed the Cheese Shop.",
+    "body": "PyPI, the free library of add-ons you install with `pip`, was long nicknamed **the Cheese Shop**. It's another Monty Python joke: a famous sketch about a cheese shop that has no cheese at all."
+  },
+  {
+    "id": "py-history-027",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "star",
+    "hook": "A new Python version now arrives every October.",
+    "body": "Since Python 3.9 in October 2020, a new version comes out once a year, each October. Every version then gets fixes and security updates for about five years."
+  },
+  {
+    "id": "py-history-028",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "circle",
+    "hook": "Python 3.14 got a nickname fans had waited years for.",
+    "body": "Its version number, 3.14, matches the first digits of pi. So fans called it **Pi-thon**. It came out in October 2025."
+  },
+  {
+    "id": "py-history-029",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "speech",
+    "hook": "Python's own rules say errors should never pass silently.",
+    "body": "It's a line in the Zen of Python (type `import this`): *Errors should never pass silently, unless explicitly silenced.* If something goes wrong, let it show, unless you chose on purpose to catch it."
+  },
+  {
+    "id": "py-history-030",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "Python coders have a motto: ask forgiveness, not permission.",
+    "body": "Python's official glossary calls it **EAFP**: just try the risky thing, and catch the error if it fails, instead of checking everything first. The saying is usually credited to Grace Hopper."
   }
 ]

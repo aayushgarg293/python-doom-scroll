@@ -170,5 +170,59 @@
     "doodle": "heart",
     "hook": "Python belongs to a non-profit, not a company.",
     "body": "The **Python Software Foundation**, set up in 2001, holds the rights to Python. That's one reason Python stays free for anyone to download and use."
+  },
+  {
+    "id": "py-world-020",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "rocket",
+    "hook": "A huge online space game runs on Python.",
+    "body": "**EVE Online**, a space game launched in 2003, runs much of its game logic on a version of Python called Stackless Python. Thousands of players share one giant universe at the same time."
+  },
+  {
+    "id": "py-world-021",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "game",
+    "hook": "Civilization IV let players rewrite its rules with Python.",
+    "body": "The 2005 strategy game kept much of its game logic in Python scripts. That made it easy for fans to write *mods*: changes that add new units, maps or whole new ways to play."
+  },
+  {
+    "id": "py-world-022",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "book",
+    "hook": "India's school computer science course teaches Python.",
+    "body": "CBSE's Computer Science subject for Classes 11 and 12 uses Python as its programming language. Every year, a huge number of Indian students write their first real programs in Python."
+  },
+  {
+    "id": "py-world-023",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "heart",
+    "hook": "Python's favourite charting tool began with brain signals.",
+    "body": "**Matplotlib** was started around 2003 by John Hunter, a neuroscientist. He needed to plot brain recordings of patients with epilepsy. Today it's the best-known way to draw charts in Python."
+  },
+  {
+    "id": "py-world-024",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "sparkle",
+    "hook": "The studio behind Star Wars effects runs on Python.",
+    "body": "Industrial Light & Magic, the visual effects studio George Lucas founded, has used Python since the 1990s to glue its tools together and handle the huge number of images a film needs."
+  },
+  {
+    "id": "py-world-025",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "star",
+    "hook": "Early YouTube was built mostly with Python.",
+    "body": "In its early years, much of YouTube's website was written in Python. Its engineers said Python was fast enough for the site and let them build new features very quickly."
   }
 ]

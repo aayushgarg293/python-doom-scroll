@@ -223,5 +223,59 @@
     "doodle": "heart",
     "hook": "An Indian-born scientist won computing's top prize in 1994.",
     "body": "Raj Reddy, born in a village in Andhra Pradesh, won the Turing Award for his work on artificial intelligence, including teaching computers to understand speech. He was the first person of Asian origin to win it."
+  },
+  {
+    "id": "py-stories-026",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "rocket",
+    "hook": "India built its own supercomputer after being refused one.",
+    "body": "In the 1980s, India couldn't buy the supercomputer it wanted from the United States. So C-DAC in Pune built its own: **PARAM 8000**, finished in 1991."
+  },
+  {
+    "id": "py-stories-027",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "speech",
+    "hook": "The first text message said Merry Christmas.",
+    "body": "In December 1992, engineer Neil Papworth typed it on a computer and sent it to a colleague's mobile phone. Phones back then couldn't type messages, so the colleague couldn't even reply."
+  },
+  {
+    "id": "py-stories-028",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "question",
+    "hook": "Every letter and emoji is secretly a number.",
+    "body": "Computers store text as numbers. `A` is 65, `a` is 97, and 😀 is 128512. In Python, `ord(\"A\")` gives 65 and `chr(65)` gives back `A`."
+  },
+  {
+    "id": "py-stories-029",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "circle",
+    "hook": "The first hard drive weighed about a ton.",
+    "body": "IBM's 350 disk drive, from 1956, used fifty spinning metal discs, each about 60 cm across. It held around 3.75 megabytes: less than one photo from your phone."
+  },
+  {
+    "id": "py-stories-030",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "arrow",
+    "hook": "Your keyboard's letter order was designed for typewriters.",
+    "body": "The QWERTY layout comes from typewriters made in the 1870s. Computers kept it because people had already learnt to type on it, and it's still the layout on most keyboards today."
+  },
+  {
+    "id": "py-stories-031",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "tick",
+    "hook": "Computer passwords were invented so people could share one machine.",
+    "body": "Around 1961 at MIT, a system called CTSS let many people use one big computer. Fernando Corbató's team gave each user a password, so their files stayed private."
   }
 ]
