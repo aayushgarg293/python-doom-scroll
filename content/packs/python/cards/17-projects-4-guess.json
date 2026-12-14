@@ -1,1 +1,136 @@
-[]
+[
+  {
+    "id": "py-projects-guess-01",
+    "type": "syntax",
+    "topic": "projects",
+    "series": "guess",
+    "level": 1,
+    "doodle": "game",
+    "mood": "arcade",
+    "hook": "Game time! Build guess-the-number, starting with one guess.",
+    "code": "secret = 7\nguess = int(input(\"Guess? \"))\nif guess == secret:\n    print(\"Got it!\")\nelse:\n    print(\"Nope, not\", guess)",
+    "stdin": "5",
+    "output": "Guess? 5\nNope, not 5",
+    "body": "`secret` is the number to find. For now it's always 7; a later part makes it random. `input()` asks the player, and `int()` turns the typed text into a number, so `==` can compare it with 7."
+  },
+  {
+    "id": "py-projects-guess-02",
+    "type": "predict",
+    "topic": "projects",
+    "series": "guess",
+    "level": 1,
+    "doodle": "question",
+    "mood": "arcade",
+    "hook": "Now the game gives hints. You guess 9. What prints?",
+    "code": "secret = 7\nguess = 9\nif guess < secret:\n    print(\"Higher!\")\nelif guess > secret:\n    print(\"Lower!\")",
+    "added": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "options": [
+      "Lower!",
+      "Higher!",
+      "Higher!\nLower!",
+      "Nothing"
+    ],
+    "answer": "Lower!",
+    "explanation": "9 < 7 is False, so Python tries the elif: 9 > 7 is True. Lower! tells the player to guess a smaller number."
+  },
+  {
+    "id": "py-projects-guess-03",
+    "type": "syntax",
+    "topic": "projects",
+    "series": "guess",
+    "level": 1,
+    "doodle": "arrow",
+    "note": "0 is never the secret",
+    "mood": "arcade",
+    "hook": "One guess is no game. Keep asking until they get it.",
+    "code": "secret = 7\nguess = 0\nwhile guess != secret:\n    guess = int(input(\"Guess? \"))\nprint(\"Got it!\")",
+    "added": [
+      2,
+      3,
+      5
+    ],
+    "stdin": "3\n9\n7",
+    "output": "Guess? 3\nGuess? 9\nGuess? 7\nGot it!",
+    "body": "`while guess != secret` keeps asking for as long as the guess is wrong. `guess = 0` gives guess a starting value, so the very first check works. The moment the player types 7, the condition turns False, the loop ends and Got it! prints."
+  },
+  {
+    "id": "py-projects-guess-04",
+    "type": "bug",
+    "topic": "projects",
+    "series": "guess",
+    "level": 1,
+    "mood": "arcade",
+    "hook": "Three guesses, but the game says it took one try.",
+    "code": "secret = 7\nguess = 0\ntries = 0\nwhile guess != secret:\n    guess = int(input(\"Guess? \"))\ntries += 1\nprint(\"Tries:\", tries)",
+    "fix": "secret = 7\nguess = 0\ntries = 0\nwhile guess != secret:\n    guess = int(input(\"Guess? \"))\n    tries += 1\nprint(\"Tries:\", tries)",
+    "stdin": "3\n9\n7",
+    "output": "Guess? 3\nGuess? 9\nGuess? 7\nTries: 1",
+    "explanation": "tries += 1 isn't indented, so it sits after the loop and runs just once. Indented, it runs every round: once per guess."
+  },
+  {
+    "id": "py-projects-guess-05",
+    "type": "syntax",
+    "topic": "projects",
+    "series": "guess",
+    "level": 1,
+    "doodle": "sparkle",
+    "note": "goodbye, secret = 7",
+    "mood": "arcade",
+    "hook": "Time to hide the secret. Let Python pick it.",
+    "code": "import random\nsecret = random.randint(1, 10)\nprint(1 <= secret <= 10)",
+    "added": [
+      1,
+      2
+    ],
+    "output": "True",
+    "body": "`random.randint(1, 10)` picks a whole number from 1 to 10, both ends included, and a new one every run. Now even you don't know the secret! So this card doesn't print it. `1 <= secret <= 10` reads like maths: is secret between 1 and 10? Always True."
+  },
+  {
+    "id": "py-projects-guess-06",
+    "type": "predict",
+    "topic": "projects",
+    "series": "guess",
+    "level": 2,
+    "mood": "arcade",
+    "hook": "Someone types seven in letters. Does the game survive?",
+    "code": "secret = 7\ntry:\n    guess = int(input(\"Guess? \"))\nexcept ValueError:\n    print(\"Numbers only!\")\n    guess = 0\nprint(guess == secret)",
+    "added": [
+      2,
+      4,
+      5,
+      6
+    ],
+    "stdin": "seven",
+    "options": [
+      "Guess? seven\nNumbers only!\nFalse",
+      "Guess? seven\nValueError",
+      "Guess? seven\nNumbers only!",
+      "Guess? seven\nFalse"
+    ],
+    "answer": "Guess? seven\nNumbers only!\nFalse",
+    "explanation": "int(\"seven\") fails with ValueError, so the except lines run: a warning, and guess becomes 0. No crash, so the last line runs too: 0 == 7 is False."
+  },
+  {
+    "id": "py-projects-guess-07",
+    "type": "syntax",
+    "topic": "projects",
+    "series": "guess",
+    "level": 1,
+    "doodle": "game",
+    "tags": [
+      "try-it"
+    ],
+    "seed": 7,
+    "mood": "arcade",
+    "hook": "Your full guessing game. Type it in and beat it!",
+    "code": "import random\nsecret = random.randint(1, 10)\nguess = 0\ntries = 0\nwhile guess != secret:\n    guess = int(input(\"Guess? \"))\n    tries += 1\n    if guess < secret:\n        print(\"Higher!\")\n    elif guess > secret:\n        print(\"Lower!\")\nprint(f\"Got it in {tries} tries!\")",
+    "stdin": "5\n8\n6",
+    "output": "Guess? 5\nHigher!\nGuess? 8\nLower!\nGuess? 6\nGot it in 3 tries!",
+    "body": "Save it as `guess.py` (never `random.py`!) and play a few rounds: the secret changes every time. Then add the `try`/`except` from part 6 around the input line, so typing letters can't crash your game."
+  }
+]
