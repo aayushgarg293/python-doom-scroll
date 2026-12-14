@@ -19,13 +19,43 @@ import tuplessets from './cards/13-tuplessets.json';
 import errors from './cards/14-errors.json';
 import files from './cards/15-files.json';
 import modules from './cards/16-modules.json';
+import projectPassword from './cards/17-projects-1-password.json';
+import projectChaiBill from './cards/17-projects-2-chaibill.json';
+import projectScorecard from './cards/17-projects-3-scorecard.json';
+import projectGuess from './cards/17-projects-4-guess.json';
+import projectTodo from './cards/17-projects-5-todo.json';
 import history from './cards/history.json';
 import stories from './cards/stories.json';
 import world from './cards/world.json';
 
 const pythonPack: Pack = {
   manifest: manifest as PackManifest,
-  cards: [...basics, ...variables, ...numbers, ...strings, ...input, ...comparisons, ...ifelse, ...lists, ...forloops, ...whileloops, ...functions, ...dictionaries, ...tuplessets, ...errors, ...files, ...modules, ...history, ...world, ...stories] as Card[],
+  cards: [
+    ...basics,
+    ...variables,
+    ...numbers,
+    ...strings,
+    ...input,
+    ...comparisons,
+    ...ifelse,
+    ...lists,
+    ...forloops,
+    ...whileloops,
+    ...functions,
+    ...dictionaries,
+    ...tuplessets,
+    ...errors,
+    ...files,
+    ...modules,
+    ...projectPassword,
+    ...projectChaiBill,
+    ...projectScorecard,
+    ...projectGuess,
+    ...projectTodo,
+    ...history,
+    ...world,
+    ...stories,
+  ] as Card[],
 };
 
 export default pythonPack;

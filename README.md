@@ -54,6 +54,8 @@ Cards are JSON files in `content/packs/python/cards/`. A "what does this print?"
 | `stdin` | Pretend typing, for code that uses `input()` |
 | `files` | Pretend text files the code reads (file name → text), shown above the code |
 | `fix` | Bug cards: the code with its one broken line corrected |
+| `series`, `added` | Mini-project parts: which series, and which code lines are new in this part |
+| `seed` | Fixes `random` for a sample run of a program (series finales) |
 | `explanation` | One line on *why* (predict and quiz) |
 | `body` | The deeper explanation behind "Explain it" / "Tell me more" |
 | `proof` | True/false cards: hidden code that must print the answer (`True` or `False`) |

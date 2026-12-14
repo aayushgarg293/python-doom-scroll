@@ -5,7 +5,7 @@ import { Platform, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { answerOf } from '../engine/answer';
-import { assignColors, buildFeed, cardMood, topicTitles } from '../engine/feed';
+import { assignColors, buildFeed, cardMood, seriesPlaces, topicTitles } from '../engine/feed';
 import { stats as countStats } from '../engine/progress';
 import type { Card, Pack } from '../engine/types';
 import { useProgress } from '../engine/useProgress';
@@ -22,6 +22,7 @@ export function FeedScreen({ pack }: { pack: Pack }) {
   const insets = useSafeAreaInsets();
   const feed = useMemo(() => buildFeed(pack), [pack]);
   const titles = useMemo(() => topicTitles(pack), [pack]);
+  const series = useMemo(() => seriesPlaces(pack), [pack]);
   const cardColors = useMemo(() => assignColors(feed, pack, FALLBACK_COLORS), [feed, pack]);
   const { progress, loaded, resumeCardId, seen, answer, reset } = useProgress(pack.manifest.id);
   const { soundOn, toggleSound } = useSoundSetting();
@@ -111,6 +112,7 @@ export function FeedScreen({ pack }: { pack: Pack }) {
         position={i + 1}
         total={feed.length}
         topicTitle={titles.get(card.topic) ?? ''}
+        series={series.get(card.id)}
         streak={streak}
         soundOn={soundOn}
         onToggleSound={toggleSound}

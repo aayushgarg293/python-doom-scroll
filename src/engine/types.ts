@@ -41,6 +41,12 @@ export interface Card {
   fix?: string;
   /** Pretend typing for code that asks the user for input. */
   stdin?: string;
+  /** The mini-project series this card is a part of (an id from the pack's `series`). Parts sit together, in order. */
+  series?: string;
+  /** Series parts: the code lines (1-based) that are new in this part, marked with a + on the card. */
+  added?: number[];
+  /** Syntax cards whose code uses random: the checker seeds random with this, and the output shows one possible run. */
+  seed?: number;
   /** Pretend files that exist before the code runs (file name → its text), shown above the code. */
   files?: Record<string, string>;
   tags?: CardTag[];
@@ -62,6 +68,12 @@ export interface Topic {
   mood?: Mood;
 }
 
+/** A mini project told over several cards ("Part 2/5"). */
+export interface Series {
+  id: string;
+  title: string;
+}
+
 export interface PackManifest {
   id: string;
   name: string;
@@ -74,6 +86,8 @@ export interface PackManifest {
   sprinkleTopics?: Topic[];
   /** One sprinkle card after every this many path cards. */
   sprinkleEvery?: number;
+  /** Multi-part mini projects; their cards say which one they belong to. */
+  series?: Series[];
   cardFiles: string[];
 }
 

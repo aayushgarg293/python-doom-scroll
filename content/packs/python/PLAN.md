@@ -198,18 +198,25 @@ temporary folder.
 Random results can't be checked by running once, so those cards only print
 things that are always true, like `1 <= roll <= 6`.
 
-## 17. Mini projects (~30 cards, as series)
+## 17. Mini projects (5 series, ~32 cards)
 
-Short multi-part series ("Part 2/5"). Each part is one card that adds a few
-lines, and the last part is a try-it card with the whole program:
+Each project is a **series**: 5–7 cards in a row, "Part 2/6", that build one
+small program. Each part adds a few lines (marked with `added`) and is still
+an active card where it can be: "what does this part print?", spot the bug,
+a quiz on the choice just made. The last part is a try-it card with the
+whole program (up to 12 lines) and a nudge to type it into a real file and
+change it. Each part's code runs on its own, so earlier pieces appear as
+stand-ins (`secret = 7` until the part that makes it random).
 
-- Guess the number (`random`, `while`, `if`)
-- Chai stall bill (dictionary menu, loop, total, tip)
-- Cricket scorecard (lists, `sum`, `max`, f-strings)
-- Password checker (strings, `len`, `in`, `if`)
-- To-do list saved to a file (lists, files)
+| # | Series | Builds on | Parts, roughly |
+|---|---|---|---|
+| 1 | Password checker | strings, `len`, `in`, `if`, `any`-style loops | ask for a password → too short? → has a digit? (loop over letters) → not "password123" → strong/weak message → whole program |
+| 2 | Chai stall bill | dictionaries, loops, input, round | menu dictionary → look up one order → loop over an order list → total → add a tip and round → print a neat bill (f-strings) → whole program |
+| 3 | Cricket scorecard | lists, `sum`, `max`, `len`, f-strings, functions | runs list → total and average → top score and who made it (zip or index) → fifties with a loop → a `scorecard()` function → whole program |
+| 4 | Guess the number (arcade) | `random`, `while`, `if/elif`, `int(input())`, `try` | fixed secret → one guess with higher/lower → loop until right → count tries → make it random → catch letters → whole program (seeded sample run) |
+| 5 | To-do list that remembers | lists, files, `"a"` vs `"w"`, `.strip()` | a list of jobs → add with input → save to a file → read it back on start → tick one off (remove + rewrite with "w") → whole program |
 
-Needs the `series` card type (version 1).
+The guess-the-number series wears the arcade mood: it's a game.
 
 ---
 

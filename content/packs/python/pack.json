@@ -163,6 +163,16 @@
         "neel",
         "sindoor"
       ]
+    },
+    {
+      "id": "projects",
+      "title": "Mini projects",
+      "order": 17,
+      "colors": [
+        "sindoor",
+        "cobalt",
+        "mint"
+      ]
     }
   ],
   "sprinkleTopics": [
@@ -194,6 +204,28 @@
     }
   ],
   "sprinkleEvery": 5,
+  "series": [
+    {
+      "id": "password",
+      "title": "Password checker"
+    },
+    {
+      "id": "chaibill",
+      "title": "Chai stall bill"
+    },
+    {
+      "id": "scorecard",
+      "title": "Cricket scorecard"
+    },
+    {
+      "id": "guess",
+      "title": "Guess the number"
+    },
+    {
+      "id": "todo",
+      "title": "To-do list that remembers"
+    }
+  ],
   "cardFiles": [
     "cards/01-basics.json",
     "cards/02-variables.json",
@@ -211,6 +243,11 @@
     "cards/14-errors.json",
     "cards/15-files.json",
     "cards/16-modules.json",
+    "cards/17-projects-1-password.json",
+    "cards/17-projects-2-chaibill.json",
+    "cards/17-projects-3-scorecard.json",
+    "cards/17-projects-4-guess.json",
+    "cards/17-projects-5-todo.json",
     "cards/history.json",
     "cards/world.json",
     "cards/stories.json"

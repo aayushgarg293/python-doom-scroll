@@ -2,6 +2,7 @@ import { memo, useCallback, useMemo, useRef, useState } from 'react';
 import { LayoutAnimation, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View, type ScrollViewInstance } from 'react-native';
 
 import { answerOf, bugLine } from '../engine/answer';
+import type { SeriesPlace } from '../engine/feed';
 import type { CardProgress } from '../engine/progress';
 import type { Card, CardType, Mood } from '../engine/types';
 import { playSound } from '../sound';
@@ -38,6 +39,8 @@ export interface CardViewProps {
   position: number;
   total: number;
   topicTitle: string;
+  /** Where this card sits in its mini-project series, if it's a part of one. */
+  series?: SeriesPlace;
   streak: number;
   soundOn: boolean;
   onToggleSound: () => void;
@@ -190,6 +193,8 @@ function CardViewInner(props: CardViewProps) {
               />
             ) : null}
 
+            {props.series ? <SeriesStrip place={props.series} skin={skin} /> : null}
+
             <View style={styles.labelRow}>
               <Label skin={skin} text={isTryIt ? skin.labels['try-it'] : skin.labels[card.type]} />
               {!isFact ? <Doodle name={doodle} size={compact ? 40 : 50} color={skin.doodle} play={active} delay={150} /> : null}
@@ -227,9 +232,17 @@ function CardViewInner(props: CardViewProps) {
             ) : card.code ? (
               <View style={[styles.block, compact && styles.blockCompact]}>
                 {card.files ? <FilesBlock files={card.files} skin={skin} compact={compact} /> : null}
-                <CodeBlock code={card.code} skin={skin} language={language} stdin={card.stdin} compact={compact} />
+                <CodeBlock code={card.code} skin={skin} language={language} stdin={card.stdin} added={card.added} compact={compact} />
                 {note}
-                {card.type === 'syntax' ? <OutputBlock output={card.output} error={card.error} skin={skin} compact={compact} /> : null}
+                {card.type === 'syntax' ? (
+                  <OutputBlock
+                    output={card.output}
+                    error={card.error}
+                    skin={skin}
+                    compact={compact}
+                    label={card.seed !== undefined ? 'ONE POSSIBLE RUN' : undefined}
+                  />
+                ) : null}
               </View>
             ) : null}
 
@@ -308,6 +321,26 @@ function Label({ skin, text }: { skin: Skin; text: string }) {
   return <Text style={[styles.chip, { backgroundColor: skin.chip.bg, color: skin.chip.text, fontFamily: skin.chip.font }]}>{text}</Text>;
 }
 
+/** "GUESS THE NUMBER · PART 2/5" and a dot per part, above a series card's label. */
+function SeriesStrip({ place, skin }: { place: SeriesPlace; skin: Skin }) {
+  const pixel = skin.name === 'arcade';
+  return (
+    <View style={styles.series} accessibilityLabel={`${place.title}, part ${place.part} of ${place.of}`}>
+      <Text
+        numberOfLines={1}
+        style={[styles.seriesText, { color: skin.ink, fontFamily: pixel ? fonts.pixel : fonts.display }, pixel && styles.seriesPixel]}
+      >
+        {place.title.toUpperCase()} · PART {place.part}/{place.of}
+      </Text>
+      <View style={styles.dots}>
+        {Array.from({ length: place.of }, (_, i) => (
+          <View key={i} style={[styles.dot, { borderColor: skin.ink }, i < place.part && { backgroundColor: skin.ink }]} />
+        ))}
+      </View>
+    </View>
+  );
+}
+
 export const CardView = memo(CardViewInner);
 
 const styles = StyleSheet.create({
@@ -317,6 +350,11 @@ const styles = StyleSheet.create({
   content: { flexGrow: 1, paddingBottom: 40 },
   heroDoodle: { marginBottom: 10, marginLeft: -6 },
   glow: { filter: 'drop-shadow(0px 0px 6px rgba(52,230,255,0.8))' },
+  series: { flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 12 },
+  seriesText: { flexShrink: 1, fontSize: 12, letterSpacing: 1.2 },
+  seriesPixel: { fontSize: 9, lineHeight: 14 },
+  dots: { flexDirection: 'row', gap: 5 },
+  dot: { width: 9, height: 9, borderRadius: 5, borderWidth: 1.5 },
   labelRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 14, minHeight: 40 },
   chip: { fontSize: 13, letterSpacing: 1, paddingHorizontal: 12, paddingVertical: 6, borderRadius: 8, overflow: 'hidden' },
   chipOutlined: { fontSize: 18, borderWidth: 2.5, borderRadius: 999, paddingHorizontal: 14, paddingTop: 2, transform: [{ rotate: '-4deg' }] },

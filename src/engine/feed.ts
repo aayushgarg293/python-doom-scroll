@@ -6,7 +6,8 @@ const DEFAULT_SPRINKLE_EVERY = 4;
  * v0 feed: walk the pack's topic path in order (cards keep their file order
  * inside a topic), and slip one sprinkle card (history, fun facts) in after
  * every `sprinkleEvery` path cards. Sprinkle topics take turns, so history
- * and fun facts alternate. Leftover sprinkles go at the end.
+ * and fun facts alternate. Leftover sprinkles go at the end. A sprinkle due in
+ * the middle of a series waits until the series' last part.
  * The order is deterministic, so "resume where you left off" is stable.
  */
 export function buildFeed(pack: Pack): Card[] {
@@ -24,12 +25,16 @@ export function buildFeed(pack: Pack): Card[] {
   const every = Math.max(1, manifest.sprinkleEvery ?? DEFAULT_SPRINKLE_EVERY);
   const feed: Card[] = [];
   let next = 0;
+  let due = false;
   path.forEach((card, i) => {
     feed.push(card);
+    if ((i + 1) % every === 0) due = true;
+    const midSeries = card.series !== undefined && path[i + 1]?.series === card.series;
     const sprinkle = sprinkles[next];
-    if ((i + 1) % every === 0 && sprinkle) {
+    if (due && sprinkle && !midSeries) {
       feed.push(sprinkle);
       next += 1;
+      due = false;
     }
   });
   feed.push(...sprinkles.slice(next));
@@ -51,6 +56,28 @@ function roundRobin<T>(lists: T[][]): T[] {
 
 function allTopics(pack: Pack): Topic[] {
   return [...pack.manifest.topics, ...(pack.manifest.sprinkleTopics ?? [])];
+}
+
+export interface SeriesPlace {
+  title: string;
+  /** 1-based part number, and how many parts the series has. */
+  part: number;
+  of: number;
+}
+
+/** Each series card's place in its series ("Guess the number, part 2 of 5"), by card id. */
+export function seriesPlaces(pack: Pack): Map<string, SeriesPlace> {
+  const titles = new Map((pack.manifest.series ?? []).map((s) => [s.id, s.title]));
+  const parts = new Map<string, Card[]>();
+  for (const card of pack.cards) {
+    if (card.series === undefined) continue;
+    parts.set(card.series, [...(parts.get(card.series) ?? []), card]);
+  }
+  const places = new Map<string, SeriesPlace>();
+  for (const [id, cards] of parts) {
+    cards.forEach((card, i) => places.set(card.id, { title: titles.get(id) ?? id, part: i + 1, of: cards.length }));
+  }
+  return places;
 }
 
 /** Topic titles by id, for path topics and sprinkle topics alike. */

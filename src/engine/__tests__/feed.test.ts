@@ -1,5 +1,5 @@
 import { packs } from '../../../content/packs';
-import { assignColors, buildFeed, cardMood } from '../feed';
+import { assignColors, buildFeed, cardMood, seriesPlaces } from '../feed';
 import type { Card, Pack } from '../types';
 
 const card = (id: string, topic: string): Card => ({ id, topic, type: 'fact', level: 1, hook: id, body: 'b' });
@@ -94,5 +94,23 @@ describe('cardMood', () => {
     expect(cardMood(card('f1', 'fun'), p)).toBe('zine');
     expect(cardMood({ ...card('f2', 'fun'), mood: 'arcade' }, p)).toBe('arcade');
     expect(cardMood(card('a1', 'first'), p)).toBeUndefined();
+  });
+});
+
+describe('series', () => {
+  const part = (id: string, series: string): Card => ({ ...card(id, 'first'), series });
+
+  it('holds a sprinkle back until the series it would split has ended', () => {
+    const cards = [card('f1', 'fun'), card('f2', 'fun'), card('a1', 'first'), part('s1', 'x'), part('s2', 'x'), part('s3', 'x'), card('a2', 'first')];
+    expect(buildFeed(pack(cards)).map((c) => c.id)).toEqual(['a1', 's1', 's2', 's3', 'f1', 'a2', 'f2']);
+  });
+
+  it('numbers each part within its series and uses the series title', () => {
+    const p = pack([part('s1', 'x'), part('s2', 'x'), card('a1', 'first'), part('t1', 'y')]);
+    p.manifest.series = [{ id: 'x', title: 'Guess the number' }];
+    const places = seriesPlaces(p);
+    expect(places.get('s2')).toEqual({ title: 'Guess the number', part: 2, of: 2 });
+    expect(places.get('t1')).toEqual({ title: 'y', part: 1, of: 1 });
+    expect(places.has('a1')).toBe(false);
   });
 });

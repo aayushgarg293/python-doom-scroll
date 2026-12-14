@@ -31,10 +31,10 @@ v0 (build these first):
 - `quiz`: multiple choice on a concept
 - `truefalse` (added after v0): a statement on a paper chit; drag it left for False, right for True (or tap the buttons)
 - `bug` (added in wave 1): spot the bug. Numbered code lines; tap the broken one, then see the fixed line
+- series (added in wave 4): a mini project told over several cards ("Part 2/5"). Not a card type but a field, so every part can still be a predict, bug or syntax card
 
 v1:
 - `run`: editable snippet, run it with Pyodide, see output
-- `series`: multi-part story cards ("Part 2/5: how Python runs your code")
 
 ## Card schema (v0, implemented; keep it pack-agnostic)
 
@@ -60,6 +60,7 @@ Types live in `src/engine/types.ts`; `scripts/verify_cards.py` enforces them.
 - `error`: the code is meant to crash with this exception (e.g. `"NameError"`). A predict card's answer is then `"Error"`. Verified.
 - `stdin`: pretend typing fed to `input()` calls, also shown on the card ("You type: 5, then 5"; spaces at the ends show as ␣). When `input("Prompt? ")` shows a prompt, the checker echoes the typed text after it, as a terminal does, so `output` reads `"Prompt? 5\n…"`.
 - `files`: pretend text files that exist before the code runs (`{"orders.txt": "chai\nsamosa\n"}`), shown above the code as little notes. At most 2 files, plain names, ≤ 6 lines each. Every card's code (and fix and proof) runs in a fresh, empty temporary folder holding just those files.
+- Series fields: `series` (a series id; `pack.json` lists each series' `id` and `title`), `added` (code lines new in this part, marked with a + while older lines dim), `seed` (syntax cards using `random`: the checker seeds random first, and the output is labelled "one possible run"). A series' parts sit together in one card file; part numbers come from that order, and the feed never drops a fact card in the middle. The last part is a try-it card with the whole program, which may run to 12 lines. Each part's code stands alone: stand-ins (`secret = 7`) replace what later parts add.
 - `tags`: currently only `"try-it"` (a "now try this in a real file" nudge).
 - `truefalse` cards: `hook` is the statement, `answer` is `"True"` or `"False"`, no `options`. Optional `proof`: hidden code the checker runs, which must print the answer (`print(...)` → `True`/`False`). Add one whenever the claim can be shown in code.
 - Look fields (any card): `mood` (`"arcade"` or `"zine"`, see Design), `note` (a handwritten margin scribble, ≤ 6 words, e.g. "look at the P!"), `doodle` (a name from `src/doodles/doodles.json`; defaults by card type).

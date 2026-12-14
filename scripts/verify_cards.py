@@ -21,11 +21,17 @@ For each pack in content/packs/<id>/ this script:
       - cards with `stdin`: that text is typed in for any input() calls.
         When input() shows a prompt, the typed text is echoed after it, the
         way a terminal shows it ("Your name? Riya" on its own line);
+      - syntax cards with `seed`: random is seeded with it first, so a
+        program using random (a series finale) prints one fixed sample run;
       - true/false cards with `proof`: the hidden proof code must print the
         card's answer, True or False;
       - bug cards: `fix` is `code` with exactly one line changed. The broken
         code must crash with `error`, or print `output` (its wrong result);
         the fix must run without crashing and behave differently.
+  * checks series (multi-part mini projects): every part names a series
+    listed in pack.json, a series' parts sit together in one file, and its
+    last part is a try-it card holding the whole program (up to
+    SERIES_FINALE_MAX_LINES lines; every other part keeps the normal limit);
   * checks the look fields: topic colours against src/palette.json, doodles
     against src/doodles/doodles.json, and moods.
 
@@ -64,7 +70,7 @@ REQUIRED_BY_TYPE = {
 }
 OPTIONAL_FIELDS = {
     "body", "code", "output", "options", "answer", "explanation", "error", "stdin", "tags",
-    "mood", "note", "doodle", "proof", "fix", "files",
+    "mood", "note", "doodle", "proof", "fix", "files", "series", "added", "seed",
 }
 ALLOWED_TAGS = {"try-it"}
 
@@ -73,6 +79,9 @@ BODY_WARN_WORDS = 60
 BODY_MAX_WORDS = 75
 EXPLANATION_MAX_WORDS = 40
 CODE_MAX_LINES = 7
+SERIES_FINALE_MAX_LINES = 12  # the last part of a series shows the whole program
+SERIES_MIN_PARTS = 3
+SERIES_MAX_PARTS = 8
 CODE_WARN_LINE_CHARS = 34  # wider lines need sideways scrolling on a phone
 MAX_OPTION_CHARS = 60
 NOTE_MAX_WORDS = 6
@@ -122,9 +131,13 @@ ECHO_PRELUDE = (
 )
 
 
-def run_once(runner: list[str], code: str, stdin: str | None, files: dict | None) -> tuple[int, str, str]:
+def run_once(
+    runner: list[str], code: str, stdin: str | None, files: dict | None, seed: int | None = None
+) -> tuple[int, str, str]:
     """Run code in a fresh temporary folder holding the card's files.
     Returns (exit code, stdout, stderr); exit code -1 means it timed out."""
+    if seed is not None and runner == RUNNERS["python"]:
+        code = f"import random as _r\n_r.seed({int(seed)})\ndel _r\n" + code
     if stdin is not None and runner == RUNNERS["python"]:
         code = ECHO_PRELUDE + code
     with tempfile.TemporaryDirectory(prefix="card-") as folder:
@@ -146,13 +159,19 @@ def run_once(runner: list[str], code: str, stdin: str | None, files: dict | None
 
 
 def run_code(
-    runner: list[str], code: str, stdin: str | None, files: dict | None = None, where: str = "", report: "Report | None" = None
+    runner: list[str],
+    code: str,
+    stdin: str | None,
+    files: dict | None = None,
+    where: str = "",
+    report: "Report | None" = None,
+    seed: int | None = None,
 ) -> tuple[int, str, str]:
     """Like run_once, but code using random or sets runs several times and must behave the same each time."""
-    result = run_once(runner, code, stdin, files)
+    result = run_once(runner, code, stdin, files, seed)
     if report is not None and UNSTEADY.search(code):
         for _ in range(REPEAT_RUNS - 1):
-            again = run_once(runner, code, stdin, files)
+            again = run_once(runner, code, stdin, files, seed)
             if again[:2] != result[:2]:
                 report.error(
                     where,
@@ -187,7 +206,7 @@ def check_fields(card: dict, where: str, topic_ids: set[str], report: Report) ->
     for field in sorted(card.keys() - COMMON_REQUIRED - OPTIONAL_FIELDS):
         report.error(where, f"unknown field '{field}' (typo?)")
 
-    for field in ("id", "topic", "hook", "body", "code", "output", "answer", "explanation", "error", "stdin", "note", "proof", "fix"):
+    for field in ("id", "topic", "hook", "body", "code", "output", "answer", "explanation", "error", "stdin", "note", "proof", "fix", "series"):
         if field in card and not isinstance(card[field], str):
             report.error(where, f"'{field}' must be text")
     if not isinstance(card.get("level"), int) or isinstance(card.get("level"), bool) or card.get("level", 0) < 1:
@@ -217,8 +236,10 @@ def check_fields(card: dict, where: str, topic_ids: set[str], report: Report) ->
     code = card.get("code")
     if isinstance(code, str):
         lines = code.split("\n")
-        if len(lines) > CODE_MAX_LINES:
-            report.error(where, f"code has {len(lines)} lines (max {CODE_MAX_LINES})")
+        # A series finale may run longer; check_series makes sure only the finale does.
+        max_lines = SERIES_FINALE_MAX_LINES if "series" in card and "try-it" in (card.get("tags") or []) else CODE_MAX_LINES
+        if len(lines) > max_lines:
+            report.error(where, f"code has {len(lines)} lines (max {max_lines})")
         for n, line in enumerate(lines, 1):
             if len(line) > CODE_WARN_LINE_CHARS:
                 report.warn(where, f"code line {n} is {len(line)} characters; it may scroll sideways on a phone")
@@ -289,6 +310,27 @@ def check_fields(card: dict, where: str, topic_ids: set[str], report: Report) ->
     if "stdin" in card and "code" not in card:
         report.error(where, "'stdin' without 'code'")
 
+    if "added" in card:
+        added = card["added"]
+        n_lines = len(card["code"].split("\n")) if isinstance(card.get("code"), str) else 0
+        if "series" not in card:
+            report.error(where, "'added' (the lines new in this part) is only for series parts")
+        if ctype == "bug" or not n_lines:
+            report.error(where, "'added' needs 'code' (and isn't for bug cards)")
+        elif not isinstance(added, list) or not added or not all(isinstance(n, int) and not isinstance(n, bool) for n in added):
+            report.error(where, "'added' must be a list of line numbers, e.g. [3, 4]")
+        elif len(set(added)) != len(added) or any(not 1 <= n <= n_lines for n in added):
+            report.error(where, f"'added' must list different line numbers from 1 to {n_lines}")
+        elif len(added) == n_lines:
+            report.error(where, "'added' marks every line; leave it out when the whole code is new")
+
+    if "seed" in card:
+        seed = card["seed"]
+        if ctype != "syntax" or not isinstance(card.get("code"), str) or "random" not in card["code"]:
+            report.error(where, "'seed' is only for syntax cards whose code uses random (one sample run)")
+        if not isinstance(seed, int) or isinstance(seed, bool):
+            report.error(where, "'seed' must be a whole number")
+
     if "files" in card:
         files = card["files"]
         if "code" not in card and "proof" not in card:
@@ -325,7 +367,8 @@ def check_code(card: dict, where: str, runner: list[str], report: Report, show: 
     code = card.get("code")
     if not isinstance(code, str):
         return
-    status, stdout, stderr = run_code(runner, code, card.get("stdin"), card.get("files"), where, report)
+    seed = card.get("seed") if isinstance(card.get("seed"), int) else None
+    status, stdout, stderr = run_code(runner, code, card.get("stdin"), card.get("files"), where, report, seed)
     shown = printed(stdout)
     if show:
         print(f"--- {where}\n{shown}" + (f"\n[crashed: {error_name(stderr)}]" if status != 0 else ""))
@@ -364,6 +407,40 @@ def check_code(card: dict, where: str, runner: list[str], report: Report, show: 
             report.error(where, f"the fixed code doesn't work either: {last}")
         elif not expected_error and printed(fix_stdout) == shown:
             report.error(where, f"the fixed code prints the same as the broken code ({shown!r}), so there's no visible bug")
+
+
+def check_series(pack: dict, parts: dict[str, list[tuple[str, int, dict]]], where_pack: str, report: Report) -> None:
+    """Series parts: listed in pack.json, side by side in one file, a try-it finale, and no finale-length code before it."""
+    listed = pack.get("series", [])
+    if not isinstance(listed, list) or not all(isinstance(s, dict) for s in listed):
+        report.error(where_pack, "'series' must be a list of {\"id\", \"title\"}")
+        return
+    ids = [s.get("id") for s in listed]
+    if len(set(ids)) != len(ids):
+        report.error(where_pack, "two series share an id")
+    for s in listed:
+        if not isinstance(s.get("id"), str) or not isinstance(s.get("title"), str) or not s["title"].strip():
+            report.error(where_pack, f"series {s.get('id')!r} needs a text 'id' and 'title'")
+        elif s["id"] not in parts:
+            report.error(where_pack, f"series {s['id']!r} has no cards")
+    for series_id, cards in parts.items():
+        where = f"{cards[0][0]} (series {series_id!r})"
+        if series_id not in ids:
+            report.error(where, "this series isn't listed in pack.json's 'series'")
+        files = {f for f, _, _ in cards}
+        positions = [i for _, i, _ in cards]
+        if len(files) > 1 or positions != list(range(positions[0], positions[0] + len(positions))):
+            report.error(where, "a series' parts must sit next to each other, in order, in one card file")
+        if len({c.get("topic") for _, _, c in cards}) > 1:
+            report.error(where, "all parts of a series must share one topic")
+        if not SERIES_MIN_PARTS <= len(cards) <= SERIES_MAX_PARTS:
+            report.error(where, f"has {len(cards)} parts (aim for {SERIES_MIN_PARTS} to {SERIES_MAX_PARTS})")
+        last = cards[-1][2]
+        if "try-it" not in (last.get("tags") or []) or not isinstance(last.get("code"), str):
+            report.error(where, "the last part must be a try-it card with the whole program as its code")
+        for _, _, card in cards[:-1]:
+            if "try-it" in (card.get("tags") or []):
+                report.error(where, f"{card.get('id')}: only the last part is the try-it card")
 
 
 def check_pack(pack_dir: Path, seen_ids: dict[str, str], report: Report, show: bool) -> int:
@@ -419,6 +496,7 @@ def check_pack(pack_dir: Path, seen_ids: dict[str, str], report: Report, show: b
             report.error(str(index_path.relative_to(ROOT)), f"doesn't import ./{path}, so the app won't see those cards")
 
     id_prefix = pack.get("idPrefix", "")
+    series_parts: dict[str, list[tuple[str, int, dict]]] = {}
     hooks: dict[str, str] = {}
     count = 0
     for rel in listed:
@@ -454,11 +532,15 @@ def check_pack(pack_dir: Path, seen_ids: dict[str, str], report: Report, show: b
                     report.error(where, f"same hook as {hooks[key]}")
                 hooks[key] = str(card_id)
             check_fields(card, where, topic_ids, report)
+            if isinstance(card.get("series"), str):
+                series_parts.setdefault(card["series"], []).append((where_file, i, card))
             if runner and card.get("type") in CARD_TYPES:
                 check_code(card, where, runner, report, show)
                 check_proof(card, where, runner, report)
             elif "code" in card and not runner:
                 report.warn(where, "pack has no runner, so this code wasn't run")
+    if series_parts or "series" in pack:
+        check_series(pack, series_parts, where_pack, report)
     return count
 
 

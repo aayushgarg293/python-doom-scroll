@@ -10,12 +10,15 @@ interface Props {
   language?: string;
   /** Typed-in text for code that calls input(). */
   stdin?: string;
+  /** Lines (1-based) that are new in this part of a series: marked with a +, the rest dimmed a little. */
+  added?: number[];
   compact?: boolean;
 }
 
-export function CodeBlock({ code, skin, language, stdin, compact }: Props) {
+export function CodeBlock({ code, skin, language, stdin, added, compact }: Props) {
   const lines = code.split('\n');
   const c = skin.code;
+  const fresh = new Set(added ?? []);
   return (
     <View style={c.paper ? styles.paperWrap : null}>
       {c.paper ? <View style={styles.tape} /> : null}
@@ -31,7 +34,11 @@ export function CodeBlock({ code, skin, language, stdin, compact }: Props) {
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.scroll}>
           <View>
             {lines.map((line, i) => (
-              <Text key={i} style={[styles.code, { color: c.text }, compact && styles.codeCompact]}>
+              <Text
+                key={i}
+                style={[styles.code, { color: c.text }, compact && styles.codeCompact, added && !fresh.has(i + 1) && styles.older]}
+              >
+                {added ? <Text style={{ color: c.colors.string }}>{fresh.has(i + 1) ? '+ ' : '  '}</Text> : null}
                 {tokenizeLine(line, language).map((t, j) => (
                   <Text key={j} style={{ color: c.colors[t.kind], fontStyle: t.kind === 'comment' ? 'italic' : 'normal' }}>
                     {t.text}
@@ -42,6 +49,11 @@ export function CodeBlock({ code, skin, language, stdin, compact }: Props) {
             ))}
           </View>
         </ScrollView>
+        {added ? (
+          <Text style={[styles.stdin, { color: c.colors.comment }]}>
+            <Text style={{ color: c.colors.string }}>+</Text> new in this part
+          </Text>
+        ) : null}
         {stdin !== undefined ? (
           <Text style={[styles.stdin, { color: c.colors.comment }]}>
             You type:{' '}
@@ -150,6 +162,7 @@ const styles = StyleSheet.create({
   boxCompact: { paddingVertical: 10 },
   scroll: { paddingHorizontal: 16 },
   code: { fontFamily: fonts.mono, fontSize: 17, lineHeight: 27 },
+  older: { opacity: 0.6 },
   codeCompact: { fontSize: 15, lineHeight: 23 },
   stdin: { fontFamily: fonts.mono, fontSize: 14, marginTop: 10, paddingHorizontal: 16 },
   output: {
