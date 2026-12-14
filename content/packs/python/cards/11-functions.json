@@ -1,1 +1,542 @@
-[]
+[
+  {
+    "id": "py-functions-001",
+    "type": "syntax",
+    "topic": "functions",
+    "level": 1,
+    "doodle": "chai",
+    "hook": "Give a few lines of code a name. Then run them anytime.",
+    "code": "def make_chai():\n    print(\"Boil water\")\n    print(\"Add tea leaves\")\n\nmake_chai()",
+    "output": "Boil water\nAdd tea leaves",
+    "body": "A **function** is a block of code with a name. `def` (short for *define*) creates one: the name, then `()` and a colon, then the indented steps. **Defining** only saves the recipe. Writing `make_chai()` **calls** the function: Python runs those steps right then."
+  },
+  {
+    "id": "py-functions-002",
+    "type": "predict",
+    "topic": "functions",
+    "level": 1,
+    "doodle": "cricket",
+    "hook": "One recipe, called twice. How many cheers?",
+    "code": "def cheer():\n    print(\"Six!\")\n\ncheer()\ncheer()",
+    "options": [
+      "Six!",
+      "Six!\nSix!",
+      "Six!\nSix!\nSix!",
+      "Nothing"
+    ],
+    "answer": "Six!\nSix!",
+    "explanation": "The def block only saves the steps. Each cheer() runs them once, so two calls give two lines."
+  },
+  {
+    "id": "py-functions-003",
+    "type": "predict",
+    "topic": "functions",
+    "level": 1,
+    "hook": "There's a greeting in here. Does it ever show up?",
+    "note": "def saves, () runs",
+    "code": "print(\"Start\")\ndef greet():\n    print(\"Hello!\")\nprint(\"End\")",
+    "options": [
+      "Start\nEnd",
+      "Start\nHello!\nEnd",
+      "Hello!",
+      "Error"
+    ],
+    "answer": "Start\nEnd",
+    "explanation": "def only stores the steps under the name greet. Nobody wrote greet() to call it, so Hello! never prints."
+  },
+  {
+    "id": "py-functions-004",
+    "type": "truefalse",
+    "topic": "functions",
+    "level": 1,
+    "hook": "Writing def runs the code inside it straight away.",
+    "answer": "False",
+    "explanation": "def just saves the steps under a name. Nothing inside runs until you call the function with its name and brackets.",
+    "proof": "ran = []\ndef make_chai():\n    ran.append(\"chai\")\nprint(len(ran) == 1)"
+  },
+  {
+    "id": "py-functions-005",
+    "type": "bug",
+    "topic": "functions",
+    "level": 1,
+    "hook": "Should show the menu. Prints nothing at all.",
+    "code": "def show_menu():\n    print(\"Chai 10\")\n    print(\"Samosa 15\")\n\nshow_menu",
+    "fix": "def show_menu():\n    print(\"Chai 10\")\n    print(\"Samosa 15\")\n\nshow_menu()",
+    "output": "",
+    "explanation": "show_menu on its own just names the function. The brackets are what call it: show_menu() runs the steps."
+  },
+  {
+    "id": "py-functions-006",
+    "type": "predict",
+    "topic": "functions",
+    "level": 1,
+    "doodle": "train",
+    "hook": "Calling a function on line 1, before it's defined. Then what?",
+    "code": "start_train()\ndef start_train():\n    print(\"All aboard!\")",
+    "options": [
+      "All aboard!",
+      "Nothing prints",
+      "Error"
+    ],
+    "answer": "Error",
+    "error": "NameError",
+    "explanation": "Python reads top to bottom. On line 1, start_train doesn't exist yet, so it stops with a NameError. Define first, call after.",
+    "body": "A **NameError** means Python met a name it doesn't know (yet). The fix is to move the call below the `def`, so the function exists by the time you use it."
+  },
+  {
+    "id": "py-functions-007",
+    "type": "syntax",
+    "topic": "functions",
+    "level": 1,
+    "doodle": "speech",
+    "hook": "Give your function something to work on.",
+    "code": "def greet(name):\n    print(\"Hello,\", name)\n\ngreet(\"Riya\")\ngreet(\"Arjun\")",
+    "output": "Hello, Riya\nHello, Arjun",
+    "body": "`name` in the brackets is a **parameter**: a slot the function fills each time it's called. The value you pass in, like `\"Riya\"`, is the **argument**. Same steps every time, a different value in the slot."
+  },
+  {
+    "id": "py-functions-008",
+    "type": "quiz",
+    "topic": "functions",
+    "level": 1,
+    "doodle": "question",
+    "hook": "In make_chai(3), what's the 3 called?",
+    "options": [
+      "The argument: the value you pass in",
+      "The function's name",
+      "The return value",
+      "The number of lines it runs"
+    ],
+    "answer": "The argument: the value you pass in",
+    "explanation": "3 is the value handed to the function when you call it, so it's the argument. It lands in the function's parameter slot."
+  },
+  {
+    "id": "py-functions-009",
+    "type": "predict",
+    "topic": "functions",
+    "level": 1,
+    "hook": "Meera gets passed in. What does the greeting say?",
+    "note": "quotes mean plain text",
+    "code": "def greet(name):\n    print(\"Hi\", \"name\")\n\ngreet(\"Meera\")",
+    "options": [
+      "Hi Meera",
+      "Hi name",
+      "Hi \"Meera\"",
+      "Error"
+    ],
+    "answer": "Hi name",
+    "explanation": "\"name\" in quotes is just the text n-a-m-e, not the parameter. Without quotes, print(\"Hi\", name) would show Meera."
+  },
+  {
+    "id": "py-functions-010",
+    "type": "syntax",
+    "topic": "functions",
+    "level": 1,
+    "doodle": "samosa",
+    "hook": "Need two values? Give the function two slots.",
+    "code": "def samosa_bill(plates, price):\n    print(plates * price)\n\nsamosa_bill(3, 15)",
+    "output": "45",
+    "body": "Separate parameters with commas. Arguments fill them **in order**: the first value goes into the first slot, the second into the second. So here `plates` is 3 and `price` is 15."
+  },
+  {
+    "id": "py-functions-011",
+    "type": "bug",
+    "topic": "functions",
+    "level": 1,
+    "hook": "Target 150, score 120. Why does it say Need -30?",
+    "code": "def runs_needed(target, score):\n    print(\"Need\", target - score)\n\nruns_needed(120, 150)",
+    "fix": "def runs_needed(target, score):\n    print(\"Need\", target - score)\n\nruns_needed(150, 120)",
+    "output": "Need -30",
+    "explanation": "Arguments fill parameters in order, so 120 became target and 150 became score. Pass them in the def's order: target first."
+  },
+  {
+    "id": "py-functions-012",
+    "type": "predict",
+    "topic": "functions",
+    "level": 1,
+    "hook": "Two slots, but only one value. What happens?",
+    "code": "def samosa_bill(plates, price):\n    print(plates * price)\n\nsamosa_bill(3)",
+    "options": [
+      "3",
+      "0",
+      "Error"
+    ],
+    "answer": "Error",
+    "error": "TypeError",
+    "explanation": "samosa_bill needs two values and got one. Python won't guess the price, so it stops with a TypeError."
+  },
+  {
+    "id": "py-functions-013",
+    "type": "bug",
+    "topic": "functions",
+    "level": 1,
+    "hook": "Should print Welcome, Kabir. Python refuses with a TypeError.",
+    "code": "def greet():\n    print(\"Welcome,\", name)\n\ngreet(\"Kabir\")",
+    "fix": "def greet(name):\n    print(\"Welcome,\", name)\n\ngreet(\"Kabir\")",
+    "error": "TypeError",
+    "explanation": "greet() has no slot, but the call passes \"Kabir\" in. Python has nowhere to put it. def greet(name): makes the slot."
+  },
+  {
+    "id": "py-functions-014",
+    "type": "syntax",
+    "topic": "functions",
+    "level": 1,
+    "hook": "Meet return: how a function hands an answer back.",
+    "note": "the answer comes back here",
+    "code": "def add_tip(bill):\n    return bill + 20\n\ntotal = add_tip(100)\nprint(total)",
+    "output": "120",
+    "body": "`return` hands a value **back** to the line that called the function. That value is the **return value**. Here `add_tip(100)` turns into 120, as if you'd typed 120 there. Now you can store it, print it, or do more maths with it."
+  },
+  {
+    "id": "py-functions-015",
+    "type": "predict",
+    "topic": "functions",
+    "level": 1,
+    "hook": "It prints 5. So what does total hold?",
+    "note": "print is not return!",
+    "code": "def add_runs(first, second):\n    print(first + second)\n\ntotal = add_runs(2, 3)\nprint(total)",
+    "options": [
+      "5\nNone",
+      "5\n5",
+      "5",
+      "None"
+    ],
+    "answer": "5\nNone",
+    "explanation": "Line 2 shows 5, but the function never returns it. So total gets None, Python's word for nothing, and print(total) shows None.",
+    "body": "**None** is the value Python hands back when a function has no `return`. `print` only *shows* something on the screen; the value doesn't come back out. Swap `print` for `return` and total would be 5."
+  },
+  {
+    "id": "py-functions-016",
+    "type": "predict",
+    "topic": "functions",
+    "level": 1,
+    "doodle": "chai",
+    "hook": "This function prints and returns. Which line shows up first?",
+    "code": "def make_chai():\n    print(\"Brewing...\")\n    return \"Chai\"\n\nprint(make_chai())",
+    "options": [
+      "Brewing...\nChai",
+      "Chai\nBrewing...",
+      "Brewing...",
+      "Chai"
+    ],
+    "answer": "Brewing...\nChai",
+    "explanation": "To print make_chai(), Python must run it first. Brewing... prints during that run, then the returned \"Chai\" gets printed."
+  },
+  {
+    "id": "py-functions-017",
+    "type": "truefalse",
+    "topic": "functions",
+    "level": 1,
+    "hook": "A function that prints its answer also hands that answer back.",
+    "answer": "False",
+    "explanation": "print only shows the answer on screen. Without a return, the function hands back None, so the answer can't be stored or reused.",
+    "proof": "import contextlib, io\ndef add_runs(first, second):\n    print(first + second)\nwith contextlib.redirect_stdout(io.StringIO()):\n    result = add_runs(2, 3)\nprint(result == 5)"
+  },
+  {
+    "id": "py-functions-018",
+    "type": "quiz",
+    "topic": "functions",
+    "level": 1,
+    "doodle": "question",
+    "hook": "Only one of these hands its answer back. Which?",
+    "options": [
+      "def double(runs):\n    print(runs * 2)",
+      "def double(runs):\n    return runs * 2",
+      "def double(runs):\n    runs * 2",
+      "def double(runs):\n    print(\"runs * 2\")"
+    ],
+    "answer": "def double(runs):\n    return runs * 2",
+    "explanation": "Only return hands a value back. print just shows it, and a bare runs * 2 works out the answer, then throws it away."
+  },
+  {
+    "id": "py-functions-019",
+    "type": "bug",
+    "topic": "functions",
+    "level": 1,
+    "hook": "The bill should say Pay 120. It says Pay None.",
+    "code": "def add_tip(bill):\n    print(bill + 20)\n\ntotal = add_tip(100)\nprint(\"Pay\", total)",
+    "fix": "def add_tip(bill):\n    return bill + 20\n\ntotal = add_tip(100)\nprint(\"Pay\", total)",
+    "output": "120\nPay None",
+    "explanation": "Line 2 only shows 120 on screen, so the function hands back None. return bill + 20 sends the number back into total."
+  },
+  {
+    "id": "py-functions-020",
+    "type": "predict",
+    "topic": "functions",
+    "level": 1,
+    "hook": "There's a line after return. Does it get its turn?",
+    "code": "def make_chai(cups):\n    return cups * 10\n    print(\"Chai is ready!\")\n\nbill = make_chai(2)\nprint(bill)",
+    "options": [
+      "20",
+      "Chai is ready!\n20",
+      "20\nChai is ready!",
+      "Chai is ready!"
+    ],
+    "answer": "20",
+    "explanation": "return ends the function on the spot. The print after it can never run, so only the bill, 20, shows up."
+  },
+  {
+    "id": "py-functions-021",
+    "type": "truefalse",
+    "topic": "functions",
+    "level": 1,
+    "hook": "return ends a function at once, even if more lines follow.",
+    "answer": "True",
+    "explanation": "The moment return runs, Python leaves the function with that value. Any lines below it inside the function are skipped.",
+    "proof": "steps = []\ndef check_marks(marks):\n    steps.append(\"start\")\n    return marks >= 35\n    steps.append(\"after\")\ncheck_marks(50)\nprint(steps == [\"start\"])"
+  },
+  {
+    "id": "py-functions-022",
+    "type": "predict",
+    "topic": "functions",
+    "level": 2,
+    "doodle": "cricket",
+    "hook": "Adding up an over inside a function. What total comes back?",
+    "note": "return = exit door",
+    "code": "def total_runs(balls):\n    total = 0\n    for runs in balls:\n        total += runs\n        return total\n\nprint(total_runs([4, 6, 1]))",
+    "options": [
+      "4",
+      "11",
+      "1",
+      "0"
+    ],
+    "answer": "4",
+    "explanation": "return sits inside the loop, so the function ends in round one with total at 4. It never gets to the 6 or the 1."
+  },
+  {
+    "id": "py-functions-023",
+    "type": "bug",
+    "topic": "functions",
+    "level": 2,
+    "hook": "Two sixes in this over. Why does it count only one?",
+    "code": "def count_sixes(balls):\n    sixes = 0\n    for runs in balls:\n        if runs == 6:\n            sixes += 1\n        return sixes\nprint(count_sixes([6, 4, 6]))",
+    "fix": "def count_sixes(balls):\n    sixes = 0\n    for runs in balls:\n        if runs == 6:\n            sixes += 1\n    return sixes\nprint(count_sixes([6, 4, 6]))",
+    "output": "1",
+    "explanation": "return is indented inside the loop, so the function ends after the first ball. Move it back, level with for, and it runs once the loop is done."
+  },
+  {
+    "id": "py-functions-024",
+    "type": "predict",
+    "topic": "functions",
+    "level": 1,
+    "doodle": "samosa",
+    "hook": "Two plates, then three plates. What's the total?",
+    "code": "def bill_for(plates):\n    return plates * 15\n\nprint(bill_for(2) + bill_for(3))",
+    "options": [
+      "75",
+      "30 45",
+      "3045",
+      "Error"
+    ],
+    "answer": "75",
+    "explanation": "Each call turns into its return value: 30 and 45. Then Python adds them like any two numbers: 75."
+  },
+  {
+    "id": "py-functions-025",
+    "type": "predict",
+    "topic": "functions",
+    "level": 1,
+    "hook": "Hand a whole shopping list to a function. What comes back?",
+    "code": "def total_bill(prices):\n    total = 0\n    for price in prices:\n        total += price\n    return total\n\nprint(total_bill([10, 15, 20]))",
+    "options": [
+      "45",
+      "10\n25\n45",
+      "[10, 15, 20]",
+      "20"
+    ],
+    "answer": "45",
+    "explanation": "The loop builds a running total: 10, 25, 45. return sits after the loop, so it hands back the final 45 once."
+  },
+  {
+    "id": "py-functions-026",
+    "type": "bug",
+    "topic": "functions",
+    "level": 1,
+    "hook": "The tip gets added, says the code. Total still shows 100.",
+    "code": "def add_tip(bill):\n    return bill + 20\n\ntotal = 100\nadd_tip(total)\nprint(total)",
+    "fix": "def add_tip(bill):\n    return bill + 20\n\ntotal = 100\ntotal = add_tip(total)\nprint(total)",
+    "output": "100",
+    "explanation": "add_tip hands back 120, but nobody catches it, so it's lost. total = add_tip(total) stores the returned value."
+  },
+  {
+    "id": "py-functions-027",
+    "type": "syntax",
+    "topic": "functions",
+    "level": 1,
+    "doodle": "heart",
+    "hook": "Forgot to pass a value? A default fills the gap.",
+    "code": "def greet(name=\"friend\"):\n    print(\"Hello,\", name)\n\ngreet(\"Riya\")\ngreet()",
+    "output": "Hello, Riya\nHello, friend",
+    "body": "`name=\"friend\"` gives the parameter a **default value**: a backup used when the call passes nothing in. Pass a value and it wins. Leave the brackets empty and the default steps in, with no TypeError."
+  },
+  {
+    "id": "py-functions-028",
+    "type": "truefalse",
+    "topic": "functions",
+    "level": 1,
+    "hook": "A default value is used only when the call leaves it out.",
+    "answer": "True",
+    "explanation": "Pass a value and the default is ignored. Leave it out and the default fills the slot.",
+    "proof": "def make_chai(sugar=2):\n    return sugar\nprint(make_chai() == 2 and make_chai(0) == 0)"
+  },
+  {
+    "id": "py-functions-029",
+    "type": "syntax",
+    "topic": "functions",
+    "level": 1,
+    "doodle": "train",
+    "hook": "Name your arguments and their order stops mattering.",
+    "code": "def book_ticket(name, seat):\n    print(name, \"gets seat\", seat)\n\nbook_ticket(seat=12, name=\"Riya\")",
+    "output": "Riya gets seat 12",
+    "body": "In the call, you can write `seat=12` instead of just `12`. Python then matches each value to its parameter **by name**, not by position. Handy when a function has several parameters and you don't want to remember their order."
+  },
+  {
+    "id": "py-functions-030",
+    "type": "syntax",
+    "topic": "functions",
+    "level": 1,
+    "hook": "Variables made inside a function stay inside it.",
+    "code": "def make_chai():\n    cups = 3\n    print(\"Made\", cups, \"cups\")\n\nmake_chai()\nprint(cups)",
+    "output": "Made 3 cups",
+    "error": "NameError",
+    "body": "`cups` is a **local variable**: it's made inside the function and lives only while the function runs. When the function ends, it's gone, so the last line crashes with a NameError. Need a value outside? `return` it."
+  },
+  {
+    "id": "py-functions-031",
+    "type": "predict",
+    "topic": "functions",
+    "level": 2,
+    "hook": "Two variables named cups, one inside, one out. What prints?",
+    "code": "cups = 1\ndef make_chai():\n    cups = 5\n    print(\"Inside:\", cups)\n\nmake_chai()\nprint(\"Outside:\", cups)",
+    "options": [
+      "Inside: 5\nOutside: 1",
+      "Inside: 5\nOutside: 5",
+      "Inside: 1\nOutside: 1",
+      "Error"
+    ],
+    "answer": "Inside: 5\nOutside: 1",
+    "explanation": "cups = 5 inside the function makes a separate local variable. It never touches the cups outside, which stays 1."
+  },
+  {
+    "id": "py-functions-032",
+    "type": "truefalse",
+    "topic": "functions",
+    "level": 2,
+    "hook": "A variable made inside a function still exists after it ends.",
+    "answer": "False",
+    "explanation": "Local variables vanish when the function finishes. To use a value outside, return it and store it in a variable there.",
+    "proof": "def make_chai():\n    cups = 3\nmake_chai()\nprint(\"cups\" in globals())"
+  },
+  {
+    "id": "py-functions-033",
+    "type": "bug",
+    "topic": "functions",
+    "level": 1,
+    "hook": "The bill is worked out and saved. print still can't find it.",
+    "code": "def samosa_bill(plates):\n    bill = plates * 15\n    return bill\n\ntotal = samosa_bill(4)\nprint(bill)",
+    "fix": "def samosa_bill(plates):\n    bill = plates * 15\n    return bill\n\ntotal = samosa_bill(4)\nprint(total)",
+    "error": "NameError",
+    "explanation": "bill lives only inside samosa_bill and vanishes when it ends. The returned value was saved as total, so print(total)."
+  },
+  {
+    "id": "py-functions-034",
+    "type": "syntax",
+    "topic": "functions",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "Functions can call other functions, like building blocks.",
+    "code": "def food_bill(plates):\n    return plates * 15\n\ndef final_bill(plates):\n    return food_bill(plates) + 10\n\nprint(final_bill(2))",
+    "output": "40",
+    "body": "`final_bill` asks `food_bill` for the food cost (30), adds 10 for delivery, and hands back 40. Give each function one small job, then combine them. Each piece stays easy to read and easy to fix."
+  },
+  {
+    "id": "py-functions-035",
+    "type": "quiz",
+    "topic": "functions",
+    "level": 1,
+    "doodle": "sparkle",
+    "hook": "print, len and input have a secret in common. What?",
+    "options": [
+      "They're all functions",
+      "They're all variables",
+      "They only work on text",
+      "You must define them with def"
+    ],
+    "answer": "They're all functions",
+    "explanation": "They're built-in functions: Python defined them for you. The brackets after the name call them, just like your own make_chai()."
+  },
+  {
+    "id": "py-functions-036",
+    "type": "predict",
+    "topic": "functions",
+    "level": 1,
+    "hook": "You type 3. What bill does this function hand back?",
+    "code": "def ask_cups():\n    cups = int(input())\n    return cups * 10\n\nprint(\"Bill:\", ask_cups())",
+    "stdin": "3",
+    "options": [
+      "Bill: 30",
+      "Bill: 3",
+      "Bill: 3333333333",
+      "Error"
+    ],
+    "answer": "Bill: 30",
+    "explanation": "input() hands back \"3\", int() turns it into the number 3, and the function returns 3 * 10. Functions inside functions, all handing values back."
+  },
+  {
+    "id": "py-functions-037",
+    "type": "truefalse",
+    "topic": "functions",
+    "level": 1,
+    "hook": "len() hands back a value. print() hands back None.",
+    "answer": "True",
+    "explanation": "len(\"chai\") gives back 4, ready to store. print shows things on screen but returns None, just like your own functions without return.",
+    "proof": "size = len(\"chai\")\nnothing = print(end=\"\")\nprint(size == 4 and nothing is None)"
+  },
+  {
+    "id": "py-functions-038",
+    "type": "quiz",
+    "topic": "functions",
+    "level": 1,
+    "hook": "Which is the best name for a function?",
+    "options": [
+      "add_tip",
+      "tip_stuff",
+      "my_function",
+      "t"
+    ],
+    "answer": "add_tip",
+    "explanation": "A function does something, so name it with a verb that says what. add_tip(bill) tells you its job without opening it."
+  },
+  {
+    "id": "py-functions-039",
+    "type": "predict",
+    "topic": "functions",
+    "level": 2,
+    "mood": "arcade",
+    "doodle": "game",
+    "hook": "Boss level: one function calls another. Trace it!",
+    "code": "def double_runs(runs):\n    return runs * 2\ndef add_bonus(runs):\n    print(\"Base:\", runs)\n    return double_runs(runs) + 1\n\nprint(add_bonus(double_runs(3)))",
+    "options": [
+      "Base: 6\n13",
+      "Base: 3\n7",
+      "13\nBase: 6",
+      "Base: 6\n7"
+    ],
+    "answer": "Base: 6\n13",
+    "explanation": "Inside out: double_runs(3) gives 6. add_bonus(6) prints Base: 6, then returns double_runs(6) + 1, which is 13. The outer print shows 13."
+  },
+  {
+    "id": "py-functions-040",
+    "type": "syntax",
+    "topic": "functions",
+    "level": 1,
+    "doodle": "rocket",
+    "hook": "Build a tip calculator you can use at any restaurant.",
+    "code": "def add_tip(bill, percent=10):\n    tip = bill * percent / 100\n    return bill + tip\n\nprint(add_tip(500))\nprint(add_tip(500, 20))",
+    "output": "550.0\n600.0",
+    "body": "Save this as `tip.py` and run it. Then make it yours: ask for the bill with `input()` and turn it into a number with `float()`. Print the answer in an f-string. Bonus: write a second function that splits the total between friends.",
+    "tags": [
+      "try-it"
+    ]
+  }
+]
