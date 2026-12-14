@@ -103,6 +103,26 @@
         "haldi",
         "gulabi"
       ]
+    },
+    {
+      "id": "functions",
+      "title": "Functions",
+      "order": 11,
+      "colors": [
+        "gulabi",
+        "peacock",
+        "cobalt"
+      ]
+    },
+    {
+      "id": "dictionaries",
+      "title": "Dictionaries",
+      "order": 12,
+      "colors": [
+        "mint",
+        "sindoor",
+        "haldi"
+      ]
     }
   ],
   "sprinkleTopics": [
@@ -145,6 +165,8 @@
     "cards/08-lists.json",
     "cards/09-forloops.json",
     "cards/10-whileloops.json",
+    "cards/11-functions.json",
+    "cards/12-dictionaries.json",
     "cards/history.json",
     "cards/world.json",
     "cards/stories.json"

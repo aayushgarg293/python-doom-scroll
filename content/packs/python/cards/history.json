@@ -165,5 +165,50 @@
     "doodle": "idea",
     "hook": "Python comes with \"batteries included\".",
     "body": "That's the Python motto for its huge built-in toolbox, called the **standard library**. Maths, dates, random numbers, files, even web pages: lots of it works straight away, with nothing extra to download."
+  },
+  {
+    "id": "py-history-020",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "sparkle",
+    "hook": "f-strings are a newer Python trick than you might think.",
+    "body": "The `f\"...{name}\"` style you learned arrived in Python 3.6, in December 2016. Before that, people glued text with `+` or used older, clunkier ways to fill in values."
+  },
+  {
+    "id": "py-history-021",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "speech",
+    "hook": "print used to work without brackets.",
+    "body": "In Python 2, you wrote `print \"Hi\"`. Python 3 turned print into a normal function, so now it needs brackets: `print(\"Hi\")`. Old tutorials online still show the bracket-free way."
+  },
+  {
+    "id": "py-history-022",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "question",
+    "hook": "Python had no True or False for its first ten years.",
+    "body": "Early Python used 1 for yes and 0 for no. True and False were added in 2002. That's why `True + True` is still 2: under the hood, True behaves like 1."
+  },
+  {
+    "id": "py-history-023",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "heart",
+    "hook": "India's own Python conference began in 2009.",
+    "body": "The first PyCon India was held in Bengaluru in 2009. Today it's one of the biggest yearly gatherings of Python programmers in the country, run by volunteers."
+  },
+  {
+    "id": "py-history-024",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "speech",
+    "hook": "One argument about a tiny symbol made Guido step down.",
+    "body": "In 2018, a heated debate over adding the `:=` operator to Python wore Guido van Rossum out. After it was accepted, he gave up his role as Python's final decision-maker."
   }
 ]

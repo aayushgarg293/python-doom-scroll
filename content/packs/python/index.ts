@@ -13,13 +13,15 @@ import ifelse from './cards/07-ifelse.json';
 import lists from './cards/08-lists.json';
 import forloops from './cards/09-forloops.json';
 import whileloops from './cards/10-whileloops.json';
+import functions from './cards/11-functions.json';
+import dictionaries from './cards/12-dictionaries.json';
 import history from './cards/history.json';
 import stories from './cards/stories.json';
 import world from './cards/world.json';
 
 const pythonPack: Pack = {
   manifest: manifest as PackManifest,
-  cards: [...basics, ...variables, ...numbers, ...strings, ...input, ...comparisons, ...ifelse, ...lists, ...forloops, ...whileloops, ...history, ...world, ...stories] as Card[],
+  cards: [...basics, ...variables, ...numbers, ...strings, ...input, ...comparisons, ...ifelse, ...lists, ...forloops, ...whileloops, ...functions, ...dictionaries, ...history, ...world, ...stories] as Card[],
 };
 
 export default pythonPack;

@@ -134,5 +134,41 @@
     "doodle": "rocket",
     "hook": "Python has a free library of over 500,000 add-ons.",
     "body": "It's called **PyPI**, the Python Package Index. People share ready-made code there for games, websites, AI and more. One command, `pip install`, downloads any of them."
+  },
+  {
+    "id": "py-world-016",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "star",
+    "hook": "Django, a Python toolkit for websites, is named after a guitarist.",
+    "body": "Its creators were fans of Django Reinhardt, a famous jazz guitarist. Instagram and many other sites were built with Django."
+  },
+  {
+    "id": "py-world-017",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "sparkle",
+    "hook": "A popular Python web toolkit started as an April Fools' joke.",
+    "body": "In April 2010, programmer Armin Ronacher posted a joke tiny web toolkit. People liked the idea so much that he built it for real. It became **Flask**, now used by companies worldwide."
+  },
+  {
+    "id": "py-world-018",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "A student summer project became a top machine learning toolkit.",
+    "body": "**scikit-learn** began in 2007 as a Google Summer of Code project. Today it's one of the most used Python tools for teaching computers to find patterns in data."
+  },
+  {
+    "id": "py-world-019",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "heart",
+    "hook": "Python belongs to a non-profit, not a company.",
+    "body": "The **Python Software Foundation**, set up in 2001, holds the rights to Python. That's one reason Python stays free for anyone to download and use."
   }
 ]

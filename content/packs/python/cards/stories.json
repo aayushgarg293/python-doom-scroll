@@ -178,5 +178,50 @@
     "doodle": "circle",
     "hook": "Every computer relies on an idea written down in India in 628.",
     "body": "That year, the mathematician Brahmagupta set out rules for calculating with **zero** as a real number. Computers store everything using just two digits, 0 and 1, so they couldn't work without it."
+  },
+  {
+    "id": "py-stories-021",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "book",
+    "hook": "A census in 1890 helped start one of the biggest computer companies.",
+    "body": "Herman Hollerith built machines that read holes punched in cards to count the 1890 US census much faster. His company later became part of IBM."
+  },
+  {
+    "id": "py-stories-022",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "star",
+    "hook": "Babbage's calculating machine was finally built in 1991, and it worked.",
+    "body": "Charles Babbage designed it in the 1840s but never finished it. London's Science Museum built it from his drawings 150 years later. It calculates correctly."
+  },
+  {
+    "id": "py-stories-023",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "speech",
+    "hook": "The @ in email addresses was picked in 1971.",
+    "body": "Ray Tomlinson sent the first email between two computers on a network. He needed a symbol to join a person's name to their computer's, and chose @ because names never contain it."
+  },
+  {
+    "id": "py-stories-024",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "rocket",
+    "hook": "One of the first popular coding languages arrived in 1957.",
+    "body": "Before **FORTRAN**, most programs were written in the machine's own codes. John Backus's team at IBM made a language closer to maths, so scientists could write programs themselves."
+  },
+  {
+    "id": "py-stories-025",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "heart",
+    "hook": "An Indian-born scientist won computing's top prize in 1994.",
+    "body": "Raj Reddy, born in a village in Andhra Pradesh, won the Turing Award for his work on artificial intelligence, including teaching computers to understand speech. He was the first person of Asian origin to win it."
   }
 ]
