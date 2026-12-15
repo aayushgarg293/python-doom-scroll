@@ -5,7 +5,7 @@ never coded and has just finished topics 1–7 (print, variables, numbers,
 strings, input, comparisons, if/else). Each idea builds only on what came
 before it. The writers work from this file, so change it here first.
 
-**Status:** the beginner path (topics 1–17) is done: waves 1–4 shipped, 564 cards including facts. Next: stage 2, thinking like a programmer (its own map first).
+**Status:** the beginner path (topics 1–17) is done: waves 1–4 shipped, 564 cards including facts. Next: stage 2, thinking like a programmer (see [STAGE2.md](STAGE2.md)).
 
 ## How each topic is built
 
@@ -227,7 +227,7 @@ stages below take them further, in the same feed and the same card style.
 They get their own detailed maps when we reach them; this is the outline,
 so the earlier topics can set them up.
 
-**Stage 2: Thinking like a programmer**
+**Stage 2: Thinking like a programmer** (detailed map: [STAGE2.md](STAGE2.md))
 - Comprehensions, `lambda`, `*args`, more on scope
 - **Object-oriented programming:** classes and objects, `__init__`, methods,
   `self`, attributes, inheritance (light), when a class helps and when it doesn't
@@ -265,14 +265,3 @@ so the earlier topics can set them up.
   reference counts, bytecode), so the checker pins one Python version and
   those cards say which.
 
----
-
-## Questions for Aayush
-
-1. **Code length.** Cards allow 5 lines of code. Loops and functions often
-   need 6–7 (an `if/elif/else` already didn't fit). Raise the limit to 7 from
-   topic 8 on? Seven lines still fit on a phone screen.
-2. **Order.** Some courses teach functions before loops. This plan keeps the
-   usual order (lists → loops → functions), so functions can use lists and
-   loops in their examples.
-3. Anything you'd add or drop?
