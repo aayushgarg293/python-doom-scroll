@@ -113,6 +113,7 @@ export function FeedScreen({ pack }: { pack: Pack }) {
         total={feed.length}
         topicTitle={titles.get(card.topic) ?? ''}
         series={series.get(card.id)}
+        image={card.image !== undefined ? pack.images?.[card.image] : undefined}
         streak={streak}
         soundOn={soundOn}
         onToggleSound={toggleSound}

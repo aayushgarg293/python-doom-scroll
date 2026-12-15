@@ -32,6 +32,8 @@ For each pack in content/packs/<id>/ this script:
     listed in pack.json, a series' parts sit together in one file, and its
     last part is a try-it card holding the whole program (up to
     SERIES_FINALE_MAX_LINES lines; every other part keeps the normal limit);
+  * checks cover cards: their `image` names a PNG in the pack's art/ folder
+    that the pack's index.ts registers in its images;
   * checks the look fields: topic colours against src/palette.json, doodles
     against src/doodles/doodles.json, and moods.
 
@@ -58,7 +60,7 @@ PALETTE = set(json.loads((ROOT / "src" / "palette.json").read_text(encoding="utf
 DOODLES = set(json.loads((ROOT / "src" / "doodles" / "doodles.json").read_text(encoding="utf-8")))
 MOODS = {"arcade", "zine"}
 
-CARD_TYPES = {"fact", "syntax", "predict", "quiz", "truefalse", "bug"}
+CARD_TYPES = {"fact", "syntax", "predict", "quiz", "truefalse", "bug", "cover"}
 COMMON_REQUIRED = {"id", "type", "topic", "level", "hook"}
 REQUIRED_BY_TYPE = {
     "fact": {"body"},
@@ -67,10 +69,11 @@ REQUIRED_BY_TYPE = {
     "quiz": {"options", "answer", "explanation"},
     "truefalse": {"answer", "explanation"},
     "bug": {"code", "fix", "explanation"},
+    "cover": {"image"},
 }
 OPTIONAL_FIELDS = {
     "body", "code", "output", "options", "answer", "explanation", "error", "stdin", "tags",
-    "mood", "note", "doodle", "proof", "fix", "files", "series", "added", "seed",
+    "mood", "note", "doodle", "proof", "fix", "files", "series", "added", "seed", "image",
 }
 ALLOWED_TAGS = {"try-it"}
 
@@ -310,6 +313,13 @@ def check_fields(card: dict, where: str, topic_ids: set[str], report: Report) ->
     if "stdin" in card and "code" not in card:
         report.error(where, "'stdin' without 'code'")
 
+    if ctype == "cover":
+        for field in ("code", "options", "answer", "explanation", "series"):
+            if field in card:
+                report.error(where, f"cover cards have no '{field}': a picture, a title and a line of text")
+    elif "image" in card:
+        report.error(where, "'image' is only for cover cards")
+
     if "added" in card:
         added = card["added"]
         n_lines = len(card["code"].split("\n")) if isinstance(card.get("code"), str) else 0
@@ -532,6 +542,13 @@ def check_pack(pack_dir: Path, seen_ids: dict[str, str], report: Report, show: b
                     report.error(where, f"same hook as {hooks[key]}")
                 hooks[key] = str(card_id)
             check_fields(card, where, topic_ids, report)
+            image = card.get("image")
+            if card.get("type") == "cover" and isinstance(image, str):
+                art = pack_dir / "art" / f"{image}.png"
+                if not FILE_NAME.match(image) or not art.exists():
+                    report.error(where, f"image {image!r}: there's no art/{image}.png in the pack")
+                elif index_src and f"'./art/{image}.png'" not in index_src:
+                    report.error(where, f"image {image!r}: index.ts doesn't import ./art/{image}.png into the pack's images")
             if isinstance(card.get("series"), str):
                 series_parts.setdefault(card["series"], []).append((where_file, i, card))
             if runner and card.get("type") in CARD_TYPES:

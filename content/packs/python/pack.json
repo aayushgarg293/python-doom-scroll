@@ -173,6 +173,16 @@
         "cobalt",
         "mint"
       ]
+    },
+    {
+      "id": "comprehensions",
+      "title": "Comprehensions & loop helpers",
+      "order": 18,
+      "colors": [
+        "neel",
+        "haldi",
+        "gulabi"
+      ]
     }
   ],
   "sprinkleTopics": [
@@ -248,6 +258,7 @@
     "cards/17-projects-3-scorecard.json",
     "cards/17-projects-4-guess.json",
     "cards/17-projects-5-todo.json",
+    "cards/18-comprehensions.json",
     "cards/history.json",
     "cards/world.json",
     "cards/stories.json"

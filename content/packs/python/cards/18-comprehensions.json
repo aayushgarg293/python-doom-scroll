@@ -1,0 +1,11 @@
+[
+  {
+    "id": "py-stage2-cover",
+    "type": "cover",
+    "topic": "comprehensions",
+    "level": 2,
+    "image": "stage2-cover",
+    "hook": "Stage 2: thinking like a programmer.",
+    "body": "You can write small programs now. Next: shorter code, objects you design yourself, functions that call themselves, and how to make code fast."
+  }
+]

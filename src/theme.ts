@@ -90,6 +90,7 @@ const HOME_LABELS: Skin['labels'] = {
   quiz: 'QUICK QUIZ',
   truefalse: 'TRUE OR FALSE?',
   bug: 'SPOT THE BUG',
+  cover: 'NEW STAGE',
   'try-it': 'TRY IT YOURSELF',
 };
 
@@ -167,6 +168,7 @@ const ARCADE: Skin = {
     quiz: '> QUIZ ROUND',
     truefalse: '> TRUE OR FALSE?',
     bug: '> BUG HUNT',
+    cover: '> NEW WORLD',
     'try-it': '> SIDE QUEST',
   },
   moreLabel: 'PRESS START ▶',
@@ -208,6 +210,7 @@ const ZINE: Skin = {
     quiz: 'Quick quiz',
     truefalse: 'True or false?',
     bug: 'Spot the bug',
+    cover: 'A new chapter',
     'try-it': 'Try it yourself',
   },
   moreLabel: 'Tell me more ↓',

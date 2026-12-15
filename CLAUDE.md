@@ -31,6 +31,7 @@ v0 (build these first):
 - `quiz`: multiple choice on a concept
 - `truefalse` (added after v0): a statement on a paper chit; drag it left for False, right for True (or tap the buttons)
 - `bug` (added in wave 1): spot the bug. Numbered code lines; tap the broken one, then see the fixed line
+- `cover` (added for stage 2): opens a stage with one illustration, a title (`hook`) and a line of text (`body`). Its `image` names a PNG in the pack's `art/` folder, which the pack's `index.ts` imports into `images`. Art style and Codex prompts: `content/packs/python/art/BRIEF.md`
 - series (added in wave 4): a mini project told over several cards ("Part 2/5"). Not a card type but a field, so every part can still be a predict, bug or syntax card
 
 v1:
@@ -66,7 +67,7 @@ Types live in `src/engine/types.ts`; `scripts/verify_cards.py` enforces them.
 - Look fields (any card): `mood` (`"arcade"` or `"zine"`, see Design), `note` (a handwritten margin scribble, ≤ 6 words, e.g. "look at the P!"), `doodle` (a name from `src/doodles/doodles.json`; defaults by card type).
 - No `pack` field: a card's pack is its folder. Each pack has `content/packs/<id>/pack.json` (name, topic path in order, sprinkle topics like history, `sprinkleEvery`, `cardFiles`) and an `index.ts` that imports every card file. Every topic lists its `colors` (names from `src/palette.json`) and may set a `mood` for all its cards.
 - `bug` cards: `fix` is `code` with exactly one line changed; that line is the answer (the app works it out, so no `options`/`answer`). The card shows the symptom: `error` (it crashes) or `output` (what it wrongly prints, `""` for nothing). The checker runs both versions: the broken one must fail that way, the fix must run and behave differently.
-- Required per type: fact → hook, body; syntax → hook, code, body (+ output if it prints); predict → code, options, answer, explanation; quiz → options, answer, explanation; truefalse → answer, explanation; bug → code, fix, explanation (+ error or output).
+- Required per type: cover → hook, image; fact → hook, body; syntax → hook, code, body (+ output if it prints); predict → code, options, answer, explanation; quiz → options, answer, explanation; truefalse → answer, explanation; bug → code, fix, explanation (+ error or output).
 
 Fields that don't apply to a type are simply omitted. Give each card a stable `id`, since progress is keyed on it.
 

@@ -1,5 +1,5 @@
 import { memo, useCallback, useMemo, useRef, useState } from 'react';
-import { LayoutAnimation, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View, type ScrollViewInstance } from 'react-native';
+import { Image, LayoutAnimation, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View, type ScrollViewInstance } from 'react-native';
 
 import { answerOf, bugLine } from '../engine/answer';
 import type { SeriesPlace } from '../engine/feed';
@@ -27,6 +27,7 @@ const DEFAULT_DOODLE: Record<CardType, string> = {
   quiz: 'question',
   truefalse: 'speech',
   bug: 'bug',
+  cover: 'sparkle',
 };
 
 export interface CardViewProps {
@@ -39,6 +40,8 @@ export interface CardViewProps {
   position: number;
   total: number;
   topicTitle: string;
+  /** A cover card's illustration, as a bundled image source. */
+  image?: unknown;
   /** Where this card sits in its mini-project series, if it's a part of one. */
   series?: SeriesPlace;
   streak: number;
@@ -277,6 +280,27 @@ function CardViewInner(props: CardViewProps) {
               />
             ) : null}
 
+            {card.type === 'cover' ? (
+              <View style={[styles.block, compact && styles.blockCompact]}>
+                {props.image !== undefined ? (
+                  <View style={[styles.art, { borderColor: skin.sticker.border, boxShadow: `5px 5px 0px ${skin.sticker.shadow}` }]}>
+                    <Image
+                      source={props.image as number}
+                      style={[styles.artImage, { height: Math.min(width - 72, compact ? 250 : 320) }]}
+                      resizeMode="contain"
+                      accessibilityIgnoresInvertColors
+                    />
+                  </View>
+                ) : null}
+                {card.body ? (
+                  <RichText style={[styles.body, { color: skin.ink, fontFamily: skin.textFont }, compact && styles.bodyCompact]} skin={skin}>
+                    {card.body}
+                  </RichText>
+                ) : null}
+                <Text style={[styles.coverHint, { color: skin.inkSoft }]}>swipe up to begin ↑</Text>
+              </View>
+            ) : null}
+
             {(card.type === 'fact' || card.type === 'syntax') && card.body ? (
               expanded ? (
                 <RichText style={[styles.body, { color: skin.ink, fontFamily: skin.textFont }, compact && styles.bodyCompact]} skin={skin}>
@@ -377,6 +401,16 @@ const styles = StyleSheet.create({
   },
   noteGap: { paddingTop: 18 },
   noteText: { fontFamily: fonts.hand, fontSize: 17, lineHeight: 26 },
+  art: {
+    marginTop: 4,
+    padding: 10,
+    borderWidth: 3,
+    borderRadius: 14,
+    backgroundColor: '#FFF9EA',
+    transform: [{ rotate: '-1.5deg' }],
+  },
+  artImage: { width: '100%' },
+  coverHint: { fontFamily: fonts.hand, fontSize: 18, marginTop: 18 },
   body: { fontSize: 19, lineHeight: 27, marginTop: 22 },
   bodyCompact: { fontSize: 16, lineHeight: 23, marginTop: 14 },
   expand: { alignSelf: 'flex-start', marginTop: 24, borderRadius: 999, paddingHorizontal: 22, minHeight: 50, justifyContent: 'center' },

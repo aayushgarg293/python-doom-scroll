@@ -4,7 +4,7 @@
  * card against these rules before it ships.
  */
 
-export type CardType = 'fact' | 'syntax' | 'predict' | 'quiz' | 'truefalse' | 'bug';
+export type CardType = 'fact' | 'syntax' | 'predict' | 'quiz' | 'truefalse' | 'bug' | 'cover';
 
 /**
  * A card's costume. Most cards wear the app's home look; a mood dresses a card
@@ -54,6 +54,8 @@ export interface Card {
   mood?: Mood;
   /** A short handwritten aside, like a note in the margin ("look at the P!"). */
   note?: string;
+  /** Cover cards: the name of an illustration the pack registers in its `images` (from its `art/` folder). */
+  image?: string;
   /** Which doodle to draw on the card (a name from src/doodles/doodles.json). */
   doodle?: string;
 }
@@ -94,4 +96,6 @@ export interface PackManifest {
 export interface Pack {
   manifest: PackManifest;
   cards: Card[];
+  /** Illustrations by name, as bundled image sources (`import x from './art/x.png'`). */
+  images?: Record<string, unknown>;
 }

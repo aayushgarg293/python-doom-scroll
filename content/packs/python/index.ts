@@ -1,5 +1,6 @@
 import type { Card, Pack, PackManifest } from '../../../src/engine/types';
 
+import stage2Cover from './art/stage2-cover.png';
 import manifest from './pack.json';
 // Every file in pack.json's cardFiles must be imported here
 // (scripts/verify_cards.py checks this).
@@ -24,6 +25,7 @@ import projectChaiBill from './cards/17-projects-2-chaibill.json';
 import projectScorecard from './cards/17-projects-3-scorecard.json';
 import projectGuess from './cards/17-projects-4-guess.json';
 import projectTodo from './cards/17-projects-5-todo.json';
+import comprehensions from './cards/18-comprehensions.json';
 import history from './cards/history.json';
 import stories from './cards/stories.json';
 import world from './cards/world.json';
@@ -52,10 +54,12 @@ const pythonPack: Pack = {
     ...projectScorecard,
     ...projectGuess,
     ...projectTodo,
+    ...comprehensions,
     ...history,
     ...world,
     ...stories,
   ] as Card[],
+  images: { 'stage2-cover': stage2Cover },
 };
 
 export default pythonPack;
