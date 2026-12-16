@@ -26,6 +26,7 @@ import projectScorecard from './cards/17-projects-3-scorecard.json';
 import projectGuess from './cards/17-projects-4-guess.json';
 import projectTodo from './cards/17-projects-5-todo.json';
 import comprehensions from './cards/18-comprehensions.json';
+import functions2 from './cards/19-functions2.json';
 import history from './cards/history.json';
 import stories from './cards/stories.json';
 import world from './cards/world.json';
@@ -55,6 +56,7 @@ const pythonPack: Pack = {
     ...projectGuess,
     ...projectTodo,
     ...comprehensions,
+    ...functions2,
     ...history,
     ...world,
     ...stories,

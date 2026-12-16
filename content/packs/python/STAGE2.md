@@ -35,8 +35,9 @@ algorithms). The writers work from this file, so change it here first.
   - Teachers call these Parsons problems, a well-studied way to practise
     program structure without typing.
 - **Objects print with a memory address** (`<__main__.Student object at
-  0x7f…>`), which changes from run to run. The checker will reject any
-  output containing `object at 0x`, and cards teach `__str__` instead.
+  0x7f…>`), which changes from run to run. The checker rejects any output
+  containing a memory address (built in wave 5), and cards teach `__str__`
+  instead.
 - **Your own modules** (wave 8). The checker will let a card's `files`
   include a `.py` file that the card's code can `import`. Then "make your own
   module" is shown for real.
@@ -45,8 +46,8 @@ algorithms). The writers work from this file, so change it here first.
 
 | Wave | Topics | Cards (approx.) | Engine work |
 |---|---|---|---|
-| 5 | 18 Comprehensions & loop helpers, 19 Functions, the next level | 58 | Put-in-order cards |
-| 6 | 20 Classes & objects, 21 More about classes | 58 | The `object at 0x` check |
+| 5 | 18 Comprehensions & loop helpers, 19 Functions, the next level | 58 | Put-in-order cards, the memory-address check, the stage cover card |
+| 6 | 20 Classes & objects, 21 More about classes | 58 | |
 | 7 | 22 Recursion, 23 Algorithm basics | 54 | |
 | 8 | 24 Packages & virtual environments, 25 Stage 2 projects | 46 | Importable `.py` files |
 
@@ -203,16 +204,13 @@ quiz and true/false cards.
 
 About 43 more, in the same three sets. Only well-documented ones. Some fit
 this stage's ideas:
-- The word "algorithm" comes from al-Khwarizmi, a ninth-century scholar in Baghdad.
-- Simula (1967), the first object-oriented language, and Alan Kay naming "object-oriented".
-- Tony Hoare invented quicksort in 1959.
-- In 2006, a bug was found in the binary search Java had shipped for years, in
-  a line that worked out the middle.
-- GNU's name is a recursive joke: "GNU's Not Unix".
+- Used in wave 5: al-Khwarizmi and "algorithm", Simula, GNU's recursive name,
+  Hoare's quicksort.
+- Still to use: Alan Kay naming "object-oriented" (wave 6); in 2006, a bug
+  was found in the binary search Java had shipped for years, in a line that
+  worked out the middle (wave 7, with binary search).
 
-## Questions for Aayush
+## Decided
 
-1. **Put-in-order cards.** Happy with this as stage 2's new card format?
-2. **Stage cover.** A one-off card that opens stage 2 ("Stage 2: Thinking
-   like a programmer") would be a good first place for an illustrated hero
-   image, made with Codex in the doodle style. Want one?
+- **Put-in-order cards:** yes, built in wave 5 (`order` type).
+- **Stage cover:** yes. Codex drew it from `art/BRIEF.md`; it opens topic 18.
