@@ -1,1 +1,460 @@
-[]
+[
+  {
+    "id": "py-functions2-001",
+    "type": "predict",
+    "topic": "functions2",
+    "level": 2,
+    "hook": "Score first, target second. Which way does the sum go?",
+    "code": "def need(target, score):\n    return target - score\n\nprint(need(score=120, target=150))",
+    "options": [
+      "30",
+      "-30",
+      "Error"
+    ],
+    "answer": "30",
+    "explanation": "Names, not positions, decide where each value lands. target gets 150 and score gets 120, so 150 - 120 is 30."
+  },
+  {
+    "id": "py-functions2-002",
+    "type": "predict",
+    "topic": "functions2",
+    "level": 3,
+    "note": "made once, then shared",
+    "hook": "Two orders, two fresh bags. Or are they?",
+    "code": "def add(item, bag=[]):\n    bag.append(item)\n    return bag\n\nprint(add(\"chai\"))\nprint(add(\"samosa\"))",
+    "options": [
+      "['chai']\n['samosa']",
+      "['chai']\n['chai', 'samosa']",
+      "['samosa']",
+      "Error"
+    ],
+    "answer": "['chai']\n['chai', 'samosa']",
+    "explanation": "The default list is made once, when def runs, not on every call. Both calls share that one bag, so samosa lands next to chai.",
+    "body": "This one catches experienced coders too. A default like `bag=[]` is built a single time and then reused. Change it with `append` and the change sticks around for the next call. Numbers and text are safe defaults, since they can't be changed in place. Lists and dictionaries are the trap."
+  },
+  {
+    "id": "py-functions2-003",
+    "type": "syntax",
+    "topic": "functions2",
+    "level": 3,
+    "hook": "The fix: default to nothing, make a new bag each call.",
+    "code": "def add(item, bag=None):\n    if bag is None:\n        bag = []\n    bag.append(item)\n    return bag\nprint(add(\"chai\"))\nprint(add(\"samosa\"))",
+    "output": "['chai']\n['samosa']",
+    "body": "`None` means *nothing here*. Now the default is None, and `if bag is None:` asks: did the caller leave the bag out? If so, the function makes a brand-new empty list right then, on every call. So each order gets its own bag."
+  },
+  {
+    "id": "py-functions2-004",
+    "type": "bug",
+    "topic": "functions2",
+    "level": 3,
+    "hook": "The None check is there. So why does 6 join 4?",
+    "code": "def add_ball(runs, over=[]):\n    if over is None:\n        over = []\n    over.append(runs)\n    return over\nprint(add_ball(4))\nprint(add_ball(6))",
+    "fix": "def add_ball(runs, over=None):\n    if over is None:\n        over = []\n    over.append(runs)\n    return over\nprint(add_ball(4))\nprint(add_ball(6))",
+    "output": "[4]\n[4, 6]",
+    "explanation": "The default is still [], so over is never None and the check never fires. Default to None, and a fresh list is made on every call."
+  },
+  {
+    "id": "py-functions2-005",
+    "type": "syntax",
+    "topic": "functions2",
+    "level": 2,
+    "note": "the star packs them up",
+    "hook": "One star lets a function take any number of values.",
+    "code": "def total(*prices):\n    print(prices)\n    return sum(prices)\n\nprint(total(15, 20, 25))",
+    "output": "(15, 20, 25)\n60",
+    "body": "The `*` in front of `prices` says: collect every value passed in, however many. They arrive packed in a **tuple**. Coders often call this `*args` (short for *arguments*), but any name works. `total(5)` and `total(1, 2, 3, 4)` both run fine."
+  },
+  {
+    "id": "py-functions2-006",
+    "type": "order",
+    "topic": "functions2",
+    "level": 2,
+    "hook": "Add up any number of prices, then show the bill.",
+    "code": "def total(*prices):\n    return sum(prices)\nbill = total(10, 15, 20)\nprint(bill)",
+    "output": "45",
+    "explanation": "def comes first so total exists, and return belongs inside it. bill can only be worked out once total is defined, and print needs bill to hold 45."
+  },
+  {
+    "id": "py-functions2-007",
+    "type": "syntax",
+    "topic": "functions2",
+    "level": 2,
+    "hook": "Two stars collect named values into a dictionary.",
+    "code": "def order(**items):\n    print(items)\n\norder(chai=2, samosa=3)",
+    "output": "{'chai': 2, 'samosa': 3}",
+    "body": "With `**`, a function accepts any **named** arguments. Each name becomes a key and each value its value, packed into a dictionary. Coders often call it `**kwargs` (*keyword arguments*). Handy when callers might pass options you can't list in advance."
+  },
+  {
+    "id": "py-functions2-008",
+    "type": "quiz",
+    "topic": "functions2",
+    "level": 2,
+    "hook": "In def order(*args, **kwargs), what do args and kwargs hold?",
+    "options": [
+      "args is a tuple, kwargs is a dictionary",
+      "args is a list, kwargs is a tuple",
+      "Both are lists",
+      "Both are dictionaries"
+    ],
+    "answer": "args is a tuple, kwargs is a dictionary",
+    "explanation": "One star packs the plain values into a tuple. Two stars pack the named ones into a dictionary, with each name as a key."
+  },
+  {
+    "id": "py-functions2-009",
+    "type": "predict",
+    "topic": "functions2",
+    "level": 2,
+    "note": "star spreads it out",
+    "hook": "A star inside the call this time. What does bill get?",
+    "code": "def bill(chai, samosa):\n    return chai + samosa\n\nprices = [10, 15]\nprint(bill(*prices))",
+    "options": [
+      "25",
+      "[10, 15]",
+      "1015",
+      "Error"
+    ],
+    "answer": "25",
+    "explanation": "In a call, * spreads the list out: bill(*prices) is the same as bill(10, 15). So chai is 10, samosa is 15, and the total is 25."
+  },
+  {
+    "id": "py-functions2-010",
+    "type": "bug",
+    "topic": "functions2",
+    "level": 2,
+    "hook": "Two adults, three kids. The ticket machine says kids are missing.",
+    "code": "def fare(adults, kids):\n    return adults * 50 + kids * 20\n\nfamily = [2, 3]\nprint(fare(family))",
+    "fix": "def fare(adults, kids):\n    return adults * 50 + kids * 20\n\nfamily = [2, 3]\nprint(fare(*family))",
+    "error": "TypeError",
+    "explanation": "fare(family) passes the whole list as one value, adults, so kids is missing. A * in front spreads the list into two separate values."
+  },
+  {
+    "id": "py-functions2-011",
+    "type": "predict",
+    "topic": "functions2",
+    "level": 2,
+    "hook": "greet gets a second name. Does the new name work?",
+    "code": "def greet(name):\n    return \"Hi \" + name\n\nsay_hi = greet\nprint(say_hi(\"Riya\"))",
+    "options": [
+      "Hi Riya",
+      "say_hi Riya",
+      "None",
+      "Error"
+    ],
+    "answer": "Hi Riya",
+    "explanation": "Without brackets, greet is the function itself, not a call. say_hi = greet gives that same function a second name, so say_hi(\"Riya\") runs it.",
+    "body": "Functions are **values**, like numbers and text. You can give one a new name, put it in a list, or hand it to another function. That last trick is coming up soon."
+  },
+  {
+    "id": "py-functions2-012",
+    "type": "quiz",
+    "topic": "functions2",
+    "level": 2,
+    "hook": "Forget the brackets: print(greet). What shows up?",
+    "options": [
+      "Something like <function greet at 0x7f3a…>",
+      "The word greet",
+      "Whatever greet returns",
+      "Nothing at all"
+    ],
+    "answer": "Something like <function greet at 0x7f3a…>",
+    "explanation": "Without (), greet isn't called. print describes the function itself. The 0x… number is where it sits in memory, and it changes from run to run."
+  },
+  {
+    "id": "py-functions2-013",
+    "type": "predict",
+    "topic": "functions2",
+    "level": 2,
+    "hook": "A list holding two functions. What does the loop print?",
+    "code": "def double(runs):\n    return runs * 2\ndef triple(runs):\n    return runs * 3\n\nfor boost in [double, triple]:\n    print(boost(5))",
+    "options": [
+      "10\n15",
+      "5\n5",
+      "[10, 15]",
+      "Error"
+    ],
+    "answer": "10\n15",
+    "explanation": "Each turn, boost is one of the functions. boost(5) calls it: double gives 10, then triple gives 15."
+  },
+  {
+    "id": "py-functions2-014",
+    "type": "truefalse",
+    "topic": "functions2",
+    "level": 2,
+    "hook": "greet and greet() mean the same thing.",
+    "answer": "False",
+    "explanation": "greet is the function itself. greet() calls it and gives back its answer. Leave out the brackets and nothing runs.",
+    "proof": "def greet():\n    return \"Hi\"\nprint(greet == greet())"
+  },
+  {
+    "id": "py-functions2-015",
+    "type": "syntax",
+    "topic": "functions2",
+    "level": 2,
+    "note": "no brackets after len!",
+    "hook": "Hand sorted() a function, and it sorts your way.",
+    "code": "team = [\"Virat\", \"Gill\", \"Bumrah\"]\nprint(sorted(team, key=len))\nprint(sorted(team, key=len,\n             reverse=True))",
+    "output": "['Gill', 'Virat', 'Bumrah']\n['Bumrah', 'Virat', 'Gill']",
+    "body": "`key=len` hands sorted the len **function** itself (no brackets). sorted calls it on every name and sorts by what comes back: 4, 5 and 6 letters. Without a key, words sort A to Z. `reverse=True` flips the order, biggest first."
+  },
+  {
+    "id": "py-functions2-016",
+    "type": "bug",
+    "topic": "functions2",
+    "level": 2,
+    "hook": "Sort the team by name length. One pair of brackets breaks it.",
+    "code": "team = [\"Rohit\", \"Pant\", \"Jadeja\"]\nby_size = sorted(team, key=len())\nprint(by_size)",
+    "fix": "team = [\"Rohit\", \"Pant\", \"Jadeja\"]\nby_size = sorted(team, key=len)\nprint(by_size)",
+    "error": "TypeError",
+    "explanation": "len() calls len right away, with nothing to measure, so it crashes. key wants the function itself: key=len. sorted does the calling."
+  },
+  {
+    "id": "py-functions2-017",
+    "type": "predict",
+    "topic": "functions2",
+    "level": 2,
+    "hook": "Your own function as the key. Who comes first?",
+    "code": "def last(name):\n    return name[-1]\n\nteam = [\"Kabir\", \"Arjun\", \"Riya\"]\nprint(sorted(team, key=last))",
+    "options": [
+      "['Arjun', 'Kabir', 'Riya']",
+      "['Riya', 'Arjun', 'Kabir']",
+      "['a', 'n', 'r']",
+      "Error"
+    ],
+    "answer": "['Riya', 'Arjun', 'Kabir']",
+    "explanation": "sorted calls last on each name and sorts by its last letter: a, n, r. So Riya leads and Kabir ends. The names themselves stay whole."
+  },
+  {
+    "id": "py-functions2-018",
+    "type": "syntax",
+    "topic": "functions2",
+    "level": 2,
+    "hook": "lambda: a whole function squeezed into one line.",
+    "code": "add_tip = lambda bill: bill + 20\nprint(add_tip(100))",
+    "output": "120",
+    "body": "`lambda` makes a small function without `def`. Its parameters go before the colon, and after it comes the value it hands back. It's the same as `def add_tip(bill): return bill + 20`. Its real use is a short function you need just once, like a sort key."
+  },
+  {
+    "id": "py-functions2-019",
+    "type": "truefalse",
+    "topic": "functions2",
+    "level": 2,
+    "hook": "A lambda hands back its value without writing return.",
+    "answer": "True",
+    "explanation": "A lambda holds a single expression, and its value is handed back automatically. Writing return inside a lambda is actually an error.",
+    "proof": "double = lambda runs: runs * 2\nprint(double(4) == 8)"
+  },
+  {
+    "id": "py-functions2-020",
+    "type": "predict",
+    "topic": "functions2",
+    "level": 2,
+    "doodle": "cricket",
+    "note": "p[1] is the runs",
+    "hook": "Sort the pairs by runs. Who's first in line?",
+    "code": "scores = [(\"Virat\", 82),\n          (\"Gill\", 45),\n          (\"Rohit\", 60)]\nby_runs = sorted(scores,\n    key=lambda p: p[1])\nprint(by_runs[0][0])",
+    "options": [
+      "Virat",
+      "Gill",
+      "Rohit",
+      "('Gill', 45)"
+    ],
+    "answer": "Gill",
+    "explanation": "For each pair p, the lambda hands back p[1], the runs. sorted orders by those: 45, 60, 82. by_runs[0][0] is the first pair's name."
+  },
+  {
+    "id": "py-functions2-021",
+    "type": "predict",
+    "topic": "functions2",
+    "level": 2,
+    "hook": "Which name is the biggest? Python has its own idea.",
+    "code": "team = [\"Gill\", \"Virat\", \"Bumrah\"]\nprint(max(team))",
+    "options": [
+      "Bumrah",
+      "Virat",
+      "Gill",
+      "Error"
+    ],
+    "answer": "Virat",
+    "explanation": "Without a key, max compares words like a dictionary does, letter by letter. V comes after B and G, so Virat wins. For the longest name, add key=len."
+  },
+  {
+    "id": "py-functions2-022",
+    "type": "predict",
+    "topic": "functions2",
+    "level": 2,
+    "hook": "Same team, now with key=len. Longest and shortest?",
+    "code": "team = [\"Gill\", \"Virat\", \"Bumrah\"]\nprint(max(team, key=len))\nprint(min(team, key=len))",
+    "options": [
+      "Bumrah\nGill",
+      "Virat\nBumrah",
+      "6\n4",
+      "Gill\nBumrah"
+    ],
+    "answer": "Bumrah\nGill",
+    "explanation": "With key=len, max and min compare lengths: Gill 4, Virat 5, Bumrah 6. They still hand back the name itself, not the number."
+  },
+  {
+    "id": "py-functions2-023",
+    "type": "order",
+    "topic": "functions2",
+    "level": 2,
+    "hook": "Find the longest name, then count its letters.",
+    "code": "team = [\"Virat\", \"Gill\", \"Bumrah\"]\nlongest = max(team, key=len)\nsize = len(longest)\nprint(longest, size)",
+    "output": "Bumrah 6",
+    "explanation": "team must exist before max can search it. longest must be found before len can measure it. Only then can print show both."
+  },
+  {
+    "id": "py-functions2-024",
+    "type": "bug",
+    "topic": "functions2",
+    "level": 2,
+    "hook": "Find the lowest scorer. Why does Ashwin get the blame?",
+    "code": "scores = [(\"Virat\", 82),\n          (\"Gill\", 45),\n          (\"Ashwin\", 60)]\nlow = min(scores,\n    key=lambda p: p[0])\nprint(low[0])",
+    "fix": "scores = [(\"Virat\", 82),\n          (\"Gill\", 45),\n          (\"Ashwin\", 60)]\nlow = min(scores,\n    key=lambda p: p[1])\nprint(low[0])",
+    "output": "Ashwin",
+    "explanation": "p[0] is the name, so min picks the name that comes first from A to Z. The runs sit at p[1]; comparing those finds Gill's 45."
+  },
+  {
+    "id": "py-functions2-025",
+    "type": "syntax",
+    "topic": "functions2",
+    "level": 2,
+    "hook": "map changes every item. filter keeps only some.",
+    "code": "def add_tip(bill):\n    return bill + 5\ndef is_big(bill):\n    return bill > 150\nbills = [100, 200]\nprint(list(map(add_tip, bills)))\nprint(list(filter(is_big, bills)))",
+    "output": "[105, 205]\n[200]",
+    "body": "`map(add_tip, bills)` calls add_tip on every bill. `filter(is_big, bills)` keeps the bills where is_big says True. Wrap each in `list()` to see the results. A comprehension often reads better: `[add_tip(b) for b in bills]` does the same job as the map."
+  },
+  {
+    "id": "py-functions2-026",
+    "type": "quiz",
+    "topic": "functions2",
+    "level": 2,
+    "hook": "print(map(add_tip, bills)), with no list(). What appears?",
+    "options": [
+      "Something like <map object at 0x7f…>",
+      "[105, 205]",
+      "(105, 205)",
+      "An error"
+    ],
+    "answer": "Something like <map object at 0x7f…>",
+    "explanation": "map doesn't work everything out at once. It hands back a map object that makes each item only when asked. list() asks for all of them."
+  },
+  {
+    "id": "py-functions2-027",
+    "type": "predict",
+    "topic": "functions2",
+    "level": 2,
+    "hook": "Keep only the passing marks. Is 40 in or out?",
+    "code": "def passed(mark):\n    return mark >= 40\n\nmarks = [35, 72, 40, 18]\nprint(list(filter(passed, marks)))",
+    "options": [
+      "[72, 40]",
+      "[72]",
+      "[False, True, True, False]",
+      "[35, 18]"
+    ],
+    "answer": "[72, 40]",
+    "explanation": "filter keeps each mark where passed returns True. 40 >= 40 is True, so 40 stays. A list of True and False is what map would give."
+  },
+  {
+    "id": "py-functions2-028",
+    "type": "truefalse",
+    "topic": "functions2",
+    "level": 2,
+    "hook": "A function can read a variable made outside it.",
+    "answer": "True",
+    "explanation": "When a name isn't made inside the function, Python looks outside for it. Reading works fine. Changing it is another story.",
+    "proof": "tip = 20\ndef add_tip(bill):\n    return bill + tip\nprint(add_tip(100) == 120)"
+  },
+  {
+    "id": "py-functions2-029",
+    "type": "predict",
+    "topic": "functions2",
+    "level": 3,
+    "doodle": "chai",
+    "note": "local, but still empty",
+    "hook": "Reading cups works. What about changing it inside?",
+    "code": "cups = 5\ndef sell_one():\n    cups = cups - 1\n    return cups\n\nprint(sell_one())",
+    "options": [
+      "4",
+      "5",
+      "Error"
+    ],
+    "answer": "Error",
+    "error": "UnboundLocalError",
+    "explanation": "Assigning to cups inside makes cups a new local name for the whole function. So cups - 1 reads a local cups that has no value yet.",
+    "body": "**UnboundLocalError**: *unbound* means *not given a value yet*. Before a function runs, Python decides which names are local: any name assigned inside it. The fix is to pass the value in and return the new one."
+  },
+  {
+    "id": "py-functions2-030",
+    "type": "syntax",
+    "topic": "functions2",
+    "level": 2,
+    "hook": "global lets a function change an outside variable. Use sparingly.",
+    "code": "cups = 5\ndef sell_one():\n    global cups\n    cups = cups - 1\n\nsell_one()\nprint(cups)",
+    "output": "4",
+    "body": "`global cups` tells Python: inside this function, cups means the outside one. It works, but now any function could change cups behind your back, and bugs get hard to trace. Usually it's better to pass the value in and **return** the new one: `cups = sell_one(cups)`."
+  },
+  {
+    "id": "py-functions2-031",
+    "type": "order",
+    "topic": "functions2",
+    "level": 2,
+    "doodle": "chai",
+    "hook": "Sell two cups the clean way: pass in, hand back.",
+    "code": "def sell_one(cups):\n    return cups - 1\nleft = sell_one(5)\nleft = sell_one(left)\nprint(left)",
+    "output": "3",
+    "explanation": "def comes first so sell_one exists. The first sale needs only 5; the second needs left from the first. print shows what's left after both: 3."
+  },
+  {
+    "id": "py-functions2-032",
+    "type": "syntax",
+    "topic": "functions2",
+    "level": 2,
+    "hook": "A function can keep its own little helper inside.",
+    "code": "def chai_bill(cups):\n    def price(n):\n        return n * 10\n    return price(cups) + 5\n\nprint(chai_bill(3))",
+    "output": "35",
+    "body": "`price` is defined inside `chai_bill`, so it's local, just like a variable made there. chai_bill can use it; the rest of the program can't even see it. Handy for a helper that only one function needs."
+  },
+  {
+    "id": "py-functions2-033",
+    "type": "truefalse",
+    "topic": "functions2",
+    "level": 2,
+    "hook": "A helper defined inside a function can be called from anywhere.",
+    "answer": "False",
+    "explanation": "price is local to chai_bill, like a variable made inside it. Outside that function, price(2) crashes with a NameError.",
+    "proof": "def chai_bill(cups):\n    def price(n):\n        return n * 10\n    return price(cups)\ntry:\n    price(2)\n    print(True)\nexcept NameError:\n    print(False)"
+  },
+  {
+    "id": "py-functions2-034",
+    "type": "predict",
+    "topic": "functions2",
+    "level": 3,
+    "mood": "arcade",
+    "doodle": "cricket",
+    "hook": "Boss level: rank the batters by runs. Who makes the top 3?",
+    "code": "runs = [(\"Virat\", 82),\n        (\"Gill\", 45),\n        (\"Pant\", 71),\n        (\"Rohit\", 60)]\ntop = sorted(runs, reverse=True,\n             key=lambda p: p[1])\nprint([p[0] for p in top[:3]])",
+    "options": [
+      "['Virat', 'Pant', 'Rohit']",
+      "['Gill', 'Rohit', 'Pant']",
+      "['Virat', 'Rohit', 'Pant']",
+      "[82, 71, 60]"
+    ],
+    "answer": "['Virat', 'Pant', 'Rohit']",
+    "explanation": "The lambda sorts by runs and reverse=True puts the biggest first: 82, 71, 60, 45. top[:3] keeps three pairs, and p[0] picks each name."
+  },
+  {
+    "id": "py-functions2-035",
+    "type": "syntax",
+    "topic": "functions2",
+    "level": 2,
+    "tags": [
+      "try-it"
+    ],
+    "doodle": "samosa",
+    "hook": "Your turn: let a function crown the best snack.",
+    "code": "def best_snack(menu):\n    return max(menu, key=menu.get)\n\nmenu = {\"samosa\": 9, \"dosa\": 8,\n        \"jalebi\": 10, \"poha\": 7}\nprint(best_snack(menu))",
+    "output": "jalebi",
+    "body": "Type this into a real file and run it. max goes through the dictionary's keys, the snack names, and `key=menu.get` looks up each one's rating to compare. Then add your own snacks, and write a `worst_snack` that uses `min`."
+  }
+]
