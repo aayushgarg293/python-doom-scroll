@@ -4,7 +4,7 @@
  * card against these rules before it ships.
  */
 
-export type CardType = 'fact' | 'syntax' | 'predict' | 'quiz' | 'truefalse' | 'bug' | 'cover';
+export type CardType = 'fact' | 'syntax' | 'predict' | 'quiz' | 'truefalse' | 'bug' | 'order' | 'cover';
 
 /**
  * A card's costume. Most cards wear the app's home look; a mood dresses a card

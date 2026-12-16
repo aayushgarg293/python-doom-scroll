@@ -25,6 +25,12 @@ For each pack in content/packs/<id>/ this script:
         program using random (a series finale) prints one fixed sample run;
       - true/false cards with `proof`: the hidden proof code must print the
         card's answer, True or False;
+      - order cards: `code` is the program in the right order, and must
+        print `output`. The app shows its lines jumbled. Swapping any two
+        neighbouring lines must not work just as well (that would be a
+        second right answer);
+      - any printed `object at 0x…` fails: memory addresses change between
+        runs, so a card can't promise one;
       - bug cards: `fix` is `code` with exactly one line changed. The broken
         code must crash with `error`, or print `output` (its wrong result);
         the fix must run without crashing and behave differently.
@@ -60,7 +66,7 @@ PALETTE = set(json.loads((ROOT / "src" / "palette.json").read_text(encoding="utf
 DOODLES = set(json.loads((ROOT / "src" / "doodles" / "doodles.json").read_text(encoding="utf-8")))
 MOODS = {"arcade", "zine"}
 
-CARD_TYPES = {"fact", "syntax", "predict", "quiz", "truefalse", "bug", "cover"}
+CARD_TYPES = {"fact", "syntax", "predict", "quiz", "truefalse", "bug", "order", "cover"}
 COMMON_REQUIRED = {"id", "type", "topic", "level", "hook"}
 REQUIRED_BY_TYPE = {
     "fact": {"body"},
@@ -69,6 +75,7 @@ REQUIRED_BY_TYPE = {
     "quiz": {"options", "answer", "explanation"},
     "truefalse": {"answer", "explanation"},
     "bug": {"code", "fix", "explanation"},
+    "order": {"code", "output", "explanation"},
     "cover": {"image"},
 }
 OPTIONAL_FIELDS = {
@@ -313,6 +320,22 @@ def check_fields(card: dict, where: str, topic_ids: set[str], report: Report) ->
     if "stdin" in card and "code" not in card:
         report.error(where, "'stdin' without 'code'")
 
+    if ctype == "order":
+        for field in ("options", "answer"):
+            if field in card:
+                report.error(where, f"order cards have no '{field}': the answer is `code`, in the right order")
+        code = card.get("code")
+        if isinstance(code, str):
+            lines = code.split("\n")
+            if not 3 <= len(lines) <= CODE_MAX_LINES:
+                report.error(where, f"an order card needs 3 to {CODE_MAX_LINES} lines to put in order, has {len(lines)}")
+            if any(not line.strip() for line in lines):
+                report.error(where, "an order card can't have blank lines: each line becomes a tile to tap")
+            if len(set(lines)) == 1:
+                report.error(where, "all the lines are the same, so there's nothing to put in order")
+        if "error" in card:
+            report.error(where, "an order card's program must run: its reward is seeing what it prints")
+
     if ctype == "cover":
         for field in ("code", "options", "answer", "explanation", "series"):
             if field in card:
@@ -397,7 +420,19 @@ def check_code(card: dict, where: str, runner: list[str], report: Report, show: 
         report.error(where, f"code crashed: {stderr.strip().splitlines()[-1] if stderr.strip() else 'exit ' + str(status)}")
         return
 
+    if re.search(r"object at 0x[0-9a-fA-F]+|at 0x[0-9a-fA-F]{6,}>", shown):
+        report.error(where, "prints a memory address (object at 0x…), which changes between runs: print something steadier, like a __str__")
+
     ctype = card["type"]
+    if ctype == "order" and status == 0 and shown == card.get("output"):
+        lines = code.split("\n")
+        for i in range(len(lines) - 1):
+            if lines[i] == lines[i + 1]:
+                continue
+            swapped = lines[:i] + [lines[i + 1], lines[i]] + lines[i + 2 :]
+            s_status, s_out, _ = run_code(runner, "\n".join(swapped), card.get("stdin"), card.get("files"))
+            if s_status == 0 and printed(s_out) == shown:
+                report.error(where, f"lines {i + 1} and {i + 2} can swap and it still prints the same: two right answers")
     if ctype == "predict" and not expected_error:
         if shown != card.get("answer"):
             report.error(where, f"Python printed {shown!r}, but the card's answer is {card.get('answer')!r}")
