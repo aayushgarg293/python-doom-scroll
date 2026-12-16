@@ -278,5 +278,32 @@
     "doodle": "rocket",
     "hook": "The first BitTorrent program was written in Python.",
     "body": "In 2001 Bram Cohen released BitTorrent, a way to share big files by grabbing small pieces from many people at once. His original program was written in Python."
+  },
+  {
+    "id": "py-world-032",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "game",
+    "hook": "The Sims 4 runs much of its game logic in Python.",
+    "body": "The rules behind what Sims do, from moods to careers, are written as Python scripts. That's why modders who know a little Python can add new jobs, traits and interactions to the game."
+  },
+  {
+    "id": "py-world-033",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "speech",
+    "hook": "Quora, the question-and-answer site, was built with Python.",
+    "body": "Its founders picked Python in 2009. Co-founder Adam D'Angelo later wrote that they chose it for how quickly a small team could build with it and how readable the code stayed."
+  },
+  {
+    "id": "py-world-034",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "heart",
+    "hook": "Pinterest's first version was built with a Python web toolkit.",
+    "body": "Pinterest started in 2010 on Django, the Python toolkit for websites. It kept growing on Python as millions of people pinned recipes, outfits and room ideas."
   }
 ]
