@@ -8,7 +8,7 @@ Built with React Native + Expo (SDK 58, TypeScript). Android first. See [`CLAUDE
 
 ## Try it on your phone
 
-**Preview APK (easiest).** Every push builds an Android APK. Open the repo's **Releases → preview** page on your Android phone, tap the `.apk`, and allow installs from your browser when asked.
+**Preview APK (easiest).** Every push builds an Android APK. Each branch has its own pre-release, tagged `preview-<branch>` (the branch name in lower case, with `/` and other symbols turned into `-`; `claude/charming-hawking-sscbh9` → `preview-claude-charming-hawking-sscbh9`), so builds of different branches never overwrite each other's link. Open that page under **Releases** on your Android phone, tap the `.apk`, and allow installs from your browser when asked. The run's summary page on GitHub Actions also shows the link.
 
 Preview APKs are signed with the app's own **preview key**, not Expo's shared debug key: some phones (a Vivo X300 for one) refuse to install APKs signed with that public key. See [Preview signing key](#preview-signing-key).
 

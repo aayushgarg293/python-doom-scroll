@@ -141,14 +141,16 @@ jobs:
           retention-days: 30
 
   preview-release:
-    name: Publish "preview" pre-release
+    name: Publish this branch's preview pre-release
     needs: apk
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
       contents: write
+    # Each branch has its own pre-release (tag preview-<branch>), so builds of
+    # different branches never replace each other's download link.
     concurrency:
-      group: preview-release
+      group: preview-release-${{ github.ref }}
       cancel-in-progress: false
     steps:
       - uses: actions/download-artifact@v5
@@ -156,24 +158,30 @@ jobs:
           name: preview-apk
           path: dist-apk
 
-      - name: Replace the preview release
+      - name: Replace this branch's preview release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
           apk=$(ls dist-apk/*.apk | head -n 1)
-          gh release delete preview --cleanup-tag --yes || true
-          gh api -X DELETE "repos/${GH_REPO}/git/refs/tags/preview" 2>/dev/null || true
+          # claude/Fix_Thing.2 -> claude-fix-thing-2 (tags stay short and safe).
+          slug=$(printf '%s' "$GITHUB_REF_NAME" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9]+/-/g; s/^-+//; s/-+$//' | cut -c1-60 | sed -E 's/-+$//')
+          tag="preview-${slug:-branch}"
+          echo "Publishing to the $tag pre-release"
+          gh release delete "$tag" --cleanup-tag --yes || true
+          gh api -X DELETE "repos/${GH_REPO}/git/refs/tags/${tag}" 2>/dev/null || true
           {
-            echo "Latest preview build from \`${GITHUB_REF_NAME}\` at ${GITHUB_SHA::7} (run #${GITHUB_RUN_NUMBER})."
+            echo "Latest preview build of the \`${GITHUB_REF_NAME}\` branch at ${GITHUB_SHA::7} (run #${GITHUB_RUN_NUMBER})."
             echo
             echo "**Install:** open this page on your Android phone, tap the .apk file below, and allow installs from your browser when asked."
             echo
             echo "Signed with the preview key: for testing, not for the Play Store."
           } > notes.md
-          gh release create preview "$apk" \
+          gh release create "$tag" "$apk" \
             --prerelease \
+            --latest=false \
             --target "$GITHUB_SHA" \
-            --title "Preview build #${GITHUB_RUN_NUMBER}" \
+            --title "Preview: ${GITHUB_REF_NAME} #${GITHUB_RUN_NUMBER}" \
             --notes-file notes.md
+          echo "### Download: https://github.com/${GH_REPO}/releases/tag/${tag}" >> "$GITHUB_STEP_SUMMARY"
