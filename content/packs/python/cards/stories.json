@@ -304,5 +304,51 @@
     "doodle": "idea",
     "hook": "Cut, copy and paste were made popular by one computer scientist.",
     "body": "At Xerox PARC in the 1970s, Larry Tesler made cut, copy and paste easy to use in a text editor. Today almost every app has them, and coders use them all day."
+  },
+  {
+    "id": "py-stories-035",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "book",
+    "hook": "The word \"algorithm\" comes from a scholar's name.",
+    "body": "Muhammad ibn Musa al-Khwarizmi worked at the House of Wisdom in Baghdad in the 800s. His book on Indian numerals was translated into Latin, and his Latin name, Algoritmi, slowly became \"algorithm\": a step-by-step recipe for solving a problem.",
+    "mood": "zine"
+  },
+  {
+    "id": "py-stories-036",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "Python's lambda is named after a Greek letter from 1930s maths.",
+    "body": "In the 1930s the mathematician Alonzo Church wrote functions using the letter λ (lambda), before computers existed. Lisp, a language from 1958, borrowed the word, and Python borrowed it from Lisp."
+  },
+  {
+    "id": "py-stories-037",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "sparkle",
+    "hook": "Objects in code were invented in Norway in the 1960s.",
+    "body": "Ole-Johan Dahl and Kristen Nygaard built Simula to simulate things like ships and queues. Simula 67 introduced classes and objects, an idea Python uses everywhere. You will build your own classes soon."
+  },
+  {
+    "id": "py-stories-038",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "squiggle",
+    "hook": "GNU's name is a joke that never ends.",
+    "body": "GNU, a free operating system started by Richard Stallman in 1983, stands for \"GNU's Not Unix\". The G stands for GNU again, which stands for GNU's Not Unix, forever. A name that uses itself is recursive, an idea you will meet later."
+  },
+  {
+    "id": "py-stories-039",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "train",
+    "hook": "Quicksort was invented by a student translating Russian.",
+    "body": "In 1959 Tony Hoare was a British student in Moscow, working on a program to translate Russian. He needed to sort words quickly and came up with quicksort, still one of the fastest ways to sort."
   }
 ]

@@ -282,5 +282,41 @@
     "doodle": "speech",
     "hook": "The first big Python conference, PyCon, began in 2003.",
     "body": "The first PyCon was held in Washington, D.C., in 2003. Today there are PyCons all over the world, run by volunteers, where people share talks, projects and their first code."
+  },
+  {
+    "id": "py-history-033",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "List comprehensions joined Python in the year 2000.",
+    "body": "Python 2.0 came out in October 2000 with list comprehensions, the one-line list builders you are learning now. The idea was borrowed from Haskell, a language loved by mathematicians."
+  },
+  {
+    "id": "py-history-034",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "question",
+    "hook": "Python's creator once tried to delete lambda, map and filter.",
+    "body": "In 2005 Guido van Rossum suggested dropping them from Python 3, since comprehensions read better. Many coders pushed back. In the end lambda, map and filter stayed, and only `reduce` moved out into a module called `functools`."
+  },
+  {
+    "id": "py-history-035",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "star",
+    "hook": "sorted() only arrived in Python 2.4, in 2004.",
+    "body": "Before that, you copied a list and called `.sort()` on the copy. The same release added `key=`, so you could sort by length or by score instead of writing your own comparison."
+  },
+  {
+    "id": "py-history-036",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "book",
+    "hook": "Dictionary comprehensions were turned down once, then came back.",
+    "body": "A proposal for them was written in 2001, then withdrawn, because other tricks already did the job. Years later they finally arrived, in Python 3.0 (2008) and Python 2.7 (2010)."
   }
 ]

@@ -251,5 +251,32 @@
     "doodle": "idea",
     "hook": "Google has used Python since its early days.",
     "body": "Peter Norvig, a director of research at Google, once said Python had been an important part of Google since the beginning. Many of its internal tools and scripts were written in it."
+  },
+  {
+    "id": "py-world-029",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "speech",
+    "hook": "Spotify uses Python for much of its behind-the-scenes work.",
+    "body": "In 2013 Spotify's engineers wrote that much of their back-end and data crunching ran on Python. They built Luigi, a Python tool that chains data jobs like pipes, named after a famous video game plumber, and shared it for free."
+  },
+  {
+    "id": "py-world-030",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "book",
+    "hook": "Many robots that tidy Wikipedia are written in Python.",
+    "body": "Wikipedia lets volunteers run bots that fix broken links, spelling and formatting. A free Python toolkit called Pywikibot, around since 2003, makes writing such a bot easier, and many of them use it."
+  },
+  {
+    "id": "py-world-031",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "rocket",
+    "hook": "The first BitTorrent program was written in Python.",
+    "body": "In 2001 Bram Cohen released BitTorrent, a way to share big files by grabbing small pieces from many people at once. His original program was written in Python."
   }
 ]
