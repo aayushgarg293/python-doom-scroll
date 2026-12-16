@@ -460,7 +460,13 @@ def run_card_sql(
         return ref, text
 
     ordered = ref.ok and ref.header is not None and has_order_by(code[-1])
+    refused_by = set()
     for name, hint, other in _cross_variants(dataset, setup, code, ref.ok and ref.header is not None):
+        # The reversed-rows run failing the same way as DuckDB says nothing new.
+        if name.startswith("DuckDB") and "DuckDB" in refused_by and not other.ok:
+            continue
+        if not other.ok:
+            refused_by.add(name.split()[0])
         if other.failed_in in ("dataset", "setup"):
             report.error(w, f"the card's setup fails in {name}: {other.error}")
             continue

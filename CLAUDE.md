@@ -72,6 +72,8 @@ Types live in `src/engine/types.ts`; `scripts/verify_cards.py` enforces them.
 
 Fields that don't apply to a type are simply omitted. Give each card a stable `id`, since progress is keyed on it.
 
+**Packs other than Python** (added with the SQL pack): the app opens on a pack picker (one poster per pack, in its `colors`, with its `tagline`), and each pack keeps its own progress and resume point. `pack.json` says how its code runs (`runner`: `"python"` or `"sql"`) and may reword cards (`labels`, `errorLine`). A SQL pack has `"outputFormat": "table"`: results are tables written as a header line and one line per row, cells joined by ` | ` (`"name | marks\nMeera | 91"`). It ships a small `dataset` (`data/*.sql`; the app's copy, `data/tables.json`, is rebuilt with `python3 scripts/verify_cards.py --write-tables`), and a card shows the tables its code names above the code. SQL-only card fields: `setup` (hidden SQL run first; the card then lists its `tables`), `tables` (table name → rows, checked), `quirk` (a heads-up where PostgreSQL, MySQL and SQLite differ). The checker runs SQL in SQLite and cross-checks it in DuckDB (`scripts/sqlcheck.py`, `pip install -r scripts/requirements.txt`). Plan: `content/packs/sql/PLAN.md`.
+
 ## Design (chosen: "D", home look + moods)
 
 Decided with Aayush on a mockup canvas (four directions compared; D won). Keep to it.

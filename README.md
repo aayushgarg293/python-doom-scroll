@@ -63,6 +63,7 @@ Cards are JSON files in `content/packs/python/cards/`. A "what does this print?"
 | `mood` | `arcade` or `zine`: dresses this card in a different look and sounds |
 | `note` | A short handwritten note in the margin |
 | `doodle` | Which hand-drawn doodle to show (see `src/doodles/doodles.json`) |
+| `setup`, `tables`, `quirk` | SQL packs: hidden SQL run first, the tables the card shows, and a heads-up where databases differ |
 
 ## The card checker
 
@@ -74,6 +75,12 @@ It runs every card's code with real Python and fails if a stated answer or outpu
 
 ```bash
 python3 scripts/verify_cards.py --show
+```
+
+SQL cards run in SQLite (Python's built-in `sqlite3`) and are cross-checked in DuckDB, so they behave the same in PostgreSQL and MySQL. Install it once:
+
+```bash
+pip install -r scripts/requirements.txt
 ```
 
 All checks (cards, types, lint, tests):
@@ -97,6 +104,7 @@ Without them the APK job fails on purpose. Keep a private backup of the keystore
 
 ```
 content/packs/<pack>/      pack.json (topic path and colours), index.ts, cards/*.json
+content/packs/sql/data/     the SQL pack's tables (*.sql) and the app's copy (tables.json)
 src/engine/                card types, feed order, progress, code colouring (no Python-specific logic)
 src/components/            the feed screen, pager and card views
 src/theme.ts               the home look and the moods (colours, fonts, words, sounds)
@@ -104,6 +112,7 @@ src/palette.json           the colour names topics use
 src/doodles/doodles.json   hand-drawn doodles as SVG strokes
 assets/sounds/             sound effects, made by scripts/make_sounds.py
 scripts/verify_cards.py    the card checker
+scripts/sqlcheck.py        the checker's SQL part (SQLite + DuckDB cross-checks)
 scripts/make_sounds.py     synthesises the sound effects
 scripts/measure_doodles.js measures doodle strokes after editing them
 ```
