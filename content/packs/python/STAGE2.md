@@ -7,7 +7,7 @@ Stage 2 gives them the tools that make programs **shorter** (comprehensions,
 functions as values), **organised** (classes) and **smarter** (recursion,
 algorithms). The writers work from this file, so change it here first.
 
-**Status:** planned, not started. Next: wave 5.
+**Status:** wave 5 done (topics 18–19: 64 cards, 3 put-in-order cards in each, plus 12 facts and the stage cover), 641 cards in the pack. Next: wave 6, classes.
 
 ## What stays the same
 
