@@ -7,5 +7,400 @@
     "image": "stage2-cover",
     "hook": "Stage 2: thinking like a programmer.",
     "body": "You can write small programs now. Next: shorter code, objects you design yourself, functions that call themselves, and how to make code fast."
+  },
+  {
+    "id": "py-comprehensions-001",
+    "type": "order",
+    "topic": "comprehensions",
+    "level": 2,
+    "doodle": "arrow",
+    "hook": "Build a doubled list the long way, then show it.",
+    "code": "doubled = []\nfor n in [30, 45, 60]:\n    doubled.append(n * 2)\nprint(doubled)",
+    "output": "[60, 90, 120]",
+    "explanation": "The empty list must exist before anything is added to it. append sits inside the for, so it runs once per number. print sits at the left edge, so it runs once, after the loop.",
+    "body": "You know this pattern: an empty list, a `for`, an `.append()`. Notice where `n * 2` sits: at the very end, inside `append`. The shortcut you're about to meet moves it to the front."
+  },
+  {
+    "id": "py-comprehensions-002",
+    "type": "syntax",
+    "topic": "comprehensions",
+    "level": 2,
+    "note": "what to keep, first",
+    "hook": "That whole loop, folded into one line.",
+    "code": "marks = [30, 45, 60]\ndoubled = [n * 2 for n in marks]\nprint(doubled)",
+    "output": "[60, 90, 120]",
+    "body": "This is a **list comprehension**: a new list built in one line. Read the front first: `n * 2` is what goes in. Then `for n in marks` says where each n comes from. It's the same list the loop made; the doubling just moved from the end to the front."
+  },
+  {
+    "id": "py-comprehensions-003",
+    "type": "quiz",
+    "topic": "comprehensions",
+    "level": 2,
+    "doodle": "question",
+    "hook": "In [n * 2 for n in marks], which part is kept?",
+    "options": [
+      "n * 2, the part before for",
+      "for n, the middle part",
+      "marks, the list at the end",
+      "Each n, exactly as it was"
+    ],
+    "answer": "n * 2, the part before for",
+    "explanation": "The front says what goes into the new list. for n in marks only says where each n comes from, so every mark is doubled on its way in."
+  },
+  {
+    "id": "py-comprehensions-004",
+    "type": "predict",
+    "topic": "comprehensions",
+    "level": 2,
+    "hook": "Five bonus marks for everyone. Did the old list change?",
+    "code": "marks = [40, 55, 70]\nbonus = [m + 5 for m in marks]\nprint(marks)\nprint(bonus)",
+    "options": [
+      "[40, 55, 70]\n[45, 60, 75]",
+      "[45, 60, 75]\n[45, 60, 75]",
+      "[40, 55, 70]\n[40, 55, 70]",
+      "Error"
+    ],
+    "answer": "[40, 55, 70]\n[45, 60, 75]",
+    "explanation": "A comprehension builds a brand-new list. It reads marks but never changes it, so marks still holds the old numbers."
+  },
+  {
+    "id": "py-comprehensions-005",
+    "type": "truefalse",
+    "topic": "comprehensions",
+    "level": 2,
+    "hook": "[name[0] for name in team] gives only team[0], the first player.",
+    "answer": "False",
+    "explanation": "name[0] is the first letter of each name. The comprehension visits every name, so you get a list of initials, like ['R', 'A'].",
+    "proof": "team = [\"Riya\", \"Arjun\"]\ninitials = [name[0] for name in team]\nprint(initials == [\"Riya\"])"
+  },
+  {
+    "id": "py-comprehensions-006",
+    "type": "bug",
+    "topic": "comprehensions",
+    "level": 2,
+    "doodle": "speech",
+    "hook": "Should shout every name. Python says NameError instead.",
+    "code": "team = [\"riya\", \"arjun\"]\nshout = [name.upper()\n         for n in team]\nprint(shout)",
+    "fix": "team = [\"riya\", \"arjun\"]\nshout = [name.upper()\n         for name in team]\nprint(shout)",
+    "error": "NameError",
+    "explanation": "The front uses name, but the for calls each item n. Both parts must use the same name, or Python has no idea what name means.",
+    "body": "A line can break inside brackets: Python keeps reading until the closing `]`. Long comprehensions are often split like this, so they fit the screen."
+  },
+  {
+    "id": "py-comprehensions-007",
+    "type": "syntax",
+    "topic": "comprehensions",
+    "level": 2,
+    "doodle": "tick",
+    "hook": "Keep only the passes: add an if at the end.",
+    "code": "marks = [35, 80, 52, 28]\npassed = [m for m in marks\n          if m >= 40]\nprint(passed)",
+    "output": "[80, 52]",
+    "body": "An `if` at the back is a **filter**: each m is tested, and only the ones where it's True go in. The front is just `m`, so the kept marks stay as they are. 35 and 28 are left out."
+  },
+  {
+    "id": "py-comprehensions-008",
+    "type": "predict",
+    "topic": "comprehensions",
+    "level": 2,
+    "doodle": "star",
+    "hook": "Only marks above 90 make the honour list. Who's on it?",
+    "code": "marks = [95, 88, 91, 90]\ntop = [m for m in marks if m > 90]\nprint(top)",
+    "options": [
+      "[95, 91]",
+      "[95, 91, 90]",
+      "[95, 88, 91, 90]",
+      "2"
+    ],
+    "answer": "[95, 91]",
+    "explanation": "> 90 means strictly more than 90, so 90 itself doesn't make it, and 88 fails too. Only 95 and 91 pass the test."
+  },
+  {
+    "id": "py-comprehensions-009",
+    "type": "truefalse",
+    "topic": "comprehensions",
+    "level": 2,
+    "hook": "A comprehension with if deletes the fails from marks.",
+    "answer": "False",
+    "explanation": "It builds a new list holding only the passes. The original marks list is left exactly as it was, fails and all.",
+    "proof": "marks = [35, 80]\npassed = [m for m in marks if m >= 40]\nprint(35 not in marks)"
+  },
+  {
+    "id": "py-comprehensions-010",
+    "type": "predict",
+    "topic": "comprehensions",
+    "level": 2,
+    "note": "test first, then change",
+    "hook": "Change and filter at once. Which marks get the bonus?",
+    "code": "marks = [35, 38, 50]\nbonus = [m + 5 for m in marks\n         if m >= 40]\nprint(bonus)",
+    "options": [
+      "[55]",
+      "[40, 43, 55]",
+      "[50]"
+    ],
+    "answer": "[55]",
+    "explanation": "The if tests each original mark first: only 50 passes. Then the front adds 5 to the ones kept. 35 and 38 never get their bonus.",
+    "body": "Both at once: the `if` at the back picks which items to keep, and the front changes each kept item. Python tests first, then changes."
+  },
+  {
+    "id": "py-comprehensions-011",
+    "type": "order",
+    "topic": "comprehensions",
+    "level": 2,
+    "doodle": "cricket",
+    "hook": "Pick out the boundaries, then add them up.",
+    "code": "over = [1, 4, 0, 6, 2]\nbig = [r for r in over if r >= 4]\ntotal = sum(big)\nprint(total)",
+    "output": "10",
+    "explanation": "big needs over to read from, sum needs big, and print needs total. Each line uses what the line above made, so only one order works.",
+    "body": "In cricket, a **boundary** is a 4 or a 6: the ball reaches the rope. This over has one of each, so the boundaries add up to 10."
+  },
+  {
+    "id": "py-comprehensions-012",
+    "type": "syntax",
+    "topic": "comprehensions",
+    "level": 3,
+    "note": "if/else up front",
+    "hook": "Keep everyone, but give each mark a label.",
+    "code": "marks = [35, 80, 52]\nresults = [\n    \"pass\" if m >= 40 else \"fail\"\n    for m in marks\n]\nprint(results)",
+    "output": "['fail', 'pass', 'pass']",
+    "body": "An `if`/`else` at the **front** picks a value for every item: \"pass\" if the test is True, else \"fail\". Nothing is dropped, so 3 marks give 3 labels. An `if` at the back is different: it drops items, and never has an `else`."
+  },
+  {
+    "id": "py-comprehensions-013",
+    "type": "quiz",
+    "topic": "comprehensions",
+    "level": 3,
+    "hook": "Which one labels every mark pass or fail?",
+    "options": [
+      "[\"pass\" if m >= 40 else \"fail\" for m in marks]",
+      "[\"pass\" for m in marks if m >= 40 else \"fail\"]",
+      "[\"pass\" for m in marks if m >= 40]"
+    ],
+    "answer": "[\"pass\" if m >= 40 else \"fail\" for m in marks]",
+    "explanation": "An if/else that picks a value goes at the front. At the back, if can only filter, so an else there is a SyntaxError. The last one keeps only the passes."
+  },
+  {
+    "id": "py-comprehensions-014",
+    "type": "bug",
+    "topic": "comprehensions",
+    "level": 3,
+    "hook": "Should label all three marks. Python can't even read it.",
+    "code": "marks = [35, 80, 52]\nresults = [\n    \"pass\" if m >= 40\n    for m in marks\n]\nprint(results)",
+    "fix": "marks = [35, 80, 52]\nresults = [\n    \"pass\" if m >= 40 else \"fail\"\n    for m in marks\n]\nprint(results)",
+    "error": "SyntaxError",
+    "explanation": "An if at the front chooses between two values, so it needs an else. Without one, Python has nothing to put for 35 and refuses to run."
+  },
+  {
+    "id": "py-comprehensions-015",
+    "type": "predict",
+    "topic": "comprehensions",
+    "level": 2,
+    "hook": "No list at all, just range. What gets built?",
+    "code": "tens = [n * 10 for n in range(3)]\nprint(tens)",
+    "options": [
+      "[0, 10, 20]",
+      "[10, 20, 30]",
+      "[0, 10, 20, 30]",
+      "30"
+    ],
+    "answer": "[0, 10, 20]",
+    "explanation": "range(3) gives 0, 1 and 2: it starts at 0 and stops before 3. Each one times 10 makes [0, 10, 20].",
+    "body": "Anything a `for` can walk through works in a comprehension, and `range` is a handy one: `[n * n for n in range(1, 6)]` makes the squares from 1 to 25 without typing a list."
+  },
+  {
+    "id": "py-comprehensions-016",
+    "type": "syntax",
+    "topic": "comprehensions",
+    "level": 2,
+    "doodle": "samosa",
+    "hook": "Curly brackets build a whole dictionary in one go.",
+    "code": "menu = {\"chai\": 10, \"vada\": 15}\nnew_menu = {\n    dish: cost + 5\n    for dish, cost in menu.items()\n}\nprint(new_menu)",
+    "output": "{'chai': 15, 'vada': 20}",
+    "body": "A **dictionary comprehension** uses `{}` with a `key: value` pair at the front. `menu.items()` hands over each pair, and `dish, cost` unpacks it. So every dish keeps its name and gets a price 5 higher. The old menu stays as it was."
+  },
+  {
+    "id": "py-comprehensions-017",
+    "type": "predict",
+    "topic": "comprehensions",
+    "level": 2,
+    "hook": "Names in, a dictionary out. What does it hold?",
+    "code": "team = [\"Riya\", \"Arjun\"]\nsizes = {name: len(name)\n         for name in team}\nprint(sizes)",
+    "options": [
+      "{'Riya': 4, 'Arjun': 5}",
+      "{4: 'Riya', 5: 'Arjun'}",
+      "[4, 5]",
+      "{'Riya', 'Arjun'}"
+    ],
+    "answer": "{'Riya': 4, 'Arjun': 5}",
+    "explanation": "Before the colon is the key, after it the value. So each name becomes a key, and its length becomes that key's value."
+  },
+  {
+    "id": "py-comprehensions-018",
+    "type": "bug",
+    "topic": "comprehensions",
+    "level": 2,
+    "doodle": "chai",
+    "hook": "A price rise for every dish. It crashes with ValueError.",
+    "code": "menu = {\"chai\": 10, \"vada\": 15}\nnew_menu = {\n    dish: cost + 5\n    for dish, cost in menu\n}\nprint(new_menu)",
+    "fix": "menu = {\"chai\": 10, \"vada\": 15}\nnew_menu = {\n    dish: cost + 5\n    for dish, cost in menu.items()\n}\nprint(new_menu)",
+    "error": "ValueError",
+    "explanation": "Looping over a dictionary gives only its keys, like \"chai\". Python can't split one word into dish and cost. .items() hands over each key and value as a pair."
+  },
+  {
+    "id": "py-comprehensions-019",
+    "type": "predict",
+    "topic": "comprehensions",
+    "level": 2,
+    "note": "no colon, so a set",
+    "hook": "Riya signed up twice, once in small letters. Who's left?",
+    "code": "names = [\"Riya\", \"riya\", \"Arjun\"]\nunique = {name.lower()\n          for name in names}\nprint(sorted(unique))",
+    "options": [
+      "['arjun', 'riya']",
+      "['arjun', 'riya', 'riya']",
+      "['Riya', 'riya', 'Arjun']",
+      "['riya', 'arjun']"
+    ],
+    "answer": "['arjun', 'riya']",
+    "explanation": "lower() turns both Riyas into riya. Curly brackets with no colon make a set, which keeps each item once. sorted() then lists them A to Z.",
+    "body": "That's a **set comprehension**: `{}` with no colon. A set drops repeats, but it has no fixed order, so print it through `sorted()` to get the same list every time."
+  },
+  {
+    "id": "py-comprehensions-020",
+    "type": "syntax",
+    "topic": "comprehensions",
+    "level": 2,
+    "doodle": "cricket",
+    "hook": "Walk two lists side by side with zip().",
+    "code": "names = [\"Rohit\", \"Gill\", \"Virat\"]\nruns = [45, 50, 78]\nfor name, run in zip(names, runs):\n    print(name, run)",
+    "output": "Rohit 45\nGill 50\nVirat 78",
+    "body": "`zip()` pairs two lists up like the teeth of a zip: first with first, second with second. Each pair unpacks into `name, run`. In the scorecard project you matched them with `runs.index()`; zip keeps them together for you."
+  },
+  {
+    "id": "py-comprehensions-021",
+    "type": "predict",
+    "topic": "comprehensions",
+    "level": 2,
+    "note": "where did Virat go?",
+    "hook": "Three batters, but only two scores. What does zip do?",
+    "code": "names = [\"Rohit\", \"Gill\", \"Virat\"]\nruns = [45, 50]\nfor name, run in zip(names, runs):\n    print(name, run)",
+    "options": [
+      "Rohit 45\nGill 50",
+      "Rohit 45\nGill 50\nVirat 0",
+      "Rohit 45\nGill 50\nVirat None",
+      "Error"
+    ],
+    "answer": "Rohit 45\nGill 50",
+    "explanation": "zip stops as soon as the shorter list runs out. Virat has no partner, so he's quietly skipped. There's no error, which makes this easy to miss."
+  },
+  {
+    "id": "py-comprehensions-022",
+    "type": "syntax",
+    "topic": "comprehensions",
+    "level": 2,
+    "doodle": "idea",
+    "hook": "Does it have a digit? Ask any() in one line.",
+    "code": "word = \"tea42\"\nhits = [c.isdigit() for c in word]\nprint(hits)\nprint(any(hits))\nprint(all(hits))",
+    "output": "[False, False, False, True, True]\nTrue\nFalse",
+    "body": "`any()` is True if **at least one** item is True. `all()` is True only if **every** item is. The password checker's digit hunt, a loop with a flag, shrinks to `any([c.isdigit() for c in word])`."
+  },
+  {
+    "id": "py-comprehensions-023",
+    "type": "order",
+    "topic": "comprehensions",
+    "level": 2,
+    "hook": "Check a PIN: any digits first, then all digits.",
+    "code": "pin = \"12a4\"\nfound = [c.isdigit() for c in pin]\nprint(any(found))\nprint(all(found))",
+    "output": "True\nFalse",
+    "explanation": "found needs pin, and both prints need found. any() comes first, as asked: True, since 1 is a digit. all() is False, because a isn't."
+  },
+  {
+    "id": "py-comprehensions-024",
+    "type": "predict",
+    "topic": "comprehensions",
+    "level": 2,
+    "hook": "Two plates of everything. What's the bill?",
+    "code": "costs = [10, 15, 20]\nbill = sum([c * 2 for c in costs])\nprint(bill)",
+    "options": [
+      "90",
+      "45",
+      "[20, 30, 40]",
+      "Error"
+    ],
+    "answer": "90",
+    "explanation": "The comprehension doubles each cost into [20, 30, 40]. sum() then adds those up: 90. You get one number, not a list."
+  },
+  {
+    "id": "py-comprehensions-025",
+    "type": "quiz",
+    "topic": "comprehensions",
+    "level": 2,
+    "doodle": "question",
+    "hook": "When should you skip the comprehension and write a loop?",
+    "options": [
+      "When the loop prints, counts and builds all at once",
+      "When you double every price into a new list",
+      "When you keep only the marks of 40 and above",
+      "When you turn every name into capitals"
+    ],
+    "answer": "When the loop prints, counts and builds all at once",
+    "explanation": "A comprehension does one job: build one list. A loop with several jobs, or a line too tangled to read at a glance, is clearer as a plain for loop.",
+    "body": "Clever one-liners that nobody can read are a real trap, even for you next week. If you have to stop and untangle it, write the loop."
+  },
+  {
+    "id": "py-comprehensions-026",
+    "type": "predict",
+    "topic": "comprehensions",
+    "level": 3,
+    "hook": "A comprehension full of prints. What ends up in the list?",
+    "code": "team = [\"Riya\", \"Arjun\"]\nresult = [print(name)\n          for name in team]\nprint(result)",
+    "options": [
+      "Riya\nArjun\n[None, None]",
+      "Riya\nArjun\n['Riya', 'Arjun']",
+      "['Riya', 'Arjun']",
+      "Riya\nArjun"
+    ],
+    "answer": "Riya\nArjun\n[None, None]",
+    "explanation": "Each print shows a name, but print hands back None. So the list fills up with None. If you only want the printing, a plain for loop is the honest choice."
+  },
+  {
+    "id": "py-comprehensions-027",
+    "type": "truefalse",
+    "topic": "comprehensions",
+    "level": 2,
+    "hook": "Every list comprehension can be rewritten as a loop with append.",
+    "answer": "True",
+    "explanation": "A comprehension is a shortcut for exactly that pattern: an empty list, a for, an append. The list comes out the same; the loop is just longer.",
+    "proof": "marks = [35, 80]\nshort = [m * 2 for m in marks]\nlong = []\nfor m in marks:\n    long.append(m * 2)\nprint(short == long)"
+  },
+  {
+    "id": "py-comprehensions-028",
+    "type": "predict",
+    "topic": "comprehensions",
+    "level": 3,
+    "mood": "arcade",
+    "doodle": "game",
+    "hook": "Boss round: one over, a filter, a dictionary. What prints?",
+    "code": "over = [(\"Rohit\", 4), (\"Gill\", 0),\n        (\"Rohit\", 6), (\"Gill\", 1)]\nhits = {who: runs\n        for who, runs in over\n        if runs > 0}\nprint(hits)",
+    "options": [
+      "{'Rohit': 6, 'Gill': 1}",
+      "{'Rohit': 10, 'Gill': 1}",
+      "{'Rohit': 4, 'Gill': 1}",
+      "{'Rohit': 4, 'Rohit': 6, 'Gill': 1}"
+    ],
+    "answer": "{'Rohit': 6, 'Gill': 1}",
+    "explanation": "Gill's 0 fails the filter. A dictionary keeps one value per key, so Rohit's 6 replaces his 4; it doesn't add to it. Rohit stays first because he arrived first."
+  },
+  {
+    "id": "py-comprehensions-029",
+    "type": "syntax",
+    "topic": "comprehensions",
+    "level": 2,
+    "doodle": "rocket",
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: a snack menu with tax, plus the cheap list.",
+    "code": "menu = {\"chai\": 10, \"vada\": 16,\n        \"lassi\": 30, \"dosa\": 40}\ntaxed = {s: p * 1.05\n         for s, p in menu.items()}\nlow = [s for s, p in menu.items()\n       if p < 20]\nprint(taxed, low)",
+    "output": "{'chai': 10.5, 'vada': 16.8, 'lassi': 31.5, 'dosa': 42.0} ['chai', 'vada']",
+    "body": "Save this as `snacks.py` and run it. `p * 1.05` adds 5% tax to each price, and `low` keeps only the snacks under 20. Then make it yours: add your favourite snack, or keep the snacks under 30 instead."
   }
 ]
