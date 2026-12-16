@@ -1,5 +1,5 @@
 import type { TokenKind } from './engine/highlight';
-import type { CardType, Mood } from './engine/types';
+import type { CardType, LabelKey, Mood } from './engine/types';
 import palette from './palette.json';
 import type { SoundName } from './sound';
 
@@ -223,10 +223,13 @@ const ZINE: Skin = {
   statusBar: 'dark',
 };
 
-export function skinFor(mood: Mood | undefined, colorKey: string): Skin {
+export function skinFor(mood: Mood | undefined, colorKey: string, labels?: Partial<Record<LabelKey, string>>): Skin {
   if (mood === 'arcade') return ARCADE;
-  if (mood === 'zine') return ZINE;
-  return homeSkin(colorKey);
+  const skin = mood === 'zine' ? ZINE : homeSkin(colorKey);
+  if (!labels) return skin;
+  // A pack's own words for a label: in capitals at home, as written on the zine's paper.
+  const own = Object.fromEntries(Object.entries(labels).map(([k, v]) => [k, skin.name === 'home' ? v.toUpperCase() : v]));
+  return { ...skin, labels: { ...skin.labels, ...own } };
 }
 
 /** A stable pick from a list for one card, so a card always shows the same words. */

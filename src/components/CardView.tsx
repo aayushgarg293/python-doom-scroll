@@ -4,12 +4,15 @@ import { Image, LayoutAnimation, Pressable, ScrollView, StyleSheet, Text, useWin
 import { answerOf, bugLine } from '../engine/answer';
 import type { SeriesPlace } from '../engine/feed';
 import type { CardProgress } from '../engine/progress';
+import { tablesFor } from '../engine/table';
 import type { Card, CardType, Mood } from '../engine/types';
 import { playSound } from '../sound';
 import { fonts, skinFor, type Skin } from '../theme';
 import { AnswerOptions } from './AnswerOptions';
 import { BugCode } from './BugCode';
 import { OrderLines } from './OrderLines';
+import { usePackLook } from './PackContext';
+import { TablesBlock } from './ResultTable';
 import { CardHeader } from './CardHeader';
 import { CodeBlock, FilesBlock, OutputBlock } from './CodeBlock';
 import { Doodle } from './Doodle';
@@ -57,6 +60,8 @@ export interface CardViewProps {
   showSwipeHint: boolean;
   /** Saves the answer and returns the right-answers-in-a-row count. */
   onAnswer: (card: Card, option: string) => number;
+  /** Back to the pack picker (shown in the header when there's more than one pack). */
+  onPacks?: () => void;
 }
 
 /**
@@ -78,8 +83,9 @@ function revealSpace(card: Card, answered: boolean, expanded: boolean, width: nu
     if (answered) return 0;
     // The verdict, what the program prints, and (after a wrong order) the right order.
     const lineCount = (card.code ?? '').split('\n').length;
+    const outputLines = Math.max(1, (card.output ?? '').split('\n').length);
     const verdict = 18 + 40 + 8 + lines(card.explanation) * lineHeight + (card.body ? 36 : 0);
-    return verdict + 80 + 44 + lineCount * (compact ? 20 : 24) - 30;
+    return verdict + 80 + 44 + lineCount * (compact ? 20 : 24) + (outputLines - 1) * (compact ? 19 : 22) - 30;
   }
   const answerable = card.type === 'predict' || card.type === 'quiz' || card.type === 'truefalse';
   if (answerable) {
@@ -107,7 +113,11 @@ function hookSize(card: Card, skin: Skin, compact: boolean): number {
 
 function CardViewInner(props: CardViewProps) {
   const { card, language, progress, colorKey, mood, height, insetTop, insetBottom, active, onAnswer } = props;
-  const skin = useMemo(() => skinFor(mood, colorKey), [mood, colorKey]);
+  const { pack } = usePackLook();
+  const labels = pack.manifest.labels;
+  const skin = useMemo(() => skinFor(mood, colorKey, labels), [mood, colorKey, labels]);
+  // A dataset pack's tables that this card's code works on, shown above the code.
+  const tables = useMemo(() => tablesFor(card, pack), [card, pack]);
   const compact = height < COMPACT_BELOW;
   const [expanded, setExpanded] = useState(false);
   // Answers given while this card is on screen animate; ones restored from an earlier visit don't.
@@ -154,6 +164,16 @@ function CardViewInner(props: CardViewProps) {
     setExpanded(true);
   };
 
+  const tablesBlock = tables.length ? <TablesBlock tables={tables} skin={skin} compact={compact} /> : null;
+  const quirk = card.quirk ? (
+    <View style={[styles.quirk, { borderColor: skin.ink }]}>
+      <Text style={[styles.quirkText, { color: skin.ink, fontFamily: skin.textFont }]}>
+        <Text style={[styles.quirkLabel, { fontFamily: fonts.display }]}>HEADS-UP </Text>
+        {card.quirk}
+      </Text>
+    </View>
+  ) : null;
+
   const note = card.note ? (
     <View style={[styles.note, { backgroundColor: skin.note.bg }]}>
       <Text style={[styles.noteText, { color: skin.note.text }]}>{card.note}</Text>
@@ -172,6 +192,7 @@ function CardViewInner(props: CardViewProps) {
           streak={props.streak}
           soundOn={props.soundOn}
           onToggleSound={props.onToggleSound}
+          onPacks={props.onPacks}
         />
         <ScrollView
           ref={scrollRef}
@@ -236,19 +257,24 @@ function CardViewInner(props: CardViewProps) {
               </View>
             ) : null}
 
+            {tablesBlock && !card.code ? <View style={[styles.block, compact && styles.blockCompact]}>{tablesBlock}</View> : null}
+
             {card.type === 'order' ? (
               <View style={[styles.block, compact && styles.blockCompact]}>
                 {card.files ? <FilesBlock files={card.files} skin={skin} compact={compact} /> : null}
+                {tablesBlock}
                 <OrderLines card={card} skin={skin} language={language} chosen={chosen} onAnswer={answer} compact={compact} note={note} />
               </View>
             ) : card.type === 'bug' ? (
               <View style={[styles.block, compact && styles.blockCompact]}>
                 {card.files ? <FilesBlock files={card.files} skin={skin} compact={compact} /> : null}
+                {tablesBlock}
                 <BugCode card={card} skin={skin} language={language} chosen={chosen} onAnswer={answer} compact={compact} note={note} />
               </View>
             ) : card.code ? (
               <View style={[styles.block, compact && styles.blockCompact]}>
                 {card.files ? <FilesBlock files={card.files} skin={skin} compact={compact} /> : null}
+                {tablesBlock}
                 <CodeBlock code={card.code} skin={skin} language={language} stdin={card.stdin} added={card.added} compact={compact} />
                 {note}
                 {card.type === 'syntax' ? (
@@ -262,6 +288,8 @@ function CardViewInner(props: CardViewProps) {
                 ) : null}
               </View>
             ) : null}
+
+            {quirk}
 
             {card.type === 'truefalse' ? (
               <View style={[styles.block, compact && styles.blockCompact]}>
@@ -433,4 +461,7 @@ const styles = StyleSheet.create({
   expandTextPixel: { fontSize: 12 },
   pressed: { opacity: 0.85, transform: [{ scale: 0.97 }] },
   swipeHint: { fontFamily: fonts.hand, textAlign: 'center', fontSize: 16, paddingTop: 6 },
+  quirk: { marginTop: 14, borderWidth: 2, borderStyle: 'dashed', borderRadius: 10, paddingHorizontal: 12, paddingVertical: 8 },
+  quirkLabel: { fontSize: 12, letterSpacing: 1 },
+  quirkText: { fontSize: 15, lineHeight: 21 },
 });

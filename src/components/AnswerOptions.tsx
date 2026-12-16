@@ -1,8 +1,11 @@
 import { useState } from 'react';
 import { Animated, Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { parseTable, type Table } from '../engine/table';
 import type { Card } from '../engine/types';
 import { fonts, type Skin } from '../theme';
+import { usePackLook } from './PackContext';
+import { ResultTable } from './ResultTable';
 
 interface Props {
   card: Card;
@@ -15,12 +18,27 @@ interface Props {
 const TILT = ['-1.5deg', '1.2deg', '1deg', '-1.2deg'];
 /** Options this short sit two to a row; longer ones get a row each. */
 const GRID_MAX_CHARS = 10;
+/** Result-table options this narrow and short sit two to a row. */
+const GRID_MAX_TABLE_CHARS = 14;
+const GRID_MAX_TABLE_LINES = 4;
 
 /** Tap-to-answer stickers for predict and quiz cards. */
 export function AnswerOptions({ card, skin, chosen, onAnswer, compact }: Props) {
+  const { words } = usePackLook();
   const options = card.options ?? [];
   const answered = chosen !== undefined;
-  const grid = options.every((o) => o.length <= GRID_MAX_CHARS);
+  // Predict options are what the code gives back: in a table pack, small result tables.
+  const tables = new Map<string, Table>();
+  if (words.table && card.type === 'predict') {
+    for (const o of options) {
+      const t = o === 'Error' ? undefined : parseTable(o);
+      if (t) tables.set(o, t);
+    }
+  }
+  const grid =
+    tables.size > 0
+      ? options.every((o) => o.split('\n').length <= GRID_MAX_TABLE_LINES && o.split('\n').every((l) => l.length <= GRID_MAX_TABLE_CHARS))
+      : options.every((o) => o.length <= GRID_MAX_CHARS);
   // Predict options are program output, so they're shown in the code font.
   const mono = card.type === 'predict';
   const [bump] = useState(() => new Animated.Value(0));
@@ -64,17 +82,23 @@ export function AnswerOptions({ card, skin, chosen, onAnswer, compact }: Props) 
               accessibilityState={{ disabled: answered, selected: isChosen }}
               style={({ pressed }) => [styles.sticker, compact && styles.stickerCompact, look, pressed && styles.pressed]}
             >
-              <Text
-                style={[
-                  mono ? styles.mono : styles.text,
-                  { color: textColor, fontFamily: mono ? fonts.monoBold : skin.textFont },
-                  grid && styles.centerText,
-                  state === 'wrong' && styles.struck,
-                  compact && (mono ? styles.monoCompact : styles.textCompact),
-                ]}
-              >
-                {option}
-              </Text>
+              {tables.has(option) ? (
+                <View style={[grid && styles.centerTable, state === 'wrong' && styles.crossed]}>
+                  <ResultTable table={tables.get(option)!} color={textColor} muted={textColor} compact={compact} small />
+                </View>
+              ) : (
+                <Text
+                  style={[
+                    mono ? styles.mono : styles.text,
+                    { color: textColor, fontFamily: mono ? fonts.monoBold : skin.textFont },
+                    grid && styles.centerText,
+                    state === 'wrong' && styles.struck,
+                    compact && (mono ? styles.monoCompact : styles.textCompact),
+                  ]}
+                >
+                  {option}
+                </Text>
+              )}
             </Pressable>
           </Animated.View>
         );
@@ -104,4 +128,6 @@ const styles = StyleSheet.create({
   textCompact: { fontSize: 15, lineHeight: 20 },
   centerText: { textAlign: 'center' },
   struck: { textDecorationLine: 'line-through' },
+  centerTable: { alignSelf: 'center' },
+  crossed: { opacity: 0.7 },
 });

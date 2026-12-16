@@ -1,8 +1,11 @@
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { tokenizeLine } from '../engine/highlight';
+import { parseTable } from '../engine/table';
 import { typedLines } from '../engine/typed';
 import { fonts, ink, type Skin } from '../theme';
+import { usePackLook } from './PackContext';
+import { ResultTable } from './ResultTable';
 
 interface Props {
   code: string;
@@ -118,13 +121,16 @@ interface OutputProps {
   error?: string;
   skin: Skin;
   compact?: boolean;
-  /** Defaults to OUTPUT. */
+  /** Defaults to the pack's word for it: OUTPUT, or RESULT for result tables. */
   label?: string;
 }
 
-/** What a card's code prints (or how it crashes), as a sticker under the code. */
-export function OutputBlock({ output, error, skin, compact, label = 'OUTPUT' }: OutputProps) {
+/** What a card's code prints or returns (or how it fails), as a sticker under the code. */
+export function OutputBlock({ output, error, skin, compact, label }: OutputProps) {
+  const { words } = usePackLook();
   const arcade = skin.name === 'arcade';
+  const textColor = arcade ? '#C9FFE0' : ink;
+  const table = words.table && output ? parseTable(output) : undefined;
   return (
     <View
       style={[
@@ -135,12 +141,20 @@ export function OutputBlock({ output, error, skin, compact, label = 'OUTPUT' }: 
         compact && styles.outputCompact,
       ]}
     >
-      <Text style={[styles.outputLabel, { color: arcade ? '#39FF88' : 'rgba(28,20,16,0.6)' }]}>{label}</Text>
-      {output ? <Text style={[styles.outputText, { color: arcade ? '#C9FFE0' : ink }]}>{output}</Text> : null}
-      {output === '' && !error ? (
-        <Text style={[styles.outputText, styles.nothing, { color: arcade ? '#C9FFE0' : ink }]}>prints nothing</Text>
+      <Text style={[styles.outputLabel, { color: arcade ? '#39FF88' : 'rgba(28,20,16,0.6)' }]}>{label ?? words.output}</Text>
+      {table ? (
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} nestedScrollEnabled>
+          <ResultTable table={table} color={textColor} muted={arcade ? '#6E8A99' : 'rgba(28,20,16,0.45)'} compact={compact} />
+        </ScrollView>
+      ) : output ? (
+        <Text style={[styles.outputText, { color: textColor }]}>{output}</Text>
       ) : null}
-      {error ? <Text style={[styles.outputText, { color: arcade ? '#FF3EA5' : '#B0281F' }]}>crashes: {error}</Text> : null}
+      {output === '' && !error ? <Text style={[styles.outputText, styles.nothing, { color: textColor }]}>{words.nothing}</Text> : null}
+      {error ? (
+        <Text style={[styles.outputText, { color: arcade ? '#FF3EA5' : '#B0281F' }]}>
+          {words.errorShort}: {error}
+        </Text>
+      ) : null}
     </View>
   );
 }

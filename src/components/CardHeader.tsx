@@ -1,7 +1,7 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { fonts, type Skin } from '../theme';
-import { FlameIcon, SoundIcon } from './Icons';
+import { FlameIcon, PacksIcon, SoundIcon } from './Icons';
 
 interface Props {
   skin: Skin;
@@ -11,10 +11,12 @@ interface Props {
   streak: number;
   soundOn: boolean;
   onToggleSound: () => void;
+  /** Back to the pack picker; no button when there's only one pack. */
+  onPacks?: () => void;
 }
 
 /** Progress, topic, streak and the sound switch, drawn in each card's own colours. */
-export function CardHeader({ skin, topicTitle, position, total, streak, soundOn, onToggleSound }: Props) {
+export function CardHeader({ skin, topicTitle, position, total, streak, soundOn, onToggleSound, onPacks }: Props) {
   const pixel = skin.name === 'arcade';
   return (
     <View>
@@ -28,6 +30,11 @@ export function CardHeader({ skin, topicTitle, position, total, streak, soundOn,
         />
       </View>
       <View style={styles.row}>
+        {onPacks ? (
+          <Pressable onPress={onPacks} hitSlop={10} style={styles.packs} accessibilityRole="button" accessibilityLabel="All packs">
+            <PacksIcon color={pixel ? '#34E6FF' : skin.ink} size={18} />
+          </Pressable>
+        ) : null}
         <Text
           numberOfLines={1}
           style={[styles.topic, { color: pixel ? '#34E6FF' : skin.ink }, pixel && styles.pixel]}
@@ -70,4 +77,5 @@ const styles = StyleSheet.create({
   streak: { flexDirection: 'row', alignItems: 'center', gap: 5, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 4 },
   streakText: { fontFamily: fonts.display, fontSize: 14 },
   sound: { width: 36, height: 36, alignItems: 'center', justifyContent: 'center' },
+  packs: { width: 30, height: 36, alignItems: 'flex-start', justifyContent: 'center', marginRight: -2 },
 });

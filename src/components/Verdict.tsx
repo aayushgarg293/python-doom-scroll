@@ -3,6 +3,7 @@ import { Animated, Easing, LayoutAnimation, Pressable, StyleSheet, Text, View } 
 
 import { fonts, pickFor, type Skin } from '../theme';
 import { Doodle } from './Doodle';
+import { usePackLook } from './PackContext';
 import { RichText } from './RichText';
 
 interface Props {
@@ -24,6 +25,7 @@ interface Props {
 
 /** The stamp, the one-line why, and "tell me more" after an answer. */
 export function Verdict({ cardId, skin, correct, answer, explanation, error, body, combo, fresh, compact, onOpen }: Props) {
+  const { words: packWords } = usePackLook();
   const [open, setOpen] = useState(false);
   const [stamp] = useState(() => new Animated.Value(fresh ? 0 : 1));
   useEffect(() => {
@@ -33,7 +35,7 @@ export function Verdict({ cardId, skin, correct, answer, explanation, error, bod
 
   const swatch = correct ? skin.stampRight : skin.stampWrong;
   let words = pickFor(cardId, correct ? skin.verdicts.right : skin.verdicts.wrong);
-  if (!correct && answer && answer.length <= 12 && skin.name !== 'arcade') words = `${words}, it's ${answer}`;
+  if (!correct && answer && answer.length <= 12 && !answer.includes('\n') && skin.name !== 'arcade') words = `${words}, it's ${answer}`;
   const pixel = skin.name === 'arcade';
 
   return (
@@ -65,7 +67,7 @@ export function Verdict({ cardId, skin, correct, answer, explanation, error, bod
           </Text>
         ) : null}
       </View>
-      {error ? <Text style={[styles.error, { color: skin.ink, fontFamily: skin.textFont }]}>Python stops with a {error}.</Text> : null}
+      {error ? <Text style={[styles.error, { color: skin.ink, fontFamily: skin.textFont }]}>{packWords.errorSentence(error)}</Text> : null}
       {explanation ? (
         <Text style={[styles.explanation, { color: skin.ink, fontFamily: skin.textFont }, compact && styles.explanationCompact]}>
           {explanation}

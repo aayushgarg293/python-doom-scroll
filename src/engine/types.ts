@@ -58,6 +58,15 @@ export interface Card {
   image?: string;
   /** Which doodle to draw on the card (a name from src/doodles/doodles.json). */
   doodle?: string;
+  /** Packs with a dataset: hidden code that runs before `code` (it changes the data, so the card lists its `tables`). */
+  setup?: string;
+  /**
+   * Packs with a dataset: the tables to show above the code (name → rows in the
+   * result text form), when the pack's own tables wouldn't be right. Empty shows none.
+   */
+  tables?: Record<string, string>;
+  /** A heads-up shown on the card where tools differ (e.g. "MySQL ignores case here"). */
+  quirk?: string;
 }
 
 export interface Topic {
@@ -76,11 +85,30 @@ export interface Series {
   title: string;
 }
 
+/** Words a pack can rename on its cards: a card type's label, or the try-it label. */
+export type LabelKey = CardType | 'try-it';
+
 export interface PackManifest {
   id: string;
   name: string;
-  /** How cards' code is run when checking the pack, e.g. "python". */
+  /** One line under the pack's name on the pack picker. */
+  tagline?: string;
+  /** The pack's poster colours on the picker (names from src/palette.json). Defaults to its first topic's. */
+  colors?: string[];
+  /** The language the pack's code is written in, which also says how the checker runs it, e.g. "python" or "sql". */
   runner?: string;
+  /**
+   * What running a card's code gives: "text" (printed output, the default) or
+   * "table" (a result table, written as a header line and then one line per
+   * row, cells joined by " | ").
+   */
+  outputFormat?: 'text' | 'table';
+  /** The sentence under a wrong answer when the code fails; {name} is the pack's name. Default "{name} stops with a {error}." */
+  errorLine?: string;
+  /** Card labels this pack words differently, e.g. { "predict": "What does this return?" }. */
+  labels?: Partial<Record<LabelKey, string>>;
+  /** The .sql files that build the tables every card's code runs on (SQL packs). */
+  dataset?: string[];
   idPrefix?: string;
   /** The learning path, in order. */
   topics: Topic[];
@@ -98,4 +126,6 @@ export interface Pack {
   cards: Card[];
   /** Illustrations by name, as bundled image sources (`import x from './art/x.png'`). */
   images?: Record<string, unknown>;
+  /** The pack's dataset, if it has one: table name → its rows in the result text form. */
+  tables?: Record<string, string>;
 }

@@ -1,4 +1,5 @@
 import { tokenizePython } from './python';
+import { tokenizeSql } from './sql';
 
 export type TokenKind = 'keyword' | 'builtin' | 'string' | 'number' | 'comment' | 'plain';
 
@@ -12,6 +13,7 @@ type Tokenizer = (line: string) => Token[];
 /** Code colouring per pack runner. Packs without one get plain text. */
 const TOKENIZERS: Record<string, Tokenizer> = {
   python: tokenizePython,
+  sql: tokenizeSql,
 };
 
 export function tokenizeLine(line: string, language: string | undefined): Token[] {

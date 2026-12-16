@@ -6,6 +6,7 @@ import { tokenizeLine } from '../engine/highlight';
 import type { Card } from '../engine/types';
 import { fonts, ink, type Skin } from '../theme';
 import { OutputBlock } from './CodeBlock';
+import { usePackLook } from './PackContext';
 
 interface Props {
   card: Card;
@@ -29,6 +30,7 @@ const WRONG_ROW = 'rgba(255,90,79,0.30)';
  * keep their places throughout (a used tile only fades), so nothing jumps.
  */
 export function OrderLines({ card, skin, language, chosen, onAnswer, compact, note }: Props) {
+  const { words } = usePackLook();
   const c = skin.code;
   const pixel = skin.name === 'arcade';
   const right = (card.code ?? '').split('\n');
@@ -136,7 +138,7 @@ export function OrderLines({ card, skin, language, chosen, onAnswer, compact, no
               ))}
             </View>
           ) : null}
-          <OutputBlock label="IT PRINTS" output={card.output} error={card.error} skin={skin} compact={compact} />
+          <OutputBlock label={words.orderOutput} output={card.output} error={card.error} skin={skin} compact={compact} />
         </View>
       ) : null}
     </View>

@@ -1,7 +1,7 @@
 import * as Haptics from 'expo-haptics';
 import { StatusBar } from 'expo-status-bar';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Platform, StyleSheet, View } from 'react-native';
+import { BackHandler, Platform, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { answerOf } from '../engine/answer';
@@ -9,17 +9,24 @@ import { assignColors, buildFeed, cardMood, seriesPlaces, topicTitles } from '..
 import { stats as countStats } from '../engine/progress';
 import type { Card, Pack } from '../engine/types';
 import { useProgress } from '../engine/useProgress';
+import { packWords } from '../engine/words';
 import { useSoundSetting } from '../sound';
 import { colors, FALLBACK_COLORS, skinFor } from '../theme';
 import { CardView } from './CardView';
 import { EndCard } from './EndCard';
+import { PackProvider } from './PackContext';
 import { Pager, type PagerHandle } from './Pager';
 
 const native = Platform.OS !== 'web';
 
-/** The full-screen, swipe-up feed for one pack. */
-export function FeedScreen({ pack }: { pack: Pack }) {
+/**
+ * The full-screen, swipe-up feed for one pack. Its progress and resume point
+ * are the pack's own. `onExit` goes back to the pack picker (also on Android's
+ * back gesture); without it there's no way out, as with a single pack.
+ */
+export function FeedScreen({ pack, onExit }: { pack: Pack; onExit?: () => void }) {
   const insets = useSafeAreaInsets();
+  const look = useMemo(() => ({ pack, words: packWords(pack.manifest) }), [pack]);
   const feed = useMemo(() => buildFeed(pack), [pack]);
   const titles = useMemo(() => topicTitles(pack), [pack]);
   const series = useMemo(() => seriesPlaces(pack), [pack]);
@@ -73,6 +80,15 @@ export function FeedScreen({ pack }: { pack: Pack }) {
     [answer],
   );
 
+  useEffect(() => {
+    if (!onExit) return undefined;
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+      onExit();
+      return true;
+    });
+    return () => sub.remove();
+  }, [onExit]);
+
   const counts = useMemo(() => countStats(progress), [progress]);
   const streak = progress.streak?.days ?? 0;
   const currentCard = feed[current];
@@ -94,6 +110,8 @@ export function FeedScreen({ pack }: { pack: Pack }) {
           streak={streak}
           bestCombo={bestCombo}
           active={i === current}
+          packName={pack.manifest.name}
+          onPacks={onExit}
           onBackToTop={() => pagerRef.current?.goTo(0)}
           onReset={() => {
             reset();
@@ -117,6 +135,7 @@ export function FeedScreen({ pack }: { pack: Pack }) {
         streak={streak}
         soundOn={soundOn}
         onToggleSound={toggleSound}
+        onPacks={onExit}
         active={i === current}
         height={height}
         insetTop={insets.top}
@@ -128,20 +147,22 @@ export function FeedScreen({ pack }: { pack: Pack }) {
   };
 
   return (
-    <View style={styles.root} onLayout={(e) => setHeight(Math.round(e.nativeEvent.layout.height))}>
-      <StatusBar style={statusBar} animated />
-      {height > 0 && startIndex !== null ? (
-        <Pager
-          ref={pagerRef}
-          count={feed.length + 1}
-          height={height}
-          initialPage={startIndex}
-          current={current}
-          renderPage={renderPage}
-          onPageSelected={onPageSelected}
-        />
-      ) : null}
-    </View>
+    <PackProvider value={look}>
+      <View style={styles.root} onLayout={(e) => setHeight(Math.round(e.nativeEvent.layout.height))}>
+        <StatusBar style={statusBar} animated />
+        {height > 0 && startIndex !== null ? (
+          <Pager
+            ref={pagerRef}
+            count={feed.length + 1}
+            height={height}
+            initialPage={startIndex}
+            current={current}
+            renderPage={renderPage}
+            onPageSelected={onPageSelected}
+          />
+        ) : null}
+      </View>
+    </PackProvider>
   );
 }
 

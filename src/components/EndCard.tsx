@@ -15,12 +15,16 @@ interface Props {
   streak: number;
   bestCombo: number;
   active: boolean;
+  /** The pack's name, for the closing line. */
+  packName: string;
   onBackToTop: () => void;
   onReset: () => void;
+  /** Back to the pack picker, when there's more than one pack. */
+  onPacks?: () => void;
 }
 
 /** The last page of the feed, until there are more cards. */
-export function EndCard({ height, insetTop, insetBottom, total, stats, streak, bestCombo, active, onBackToTop, onReset }: Props) {
+export function EndCard({ height, insetTop, insetBottom, total, stats, streak, bestCombo, active, packName, onBackToTop, onReset, onPacks }: Props) {
   const [confirming, setConfirming] = useState(false);
   const chips = [
     { label: 'cards seen', value: `${stats.seen}/${total}`, color: paletteHex('haldi') },
@@ -45,11 +49,16 @@ export function EndCard({ height, insetTop, insetBottom, total, stats, streak, b
           </View>
         ))}
       </View>
-      <Text style={styles.text}>More topics are on the way. Until then, open a real Python file and try what you learned.</Text>
+      <Text style={styles.text}>More {packName} topics are on the way. Until then, try what you learned for real.</Text>
 
       <Pressable style={({ pressed }) => [styles.primary, pressed && styles.pressed]} onPress={onBackToTop} accessibilityRole="button">
         <Text style={styles.primaryText}>Back to the first card ↑</Text>
       </Pressable>
+      {onPacks ? (
+        <Pressable style={({ pressed }) => [styles.other, pressed && styles.pressed]} onPress={onPacks} accessibilityRole="button">
+          <Text style={styles.otherText}>Pick another pack</Text>
+        </Pressable>
+      ) : null}
       <Pressable
         style={styles.secondary}
         onPress={() => {
@@ -79,6 +88,8 @@ const styles = StyleSheet.create({
   primary: { marginTop: 24, backgroundColor: paletteHex('haldi'), borderRadius: 999, minHeight: 54, alignItems: 'center', justifyContent: 'center' },
   pressed: { opacity: 0.85, transform: [{ scale: 0.98 }] },
   primaryText: { color: ink, fontFamily: fonts.display, fontSize: 18 },
+  other: { marginTop: 12, borderWidth: 2.5, borderColor: cream, borderRadius: 999, minHeight: 50, alignItems: 'center', justifyContent: 'center' },
+  otherText: { color: cream, fontFamily: fonts.display, fontSize: 17 },
   secondary: { marginTop: 12, paddingVertical: 12, alignItems: 'center' },
   secondaryText: { color: 'rgba(246,235,214,0.7)', fontFamily: fonts.text, fontSize: 15 },
 });

@@ -6,7 +6,8 @@ import { dayKey, emptyProgress, markSeen, parseProgress, recordAnswer, touchStre
 import type { Card } from './types';
 
 const SAVE_DELAY_MS = 400;
-const storageKey = (packId: string) => `progress/v1/${packId}`;
+/** Where a pack's progress lives on the phone: each pack keeps its own answers and resume point. */
+export const storageKey = (packId: string) => `progress/v1/${packId}`;
 
 /** Loads a pack's progress from the phone and saves changes shortly after they happen. */
 export function useProgress(packId: string) {
