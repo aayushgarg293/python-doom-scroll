@@ -7,7 +7,7 @@ Stage 2 gives them the tools that make programs **shorter** (comprehensions,
 functions as values), **organised** (classes) and **smarter** (recursion,
 algorithms). The writers work from this file, so change it here first.
 
-**Status:** wave 5 done (topics 18–19: 64 cards, 3 put-in-order cards in each, plus 12 facts and the stage cover), 641 cards in the pack. Next: wave 6, classes.
+**Status:** waves 5–6 done (topics 18–21: 127 cards with 12 put-in-order cards, plus 24 facts and the stage cover), 716 cards in the pack. Next: wave 7, recursion and algorithms.
 
 ## What stays the same
 
@@ -38,6 +38,8 @@ algorithms). The writers work from this file, so change it here first.
   0x7f…>`), which changes from run to run. The checker rejects any output
   containing a memory address (built in wave 5), and cards teach `__str__`
   instead.
+- **Try-it cards may run to 12 lines** (wave 6), like a series finale: a
+  class with two methods doesn't fit in 7.
 - **Your own modules** (wave 8). The checker will let a card's `files`
   include a `.py` file that the card's code can `import`. Then "make your own
   module" is shown for real.
@@ -206,9 +208,11 @@ About 43 more, in the same three sets. Only well-documented ones. Some fit
 this stage's ideas:
 - Used in wave 5: al-Khwarizmi and "algorithm", Simula, GNU's recursive name,
   Hoare's quicksort.
-- Still to use: Alan Kay naming "object-oriented" (wave 6); in 2006, a bug
-  was found in the binary search Java had shipped for years, in a line that
-  worked out the middle (wave 7, with binary search).
+- Used in wave 6: Alan Kay naming "object-oriented", Smalltalk at Xerox PARC,
+  C with Classes, Java's first name (Oak), Barbara Liskov.
+- Still to use: in 2006, a bug was found in the binary search Java had
+  shipped for years, in a line that worked out the middle (wave 7, with
+  binary search).
 
 ## Decided
 

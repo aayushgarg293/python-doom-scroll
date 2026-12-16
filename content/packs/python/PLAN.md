@@ -5,7 +5,7 @@ never coded and has just finished topics 1–7 (print, variables, numbers,
 strings, input, comparisons, if/else). Each idea builds only on what came
 before it. The writers work from this file, so change it here first.
 
-**Status:** the beginner path (topics 1–17) is done: waves 1–4 shipped, 564 cards including facts. Stage 2, thinking like a programmer, is under way (see [STAGE2.md](STAGE2.md)): wave 5 (topics 18–19) brings the pack to 641 cards. Next: wave 6, classes.
+**Status:** the beginner path (topics 1–17) is done: waves 1–4 shipped, 564 cards including facts. Stage 2, thinking like a programmer, is under way (see [STAGE2.md](STAGE2.md)): waves 5–6 (topics 18–21) bring the pack to 716 cards. Next: wave 7, recursion and algorithms.
 
 ## How each topic is built
 
