@@ -28,6 +28,9 @@ same few colours, the same hand.
 
 ## Stage 2: "Thinking like a programmer" (`stage2-cover.png`)
 
+Done: made with Codex from the prompt below, then saved at 1024 × 1024
+with a 64-colour palette (about 110 KB).
+
 Prompt for Codex:
 
 > A square illustration for a mobile learning app, in a hand-drawn doodle
