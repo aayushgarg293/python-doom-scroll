@@ -1,1 +1,454 @@
-[]
+[
+  {
+    "id": "py-classes-001",
+    "type": "syntax",
+    "topic": "classes",
+    "level": 2,
+    "doodle": "question",
+    "hook": "A dictionary per student works. Until students need to do things.",
+    "code": "riya = {\"name\": \"Riya\"}\narjun = {\"name\": \"Arjun\"}\ndef greet(student):\n    print(\"Hi,\", student[\"name\"])\ngreet(riya)\ngreet(arjun)",
+    "output": "Hi, Riya\nHi, Arjun",
+    "body": "This works for now. But the data (dictionaries) and the actions (functions like `greet`) live apart, and nothing ties them together. Add marks, fees and ten more actions for 500 students, and it gets messy. A **class** bundles data and actions into one neat package. That's this topic."
+  },
+  {
+    "id": "py-classes-002",
+    "type": "syntax",
+    "topic": "classes",
+    "level": 2,
+    "note": "str and list are classes!",
+    "hook": "Surprise: you've been using objects since your very first string.",
+    "code": "snack = \"chai\"\nprint(snack.upper())\nprint(type(snack))\nteam = [\"Gill\", \"Pant\"]\nprint(type(team))",
+    "output": "CHAI\n<class 'str'>\n<class 'list'>",
+    "body": "In Python every value is an **object**: a thing that holds data and comes with its own actions. `upper()` is one of text's actions. An action like that is a **method**: a function that belongs to a value, called with a dot. `type()` names a value's **class**, its kind: `str` for text, `list` for lists."
+  },
+  {
+    "id": "py-classes-003",
+    "type": "quiz",
+    "topic": "classes",
+    "level": 2,
+    "hook": "In \"chai\".upper(), what kind of thing is upper?",
+    "options": [
+      "A method: a function that belongs to the text",
+      "A variable holding the text",
+      "A class",
+      "A brand-new kind of value"
+    ],
+    "answer": "A method: a function that belongs to the text",
+    "explanation": "Every piece of text carries actions like upper. A function attached to a value like that is a method, and you call it with a dot after the value."
+  },
+  {
+    "id": "py-classes-004",
+    "type": "syntax",
+    "topic": "classes",
+    "level": 2,
+    "note": "blueprint in, object out",
+    "hook": "Make your own kind of thing with one word: class.",
+    "code": "class Student:\n    pass\nriya = Student()\narjun = Student()\nprint(type(riya))",
+    "output": "<class '__main__.Student'>",
+    "body": "`class Student:` makes a **blueprint**: a new kind of thing. `pass` just means *nothing inside yet*. Calling `Student()` builds one **object** from that blueprint, so riya and arjun are two separate Students. `__main__` means *made in this file*. Class names start with a capital letter, by habit."
+  },
+  {
+    "id": "py-classes-005",
+    "type": "truefalse",
+    "topic": "classes",
+    "level": 2,
+    "hook": "riya = Student and riya = Student() do the same thing.",
+    "answer": "False",
+    "explanation": "The brackets build a new object. Without them, riya is just another name for the blueprint itself, and no Student gets made.",
+    "proof": "class Student:\n    pass\nprint(Student == Student())"
+  },
+  {
+    "id": "py-classes-006",
+    "type": "syntax",
+    "topic": "classes",
+    "level": 2,
+    "hook": "Objects can carry their own data, reached with a dot.",
+    "code": "class Student:\n    pass\nriya = Student()\nriya.name = \"Riya\"\nriya.marks = 82\nprint(riya.name, riya.marks)",
+    "output": "Riya 82",
+    "body": "A value stored on an object is called an **attribute**. `riya.marks = 82` creates one, and `riya.marks` reads it back. It's like a dictionary key, written with a dot instead of square brackets. Setting each one by hand gets old fast, though. A better way is coming."
+  },
+  {
+    "id": "py-classes-007",
+    "type": "predict",
+    "topic": "classes",
+    "level": 2,
+    "hook": "Only Riya got marks. What happens when you ask Arjun?",
+    "code": "class Student:\n    pass\nriya = Student()\narjun = Student()\nriya.marks = 82\nprint(arjun.marks)",
+    "options": [
+      "82",
+      "0",
+      "None",
+      "Error"
+    ],
+    "answer": "Error",
+    "error": "AttributeError",
+    "explanation": "Attributes belong to one object. arjun never got marks, so Python stops with an AttributeError: this object has no attribute called marks."
+  },
+  {
+    "id": "py-classes-008",
+    "type": "predict",
+    "topic": "classes",
+    "level": 2,
+    "hook": "Arjun copies Riya's marks plus 5. Then Riya's marks change.",
+    "code": "class Student:\n    pass\nriya, arjun = Student(), Student()\nriya.marks = 82\narjun.marks = riya.marks + 5\nriya.marks = 90\nprint(arjun.marks)",
+    "options": [
+      "87",
+      "95",
+      "90",
+      "82"
+    ],
+    "answer": "87",
+    "explanation": "arjun.marks was worked out once: 82 + 5 is 87. Each object keeps its own attributes, so changing riya.marks afterwards doesn't touch Arjun's."
+  },
+  {
+    "id": "py-classes-009",
+    "type": "truefalse",
+    "topic": "classes",
+    "level": 2,
+    "hook": "print(riya) shows the student's name and marks.",
+    "answer": "False",
+    "explanation": "Python can't guess which data you want, so it prints the object's kind and its spot in memory, like <__main__.Student object at 0x7f…>. A later card shows how to choose.",
+    "proof": "class Student:\n    pass\nriya = Student()\nriya.name = \"Riya\"\nprint(\"Riya\" in str(riya))"
+  },
+  {
+    "id": "py-classes-010",
+    "type": "syntax",
+    "topic": "classes",
+    "level": 2,
+    "note": "two underscores each side",
+    "hook": "__init__ sets up every new object the moment it's made.",
+    "code": "class Student:\n    def __init__(self, name):\n        self.name = name\nriya = Student(\"Riya\")\narjun = Student(\"Arjun\")\nprint(riya.name, arjun.name)",
+    "output": "Riya Arjun",
+    "body": "`__init__` (say *dunder init*, for **d**ouble **under**scores) is a special method that runs by itself whenever an object is made. `Student(\"Riya\")` makes a fresh object, then runs `__init__` with name set to \"Riya\". **self** is that new object, so `self.name = name` stores the name on it."
+  },
+  {
+    "id": "py-classes-011",
+    "type": "predict",
+    "topic": "classes",
+    "level": 2,
+    "hook": "A print inside __init__. How many times does it run?",
+    "code": "class Student:\n    def __init__(self, name):\n        print(\"Welcome,\", name)\n        self.name = name\nriya = Student(\"Riya\")\narjun = Student(\"Arjun\")\nprint(arjun.name)",
+    "options": [
+      "Welcome, Riya\nWelcome, Arjun\nArjun",
+      "Welcome, Arjun\nArjun",
+      "Welcome, Riya\nArjun",
+      "Arjun"
+    ],
+    "answer": "Welcome, Riya\nWelcome, Arjun\nArjun",
+    "explanation": "__init__ runs once for every object made. Two Students means two welcomes, one per name, and only then does the last line print Arjun."
+  },
+  {
+    "id": "py-classes-012",
+    "type": "quiz",
+    "topic": "classes",
+    "level": 2,
+    "hook": "Inside __init__, what does self stand for?",
+    "options": [
+      "The new object being set up",
+      "The class Student itself",
+      "The first value you passed in",
+      "Every Student made so far"
+    ],
+    "answer": "The new object being set up",
+    "explanation": "self is the one object being built right now. When riya is made, self.name = name puts the name on riya, and on nobody else."
+  },
+  {
+    "id": "py-classes-013",
+    "type": "predict",
+    "topic": "classes",
+    "level": 3,
+    "doodle": "train",
+    "hook": "The fare is set at booking. Then the seats change.",
+    "code": "class Ticket:\n    def __init__(self, seats):\n        self.seats = seats\n        self.fare = seats * 50\ntrip = Ticket(2)\ntrip.seats = 4\nprint(trip.fare)",
+    "options": [
+      "100",
+      "200",
+      "50",
+      "Error"
+    ],
+    "answer": "100",
+    "explanation": "__init__ ran once, when trip was made, and set fare to 2 times 50, which is 100. Changing seats later doesn't redo that sum, so fare stays 100."
+  },
+  {
+    "id": "py-classes-014",
+    "type": "bug",
+    "topic": "classes",
+    "level": 2,
+    "hook": "Make a student called Riya. Python says Student takes no arguments.",
+    "code": "class Student:\n    def _init_(self, name):\n        self.name = name\nriya = Student(\"Riya\")\nprint(riya.name)",
+    "fix": "class Student:\n    def __init__(self, name):\n        self.name = name\nriya = Student(\"Riya\")\nprint(riya.name)",
+    "error": "TypeError",
+    "explanation": "With one underscore each side, _init_ is just an ordinary method that never runs by itself. So Student(\"Riya\") has nowhere to put \"Riya\": TypeError. It needs two underscores each side."
+  },
+  {
+    "id": "py-classes-015",
+    "type": "predict",
+    "topic": "classes",
+    "level": 2,
+    "hook": "No brackets after Student. Does riya get her marks?",
+    "code": "class Student:\n    def __init__(self):\n        self.marks = 0\nriya = Student\nprint(riya.marks)",
+    "options": [
+      "0",
+      "None",
+      "Student",
+      "Error"
+    ],
+    "answer": "Error",
+    "error": "AttributeError",
+    "explanation": "Without (), riya is the blueprint itself. No object was built, so __init__ never ran and no marks were set: AttributeError. Student() builds the object."
+  },
+  {
+    "id": "py-classes-016",
+    "type": "order",
+    "topic": "classes",
+    "level": 2,
+    "doodle": "chai",
+    "hook": "Store the cups, then work out the bill from them.",
+    "code": "class Order:\n    def __init__(self, cups):\n        self.cups = cups\n        self.bill = self.cups * 10\nchai = Order(3)\nprint(chai.bill)",
+    "output": "30",
+    "explanation": "__init__ sits inside the class. self.bill reads self.cups, so cups must be stored first. And the object must be made before print can read its bill."
+  },
+  {
+    "id": "py-classes-017",
+    "type": "bug",
+    "topic": "classes",
+    "level": 2,
+    "hook": "Riya's name was saved. So why can't Python find it?",
+    "code": "class Student:\n    def __init__(self, name):\n        self.nmae = name\nriya = Student(\"Riya\")\nprint(riya.name)",
+    "fix": "class Student:\n    def __init__(self, name):\n        self.name = name\nriya = Student(\"Riya\")\nprint(riya.name)",
+    "error": "AttributeError",
+    "explanation": "Line 3 stores the name as nmae, a typo. Python happily makes an attribute with that spelling, so asking for name finds nothing: AttributeError."
+  },
+  {
+    "id": "py-classes-018",
+    "type": "truefalse",
+    "topic": "classes",
+    "level": 2,
+    "hook": "Python stops you the moment you misspell an attribute you're setting.",
+    "answer": "False",
+    "explanation": "Setting riya.nmae quietly creates a new attribute with that spelling. The crash only comes later, when you read riya.name and it isn't there.",
+    "proof": "class Student:\n    pass\nriya = Student()\ntry:\n    riya.nmae = \"Riya\"\n    print(False)\nexcept AttributeError:\n    print(True)"
+  },
+  {
+    "id": "py-classes-019",
+    "type": "syntax",
+    "topic": "classes",
+    "level": 2,
+    "note": "self = whoever's before the dot",
+    "hook": "Methods: functions that live inside a class.",
+    "code": "class Student:\n    def __init__(self, name):\n        self.name = name\n    def greet(self):\n        print(\"I'm\", self.name)\nriya = Student(\"Riya\")\nriya.greet()",
+    "output": "I'm Riya",
+    "body": "A **method** is a function written inside a class. Call it on an object with a dot: `riya.greet()`. Python hands riya in as `self` for you, so greet can read riya's own name. That's why every method's first parameter is `self`, even when you pass nothing in the brackets."
+  },
+  {
+    "id": "py-classes-020",
+    "type": "predict",
+    "topic": "classes",
+    "level": 2,
+    "doodle": "cricket",
+    "hook": "Rohit made 45. Does the method call it a fifty?",
+    "code": "class Batter:\n    def __init__(self, runs):\n        self.runs = runs\n    def is_fifty(self):\n        return self.runs >= 50\nrohit = Batter(45)\nprint(rohit.is_fifty())",
+    "options": [
+      "True",
+      "False",
+      "45",
+      "Error"
+    ],
+    "answer": "False",
+    "explanation": "rohit.is_fifty() runs with self as rohit, so self.runs is 45. 45 >= 50 is False, and the method returns that."
+  },
+  {
+    "id": "py-classes-021",
+    "type": "bug",
+    "topic": "classes",
+    "level": 2,
+    "hook": "Riya says hi. Python says greet got one argument too many.",
+    "code": "class Student:\n    def __init__(self, name):\n        self.name = name\n    def greet():\n        print(\"Hi there!\")\nriya = Student(\"Riya\")\nriya.greet()",
+    "fix": "class Student:\n    def __init__(self, name):\n        self.name = name\n    def greet(self):\n        print(\"Hi there!\")\nriya = Student(\"Riya\")\nriya.greet()",
+    "error": "TypeError",
+    "explanation": "riya.greet() always passes riya in as the first argument. greet() has no slot for it: TypeError. Every method needs self first, even one that never uses it."
+  },
+  {
+    "id": "py-classes-022",
+    "type": "predict",
+    "topic": "classes",
+    "level": 2,
+    "hook": "Skip the object and call greet() directly. What happens?",
+    "code": "class Student:\n    def greet(self):\n        print(\"Hi!\")\nriya = Student()\ngreet()",
+    "options": [
+      "Hi!",
+      "Nothing prints",
+      "None",
+      "Error"
+    ],
+    "answer": "Error",
+    "error": "NameError",
+    "explanation": "greet lives inside the class, so out here the name greet doesn't exist: NameError. Ask an object to run it: riya.greet()."
+  },
+  {
+    "id": "py-classes-023",
+    "type": "truefalse",
+    "topic": "classes",
+    "level": 2,
+    "hook": "In riya.greet(), Python fills in self as riya for you.",
+    "answer": "True",
+    "explanation": "The object before the dot becomes self. That's how one greet method can serve every Student and still use each one's own data.",
+    "proof": "class Student:\n    def me(self):\n        return self\nriya = Student()\nprint(riya.me() is riya)"
+  },
+  {
+    "id": "py-classes-024",
+    "type": "order",
+    "topic": "classes",
+    "level": 2,
+    "doodle": "cricket",
+    "hook": "Start an empty team, add Virat, then Gill, and show it.",
+    "code": "class Team:\n    def __init__(self):\n        self.players = []\nindia = Team()\nindia.players.append(\"Virat\")\nindia.players.append(\"Gill\")\nprint(india.players)",
+    "output": "['Virat', 'Gill']",
+    "explanation": "__init__ gives each new team an empty list. india must exist before anyone joins, Virat goes in before Gill as the hook asks, and print comes last to show both."
+  },
+  {
+    "id": "py-classes-025",
+    "type": "syntax",
+    "topic": "classes",
+    "level": 2,
+    "hook": "A method can change its object, and the change sticks.",
+    "code": "class Account:\n    def deposit(self, amount):\n        self.balance += amount\nwallet = Account()\nwallet.balance = 50\nwallet.deposit(100)\nprint(wallet.balance)",
+    "output": "150",
+    "body": "`deposit` adds to `self.balance`, so it changes the wallet object itself. When the call ends, the new balance stays put. (The starting 50 is set by hand here to keep the code short. In a full program, `__init__` would set it.)"
+  },
+  {
+    "id": "py-classes-026",
+    "type": "predict",
+    "topic": "classes",
+    "level": 2,
+    "doodle": "train",
+    "note": "returned, but never stored",
+    "hook": "Book 5 seats on the train. How many are left?",
+    "code": "class Train:\n    def __init__(self, seats):\n        self.seats = seats\n    def book(self, people):\n        return self.seats - people\ntrain = Train(72)\nprint(train.book(5), train.seats)",
+    "options": [
+      "67 72",
+      "67 67",
+      "72 67",
+      "Error"
+    ],
+    "answer": "67 72",
+    "explanation": "book works out 72 - 5 and returns 67, but never stores it. Without self.seats = …, the object doesn't change, so seats is still 72."
+  },
+  {
+    "id": "py-classes-027",
+    "type": "bug",
+    "topic": "classes",
+    "level": 2,
+    "note": "self. makes it the object's",
+    "hook": "Deposit 100 in the wallet. Python says balance has no value.",
+    "code": "class Account:\n    def __init__(self):\n        self.balance = 0\n    def deposit(self, amount):\n        balance += amount\nwallet = Account()\nwallet.deposit(100)",
+    "fix": "class Account:\n    def __init__(self):\n        self.balance = 0\n    def deposit(self, amount):\n        self.balance += amount\nwallet = Account()\nwallet.deposit(100)",
+    "error": "UnboundLocalError",
+    "explanation": "Without self., balance is a new local variable inside deposit, with no value yet, so += has nothing to add to. self.balance means this wallet's balance."
+  },
+  {
+    "id": "py-classes-028",
+    "type": "predict",
+    "topic": "classes",
+    "level": 2,
+    "doodle": "cricket",
+    "note": "printing isn't returning",
+    "hook": "A method that prints, printed again. What shows up?",
+    "code": "class Batter:\n    def __init__(self, runs):\n        self.runs = runs\n    def report(self):\n        print(\"Runs:\", self.runs)\ngill = Batter(45)\nprint(gill.report())",
+    "options": [
+      "Runs: 45",
+      "Runs: 45\nNone",
+      "None",
+      "Runs: 45\nRuns: 45"
+    ],
+    "answer": "Runs: 45\nNone",
+    "explanation": "gill.report() prints Runs: 45 itself, then hands back nothing, which Python calls None. The outer print shows that None."
+  },
+  {
+    "id": "py-classes-029",
+    "type": "bug",
+    "topic": "classes",
+    "level": 2,
+    "doodle": "chai",
+    "hook": "Add a 5 rupee tip to the chai bill. It crashes instead.",
+    "code": "class Order:\n    def __init__(self, cups):\n        self.cups = cups\n    def bill(self):\n        print(self.cups * 10)\nchai = Order(3)\nprint(chai.bill() + 5)",
+    "fix": "class Order:\n    def __init__(self, cups):\n        self.cups = cups\n    def bill(self):\n        return self.cups * 10\nchai = Order(3)\nprint(chai.bill() + 5)",
+    "error": "TypeError",
+    "explanation": "bill prints 30 but returns None, and None + 5 is a TypeError. Return the value instead, and the caller can add the tip: 35."
+  },
+  {
+    "id": "py-classes-030",
+    "type": "order",
+    "topic": "classes",
+    "level": 2,
+    "hook": "Make two kids, keep them in a list, greet each one.",
+    "code": "class Kid:\n    def __init__(self, name):\n        self.name = name\nkids = [Kid(\"Riya\"), Kid(\"Om\")]\nfor kid in kids:\n    print(\"Hi,\", kid.name)",
+    "output": "Hi, Riya\nHi, Om",
+    "explanation": "The blueprint must exist before Kid(...) can build anyone. The list must exist before the loop can walk through it, and print sits inside the loop to greet each kid.",
+    "body": "A list can hold objects, just like numbers or text. Looping over it hands you one object at a time, and the dot reaches into each one: `kid.name`."
+  },
+  {
+    "id": "py-classes-031",
+    "type": "predict",
+    "topic": "classes",
+    "level": 2,
+    "hook": "Two orders in a list. Ask each one for its bill.",
+    "code": "class Order:\n    def __init__(self, cups):\n        self.cups = cups\n    def bill(self):\n        return self.cups * 10\norders = [Order(2), Order(5)]\nprint([o.bill() for o in orders])",
+    "options": [
+      "[20, 50]",
+      "[2, 5]",
+      "70",
+      "Error"
+    ],
+    "answer": "[20, 50]",
+    "explanation": "The comprehension visits each order in turn and calls its bill method. Each uses its own cups: 2 times 10, then 5 times 10."
+  },
+  {
+    "id": "py-classes-032",
+    "type": "quiz",
+    "topic": "classes",
+    "level": 2,
+    "hook": "The balance is 100. What happens on withdraw(150)?",
+    "code": "class Account:\n    def __init__(self):\n        self.balance = 100\n    def withdraw(self, amount):\n        if amount <= self.balance:\n            self.balance -= amount",
+    "options": [
+      "Nothing: the balance stays 100",
+      "The balance drops to -50",
+      "It crashes with an error",
+      "The balance drops to 0"
+    ],
+    "answer": "Nothing: the balance stays 100",
+    "explanation": "150 <= 100 is False, so the subtraction is skipped. A method can check first and refuse, which keeps the balance from going below zero."
+  },
+  {
+    "id": "py-classes-033",
+    "type": "predict",
+    "topic": "classes",
+    "level": 3,
+    "mood": "arcade",
+    "doodle": "game",
+    "hook": "Boss level: Om sends Dev half his cash. Trace both wallets.",
+    "code": "class Wallet:\n    def __init__(self, cash):\n        self.cash = cash\nom, dev = Wallet(500), Wallet(200)\ndev.cash += om.cash // 2\nom.cash -= dev.cash\nprint(om.cash, dev.cash)",
+    "options": [
+      "250 450",
+      "50 450",
+      "250 250",
+      "300 450"
+    ],
+    "answer": "50 450",
+    "explanation": "dev.cash becomes 200 + 250, which is 450. Then Om loses Dev's whole new balance, 450, not the 250 he sent: 500 - 450 leaves 50. Save the amount first."
+  },
+  {
+    "id": "py-classes-034",
+    "type": "syntax",
+    "topic": "classes",
+    "level": 2,
+    "doodle": "rocket",
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: build a bank account that says no.",
+    "code": "class BankAccount:\n    def __init__(self):\n        self.balance = 0\n    def deposit(self, amount):\n        self.balance += amount\n    def withdraw(self, amount):\n        if amount <= self.balance:\n            self.balance -= amount\nriya = BankAccount()\nriya.deposit(500)\nriya.withdraw(800)\nprint(riya.balance)",
+    "output": "500",
+    "body": "Type this into a real file and run it. The 800 withdrawal is refused, so 500 stays. Then make withdraw print a message when it refuses, try `riya.withdraw(200)`, and add an `owner` name that `__init__` stores."
+  }
+]
