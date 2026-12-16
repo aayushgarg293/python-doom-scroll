@@ -193,6 +193,26 @@
         "sindoor",
         "cobalt"
       ]
+    },
+    {
+      "id": "classes",
+      "title": "Classes & objects",
+      "order": 20,
+      "colors": [
+        "mint",
+        "gulabi",
+        "haldi"
+      ]
+    },
+    {
+      "id": "classes2",
+      "title": "More about classes",
+      "order": 21,
+      "colors": [
+        "neel",
+        "sindoor",
+        "peacock"
+      ]
     }
   ],
   "sprinkleTopics": [
@@ -270,6 +290,8 @@
     "cards/17-projects-5-todo.json",
     "cards/18-comprehensions.json",
     "cards/19-functions2.json",
+    "cards/20-classes.json",
+    "cards/21-classes2.json",
     "cards/history.json",
     "cards/world.json",
     "cards/stories.json"
