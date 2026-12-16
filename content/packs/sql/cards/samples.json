@@ -1,0 +1,84 @@
+[
+  {
+    "id": "sql-sample-001",
+    "type": "fact",
+    "topic": "meet",
+    "level": 1,
+    "hook": "A database is just tables. Lots of very tidy tables.",
+    "body": "Each table holds one kind of thing: students, menu items, orders. Every **row** is one thing, every **column** is one detail about it. SQL is the language you use to ask a table questions, like \"who scored over 80?\"",
+    "doodle": "star"
+  },
+  {
+    "id": "sql-sample-002",
+    "type": "syntax",
+    "topic": "select",
+    "level": 1,
+    "hook": "Two words get you any column you want.",
+    "code": "SELECT name, city\nFROM students;",
+    "output": "name | city\nRiya | Pune\nArjun | Delhi\nMeera | Chennai\nKabir | Pune\nZoya | Mumbai\nDev | Delhi",
+    "body": "`SELECT` names the columns you want, `FROM` names the table. The answer comes back as a new little table: the **result**. The `;` marks the end of the query."
+  },
+  {
+    "id": "sql-sample-003",
+    "type": "predict",
+    "topic": "where",
+    "level": 1,
+    "hook": "Who scored more than 85?",
+    "code": "SELECT name\nFROM students\nWHERE marks > 85;",
+    "options": ["name\nMeera", "name\nMeera\nDev", "name\nRiya\nMeera\nDev", "Error"],
+    "answer": "name\nMeera\nDev",
+    "explanation": "WHERE keeps only rows where marks > 85: Meera (91) and Dev (88). Riya's 82 doesn't make it."
+  },
+  {
+    "id": "sql-sample-004",
+    "type": "order",
+    "topic": "orderby",
+    "level": 1,
+    "hook": "Top two scorers from Pune and Delhi. Put the clauses in order.",
+    "code": "SELECT name, marks\nFROM students\nWHERE city IN ('Pune', 'Delhi')\nORDER BY marks DESC\nLIMIT 2;",
+    "output": "name | marks\nDev | 88\nRiya | 82",
+    "explanation": "SQL clauses always come in this order: SELECT, FROM, WHERE, ORDER BY, LIMIT."
+  },
+  {
+    "id": "sql-sample-005",
+    "type": "bug",
+    "topic": "select",
+    "level": 1,
+    "hook": "One tiny typo and the database refuses.",
+    "code": "SELECT item, price\nFROM menu\nWHERE prise < 30;",
+    "fix": "SELECT item, price\nFROM menu\nWHERE price < 30;",
+    "error": "unknown column",
+    "explanation": "The menu table has no column called prise. Column names must be spelt exactly."
+  },
+  {
+    "id": "sql-sample-006",
+    "type": "truefalse",
+    "topic": "aggregates",
+    "level": 1,
+    "hook": "COUNT(*) counts rows, even rows with a NULL in them.",
+    "answer": "True",
+    "explanation": "COUNT(*) counts whole rows: all 6 students, though two have no club.",
+    "proof": "SELECT COUNT(*) = 6 AS yes FROM students;"
+  },
+  {
+    "id": "sql-sample-007",
+    "type": "predict",
+    "topic": "aggregates",
+    "level": 1,
+    "hook": "Add up the canteen's drinks. What comes back?",
+    "code": "SELECT SUM(price) AS total\nFROM menu\nWHERE category = 'Drink';",
+    "options": ["total\n55", "total\n15", "total\n2", "Error"],
+    "answer": "total\n55",
+    "explanation": "Two drinks match, Chai (15) and Lassi (40). SUM adds them: 55."
+  },
+  {
+    "id": "sql-sample-008",
+    "type": "quiz",
+    "topic": "meet",
+    "level": 1,
+    "hook": "In a table, what is one row?",
+    "options": ["One thing, like one student", "One detail, like everyone's city", "The table's name"],
+    "answer": "One thing, like one student",
+    "explanation": "A row is one record: one student, one order. A column is one detail for every row."
+  }
+]

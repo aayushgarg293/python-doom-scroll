@@ -33,8 +33,15 @@ jobs:
         with:
           python-version: '3.13'
 
-      - name: Verify every card with real Python
+      # DuckDB is the second database SQL cards are cross-checked in.
+      - name: Install the card checker's tools
+        run: pip install -r scripts/requirements.txt
+
+      - name: Verify every card (real Python; SQL in SQLite, cross-checked in DuckDB)
         run: python scripts/verify_cards.py
+
+      - name: Test the card checker
+        run: python -m unittest discover -s scripts -p 'test_*.py'
 
       - uses: actions/setup-node@v5
         with:

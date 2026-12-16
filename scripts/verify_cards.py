@@ -41,13 +41,19 @@ For each pack in content/packs/<id>/ this script:
   * checks cover cards: their `image` names a PNG in the pack's art/ folder
     that the pack's index.ts registers in its images;
   * checks the look fields: topic colours against src/palette.json, doodles
-    against src/doodles/doodles.json, and moods.
+    against src/doodles/doodles.json, and moods;
+  * SQL packs ("runner": "sql"): loads the pack's dataset and runs every
+    card's SQL on a fresh in-memory copy of it, with SQLite as the reference
+    and cross-checks that the result is the same in the ways PostgreSQL and
+    MySQL behave (see scripts/sqlcheck.py). data/tables.json, the app's copy of
+    the dataset, must match the .sql files (--write-tables rewrites it).
 
 Exit code 1 if anything is wrong, so CI fails.
 
 Usage:
   python3 scripts/verify_cards.py          # check everything
   python3 scripts/verify_cards.py --show   # also print what each card's code prints
+  python3 scripts/verify_cards.py --write-tables   # rebuild SQL packs' data/tables.json
 """
 
 from __future__ import annotations
@@ -58,6 +64,8 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+
+import sqlcheck
 
 ROOT = Path(__file__).resolve().parent.parent
 PACKS_DIR = ROOT / "content" / "packs"
@@ -81,7 +89,11 @@ REQUIRED_BY_TYPE = {
 OPTIONAL_FIELDS = {
     "body", "code", "output", "options", "answer", "explanation", "error", "stdin", "tags",
     "mood", "note", "doodle", "proof", "fix", "files", "series", "added", "seed", "image",
+    "setup", "tables", "quirk",  # SQL packs only
 }
+SQL_ONLY_FIELDS = {"setup", "tables", "quirk"}
+QUIRK_MAX_WORDS = 25
+OUTPUT_FORMATS = {"text", "table"}
 ALLOWED_TAGS = {"try-it"}
 
 HOOK_MAX_WORDS = 12
@@ -107,6 +119,8 @@ FILE_NAME = re.compile(r"^[A-Za-z0-9_][A-Za-z0-9_.-]*$")
 RUNNERS = {
     "python": [sys.executable, "-I", "-c"],
 }
+# Runners checked by their own module instead of a command line.
+SQL_RUNNER = "sql"
 
 
 class Report:
@@ -216,7 +230,7 @@ def check_fields(card: dict, where: str, topic_ids: set[str], report: Report) ->
     for field in sorted(card.keys() - COMMON_REQUIRED - OPTIONAL_FIELDS):
         report.error(where, f"unknown field '{field}' (typo?)")
 
-    for field in ("id", "topic", "hook", "body", "code", "output", "answer", "explanation", "error", "stdin", "note", "proof", "fix", "series"):
+    for field in ("id", "topic", "hook", "body", "code", "output", "answer", "explanation", "error", "stdin", "note", "proof", "fix", "series", "setup", "quirk"):
         if field in card and not isinstance(card[field], str):
             report.error(where, f"'{field}' must be text")
     if not isinstance(card.get("level"), int) or isinstance(card.get("level"), bool) or card.get("level", 0) < 1:
@@ -291,6 +305,9 @@ def check_fields(card: dict, where: str, topic_ids: set[str], report: Report) ->
         report.error(where, f"unknown mood {card['mood']!r} (known: {sorted(MOODS)})")
     if "doodle" in card and card["doodle"] not in DOODLES:
         report.error(where, f"unknown doodle {card['doodle']!r} (known: {sorted(DOODLES)})")
+    quirk = card.get("quirk")
+    if isinstance(quirk, str) and word_count(quirk) > QUIRK_MAX_WORDS:
+        report.error(where, f"quirk has {word_count(quirk)} words (max {QUIRK_MAX_WORDS})")
     note = card.get("note")
     if isinstance(note, str) and word_count(note) > NOTE_MAX_WORDS:
         report.error(where, f"note has {word_count(note)} words (max {NOTE_MAX_WORDS}): it's a scribble in the margin")
@@ -488,6 +505,31 @@ def check_series(pack: dict, parts: dict[str, list[tuple[str, int, dict]]], wher
                 report.error(where, f"{card.get('id')}: only the last part is the try-it card")
 
 
+LABEL_KEYS = CARD_TYPES | {"try-it"}
+
+
+def check_manifest_look(pack: dict, where_pack: str, report: Report) -> None:
+    """Optional fields for the pack picker and the words a pack uses on its cards."""
+    if "tagline" in pack and (not isinstance(pack["tagline"], str) or word_count(pack["tagline"]) > 10):
+        report.error(where_pack, "'tagline' must be text of 10 words or fewer")
+    if "colors" in pack:
+        colors = pack["colors"]
+        if not isinstance(colors, list) or not colors or any(c not in PALETTE for c in colors):
+            report.error(where_pack, f"'colors' must be a list of palette names ({sorted(PALETTE)})")
+    if "outputFormat" in pack and pack["outputFormat"] not in OUTPUT_FORMATS:
+        report.error(where_pack, f"'outputFormat' must be one of {sorted(OUTPUT_FORMATS)}")
+    if "errorLine" in pack and (not isinstance(pack["errorLine"], str) or "{error}" not in pack["errorLine"]):
+        report.error(where_pack, "'errorLine' must be text containing {error}")
+    labels = pack.get("labels")
+    if labels is not None:
+        if not isinstance(labels, dict) or not all(isinstance(v, str) and v.strip() for v in labels.values()):
+            report.error(where_pack, "'labels' must map card types to label text")
+        else:
+            for key in labels:
+                if key not in LABEL_KEYS:
+                    report.error(where_pack, f"'labels': unknown card type {key!r}")
+
+
 def check_pack(pack_dir: Path, seen_ids: dict[str, str], report: Report, show: bool) -> int:
     manifest_path = pack_dir / "pack.json"
     where_pack = str(manifest_path.relative_to(ROOT))
@@ -518,10 +560,25 @@ def check_pack(pack_dir: Path, seen_ids: dict[str, str], report: Report, show: b
         if "mood" in t and t["mood"] not in MOODS:
             report.error(where_pack, f"topic {t.get('id')!r}: unknown mood {t['mood']!r}")
 
+    check_manifest_look(pack, where_pack, report)
     runner_name = pack.get("runner")
+    is_sql = runner_name == SQL_RUNNER
     runner = RUNNERS.get(runner_name) if runner_name else None
-    if runner_name and runner is None:
-        report.error(where_pack, f"unknown runner {runner_name!r} (known: {sorted(RUNNERS)})")
+    if runner_name and runner is None and not is_sql:
+        report.error(where_pack, f"unknown runner {runner_name!r} (known: {sorted([*RUNNERS, SQL_RUNNER])})")
+    if is_sql and pack.get("outputFormat") != "table":
+        report.error(where_pack, "a SQL pack's results are tables: set \"outputFormat\": \"table\"")
+    dataset = None
+    if is_sql:
+        files = pack.get("dataset")
+        if not isinstance(files, list) or not files or not all(isinstance(f, str) for f in files):
+            report.error(where_pack, "a SQL pack needs 'dataset': the .sql files that build its tables, in order")
+        else:
+            dataset = sqlcheck.load_dataset(pack_dir, files, report, where_pack)
+            if dataset is not None:
+                sqlcheck.check_tables_json(pack_dir, dataset, report, where_pack, WRITE_TABLES)
+    elif "dataset" in pack:
+        report.error(where_pack, "'dataset' is only for SQL packs")
 
     listed = list(pack.get("cardFiles", []))
     on_disk = sorted(str(p.relative_to(pack_dir)) for p in (pack_dir / "cards").glob("*.json"))
@@ -539,6 +596,8 @@ def check_pack(pack_dir: Path, seen_ids: dict[str, str], report: Report, show: b
     for path in listed:
         if index_src and f"'./{path}'" not in index_src:
             report.error(str(index_path.relative_to(ROOT)), f"doesn't import ./{path}, so the app won't see those cards")
+    if is_sql and index_src and "'./data/tables.json'" not in index_src:
+        report.error(str(index_path.relative_to(ROOT)), "doesn't import ./data/tables.json, so cards can't show the tables")
 
     id_prefix = pack.get("idPrefix", "")
     series_parts: dict[str, list[tuple[str, int, dict]]] = {}
@@ -586,14 +645,23 @@ def check_pack(pack_dir: Path, seen_ids: dict[str, str], report: Report, show: b
                     report.error(where, f"image {image!r}: index.ts doesn't import ./art/{image}.png into the pack's images")
             if isinstance(card.get("series"), str):
                 series_parts.setdefault(card["series"], []).append((where_file, i, card))
-            if runner and card.get("type") in CARD_TYPES:
+            if not is_sql:
+                for field in sorted(SQL_ONLY_FIELDS & card.keys()):
+                    report.error(where, f"'{field}' is only for SQL packs")
+            if is_sql and card.get("type") in CARD_TYPES:
+                if dataset is not None:
+                    sqlcheck.check_card(card, where, dataset, report, show)
+            elif runner and card.get("type") in CARD_TYPES:
                 check_code(card, where, runner, report, show)
                 check_proof(card, where, runner, report)
-            elif "code" in card and not runner:
+            elif "code" in card and not runner and not is_sql:
                 report.warn(where, "pack has no runner, so this code wasn't run")
     if series_parts or "series" in pack:
         check_series(pack, series_parts, where_pack, report)
     return count
+
+
+WRITE_TABLES = "--write-tables" in sys.argv[1:]
 
 
 def main() -> int:
@@ -608,6 +676,11 @@ def main() -> int:
     total = 0
     for pack_dir in pack_dirs:
         total += check_pack(pack_dir, seen_ids, report, show)
+
+    if any((p / "pack.json").read_text(encoding="utf-8").find('"runner": "sql"') != -1 for p in pack_dirs):
+        status = sqlcheck.duckdb_status()
+        if status:
+            (report.error if status[0] == "error" else report.warn)("SQL", status[1])
 
     for w in report.warnings:
         print(f"warning  {w}")

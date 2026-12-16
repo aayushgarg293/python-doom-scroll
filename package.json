@@ -8,10 +8,11 @@
     "android": "expo run:android",
     "web": "expo start --web",
     "cards": "python3 scripts/verify_cards.py",
+    "cards:test": "python3 -m unittest discover -s scripts -p 'test_*.py'",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "test": "jest",
-    "check": "npm run cards && npm run typecheck && npm run lint && npm test"
+    "check": "npm run cards && npm run cards:test && npm run typecheck && npm run lint && npm test"
   },
   "dependencies": {
     "@expo-google-fonts/bricolage-grotesque": "^0.4.2",

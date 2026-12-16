@@ -1,0 +1,168 @@
+{
+  "id": "sql",
+  "name": "SQL",
+  "tagline": "Ask a database questions, and get answers back",
+  "colors": [
+    "cobalt",
+    "haldi",
+    "gulabi"
+  ],
+  "runner": "sql",
+  "outputFormat": "table",
+  "errorLine": "The database refuses: {error}.",
+  "labels": {
+    "predict": "What does this return?"
+  },
+  "idPrefix": "sql-",
+  "dataset": [
+    "data/students.sql",
+    "data/menu.sql",
+    "data/orders.sql",
+    "data/matches.sql"
+  ],
+  "topics": [
+    {
+      "id": "meet",
+      "title": "Meet SQL",
+      "order": 1,
+      "colors": [
+        "peacock",
+        "haldi",
+        "gulabi"
+      ]
+    },
+    {
+      "id": "select",
+      "title": "SELECT",
+      "order": 2,
+      "colors": [
+        "cobalt",
+        "mint",
+        "haldi"
+      ]
+    },
+    {
+      "id": "where",
+      "title": "WHERE",
+      "order": 3,
+      "colors": [
+        "gulabi",
+        "neel",
+        "mint"
+      ]
+    },
+    {
+      "id": "orderby",
+      "title": "ORDER BY & LIMIT",
+      "order": 4,
+      "colors": [
+        "haldi",
+        "sindoor",
+        "peacock"
+      ]
+    },
+    {
+      "id": "aggregates",
+      "title": "Counting & totals",
+      "order": 5,
+      "colors": [
+        "neel",
+        "haldi",
+        "gulabi"
+      ]
+    },
+    {
+      "id": "groupby",
+      "title": "GROUP BY & HAVING",
+      "order": 6,
+      "colors": [
+        "mint",
+        "cobalt",
+        "sindoor"
+      ]
+    },
+    {
+      "id": "null",
+      "title": "NULL",
+      "order": 7,
+      "colors": [
+        "sindoor",
+        "gulabi",
+        "neel"
+      ]
+    },
+    {
+      "id": "joins",
+      "title": "JOINs",
+      "order": 8,
+      "colors": [
+        "peacock",
+        "cobalt",
+        "haldi"
+      ]
+    },
+    {
+      "id": "changing",
+      "title": "INSERT, UPDATE, DELETE",
+      "order": 9,
+      "colors": [
+        "gulabi",
+        "mint",
+        "cobalt"
+      ]
+    },
+    {
+      "id": "create",
+      "title": "CREATE TABLE",
+      "order": 10,
+      "colors": [
+        "neel",
+        "sindoor",
+        "haldi"
+      ]
+    },
+    {
+      "id": "subqueries",
+      "title": "Subqueries",
+      "order": 11,
+      "colors": [
+        "cobalt",
+        "gulabi",
+        "mint"
+      ]
+    },
+    {
+      "id": "case",
+      "title": "CASE & handy functions",
+      "order": 12,
+      "colors": [
+        "mint",
+        "haldi",
+        "sindoor"
+      ]
+    }
+  ],
+  "sprinkleTopics": [
+    {
+      "id": "history",
+      "title": "SQL's story",
+      "colors": [
+        "cobalt"
+      ],
+      "mood": "zine"
+    },
+    {
+      "id": "world",
+      "title": "Databases in the wild",
+      "colors": [
+        "peacock",
+        "neel",
+        "sindoor"
+      ]
+    }
+  ],
+  "sprinkleEvery": 5,
+  "cardFiles": [
+    "cards/samples.json"
+  ]
+}
