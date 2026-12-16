@@ -318,5 +318,41 @@
     "doodle": "book",
     "hook": "Dictionary comprehensions were turned down once, then came back.",
     "body": "A proposal for them was written in 2001, then withdrawn, because other tricks already did the job. Years later they finally arrived, in Python 3.0 (2008) and Python 2.7 (2010)."
+  },
+  {
+    "id": "py-history-037",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "snake",
+    "hook": "Python had classes from its very first public version.",
+    "body": "Python 0.9.0, posted online in February 1991, already had classes with inheritance, along with lists, dictionaries and error handling. Objects were part of the plan from day one."
+  },
+  {
+    "id": "py-history-038",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "sparkle",
+    "hook": "In Python, everything is an object. Even a function.",
+    "body": "Numbers, text, lists, functions, even classes themselves: each is an object with a type and its own methods. Guido wanted every value to be a \"first-class citizen\", so anything can be stored, passed around or returned."
+  },
+  {
+    "id": "py-history-039",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "question",
+    "hook": "self isn't a keyword. You could call it anything.",
+    "body": "Python only needs the first parameter of a method to be there; its name is up to you. Everyone writes `self` by agreement. In 2008 Guido explained in a blog post why that explicit self has to stay."
+  },
+  {
+    "id": "py-history-040",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "star",
+    "hook": "@dataclass only arrived in Python 3.7, in 2018.",
+    "body": "Before that, every small class needed its own `__init__` and its own way to print. Data classes write those for you from a list of fields, and they quickly became a favourite."
   }
 ]

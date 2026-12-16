@@ -350,5 +350,51 @@
     "doodle": "train",
     "hook": "Quicksort was invented by a student translating Russian.",
     "body": "In 1959 Tony Hoare was a British student in Moscow, working on a program to translate Russian. He needed to sort words quickly and came up with quicksort, still one of the fastest ways to sort."
+  },
+  {
+    "id": "py-stories-040",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "Alan Kay coined the term \"object-oriented\".",
+    "body": "In the late 1960s Alan Kay imagined programs as lots of small objects sending each other messages, like cells in a body. He later joked: \"I made up the term object-oriented, and I can tell you I did not have C++ in mind.\"",
+    "mood": "zine"
+  },
+  {
+    "id": "py-stories-041",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "sparkle",
+    "hook": "Steve Jobs saw the future at Xerox PARC in 1979.",
+    "body": "At Xerox PARC, Alan Kay's team built Smalltalk, an object-oriented language with windows, icons and a mouse. When Steve Jobs saw it on a visit in 1979, it shaped the Apple Lisa and the Macintosh."
+  },
+  {
+    "id": "py-stories-042",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "book",
+    "hook": "C++ started life as \"C with Classes\".",
+    "body": "In 1979 Bjarne Stroustrup, at Bell Labs, added classes to the C language and called it C with Classes. In 1983 it was renamed C++: in C, `++` means \"add one\", so the name says \"one better than C\"."
+  },
+  {
+    "id": "py-stories-043",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "train",
+    "hook": "Java was first named after a tree outside its creator's window.",
+    "body": "James Gosling's team at Sun first called their language Oak, after an oak tree outside his office. The name was already taken, so it became Java, after the coffee, and launched in 1995."
+  },
+  {
+    "id": "py-stories-044",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "star",
+    "hook": "Barbara Liskov won computing's top prize for ideas behind classes.",
+    "body": "In 1968 she became one of the first women in the US to earn a PhD in computer science. Her language CLU, from the 1970s, shaped how classes hide their insides. She won the Turing Award for 2008."
   }
 ]

@@ -63,7 +63,7 @@ Types live in `src/engine/types.ts`; `scripts/verify_cards.py` enforces them.
 - `stdin`: pretend typing fed to `input()` calls, also shown on the card ("You type: 5, then 5"; spaces at the ends show as ␣). When `input("Prompt? ")` shows a prompt, the checker echoes the typed text after it, as a terminal does, so `output` reads `"Prompt? 5\n…"`.
 - `files`: pretend text files that exist before the code runs (`{"orders.txt": "chai\nsamosa\n"}`), shown above the code as little notes. At most 2 files, plain names, ≤ 6 lines each. Every card's code (and fix and proof) runs in a fresh, empty temporary folder holding just those files.
 - Series fields: `series` (a series id; `pack.json` lists each series' `id` and `title`), `added` (code lines new in this part, marked with a + while older lines dim), `seed` (syntax cards using `random`: the checker seeds random first, and the output is labelled "one possible run"). A series' parts sit together in one card file; part numbers come from that order, and the feed never drops a fact card in the middle. The last part is a try-it card with the whole program, which may run to 12 lines. Each part's code stands alone: stand-ins (`secret = 7`) replace what later parts add.
-- `tags`: currently only `"try-it"` (a "now try this in a real file" nudge).
+- `tags`: currently only `"try-it"` (a "now try this in a real file" nudge). A try-it card shows a whole program to type out, so its code may run to 12 lines.
 - `truefalse` cards: `hook` is the statement, `answer` is `"True"` or `"False"`, no `options`. Optional `proof`: hidden code the checker runs, which must print the answer (`print(...)` → `True`/`False`). Add one whenever the claim can be shown in code.
 - Look fields (any card): `mood` (`"arcade"` or `"zine"`, see Design), `note` (a handwritten margin scribble, ≤ 6 words, e.g. "look at the P!"), `doodle` (a name from `src/doodles/doodles.json`; defaults by card type).
 - No `pack` field: a card's pack is its folder. Each pack has `content/packs/<id>/pack.json` (name, topic path in order, sprinkle topics like history, `sprinkleEvery`, `cardFiles`) and an `index.ts` that imports every card file. Every topic lists its `colors` (names from `src/palette.json`) and may set a `mood` for all its cards.
@@ -115,7 +115,7 @@ After topic 17, later stages continue in the same feed (outline in `content/pack
 
 - Hook: ≤ 12 words, curiosity-driven, no jargon.
 - Body: ≤ ~60 words. Short sentences.
-- Code: 1–7 lines (aim for 5), everyday names with a light Indian flavour (`chai_count`, `virat_runs`, `train_seats`, `samosa_price`), never `foo`/`x` unless the card is about naming.
+- Code: 1–7 lines (aim for 5; try-it cards up to 12), everyday names with a light Indian flavour (`chai_count`, `virat_runs`, `train_seats`, `samosa_price`), never `foo`/`x` unless the card is about naming.
 - Friendly, a little playful, never condescending.
 - Every `predict`/`quiz` card has a one-line explanation of *why*.
 

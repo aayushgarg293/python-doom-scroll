@@ -37,7 +37,7 @@ For each pack in content/packs/<id>/ this script:
   * checks series (multi-part mini projects): every part names a series
     listed in pack.json, a series' parts sit together in one file, and its
     last part is a try-it card holding the whole program (up to
-    SERIES_FINALE_MAX_LINES lines; every other part keeps the normal limit);
+    TRY_IT_MAX_LINES lines; every other part keeps the normal limit);
   * checks cover cards: their `image` names a PNG in the pack's art/ folder
     that the pack's index.ts registers in its images;
   * checks the look fields: topic colours against src/palette.json, doodles
@@ -101,7 +101,7 @@ BODY_WARN_WORDS = 60
 BODY_MAX_WORDS = 75
 EXPLANATION_MAX_WORDS = 40
 CODE_MAX_LINES = 7
-SERIES_FINALE_MAX_LINES = 12  # the last part of a series shows the whole program
+TRY_IT_MAX_LINES = 12  # a try-it card (and so a series finale) shows a whole program to type out
 SERIES_MIN_PARTS = 3
 SERIES_MAX_PARTS = 8
 CODE_WARN_LINE_CHARS = 34  # wider lines need sideways scrolling on a phone
@@ -260,8 +260,8 @@ def check_fields(card: dict, where: str, topic_ids: set[str], report: Report) ->
     code = card.get("code")
     if isinstance(code, str):
         lines = code.split("\n")
-        # A series finale may run longer; check_series makes sure only the finale does.
-        max_lines = SERIES_FINALE_MAX_LINES if "series" in card and "try-it" in (card.get("tags") or []) else CODE_MAX_LINES
+        # A try-it card shows a whole program to type out, so it may run longer.
+        max_lines = TRY_IT_MAX_LINES if "try-it" in (card.get("tags") or []) else CODE_MAX_LINES
         if len(lines) > max_lines:
             report.error(where, f"code has {len(lines)} lines (max {max_lines})")
         for n, line in enumerate(lines, 1):
