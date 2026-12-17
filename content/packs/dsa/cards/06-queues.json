@@ -1,1 +1,318 @@
-[]
+[
+  {
+    "id": "dsa-queues-001",
+    "type": "syntax",
+    "topic": "queues",
+    "level": 1,
+    "hook": "First in line, first to get chai. Code works the same way.",
+    "note": "join back, leave front",
+    "code": "chai_queue = [\"Asha\", \"Ravi\"]\nchai_queue.append(\"Meena\")\nserved = chai_queue.pop(0)\nprint(served, \"gets chai\")\nprint(chai_queue)",
+    "output": "Asha gets chai\n['Ravi', 'Meena']",
+    "body": "A **queue** is a line: people join at the **back** and leave from the **front**. Joining is called *enqueue*, leaving is *dequeue*. The rule is **FIFO**: first in, first out. A stack is the opposite, where the newest leaves first. Here a plain list plays the queue, for now."
+  },
+  {
+    "id": "dsa-queues-002",
+    "type": "quiz",
+    "topic": "queues",
+    "level": 1,
+    "hook": "Which of these works like the line at a chai counter?",
+    "options": [
+      "Jobs waiting at a printer",
+      "The undo button",
+      "A pile of plates",
+      "The browser's back button"
+    ],
+    "answer": "Jobs waiting at a printer",
+    "explanation": "Print jobs come out in the order they were sent: first in, first out. The other three hand back the newest thing first, so they're stacks."
+  },
+  {
+    "id": "dsa-queues-003",
+    "type": "predict",
+    "topic": "queues",
+    "level": 1,
+    "hook": "Kiran gets chai, then joins the back again. Who's first now?",
+    "code": "line = [\"Kiran\", \"Sana\", \"Vikram\"]\nfirst = line.pop(0)\nline.append(first)\nprint(line)",
+    "options": [
+      "['Sana', 'Vikram', 'Kiran']",
+      "['Kiran', 'Sana', 'Vikram']",
+      "['Vikram', 'Sana', 'Kiran']",
+      "['Sana', 'Vikram']"
+    ],
+    "answer": "['Sana', 'Vikram', 'Kiran']",
+    "explanation": "pop(0) takes Kiran from the front, and append puts Kiran at the back. The line turned once, so Sana is at the front."
+  },
+  {
+    "id": "dsa-queues-004",
+    "type": "syntax",
+    "topic": "queues",
+    "level": 2,
+    "hook": "Serve a whole line with pop(0), and the work snowballs.",
+    "code": "for n in [100, 200]:\n    line = list(range(n))\n    shifts = 0\n    while line:\n        line.pop(0)\n        shifts += len(line)\n    print(n, \"people:\", shifts)",
+    "output": "100 people: 4950\n200 people: 19900",
+    "body": "Each `pop(0)` shifts everyone still waiting one seat left, as the arrays topic showed. Serving the whole line adds those up: 99 + 98 + … + 0. Double the line and the shifts grow about 4×, so serving n people this way is O(n²). A real queue needs a front that can leave without anyone moving."
+  },
+  {
+    "id": "dsa-queues-005",
+    "type": "syntax",
+    "topic": "queues",
+    "level": 2,
+    "hook": "A line where leaving the front moves nobody.",
+    "note": "said \"deck\"",
+    "code": "from collections import deque\nqueue = deque([\"Asha\", \"Ravi\"])\nqueue.append(\"Meena\")\nserved = queue.popleft()\nprint(served)\nprint(queue)",
+    "output": "Asha\ndeque(['Ravi', 'Meena'])",
+    "body": "A **deque** (said \"deck\", short for double-ended queue) comes from Python's `collections` module. `append` joins at the back, `popleft` leaves from the front, and both are O(1). A deque keeps track of both its ends, so nobody shifts. Serving n people is now O(n), not O(n²)."
+  },
+  {
+    "id": "dsa-queues-006",
+    "type": "quiz",
+    "topic": "queues",
+    "level": 2,
+    "hook": "Serve everyone in a line of n people. How much work?",
+    "options": [
+      "List pop(0): O(n²). Deque popleft: O(n)",
+      "Both are O(n)",
+      "Both are O(n²)",
+      "List pop(0): O(n). Deque popleft: O(1)"
+    ],
+    "answer": "List pop(0): O(n²). Deque popleft: O(n)",
+    "explanation": "Each pop(0) shifts the rest, O(n), and n of them make O(n²). Each popleft is O(1), so n of them make O(n)."
+  },
+  {
+    "id": "dsa-queues-007",
+    "type": "truefalse",
+    "topic": "queues",
+    "level": 2,
+    "hook": "On a deque, pop() hands you the person at the front.",
+    "answer": "False",
+    "explanation": "pop() takes from the right end, the back of the line. To serve the front, call popleft().",
+    "proof": "from collections import deque\nq = deque([\"Asha\", \"Om\", \"Ria\"])\nprint(q.pop() == \"Asha\")"
+  },
+  {
+    "id": "dsa-queues-008",
+    "type": "predict",
+    "topic": "queues",
+    "level": 2,
+    "hook": "Who's at each end of the line? Peek without removing anyone.",
+    "code": "from collections import deque\novers = deque([4, 6, 1])\novers.append(2)\novers.popleft()\nprint(overs[0], overs[-1])",
+    "options": [
+      "6 2",
+      "4 2",
+      "6 1",
+      "1 6"
+    ],
+    "answer": "6 2",
+    "explanation": "popleft removed the 4, so 6 is at the front, and 2 joined at the back. [0] and [-1] only look; they remove nothing.",
+    "body": "Peeking at either end of a deque is O(1). Jumping into the middle, like `overs[500]`, is O(n) on a deque, since it walks there. Need to jump around a lot? Use a list."
+  },
+  {
+    "id": "dsa-queues-009",
+    "type": "quiz",
+    "topic": "queues",
+    "level": 2,
+    "hook": "Nobody's waiting, and the code calls popleft(). Then what?",
+    "options": [
+      "Python stops with an IndexError",
+      "It gives back None",
+      "It waits for the next person",
+      "It gives back an empty deque"
+    ],
+    "answer": "Python stops with an IndexError",
+    "explanation": "There's no one to serve, so popleft raises IndexError. Guard it with while line: or if line:, since an empty deque counts as False."
+  },
+  {
+    "id": "dsa-queues-010",
+    "type": "order",
+    "topic": "queues",
+    "level": 2,
+    "hook": "Put the printer queue back so the CV prints first.",
+    "code": "from collections import deque\njobs = deque()\njobs.append(\"cv.pdf\")\njobs.append(\"notes.pdf\")\nwhile jobs:\n    print(jobs.popleft())",
+    "output": "cv.pdf\nnotes.pdf",
+    "explanation": "Import, make the empty queue, send the jobs in order, then serve from the front until it's empty. Swap the appends and the notes print first."
+  },
+  {
+    "id": "dsa-queues-011",
+    "type": "syntax",
+    "topic": "queues",
+    "level": 2,
+    "hook": "A deque has two doors. Join or leave at either end.",
+    "code": "from collections import deque\nline = deque([\"Ravi\", \"Meena\"])\nline.appendleft(\"Priya\")\nline.append(\"Arjun\")\nprint(line)\nprint(line.pop(), line.popleft())",
+    "output": "deque(['Priya', 'Ravi', 'Meena', 'Arjun'])\nArjun Priya",
+    "body": "Four moves, all O(1): `append` and `pop` work at the right end (the back), `appendleft` and `popleft` at the left (the front). Use only `append` and `pop`, and it's a stack. Use `append` and `popleft`, and it's a queue. One deque does both jobs."
+  },
+  {
+    "id": "dsa-queues-012",
+    "type": "predict",
+    "topic": "queues",
+    "level": 2,
+    "hook": "Tokens join at both ends. Who leaves from each end?",
+    "code": "from collections import deque\nline = deque()\nline.append(1)\nline.appendleft(2)\nline.append(3)\nprint(line.popleft(), line.pop())",
+    "options": [
+      "2 3",
+      "1 3",
+      "3 2",
+      "1 2"
+    ],
+    "answer": "2 3",
+    "explanation": "appendleft put 2 in front of 1, and 3 joined at the back: 2, 1, 3. popleft takes the 2, pop takes the 3."
+  },
+  {
+    "id": "dsa-queues-013",
+    "type": "truefalse",
+    "topic": "queues",
+    "level": 2,
+    "hook": "rotate(1) sends the person at the front to the back.",
+    "answer": "False",
+    "explanation": "rotate(1) moves the back person to the front. rotate(-1) sends the front person to the back. rotate(k) costs O(k).",
+    "proof": "from collections import deque\nq = deque([\"Asha\", \"Om\", \"Ria\"])\nq.rotate(1)\nprint(q[-1] == \"Asha\")",
+    "body": "`rotate` turns the line like a wheel. With `deque([\"Asha\", \"Om\", \"Ria\"])`, `rotate(1)` gives Ria, Asha, Om; `rotate(-1)` gives Om, Ria, Asha."
+  },
+  {
+    "id": "dsa-queues-014",
+    "type": "predict",
+    "topic": "queues",
+    "level": 2,
+    "hook": "This deque holds three, tops. Five overs arrive. What's left?",
+    "note": "oldest falls off",
+    "code": "from collections import deque\nlast3 = deque(maxlen=3)\nfor runs in [4, 0, 6, 1, 2]:\n    last3.append(runs)\nprint(last3)",
+    "options": [
+      "deque([6, 1, 2], maxlen=3)",
+      "deque([4, 0, 6], maxlen=3)",
+      "deque([4, 0, 6, 1, 2], maxlen=3)",
+      "Error"
+    ],
+    "answer": "deque([6, 1, 2], maxlen=3)",
+    "explanation": "Once it's full, each append pushes the oldest out of the other end, so only the last three overs stay. No error.",
+    "body": "`maxlen` caps a deque's size. Dropping the oldest is O(1), which makes it the tool for \"the last k\" of anything: recent overs, recent searches, a chat's last few messages."
+  },
+  {
+    "id": "dsa-queues-015",
+    "type": "trace",
+    "topic": "queues",
+    "level": 2,
+    "hook": "Only the last two overs count. What's the total now?",
+    "code": "from collections import deque\nlast2 = deque(maxlen=2)\ntotal = 0\nfor runs in [4, 6, 1, 3]:\n    last2.append(runs)\n    total = sum(last2)",
+    "watch": [
+      "runs",
+      "total"
+    ],
+    "rows": [
+      [
+        "–",
+        "0"
+      ],
+      [
+        "4",
+        "4"
+      ],
+      [
+        "6",
+        "10"
+      ],
+      [
+        "1",
+        "7"
+      ],
+      [
+        "3",
+        "4"
+      ]
+    ],
+    "blank": [
+      3,
+      1
+    ],
+    "options": [
+      "7",
+      "11",
+      "1",
+      "10"
+    ],
+    "answer": "7",
+    "explanation": "After 4 and 6 the deque is full. The 1 pushes the 4 out, leaving 6 and 1: 7, not 11."
+  },
+  {
+    "id": "dsa-queues-016",
+    "type": "syntax",
+    "topic": "queues",
+    "level": 2,
+    "hook": "Rao calls two students; each calls one more. Who hears when?",
+    "files": {
+      "phone_tree.py": "calls = {\"Rao\": [\"Om\", \"Ria\"],\n         \"Om\": [\"Dev\"],\n         \"Ria\": [\"Jo\"],\n         \"Dev\": [],\n         \"Jo\": []}\n"
+    },
+    "code": "from collections import deque\nfrom phone_tree import calls\nline = deque([\"Rao\"])\nwhile line:\n    name = line.popleft()\n    print(name)\n    line.extend(calls[name])",
+    "output": "Rao\nOm\nRia\nDev\nJo",
+    "body": "Whoever leaves the front adds the people they call to the back (`extend` appends each one). So everyone Rao called hears before anyone *they* called: the news spreads in waves. This is **breadth-first search** (BFS), coming in topic 12. Swap `popleft` for `pop`, and it dives down one branch first."
+  },
+  {
+    "id": "dsa-queues-017",
+    "type": "trace",
+    "topic": "queues",
+    "level": 3,
+    "mood": "arcade",
+    "note": "0 means serve",
+    "hook": "Boss level: tickets arrive, the counter serves. Who's still waiting?",
+    "code": "from collections import deque\nline, served = deque([1]), 0\nfor event in [2, 3, 0, 4, 0]:\n    if event:\n        line.append(event)\n    else:\n        served = line.popleft()",
+    "watch": [
+      "event",
+      "line",
+      "served"
+    ],
+    "rows": [
+      [
+        "–",
+        "deque([1])",
+        "0"
+      ],
+      [
+        "2",
+        "deque([1, 2])",
+        "0"
+      ],
+      [
+        "3",
+        "deque([1, 2, 3])",
+        "0"
+      ],
+      [
+        "0",
+        "deque([2, 3])",
+        "1"
+      ],
+      [
+        "4",
+        "deque([2, 3, 4])",
+        "1"
+      ],
+      [
+        "0",
+        "deque([3, 4])",
+        "2"
+      ]
+    ],
+    "blank": [
+      5,
+      1
+    ],
+    "options": [
+      "deque([3, 4])",
+      "deque([2, 3])",
+      "deque([2, 4])",
+      "deque([4])"
+    ],
+    "answer": "deque([3, 4])",
+    "explanation": "Each number is a ticket joining the back; 0 means serve the front. The first serve took 1, so this one takes 2, leaving 3 and 4."
+  },
+  {
+    "id": "dsa-queues-018",
+    "type": "syntax",
+    "topic": "queues",
+    "level": 2,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: pass the potato three times. Whoever holds it is out.",
+    "code": "from collections import deque\nkids = [\"Asha\", \"Om\", \"Ria\", \"Jo\"]\ncircle = deque(kids)\npasses = 3\nwhile len(circle) > 1:\n    circle.rotate(-passes)\n    out = circle.popleft()\n    print(out, \"is out\")\nprint(circle[0], \"wins\")",
+    "output": "Jo is out\nAsha is out\nRia is out\nOm wins",
+    "body": "Now write this in a real file: hot potato! The kid at the front holds the potato. `rotate(-3)` passes it three times: three kids go from the front to the back. The new front holder is out. Each round is O(passes). Then try 5 passes, or add more friends to the circle."
+  }
+]
