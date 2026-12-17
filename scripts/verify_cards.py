@@ -754,6 +754,9 @@ def main() -> int:
 
     if any('"runner": "shell"' in (p / "pack.json").read_text(encoding="utf-8") for p in pack_dirs):
         print(f"Shell cards run with {termcheck.git_version()}.")
+        problem = termcheck.coreutils_problem()
+        if problem:
+            report.error("shell", problem)
 
     for w in report.warnings:
         print(f"warning  {w}")

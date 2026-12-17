@@ -22,6 +22,11 @@ Lessons from wave 1, for the next writers:
   true/false card with a proof, or a predict that ends with `ls`.
 - GNU `mkdir` quotes names with curly quotes (‘shop’); `ls`, `touch` and `cat`
   use straight ones. Copy what the checker prints.
+- Cards show **GNU coreutils**' messages (Git Bash, most Linux). Ubuntu 26.04
+  ships uutils instead, which words some errors differently (`mkdir:
+  chai-shop: File exists`) and prints `cat`'s errors after the file
+  contents. So the CI checks job stays on ubuntu-24.04, and the checker
+  refuses to run without GNU coreutils.
 - Mac wording differs (zsh: `zsh: command not found: PWD`; BSD tools:
   `ls: chai-shp: No such file or directory`). It goes in a `quirk`, never in
   the answer.

@@ -493,12 +493,27 @@ def check_card(card: dict, where: str, pack_dir: Path, setups: set[str], report,
             report.error(where, f"proof showed {result.output!r}, but the card's answer is {card.get('answer')!r}")
 
 
+def coreutils_problem() -> str | None:
+    """Cards show GNU coreutils' messages (Git Bash, most Linux). Other coreutils, like the uutils that
+    Ubuntu 26.04 ships, word errors differently and print some in a different order."""
+    try:
+        done = subprocess.run(["ls", "--version"], capture_output=True, text=True,
+                              env={"PATH": "/usr/local/bin:/usr/bin:/bin", "LC_ALL": "C.UTF-8"})
+    except OSError as exc:
+        return f"can't run ls: {exc}"
+    first = (done.stdout.splitlines() or [""])[0]
+    if "GNU coreutils" not in first:
+        return (f"shell cards are checked against GNU coreutils, but ls here is {first or 'unknown'!r}. "
+                "Run the checker on a system with GNU coreutils (CI pins ubuntu-24.04).")
+    return None
+
+
 def git_version() -> str:
     done = subprocess.run([REAL_GIT, "--version"], capture_output=True, text=True)
     return done.stdout.strip()
 
 
-__all__ = ["check_card", "check_manifest", "lint_code", "hex_runs", "run", "clean", "mask_ids", "git_version"]
+__all__ = ["check_card", "check_manifest", "coreutils_problem", "lint_code", "hex_runs", "run", "clean", "mask_ids", "git_version"]
 
 if __name__ == "__main__":  # a quick look: python3 scripts/termcheck.py 'pwd\nls -a'
     import sys
