@@ -293,6 +293,26 @@
         "gulabi",
         "mint"
       ]
+    },
+    {
+      "id": "cleancode",
+      "title": "Clean code & refactoring",
+      "order": 30,
+      "colors": [
+        "haldi",
+        "cobalt",
+        "sindoor"
+      ]
+    },
+    {
+      "id": "testing",
+      "title": "Testing",
+      "order": 31,
+      "colors": [
+        "mint",
+        "peacock",
+        "gulabi"
+      ]
     }
   ],
   "sprinkleTopics": [
@@ -404,6 +424,8 @@
     "cards/27-debugging.json",
     "cards/28-handling.json",
     "cards/29-style.json",
+    "cards/30-cleancode.json",
+    "cards/31-testing.json",
     "cards/history.json",
     "cards/world.json",
     "cards/stories.json"

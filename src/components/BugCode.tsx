@@ -5,7 +5,7 @@ import { tokenizeLine } from '../engine/highlight';
 import { typedLines } from '../engine/typed';
 import type { Card } from '../engine/types';
 import { fonts, type Skin } from '../theme';
-import { OutputBlock, TracebackBlock } from './CodeBlock';
+import { OutputBlock, PytestBlock, TracebackBlock } from './CodeBlock';
 
 interface Props {
   card: Card;
@@ -95,7 +95,9 @@ export function BugCode({ card, skin, language, chosen, onAnswer, compact, note 
       </View>
       {note}
 
-      {card.traceback ? (
+      {card.pytest ? (
+        <PytestBlock report={card.pytest} skin={skin} compact={compact} />
+      ) : card.traceback ? (
         <TracebackBlock traceback={card.traceback} skin={skin} compact={compact} />
       ) : (
         <OutputBlock label="WHAT HAPPENS" output={card.error ? undefined : card.output} error={card.error} skin={skin} compact={compact} />

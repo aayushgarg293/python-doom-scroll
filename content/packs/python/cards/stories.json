@@ -552,5 +552,51 @@
     "doodle": "heart",
     "hook": "People who indent with spaces reported higher pay than tab users.",
     "body": "In 2017, a data scientist at Stack Overflow, David Robinson, looked at their developer survey and found that space users reported higher salaries than tab users. Nobody thinks the spaces caused it, but it made the old tabs-or-spaces argument even louder."
+  },
+  {
+    "id": "py-stories-062",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "rocket",
+    "hook": "A famous testing tool was written on a plane.",
+    "body": "In 1997 Kent Beck and Erich Gamma flew from Zurich to a conference in Atlanta and wrote JUnit on the way, pair programming on a laptop. It became Java's standard testing tool, and Python's own `unittest` was modelled on it.",
+    "mood": "zine"
+  },
+  {
+    "id": "py-stories-063",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "speech",
+    "hook": "Testing can show bugs, but never prove there are none.",
+    "body": "Computer scientist Edsger Dijkstra wrote that around 1970. Ten passing tests only mean those ten cases work. That's why testers hunt for the edges: zero, empty, one, negative, huge. Each one is a fresh chance to catch what you missed."
+  },
+  {
+    "id": "py-stories-064",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "Donald Knuth once warned: I've only proved this code correct.",
+    "body": "In a 1977 note he added: beware of bugs in the above code; I have only proved it correct, not tried it. Even a proof on paper can miss a slip. Running the code, with tests, is how you find out."
+  },
+  {
+    "id": "py-stories-065",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "book",
+    "hook": "The word refactoring caught on thanks to a 1999 book.",
+    "body": "Martin Fowler's *Refactoring* listed dozens of small, safe changes, like *Extract Function* and *Rename Variable*, each keeping behaviour the same. It also spread Kent Beck's phrase *code smell*: a hint, like a very long function, that something deserves a closer look."
+  },
+  {
+    "id": "py-stories-066",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "bug",
+    "hook": "A radiation machine's untested software hurt patients in the 1980s.",
+    "body": "The Therac-25, a cancer treatment machine, gave massive overdoses to at least six patients between 1985 and 1987. Its software had race conditions that showed up only when operators typed quickly, and it had never been properly tested on its own. It changed how safety software is checked."
   }
 ]
