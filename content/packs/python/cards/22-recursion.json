@@ -1,1 +1,354 @@
-[]
+[
+  {
+    "id": "py-recursion-001",
+    "type": "syntax",
+    "topic": "recursion",
+    "level": 2,
+    "hook": "A function that calls itself? Python is fine with that.",
+    "code": "def countdown(n):\n    if n == 0:\n        print(\"Go!\")\n        return\n    print(n)\n    countdown(n - 1)\ncountdown(3)",
+    "output": "3\n2\n1\nGo!",
+    "body": "Inside `countdown`, the last line calls `countdown` again, with `n` one smaller. A function calling itself is called **recursion**. countdown(3) prints 3 and calls countdown(2), which prints 2 and calls countdown(1), and so on down to 0, where it says Go! and stops."
+  },
+  {
+    "id": "py-recursion-002",
+    "type": "syntax",
+    "topic": "recursion",
+    "level": 2,
+    "note": "the stop sign",
+    "hook": "Every self-calling function needs a stop sign: the base case.",
+    "code": "def stairs(step):\n    if step == 0:\n        print(\"Ground floor\")\n    else:\n        print(\"Step\", step)\n        stairs(step - 1)\nstairs(2)",
+    "output": "Step 2\nStep 1\nGround floor",
+    "body": "The **base case** is the simple case where the function stops calling itself and just answers. Here it's `step == 0`. Every other call takes one step down and calls again, so each call gets closer to the base case. No base case, no way to stop."
+  },
+  {
+    "id": "py-recursion-003",
+    "type": "quiz",
+    "topic": "recursion",
+    "level": 2,
+    "hook": "Which part of countdown stops the calling?",
+    "code": "def countdown(n):\n    if n == 0:\n        print(\"Go!\")\n    else:\n        print(n)\n        countdown(n - 1)",
+    "options": [
+      "if n == 0: print(\"Go!\")",
+      "countdown(n - 1)",
+      "print(n)",
+      "def countdown(n):"
+    ],
+    "answer": "if n == 0: print(\"Go!\")",
+    "explanation": "That's the base case: when n reaches 0, it prints Go! and makes no new call. Every other branch calls countdown again."
+  },
+  {
+    "id": "py-recursion-004",
+    "type": "predict",
+    "topic": "recursion",
+    "level": 2,
+    "hook": "Three cups of chai. How many sips get printed?",
+    "code": "def chai(cups):\n    if cups == 0:\n        return\n    print(\"sip\")\n    chai(cups - 1)\nchai(3)",
+    "options": [
+      "sip\nsip\nsip",
+      "sip\nsip",
+      "sip\nsip\nsip\nsip",
+      "sip"
+    ],
+    "answer": "sip\nsip\nsip",
+    "explanation": "chai(3), chai(2) and chai(1) each print one sip. chai(0) hits the base case and returns before printing, so 3 sips in all."
+  },
+  {
+    "id": "py-recursion-005",
+    "type": "predict",
+    "topic": "recursion",
+    "level": 2,
+    "hook": "No stop sign at all. What does this print?",
+    "code": "def shout(word):\n    return shout(word + \"!\")\nprint(shout(\"Hi\"))",
+    "options": [
+      "Hi!",
+      "Hi! followed by endless !!!",
+      "None",
+      "Error"
+    ],
+    "answer": "Error",
+    "error": "RecursionError",
+    "explanation": "There's no base case, so shout calls itself again and again. After about 1000 calls deep, Python gives up with a RecursionError.",
+    "body": "A **RecursionError** means the calls went too deep. Python keeps a limit so a runaway function crashes with a clear message, instead of eating all the memory. When you see it, check two things: is there a base case, and does every call get closer to it?"
+  },
+  {
+    "id": "py-recursion-006",
+    "type": "bug",
+    "topic": "recursion",
+    "level": 2,
+    "hook": "It prints 3 again and again, then crashes. Spot the bug.",
+    "code": "def countdown(n):\n    if n == 0:\n        print(\"Go!\")\n        return\n    print(n)\n    countdown(n)\ncountdown(3)",
+    "fix": "def countdown(n):\n    if n == 0:\n        print(\"Go!\")\n        return\n    print(n)\n    countdown(n - 1)\ncountdown(3)",
+    "error": "RecursionError",
+    "explanation": "countdown(n) calls itself with the same n, so n never reaches 0. Each call must make the problem smaller: countdown(n - 1)."
+  },
+  {
+    "id": "py-recursion-007",
+    "type": "bug",
+    "topic": "recursion",
+    "level": 2,
+    "note": "5, 3, 1, -1...",
+    "hook": "Counting down in twos from 5 never lands on Go!",
+    "code": "def by_twos(n):\n    if n == 0:\n        print(\"Go!\")\n        return\n    print(n)\n    by_twos(n - 2)\nby_twos(5)",
+    "fix": "def by_twos(n):\n    if n <= 0:\n        print(\"Go!\")\n        return\n    print(n)\n    by_twos(n - 2)\nby_twos(5)",
+    "error": "RecursionError",
+    "explanation": "From 5, n goes 3, 1, -1, -3: it jumps right over 0, so n == 0 is never true. n <= 0 catches it on the way past."
+  },
+  {
+    "id": "py-recursion-008",
+    "type": "syntax",
+    "topic": "recursion",
+    "level": 2,
+    "hook": "Each call waits on the one it made, like stacked plates.",
+    "code": "def visit(n):\n    print(\"start\", n)\n    if n > 1:\n        visit(n - 1)\n    print(\"end\", n)\nvisit(2)",
+    "output": "start 2\nstart 1\nend 1\nend 2",
+    "body": "Picture a pile of plates. visit(2) starts, then puts visit(1) on top and waits. visit(1) finishes first, and only then does visit(2) carry on. This pile of waiting calls is the **call stack**. Calls always finish from the top down: last in, first out."
+  },
+  {
+    "id": "py-recursion-009",
+    "type": "truefalse",
+    "topic": "recursion",
+    "level": 2,
+    "hook": "Each call of a recursive function gets its own n.",
+    "answer": "True",
+    "explanation": "Every call has its own variables. When countdown(3) calls countdown(2), the new call has n = 2, while the waiting call still has n = 3.",
+    "proof": "def show(n):\n    if n > 0:\n        show(n - 1)\n    return n\nprint(show(3) == 3)"
+  },
+  {
+    "id": "py-recursion-010",
+    "type": "predict",
+    "topic": "recursion",
+    "level": 3,
+    "note": "watch where print went",
+    "hook": "Same countdown, but print moved below the call. Now what?",
+    "code": "def countdown(n):\n    if n == 0:\n        return\n    countdown(n - 1)\n    print(n)\ncountdown(3)",
+    "options": [
+      "3\n2\n1",
+      "1\n2\n3",
+      "3",
+      "Error"
+    ],
+    "answer": "1\n2\n3",
+    "explanation": "Each call waits for the deeper call before printing. countdown(1) finishes first and prints 1, then countdown(2) prints 2, then 3.",
+    "body": "This is the call stack at work. countdown(3) can't reach its `print` until countdown(2) is done, and that one waits on countdown(1). The top plate finishes first, so the numbers come out smallest first. Print **before** the call and you count down; print **after** and you count up."
+  },
+  {
+    "id": "py-recursion-011",
+    "type": "order",
+    "topic": "recursion",
+    "level": 2,
+    "hook": "Build a countdown, then start it from 2.",
+    "code": "def countdown(n):\n    if n == 0:\n        return\n    print(n)\n    countdown(n - 1)\ncountdown(2)",
+    "output": "2\n1",
+    "explanation": "def comes first, then the base case: if n == 0, return. print(n) shows 2 before the call to countdown(n - 1), so it counts down. The final line starts it all."
+  },
+  {
+    "id": "py-recursion-012",
+    "type": "syntax",
+    "topic": "recursion",
+    "level": 2,
+    "hook": "Recursion can hand answers back up, one call at a time.",
+    "code": "def factorial(n):\n    if n == 1:\n        return 1\n    return n * factorial(n - 1)\nprint(factorial(4))",
+    "output": "24",
+    "body": "A **factorial** multiplies a number by every whole number below it: 4 × 3 × 2 × 1 = 24. factorial(4) needs factorial(3), which needs factorial(2), down to factorial(1), which just returns 1. Then the answers travel back up: 1, 2, 6, 24."
+  },
+  {
+    "id": "py-recursion-013",
+    "type": "predict",
+    "topic": "recursion",
+    "level": 2,
+    "hook": "add_up(4) adds itself to everything below. What comes out?",
+    "code": "def add_up(n):\n    if n == 0:\n        return 0\n    return n + add_up(n - 1)\nprint(add_up(4))",
+    "options": [
+      "10",
+      "4",
+      "0",
+      "24"
+    ],
+    "answer": "10",
+    "explanation": "add_up(4) is 4 + add_up(3), which is 3 + add_up(2), and so on down to 0. Back up the chain: 4 + 3 + 2 + 1 + 0 = 10."
+  },
+  {
+    "id": "py-recursion-014",
+    "type": "quiz",
+    "topic": "recursion",
+    "level": 2,
+    "hook": "factorial(3) waits on factorial(2). Which call finishes first?",
+    "options": [
+      "factorial(1)",
+      "factorial(3)",
+      "factorial(2)",
+      "They all finish at once"
+    ],
+    "answer": "factorial(1)",
+    "explanation": "factorial(1) sits on top of the stack and answers right away with 1. Then factorial(2) can finish, and factorial(3) last of all."
+  },
+  {
+    "id": "py-recursion-015",
+    "type": "order",
+    "topic": "recursion",
+    "level": 2,
+    "hook": "Work out 3 × 2 × 1, store it, then show it.",
+    "code": "def factorial(n):\n    if n == 1:\n        return 1\n    return n * factorial(n - 1)\nways = factorial(3)\nprint(ways)",
+    "output": "6",
+    "explanation": "def comes first, with the base case before the recursive return. ways can only be worked out once factorial exists, and print needs ways to hold 6."
+  },
+  {
+    "id": "py-recursion-016",
+    "type": "syntax",
+    "topic": "recursion",
+    "level": 2,
+    "hook": "Add up a list: the first item plus the rest.",
+    "code": "def add(nums):\n    if nums == []:\n        return 0\n    return nums[0] + add(nums[1:])\nprint(add([20, 15, 10]))",
+    "output": "45",
+    "body": "`nums[1:]` is the list without its first item, so each call works on a shorter list. 20 + add([15, 10]), then 15 + add([10]), then 10 + add([]). An empty list is the base case: it adds up to 0. Back up the chain: 10, 25, 45."
+  },
+  {
+    "id": "py-recursion-017",
+    "type": "predict",
+    "topic": "recursion",
+    "level": 3,
+    "hook": "Peel off the first letter, put it last. Every time.",
+    "code": "def rev(word):\n    if word == \"\":\n        return \"\"\n    return rev(word[1:]) + word[0]\nprint(rev(\"chai\"))",
+    "options": [
+      "chai",
+      "iahc",
+      "c",
+      "hai"
+    ],
+    "answer": "iahc",
+    "explanation": "rev(\"chai\") is rev(\"hai\") + \"c\", which is rev(\"ai\") + \"h\" + \"c\", and so on. The first letters end up last, so the word comes out backwards."
+  },
+  {
+    "id": "py-recursion-018",
+    "type": "bug",
+    "topic": "recursion",
+    "level": 2,
+    "note": "the answer gets lost",
+    "hook": "Find the last player. Why does it print None?",
+    "code": "def last(team):\n    if len(team) == 1:\n        return team[0]\n    last(team[1:])\nsquad = [\"Rohit\", \"Gill\", \"Pant\"]\nprint(last(squad))",
+    "fix": "def last(team):\n    if len(team) == 1:\n        return team[0]\n    return last(team[1:])\nsquad = [\"Rohit\", \"Gill\", \"Pant\"]\nprint(last(squad))",
+    "output": "None",
+    "explanation": "The deepest call returns Pant, but the calls above it drop that answer, so the first call returns None. Each call must return what the next one hands back."
+  },
+  {
+    "id": "py-recursion-019",
+    "type": "predict",
+    "topic": "recursion",
+    "level": 2,
+    "hook": "factorial forgot one return. What happens now?",
+    "code": "def factorial(n):\n    if n == 1:\n        return 1\n    n * factorial(n - 1)\nprint(factorial(3))",
+    "options": [
+      "6",
+      "None",
+      "3",
+      "Error"
+    ],
+    "answer": "Error",
+    "error": "TypeError",
+    "explanation": "factorial(2) works out 2 but never returns it, so it hands back None. Then factorial(3) tries 3 * None, which is a TypeError."
+  },
+  {
+    "id": "py-recursion-020",
+    "type": "order",
+    "topic": "recursion",
+    "level": 2,
+    "hook": "Add up two bills, the first plus the rest.",
+    "code": "def add(nums):\n    if nums == []:\n        return 0\n    return nums[0] + add(nums[1:])\nprint(add([20, 15]))",
+    "output": "35",
+    "explanation": "def first, then the base case: if the list is empty, return 0. The recursive return comes after it, inside the function. Only then can print call add."
+  },
+  {
+    "id": "py-recursion-021",
+    "type": "quiz",
+    "topic": "recursion",
+    "level": 2,
+    "hook": "Adding up a plain list of bills. What's the simplest way?",
+    "options": [
+      "A for loop, or just sum(bills)",
+      "Recursion: it's always faster",
+      "A class with a method"
+    ],
+    "answer": "A for loop, or just sum(bills)",
+    "explanation": "Recursion works, but a loop is shorter and easier to read here, and sum() does it in one go. Save recursion for problems shaped like a tree.",
+    "body": "Anything recursion does, a loop can do too, and Python is usually happier with loops: they don't build a call stack. Recursion is the better fit when the data has things inside things, like folders inside folders. That's next."
+  },
+  {
+    "id": "py-recursion-022",
+    "type": "truefalse",
+    "topic": "recursion",
+    "level": 2,
+    "hook": "A loop can count down just as well as recursion.",
+    "answer": "True",
+    "explanation": "Both build the same 3, 2, 1. Recursion is one tool, not the only one. For a simple countdown the loop is often easier to read.",
+    "proof": "def down(n):\n    if n == 0:\n        return []\n    return [n] + down(n - 1)\nlooped, n = [], 3\nwhile n > 0:\n    looped.append(n)\n    n -= 1\nprint(down(3) == looped)"
+  },
+  {
+    "id": "py-recursion-023",
+    "type": "syntax",
+    "topic": "recursion",
+    "level": 3,
+    "hook": "Lists inside lists, like folders inside folders. Count everything.",
+    "code": "def count(box):\n    if not isinstance(box, list):\n        return 1\n    each = [count(b) for b in box]\n    return sum(each)\nshelf = [1, [2, 3], [4, [5]]]\nprint(len(shelf), count(shelf))",
+    "output": "3 5",
+    "body": "`isinstance(box, list)` asks: is this a list? If not, it's a single item: count it as 1. If it is, count every item inside, and any of those may be a list too. len only sees 3 things at the top; count opens every folder and finds 5."
+  },
+  {
+    "id": "py-recursion-024",
+    "type": "predict",
+    "topic": "recursion",
+    "level": 3,
+    "hook": "Money hidden in boxes inside boxes. What's the total?",
+    "code": "def total(box):\n    if not isinstance(box, list):\n        return box\n    each = [total(b) for b in box]\n    return sum(each)\nprint(total([10, [20, [5]], 5]))",
+    "options": [
+      "40",
+      "10",
+      "35",
+      "Error"
+    ],
+    "answer": "40",
+    "explanation": "A number is returned as it is. A list adds up the totals of whatever is inside, opening every box: 10 + 25 + 5 = 40."
+  },
+  {
+    "id": "py-recursion-025",
+    "type": "truefalse",
+    "topic": "recursion",
+    "level": 2,
+    "hook": "Python stops a function after about 1000 calls deep.",
+    "answer": "True",
+    "explanation": "Python keeps a depth limit of about 1000 calls, then raises RecursionError. It's a safety net. Very deep problems usually suit a loop better.",
+    "proof": "def dig(depth):\n    try:\n        return dig(depth + 1)\n    except RecursionError:\n        return depth\nprint(900 < dig(1) < 1100)"
+  },
+  {
+    "id": "py-recursion-026",
+    "type": "predict",
+    "topic": "recursion",
+    "level": 3,
+    "mood": "arcade",
+    "doodle": "game",
+    "hook": "Boss level: fib(4) keeps calling itself. How many calls in all?",
+    "code": "calls = []\ndef fib(n):\n    calls.append(n)\n    if n < 2:\n        return n\n    return fib(n - 1) + fib(n - 2)\nprint(fib(4), len(calls))",
+    "options": [
+      "3 9",
+      "3 4",
+      "3 5",
+      "3 8"
+    ],
+    "answer": "3 9",
+    "explanation": "Every call above 1 makes two more calls, and fib(2) gets worked out twice. Counting the first call: 4, 3, 2, 1, 0, 1, 2, 1, 0. That's 9.",
+    "body": "fib gives numbers where each one is the sum of the two before it: 0, 1, 1, 2, 3, so fib(4) is 3. Each call adds its n to `calls`, so `len(calls)` counts every call. The same small answers get worked out again and again, which is why this gets slow fast."
+  },
+  {
+    "id": "py-recursion-027",
+    "type": "syntax",
+    "topic": "recursion",
+    "level": 2,
+    "doodle": "rocket",
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: add up the digits of any number.",
+    "code": "def digit_sum(n):\n    if n < 10:\n        return n\n    last = n % 10\n    rest = n // 10\n    return last + digit_sum(rest)\nprint(digit_sum(2024))",
+    "output": "8",
+    "body": "Type this into a real file and run it. `n % 10` is the last digit (4), and `n // 10` is the rest (202). A single digit is the base case. Then try your phone number, and add a print inside to watch each call."
+  }
+]
