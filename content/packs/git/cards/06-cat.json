@@ -1,0 +1,158 @@
+[
+  {
+    "id": "git-cat-001",
+    "type": "syntax",
+    "topic": "cat",
+    "level": 1,
+    "hook": "Read a whole file without opening any app.",
+    "start": "shop-folder",
+    "code": "cat menu.txt",
+    "output": "chai\nsamosa",
+    "body": "`cat` prints everything inside a file, top to bottom, right in the terminal. No app opens, no window pops up. It's the quickest way to peek inside a text file.",
+    "note": "the whole file, instantly",
+    "doodle": "book"
+  },
+  {
+    "id": "git-cat-002",
+    "type": "predict",
+    "topic": "cat",
+    "level": 1,
+    "hook": "Read a file you just touched. What appears?",
+    "code": "touch bills.txt\ncat bills.txt\nls",
+    "options": [
+      "bills.txt",
+      "cat: bills.txt: No such file or directory\nbills.txt",
+      "(empty file)\nbills.txt",
+      "touch\nbills.txt"
+    ],
+    "answer": "bills.txt",
+    "explanation": "A touched file is empty, so `cat` has nothing to print: no message, not even a blank line. Only `ls` shows anything.",
+    "doodle": "question"
+  },
+  {
+    "id": "git-cat-003",
+    "type": "bug",
+    "topic": "cat",
+    "level": 1,
+    "hook": "The prices refuse to show up. Which line slipped?",
+    "start": "shop-folder",
+    "code": "cat menu.txt\ncat price.txt",
+    "fix": "cat menu.txt\ncat prices.txt",
+    "output": "chai\nsamosa\ncat: price.txt: No such file or directory",
+    "explanation": "The file is `prices.txt`, with an s. `cat` needs the exact name, so a one-letter slip means \"No such file\". Check with `ls`.",
+    "body": "\"No such file or directory\" almost always means a typo or the wrong folder. Run `ls` to see the real names, or press Tab to let the terminal finish the name for you."
+  },
+  {
+    "id": "git-cat-004",
+    "type": "predict",
+    "topic": "cat",
+    "level": 1,
+    "hook": "Point cat at a folder instead of a file.",
+    "start": "shop-folder",
+    "code": "cd ..\ncat chai-shop",
+    "options": [
+      "cat: chai-shop: Is a directory",
+      "menu.txt  prices.txt",
+      "chai\nsamosa\nchai 15\nsamosa 20",
+      "cat: chai-shop: No such file or directory"
+    ],
+    "answer": "cat: chai-shop: Is a directory",
+    "explanation": "`cat` only reads files. A folder (a \"directory\") has no text of its own to print, so cat says what it is. To see what's inside, use `ls`.",
+    "doodle": "arrow"
+  },
+  {
+    "id": "git-cat-005",
+    "type": "syntax",
+    "topic": "cat",
+    "level": 1,
+    "hook": "Name two files and cat glues them together.",
+    "start": "shop-folder",
+    "code": "cat menu.txt prices.txt",
+    "output": "chai\nsamosa\nchai 15\nsamosa 20",
+    "body": "`cat` is short for **concatenate**: joining things end to end. Give it several files and it prints them one after another, in the order you named them, as if they were one long file. Neither file changes.",
+    "note": "con-CAT-enate"
+  },
+  {
+    "id": "git-cat-006",
+    "type": "predict",
+    "topic": "cat",
+    "level": 1,
+    "hook": "Touch a menu that already has items, then read it.",
+    "files": {
+      "menu.txt": "chai\nsamosa\n"
+    },
+    "code": "touch menu.txt\ncat menu.txt\nls",
+    "options": [
+      "chai\nsamosa\nmenu.txt",
+      "menu.txt",
+      "touch: cannot touch 'menu.txt': File exists\nmenu.txt",
+      "chai\nsamosa\nmenu.txt  menu.txt"
+    ],
+    "answer": "chai\nsamosa\nmenu.txt",
+    "explanation": "`touch` never empties a file that's already there, and cat proves it: both items are still on the menu. Still one file, too.",
+    "doodle": "heart"
+  },
+  {
+    "id": "git-cat-007",
+    "type": "truefalse",
+    "topic": "cat",
+    "level": 1,
+    "hook": "Reading a file with cat can change what's inside it.",
+    "files": {
+      "menu.txt": "chai\nsamosa\n"
+    },
+    "answer": "False",
+    "explanation": "`cat` only reads. Run it a hundred times and the file stays exactly the same, so it's always safe to peek.",
+    "proof": "cp menu.txt before.txt\ncat menu.txt > seen.txt\ncmp -s menu.txt before.txt && echo False || echo True",
+    "doodle": "tick"
+  },
+  {
+    "id": "git-cat-008",
+    "type": "order",
+    "topic": "cat",
+    "level": 1,
+    "hook": "Go into the shop, check where you are, then read the menu.",
+    "start": "shop-folder",
+    "setup": "cd ..",
+    "scene": "You're in your home folder; chai-shop holds menu.txt and prices.txt.",
+    "code": "cd chai-shop\npwd\nls\ncat menu.txt",
+    "output": "/home/riya/chai-shop\nmenu.txt  prices.txt\nchai\nsamosa",
+    "explanation": "`cd` first, or nothing else finds the shop. Then `pwd` says where you are, `ls` shows the files, and `cat` reads one.",
+    "doodle": "squiggle"
+  },
+  {
+    "id": "git-cat-009",
+    "type": "predict",
+    "topic": "cat",
+    "level": 2,
+    "mood": "arcade",
+    "hook": "Boss round: three files, but one of them doesn't exist.",
+    "files": {
+      "tea.txt": "chai\n",
+      "snack.txt": "vada\n"
+    },
+    "code": "cat tea.txt nope.txt snack.txt",
+    "options": [
+      "chai\ncat: nope.txt: No such file or directory\nvada",
+      "cat: nope.txt: No such file or directory",
+      "chai\ncat: nope.txt: No such file or directory",
+      "chai\nvada"
+    ],
+    "answer": "chai\ncat: nope.txt: No such file or directory\nvada",
+    "explanation": "`cat` works through the names in order. It prints the tea, complains about the missing file, then carries on and prints the snack anyway."
+  },
+  {
+    "id": "git-cat-010",
+    "type": "syntax",
+    "topic": "cat",
+    "level": 1,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: make cat read, then make it complain.",
+    "code": "mkdir cat-test\ncd cat-test\ntouch notes.txt\ncat notes.txt\ncat notes.txt nope.txt\ncd ..\ncat cat-test",
+    "output": "cat: nope.txt: No such file or directory\ncat: cat-test: Is a directory",
+    "body": "Open a terminal (Terminal on a Mac, Git Bash on Windows) and type these one at a time. The empty file prints nothing, then you meet both of cat's complaints on purpose. Errors are just messages: nothing broke. Next up: putting words inside files.",
+    "doodle": "idea"
+  }
+]

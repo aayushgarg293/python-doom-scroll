@@ -24,7 +24,11 @@ env:
 jobs:
   checks:
     name: Cards + code checks
-    runs-on: ubuntu-latest
+    # Shell cards (the Git pack) show GNU coreutils' messages, as Git Bash and most
+    # Linux machines print them. ubuntu-latest (26.04) ships uutils instead, whose
+    # messages differ, so this job stays on 24.04. scripts/termcheck.py refuses
+    # to check shell cards without GNU coreutils.
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5

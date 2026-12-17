@@ -1,0 +1,72 @@
+[
+  {
+    "id": "git-history-001",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "book",
+    "hook": "The commands you're learning are over 50 years old.",
+    "body": "In 1969, Ken Thompson and Dennis Ritchie began building an operating system called **Unix** at Bell Labs in the USA. Its first manual, dated November 1971, already has `ls`, `cat`, `cp`, `mv` and `rm`. Today's Macs and Linux computers follow Unix's design, which is why they still understand those same short words."
+  },
+  {
+    "id": "git-history-002",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "note": "born again, get it?",
+    "hook": "The program reading your commands is named after a pun.",
+    "body": "The program that reads what you type in a terminal is called a **shell**. Git Bash and many Linux computers use **bash**, written by Brian Fox for the GNU Project and first released in 1989. It replaced `sh`, an older shell by Stephen Bourne, so its full name is the Bourne-Again SHell."
+  },
+  {
+    "id": "git-history-003",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "question",
+    "hook": "Why does a squiggle mean home? Maybe an old keyboard.",
+    "body": "In `~/chai-shop`, the `~` means your home folder. A popular story says why: in the late 1970s, many programmers typed on a terminal called the ADM-3A, and on its keyboard the `~` key also said HOME. Nobody has proved that's where the idea came from, but it's a lovely clue."
+  },
+  {
+    "id": "git-history-004",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "Before screens, the computer typed its answers on paper.",
+    "body": "Early Unix users sat at **teletypewriters**: electric typewriters wired to the computer. You typed a command, and the machine clattered out the reply on a roll of paper. The word got shortened to **tty**, and it never left. Type `tty` in a terminal today and it still answers with your terminal's name."
+  },
+  {
+    "id": "git-history-005",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "rocket",
+    "hook": "Git was born because Linux lost its free tool.",
+    "body": "From 2002, the people building Linux tracked their code with BitKeeper, a paid tool they were allowed to use for free. In April 2005, after a row, that free deal ended. So Linus Torvalds, who started Linux, wrote his own tool: Git. Within days, Git was keeping track of its own code."
+  },
+  {
+    "id": "git-history-006",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "note": "still there!",
+    "hook": "Git's very first save called it a manager from hell.",
+    "body": "A **commit** is a saved snapshot of a project. Git's first one, made by Linus Torvalds on 7 April 2005, has this message: *Initial revision of \"git\", the information manager from hell*. More than twenty years later, that commit is still in Git's history, and anyone can look it up."
+  },
+  {
+    "id": "git-history-007",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "sparkle",
+    "hook": "Git is a British insult, and that's on purpose.",
+    "body": "In British slang, a *git* is an annoying, unpleasant person. Linus Torvalds joked that he names all his projects after himself: first Linux, now Git. Git's own README plays along. It calls Git \"the stupid content tracker\" and offers meanings to suit your mood, like \"global information tracker\" on days it works."
+  },
+  {
+    "id": "git-history-008",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "Git's inventor handed it over after about four months.",
+    "body": "Linus Torvalds wanted to get back to Linux. So in July 2005 he passed Git into the care of Junio Hamano, one of its early helpers. Junio has led Git ever since, and was still its maintainer at Git's 20th birthday in 2025. A **maintainer** decides which changes get in."
+  }
+]

@@ -1,0 +1,172 @@
+[
+  {
+    "id": "git-ls-001",
+    "type": "syntax",
+    "topic": "ls",
+    "level": 1,
+    "hook": "Two letters show you everything in the folder you're in.",
+    "start": "shop-folder",
+    "code": "ls",
+    "output": "menu.txt  prices.txt",
+    "body": "`ls` is short for **list**. It shows the names of the files and folders where you are right now, side by side. It's the terminal's version of opening a folder and looking inside.",
+    "note": "lower-case L, not one",
+    "doodle": "arrow"
+  },
+  {
+    "id": "git-ls-002",
+    "type": "syntax",
+    "topic": "ls",
+    "level": 1,
+    "hook": "You type ls and nothing comes back. Did it break?",
+    "code": "ls",
+    "output": "",
+    "body": "Riya's home folder is empty, so `ls` has nothing to list, and it says nothing at all. No news is good news: many commands stay quiet when all is well. An error would always come with a message.",
+    "doodle": "question"
+  },
+  {
+    "id": "git-ls-003",
+    "type": "syntax",
+    "topic": "ls",
+    "level": 1,
+    "hook": "Peek inside another folder without going into it.",
+    "setup": "mkdir chai-shop\ntouch chai-shop/menu.txt chai-shop/prices.txt",
+    "scene": "You're in your home folder. It holds a chai-shop folder.",
+    "code": "pwd\nls chai-shop",
+    "output": "/home/riya\nmenu.txt  prices.txt",
+    "body": "Put a folder's name after `ls` and it lists that folder instead. You stay exactly where you were: `pwd` still says home. The extra word is called an **argument**: it tells the command what to work on.",
+    "doodle": "circle"
+  },
+  {
+    "id": "git-ls-004",
+    "type": "syntax",
+    "topic": "ls",
+    "level": 1,
+    "hook": "Plain ls says empty. ls -a disagrees.",
+    "code": "ls\nls -a",
+    "output": ".  ..  .gitconfig",
+    "body": "A word starting with a dash is an **option**: it changes how a command behaves. `-a` means **all**, hidden files included. `.gitconfig` holds Git's settings. The `.` means this folder and `..` the folder above it; they show up in every folder.",
+    "note": "options start with -"
+  },
+  {
+    "id": "git-ls-005",
+    "type": "truefalse",
+    "topic": "ls",
+    "level": 1,
+    "hook": "Plain ls skips any file whose name starts with a dot.",
+    "setup": "touch .plan",
+    "scene": "Your home folder holds one file, called .plan.",
+    "answer": "True",
+    "explanation": "A leading dot makes a file hidden. Settings files use it to stay out of your way. Git's own .git folder and .gitignore file are hidden the same way.",
+    "proof": "[ -z \"$(ls)\" ] && echo True || echo False"
+  },
+  {
+    "id": "git-ls-006",
+    "type": "predict",
+    "topic": "ls",
+    "level": 1,
+    "hook": "Which name is a folder? Add -F and find out.",
+    "setup": "mkdir chai-shop\ntouch notes.txt",
+    "scene": "Your home folder holds a folder and a file.",
+    "code": "ls -F",
+    "options": [
+      "chai-shop/  notes.txt",
+      "chai-shop  notes.txt",
+      "chai-shop  notes.txt/",
+      "chai-shop/  notes.txt/"
+    ],
+    "answer": "chai-shop/  notes.txt",
+    "explanation": "-F puts a / after every folder's name. Files get no mark. Now you can't mix them up, even when a folder's name looks like a file's.",
+    "doodle": "star"
+  },
+  {
+    "id": "git-ls-007",
+    "type": "predict",
+    "topic": "ls",
+    "level": 1,
+    "hook": "One letter missing from the folder name. What does ls say?",
+    "setup": "mkdir chai-shop",
+    "scene": "Your home folder holds a folder called chai-shop.",
+    "code": "ls chai-shp",
+    "options": [
+      "ls: cannot access 'chai-shp': No such file or directory",
+      "bash: chai-shp: command not found",
+      "chai-shop",
+      "bash: ls: command not found"
+    ],
+    "answer": "ls: cannot access 'chai-shp': No such file or directory",
+    "explanation": "ls ran fine, but there's nothing called chai-shp here. The message quotes the exact name it looked for, so you can spot the typo.",
+    "quirk": "On a Mac, the message is shorter: ls: chai-shp: No such file or directory"
+  },
+  {
+    "id": "git-ls-008",
+    "type": "predict",
+    "topic": "ls",
+    "level": 1,
+    "hook": "Files made in a random order. How does ls line them up?",
+    "setup": "touch samosa.txt chai.txt vada-pav.txt",
+    "scene": "Riya made samosa.txt, then chai.txt, then vada-pav.txt.",
+    "code": "ls",
+    "options": [
+      "chai.txt  samosa.txt  vada-pav.txt",
+      "samosa.txt  chai.txt  vada-pav.txt",
+      "vada-pav.txt  samosa.txt  chai.txt",
+      "chai.txt  vada-pav.txt  samosa.txt"
+    ],
+    "answer": "chai.txt  samosa.txt  vada-pav.txt",
+    "explanation": "ls sorts names from A to Z, not by when they were made. c comes before s, and s before v.",
+    "doodle": "samosa"
+  },
+  {
+    "id": "git-ls-009",
+    "type": "bug",
+    "topic": "ls",
+    "level": 1,
+    "hook": "Riya wants to see the hidden files. The shell is confused.",
+    "code": "ls\nls-a",
+    "fix": "ls\nls -a",
+    "output": "bash: ls-a: command not found",
+    "explanation": "Without a space, ls-a is one word, and there's no command by that name. A space separates the command from its option: ls -a."
+  },
+  {
+    "id": "git-ls-010",
+    "type": "order",
+    "topic": "ls",
+    "level": 1,
+    "hook": "Where am I, what's here, what's hidden? Put them in order.",
+    "start": "shop-folder",
+    "code": "pwd\nls\nls -a",
+    "output": "/home/riya/chai-shop\nmenu.txt  prices.txt\n.  ..  menu.txt  prices.txt",
+    "explanation": "pwd prints the folder's address. Plain ls lists the two files; ls -a adds the dot entries for this folder and the one above."
+  },
+  {
+    "id": "git-ls-011",
+    "type": "predict",
+    "topic": "ls",
+    "level": 2,
+    "mood": "arcade",
+    "hook": "Boss round: two options at once. Read every mark.",
+    "setup": "mkdir chai-shop\ntouch menu.txt .plan",
+    "scene": "Your home folder holds chai-shop, menu.txt and a hidden .plan.",
+    "code": "ls -aF",
+    "options": [
+      "./  ../  .gitconfig  .plan  chai-shop/  menu.txt",
+      "chai-shop/  menu.txt",
+      ".  ..  .gitconfig  .plan  chai-shop  menu.txt",
+      "./  ../  .gitconfig/  .plan/  chai-shop/  menu.txt/"
+    ],
+    "answer": "./  ../  .gitconfig  .plan  chai-shop/  menu.txt",
+    "explanation": "-aF is -a and -F squeezed together. -a shows hidden names, -F adds / to folders, and . and .. are folders too. Dots sort before letters."
+  },
+  {
+    "id": "git-ls-012",
+    "type": "syntax",
+    "topic": "ls",
+    "level": 1,
+    "tags": ["try-it"],
+    "hook": "Your turn: look around your own home folder.",
+    "code": "pwd\nls\nls -a\nls -F",
+    "output": "/home/riya\n.  ..  .gitconfig",
+    "body": "Open **Terminal** on a Mac, or **Git Bash** on Windows, and type these one by one. Your home holds far more than Riya's: Desktop, Documents, Downloads. Spot which are folders with `-F`, and how many hidden files `-a` finds.",
+    "doodle": "rocket"
+  }
+]
