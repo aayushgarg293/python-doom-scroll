@@ -22,7 +22,7 @@ const GRID_MAX_CHARS = 10;
 const GRID_MAX_TABLE_CHARS = 14;
 const GRID_MAX_TABLE_LINES = 4;
 
-/** Tap-to-answer stickers for predict and quiz cards. */
+/** Tap-to-answer stickers for predict, quiz and trace cards. */
 export function AnswerOptions({ card, skin, chosen, onAnswer, compact }: Props) {
   const { words } = usePackLook();
   const options = card.options ?? [];
@@ -39,8 +39,8 @@ export function AnswerOptions({ card, skin, chosen, onAnswer, compact }: Props) 
     tables.size > 0
       ? options.every((o) => o.split('\n').length <= GRID_MAX_TABLE_LINES && o.split('\n').every((l) => l.length <= GRID_MAX_TABLE_CHARS))
       : options.every((o) => o.length <= GRID_MAX_CHARS);
-  // Predict options are program output, so they're shown in the code font.
-  const mono = card.type === 'predict';
+  // Predict options are program output and trace options are values, so they're shown in the code font.
+  const mono = card.type === 'predict' || card.type === 'trace';
   const [bump] = useState(() => new Animated.Value(0));
 
   return (

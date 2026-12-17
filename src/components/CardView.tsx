@@ -18,6 +18,7 @@ import { CodeBlock, FileLabel, FilesBlock, hasModule, OutputBlock, TracebackBloc
 import { Doodle } from './Doodle';
 import { RichText } from './RichText';
 import { Texture } from './Texture';
+import { TraceTable } from './TraceTable';
 import { TrueFalse } from './TrueFalse';
 import { Verdict } from './Verdict';
 
@@ -33,6 +34,7 @@ const DEFAULT_DOODLE: Record<CardType, string> = {
   bug: 'bug',
   order: 'arrow',
   cover: 'sparkle',
+  trace: 'squiggle',
 };
 
 export interface CardViewProps {
@@ -87,7 +89,7 @@ function revealSpace(card: Card, answered: boolean, expanded: boolean, width: nu
     const verdict = 18 + 40 + 8 + lines(card.explanation) * lineHeight + (card.body ? 36 : 0);
     return verdict + 80 + 44 + lineCount * (compact ? 20 : 24) + (outputLines - 1) * (compact ? 19 : 22) - 30;
   }
-  const answerable = card.type === 'predict' || card.type === 'quiz' || card.type === 'truefalse';
+  const answerable = card.type === 'predict' || card.type === 'quiz' || card.type === 'truefalse' || card.type === 'trace';
   if (answerable) {
     if (answered) return 0;
     const verdict = 18 + 40 + 8 + lines(card.explanation) * lineHeight + (card.error ? 30 : 0) + (card.body ? 36 : 0);
@@ -288,6 +290,7 @@ function CardViewInner(props: CardViewProps) {
                 {hasModule(card.files) ? <FileLabel name="main.py" skin={skin} extra="the one you run" /> : null}
                 <CodeBlock code={card.code} skin={skin} language={language} stdin={card.stdin} added={card.added} compact={compact} />
                 {note}
+                {card.type === 'trace' ? <TraceTable card={card} skin={skin} chosen={chosen} compact={compact} /> : null}
                 {card.type === 'syntax' && card.traceback ? (
                   <>
                     {/* Whatever printed before the crash, then Python's message, as in a terminal. */}
@@ -319,14 +322,20 @@ function CardViewInner(props: CardViewProps) {
               </View>
             ) : null}
 
-            {card.type === 'predict' || card.type === 'quiz' ? (
+            {card.type === 'predict' || card.type === 'quiz' || card.type === 'trace' ? (
               <View style={[styles.block, compact && styles.blockCompact]}>
                 {!card.code ? note : null}
                 <AnswerOptions card={card} skin={skin} chosen={chosen} onAnswer={answer} compact={compact} />
               </View>
             ) : null}
 
-            {answered && (card.type === 'predict' || card.type === 'quiz' || card.type === 'truefalse' || card.type === 'bug' || card.type === 'order') ? (
+            {answered &&
+            (card.type === 'predict' ||
+              card.type === 'quiz' ||
+              card.type === 'truefalse' ||
+              card.type === 'bug' ||
+              card.type === 'order' ||
+              card.type === 'trace') ? (
               <Verdict
                 cardId={card.id}
                 skin={skin}

@@ -4,7 +4,7 @@
  * card against these rules before it ships.
  */
 
-export type CardType = 'fact' | 'syntax' | 'predict' | 'quiz' | 'truefalse' | 'bug' | 'order' | 'cover';
+export type CardType = 'fact' | 'syntax' | 'predict' | 'quiz' | 'truefalse' | 'bug' | 'order' | 'cover' | 'trace';
 
 /**
  * A card's costume. Most cards wear the app's home look; a mood dresses a card
@@ -54,6 +54,16 @@ export interface Card {
   tags?: CardTag[];
   /** Overrides the topic's mood for this one card. */
   mood?: Mood;
+  /** Trace cards: the variables shown as the table's columns. */
+  watch?: string[];
+  /**
+   * Trace cards: the table, as each value's repr() text. The first row is the
+   * values just before the loop starts, then a row per pass ("\u2013" for a
+   * variable that doesn't exist yet). Recorded by running the code.
+   */
+  rows?: string[][];
+  /** Trace cards: the cell the reader fills in, [row, column] counted from 0. Its text is the answer. */
+  blank?: [number, number];
   /** A short handwritten aside, like a note in the margin ("look at the P!"). */
   note?: string;
   /** Cover cards: the name of an illustration the pack registers in its `images` (from its `art/` folder). */

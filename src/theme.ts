@@ -92,6 +92,7 @@ const HOME_LABELS: Skin['labels'] = {
   bug: 'SPOT THE BUG',
   order: 'PUT IT IN ORDER',
   cover: 'NEW STAGE',
+  trace: 'FILL THE TABLE',
   'try-it': 'TRY IT YOURSELF',
 };
 
@@ -171,6 +172,7 @@ const ARCADE: Skin = {
     bug: '> BUG HUNT',
     order: '> SORT THE CODE',
     cover: '> NEW WORLD',
+    trace: '> TRACE IT',
     'try-it': '> SIDE QUEST',
   },
   moreLabel: 'PRESS START ▶',
@@ -214,6 +216,7 @@ const ZINE: Skin = {
     bug: 'Spot the bug',
     order: 'Put it in order',
     cover: 'A new chapter',
+    trace: 'Fill the table',
     'try-it': 'Try it yourself',
   },
   moreLabel: 'Tell me more ↓',
