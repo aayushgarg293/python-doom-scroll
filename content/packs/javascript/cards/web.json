@@ -99,5 +99,71 @@
     "note": "wat?!",
     "hook": "A four-minute joke talk about JavaScript became a programmer classic.",
     "body": "In 2012, Gary Bernhardt gave a short talk called **Wat** at CodeMash, a conference in Ohio. He typed tiny sums into Ruby and JavaScript, got baffling answers, and the room laughed at each one. Many of JavaScript's \"wat\" moments come from type conversion, the same rules behind `'5' * 2` and the loose `==`."
+  },
+  {
+    "id": "js-web-012",
+    "type": "fact",
+    "topic": "web",
+    "level": 1,
+    "doodle": "bug",
+    "note": "just 11 lines!",
+    "hook": "Deleting 11 lines of code once broke thousands of projects.",
+    "body": "In March 2016, after a fight over a package name, a coder removed all his packages from npm. One was **left-pad**, 11 lines that add spaces to the start of text. Thousands of projects, including Babel and React Native, used it and suddenly failed to build. npm put it back and changed its rules on removing packages."
+  },
+  {
+    "id": "js-web-013",
+    "type": "fact",
+    "topic": "web",
+    "level": 1,
+    "doodle": "circle",
+    "hook": "After almost 27 years, Microsoft retired Internet Explorer.",
+    "body": "Internet Explorer first came out in August 1995. Its last version, IE 11, arrived in 2013. On June 15, 2022, Microsoft retired it on most versions of Windows 10: opening it sends you to **Microsoft Edge** instead. Since January 2020, Edge has been built on Chromium, the same open code as Google Chrome."
+  },
+  {
+    "id": "js-web-014",
+    "type": "fact",
+    "topic": "web",
+    "level": 1,
+    "doodle": "speech",
+    "hook": "Google Docs started as someone else's little web app.",
+    "body": "In August 2005, three programmers launched **Writely**, a word processor that ran inside a web page, so there was nothing to install. Several people could edit one document from different computers. Google bought their company in March 2006, and Writely became the start of Google Docs."
+  },
+  {
+    "id": "js-web-015",
+    "type": "fact",
+    "topic": "web",
+    "level": 1,
+    "doodle": "book",
+    "note": "comics, not slides",
+    "hook": "Google announced its browser with a 38-page comic book.",
+    "body": "On September 1, 2008, a day before Chrome came out, Google released a comic drawn by Scott McCloud, a well-known comics artist. Panel by panel, it explained how the new browser worked inside. Google admitted it had sent the comic out a little early, so the news broke before the launch."
+  },
+  {
+    "id": "js-web-016",
+    "type": "fact",
+    "topic": "web",
+    "level": 1,
+    "doodle": "sparkle",
+    "hook": "Browsers learned a fourth language, and it isn't JavaScript.",
+    "body": "**WebAssembly** is a compact code format that browsers run very fast. Programs in languages like C++ or Rust can be turned into it. By November 2017, Chrome, Firefox, Safari and Edge all supported it. In 2019 the W3C, the web's standards group, called it the web's fourth language, after HTML, CSS and JavaScript. It works beside JavaScript, not instead."
+  },
+  {
+    "id": "js-web-017",
+    "type": "fact",
+    "topic": "web",
+    "level": 1,
+    "doodle": "game",
+    "note": "press space!",
+    "hook": "Chrome hides a dinosaur game for when your internet dies.",
+    "body": "Lose your connection in Chrome and a little T-Rex appears. Press space or tap it, and it runs and jumps over cacti. Chrome's designers made it in 2014, and the game is written in JavaScript. In 2018 Google said about 270 million games were played every month, many in places where mobile data is patchy or costly."
+  },
+  {
+    "id": "js-web-018",
+    "type": "fact",
+    "topic": "web",
+    "level": 1,
+    "doodle": "squiggle",
+    "hook": "Mozilla's name began as a joke about beating another browser.",
+    "body": "Inside Netscape, the browser's code name was **Mozilla**, a mix of \"Mosaic killer\" and Godzilla. Mosaic was the browser Netscape set out to beat. Programmer Jamie Zawinski is credited with the name. When Netscape shared its code in 1998, the new open project took the name Mozilla, and later made Firefox."
   }
 ]

@@ -99,5 +99,69 @@
     "note": "try it in a sheet",
     "hook": "Google Sheets has JavaScript hiding inside it.",
     "body": "**Google Apps Script**, launched in 2009, lets you write JavaScript that works with Google's apps. A short script can fill in a spreadsheet, add events to a calendar or send emails for you. Open a sheet, choose Extensions, then Apps Script, and you're writing JavaScript."
+  },
+  {
+    "id": "js-world-012",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "rocket",
+    "hook": "Node.js isn't the only way to run JavaScript anymore.",
+    "body": "**Bun** 1.0 came out in September 2023, made by Jarred Sumner. Like Node, it's a **runtime**: a program that runs JavaScript outside a browser. It's written in a language called Zig and uses JavaScriptCore, the engine from Apple's Safari, instead of Chrome's V8. It aims to be fast and to run code written for Node."
+  },
+  {
+    "id": "js-world-013",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "game",
+    "hook": "Minecraft lets you change its world with JavaScript.",
+    "body": "Minecraft's Bedrock edition, the one on phones, consoles and Windows, has a **Script API**: a way for your code to talk to the game. Microsoft's beginner guide uses JavaScript to make mobs, blocks and items behave in new ways, like reacting when a player does something. The scripts ship inside add-ons that players install."
+  },
+  {
+    "id": "js-world-014",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "game",
+    "note": "13 KB, whole game",
+    "hook": "Every year, people build whole games in 13 kilobytes of JavaScript.",
+    "body": "**js13kGames**, started by Andrzej Mazur in 2012, is a contest that runs from August 13 to September 13. Each game must run in a browser and fit in a zip file (a squeezed-down file) of at most 13 kilobytes. A single phone photo is often hundreds of times bigger. A theme is announced at the start."
+  },
+  {
+    "id": "js-world-015",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "A 2018 demo let you steer Pac-Man with your webcam.",
+    "body": "In March 2018, Google released **TensorFlow.js**, a library (ready-made code) for **machine learning**: programs that learn from examples instead of following rules you write. It runs in the browser, in JavaScript. In one demo, you showed your webcam a few poses for up, down, left and right, then played Pac-Man with them."
+  },
+  {
+    "id": "js-world-016",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "book",
+    "hook": "Some PDF files have JavaScript tucked inside them.",
+    "body": "In Adobe Acrobat, a PDF form can carry little JavaScript programs. They add up the total on an order form, check that a date is filled in properly, or work out one box from others. Adobe publishes a whole guide to writing them. The same language you're learning runs inside a document."
+  },
+  {
+    "id": "js-world-017",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "circle",
+    "hook": "One popular database lets you talk to it in JavaScript.",
+    "body": "A **database** is a program that stores lots of data and finds it fast. MongoDB is a popular one. Its shell, **mongosh**, is a JavaScript and Node.js **REPL**: a text window where you type a line of code and see the answer at once. You can also hand it a whole `.js` file of commands to run."
+  },
+  {
+    "id": "js-world-018",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "sparkle",
+    "hook": "Some Linux computers draw their desktop with JavaScript.",
+    "body": "**Linux** is a free operating system, the main program that runs a computer. GNOME is a desktop for it (the windows, menus and app launcher you see), used by Ubuntu and Fedora, two well-known kinds of Linux. Its main part, GNOME Shell, is partly written in JavaScript, and the extensions that change it are written in JavaScript too."
   }
 ]

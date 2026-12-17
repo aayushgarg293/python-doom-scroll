@@ -126,5 +126,69 @@
     "doodle": "heart",
     "hook": "JavaScript's creator later helped start Mozilla, then Brave.",
     "body": "In 1998, Netscape shared its browser's code with the world, and Brendan Eich helped found **Mozilla**, the project that later made the Firefox browser. In 2015 he co-founded **Brave Software**, whose Brave browser blocks ads and trackers. The person who made JavaScript has spent decades building the programs that run it."
+  },
+  {
+    "id": "js-history-015",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "JavaScript's maker was hired to put a different language in browsers.",
+    "body": "Brendan Eich joined Netscape in 1995 with the promise of \"doing Scheme\", a small, elegant language, in the browser. His bosses wanted a language that looked like Java instead. He kept Scheme's best trick: **first-class functions**, meaning a function is a value you can store in a variable or hand to another function."
+  },
+  {
+    "id": "js-history-016",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "question",
+    "hook": "Why is it .includes() and not .contains()?",
+    "body": "In 2014, the planned name was `contains`. But **MooTools**, a popular library (ready-made code that sites add to their own), already used that name in its own way, and websites built with it would have broken. So the committee picked `includes`, which arrived in ES2016. `['chai', 'dosa'].includes('chai')` is `true`."
+  },
+  {
+    "id": "js-history-017",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "squiggle",
+    "note": "smoosh, almost!",
+    "hook": "JavaScript almost got an array tool called smoosh.",
+    "body": "In 2018, a new tool to flatten arrays, turning `[1, [2, 3]]` into `[1, 2, 3]`, was going to be called `flatten`. Testing showed that name broke sites built with MooTools. The proposal's author jokingly suggested `smoosh` instead, and the internet went wild: **SmooshGate**. In May 2018 the committee chose `flat`, which arrived in ES2019."
+  },
+  {
+    "id": "js-history-018",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "arrow",
+    "hook": "Arrow functions borrowed their look from a language called CoffeeScript.",
+    "body": "**CoffeeScript**, first released by Jeremy Ashkenas in December 2009, is a small language that turns into JavaScript. Its short `=>` way of writing functions became one of its best-loved features. When ES2015 added arrow functions, like `(n) => n * 2`, Brendan Eich said they were inspired in part by CoffeeScript."
+  },
+  {
+    "id": "js-history-019",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "tick",
+    "hook": "Until 2019, sorting could shuffle items that tied.",
+    "body": "A **stable** sort keeps tied items in the order they started: sort students by marks, and two who both scored 90 stay as they were. Before ES2019, the rulebook didn't promise that, and Chrome's sort could mix ties up. In 2018 Chrome switched to **TimSort**, a method Tim Peters wrote for Python in 2002. Now every major browser sorts stably."
+  },
+  {
+    "id": "js-history-020",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "sparkle",
+    "hook": "Reaching an array's last item took a clumsy trick until 2022.",
+    "body": "For years, coders wrote `team[team.length - 1]` to get the last item. ES2022 added `.at()`, which can also count from the end: `team.at(-1)` is the last item, `team.at(-2)` the one before it. It was first going to be called `item()`, but that name clashed with older code that websites used, so it was renamed."
+  },
+  {
+    "id": "js-history-021",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "speech",
+    "hook": "Node's creator gave a talk about ten things he regretted.",
+    "body": "In June 2018, at JSConf EU in Berlin, Ryan Dahl gave a talk called \"10 Things I Regret About Node.js\". He went through early design choices he wished he had made differently. At the end he showed **Deno**, a new **runtime** (a program that runs JavaScript outside a browser) built to fix them."
   }
 ]
