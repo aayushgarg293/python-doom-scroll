@@ -14,7 +14,8 @@ For each pack in content/packs/<id>/ this script:
       - cards with `error`: the code must crash with exactly that error,
         and a predict card's answer must then be "Error";
       - every run happens in a fresh, empty temporary folder; a card's `files`
-        (pretend files, name -> contents) are written there first;
+        (pretend files, name -> contents) are written there first, and a
+        `.py` file among them can be imported by the code, like a module of your own;
       - code that uses `random` or builds a set is run several times and must
         print the same thing every time (a set of words can print in a
         different order on each run), so a card can't be right only by luck;
@@ -125,6 +126,10 @@ def word_count(text: str) -> int:
     return len(text.split())
 
 
+# A card's own .py files sit in its folder, ready to import.
+IMPORT_PRELUDE = "import sys as _s\n_s.path.insert(0, '')\ndel _s\n"
+
+
 # Typed input isn't echoed when it comes from a pipe. A terminal shows it after
 # the prompt, so the checker echoes it too, keeping `output` what a learner sees.
 # (Prompt-less input() isn't echoed: the card's "You type" line shows it.)
@@ -150,6 +155,10 @@ def run_once(
         code = f"import random as _r\n_r.seed({int(seed)})\ndel _r\n" + code
     if stdin is not None and runner == RUNNERS["python"]:
         code = ECHO_PRELUDE + code
+    if any(isinstance(name, str) and name.endswith(".py") for name in (files or {})) and runner == RUNNERS["python"]:
+        # -I keeps the card's folder off sys.path; a card's own .py files must be importable, as they are
+        # when you run `python main.py` beside them.
+        code = IMPORT_PRELUDE + code
     with tempfile.TemporaryDirectory(prefix="card-") as folder:
         for name, contents in (files or {}).items():
             if isinstance(name, str) and isinstance(contents, str) and FILE_NAME.match(name):  # never outside the folder
@@ -376,6 +385,8 @@ def check_fields(card: dict, where: str, topic_ids: set[str], report: Report) ->
             for name, contents in files.items():
                 if not FILE_NAME.match(name):
                     report.error(where, f"file name {name!r} must be a plain name like notes.txt (no folders)")
+                elif name.endswith(".py") and not name[:-3].isidentifier():
+                    report.error(where, f"{name} can't be imported: a module's name needs letters, digits and _ only")
                 lines = contents.rstrip("\n").split("\n")
                 if len(lines) > FILE_MAX_LINES:
                     report.error(where, f"{name} has {len(lines)} lines (max {FILE_MAX_LINES})")

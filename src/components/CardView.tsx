@@ -11,7 +11,7 @@ import { AnswerOptions } from './AnswerOptions';
 import { BugCode } from './BugCode';
 import { OrderLines } from './OrderLines';
 import { CardHeader } from './CardHeader';
-import { CodeBlock, FilesBlock, OutputBlock } from './CodeBlock';
+import { CodeBlock, FileLabel, FilesBlock, hasModule, OutputBlock } from './CodeBlock';
 import { Doodle } from './Doodle';
 import { RichText } from './RichText';
 import { Texture } from './Texture';
@@ -232,23 +232,24 @@ function CardViewInner(props: CardViewProps) {
             {card.files && !card.code ? (
               // Files a hidden proof uses (true/false), shown even when the card has no code.
               <View style={[styles.block, compact && styles.blockCompact]}>
-                <FilesBlock files={card.files} skin={skin} compact={compact} />
+                <FilesBlock files={card.files} skin={skin} language={language} compact={compact} />
               </View>
             ) : null}
 
             {card.type === 'order' ? (
               <View style={[styles.block, compact && styles.blockCompact]}>
-                {card.files ? <FilesBlock files={card.files} skin={skin} compact={compact} /> : null}
+                {card.files ? <FilesBlock files={card.files} skin={skin} language={language} compact={compact} /> : null}
                 <OrderLines card={card} skin={skin} language={language} chosen={chosen} onAnswer={answer} compact={compact} note={note} />
               </View>
             ) : card.type === 'bug' ? (
               <View style={[styles.block, compact && styles.blockCompact]}>
-                {card.files ? <FilesBlock files={card.files} skin={skin} compact={compact} /> : null}
+                {card.files ? <FilesBlock files={card.files} skin={skin} language={language} compact={compact} /> : null}
                 <BugCode card={card} skin={skin} language={language} chosen={chosen} onAnswer={answer} compact={compact} note={note} />
               </View>
             ) : card.code ? (
               <View style={[styles.block, compact && styles.blockCompact]}>
-                {card.files ? <FilesBlock files={card.files} skin={skin} compact={compact} /> : null}
+                {card.files ? <FilesBlock files={card.files} skin={skin} language={language} compact={compact} /> : null}
+                {hasModule(card.files) ? <FileLabel name="main.py" skin={skin} extra="the one you run" /> : null}
                 <CodeBlock code={card.code} skin={skin} language={language} stdin={card.stdin} added={card.added} compact={compact} />
                 {note}
                 {card.type === 'syntax' ? (
