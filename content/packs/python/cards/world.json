@@ -404,5 +404,32 @@
     "doodle": "tick",
     "hook": "Python itself is tested on every proposed change.",
     "body": "Before a change to Python is merged, robots run its huge test suite on Linux, Windows and macOS. The suite usually ships with Python as the `test` package (some Linux systems leave it out), so `python -m test` can start it on your own machine. It takes a while."
+  },
+  {
+    "id": "py-world-046",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "rocket",
+    "hook": "One company type-checked 4 million lines of Python.",
+    "body": "In 2019 Dropbox wrote about checking 4 million lines of its Python code with mypy, a tool that reads type hints and flags values that don't match. Python's creator, Guido van Rossum, worked at Dropbox from 2013 to 2019."
+  },
+  {
+    "id": "py-world-047",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "tick",
+    "hook": "Your editor can spot a wrong type before you run anything.",
+    "body": "Microsoft's Pyright, from 2019, is another type checker. It powers Pylance, the Python support in VS Code, a popular code editor. That's why VS Code can warn you as you type: it reads your hints and underlines a value that doesn't match, like text where a number was expected."
+  },
+  {
+    "id": "py-world-048",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "speech",
+    "hook": "One web framework reads your type hints to check incoming data.",
+    "body": "FastAPI, a popular framework (a toolkit for building web apps), was created by Sebastián Ramírez and first released in 2018. Write `def order(cups: int)` and FastAPI reads that hint: when a web request arrives, it checks that `cups` really is a whole number. Here the hints do real work."
   }
 ]

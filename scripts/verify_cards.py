@@ -48,6 +48,11 @@ For each pack in content/packs/<id>/ this script:
         requirements-dev.txt) runs there and its report (FAILED lines and the
         summary, timing removed) must equal `pytest`. A predict card's answer
         is then the summary line; on a bug card the fix must pass every test;
+      - cards with `mypy`: the card's `code` is saved as main.py beside its
+        files and mypy (pinned) checks it, with no config and no cache. Its
+        report (error lines, then the summary) must equal `mypy`. The code
+        still runs as usual, since Python itself ignores type hints. On a
+        bug card mypy must find an error, and none in the fix;
       - bug cards: `fix` is `code` with exactly one line changed. The broken
         code must crash with `error`, or print `output` (its wrong result);
         the fix must run without crashing and behave differently;
@@ -115,7 +120,7 @@ REQUIRED_BY_TYPE = {
 OPTIONAL_FIELDS = {
     "body", "code", "output", "options", "answer", "explanation", "error", "stdin", "tags",
     "mood", "note", "doodle", "proof", "fix", "files", "series", "added", "seed", "image", "traceback",
-    "alt", "rule", "judgement", "before", "pytest",
+    "alt", "rule", "judgement", "before", "pytest", "mypy",
     "setup", "tables", "quirk",  # SQL packs only
     "watch", "rows", "blank",  # trace cards only
 }
@@ -123,7 +128,7 @@ TRACE_ONLY_FIELDS = {"watch", "rows", "blank"}
 # Timings change from run to run (and phone to phone), so no card may rest on one.
 TIMING = re.compile(r"^\s*(?:import\s+(?:time|timeit)\b|from\s+(?:time|timeit)\s+import\b)", re.M)
 SQL_ONLY_FIELDS = {"setup", "tables", "quirk"}
-PYTHON_ONLY_FIELDS = {"traceback", "alt", "rule", "judgement", "before", "pytest"}
+PYTHON_ONLY_FIELDS = {"traceback", "alt", "rule", "judgement", "before", "pytest", "mypy"}
 QUIRK_MAX_WORDS = 25
 OUTPUT_FORMATS = {"text", "table"}
 ALLOWED_TAGS = {"try-it"}
@@ -155,6 +160,8 @@ MAX_FILES = 2
 FILE_MAX_LINES = 6
 PY_FILE_MAX_LINES = CODE_MAX_LINES  # a module or test file is code, so it gets code's limit
 PYTEST_TYPES = {"syntax", "predict", "quiz", "bug"}
+MYPY_TYPES = {"syntax", "predict", "quiz", "bug"}
+MYPY_SUMMARY = re.compile(r"^(Success: no issues found in 1 source file|Found \d+ errors? in 1 file \(checked 1 source file\))$")
 FILE_NAME = re.compile(r"^[A-Za-z0-9_][A-Za-z0-9_.-]*$")
 
 # How to run a card's code, per pack runner. The code is passed as the last argument.
@@ -412,8 +419,8 @@ def check_fields(card: dict, where: str, topic_ids: set[str], report: Report) ->
         for field in ("options", "answer"):
             if field in card:
                 report.error(where, f"bug cards have no '{field}': the answer is the line that changed in 'fix'")
-        if "error" not in card and "output" not in card and "pytest" not in card:
-            report.error(where, "a bug card needs 'error' (how it crashes), 'output' (what it wrongly prints, \"\" for nothing) or 'pytest' (the tests it fails)")
+        if not any(field in card for field in ("error", "output", "pytest", "mypy")):
+            report.error(where, "a bug card needs 'error' (how it crashes), 'output' (what it wrongly prints, \"\" for nothing), 'pytest' (the tests it fails) or 'mypy' (what the type checker says)")
         code, fix = card.get("code"), card.get("fix")
         if isinstance(code, str) and isinstance(fix, str):
             code_lines, fix_lines = code.split("\n"), fix.split("\n")
@@ -564,6 +571,16 @@ def check_fields(card: dict, where: str, topic_ids: set[str], report: Report) ->
             report.error(where, "a card's code can't crash and also be tested: leave out 'error' and 'traceback'")
         if ctype == "predict" and isinstance(summary, str) and card.get("answer") != summary.strip().split("\n")[-1]:
             report.error(where, "a predict card with 'pytest' asks what pytest reports: its answer is the summary line")
+    if "mypy" in card:
+        said = card["mypy"]
+        if ctype not in MYPY_TYPES:
+            report.error(where, f"'mypy' is for {', '.join(sorted(MYPY_TYPES))} cards")
+        if not isinstance(said, str) or not MYPY_SUMMARY.match(said.strip().split("\n")[-1]):
+            report.error(where, "'mypy' must be mypy's report, ending in its summary line (\"Success: no issues found in 1 source file\" or \"Found 1 error in 1 file (checked 1 source file)\")")
+        if not isinstance(card.get("code"), str):
+            report.error(where, "'mypy' needs 'code': the code mypy checks, as main.py")
+        if "pytest" in card:
+            report.error(where, "a card shows one tool's report: 'pytest' or 'mypy', not both")
     if "main.py" in (card.get("files") or {}) and "traceback" not in card:
         report.error(where, "a card's code is saved as main.py, so a file can't take that name")
 
@@ -768,6 +785,60 @@ def check_tests(card: dict, where: str, report: Report, show: bool) -> None:
             report.error(where, f"with the fix, the tests should all pass, but pytest says: {fixed.splitlines()[-1]}")
 
 
+def card_mypy(card: dict, code: str) -> str:
+    """What mypy (pinned in requirements-dev.txt) says about a card's code, saved as main.py beside its files.
+    No config file and no cache, so every run starts from nothing."""
+    files = dict(card.get("files") or {})
+    files["main.py"] = code
+    with tempfile.TemporaryDirectory(prefix="types-") as folder:
+        for name, contents in files.items():
+            if isinstance(name, str) and isinstance(contents, str) and FILE_NAME.match(name):
+                (Path(folder) / name).write_text(contents, encoding="utf-8")
+        try:
+            done = subprocess.run(
+                [sys.executable, "-I", "-m", "mypy", "--no-color-output", "--cache-dir=/dev/null", "--config-file=", "main.py"],
+                capture_output=True, text=True, timeout=RUN_TIMEOUT_SECONDS * 6, cwd=folder,
+            )
+        except subprocess.TimeoutExpired:
+            return "mypy timed out"
+    return "\n".join(line.rstrip() for line in (done.stdout + done.stderr).strip().splitlines())
+
+
+_MYPY: bool | None = None
+
+
+def mypy_installed() -> bool:
+    global _MYPY
+    if _MYPY is None:
+        _MYPY = subprocess.run([sys.executable, "-I", "-m", "mypy", "--version"], capture_output=True).returncode == 0
+    return _MYPY
+
+
+def check_types(card: dict, where: str, report: Report, show: bool) -> None:
+    """Cards with `mypy`: the type checker's report on the card's code must read exactly as the card says.
+    On a bug card that report is the broken code's: it must find an error, and the fix must have none."""
+    code, expected = card.get("code"), card.get("mypy")
+    if not isinstance(code, str) or not isinstance(expected, str):
+        return
+    if not mypy_installed():
+        report.error(where, "mypy isn't installed, so this card's types can't be checked: pip install -r requirements-dev.txt")
+        return
+    real = card_mypy(card, code)
+    if show:
+        print(f"[mypy]\n{real}")
+    if real != expected.strip():
+        report.error(where, f"mypy says something else:\n{real}")
+    fix = card.get("fix")
+    if card.get("type") == "bug" and isinstance(fix, str):
+        if real.startswith("Success"):
+            report.error(where, "mypy finds nothing wrong with the broken code, so it can't be the symptom")
+        fixed = card_mypy(card, fix)
+        if show:
+            print(f"[mypy, fixed]\n{fixed}")
+        if not fixed.startswith("Success"):
+            report.error(where, f"with the fix, mypy should find nothing, but it says: {fixed.splitlines()[-1] if fixed else fixed}")
+
+
 def check_before(card: dict, where: str, runner: list[str], report: Report) -> None:
     """A refactor changes how code reads, never what it does: before and after must print the same."""
     before, code = card.get("before"), card.get("code")
@@ -841,7 +912,7 @@ def check_code(card: dict, where: str, runner: list[str], report: Report, show: 
         if fix_status != 0:
             last = fix_stderr.strip().splitlines()[-1] if fix_stderr.strip() else "exit " + str(fix_status)
             report.error(where, f"the fixed code doesn't work either: {last}")
-        elif not expected_error and "pytest" not in card and printed(fix_stdout) == shown:
+        elif not expected_error and "pytest" not in card and "mypy" not in card and printed(fix_stdout) == shown:
             report.error(where, f"the fixed code prints the same as the broken code ({shown!r}), so there's no visible bug")
 
 
@@ -1038,6 +1109,8 @@ def check_pack(pack_dir: Path, seen_ids: dict[str, str], report: Report, show: b
                     check_pick(card, where, runner, report, show)
                 if "pytest" in card:
                     check_tests(card, where, report, show)
+                if "mypy" in card:
+                    check_types(card, where, report, show)
                 if "before" in card:
                     check_before(card, where, runner, report)
                 check_proof(card, where, runner, report)

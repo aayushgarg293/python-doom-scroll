@@ -6,7 +6,7 @@ By now the reader can write real programs: classes, recursion, searching, their 
 
 These are the habits that separate "it works on my laptop" from code other people can use. The writers work from this file, so make changes here first.
 
-**Status:** waves 9–11 done: topics 26–31, the `traceback` field, `pick` cards checked with ruff, refactor cards (`before`), real pytest runs (`pytest`) and 30 facts bring the pack to 1,044 cards. The stage 3 cover waits for its Codex image. Next: wave 12 (type hints, then the stage 3 projects).
+**Status:** stage 3 is written. Waves 9–12 (topics 26–33): the `traceback` field, `pick` cards checked with ruff, refactor cards (`before`), real pytest runs (`pytest`), type checks with mypy (`mypy`), four project series and 40 facts bring the pack to 1,101 cards. The stage 3 cover waits for its Codex image.
 
 ## What stays the same
 
@@ -52,6 +52,7 @@ A **refactor** rewrites code to be cleaner without changing what it does. A `pic
 - A new `mypy` field holds the error mypy reports for the card's code, with the line number and the error code, e.g. `"line 3: arg-type"`. An empty string means mypy finds nothing wrong.
 - The checker runs mypy, pinned, and compares.
 - This is how a card can prove the key surprise of type hints: Python itself ignores them, so the code still runs, but mypy catches the mistake.
+- **Built in wave 12:** `mypy` holds mypy's whole report as it prints it (`main.py:3: error: Argument 1 to "bill" has incompatible type "str"; expected "int"  [arg-type]`, then `Found 1 error in 1 file (checked 1 source file)`), not a shorthand, so the card shows exactly what the reader will see. mypy 2.5.0 is pinned and runs with no config and no cache. Shown like pytest's report, as a little terminal.
 
 ### Tools in CI
 

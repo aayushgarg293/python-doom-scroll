@@ -1,0 +1,135 @@
+[
+  {
+    "id": "py-projects3-tipcalc-01",
+    "type": "syntax",
+    "topic": "projects3",
+    "series": "tipcalc",
+    "level": 2,
+    "doodle": "idea",
+    "hook": "New project: a tip calculator. The test comes first.",
+    "code": "def tip(bill, percent):\n    return 0  # not written yet",
+    "files": {
+      "test_tip.py": "from main import tip\ndef test_ten_percent():\n    assert tip(500, 10) == 50\n"
+    },
+    "pytest": "FAILED test_tip.py::test_ten_percent - assert 0 == 50\n1 failed",
+    "body": "Over the next parts you'll build a tip calculator the careful way: tests first, then type hints. Step one is a test for code that doesn't exist yet: 10% of a 500 bill is 50. `tip` is a stand-in that returns 0, so the test goes red. Good: now you know it can spot a wrong answer."
+  },
+  {
+    "id": "py-projects3-tipcalc-02",
+    "type": "predict",
+    "topic": "projects3",
+    "series": "tipcalc",
+    "level": 2,
+    "hook": "Real maths now, but it hands back 50.0. Pass or fail?",
+    "code": "def tip(bill, percent):\n    return bill * percent / 100",
+    "added": [
+      2
+    ],
+    "files": {
+      "test_tip.py": "from main import tip\ndef test_ten_percent():\n    assert tip(500, 10) == 50\n"
+    },
+    "pytest": "1 passed",
+    "options": [
+      "1 passed",
+      "1 failed",
+      "1 error"
+    ],
+    "answer": "1 passed",
+    "explanation": "Dividing with / always gives a float, so 500 * 10 / 100 is 50.0. But 50.0 == 50 is True: the same number, written two ways. Green, with the simplest code that works."
+  },
+  {
+    "id": "py-projects3-tipcalc-03",
+    "type": "bug",
+    "topic": "projects3",
+    "series": "tipcalc",
+    "level": 2,
+    "note": "money has 2 decimals",
+    "hook": "A 99.90 bill at 12% gives a tip no wallet can hold.",
+    "code": "def tip(bill, percent):\n    amount = bill * percent / 100\n    return amount",
+    "fix": "def tip(bill, percent):\n    amount = bill * percent / 100\n    return round(amount, 2)",
+    "files": {
+      "test_tip.py": "from main import tip\ndef test_ten_percent():\n    assert tip(500, 10) == 50\ndef test_paise():\n    assert tip(99.9, 12) == 11.99\n"
+    },
+    "pytest": "FAILED test_tip.py::test_paise - assert 11.988000000000001 == 11.99\n1 failed, 1 passed",
+    "explanation": "12% of 99.90 is 11.988, and floats add a tiny bit more. Rupees stop at paise, two decimal places, so round(amount, 2) gives 11.99. The new edge test caught it."
+  },
+  {
+    "id": "py-projects3-tipcalc-04",
+    "type": "quiz",
+    "topic": "projects3",
+    "series": "tipcalc",
+    "level": 2,
+    "hook": "Zero people. The test wanted ValueError. Why is it red?",
+    "code": "def share(total, people):\n    return total / people",
+    "files": {
+      "test_share.py": "from pytest import raises\nfrom main import share\ndef test_nobody():\n    with raises(ValueError):\n        share(500, 0)\n"
+    },
+    "pytest": "FAILED test_share.py::test_nobody - ZeroDivisionError: division by zero\n1 failed",
+    "options": [
+      "No error",
+      "Wrong one",
+      "Bad test"
+    ],
+    "answer": "Wrong one",
+    "explanation": "The wrong error came: dividing by 0 raised ZeroDivisionError, and raises(ValueError) catches only ValueError. The test is right. share should refuse a bad head count itself; share(500, -2) quietly gives -250 too.",
+    "body": "Next feature: `share(total, people)` splits the bill. Test-first again: the test says that zero people must raise a **ValueError**, the error for a bad value. Python's own crash doesn't count."
+  },
+  {
+    "id": "py-projects3-tipcalc-05",
+    "type": "syntax",
+    "topic": "projects3",
+    "series": "tipcalc",
+    "level": 2,
+    "hook": "share now checks the head count before it divides.",
+    "code": "def share(total, people):\n    if people < 1:\n        msg = \"Need 1+ people\"\n        raise ValueError(msg)\n    return total / people",
+    "added": [
+      2,
+      3,
+      4
+    ],
+    "files": {
+      "test_share.py": "from pytest import raises\nfrom main import share\ndef test_nobody():\n    with raises(ValueError):\n        share(500, 0)\ndef test_four():\n    assert share(500, 4) == 125\n"
+    },
+    "pytest": "2 passed",
+    "body": "Zero people or fewer? `share` raises a ValueError with a message that says what it needs. Now the test that wanted ValueError gets one, and a second test checks a normal split still works: 500 between 4 is 125. Both green."
+  },
+  {
+    "id": "py-projects3-tipcalc-06",
+    "type": "predict",
+    "topic": "projects3",
+    "series": "tipcalc",
+    "level": 3,
+    "note": "mypy reads, Python runs",
+    "hook": "The bill arrives as text, \"500\". What happens?",
+    "code": "def tip(bill: float,\n        percent: float) -> float:\n    return bill * percent / 100\nprint(tip(\"500\", 10))",
+    "mypy": "main.py:4: error: Argument 1 to \"tip\" has incompatible type \"str\"; expected \"float\"  [arg-type]\nFound 1 error in 1 file (checked 1 source file)",
+    "options": [
+      "50.0",
+      "500500500500500500500500500500",
+      "Error",
+      "5.0"
+    ],
+    "answer": "Error",
+    "error": "TypeError",
+    "explanation": "Python ignores hints, so \"500\" gets in. \"500\" * 10 repeats the text ten times, then dividing text by 100 crashes with TypeError. mypy spots the str before anything runs.",
+    "body": "Type hints went on: `bill: float` says what `tip` expects, `-> float` what it gives back. The def is split over two lines to fit. Rounding is left out here to keep it short."
+  },
+  {
+    "id": "py-projects3-tipcalc-07",
+    "type": "syntax",
+    "topic": "projects3",
+    "series": "tipcalc",
+    "level": 2,
+    "doodle": "rocket",
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your tested, hinted tip calculator. Type it, test it, check it.",
+    "code": "def tip(bill: float,\n        percent: float) -> float:\n    amount = bill * percent / 100\n    return round(amount, 2)\ndef share(total: float,\n          people: int) -> float:\n    if people < 1:\n        msg = \"Need 1+ people\"\n        raise ValueError(msg)\n    return total / people",
+    "files": {
+      "test_tip.py": "from pytest import raises\nfrom main import tip, share\ndef test_paise():\n    assert tip(99.9, 12) == 11.99\ndef test_nobody():\n    with raises(ValueError):\n        share(500, 0)\n"
+    },
+    "pytest": "2 passed",
+    "body": "Save the code as `main.py` and the tests as `test_tip.py` in one folder. Run `pytest`: 2 passed. Then `mypy main.py`: no issues. Add `tip(\"500\", 10)` at the bottom, run mypy to watch it complain, then take it out. Next, test-first: a test for `share(100, 3)`, then make it pass."
+  }
+]

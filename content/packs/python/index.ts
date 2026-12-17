@@ -43,6 +43,11 @@ import handling from './cards/28-handling.json';
 import style from './cards/29-style.json';
 import cleancode from './cards/30-cleancode.json';
 import testing from './cards/31-testing.json';
+import typehints from './cards/32-typehints.json';
+import fixbill from './cards/33-projects3-1-fixbill.json';
+import tidyscore from './cards/33-projects3-2-tidyscore.json';
+import tipcalc from './cards/33-projects3-3-tipcalc.json';
+import asknumber from './cards/33-projects3-4-asknumber.json';
 import history from './cards/history.json';
 import stories from './cards/stories.json';
 import world from './cards/world.json';
@@ -89,6 +94,11 @@ const pythonPack: Pack = {
     ...style,
     ...cleancode,
     ...testing,
+    ...typehints,
+    ...fixbill,
+    ...tidyscore,
+    ...tipcalc,
+    ...asknumber,
     ...history,
     ...world,
     ...stories,

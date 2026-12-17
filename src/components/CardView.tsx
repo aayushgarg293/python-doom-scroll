@@ -15,7 +15,7 @@ import { usePackLook } from './PackContext';
 import { PickCode } from './PickCode';
 import { TablesBlock } from './ResultTable';
 import { CardHeader } from './CardHeader';
-import { CodeBlock, FileLabel, FilesBlock, hasModule, OutputBlock, PytestBlock, TracebackBlock } from './CodeBlock';
+import { CodeBlock, FileLabel, FilesBlock, hasModule, MypyBlock, OutputBlock, PytestBlock, TracebackBlock } from './CodeBlock';
 import { Doodle } from './Doodle';
 import { RichText } from './RichText';
 import { Texture } from './Texture';
@@ -101,10 +101,11 @@ function revealSpace(card: Card, answered: boolean, expanded: boolean, width: nu
   if (answerable) {
     if (answered) return 0;
     const verdict = 18 + 40 + 8 + lines(card.explanation) * lineHeight + (card.error ? 30 : 0) + (card.body ? 36 : 0);
-    // A predict card shows Python's own error message once answered (earlier it would give the answer away).
-    const shown = card.type === 'predict' ? (card.traceback ?? card.pytest) : undefined;
-    const traceback = shown ? tracebackHeight(shown, width, compact) : 0;
-    if (traceback) return verdict - 30 + traceback;
+    // A predict card shows Python's own error message (and pytest's or mypy's report) once answered; earlier it would give the answer away.
+    const shown = card.type === 'predict' ? [card.traceback, card.pytest, card.mypy].filter((r): r is string => !!r) : [];
+    const traceback = shown.reduce((h, r) => h + tracebackHeight(r, width, compact), 0);
+    // The traceback replaces the "Python stops with…" line.
+    if (traceback) return verdict - (card.error && card.traceback ? 30 : 0) + traceback;
     // A true/false card drops its buttons and hint when answered, which frees some room.
     return Math.max(0, card.type === 'truefalse' ? verdict - 112 : verdict);
   }
@@ -323,7 +324,7 @@ function CardViewInner(props: CardViewProps) {
                     {card.output ? <OutputBlock output={card.output} skin={skin} compact={compact} /> : null}
                     <TracebackBlock traceback={card.traceback} skin={skin} compact={compact} />
                   </>
-                ) : card.type === 'syntax' && !(card.pytest && card.output === undefined) ? (
+                ) : card.type === 'syntax' && !((card.pytest || card.mypy) && card.output === undefined) ? (
                   <OutputBlock
                     output={card.output}
                     error={card.error}
@@ -334,6 +335,9 @@ function CardViewInner(props: CardViewProps) {
                 ) : null}
                 {card.pytest && (card.type === 'syntax' || card.type === 'quiz') ? (
                   <PytestBlock report={card.pytest} skin={skin} compact={compact} />
+                ) : null}
+                {card.mypy && (card.type === 'syntax' || card.type === 'quiz') ? (
+                  <MypyBlock report={card.mypy} skin={skin} compact={compact} />
                 ) : null}
                 {card.traceback && (card.type === 'quiz' || card.type === 'truefalse') ? (
                   <TracebackBlock traceback={card.traceback} skin={skin} compact={compact} />
@@ -375,6 +379,7 @@ function CardViewInner(props: CardViewProps) {
                 error={card.type === 'bug' || card.type === 'order' || card.type === 'pick' ? undefined : card.error}
                 traceback={card.type === 'predict' ? card.traceback : undefined}
                 pytest={card.type === 'predict' ? card.pytest : undefined}
+                mypy={card.type === 'predict' ? card.mypy : undefined}
                 body={card.body}
                 combo={freshAnswer ? combo : undefined}
                 fresh={freshAnswer}

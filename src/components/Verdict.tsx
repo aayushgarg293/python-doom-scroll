@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Animated, Easing, LayoutAnimation, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { fonts, pickFor, type Skin } from '../theme';
-import { PytestBlock, TracebackBlock } from './CodeBlock';
+import { MypyBlock, PytestBlock, TracebackBlock } from './CodeBlock';
 import { Doodle } from './Doodle';
 import { usePackLook } from './PackContext';
 import { RichText } from './RichText';
@@ -19,6 +19,8 @@ interface Props {
   traceback?: string;
   /** What pytest reports, for a predict card about tests. */
   pytest?: string;
+  /** What mypy says, for a predict card about type hints (shown once answered). */
+  mypy?: string;
   body?: string;
   /** Right answers in a row, shown from 2 up. */
   combo?: number;
@@ -29,7 +31,7 @@ interface Props {
 }
 
 /** The stamp, the one-line why, and "tell me more" after an answer. */
-export function Verdict({ cardId, skin, correct, answer, explanation, error, traceback, pytest, body, combo, fresh, compact, onOpen }: Props) {
+export function Verdict({ cardId, skin, correct, answer, explanation, error, traceback, pytest, mypy, body, combo, fresh, compact, onOpen }: Props) {
   const { words: packWords } = usePackLook();
   const [open, setOpen] = useState(false);
   const [stamp] = useState(() => new Animated.Value(fresh ? 0 : 1));
@@ -73,6 +75,7 @@ export function Verdict({ cardId, skin, correct, answer, explanation, error, tra
         ) : null}
       </View>
       {pytest ? <PytestBlock report={pytest} skin={skin} compact={compact} /> : null}
+      {mypy ? <MypyBlock report={mypy} skin={skin} compact={compact} /> : null}
       {traceback ? (
         <TracebackBlock traceback={traceback} skin={skin} compact={compact} />
       ) : error ? (
