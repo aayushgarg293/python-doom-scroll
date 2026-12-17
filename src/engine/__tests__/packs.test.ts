@@ -85,6 +85,13 @@ describe('packWords', () => {
     expect(table.errorSentence('unknown column')).toBe('The database refuses: unknown column.');
   });
 
+  it("names the pack's language, which can differ from the pack's name", () => {
+    expect(packWords(pack().manifest).says).toBe('Pack says');
+    const algo = packWords(pack({ name: 'Algorithms', language: 'Python' }).manifest);
+    expect(algo.says).toBe('Python says');
+    expect(algo.errorSentence('IndexError')).toBe('Python stops with an IndexError.');
+  });
+
   it("lets a pack rename a card label, in each look's own style", () => {
     const labels = { predict: 'What does this return?' };
     expect(skinFor(undefined, 'haldi', labels).labels.predict).toBe('WHAT DOES THIS RETURN?');

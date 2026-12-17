@@ -3,7 +3,7 @@ import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { tokenizeLine } from '../engine/highlight';
 import { parseTable } from '../engine/table';
 import { typedLines } from '../engine/typed';
-import { fonts, ink, type Skin } from '../theme';
+import { cream, fonts, ink, type Skin } from '../theme';
 import { usePackLook } from './PackContext';
 import { ResultTable } from './ResultTable';
 
@@ -189,6 +189,64 @@ export function OutputBlock({ output, error, skin, compact, label }: OutputProps
   );
 }
 
+interface TracebackProps {
+  traceback: string;
+  skin: Skin;
+  compact?: boolean;
+}
+
+/** The lines the language prints when the code crashes, as a little terminal: the last line (the error) stands out. */
+export function TracebackBlock({ traceback, skin, compact }: TracebackProps) {
+  const { words } = usePackLook();
+  const look =
+    skin.name === 'arcade'
+      ? { bg: '#07070C', edge: '#FF3EA5', text: '#C9FFE0', dim: 'rgba(201,255,224,0.55)', error: '#FF3EA5', label: '> ERROR LOG' }
+      : skin.name === 'zine'
+        ? { bg: '#FFF9EA', edge: '#C8372D', text: '#1F1A16', dim: 'rgba(31,26,22,0.55)', error: '#C8372D', label: 'The error' }
+        : { bg: ink, edge: '#FF6B57', text: cream, dim: 'rgba(246,235,214,0.55)', error: '#FF9C85', label: words.says.toUpperCase() };
+  const lines = traceback.replace(/\n+$/, '').split('\n');
+  return (
+    <View
+      style={[
+        styles.traceback,
+        { backgroundColor: look.bg, borderLeftColor: look.edge },
+        skin.name === 'arcade' ? { boxShadow: '0 0 12px rgba(255,62,165,0.35)' } : null,
+        skin.name === 'zine' ? { borderWidth: 1, borderColor: 'rgba(31,26,22,0.35)', borderLeftWidth: 5 } : null,
+        compact && styles.tracebackCompact,
+      ]}
+      accessibilityLabel={`${words.says}: ${traceback}`}
+    >
+      <Text
+        style={[
+          styles.tracebackLabel,
+          { color: look.edge },
+          skin.name === 'zine' ? { fontFamily: fonts.hand, fontSize: 15, letterSpacing: 0 } : null,
+        ]}
+      >
+        {look.label}
+      </Text>
+      {lines.map((line, i) => {
+        const last = i === lines.length - 1;
+        // "Traceback (most recent call last):" and the File lines are signposts; the code lines and the error are the story.
+        const signpost = line.startsWith('Traceback') || line.startsWith('  File ');
+        return (
+          <Text
+            key={i}
+            style={[
+              styles.tracebackText,
+              compact && styles.tracebackTextCompact,
+              { color: last ? look.error : signpost ? look.dim : look.text },
+              last && styles.tracebackLast,
+            ]}
+          >
+            {line === '' ? ' ' : line}
+          </Text>
+        );
+      })}
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
   paperWrap: { paddingTop: 10 },
   tape: {
@@ -232,4 +290,10 @@ const styles = StyleSheet.create({
   module: { width: '100%' },
   moduleLabel: { fontFamily: fonts.display, fontSize: 11, letterSpacing: 1.2, marginBottom: 6 },
   moduleExtra: { fontFamily: fonts.hand, fontSize: 13, letterSpacing: 0 },
+  traceback: { marginTop: 14, borderRadius: 10, borderLeftWidth: 5, paddingHorizontal: 12, paddingVertical: 10 },
+  tracebackCompact: { marginTop: 10, paddingVertical: 8 },
+  tracebackLabel: { fontFamily: fonts.display, fontSize: 11, letterSpacing: 1.2, marginBottom: 4 },
+  tracebackText: { fontFamily: fonts.mono, fontSize: 13, lineHeight: 19 },
+  tracebackTextCompact: { fontSize: 12, lineHeight: 17 },
+  tracebackLast: { fontFamily: fonts.monoBold, marginTop: 2 },
 });

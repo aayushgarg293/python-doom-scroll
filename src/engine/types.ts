@@ -37,6 +37,8 @@ export interface Card {
   explanation?: string;
   /** The error the code is meant to crash with, e.g. "NameError". */
   error?: string;
+  /** What Python prints when the code crashes (needs `error`), exactly as the checker sees it with the code saved as main.py. */
+  traceback?: string;
   /** Bug cards: `code` with exactly one line corrected. The changed line is the bug the reader taps. */
   fix?: string;
   /** Pretend typing for code that asks the user for input. */
@@ -103,7 +105,9 @@ export interface PackManifest {
    * row, cells joined by " | ").
    */
   outputFormat?: 'text' | 'table';
-  /** The sentence under a wrong answer when the code fails; {name} is the pack's name. Default "{name} stops with a {error}." */
+  /** The language's name as readers see it, e.g. "Python" for a pack about algorithms written in Python. Defaults to the pack's name. */
+  language?: string;
+  /** The sentence under a wrong answer when the code fails; {name} is the pack's name, {language} its language. Default "{language} stops with a {error}." */
   errorLine?: string;
   /** Card labels this pack words differently, e.g. { "predict": "What does this return?" }. */
   labels?: Partial<Record<LabelKey, string>>;

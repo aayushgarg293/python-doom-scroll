@@ -399,5 +399,32 @@
     "doodle": "book",
     "hook": "Virtual environments joined Python itself in 2012.",
     "body": "A tool called virtualenv had given each project its own box of add-ons since 2007. Python 3.3 built the idea in as `venv`, so `python -m venv .venv` works with nothing extra to install."
+  },
+  {
+    "id": "py-history-046",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "speech",
+    "hook": "Python 3.10 started suggesting fixes for your typos.",
+    "body": "Since Python 3.10 (2021), a misspelt name gets a hint: `NameError: name 'pirnt' is not defined. Did you mean: 'print'?`. The same release pointed at brackets left open. Pablo Galindo Salgado, one of Python's core developers, led much of this work."
+  },
+  {
+    "id": "py-history-047",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "arrow",
+    "hook": "Python 3.11 learned to point at the exact broken piece.",
+    "body": "Before 2022, a traceback named only the line. Python 3.11 added little `^^^^` marks under the exact part that failed, handy when one line does three things. This app leaves those marks out to keep cards tidy, but your own terminal shows them."
+  },
+  {
+    "id": "py-history-048",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "bug",
+    "hook": "Python has a built-in pause button for hunting bugs.",
+    "body": "Python ships with a debugger called `pdb`: it pauses your program so you can look at every variable, then step one line at a time. Since Python 3.7 (2018), one word starts it: put `breakpoint()` on a line and run the program."
   }
 ]

@@ -31,6 +31,9 @@ For each pack in content/packs/<id>/ this script:
         neighbouring lines, or two neighbouring blocks (a line with the
         indented lines under it, like two whole functions), must not work
         just as well (that would be a second right answer);
+      - cards with `traceback`: the code, saved and run as main.py, must print
+        exactly that error message (wrapper frames, folders and the ^^^
+        markers under runtime errors are trimmed first);
       - any printed `object at 0x…` fails: memory addresses change between
         runs, so a card can't promise one;
       - bug cards: `fix` is `code` with exactly one line changed. The broken
@@ -91,7 +94,7 @@ REQUIRED_BY_TYPE = {
 }
 OPTIONAL_FIELDS = {
     "body", "code", "output", "options", "answer", "explanation", "error", "stdin", "tags",
-    "mood", "note", "doodle", "proof", "fix", "files", "series", "added", "seed", "image",
+    "mood", "note", "doodle", "proof", "fix", "files", "series", "added", "seed", "image", "traceback",
     "setup", "tables", "quirk",  # SQL packs only
 }
 SQL_ONLY_FIELDS = {"setup", "tables", "quirk"}
@@ -227,6 +230,52 @@ def error_name(stderr: str) -> str:
 def printed(stdout: str) -> str:
     """What the user sees: the printed text without the final newline."""
     return stdout[:-1] if stdout.endswith("\n") else stdout
+
+
+# Runs a card's code saved as main.py, the way a learner runs a file, so Python's traceback quotes the
+# code's own lines. The usual preludes (typed input, seed, imports) still apply around it.
+TRACEBACK_WRAPPER = (
+    "import builtins as _bi\n"
+    "_src = open('main.py', encoding='utf-8').read()\n"
+    "exec(compile(_src, 'main.py', 'exec'), {'__name__': '__main__', '__builtins__': _bi})\n"
+)
+CARET_LINE = re.compile(r"^\s*[\^~]+\s*$")
+FRAME_LINE = re.compile(r'^  File "([^"]+)"(.*)$')
+
+
+def clean_traceback(stderr: str) -> str:
+    """A traceback as a learner sees it after `python main.py`: no frames from the checker's own wrapper,
+    plain file names instead of temporary folders, and no ^^^ markers under runtime errors (they shift
+    between Python versions). A SyntaxError keeps its marker, which points at the spot."""
+    lines = stderr.rstrip("\n").split("\n")
+    syntax = bool(lines) and lines[-1].split(":", 1)[0].strip() in {"SyntaxError", "IndentationError", "TabError"}
+    out: list[str] = []
+    skipping = False
+    for line in lines:
+        frame = FRAME_LINE.match(line)
+        if frame:
+            path = frame.group(1)
+            skipping = path.startswith("<")
+            if not skipping:
+                out.append(f'  File "{Path(path).name}"{frame.group(2)}')
+            continue
+        if line.startswith("    ") and skipping:
+            continue
+        skipping = False
+        if CARET_LINE.match(line) and not syntax:
+            continue
+        out.append(line)
+    if syntax and not any(", in " in line for line in out if FRAME_LINE.match(line)):
+        out = [line for line in out if line != "Traceback (most recent call last):"]
+    return "\n".join(out)
+
+
+def card_traceback(runner: list[str], card: dict, code: str) -> str:
+    """The cleaned traceback of a card's code, or '' if it runs without crashing."""
+    files = dict(card.get("files") or {})
+    files["main.py"] = code
+    status, _, stderr = run_once(runner, TRACEBACK_WRAPPER, card.get("stdin"), files, card.get("seed"))
+    return clean_traceback(stderr) if status != 0 else ""
 
 
 def check_fields(card: dict, where: str, topic_ids: set[str], report: Report) -> None:
@@ -385,6 +434,19 @@ def check_fields(card: dict, where: str, topic_ids: set[str], report: Report) ->
         elif len(added) == n_lines:
             report.error(where, "'added' marks every line; leave it out when the whole code is new")
 
+    if "traceback" in card:
+        tb = card["traceback"]
+        if not isinstance(tb, str) or not tb.strip():
+            report.error(where, "'traceback' must be the error message Python prints, as text")
+        elif not isinstance(card.get("code"), str) or not card.get("error"):
+            report.error(where, "'traceback' needs 'code' and the 'error' it ends in")
+        elif not tb.rstrip().split("\n")[-1].startswith(str(card["error"])):
+            report.error(where, f"'traceback' must end with the {card['error']} line")
+        if ctype in {"order", "cover", "fact"}:
+            report.error(where, f"a {ctype} card can't show a traceback")
+        if "main.py" in (card.get("files") or {}):
+            report.error(where, "a card's code is main.py, so a file can't take that name")
+
     if "seed" in card:
         seed = card["seed"]
         if ctype != "syntax" or not isinstance(card.get("code"), str) or "random" not in card["code"]:
@@ -466,6 +528,8 @@ def check_code(card: dict, where: str, runner: list[str], report: Report, show: 
     shown = printed(stdout)
     if show:
         print(f"--- {where}\n{shown}" + (f"\n[crashed: {error_name(stderr)}]" if status != 0 else ""))
+        if status > 0:
+            print("[traceback]\n" + card_traceback(runner, card, code))
 
     if status == -1:
         report.error(where, stderr)
@@ -477,6 +541,10 @@ def check_code(card: dict, where: str, runner: list[str], report: Report, show: 
             report.error(where, f"code was meant to crash with {expected_error}, but it ran fine and printed {shown!r}")
         elif error_name(stderr) != expected_error:
             report.error(where, f"code crashed with {error_name(stderr) or 'unknown error'}, not {expected_error}")
+        elif isinstance(card.get("traceback"), str):
+            real = card_traceback(runner, card, code)
+            if real != card["traceback"].rstrip("\n"):
+                report.error(where, f"the traceback differs from what Python prints, which is:\n{real}")
     elif status != 0:
         report.error(where, f"code crashed: {stderr.strip().splitlines()[-1] if stderr.strip() else 'exit ' + str(status)}")
         return
