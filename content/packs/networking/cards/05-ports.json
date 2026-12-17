@@ -1,0 +1,253 @@
+[
+  {
+    "id": "net-ports-001",
+    "type": "quiz",
+    "topic": "ports",
+    "level": 1,
+    "hook": "One computer, many apps. How does a packet find the right one?",
+    "options": [
+      "By its port number",
+      "By the app's icon",
+      "By screen position",
+      "At random"
+    ],
+    "answer": "By its port number",
+    "explanation": "The IP address finds the computer; the port number finds the program inside it.",
+    "body": "Think of the IP address as a building and the **port** as the flat number. A packet carries both, so one server can run a website and email side by side.",
+    "source": "RFC 9293, section 3.1 (source and destination port fields)"
+  },
+  {
+    "id": "net-ports-002",
+    "type": "predict",
+    "topic": "ports",
+    "level": 1,
+    "hook": "Port numbers use 16 bits. What's the highest port?",
+    "code": "print(2 ** 16 - 1)",
+    "options": [
+      "16",
+      "9999",
+      "65535",
+      "65536"
+    ],
+    "answer": "65535",
+    "explanation": "16 bits give 65,536 patterns. Starting from 0, the highest is 65535.",
+    "source": "RFC 9293, section 3.1 (16-bit port fields)"
+  },
+  {
+    "id": "net-ports-003",
+    "type": "quiz",
+    "topic": "ports",
+    "level": 1,
+    "hook": "Secure websites (https) answer on which port?",
+    "options": [
+      "22",
+      "80",
+      "443",
+      "8080"
+    ],
+    "answer": "443",
+    "explanation": "443 is the standard port for HTTPS. Your browser uses it unless the address says otherwise.",
+    "source": "RFC 9110, section 4.2.2 (https default port 443)"
+  },
+  {
+    "id": "net-ports-004",
+    "type": "syntax",
+    "topic": "ports",
+    "level": 1,
+    "hook": "Python knows the web's two most famous port numbers.",
+    "code": "import http.client\nprint(http.client.HTTP_PORT)\nprint(http.client.HTTPS_PORT)",
+    "output": "80\n443",
+    "body": "Addresses starting `http://` go to port 80; `https://` goes to 443. Your browser adds the number for you, which is why you never type it.",
+    "source": "RFC 9110, sections 4.2.1 and 4.2.2 (default ports 80 and 443)"
+  },
+  {
+    "id": "net-ports-005",
+    "type": "syntax",
+    "topic": "ports",
+    "level": 1,
+    "hook": "A colon in a web address picks the port.",
+    "code": "from urllib.parse import urlsplit\nlink = \"http://chai.example:8080/\"\nurl = urlsplit(link)\nprint(url.port)",
+    "output": "8080",
+    "body": "Normally the browser picks the port from the start of the address. A colon and a number override it. Developers often run test sites on 8000 or 8080."
+  },
+  {
+    "id": "net-ports-006",
+    "type": "predict",
+    "topic": "ports",
+    "level": 1,
+    "hook": "No port written in the address. What does Python say?",
+    "code": "from urllib.parse import urlsplit\nlink = \"https://chai.example/\"\nurl = urlsplit(link)\nprint(url.port)",
+    "options": [
+      "None",
+      "443",
+      "80",
+      "Error"
+    ],
+    "answer": "None",
+    "explanation": "urlsplit only reports what's written, and no port is written. The browser fills in 443 for https by itself."
+  },
+  {
+    "id": "net-ports-007",
+    "type": "fact",
+    "topic": "ports",
+    "level": 1,
+    "hook": "A socket is one end of a conversation.",
+    "body": "A **socket** is an IP address plus a port, like `192.168.1.5` port `51734`. Your phone's end and the server's end together name one conversation. In Python, `socket` is also the module that makes them.",
+    "source": "RFC 9293, section 2.2 (a socket is an address plus a port; a pair of sockets names a connection)"
+  },
+  {
+    "id": "net-ports-008",
+    "type": "quiz",
+    "topic": "ports",
+    "level": 1,
+    "hook": "How many numbers tell one conversation apart from all others?",
+    "options": [
+      "Four: two addresses, two ports",
+      "One: the server's address",
+      "Two: both addresses",
+      "One: the port"
+    ],
+    "answer": "Four: two addresses, two ports",
+    "explanation": "Your address and port plus the server's address and port. Two browser tabs on one site differ by your port.",
+    "source": "RFC 9293, section 2.2 (a connection is named by its pair of sockets)"
+  },
+  {
+    "id": "net-ports-009",
+    "type": "syntax",
+    "topic": "ports",
+    "level": 1,
+    "hook": "Watch two programs connect, on your own computer.",
+    "code": "import socket\nshop = socket.socket()\nshop.bind((\"127.0.0.1\", 0))\nshop.listen()\nphone = socket.socket()\nphone.connect(shop.getsockname())\nprint(\"connected!\")",
+    "output": "connected!",
+    "body": "`bind` picks the shop's address and port (0 means \"any free port\"), `listen` opens the door, and `connect` knocks. 127.0.0.1 means it never leaves your machine, but it's a real connection, the kind your browser makes."
+  },
+  {
+    "id": "net-ports-010",
+    "type": "truefalse",
+    "topic": "ports",
+    "level": 1,
+    "hook": "When your browser connects, it gets a port number too.",
+    "answer": "True",
+    "explanation": "The system lends the connecting side a temporary port, so replies know which app to come back to.",
+    "proof": "import socket\nshop = socket.socket()\nshop.bind((\"127.0.0.1\", 0))\nshop.listen()\nphone = socket.socket()\nphone.connect(shop.getsockname())\nprint(phone.getsockname()[1] > 0)",
+    "source": "RFC 6335, section 6 (system ports 0-1023, user ports, dynamic ports 49152-65535)"
+  },
+  {
+    "id": "net-ports-011",
+    "type": "predict",
+    "topic": "ports",
+    "level": 1,
+    "hook": "Knock on a door nobody's behind. What happens?",
+    "code": "import socket\ndoor = socket.socket()\ndoor.bind((\"127.0.0.1\", 0))\nspot = door.getsockname()\ndoor.close()\nphone = socket.socket()\nphone.connect(spot)",
+    "options": [
+      "It connects",
+      "It waits forever",
+      "Error"
+    ],
+    "answer": "Error",
+    "error": "ConnectionRefusedError",
+    "explanation": "Nothing is listening on that port, so your computer answers straight away: connection refused."
+  },
+  {
+    "id": "net-ports-012",
+    "type": "quiz",
+    "topic": "ports",
+    "level": 1,
+    "hook": "An app says \"connection refused\". What does that usually mean?",
+    "options": [
+      "Nothing is listening on that port",
+      "Your password is wrong",
+      "The page doesn't exist",
+      "Your Wi-Fi is off"
+    ],
+    "answer": "Nothing is listening on that port",
+    "explanation": "The computer was reached, but no program was waiting on that port, so it sent back an instant \"no\".",
+    "source": "RFC 9293, section 3.5.2 (a reset answers a request to a port nobody listens on)"
+  },
+  {
+    "id": "net-ports-013",
+    "type": "truefalse",
+    "topic": "ports",
+    "level": 1,
+    "hook": "Two programs can listen on the same port at once.",
+    "answer": "False",
+    "explanation": "A port has one listener per address. The second program gets an \"address already in use\" error.",
+    "proof": "import socket\nfirst = socket.socket()\nfirst.bind((\"127.0.0.1\", 0))\nfirst.listen()\nsecond = socket.socket()\ntry:\n    second.bind(first.getsockname())\n    print(True)\nexcept OSError:\n    print(False)"
+  },
+  {
+    "id": "net-ports-014",
+    "type": "quiz",
+    "topic": "ports",
+    "level": 1,
+    "hook": "Ports 0 to 1023 are set aside. What for?",
+    "options": [
+      "Well-known services like web and email",
+      "Secret government apps",
+      "Broken connections",
+      "Games only"
+    ],
+    "answer": "Well-known services like web and email",
+    "explanation": "Low ports belong to standard services: 80 and 443 for the web, 53 for DNS, 22 for SSH. Your own programs usually pick a higher number.",
+    "source": "RFC 6335, section 6 (system ports 0-1023, user ports, dynamic ports 49152-65535)"
+  },
+  {
+    "id": "net-ports-015",
+    "type": "truefalse",
+    "topic": "ports",
+    "level": 1,
+    "hook": "Port 8080 is one of the well-known ports.",
+    "answer": "False",
+    "explanation": "Well-known ports stop at 1023. 8080 is a popular choice for test web servers, but it's a user port.",
+    "proof": "print(8080 <= 1023)",
+    "source": "RFC 6335, section 6 (system ports 0-1023, user ports, dynamic ports 49152-65535)"
+  },
+  {
+    "id": "net-ports-016",
+    "type": "quiz",
+    "topic": "ports",
+    "level": 1,
+    "hook": "Your computer looks up website addresses on which port, usually?",
+    "options": [
+      "53",
+      "25",
+      "443",
+      "21"
+    ],
+    "answer": "53",
+    "explanation": "Port 53 is DNS, the internet's phone book. More on DNS soon.",
+    "source": "RFC 1035, section 4.2 (DNS servers use port 53)"
+  },
+  {
+    "id": "net-ports-017",
+    "type": "quiz",
+    "topic": "ports",
+    "level": 1,
+    "hook": "You log in to a far-off server's terminal with SSH. Which port?",
+    "options": [
+      "22",
+      "80",
+      "443",
+      "8080"
+    ],
+    "answer": "22",
+    "explanation": "SSH, the secure shell, listens on port 22.",
+    "body": "SSH lets you type commands on another computer as if you sat at it, with everything encrypted on the way.",
+    "source": "RFC 4253, section 4.1 (SSH listens on port 22)"
+  },
+  {
+    "id": "net-ports-018",
+    "type": "quiz",
+    "topic": "ports",
+    "level": 1,
+    "hook": "Mail servers hand email to each other on which port?",
+    "options": [
+      "25",
+      "53",
+      "80",
+      "443"
+    ],
+    "answer": "25",
+    "explanation": "Port 25 is SMTP, the protocol mail servers use to pass email along.",
+    "source": "RFC 5321 (SMTP) and IANA's port registry (smtp is port 25)"
+  }
+]

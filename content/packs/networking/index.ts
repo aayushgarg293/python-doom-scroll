@@ -7,11 +7,13 @@ import manifest from './pack.json';
 import network from './cards/01-network.json';
 import binary from './cards/02-binary.json';
 import ip from './cards/03-ip.json';
+import subnets from './cards/04-subnets.json';
+import ports from './cards/05-ports.json';
 import history from './cards/history.json';
 
 const networkingPack: Pack = {
   manifest: manifest as PackManifest,
-  cards: [...network, ...binary, ...ip, ...history] as Card[],
+  cards: [...network, ...binary, ...ip, ...subnets, ...ports, ...history] as Card[],
 };
 
 export default networkingPack;

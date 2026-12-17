@@ -159,6 +159,8 @@
     "cards/01-network.json",
     "cards/02-binary.json",
     "cards/03-ip.json",
+    "cards/04-subnets.json",
+    "cards/05-ports.json",
     "cards/history.json"
   ]
 }

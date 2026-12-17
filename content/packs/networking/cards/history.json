@@ -70,5 +70,61 @@
     "hook": "\"Wi-Fi\" doesn't stand for anything.",
     "body": "Many people think it means *wireless fidelity*. It doesn't: in 1999 a branding agency, Interbrand, made up the name because \"IEEE 802.11b Direct Sequence\" was hard to sell. The *wireless fidelity* line came later, as a slogan.",
     "source": "Phil Belanger, founding member of the Wi-Fi Alliance, on the 1999 naming by Interbrand"
+  },
+  {
+    "id": "net-history-009",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "Before 1993, networks came in just three sizes.",
+    "body": "Class A had 16,777,216 addresses, class B 65,536 and class C 256. A company that needed 2,000 had to take a class B and leave most of it empty. In 1993, CIDR and its slash (/22, /27...) let blocks be any size.",
+    "source": "RFC 1519 (CIDR, September 1993)",
+    "proof": "from ipaddress import ip_network\nsizes = [ip_network(f\"10.0.0.0/{n}\").num_addresses for n in (8, 16, 24)]\nprint(sizes == [16777216, 65536, 256] and 256 < 2000 <= 65536)"
+  },
+  {
+    "id": "net-history-010",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "Some companies were handed 16 million addresses each.",
+    "body": "In the early internet, whole blocks of 16,777,216 addresses went to single organisations: Apple got everything starting 17, MIT 18, and Ford 19. Those three blocks alone hold over 50 million addresses.",
+    "source": "IANA IPv4 Address Space Registry (17/8, 18/8, 19/8)",
+    "proof": "from ipaddress import ip_network\nblocks = [ip_network(f\"{n}.0.0.0/8\") for n in (17, 18, 19)]\nprint(sum(b.num_addresses for b in blocks) > 50_000_000)"
+  },
+  {
+    "id": "net-history-011",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "SSH got port 22 because its inventor simply asked.",
+    "body": "In 1995, Finnish researcher Tatu Ylönen wrote SSH, a safe way to log in to other computers. He liked the gap between FTP (21) and telnet (23), emailed the people who hand out port numbers, and got 22.",
+    "source": "Tatu Ylönen's own account, \"SSH port\" (ssh.com)"
+  },
+  {
+    "id": "net-history-012",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "In 1988, one program jammed a big part of the internet.",
+    "body": "On 2 November 1988, the Morris worm, a student's experiment, began copying itself from computer to computer far faster than intended. Thousands of machines slowed to a crawl. It led to the internet's first emergency response team, CERT.",
+    "source": "FBI, \"The Morris Worm\" (fbi.gov history); CERT/CC, founded November 1988"
+  },
+  {
+    "id": "net-history-013",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "The @ in email addresses was picked in 1971.",
+    "body": "Ray Tomlinson sent the first email between two computers on ARPANET. He needed a symbol to split a person's name from their computer's name, and chose @: it was on the keyboard but in nobody's name. user@host stuck.",
+    "source": "Ray Tomlinson's account of the first network email (BBN, 1971)"
+  },
+  {
+    "id": "net-history-014",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "Your call to another continent probably crossed the sea floor.",
+    "body": "Almost all data between continents travels through cables on the ocean floor, not satellites. Out at sea they're about as thick as a garden hose, and thousands of kilometres long. Ships fix them when anchors or earthquakes cut them.",
+    "source": "TeleGeography, Submarine Cable FAQs"
   }
 ]
