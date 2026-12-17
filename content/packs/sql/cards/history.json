@@ -86,5 +86,67 @@
     "note": "always check typed text",
     "hook": "Meet Little Bobby Tables, the boy who deleted a school's records.",
     "body": "In a 2007 xkcd comic, a school's records vanish because a pupil's name is `Robert'); DROP TABLE Students;--`. When the school typed it in, the database ran that hidden command and deleted the whole table. This trick is called **SQL injection**, and programmers still share the comic as a warning."
+  },
+  {
+    "id": "sql-history-011",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "Before anyone could buy SQL, it ran in an IBM lab.",
+    "body": "In the 1970s, IBM researchers in San Jose, California, built **System R** to test whether Codd's tables could work for real. It was the first system to run SQL, and it showed a table database could be fast enough for everyday work. In 1988 its team won the ACM Software System Award."
+  },
+  {
+    "id": "sql-history-012",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "idea",
+    "note": "you say what, it finds how",
+    "hook": "You say what you want. Pat Selinger's idea works out how.",
+    "body": "In 1979, Patricia Selinger and her System R colleagues at IBM showed how a database can plan a query by itself. It guesses the cost of each way to fetch the rows, then picks the cheapest. This planner is called a **query optimizer**, and databases like PostgreSQL still work this way."
+  },
+  {
+    "id": "sql-history-013",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "IBM gave its big database a plain name: Database 2.",
+    "body": "In 1983 IBM shipped DB2, short for Database 2: a SQL database for its mainframes, the huge, room-filling computers big companies ran on. Its query planner came straight from the System R lab. Forty years later IBM still sells it, now spelled Db2."
+  },
+  {
+    "id": "sql-history-014",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "question",
+    "note": "one NULL, two meanings",
+    "hook": "The father of table databases later wanted two kinds of NULL.",
+    "body": "Edgar Codd brought nulls into his table model in the 1970s to mark a missing value. In 1986 he argued for two kinds: missing but real (a birthday nobody wrote down) and missing because it can't apply (a phone number for someone with no phone). SQL kept just one NULL for both."
+  },
+  {
+    "id": "sql-history-015",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "PostgreSQL spoke a different language before it learned SQL.",
+    "body": "Berkeley's POSTGRES project asked its questions in its own language, PostQUEL. In 1994, Andrew Yu and Jolly Chen swapped in SQL and added GROUP BY, which you're learning now. They released it as Postgres95. In 1996 it got the name PostgreSQL, to show it spoke SQL."
+  },
+  {
+    "id": "sql-history-016",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "book",
+    "hook": "SQL's rulebook didn't stop at 1986. It keeps getting new editions.",
+    "body": "Later editions of the SQL standard include 1992, 1999, 2003, 2008, 2011, 2016 and 2023. The 2016 edition added ways to handle **JSON**, a text format apps use to send data to each other. No database has every feature: PostgreSQL's manual even lists the ones it still lacks."
+  },
+  {
+    "id": "sql-history-017",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "SQLite was born on a project for US Navy warships.",
+    "body": "Around 2000, Richard Hipp was working for General Dynamics on software for US Navy destroyers. The big database it used was a hassle to set up. So he wrote a tiny one that needs no setup at all, and no separate program to start first: SQLite."
   }
 ]

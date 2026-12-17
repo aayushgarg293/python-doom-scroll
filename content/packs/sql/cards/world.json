@@ -67,5 +67,69 @@
     "doodle": "heart",
     "hook": "MySQL's dolphin has a name. So does PostgreSQL's elephant.",
     "body": "MySQL's dolphin logo is called Sakila, picked from a \"Name the Dolphin\" contest. The winning idea came from a software developer in Eswatini, in southern Africa. PostgreSQL's elephant is called Slonik, from the Russian for \"little elephant\"."
+  },
+  {
+    "id": "sql-world-009",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "tick",
+    "hook": "SQLite has about 590 lines of tests for every line of code.",
+    "body": "In 2023 SQLite itself was about 156,000 lines of code. Its tests added up to roughly 590 times that: over 92 million lines. They even fake crashes, power cuts and running out of memory, to check that your data survives."
+  },
+  {
+    "id": "sql-world-010",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "book",
+    "hook": "A national library picked SQLite to keep data safe for decades.",
+    "body": "The US Library of Congress lists SQLite as a **recommended storage format** for datasets. That means its experts think a SQLite file has one of the best chances of still opening far in the future. It sits on that list beside CSV, the plain comma-separated text that spreadsheets can save as."
+  },
+  {
+    "id": "sql-world-011",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "rocket",
+    "note": "same one as in your phone",
+    "hook": "Some passenger jets carry SQLite in their flight software.",
+    "body": "SQLite keeps a list of well-known users on its website. On it, Airbus confirms that SQLite is used in the flight software of its A350 XWB family of airliners. So the same small database that saves your app data also goes up in the air."
+  },
+  {
+    "id": "sql-world-012",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "hook": "SQLite's makers plan to look after it until 2050.",
+    "body": "SQLite's team says it plans as if it will support SQLite through the year 2050. They also promise new versions will keep opening old database files. So they write code they hope programmers who aren't born yet can still read and fix."
+  },
+  {
+    "id": "sql-world-013",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "snake",
+    "hook": "Python comes with a SQL database already inside.",
+    "body": "Every copy of Python since version 2.5 includes SQLite, through a module called `sqlite3`. A **module** is a ready-made toolbox you load with `import`. So if Python is on your computer, you can make tables and practise this pack's queries with nothing extra to download."
+  },
+  {
+    "id": "sql-world-014",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "sparkle",
+    "hook": "One SQLite file can grow to about 281 terabytes.",
+    "body": "That's SQLite's own limit, with its largest settings. A **terabyte** is 1,000 gigabytes. On paper, one table could hold over 18 quintillion rows, but the file fills up first: at most about 20 trillion rows, and only if each row is tiny. Our practice tables have a handful."
+  },
+  {
+    "id": "sql-world-015",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "speech",
+    "note": "real data, free to query",
+    "hook": "You can run SQL on Wikipedia's own tables, for free.",
+    "body": "Wikipedia runs on MariaDB, a spin-off of MySQL; it began switching over in 2013. Anyone with a free Wikimedia account can query copies of its tables, kept up to date with private details removed, on a website called Quarry."
   }
 ]
