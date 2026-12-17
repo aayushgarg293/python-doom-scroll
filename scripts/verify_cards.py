@@ -49,6 +49,11 @@ For each pack in content/packs/<id>/ this script:
     and cross-checks that the result is the same in the ways PostgreSQL and
     MySQL behave (see scripts/sqlcheck.py). data/tables.json, the app's copy of
     the dataset, must match the .sql files (--write-tables rewrites it).
+  * shell packs ("runner": "shell"): runs every card's commands in an
+    interactive bash inside a pseudo-terminal, in a fresh home folder, from the
+    card's starting point (a shared setup in setups/ and/or hidden `setup`
+    commands), with Git's name, email and dates fixed. Commit ids are masked as
+    ●●●●●●●, any other hash-like text is refused (see scripts/termcheck.py).
 
 Exit code 1 if anything is wrong, so CI fails.
 
@@ -69,6 +74,7 @@ import tempfile
 from pathlib import Path
 
 import sqlcheck
+import termcheck
 
 ROOT = Path(__file__).resolve().parent.parent
 PACKS_DIR = ROOT / "content" / "packs"
@@ -92,9 +98,19 @@ REQUIRED_BY_TYPE = {
 OPTIONAL_FIELDS = {
     "body", "code", "output", "options", "answer", "explanation", "error", "stdin", "tags",
     "mood", "note", "doodle", "proof", "fix", "files", "series", "added", "seed", "image",
-    "setup", "tables", "quirk",  # SQL packs only
+    "setup", "tables", "quirk",  # SQL and shell packs (see RUNNER_FIELDS)
+    "start", "scene",  # shell packs only
 }
-SQL_ONLY_FIELDS = {"setup", "tables", "quirk"}
+SQL_RUNNER = "sql"
+SHELL_RUNNER = "shell"
+# Fields that only some runners understand.
+RUNNER_FIELDS = {
+    "setup": {SQL_RUNNER, SHELL_RUNNER},
+    "tables": {SQL_RUNNER},
+    "quirk": {SQL_RUNNER, SHELL_RUNNER},
+    "start": {SHELL_RUNNER},
+    "scene": {SHELL_RUNNER},
+}
 QUIRK_MAX_WORDS = 25
 OUTPUT_FORMATS = {"text", "table"}
 ALLOWED_TAGS = {"try-it"}
@@ -122,8 +138,7 @@ FILE_NAME = re.compile(r"^[A-Za-z0-9_][A-Za-z0-9_.-]*$")
 RUNNERS = {
     "python": [sys.executable, "-I", "-c"],
 }
-# Runners checked by their own module instead of a command line.
-SQL_RUNNER = "sql"
+# Runners checked by their own module instead of a command line: SQL_RUNNER, SHELL_RUNNER.
 
 
 class Report:
@@ -241,7 +256,7 @@ def check_fields(card: dict, where: str, topic_ids: set[str], report: Report) ->
     for field in sorted(card.keys() - COMMON_REQUIRED - OPTIONAL_FIELDS):
         report.error(where, f"unknown field '{field}' (typo?)")
 
-    for field in ("id", "topic", "hook", "body", "code", "output", "answer", "explanation", "error", "stdin", "note", "proof", "fix", "series", "setup", "quirk"):
+    for field in ("id", "topic", "hook", "body", "code", "output", "answer", "explanation", "error", "stdin", "note", "proof", "fix", "series", "setup", "quirk", "start", "scene"):
         if field in card and not isinstance(card[field], str):
             report.error(where, f"'{field}' must be text")
     if not isinstance(card.get("level"), int) or isinstance(card.get("level"), bool) or card.get("level", 0) < 1:
@@ -604,9 +619,17 @@ def check_pack(pack_dir: Path, seen_ids: dict[str, str], report: Report, show: b
     check_manifest_look(pack, where_pack, report)
     runner_name = pack.get("runner")
     is_sql = runner_name == SQL_RUNNER
+    is_shell = runner_name == SHELL_RUNNER
     runner = RUNNERS.get(runner_name) if runner_name else None
-    if runner_name and runner is None and not is_sql:
-        report.error(where_pack, f"unknown runner {runner_name!r} (known: {sorted([*RUNNERS, SQL_RUNNER])})")
+    if runner_name and runner is None and not is_sql and not is_shell:
+        report.error(where_pack, f"unknown runner {runner_name!r} (known: {sorted([*RUNNERS, SQL_RUNNER, SHELL_RUNNER])})")
+    setups: set[str] = set()
+    if is_shell:
+        setups = termcheck.check_manifest(pack_dir, pack, report, where_pack)
+    else:
+        for field in ("prompt", "setups"):
+            if field in pack:
+                report.error(where_pack, f"'{field}' is only for shell packs")
     if is_sql and pack.get("outputFormat") != "table":
         report.error(where_pack, "a SQL pack's results are tables: set \"outputFormat\": \"table\"")
     dataset = None
@@ -686,16 +709,18 @@ def check_pack(pack_dir: Path, seen_ids: dict[str, str], report: Report, show: b
                     report.error(where, f"image {image!r}: index.ts doesn't import ./art/{image}.png into the pack's images")
             if isinstance(card.get("series"), str):
                 series_parts.setdefault(card["series"], []).append((where_file, i, card))
-            if not is_sql:
-                for field in sorted(SQL_ONLY_FIELDS & card.keys()):
-                    report.error(where, f"'{field}' is only for SQL packs")
+            for field in sorted(RUNNER_FIELDS.keys() & card.keys()):
+                if runner_name not in RUNNER_FIELDS[field]:
+                    report.error(where, f"'{field}' is only for {' and '.join(sorted(RUNNER_FIELDS[field]))} packs")
             if is_sql and card.get("type") in CARD_TYPES:
                 if dataset is not None:
                     sqlcheck.check_card(card, where, dataset, report, show)
+            elif is_shell and card.get("type") in CARD_TYPES:
+                termcheck.check_card(card, where, pack_dir, setups, report, show)
             elif runner and card.get("type") in CARD_TYPES:
                 check_code(card, where, runner, report, show)
                 check_proof(card, where, runner, report)
-            elif "code" in card and not runner and not is_sql:
+            elif "code" in card and not runner and not is_sql and not is_shell:
                 report.warn(where, "pack has no runner, so this code wasn't run")
     if series_parts or "series" in pack:
         check_series(pack, series_parts, where_pack, report)
@@ -726,6 +751,9 @@ def main() -> int:
         status = sqlcheck.duckdb_status()
         if status:
             (report.error if status[0] == "error" else report.warn)("SQL", status[1])
+
+    if any('"runner": "shell"' in (p / "pack.json").read_text(encoding="utf-8") for p in pack_dirs):
+        print(f"Shell cards run with {termcheck.git_version()}.")
 
     for w in report.warnings:
         print(f"warning  {w}")
