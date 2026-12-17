@@ -41,6 +41,13 @@ For each pack in content/packs/<id>/ this script:
         (pinned in requirements-dev.txt; E, W, F, N and A rules, blank-line
         rules aside), and a card naming a `rule` must have ruff flag the
         worse one with it; one without a rule says `"judgement": true`;
+      - syntax cards with `before` (a refactor): the old code must run and
+        print exactly what the new `code` prints;
+      - cards with `pytest`: the card's `code` is saved as main.py beside its
+        files, which include a test_*.py; pytest (pinned in
+        requirements-dev.txt) runs there and its report (FAILED lines and the
+        summary, timing removed) must equal `pytest`. A predict card's answer
+        is then the summary line; on a bug card the fix must pass every test;
       - bug cards: `fix` is `code` with exactly one line changed. The broken
         code must crash with `error`, or print `output` (its wrong result);
         the fix must run without crashing and behave differently.
@@ -113,11 +120,11 @@ REQUIRED_BY_TYPE = {
 OPTIONAL_FIELDS = {
     "body", "code", "output", "options", "answer", "explanation", "error", "stdin", "tags",
     "mood", "note", "doodle", "proof", "fix", "files", "series", "added", "seed", "image", "traceback",
-    "alt", "rule", "judgement",
+    "alt", "rule", "judgement", "before", "pytest",
     "setup", "tables", "quirk",  # SQL packs only
 }
 SQL_ONLY_FIELDS = {"setup", "tables", "quirk"}
-PYTHON_ONLY_FIELDS = {"traceback", "alt", "rule", "judgement"}
+PYTHON_ONLY_FIELDS = {"traceback", "alt", "rule", "judgement", "pytest"}
 QUIRK_MAX_WORDS = 25
 OUTPUT_FORMATS = {"text", "table"}
 ALLOWED_TAGS = {"try-it"}
@@ -131,6 +138,7 @@ TRY_IT_MAX_LINES = 12  # a try-it card (and so a series finale) shows a whole pr
 SERIES_MIN_PARTS = 3
 SERIES_MAX_PARTS = 8
 CODE_WARN_LINE_CHARS = 34  # wider lines need sideways scrolling on a phone
+REFACTOR_WARN_LINES = 10  # a refactor card shows the code twice, before and after
 PICK_WARN_LINES = 4  # a pick card shows two snippets, so each one stays short
 # Pick cards: the better snippet must pass these ruff rules (the pycodestyle, pyflakes, pep8-naming and
 # builtins sets). Blank-line rules (E3) and E226 (spaces around * and /, which PEP 8 leaves to taste)
@@ -146,6 +154,8 @@ REPEAT_RUNS = 12  # code using random or sets must print the same thing this man
 UNSTEADY = re.compile(r"""\brandom\b|\bset\(|\{\s*["'][^{}:]*\}|\.add\(""")
 MAX_FILES = 2
 FILE_MAX_LINES = 6
+PY_FILE_MAX_LINES = CODE_MAX_LINES  # a module or test file is code, so it gets code's limit
+PYTEST_TYPES = {"syntax", "predict", "quiz", "bug"}
 FILE_NAME = re.compile(r"^[A-Za-z0-9_][A-Za-z0-9_.-]*$")
 
 # How to run a card's code, per pack runner. Python's code is passed as the last argument;
@@ -161,7 +171,7 @@ JS_ERROR_MARK = re.compile(r"^@@card-error (.+)$", re.M)
 JS_UNSTEADY = re.compile(r"\bMath\.random\b|\bset(?:Timeout|Interval)\b|\bDate\b|\bperformance\b")
 NODE_MAJOR = 26  # CI pins this Node version (.github/workflows); console.log's formatting can change between majors
 # Fields a JavaScript card can't use: Node has no input(), and tracebacks are Python's.
-NOT_FOR_JS = {"stdin", "traceback"}
+NOT_FOR_JS = {"stdin", "traceback", "pytest"}
 # Runners checked by their own module instead of a command line.
 SQL_RUNNER = "sql"
 
@@ -461,8 +471,8 @@ def check_fields(card: dict, where: str, topic_ids: set[str], report: Report) ->
         for field in ("options", "answer"):
             if field in card:
                 report.error(where, f"bug cards have no '{field}': the answer is the line that changed in 'fix'")
-        if "error" not in card and "output" not in card:
-            report.error(where, "a bug card needs 'error' (how it crashes) or 'output' (what it wrongly prints, \"\" for nothing)")
+        if "error" not in card and "output" not in card and "pytest" not in card:
+            report.error(where, "a bug card needs 'error' (how it crashes), 'output' (what it wrongly prints, \"\" for nothing) or 'pytest' (the tests it fails)")
         code, fix = card.get("code"), card.get("fix")
         if isinstance(code, str) and isinstance(fix, str):
             code_lines, fix_lines = code.split("\n"), fix.split("\n")
@@ -566,6 +576,44 @@ def check_fields(card: dict, where: str, topic_ids: set[str], report: Report) ->
         if "main.py" in (card.get("files") or {}):
             report.error(where, "a card's code is main.py, so a file can't take that name")
 
+    if "before" in card:
+        before, code = card["before"], card.get("code")
+        if ctype != "syntax" or not isinstance(code, str):
+            report.error(where, "'before' (the code before a refactor) is only for syntax cards with code")
+        elif not isinstance(before, str) or not before.strip():
+            report.error(where, "'before' must be code, as text")
+        else:
+            if before == code:
+                report.error(where, "'before' is the same as 'code': a refactor changes how the code reads")
+            n_before = len(before.split("\n"))
+            if n_before > CODE_MAX_LINES:
+                report.error(where, f"before has {n_before} lines (max {CODE_MAX_LINES})")
+            if n_before + len(code.split("\n")) > REFACTOR_WARN_LINES:
+                report.warn(where, f"before and after together run to more than {REFACTOR_WARN_LINES} lines: the card may not fit a phone")
+            for n, line in enumerate(before.split("\n"), 1):
+                if len(line) > CODE_WARN_LINE_CHARS:
+                    report.warn(where, f"before line {n} is {len(line)} characters; it may scroll sideways on a phone")
+            if "error" in card:
+                report.error(where, "a refactor card's code must run: both versions print the same")
+
+    if "pytest" in card:
+        summary = card["pytest"]
+        tests = [n for n in (card.get("files") or {}) if isinstance(n, str) and n.startswith("test_") and n.endswith(".py")]
+        if ctype not in PYTEST_TYPES:
+            report.error(where, f"'pytest' is for {', '.join(sorted(PYTEST_TYPES))} cards")
+        if not isinstance(summary, str) or not summary.strip():
+            report.error(where, "'pytest' must be pytest's report, as text, e.g. \"2 passed\"")
+        if not tests:
+            report.error(where, "'pytest' needs a test file in 'files', named test_something.py")
+        if not isinstance(card.get("code"), str):
+            report.error(where, "'pytest' needs 'code': the code the tests check, which they import as main")
+        if "error" in card or "traceback" in card:
+            report.error(where, "a card's code can't crash and also be tested: leave out 'error' and 'traceback'")
+        if ctype == "predict" and isinstance(summary, str) and card.get("answer") != summary.strip().split("\n")[-1]:
+            report.error(where, "a predict card with 'pytest' asks what pytest reports: its answer is the summary line")
+    if "main.py" in (card.get("files") or {}) and "traceback" not in card:
+        report.error(where, "a card's code is saved as main.py, so a file can't take that name")
+
     if "seed" in card:
         seed = card["seed"]
         if ctype != "syntax" or not isinstance(card.get("code"), str) or "random" not in card["code"]:
@@ -588,8 +636,9 @@ def check_fields(card: dict, where: str, topic_ids: set[str], report: Report) ->
                 elif name.endswith(".py") and not name[:-3].isidentifier():
                     report.error(where, f"{name} can't be imported: a module's name needs letters, digits and _ only")
                 lines = contents.rstrip("\n").split("\n")
-                if len(lines) > FILE_MAX_LINES:
-                    report.error(where, f"{name} has {len(lines)} lines (max {FILE_MAX_LINES})")
+                limit = PY_FILE_MAX_LINES if name.endswith(".py") else FILE_MAX_LINES
+                if len(lines) > limit:
+                    report.error(where, f"{name} has {len(lines)} lines (max {limit})")
                 for n, line in enumerate(lines, 1):
                     if len(line) > CODE_WARN_LINE_CHARS:
                         report.warn(where, f"{name} line {n} is {len(line)} characters; it may scroll sideways on a phone")
@@ -711,6 +760,81 @@ def check_pick(card: dict, where: str, runner: list[str], report: Report, show: 
         report.error(where, f"ruff failed: {exc}")
 
 
+PYTEST_TIME = re.compile(r" in [0-9.]+s( \([0-9:]+\))?$")
+
+
+def card_pytest(card: dict, code: str) -> str:
+    """What pytest reports for a card's tests: the FAILED/ERROR lines, then the summary line (timing removed).
+    The card's code is saved as main.py beside its files, so a test imports it with `from main import ...`."""
+    files = dict(card.get("files") or {})
+    files["main.py"] = code
+    with tempfile.TemporaryDirectory(prefix="tests-") as folder:
+        for name, contents in files.items():
+            if isinstance(name, str) and isinstance(contents, str) and FILE_NAME.match(name):
+                (Path(folder) / name).write_text(contents, encoding="utf-8")
+        try:
+            done = subprocess.run(
+                [sys.executable, "-I", "-m", "pytest", "-q", "-p", "no:cacheprovider", "--color=no", folder],
+                capture_output=True, text=True, timeout=RUN_TIMEOUT_SECONDS * 4, cwd=folder,
+            )
+        except subprocess.TimeoutExpired:
+            return "pytest timed out"
+    lines = [line.rstrip() for line in done.stdout.splitlines()]
+    if done.returncode in (4, 5) or not lines:
+        return (done.stdout + done.stderr).strip() or f"pytest exited with {done.returncode}"
+    kept = [line for line in lines if line.startswith(("FAILED ", "ERROR "))]
+    summary = PYTEST_TIME.sub("", lines[-1].strip("= "))
+    return "\n".join([*kept, summary])
+
+
+_PYTEST: bool | None = None
+
+
+def pytest_installed() -> bool:
+    global _PYTEST
+    if _PYTEST is None:
+        _PYTEST = subprocess.run([sys.executable, "-I", "-m", "pytest", "--version"], capture_output=True).returncode == 0
+    return _PYTEST
+
+
+def check_tests(card: dict, where: str, report: Report, show: bool) -> None:
+    """Cards with `pytest`: pytest's report on the card's tests must read exactly as the card says.
+    On a bug card that report is the broken code's, and the fix must pass every test."""
+    code, expected = card.get("code"), card.get("pytest")
+    if not isinstance(code, str) or not isinstance(expected, str):
+        return
+    if not pytest_installed():
+        report.error(where, "pytest isn't installed, so this card's tests can't be run: pip install -r requirements-dev.txt")
+        return
+    real = card_pytest(card, code)
+    if show:
+        print(f"[pytest]\n{real}")
+    if real != expected.strip():
+        report.error(where, f"pytest reports something else:\n{real}")
+    fix = card.get("fix")
+    if card.get("type") == "bug" and isinstance(fix, str):
+        if "failed" not in real and "error" not in real:
+            report.error(where, "the broken code passes every test, so the tests don't catch this bug")
+        fixed = card_pytest(card, fix)
+        if show:
+            print(f"[pytest, fixed]\n{fixed}")
+        if "failed" in fixed or "error" in fixed or "passed" not in fixed:
+            report.error(where, f"with the fix, the tests should all pass, but pytest says: {fixed.splitlines()[-1]}")
+
+
+def check_before(card: dict, where: str, runner: list[str], report: Report) -> None:
+    """A refactor changes how code reads, never what it does: before and after must print the same."""
+    before, code = card.get("before"), card.get("code")
+    if not (isinstance(before, str) and isinstance(code, str)):
+        return
+    status, out, err = run_code(runner, before, card.get("stdin"), card.get("files"), f"{where} (before)", report, card.get("seed"))
+    if status != 0:
+        last = err.strip().splitlines()[-1] if err.strip() else "exit " + str(status)
+        report.error(where, f"the 'before' code crashed: {last}")
+    elif printed(out) != card.get("output", ""):
+        report.error(where, f"before prints {printed(out)!r} but after prints {card.get('output', '')!r}: a refactor must not change what the code does")
+
+
 def check_code(card: dict, where: str, runner: list[str], report: Report, show: bool) -> None:
     code = card.get("code")
     if not isinstance(code, str):
@@ -751,7 +875,7 @@ def check_code(card: dict, where: str, runner: list[str], report: Report, show: 
             s_status, s_out, _ = run_code(runner, "\n".join(swapped), card.get("stdin"), card.get("files"))
             if s_status == 0 and printed(s_out) == shown:
                 report.error(where, f"{first} and {second} can swap and it still prints the same: two right answers")
-    if ctype == "predict" and not expected_error:
+    if ctype == "predict" and not expected_error and "pytest" not in card:
         if shown != card.get("answer"):
             report.error(where, f"{language(runner)} printed {shown!r}, but the card's answer is {card.get('answer')!r}")
     if "output" in card:
@@ -767,7 +891,7 @@ def check_code(card: dict, where: str, runner: list[str], report: Report, show: 
             print(f"--- {where} (fixed)\n{printed(fix_stdout)}")
         if fix_status != 0:
             report.error(where, f"the fixed code doesn't work either: {last_error_line(fix_stderr, fix_status)}")
-        elif not expected_error and printed(fix_stdout) == shown:
+        elif not expected_error and "pytest" not in card and printed(fix_stdout) == shown:
             report.error(where, f"the fixed code prints the same as the broken code ({shown!r}), so there's no visible bug")
 
 
@@ -834,7 +958,7 @@ def check_runner_fields(card: dict, where: str, runner_name: str | None, report:
     """Fields a pack's language can't use."""
     if runner_name == "javascript":
         for field in sorted(NOT_FOR_JS & card.keys()):
-            why = "Node has no input()" if field == "stdin" else "tracebacks are Python's"
+            why = {"stdin": "Node has no input()", "pytest": "pytest runs Python tests"}.get(field, "tracebacks are Python's")
             report.error(where, f"'{field}' isn't for JavaScript cards: {why}")
         if card.get("type") == "pick":
             report.error(where, "pick cards are checked with ruff, a Python tool: not for JavaScript cards yet")
@@ -973,6 +1097,10 @@ def check_pack(pack_dir: Path, seen_ids: dict[str, str], report: Report, show: b
                 check_code(card, where, runner, report, show)
                 if card.get("type") == "pick":
                     check_pick(card, where, runner, report, show)
+                if "pytest" in card:
+                    check_tests(card, where, report, show)
+                if "before" in card:
+                    check_before(card, where, runner, report)
                 check_proof(card, where, runner, report)
             elif "code" in card and not runner and not is_sql:
                 report.warn(where, "pack has no runner, so this code wasn't run")

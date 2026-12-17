@@ -386,5 +386,23 @@
     "doodle": "book",
     "hook": "Google publishes the Python rules its own engineers follow.",
     "body": "The Google Python Style Guide is free to read online. It builds on PEP 8 and adds house rules, like how to write docstrings and when not to use clever tricks. Many companies have a guide like this, so code reads the same whoever wrote it."
+  },
+  {
+    "id": "py-world-044",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "question",
+    "hook": "Some Python tests invent their own examples.",
+    "body": "A library called Hypothesis, started by David MacIver in 2013, does property-based testing. You state a rule, like reversing a list twice gives it back, and Hypothesis tries hundreds of inputs, then shrinks any failure to the smallest example that breaks it."
+  },
+  {
+    "id": "py-world-045",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "tick",
+    "hook": "Python itself is tested on every proposed change.",
+    "body": "Before a change to Python is merged, robots run its huge test suite on Linux, Windows and macOS. The suite usually ships with Python as the `test` package (some Linux systems leave it out), so `python -m test` can start it on your own machine. It takes a while."
   }
 ]
