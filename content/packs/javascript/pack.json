@@ -208,6 +208,9 @@
     "cards/05-comparisons.json",
     "cards/06-truthy.json",
     "cards/07-ifelse.json",
+    "cards/08-arrays.json",
+    "cards/09-loops.json",
+    "cards/10-functions.json",
     "cards/history.json",
     "cards/world.json",
     "cards/web.json"
