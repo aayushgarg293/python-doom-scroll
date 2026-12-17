@@ -1,1 +1,307 @@
-[]
+[
+  {
+    "id": "sql-select-001",
+    "type": "syntax",
+    "topic": "select",
+    "level": 1,
+    "doodle": "arrow",
+    "hook": "Want only the names? Ask for only the names.",
+    "code": "SELECT name\nFROM students;",
+    "output": "name\nRiya\nArjun\nMeera\nKabir\nZoya\nDev",
+    "body": "`SELECT` says which column you want, `FROM` says which table it lives in. You get back a new little table, the **result**, with just that one column. The students table itself still has all five columns: you only asked to see one."
+  },
+  {
+    "id": "sql-select-002",
+    "type": "syntax",
+    "topic": "select",
+    "level": 1,
+    "doodle": "samosa",
+    "hook": "A comma between two names gets you both columns.",
+    "code": "SELECT item, price\nFROM menu;",
+    "output": "item | price\nChai | 15\nSamosa | 20\nVada Pav | 25\nMasala Dosa | 60\nLassi | 40\nGulab Jamun | 30",
+    "body": "List as many columns as you like after `SELECT`, with a comma between each pair. The result shows them in exactly the order you wrote them: item first, then price. Every row of the menu comes back, but only these two details of each."
+  },
+  {
+    "id": "sql-select-003",
+    "type": "predict",
+    "topic": "select",
+    "level": 1,
+    "hook": "Price first, item second. Which way round does it come back?",
+    "code": "SELECT price, item\nFROM menu\nWHERE id = 1;",
+    "options": [
+      "item | price\nChai | 15",
+      "price | item\n15 | Chai",
+      "id | item | category | price\n1 | Chai | Drink | 15",
+      "Error"
+    ],
+    "answer": "price | item\n15 | Chai",
+    "explanation": "Columns come back in the order you list them, so price leads. WHERE id = 1 keeps only Chai's row (more on WHERE next topic)."
+  },
+  {
+    "id": "sql-select-004",
+    "type": "predict",
+    "topic": "select",
+    "level": 1,
+    "doodle": "star",
+    "hook": "One little star. How many columns come back?",
+    "note": "* means every column",
+    "code": "SELECT *\nFROM menu\nWHERE id = 6;",
+    "options": [
+      "item\nGulab Jamun",
+      "item | price\nGulab Jamun | 30",
+      "id | item | category | price\n6 | Gulab Jamun | Sweet | 30",
+      "Error"
+    ],
+    "answer": "id | item | category | price\n6 | Gulab Jamun | Sweet | 30",
+    "explanation": "* is short for every column, in the table's own order: id, item, category, price. That's the whole Gulab Jamun row."
+  },
+  {
+    "id": "sql-select-005",
+    "type": "quiz",
+    "topic": "select",
+    "level": 1,
+    "hook": "You need names and marks only. Which query fits best?",
+    "options": [
+      "SELECT * FROM students;",
+      "SELECT name, marks FROM students;",
+      "SELECT name marks FROM students;",
+      "SELECT names, marks FROM students;"
+    ],
+    "answer": "SELECT name, marks FROM students;",
+    "explanation": "* drags along id, city and club too. Without the comma you'd get one column, and names isn't a column. Ask for exactly what you need."
+  },
+  {
+    "id": "sql-select-006",
+    "type": "bug",
+    "topic": "select",
+    "level": 1,
+    "doodle": "bug",
+    "hook": "The menu has prices. So why does the database refuse?",
+    "code": "SELECT item,\n  category,\n  prices\nFROM menu;",
+    "fix": "SELECT item,\n  category,\n  price\nFROM menu;",
+    "error": "unknown column",
+    "explanation": "The column is called price, not prices. The database doesn't guess what you meant: a name must match exactly, letter for letter."
+  },
+  {
+    "id": "sql-select-007",
+    "type": "predict",
+    "topic": "select",
+    "level": 1,
+    "hook": "One extra letter in the table's name. What happens?",
+    "code": "SELECT item\nFROM menus\nWHERE id = 1;",
+    "options": [
+      "item\nChai",
+      "item",
+      "Error"
+    ],
+    "answer": "Error",
+    "error": "unknown table",
+    "explanation": "There's no table called menus, only menu. The database refuses with unknown table, rather than handing back an empty result."
+  },
+  {
+    "id": "sql-select-008",
+    "type": "quiz",
+    "topic": "select",
+    "level": 1,
+    "doodle": "question",
+    "hook": "Ask the students table for item. What do you get?",
+    "code": "SELECT item\nFROM students;",
+    "options": [
+      "The database refuses: unknown column",
+      "An empty column called item",
+      "The items from the menu table"
+    ],
+    "answer": "The database refuses: unknown column",
+    "error": "unknown column",
+    "explanation": "A query only looks inside the tables after FROM. Students have names, cities and marks, but no item. That column lives in menu."
+  },
+  {
+    "id": "sql-select-009",
+    "type": "predict",
+    "topic": "select",
+    "level": 1,
+    "hook": "This query forgot one comma. No error, but what comes back?",
+    "note": "read the heading!",
+    "code": "SELECT name city\nFROM students\nWHERE id = 3;",
+    "options": [
+      "name | city\nMeera | Chennai",
+      "city\nMeera",
+      "city\nChennai",
+      "Error"
+    ],
+    "answer": "city\nMeera",
+    "explanation": "Without a comma, the word after a column becomes its new heading. So you get Meera's name, labelled city. A sneaky bug: nothing warns you."
+  },
+  {
+    "id": "sql-select-010",
+    "type": "bug",
+    "topic": "select",
+    "level": 1,
+    "doodle": "cricket",
+    "hook": "The Kings played the Riders. Why does it say runs: Riders?",
+    "code": "SELECT team,\n  opponent\n  runs\nFROM matches\nWHERE id = 2;",
+    "fix": "SELECT team,\n  opponent,\n  runs\nFROM matches\nWHERE id = 2;",
+    "output": "team | runs\nKings | Riders",
+    "explanation": "The comma after opponent is missing, so runs became opponent's new heading. With the comma back, you get all three columns: Kings, Riders, 145."
+  },
+  {
+    "id": "sql-select-011",
+    "type": "syntax",
+    "topic": "select",
+    "level": 1,
+    "doodle": "chai",
+    "hook": "SELECT can do maths on every row at once.",
+    "note": "here * means times",
+    "code": "SELECT item,\n  price * 2 AS two_plates\nFROM menu;",
+    "output": "item | two_plates\nChai | 30\nSamosa | 40\nVada Pav | 50\nMasala Dosa | 120\nLassi | 80\nGulab Jamun | 60",
+    "body": "`price * 2` works out a new value for each row: `*` multiplies, and `+` and `-` add and subtract. `AS two_plates` gives the new column a name. The menu itself doesn't change: the doubled prices exist only in this result."
+  },
+  {
+    "id": "sql-select-012",
+    "type": "predict",
+    "topic": "select",
+    "level": 1,
+    "hook": "Everyone gets 5 bonus marks. What does Zoya see?",
+    "code": "SELECT name,\n  marks + 5 AS with_bonus\nFROM students\nWHERE id = 5;",
+    "options": [
+      "name | with_bonus\nZoya | 58",
+      "name | with_bonus\nZoya | 63",
+      "name | marks\nZoya | 63",
+      "Error"
+    ],
+    "answer": "name | with_bonus\nZoya | 63",
+    "explanation": "Zoya has 58, and 58 + 5 is 63. The column is headed with_bonus, the name AS gave it."
+  },
+  {
+    "id": "sql-select-013",
+    "type": "truefalse",
+    "topic": "select",
+    "level": 1,
+    "doodle": "tick",
+    "hook": "SELECT marks + 5 raises everyone's marks in the table.",
+    "answer": "False",
+    "explanation": "SELECT only reads. The extra 5 exists in the result you see, and the table keeps Zoya's 58. You can't break data with SELECT, so experiment freely.",
+    "proof": "SELECT marks = 63 FROM students WHERE id = 5;"
+  },
+  {
+    "id": "sql-select-014",
+    "type": "predict",
+    "topic": "select",
+    "level": 1,
+    "hook": "Chai is 15. Is this bill 25 or 40?",
+    "note": "school maths rules",
+    "code": "SELECT item,\n  price + 5 * 2 AS bill\nFROM menu\nWHERE id = 1;",
+    "options": [
+      "item | bill\nChai | 25",
+      "item | bill\nChai | 40",
+      "item | bill\nChai | 20",
+      "Error"
+    ],
+    "answer": "item | bill\nChai | 25",
+    "explanation": "As in school maths, * goes before +: 5 * 2 is 10, then 15 + 10 is 25. Brackets change that: (price + 5) * 2 is 40."
+  },
+  {
+    "id": "sql-select-015",
+    "type": "syntax",
+    "topic": "select",
+    "level": 1,
+    "hook": "Don't like a column's name? Rename it in the answer.",
+    "code": "SELECT item AS dish,\n  price AS rupees\nFROM menu;",
+    "output": "dish | rupees\nChai | 15\nSamosa | 20\nVada Pav | 25\nMasala Dosa | 60\nLassi | 40\nGulab Jamun | 30",
+    "body": "`AS` gives a column a new heading in the result. It's like a name tag for this answer only: the menu table still calls them `item` and `price`. Handy when a column's real name is short or unclear."
+  },
+  {
+    "id": "sql-select-016",
+    "type": "quiz",
+    "topic": "select",
+    "level": 1,
+    "hook": "Why write AS two_plates after price * 2?",
+    "options": [
+      "To give the new column a clear name",
+      "To save the doubled prices in the table",
+      "Because * only works with AS"
+    ],
+    "answer": "To give the new column a clear name",
+    "explanation": "Without AS, each database invents its own heading for a worked-out column, and they don't agree. AS picks one name everyone sees."
+  },
+  {
+    "id": "sql-select-017",
+    "type": "syntax",
+    "topic": "select",
+    "level": 1,
+    "doodle": "speech",
+    "hook": "Single quotes turn a word into a value, not a column.",
+    "code": "SELECT 'Chai' AS item,\n  15 AS price;",
+    "output": "item | price\nChai | 15",
+    "body": "Text in single quotes, like `'Chai'`, is a **value**: just that text. Without quotes, the database would hunt for a column called Chai. Numbers need no quotes. And yes, SELECT can make up values without any table at all."
+  },
+  {
+    "id": "sql-select-018",
+    "type": "predict",
+    "topic": "select",
+    "level": 1,
+    "hook": "Arjun lives in Delhi. So what does this result say?",
+    "code": "SELECT name,\n  'Pune' AS city\nFROM students\nWHERE id = 2;",
+    "options": [
+      "name | city\nArjun | Delhi",
+      "name | city\nArjun | Pune",
+      "name | city\nArjun | city",
+      "Error"
+    ],
+    "answer": "name | city\nArjun | Pune",
+    "explanation": "'Pune' is fixed text, not the city column, so every row gets Pune. AS city only borrows the heading. The table still says Delhi."
+  },
+  {
+    "id": "sql-select-019",
+    "type": "bug",
+    "topic": "select",
+    "level": 1,
+    "hook": "Meera should be tagged Topper. The database refuses instead.",
+    "note": "text needs quotes",
+    "code": "SELECT name,\n  Topper AS tag\nFROM students\nWHERE id = 3;",
+    "fix": "SELECT name,\n  'Topper' AS tag\nFROM students\nWHERE id = 3;",
+    "error": "unknown column",
+    "explanation": "Without quotes, Topper looks like a column's name, and students has no such column. In single quotes, 'Topper' is plain text."
+  },
+  {
+    "id": "sql-select-020",
+    "type": "order",
+    "topic": "select",
+    "level": 1,
+    "hook": "Build this result: item, then unit, then price.",
+    "code": "SELECT item,\n  'rupees' AS unit,\n  price\nFROM menu",
+    "output": "item | unit | price\nChai | rupees | 15\nSamosa | rupees | 20\nVada Pav | rupees | 25\nMasala Dosa | rupees | 60\nLassi | rupees | 40\nGulab Jamun | rupees | 30",
+    "explanation": "SELECT and its columns come first, in the order you want them shown, with a comma after all but the last. FROM names the table at the end."
+  },
+  {
+    "id": "sql-select-021",
+    "type": "predict",
+    "topic": "select",
+    "level": 2,
+    "mood": "arcade",
+    "hook": "Boss level: a missing comma and some maths. Read carefully.",
+    "code": "SELECT team opponent,\n  runs * 2 AS double_runs\nFROM matches\nWHERE id = 3;",
+    "options": [
+      "team | opponent | double_runs\nRiders | Tigers | 376",
+      "opponent | double_runs\nTigers | 376",
+      "opponent | double_runs\nRiders | 376",
+      "Error"
+    ],
+    "answer": "opponent | double_runs\nRiders | 376",
+    "explanation": "No comma after team, so opponent is just team's new heading: Riders, not the real opponent Tigers. Then 188 * 2 is 376."
+  },
+  {
+    "id": "sql-select-022",
+    "type": "syntax",
+    "topic": "select",
+    "level": 1,
+    "doodle": "rocket",
+    "hook": "Your turn: make a tiny menu and ask it questions.",
+    "code": "CREATE TABLE snacks (\n  name VARCHAR(30),\n  price INTEGER\n);\nINSERT INTO snacks\nVALUES ('Kachori', 20),\n       ('Jalebi', 30);\nSELECT name,\n  price * 3 AS for_three,\n  'Stall' AS shop\nFROM snacks;",
+    "output": "name | for_three | shop\nKachori | 60 | Stall\nJalebi | 90 | Stall",
+    "body": "Paste this into the free `sqlite3` program on a computer, or any online SQL playground. The first lines make a tiny snacks table (CREATE TABLE comes later in the pack). Then play: swap the columns, change the maths, rename things with AS. SELECT only reads, so nothing can break.",
+    "tags": [
+      "try-it"
+    ]
+  }
+]
