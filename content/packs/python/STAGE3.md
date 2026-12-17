@@ -6,7 +6,7 @@ By now the reader can write real programs: classes, recursion, searching, their 
 
 These are the habits that separate "it works on my laptop" from code other people can use. The writers work from this file, so make changes here first.
 
-**Status:** wave 9 done: topics 26 (26 cards) and 27 (28 cards), the `traceback` field and 10 facts bring the pack to 912 cards. The stage 3 cover waits for its Codex image. Next: wave 10.
+**Status:** waves 9 and 10 done: topics 26–29, the `traceback` field, `pick` cards checked with ruff, and 20 facts bring the pack to 977 cards. The stage 3 cover waits for its Codex image. Next: wave 11.
 
 ## What stays the same
 
