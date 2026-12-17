@@ -1,1 +1,490 @@
-[]
+[
+  {
+    "id": "dsa-linkedlists-001",
+    "type": "syntax",
+    "topic": "linkedlists",
+    "level": 1,
+    "note": "a box and an arrow",
+    "hook": "A list where each item only knows who comes next.",
+    "code": "class Node:\n    def __init__(self, val):\n        self.val = val\n        self.next = None\nstop = Node(\"Delhi\")\nprint(stop.val, stop.next)",
+    "output": "Delhi None",
+    "body": "A **node** is one small box: a value (`val`) and a **link** to the next node (`next`), also called a **pointer**. Chain nodes together and you get a **linked list**. Unlike an array, the nodes can sit anywhere in memory. `None` in `next` means nothing comes after: the end of the list."
+  },
+  {
+    "id": "dsa-linkedlists-002",
+    "type": "syntax",
+    "topic": "linkedlists",
+    "level": 1,
+    "hook": "Three stations, three nodes, and two arrows joining them.",
+    "files": {
+      "node.py": "class Node:\n    def __init__(self, val,\n                 next=None):\n        self.val = val\n        self.next = next\n    def __repr__(self):\n        return f\"Node({self.val})\"\n"
+    },
+    "code": "from node import Node\na = Node(\"Agra\")\nb = Node(\"Bhopal\")\nc = Node(\"Chennai\")\na.next = b\nb.next = c\nprint(a, a.next, a.next.next)",
+    "output": "Node(Agra) Node(Bhopal) Node(Chennai)",
+    "body": "From here on, `Node` lives in `node.py` (its `def` line wraps to fit). `next=None` lets you leave `next` out: a new node points nowhere. `__repr__` is like `__str__`: it tells Python how to show a node, `Node(Agra)`, instead of a memory address. The first node, `a`, is the **head**, your only way into the list."
+  },
+  {
+    "id": "dsa-linkedlists-003",
+    "type": "syntax",
+    "topic": "linkedlists",
+    "level": 1,
+    "hook": "Build the whole chain in one line, then walk it.",
+    "files": {
+      "node.py": "class Node:\n    def __init__(self, val,\n                 next=None):\n        self.val = val\n        self.next = next\n    def __repr__(self):\n        return f\"Node({self.val})\"\n"
+    },
+    "code": "from node import Node\nhead = Node(5, Node(8, Node(3)))\ncur = head\nwhile cur:\n    print(cur.val)\n    cur = cur.next",
+    "output": "5\n8\n3",
+    "body": "Nested calls build from the inside out: `Node(3)` first, then 8 pointing at it, then 5. To **traverse** (visit every node), a second name, `cur`, starts at the head and hops along `next`. Past the last node `cur` is `None`, which counts as false, so `while cur:` stops. n nodes, n hops: O(n)."
+  },
+  {
+    "id": "dsa-linkedlists-004",
+    "type": "predict",
+    "topic": "linkedlists",
+    "level": 2,
+    "note": "the usual way to draw it",
+    "hook": "Turn the chain into arrows. What does it look like?",
+    "files": {
+      "node.py": "class Node:\n    def __init__(self, val,\n                 next=None):\n        self.val = val\n        self.next = next\n    def __repr__(self):\n        return f\"Node({self.val})\"\n"
+    },
+    "code": "from node import Node\nhead = Node(2, Node(4, Node(6)))\nparts, cur = [], head\nwhile cur:\n    parts.append(str(cur.val))\n    cur = cur.next\nprint(\" -> \".join(parts))",
+    "options": [
+      "2 -> 4 -> 6",
+      "2 -> 4 -> 6 -> None",
+      "6 -> 4 -> 2",
+      "Node(2) -> Node(4) -> Node(6)"
+    ],
+    "answer": "2 -> 4 -> 6",
+    "explanation": "The loop collects each value as text, head first, and stops when cur is None, so None never joins in. join puts the arrows only between items."
+  },
+  {
+    "id": "dsa-linkedlists-005",
+    "type": "predict",
+    "topic": "linkedlists",
+    "level": 2,
+    "note": "keep head still",
+    "hook": "Add up the runs, then show the first over again.",
+    "files": {
+      "node.py": "class Node:\n    def __init__(self, val,\n                 next=None):\n        self.val = val\n        self.next = next\n    def __repr__(self):\n        return f\"Node({self.val})\"\n"
+    },
+    "code": "from node import Node\nhead = Node(4, Node(6, Node(1)))\ntotal = 0\nwhile head:\n    total += head.val\n    head = head.next\nprint(total, head)",
+    "options": [
+      "11 None",
+      "11 Node(4)",
+      "11 Node(1)",
+      "Error"
+    ],
+    "answer": "11 None",
+    "explanation": "The loop walked head itself off the end, so head is None and nothing points at Node(4) any more: the list is lost. Walk with a second name, cur."
+  },
+  {
+    "id": "dsa-linkedlists-006",
+    "type": "predict",
+    "topic": "linkedlists",
+    "level": 2,
+    "hook": "Count the coaches, but only while there's a next one.",
+    "files": {
+      "node.py": "class Node:\n    def __init__(self, val,\n                 next=None):\n        self.val = val\n        self.next = next\n    def __repr__(self):\n        return f\"Node({self.val})\"\n"
+    },
+    "code": "from node import Node\nhead = Node(7, Node(3, Node(9)))\ncount, cur = 0, head\nwhile cur.next:\n    count += 1\n    cur = cur.next\nprint(count)",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "Error"
+    ],
+    "answer": "2",
+    "explanation": "while cur.next stops while standing on the last node, before counting it: 3 nodes, 2 hops. To count every node, loop while cur."
+  },
+  {
+    "id": "dsa-linkedlists-007",
+    "type": "predict",
+    "topic": "linkedlists",
+    "level": 2,
+    "hook": "Search the chain for a 7 that isn't there.",
+    "files": {
+      "node.py": "class Node:\n    def __init__(self, val,\n                 next=None):\n        self.val = val\n        self.next = next\n    def __repr__(self):\n        return f\"Node({self.val})\"\n"
+    },
+    "code": "from node import Node\nhead = Node(4, Node(6, Node(9)))\ncur, hops = head, 0\nwhile cur and cur.val != 7:\n    cur, hops = cur.next, hops + 1\nprint(cur, hops)",
+    "options": [
+      "None 3",
+      "None 2",
+      "Node(9) 2",
+      "Error"
+    ],
+    "answer": "None 3",
+    "explanation": "No 7, so cur checks all three nodes and walks off the end: None after 3 hops. cur is tested first, so None.val is never tried. Searching is O(n)."
+  },
+  {
+    "id": "dsa-linkedlists-008",
+    "type": "truefalse",
+    "topic": "linkedlists",
+    "level": 2,
+    "hook": "Reaching the 500th node takes one step, just like list[499].",
+    "answer": "False",
+    "explanation": "A list jumps straight to a seat. A linked list has no seat numbers: start at the head and follow 499 links. That's O(n); the proof counts the hops.",
+    "proof": "class Node:\n    def __init__(self, val, next=None):\n        self.val = val\n        self.next = next\nhead = None\nfor v in range(1000):\n    head = Node(v, head)\ncur, hops = head, 0\nfor _ in range(499):\n    cur, hops = cur.next, hops + 1\nprint(hops == 1)"
+  },
+  {
+    "id": "dsa-linkedlists-009",
+    "type": "syntax",
+    "topic": "linkedlists",
+    "level": 2,
+    "hook": "Add to the front in two steps, however long the list.",
+    "files": {
+      "node.py": "class Node:\n    def __init__(self, val,\n                 next=None):\n        self.val = val\n        self.next = next\n    def __repr__(self):\n        return f\"Node({self.val})\"\n"
+    },
+    "code": "from node import Node\nhead = Node(\"Pune\")\nhead = Node(\"Lonavala\", head)\nhead = Node(\"Mumbai\", head)\nprint(head, head.next)\nprint(head.next.next)",
+    "output": "Node(Mumbai) Node(Lonavala)\nNode(Pune)",
+    "body": "To add at the front, make a new node whose `next` is the old head, then call the new node `head`. That's the same two steps for 3 nodes or a million: O(1). A Python list's `insert(0, x)` shifts every item first: O(n). Here the linked list wins."
+  },
+  {
+    "id": "dsa-linkedlists-010",
+    "type": "predict",
+    "topic": "linkedlists",
+    "level": 2,
+    "hook": "Push A, then B, then C onto the front. Who's first?",
+    "files": {
+      "node.py": "class Node:\n    def __init__(self, val,\n                 next=None):\n        self.val = val\n        self.next = next\n    def __repr__(self):\n        return f\"Node({self.val})\"\n"
+    },
+    "code": "from node import Node\nhead = None\nfor coach in [\"A\", \"B\", \"C\"]:\n    head = Node(coach, head)\nprint(head, head.next.next)",
+    "options": [
+      "Node(C) Node(A)",
+      "Node(A) Node(C)",
+      "Node(C) None",
+      "Error"
+    ],
+    "answer": "Node(C) Node(A)",
+    "explanation": "Each push goes in front of the one before, so C, the newest, is the head and A ends up last. Pushing to the front reverses the order."
+  },
+  {
+    "id": "dsa-linkedlists-011",
+    "type": "syntax",
+    "topic": "linkedlists",
+    "level": 2,
+    "note": "stop ON the last one",
+    "hook": "Adding at the back means walking the whole chain first.",
+    "files": {
+      "node.py": "class Node:\n    def __init__(self, val,\n                 next=None):\n        self.val = val\n        self.next = next\n    def __repr__(self):\n        return f\"Node({self.val})\"\n"
+    },
+    "code": "from node import Node\nhead = Node(1, Node(2))\ncur = head\nwhile cur.next:\n    cur = cur.next\ncur.next = Node(3)\nprint(head.next.next)",
+    "output": "Node(3)",
+    "body": "There's no shortcut to the last node, the **tail**, so walk there first. Loop `while cur.next`, not `while cur`: you must stop *on* the tail to hang the new node from it. The walk makes adding at the end O(n)."
+  },
+  {
+    "id": "dsa-linkedlists-012",
+    "type": "bug",
+    "topic": "linkedlists",
+    "level": 2,
+    "hook": "Add one more stop at the end. It crashes instead.",
+    "files": {
+      "node.py": "class Node:\n    def __init__(self, val,\n                 next=None):\n        self.val = val\n        self.next = next\n    def __repr__(self):\n        return f\"Node({self.val})\"\n"
+    },
+    "code": "from node import Node\nhead = Node(\"Agra\", Node(\"Delhi\"))\ncur = head\nwhile cur:\n    cur = cur.next\ncur.next = Node(\"Jaipur\")\nprint(head.next.next)",
+    "fix": "from node import Node\nhead = Node(\"Agra\", Node(\"Delhi\"))\ncur = head\nwhile cur.next:\n    cur = cur.next\ncur.next = Node(\"Jaipur\")\nprint(head.next.next)",
+    "error": "AttributeError",
+    "explanation": "while cur only stops once cur has walked past the end, so cur is None, and None has no next. Stop on the last node: while cur.next."
+  },
+  {
+    "id": "dsa-linkedlists-013",
+    "type": "quiz",
+    "topic": "linkedlists",
+    "level": 2,
+    "hook": "Keep a second name on the last node. Adding there costs?",
+    "options": [
+      "O(1)",
+      "O(n)",
+      "O(log n)",
+      "O(n²)"
+    ],
+    "answer": "O(1)",
+    "explanation": "With tail on the last node there's no walk: tail.next = new, then tail = new. Two steps, however long the list. Python's deque links blocks of items in a similar way."
+  },
+  {
+    "id": "dsa-linkedlists-014",
+    "type": "order",
+    "topic": "linkedlists",
+    "level": 2,
+    "hook": "Squeeze coach 2 in between 1 and 3, keeping 3.",
+    "files": {
+      "node.py": "class Node:\n    def __init__(self, val,\n                 next=None):\n        self.val = val\n        self.next = next\n    def __repr__(self):\n        return f\"Node({self.val})\"\n"
+    },
+    "code": "from node import Node\nhead = Node(1, Node(3))\nnew = Node(2, head.next)\nhead.next = new\nprint(head.next, new.next)",
+    "output": "Node(2) Node(3)",
+    "explanation": "The new node grabs the rest of the chain, head.next, first; only then does head point to it. Move head first and nothing holds Node(3) any more. O(1)."
+  },
+  {
+    "id": "dsa-linkedlists-015",
+    "type": "syntax",
+    "topic": "linkedlists",
+    "level": 2,
+    "hook": "Delete a node without touching it: just point past it.",
+    "files": {
+      "node.py": "class Node:\n    def __init__(self, val,\n                 next=None):\n        self.val = val\n        self.next = next\n    def __repr__(self):\n        return f\"Node({self.val})\"\n"
+    },
+    "code": "from node import Node\nhead = Node(5, Node(7, Node(9)))\nhead.next = head.next.next\nprint(head, head.next)\nprint(head.next.next)",
+    "output": "Node(5) Node(9)\nNone",
+    "body": "To delete a node, make the node before it point past it. Nothing links to `Node(7)` any more, so Python throws it away for you. Once you stand on the node before, that's O(1). Deleting the head is simpler still: `head = head.next`."
+  },
+  {
+    "id": "dsa-linkedlists-016",
+    "type": "predict",
+    "topic": "linkedlists",
+    "level": 2,
+    "hook": "Cut the 9 out of the chain. What's left after the 4?",
+    "files": {
+      "node.py": "class Node:\n    def __init__(self, val,\n                 next=None):\n        self.val = val\n        self.next = next\n    def __repr__(self):\n        return f\"Node({self.val})\"\n"
+    },
+    "code": "from node import Node\nhead = Node(4, Node(6, Node(9)))\ncur = head\nwhile cur.next.val != 9:\n    cur = cur.next\ncur.next = cur.next.next\nprint(head.next, head.next.next)",
+    "options": [
+      "Node(6) None",
+      "Node(6) Node(9)",
+      "Node(9) None",
+      "Error"
+    ],
+    "answer": "Node(6) None",
+    "explanation": "The loop peeks one ahead with cur.next.val, so it stops on the 6, the node before the 9. Skipping the 9 leaves the 6 pointing at None."
+  },
+  {
+    "id": "dsa-linkedlists-017",
+    "type": "bug",
+    "topic": "linkedlists",
+    "level": 2,
+    "note": "stand one before",
+    "hook": "Drop the last coach. All three are still there.",
+    "files": {
+      "node.py": "class Node:\n    def __init__(self, val,\n                 next=None):\n        self.val = val\n        self.next = next\n    def __repr__(self):\n        return f\"Node({self.val})\"\n"
+    },
+    "code": "from node import Node\nhead = Node(1, Node(2, Node(3)))\ncur = head\nwhile cur.next:\n    cur = cur.next\ncur.next = None\nprint(head.next.next)",
+    "fix": "from node import Node\nhead = Node(1, Node(2, Node(3)))\ncur = head\nwhile cur.next.next:\n    cur = cur.next\ncur.next = None\nprint(head.next.next)",
+    "output": "Node(3)",
+    "explanation": "To drop the last node, stand on the one before it. while cur.next walks onto the last node, and its next is already None. Peek two ahead: cur.next.next."
+  },
+  {
+    "id": "dsa-linkedlists-018",
+    "type": "quiz",
+    "topic": "linkedlists",
+    "level": 2,
+    "hook": "Linked list or Python list? Which job suits the chain?",
+    "options": [
+      "Adding at the front again and again",
+      "Jumping straight to item 500",
+      "Sorting the items",
+      "Using less memory per item"
+    ],
+    "answer": "Adding at the front again and again",
+    "explanation": "A push on the chain's front is O(1); a list's insert(0, x) is O(n). The rest favour the list: O(1) indexing, and no extra link stored with every item."
+  },
+  {
+    "id": "dsa-linkedlists-019",
+    "type": "syntax",
+    "topic": "linkedlists",
+    "level": 2,
+    "hook": "Flip every arrow, and the chain runs backwards.",
+    "files": {
+      "node.py": "class Node:\n    def __init__(self, val,\n                 next=None):\n        self.val = val\n        self.next = next\n    def __repr__(self):\n        return f\"Node({self.val})\"\n"
+    },
+    "code": "from node import Node\nhead = Node(1, Node(2, Node(3)))\nprev, cur = None, head\nwhile cur:\n    nxt = cur.next\n    cur.next = prev\n    prev, cur = cur, nxt",
+    "body": "To **reverse** the list, turn each arrow round. `prev` is the node behind you, `cur` the one you're on. Save `nxt` first, point `cur.next` back at `prev`, then both step forward. When `cur` falls off the end, `prev` is on the old last node, the new head: 3 -> 2 -> 1. O(n) time, in place."
+  },
+  {
+    "id": "dsa-linkedlists-020",
+    "type": "order",
+    "topic": "linkedlists",
+    "level": 2,
+    "hook": "Rebuild the arrow flip so 1 -> 2 becomes 2 -> 1.",
+    "files": {
+      "node.py": "class Node:\n    def __init__(self, val,\n                 next=None):\n        self.val = val\n        self.next = next\n    def __repr__(self):\n        return f\"Node({self.val})\"\n"
+    },
+    "code": "from node import Node\nprev, cur = None, Node(1, Node(2))\nwhile cur:\n    nxt = cur.next\n    cur.next = prev\n    prev, cur = cur, nxt\nprint(prev, prev.next)",
+    "output": "Node(2) Node(1)",
+    "explanation": "Save nxt before the arrow flips, or the rest of the chain is lost. Flip cur.next to prev, then step both forward. Print once the loop ends: prev is the new head."
+  },
+  {
+    "id": "dsa-linkedlists-021",
+    "type": "syntax",
+    "topic": "linkedlists",
+    "level": 2,
+    "hook": "Find the middle in one walk, without counting first.",
+    "files": {
+      "node.py": "class Node:\n    def __init__(self, val,\n                 next=None):\n        self.val = val\n        self.next = next\n    def __repr__(self):\n        return f\"Node({self.val})\"\n"
+    },
+    "code": "from node import Node\nhead = Node(5, Node(7, Node(9)))\nslow = fast = head\nwhile fast and fast.next:\n    slow = slow.next\n    fast = fast.next.next\nprint(slow)",
+    "output": "Node(7)",
+    "body": "Slow and fast pointers again. `fast` jumps two nodes for every one `slow` takes, so when fast runs out of chain, slow is halfway. One pass, O(n), and no length needed. `while fast and fast.next` stops before fast tries to jump from `None`."
+  },
+  {
+    "id": "dsa-linkedlists-022",
+    "type": "predict",
+    "topic": "linkedlists",
+    "level": 2,
+    "hook": "Four nodes have two middles. Where does slow stop?",
+    "files": {
+      "node.py": "class Node:\n    def __init__(self, val,\n                 next=None):\n        self.val = val\n        self.next = next\n    def __repr__(self):\n        return f\"Node({self.val})\"\n"
+    },
+    "code": "from node import Node\nn3 = Node(3, Node(4))\nslow = fast = Node(1, Node(2, n3))\nwhile fast and fast.next:\n    slow = slow.next\n    fast = fast.next.next\nprint(slow)",
+    "options": [
+      "Node(3)",
+      "Node(2)",
+      "Node(4)",
+      "None"
+    ],
+    "answer": "Node(3)",
+    "explanation": "fast goes 1, 3, then off the end to None: two passes. slow moves twice, 1 to 2 to 3. On an even length, slow lands on the second middle."
+  },
+  {
+    "id": "dsa-linkedlists-023",
+    "type": "bug",
+    "topic": "linkedlists",
+    "level": 2,
+    "hook": "Reverse two coaches, and one of them goes missing.",
+    "files": {
+      "node.py": "class Node:\n    def __init__(self, val,\n                 next=None):\n        self.val = val\n        self.next = next\n    def __repr__(self):\n        return f\"Node({self.val})\"\n"
+    },
+    "code": "from node import Node\nprev, cur = None, Node(1, Node(2))\nwhile cur:\n    nxt = cur.next\n    cur.next = prev\n    prev, cur = cur, cur.next\nprint(prev, prev.next)",
+    "fix": "from node import Node\nprev, cur = None, Node(1, Node(2))\nwhile cur:\n    nxt = cur.next\n    cur.next = prev\n    prev, cur = cur, nxt\nprint(prev, prev.next)",
+    "output": "Node(1) None",
+    "explanation": "By the last line, cur.next has already been flipped to None, so cur jumps to None and the loop ends after one node. Step to nxt, saved before the flip."
+  },
+  {
+    "id": "dsa-linkedlists-024",
+    "type": "truefalse",
+    "topic": "linkedlists",
+    "level": 2,
+    "hook": "Link the last node back to the first: while cur never stops.",
+    "answer": "True",
+    "explanation": "cur never reaches None; it just goes round and round. The proof walks 1,000 hops and cur is still a node.",
+    "body": "A **cycle** is a loop in the links: some node's `next` points back to an earlier node. Then the list has no end, so any walk that waits for `None` runs forever. Interviewers love asking how to spot one.",
+    "proof": "class Node:\n    def __init__(self, val, next=None):\n        self.val = val\n        self.next = next\nhead = Node(1, Node(2, Node(3)))\nhead.next.next.next = head\ncur = head\nfor _ in range(1000):\n    cur = cur.next\nprint(cur is not None)"
+  },
+  {
+    "id": "dsa-linkedlists-025",
+    "type": "trace",
+    "topic": "linkedlists",
+    "level": 3,
+    "note": "the hare laps round",
+    "hook": "A tortoise and a hare race round a loop. Where's fast?",
+    "files": {
+      "node.py": "class Node:\n    def __init__(self, val,\n                 next=None):\n        self.val = val\n        self.next = next\n    def __repr__(self):\n        return f\"Node({self.val})\"\n"
+    },
+    "code": "from node import Node\nloop = Node(2, Node(3, Node(4)))\nloop.next.next.next = loop\nslow, fast = Node(1, loop), loop\nwhile slow is not fast:\n    slow = slow.next\n    fast = fast.next.next",
+    "watch": [
+      "slow",
+      "fast"
+    ],
+    "rows": [
+      [
+        "Node(1)",
+        "Node(2)"
+      ],
+      [
+        "Node(2)",
+        "Node(4)"
+      ],
+      [
+        "Node(3)",
+        "Node(3)"
+      ]
+    ],
+    "blank": [
+      2,
+      1
+    ],
+    "options": [
+      "Node(3)",
+      "Node(2)",
+      "Node(4)",
+      "None"
+    ],
+    "answer": "Node(3)",
+    "explanation": "From Node(4), two hops: 4 leads back to 2, then 2 leads to 3. slow has also moved on to 3, so they meet: there's a cycle.",
+    "body": "This is **Floyd's cycle check**, the tortoise and the hare. slow moves one node, fast two. With no cycle, fast reaches the end. With one, fast laps round and lands on the very same node as slow (`is`). Here fast starts one node ahead. O(n) time, O(1) memory."
+  },
+  {
+    "id": "dsa-linkedlists-026",
+    "type": "quiz",
+    "topic": "linkedlists",
+    "level": 2,
+    "hook": "Two sorted chains of coaches. How do you merge them?",
+    "options": [
+      "Compare the two fronts, take the smaller, repeat",
+      "Join them end to end, then sort",
+      "Take all of one chain, then all of the other",
+      "Compare every node with every other node"
+    ],
+    "answer": "Compare the two fronts, take the smaller, repeat",
+    "explanation": "Each front is the smallest left in its chain, so the smaller front comes next overall. One node per step: O(n + m) for chains of n and m nodes. You'll build it in full later."
+  },
+  {
+    "id": "dsa-linkedlists-027",
+    "type": "trace",
+    "topic": "linkedlists",
+    "level": 3,
+    "mood": "arcade",
+    "hook": "Boss level: flip four coaches. Where does prev end up?",
+    "files": {
+      "node.py": "class Node:\n    def __init__(self, val,\n                 next=None):\n        self.val = val\n        self.next = next\n    def __repr__(self):\n        return f\"Node({self.val})\"\n"
+    },
+    "code": "from node import Node\nprev, cur = None, Node(1, Node(2,\n    Node(3, Node(4))))\nwhile cur:\n    nxt = cur.next\n    cur.next = prev\n    prev, cur = cur, nxt",
+    "watch": [
+      "prev",
+      "cur",
+      "nxt"
+    ],
+    "rows": [
+      [
+        "None",
+        "Node(1)",
+        "–"
+      ],
+      [
+        "Node(1)",
+        "Node(2)",
+        "Node(2)"
+      ],
+      [
+        "Node(2)",
+        "Node(3)",
+        "Node(3)"
+      ],
+      [
+        "Node(3)",
+        "Node(4)",
+        "Node(4)"
+      ],
+      [
+        "Node(4)",
+        "None",
+        "None"
+      ]
+    ],
+    "blank": [
+      4,
+      0
+    ],
+    "options": [
+      "Node(4)",
+      "Node(1)",
+      "None",
+      "Node(3)"
+    ],
+    "answer": "Node(4)",
+    "explanation": "In the last pass cur is Node(4): its arrow flips back to 3, prev steps onto it and cur onto None. prev ends on Node(4), the new head."
+  },
+  {
+    "id": "dsa-linkedlists-028",
+    "type": "syntax",
+    "topic": "linkedlists",
+    "level": 2,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: wrap the chain in a LinkedList class.",
+    "files": {
+      "node.py": "class Node:\n    def __init__(self, val,\n                 next=None):\n        self.val = val\n        self.next = next\n    def __repr__(self):\n        return f\"Node({self.val})\"\n",
+      "test_list.py": "from main import LinkedList\ndef test_push_goes_first():\n    t = LinkedList()\n    t.push(3)\n    t.push(1)\n    want = \"head -> 1 -> 3\"\n    assert str(t) == want\n"
+    },
+    "code": "from node import Node\nclass LinkedList:\n    def __init__(self):\n        self.head = None\n    def push(self, val):\n        self.head = Node(val, self.head)\n    def __str__(self):\n        s, cur = \"head\", self.head\n        while cur:\n            s += f\" -> {cur.val}\"\n            cur = cur.next\n        return s",
+    "pytest": "1 passed",
+    "body": "Now write it in a real file, with `node.py` beside it. `push` adds at the front in O(1); `__str__` walks the chain, so `print(t)` shows `head -> 1 -> 3`. The test checks both. Then add a `pop` that removes the head and returns its value."
+  }
+]
