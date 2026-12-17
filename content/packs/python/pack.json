@@ -213,6 +213,26 @@
         "sindoor",
         "peacock"
       ]
+    },
+    {
+      "id": "recursion",
+      "title": "Recursion",
+      "order": 22,
+      "colors": [
+        "haldi",
+        "cobalt",
+        "gulabi"
+      ]
+    },
+    {
+      "id": "algorithms",
+      "title": "Algorithm basics",
+      "order": 23,
+      "colors": [
+        "mint",
+        "sindoor",
+        "neel"
+      ]
     }
   ],
   "sprinkleTopics": [
@@ -292,6 +312,8 @@
     "cards/19-functions2.json",
     "cards/20-classes.json",
     "cards/21-classes2.json",
+    "cards/22-recursion.json",
+    "cards/23-algorithms.json",
     "cards/history.json",
     "cards/world.json",
     "cards/stories.json"

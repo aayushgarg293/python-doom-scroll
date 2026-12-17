@@ -29,6 +29,8 @@ import comprehensions from './cards/18-comprehensions.json';
 import functions2 from './cards/19-functions2.json';
 import classes from './cards/20-classes.json';
 import classes2 from './cards/21-classes2.json';
+import recursion from './cards/22-recursion.json';
+import algorithms from './cards/23-algorithms.json';
 import history from './cards/history.json';
 import stories from './cards/stories.json';
 import world from './cards/world.json';
@@ -61,6 +63,8 @@ const pythonPack: Pack = {
     ...functions2,
     ...classes,
     ...classes2,
+    ...recursion,
+    ...algorithms,
     ...history,
     ...world,
     ...stories,
