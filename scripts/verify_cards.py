@@ -24,8 +24,12 @@ For each pack in content/packs/<id>/ this script:
         way a terminal shows it ("Your name? Riya" on its own line);
       - syntax cards with `seed`: random is seeded with it first, so a
         program using random (a series finale) prints one fixed sample run;
-      - true/false cards with `proof`: the hidden proof code must print the
-        card's answer, True or False;
+      - cards with `proof` (any type with an `answer` or `output`): the hidden
+        proof code must print the card's answer (True or False on a true/false
+        card), or its output when it has no answer. It runs with the pack's
+        `proofRunner` (default: its own runner); `proofPath` puts a folder of the
+        pack's own helpers on the import path (the OS pack's simulators). SQL
+        and shell packs without a proofRunner keep proofs to true/false cards;
       - order cards: `code` is the program in the right order, and must
         print `output`. The app shows its lines jumbled. Swapping any two
         neighbouring lines, or two neighbouring blocks (a line with the
@@ -63,6 +67,17 @@ For each pack in content/packs/<id>/ this script:
     commands), with Git's name, email and dates fixed. Commit ids are masked as
     ●●●●●●●, any other hash-like text is refused (see scripts/termcheck.py).
 
+  * packs that list `sources` (the OS pack): every card that has neither code
+    nor a proof must say where its facts come from in `source`, starting with
+    one of those source ids ("OSTEP ch. 6, ..."). In a topic marked
+    "simulated", a card without code whose answer, output or explanation
+    states a number needs a proof: those numbers are never worked out by hand;
+  * `picture` (any card): a small drawing in text, at most PICTURE_MAX_LINES
+    lines;
+  * shell packs with "shellProfile": "os" run their commands through
+    scripts/oscheck.py: as an ordinary user, never showing process ids, times
+    or memory sizes.
+
 Exit code 1 if anything is wrong, so CI fails.
 
 Usage:
@@ -82,6 +97,7 @@ import tempfile
 from pathlib import Path
 
 import sqlcheck
+import oscheck
 import termcheck
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -110,6 +126,7 @@ OPTIONAL_FIELDS = {
     "alt", "rule", "judgement",
     "setup", "tables", "quirk",  # SQL and shell packs (see RUNNER_FIELDS)
     "start", "scene",  # shell packs only
+    "picture", "source",
 }
 SQL_RUNNER = "sql"
 SHELL_RUNNER = "shell"
@@ -127,6 +144,8 @@ RUNNER_FIELDS = {
     "judgement": {PYTHON_RUNNER},
 }
 QUIRK_MAX_WORDS = 25
+PICTURE_MAX_LINES = 7
+SHELL_PROFILES = {oscheck.PROFILE}
 OUTPUT_FORMATS = {"text", "table"}
 ALLOWED_TAGS = {"try-it"}
 
@@ -324,7 +343,7 @@ def check_fields(card: dict, where: str, topic_ids: set[str], report: Report) ->
     for field in sorted(card.keys() - COMMON_REQUIRED - OPTIONAL_FIELDS):
         report.error(where, f"unknown field '{field}' (typo?)")
 
-    for field in ("id", "topic", "hook", "body", "code", "output", "answer", "explanation", "error", "stdin", "note", "proof", "fix", "series", "setup", "quirk", "start", "scene"):
+    for field in ("id", "topic", "hook", "body", "code", "output", "answer", "explanation", "error", "stdin", "note", "proof", "fix", "series", "setup", "quirk", "start", "scene", "picture", "source"):
         if field in card and not isinstance(card[field], str):
             report.error(where, f"'{field}' must be text")
     if not isinstance(card.get("level"), int) or isinstance(card.get("level"), bool) or card.get("level", 0) < 1:
@@ -393,8 +412,18 @@ def check_fields(card: dict, where: str, topic_ids: set[str], report: Report) ->
             report.error(where, "true/false cards have no 'options': the choices are always True and False")
         if card.get("answer") not in ("True", "False"):
             report.error(where, f"answer must be \"True\" or \"False\", got {card.get('answer')!r}")
-    elif "proof" in card:
-        report.error(where, "'proof' is only for true/false cards")
+    picture = card.get("picture")
+    if isinstance(picture, str):
+        rows = picture.rstrip("\n").split("\n")
+        if not picture.strip():
+            report.error(where, "'picture' is empty")
+        if len(rows) > PICTURE_MAX_LINES:
+            report.error(where, f"picture has {len(rows)} lines (max {PICTURE_MAX_LINES})")
+        for n, row in enumerate(rows, 1):
+            if len(row) > CODE_WARN_LINE_CHARS:
+                report.error(where, f"picture line {n} is {len(row)} characters (max {CODE_WARN_LINE_CHARS}, to fit a phone)")
+            if "\t" in row:
+                report.error(where, f"picture line {n} has a tab: line things up with spaces")
     if "mood" in card and card["mood"] not in MOODS:
         report.error(where, f"unknown mood {card['mood']!r} (known: {sorted(MOODS)})")
     if "doodle" in card and card["doodle"] not in DOODLES:
@@ -575,16 +604,28 @@ def order_swaps(lines: list[str]) -> list[tuple[str, str, list[str]]]:
     return out
 
 
-def check_proof(card: dict, where: str, runner: list[str], report: Report) -> None:
-    """A true/false card's hidden proof must print the card's answer."""
+def proof_target(card: dict) -> tuple[str, str] | None:
+    """What a card's proof must print: ("answer", text), else ("output", text), else None."""
+    for name in ("answer", "output"):
+        if isinstance(card.get(name), str):
+            return name, card[name]
+    return None
+
+
+def check_proof(card: dict, where: str, runner: list[str], report: Report, path: Path | None = None) -> None:
+    """A card's hidden proof must print the card's answer (or its output, when it has no answer).
+    `path`: a folder of the pack's own helpers the proof may import (proofPath)."""
     proof = card.get("proof")
-    if not isinstance(proof, str):
+    target = proof_target(card)
+    if not isinstance(proof, str) or target is None:
         return
+    if path is not None:
+        proof = f"import sys as _s\n_s.path.insert(0, {str(path)!r})\ndel _s\n" + proof
     status, stdout, stderr = run_code(runner, proof, None, card.get("files"), f"{where} (proof)", report)
     if status != 0:
         report.error(where, f"proof crashed: {stderr.strip().splitlines()[-1] if stderr.strip() else 'exit ' + str(status)}")
-    elif printed(stdout) != card.get("answer"):
-        report.error(where, f"proof printed {printed(stdout)!r}, but the card's answer is {card.get('answer')!r}")
+    elif printed(stdout) != target[1]:
+        report.error(where, f"proof printed {printed(stdout)!r}, but the card's {target[0]} is {target[1]!r}")
 
 
 _RUFF: list[str] | None = None
@@ -817,6 +858,37 @@ def check_pack(pack_dir: Path, seen_ids: dict[str, str], report: Report, show: b
         for field in ("prompt", "setups"):
             if field in pack:
                 report.error(where_pack, f"'{field}' is only for shell packs")
+    profile = pack.get("shellProfile")
+    if profile is not None and (not is_shell or profile not in SHELL_PROFILES):
+        report.error(where_pack, f"'shellProfile' is for shell packs, one of {sorted(SHELL_PROFILES)}")
+    proof_runner_name = pack.get("proofRunner", runner_name)
+    proof_runner = RUNNERS.get(proof_runner_name) if "proofRunner" in pack else None
+    if "proofRunner" in pack and proof_runner is None:
+        report.error(where_pack, f"'proofRunner' must be one of {sorted(RUNNERS)}")
+    if "proofRunner" in pack and is_shell and profile != oscheck.PROFILE:
+        report.error(where_pack, "a shell pack's proofs are shell commands (termcheck); 'proofRunner' needs \"shellProfile\": \"os\"")
+    proof_path = None
+    if "proofPath" in pack:
+        candidate = (pack_dir / str(pack["proofPath"])).resolve()
+        if "proofRunner" not in pack or not candidate.is_dir() or pack_dir.resolve() not in candidate.parents:
+            report.error(where_pack, "'proofPath' must be a folder inside the pack, used with 'proofRunner'")
+        else:
+            proof_path = candidate
+    # Proofs on any card type, when the pack's proofs run in a language that prints answers.
+    any_proof = proof_runner is not None or runner_name == PYTHON_RUNNER
+    sources = pack.get("sources")
+    source_ids: list[str] = []
+    if sources is not None:
+        if not isinstance(sources, list) or not sources or not all(
+            isinstance(x, dict) and all(isinstance(x.get(k), str) and x[k].strip() for k in ("id", "title")) for x in sources
+        ):
+            report.error(where_pack, "'sources' must be a list of {\"id\", \"title\", \"url\"}")
+        else:
+            source_ids = [x["id"] for x in sources]
+    simulated = {t.get("id") for t in topics if t.get("simulated") is True}
+    for t in topics:
+        if "simulated" in t and not isinstance(t["simulated"], bool):
+            report.error(where_pack, f"topic {t.get('id')!r}: 'simulated' must be true or false")
     if is_sql and pack.get("outputFormat") != "table":
         report.error(where_pack, "a SQL pack's results are tables: set \"outputFormat\": \"table\"")
     dataset = None
@@ -901,16 +973,38 @@ def check_pack(pack_dir: Path, seen_ids: dict[str, str], report: Report, show: b
                     report.error(where, f"'{field}' is only for {' and '.join(sorted(RUNNER_FIELDS[field]))} packs")
             if card.get("type") == "pick" and runner_name != PYTHON_RUNNER:
                 report.error(where, "pick cards are checked with ruff, so they're only for Python packs")
+            if "proof" in card:
+                if any_proof and proof_target(card) is None:
+                    report.error(where, "a proof prints the card's answer or output, and this card has neither")
+                elif not any_proof and card.get("type") != "truefalse":
+                    report.error(where, "'proof' is only for true/false cards in this pack (it has no proofRunner)")
+            if "source" in card and not source_ids:
+                report.error(where, "'source' is for packs that list 'sources' in pack.json")
+            elif source_ids and card.get("type") in CARD_TYPES - {"cover"}:
+                src = card.get("source")
+                if isinstance(src, str) and not any(src == i or src.startswith(i + " ") for i in source_ids):
+                    report.error(where, f"source {src!r} must start with one of {source_ids}, e.g. \"{source_ids[0]} ...\"")
+                elif "source" not in card and "code" not in card and "proof" not in card:
+                    report.error(where, "a card with no code and no proof needs a 'source': where its facts come from")
+            if card.get("topic") in simulated and "code" not in card and "proof" not in card:
+                stated = " ".join(str(card.get(k, "")) for k in ("answer", "output", "explanation"))
+                if re.search(r"\d", stated):
+                    report.error(where, "a simulated topic's numbers come from a proof (the simulator), never by hand")
             if is_sql and card.get("type") in CARD_TYPES:
                 if dataset is not None:
                     sqlcheck.check_card(card, where, dataset, report, show)
             elif is_shell and card.get("type") in CARD_TYPES:
-                termcheck.check_card(card, where, pack_dir, setups, report, show)
+                if profile == oscheck.PROFILE:
+                    oscheck.check_card(card, where, pack_dir, setups, report, show)
+                else:
+                    termcheck.check_card(card, where, pack_dir, setups, report, show)
+                if proof_runner is not None:
+                    check_proof(card, where, proof_runner, report, proof_path)
             elif runner and card.get("type") in CARD_TYPES:
                 check_code(card, where, runner, report, show)
                 if card.get("type") == "pick":
                     check_pick(card, where, runner, report, show)
-                check_proof(card, where, runner, report)
+                check_proof(card, where, proof_runner or runner, report, proof_path)
             elif "code" in card and not runner and not is_sql and not is_shell:
                 report.warn(where, "pack has no runner, so this code wasn't run")
     if series_parts or "series" in pack:
@@ -946,6 +1040,10 @@ def main() -> int:
     if any('"runner": "shell"' in (p / "pack.json").read_text(encoding="utf-8") for p in pack_dirs):
         print(f"Shell cards run with {termcheck.git_version()}.")
         problem = termcheck.coreutils_problem()
+        if problem:
+            report.error("shell", problem)
+    if any('"shellProfile": "os"' in (p / "pack.json").read_text(encoding="utf-8") for p in pack_dirs):
+        problem = oscheck.permission_problem()
         if problem:
             report.error("shell", problem)
 
