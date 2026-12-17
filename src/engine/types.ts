@@ -37,6 +37,8 @@ export interface Card {
   explanation?: string;
   /** The error the code is meant to crash with, e.g. "NameError". */
   error?: string;
+  /** What Python prints when the code crashes (needs `error`), exactly as the checker sees it with the code saved as main.py. */
+  traceback?: string;
   /** Bug cards: `code` with exactly one line corrected. The changed line is the bug the reader taps. */
   fix?: string;
   /** Pretend typing for code that asks the user for input. */
