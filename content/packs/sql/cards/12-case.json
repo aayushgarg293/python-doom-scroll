@@ -1,1 +1,290 @@
-[]
+[
+  {
+    "id": "sql-case-001",
+    "type": "syntax",
+    "topic": "case",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "SQL can make decisions too, row by row.",
+    "code": "SELECT name,\n  CASE WHEN marks >= 80 THEN 'A'\n       ELSE 'B'\n  END AS grade\nFROM students;",
+    "output": "name | grade\nRiya | A\nArjun | B\nMeera | A\nKabir | B\nZoya | B\nDev | A",
+    "body": "`CASE` is SQL's \"if\". For each row it asks the `WHEN` question: is marks 80 or more? Yes gives the `THEN` value, 'A'. Anyone else gets the `ELSE` value, 'B'. `END` closes the CASE, and `AS grade` names the new column. The table itself doesn't change."
+  },
+  {
+    "id": "sql-case-002",
+    "type": "predict",
+    "topic": "case",
+    "level": 1,
+    "hook": "Three grades now. Which one does each student land on?",
+    "code": "SELECT name,\n  CASE WHEN marks >= 85 THEN 'A'\n       WHEN marks >= 75 THEN 'B'\n       ELSE 'C'\n  END AS grade\nFROM students\nWHERE marks > 70;",
+    "options": [
+      "name | grade\nRiya | B\nMeera | A\nKabir | C\nDev | A",
+      "name | grade\nRiya | A\nMeera | A\nKabir | B\nDev | A",
+      "name | grade\nRiya | B\nMeera | A\nKabir | B\nDev | B",
+      "name | grade\nRiya | C\nMeera | A\nKabir | C\nDev | A"
+    ],
+    "answer": "name | grade\nRiya | B\nMeera | A\nKabir | C\nDev | A",
+    "explanation": "Meera (91) and Dev (88) reach 85: A. Riya's 82 misses that but reaches 75: B. Kabir's 74 misses both, so ELSE gives C."
+  },
+  {
+    "id": "sql-case-003",
+    "type": "bug",
+    "topic": "case",
+    "level": 1,
+    "note": "every CASE needs an END",
+    "hook": "The grades query that the database won't even read.",
+    "code": "SELECT name,\n  CASE WHEN marks >= 80 THEN 'A'\n       ELSE 'B' AS grade\nFROM students;",
+    "fix": "SELECT name,\n  CASE WHEN marks >= 80 THEN 'A'\n       ELSE 'B' END AS grade\nFROM students;",
+    "error": "syntax error",
+    "explanation": "A CASE runs until END. Without it, the database reads on into AS grade and FROM, gets lost, and refuses with a syntax error."
+  },
+  {
+    "id": "sql-case-004",
+    "type": "predict",
+    "topic": "case",
+    "level": 1,
+    "doodle": "arrow",
+    "hook": "Meera scored 91. Why doesn't she get the Star?",
+    "code": "SELECT name,\n  CASE\n    WHEN marks >= 60 THEN 'Pass'\n    WHEN marks >= 85 THEN 'Star'\n  END AS result\nFROM students\nWHERE marks > 85;",
+    "options": [
+      "name | result\nMeera | Pass\nDev | Pass",
+      "name | result\nMeera | Star\nDev | Star",
+      "name | result\nMeera | Pass\nDev | Star",
+      "Error"
+    ],
+    "answer": "name | result\nMeera | Pass\nDev | Pass",
+    "explanation": "CASE checks the WHENs top to bottom and stops at the first true one. 91 and 88 are both 60 or more, so Pass wins and Star never gets a look. Put the biggest test first."
+  },
+  {
+    "id": "sql-case-005",
+    "type": "predict",
+    "topic": "case",
+    "level": 1,
+    "note": "no ELSE, no value",
+    "hook": "No ELSE this time. What does Arjun's 67 get?",
+    "code": "SELECT name,\n  CASE WHEN marks >= 80 THEN 'A'\n       WHEN marks >= 70 THEN 'B'\n  END AS grade\nFROM students\nWHERE city = 'Delhi';",
+    "options": [
+      "name | grade\nArjun | NULL\nDev | A",
+      "name | grade\nArjun | B\nDev | A",
+      "name | grade\nDev | A",
+      "Error"
+    ],
+    "answer": "name | grade\nArjun | NULL\nDev | A",
+    "explanation": "Dev's 88 matches the first WHEN. Arjun's 67 matches none, and with no ELSE to catch him, his grade is NULL. He stays in the result: CASE never removes rows."
+  },
+  {
+    "id": "sql-case-006",
+    "type": "quiz",
+    "topic": "case",
+    "level": 1,
+    "hook": "Which word can a CASE do without?",
+    "options": [
+      "ELSE",
+      "END",
+      "WHEN",
+      "THEN"
+    ],
+    "answer": "ELSE",
+    "explanation": "A CASE needs at least one WHEN with its THEN, and END to close it. ELSE is optional: leave it out and rows that match no WHEN get NULL."
+  },
+  {
+    "id": "sql-case-007",
+    "type": "predict",
+    "topic": "case",
+    "level": 1,
+    "hook": "Club members get 5 bonus marks. Who gets the bump?",
+    "code": "SELECT name, CASE\n  WHEN club IS NULL THEN marks\n  ELSE marks + 5\n  END AS final\nFROM students\nWHERE city = 'Delhi';",
+    "options": [
+      "name | final\nArjun | 67\nDev | 93",
+      "name | final\nArjun | 72\nDev | 93",
+      "name | final\nArjun | 67\nDev | 88",
+      "name | final\nArjun | NULL\nDev | 93"
+    ],
+    "answer": "name | final\nArjun | 67\nDev | 93",
+    "explanation": "CASE can give back numbers and maths, not just text. Arjun has no club, so he keeps his 67. Dev is in Music, so the ELSE adds 5: 88 + 5 = 93."
+  },
+  {
+    "id": "sql-case-008",
+    "type": "order",
+    "topic": "case",
+    "level": 1,
+    "hook": "Tag each drink Big or Small. Build the CASE query.",
+    "code": "SELECT item,\nCASE WHEN price >= 30 THEN 'Big'\nELSE 'Small' END AS size\nFROM menu\nWHERE category = 'Drink'\nORDER BY price",
+    "output": "item | size\nChai | Small\nLassi | Big",
+    "explanation": "The CASE sits in the SELECT list like any column: WHEN first, then ELSE and END. FROM, WHERE and ORDER BY follow in their usual order."
+  },
+  {
+    "id": "sql-case-009",
+    "type": "syntax",
+    "topic": "case",
+    "level": 1,
+    "doodle": "speech",
+    "hook": "Make any text shout, or whisper.",
+    "code": "SELECT UPPER(name) AS loud,\n  LOWER(city) AS quiet\nFROM students\nWHERE marks > 85;",
+    "output": "loud | quiet\nMEERA | chennai\nDEV | delhi",
+    "body": "A **function** takes a value in brackets and gives back a new one. `UPPER` turns text into capitals, `LOWER` into small letters. Only the result changes: the students table still says Meera and Chennai. Handy for tidy reports, or for matching text typed in any case."
+  },
+  {
+    "id": "sql-case-010",
+    "type": "predict",
+    "topic": "case",
+    "level": 1,
+    "note": "spaces count too!",
+    "hook": "How many characters long is Vada Pav?",
+    "code": "SELECT item,\n  LENGTH(item) AS chars\nFROM menu\nWHERE category = 'Snack';",
+    "options": [
+      "item | chars\nSamosa | 6\nVada Pav | 8",
+      "item | chars\nSamosa | 6\nVada Pav | 7",
+      "item | chars\nSamosa | 6\nVada Pav | 2",
+      "Error"
+    ],
+    "answer": "item | chars\nSamosa | 6\nVada Pav | 8",
+    "explanation": "LENGTH counts every character in the text, and a space is a character too. Vada (4) + the space (1) + Pav (3) makes 8."
+  },
+  {
+    "id": "sql-case-011",
+    "type": "truefalse",
+    "topic": "case",
+    "level": 1,
+    "hook": "WHERE LOWER(city) = 'pune' finds Riya and Kabir.",
+    "answer": "True",
+    "explanation": "LOWER turns each city into small letters first, so Pune becomes pune and matches. Riya and Kabir come back, whatever capitals it was stored with.",
+    "proof": "SELECT COUNT(*) = 2 FROM students WHERE LOWER(city) = 'pune';"
+  },
+  {
+    "id": "sql-case-012",
+    "type": "syntax",
+    "topic": "case",
+    "level": 1,
+    "doodle": "sparkle",
+    "hook": "Glue text and columns together into one sentence.",
+    "code": "SELECT\n  CONCAT(name, ' from ', city)\n    AS intro\nFROM students\nWHERE marks > 85;",
+    "output": "intro\nMeera from Chennai\nDev from Delhi",
+    "body": "`CONCAT` (short for concatenate: join end to end) glues its pieces together in order: the name, the text ' from ' and the city. Notice the spaces inside the quotes. Without them, the words would run into each other."
+  },
+  {
+    "id": "sql-case-013",
+    "type": "predict",
+    "topic": "case",
+    "level": 1,
+    "hook": "CONCAT a name and a city. Where did the space go?",
+    "code": "SELECT CONCAT(name, city) AS tag\nFROM students\nWHERE city = 'Pune';",
+    "options": [
+      "tag\nRiyaPune\nKabirPune",
+      "tag\nRiya Pune\nKabir Pune",
+      "tag\nRiya, Pune\nKabir, Pune",
+      "Error"
+    ],
+    "answer": "tag\nRiyaPune\nKabirPune",
+    "explanation": "CONCAT adds nothing of its own: no space, no comma. Riya and Pune become RiyaPune. Write CONCAT(name, ' ', city) to get the space."
+  },
+  {
+    "id": "sql-case-014",
+    "type": "truefalse",
+    "topic": "case",
+    "level": 1,
+    "doodle": "question",
+    "hook": "Two bars, ||, join text the same way in every database.",
+    "answer": "False",
+    "quirk": "PostgreSQL and SQLite join text with ||, but MySQL reads || as OR. CONCAT works in all three.",
+    "explanation": "'Vada' || ' Pav' gives Vada Pav in PostgreSQL and SQLite, but MySQL treats || as OR. CONCAT means the same everywhere, so it's the safe pick."
+  },
+  {
+    "id": "sql-case-015",
+    "type": "syntax",
+    "topic": "case",
+    "level": 1,
+    "doodle": "tick",
+    "note": "NULL never reaches CONCAT",
+    "hook": "No club? Say so in words, not NULL.",
+    "code": "SELECT CONCAT(name, ': ',\n  COALESCE(club, 'no club'))\n    AS badge\nFROM students\nWHERE city = 'Delhi';",
+    "output": "badge\nArjun: no club\nDev: Music",
+    "body": "A recap from the NULL topic: `COALESCE(club, 'no club')` gives the club if there is one, and 'no club' if it's NULL. Here it feeds `CONCAT`, so one function's answer goes into another. Arjun gets a readable badge instead of a gap."
+  },
+  {
+    "id": "sql-case-016",
+    "type": "predict",
+    "topic": "case",
+    "level": 1,
+    "hook": "The Tigers' average runs, kept to one decimal place.",
+    "code": "SELECT\n  ROUND(AVG(runs), 1) AS avg_runs\nFROM matches\nWHERE team = 'Tigers';",
+    "options": [
+      "avg_runs\n160.3",
+      "avg_runs\n160.33",
+      "avg_runs\n160",
+      "avg_runs\n481"
+    ],
+    "answer": "avg_runs\n160.3",
+    "explanation": "The Tigers made 172 + 160 + 149 = 481 runs in 3 innings: 160.333… AVG works first, then ROUND keeps one digit after the point: 160.3."
+  },
+  {
+    "id": "sql-case-017",
+    "type": "syntax",
+    "topic": "case",
+    "level": 2,
+    "doodle": "star",
+    "hook": "Count only the students who passed, without a WHERE.",
+    "code": "SELECT SUM(CASE\n    WHEN marks >= 70 THEN 1\n    ELSE 0\n  END) AS passed\nFROM students;",
+    "output": "passed\n4",
+    "body": "The CASE turns each row into a 1 (passed) or a 0 (didn't). `SUM` adds them up, so the total is a count: Riya, Meera, Kabir and Dev make 4. Why not WHERE? A WHERE throws rows away, and this trick keeps them all, so the next card can count two things at once."
+  },
+  {
+    "id": "sql-case-018",
+    "type": "predict",
+    "topic": "case",
+    "level": 2,
+    "hook": "Passes and fails, side by side in one row.",
+    "code": "SELECT\n  SUM(CASE WHEN marks >= 70\n    THEN 1 ELSE 0 END) AS pass,\n  SUM(CASE WHEN marks < 70\n    THEN 1 ELSE 0 END) AS fail\nFROM students;",
+    "options": [
+      "pass | fail\n4 | 2",
+      "pass | fail\n6 | 6",
+      "pass | fail\n2 | 4",
+      "pass | fail\n4 | 4"
+    ],
+    "answer": "pass | fail\n4 | 2",
+    "explanation": "Each SUM counts its own rows. Riya, Meera, Kabir and Dev reach 70: 4 passes. Arjun (67) and Zoya (58) don't: 2 fails. One row, both numbers."
+  },
+  {
+    "id": "sql-case-019",
+    "type": "bug",
+    "topic": "case",
+    "level": 2,
+    "hook": "Counting passes, but the answer looks like a big total.",
+    "code": "SELECT SUM(CASE\n    WHEN marks >= 70 THEN marks\n    ELSE 0\n  END) AS passed\nFROM students;",
+    "fix": "SELECT SUM(CASE\n    WHEN marks >= 70 THEN 1\n    ELSE 0\n  END) AS passed\nFROM students;",
+    "output": "passed\n335",
+    "explanation": "THEN marks hands SUM each passer's marks, so it adds 82 + 91 + 74 + 88 = 335. To count rows, each match must give 1."
+  },
+  {
+    "id": "sql-case-020",
+    "type": "predict",
+    "topic": "case",
+    "level": 2,
+    "mood": "arcade",
+    "doodle": "game",
+    "hook": "Boss round: plates ordered, split into cheap eats and treats.",
+    "code": "SELECT CASE WHEN m.price < 30\n  THEN 'cheap' ELSE 'treat'\n  END AS band, SUM(o.qty) AS qty\nFROM orders AS o\nJOIN menu AS m ON o.item_id = m.id\nGROUP BY band\nORDER BY band;",
+    "options": [
+      "band | qty\ncheap | 9\ntreat | 3",
+      "band | qty\ncheap | 5\ntreat | 2",
+      "band | qty\ncheap | 3\ntreat | 3",
+      "Error"
+    ],
+    "answer": "band | qty\ncheap | 9\ntreat | 3",
+    "explanation": "GROUP BY band groups by the CASE's own label. Chai, Samosa and Vada Pav cost under 30: 2 + 1 + 1 + 2 + 3 = 9 plates. Masala Dosa (1) and Lassi (2) are treats: 3."
+  },
+  {
+    "id": "sql-case-021",
+    "type": "syntax",
+    "topic": "case",
+    "level": 1,
+    "tags": [
+      "try-it"
+    ],
+    "doodle": "rocket",
+    "hook": "You made it! Grade some cricket scores in a real database.",
+    "code": "CREATE TABLE scores (\n  player VARCHAR(30),\n  runs INTEGER\n);\nINSERT INTO scores (player, runs)\nVALUES ('Ravi', 82), ('Anu', 45),\n       ('Isha', 101);\nSELECT UPPER(player) AS player,\n  CASE WHEN runs >= 100 THEN 'Ton'\n    WHEN runs >= 50 THEN 'Fifty'\n    ELSE 'Start' END AS knock\nFROM scores;",
+    "output": "player | knock\nRAVI | Fifty\nANU | Start\nISHA | Ton",
+    "body": "That's the whole beginner path! Paste this into the free `sqlite3` program on a computer, or any online SQL playground. It makes a tiny table, fills it, then grades each innings (a ton is cricket talk for 100 runs). Then play: add a player, count the fifties with `SUM(CASE ...)`, or `CONCAT` a sentence for each."
+  }
+]
