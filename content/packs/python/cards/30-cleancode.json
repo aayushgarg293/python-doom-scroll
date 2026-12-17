@@ -360,8 +360,8 @@
       "try-it"
     ],
     "hook": "Your turn: tidy up the chai stall bill, same output.",
-    "code": "MENU = {\"chai\": 15, \"samosa\": 20}\nTIP_RATE = 0.1\ndef food_total(order):\n    total = 0\n    for item in order:\n        total += MENU[item]\n    return total\norder = [\"chai\", \"samosa\", \"chai\"]\nfood = food_total(order)\ntip = round(food * TIP_RATE, 2)\nprint(\"Food:\", food)\nprint(\"With tip:\", food + tip)",
+    "code": "MENU = {\"chai\": 15, \"vada\": 20}\nTIP_RATE = 0.1\ndef food_total(order):\n    total = 0\n    for item in order:\n        total += MENU[item]\n    return total\norder = [\"chai\", \"vada\", \"chai\"]\nfood = food_total(order)\ntip = round(food * TIP_RATE, 2)\nprint(\"Food:\", food)\nprint(\"With tip:\", food + tip)",
     "output": "Food: 50\nWith tip: 55.0",
-    "body": "First type it messy: no function, a bare `* 1.1` for the tip. Run it and note the output. Then refactor one step at a time: name the tip rate, move the adding into a function, return instead of print. Run after every step. The output must never change. That's refactoring."
+    "body": "First type it messy: no function, prices typed straight into the sums, a bare `0.1` for the tip. Run it and note the output. Then refactor one step at a time: name the tip rate, move the adding into a function, return instead of print. Run after every step. The output must never change. That's refactoring."
   }
 ]
