@@ -54,6 +54,7 @@ Usage:
   python3 scripts/verify_cards.py          # check everything
   python3 scripts/verify_cards.py --show   # also print what each card's code prints
   python3 scripts/verify_cards.py --write-tables   # rebuild SQL packs' data/tables.json
+  python3 scripts/verify_cards.py --pack sql       # check one pack only
 """
 
 from __future__ import annotations
@@ -669,6 +670,10 @@ def main() -> int:
     report = Report()
     seen_ids: dict[str, str] = {}
     pack_dirs = sorted(p.parent for p in PACKS_DIR.glob("*/pack.json"))
+    args = sys.argv[1:]
+    if "--pack" in args:  # check one pack only: --pack sql
+        wanted = args[args.index("--pack") + 1] if args.index("--pack") + 1 < len(args) else ""
+        pack_dirs = [p for p in pack_dirs if p.name == wanted]
     if not pack_dirs:
         print(f"No packs found in {PACKS_DIR}")
         return 1

@@ -4,9 +4,9 @@ The map for the SQL pack, pack #2 in the same app. The learner picks Python or
 SQL on the pack picker; each pack keeps its own progress. The writers work from
 this file, so change it here first.
 
-**Status:** plan for review. The engine, the checker and the dataset are built;
-8 format samples (`cards/samples.json`) show each card type working. No topic
-cards are written yet. Waiting for Aayush's OK.
+**Status:** plan approved by Aayush (answers to the open questions: defaults kept).
+Wave 1 (topics 1–4 and 17 facts) is being written. The 8 format samples are
+gone; their ideas went to the topic writers.
 
 ## Who it's for
 
@@ -360,9 +360,8 @@ About **280 path cards plus ~56 facts ≈ 336 cards**.
 
 Each wave, as in the Python pack: one writer subagent per topic, each editing
 only its own card file (`cards/NN-topic.json`, ids `sql-<topic>-NNN`); every
-card reviewed; one commit per topic; push; the APK link. Wave 1 replaces
-`cards/samples.json` (good samples move into their topic's file, keeping their
-ids).
+card reviewed; one commit per topic; push; the APK link. Writers check their
+own pack quickly with `python3 scripts/verify_cards.py --pack sql`.
 
 ## Facts (sprinkled every 5 cards)
 

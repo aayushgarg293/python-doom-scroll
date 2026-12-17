@@ -163,6 +163,11 @@
   ],
   "sprinkleEvery": 5,
   "cardFiles": [
-    "cards/samples.json"
+    "cards/01-meet.json",
+    "cards/02-select.json",
+    "cards/03-where.json",
+    "cards/04-orderby.json",
+    "cards/history.json",
+    "cards/world.json"
   ]
 }

@@ -7,11 +7,16 @@ import tables from './data/tables.json';
 import manifest from './pack.json';
 // Every file in pack.json's cardFiles must be imported here
 // (scripts/verify_cards.py checks this).
-import samples from './cards/samples.json';
+import meet from './cards/01-meet.json';
+import select from './cards/02-select.json';
+import where from './cards/03-where.json';
+import orderby from './cards/04-orderby.json';
+import history from './cards/history.json';
+import world from './cards/world.json';
 
 const sqlPack: Pack = {
   manifest: manifest as PackManifest,
-  cards: [...samples] as Card[],
+  cards: [...meet, ...select, ...where, ...orderby, ...history, ...world] as Card[],
   tables,
 };
 
