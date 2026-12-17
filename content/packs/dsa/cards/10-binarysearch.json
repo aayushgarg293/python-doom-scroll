@@ -1,1 +1,414 @@
-[]
+[
+  {
+    "id": "dsa-binarysearch-001",
+    "type": "syntax",
+    "topic": "binarysearch",
+    "level": 1,
+    "note": "sorted: small to big",
+    "hook": "One look at the middle, and half the list is gone.",
+    "code": "ids = [3, 8, 15, 21, 30, 42, 57]\nlo, hi = 0, len(ids) - 1\nmid = (lo + hi) // 2\nprint(lo, mid, hi, ids[mid])\nif ids[mid] < 42: lo = mid + 1\nprint(ids[lo:hi + 1])",
+    "output": "0 3 6 21\n[30, 42, 57]",
+    "body": "**Binary search** needs a **sorted** list: smallest to biggest. `lo` and `hi` are the first and last spots where 42 could still be. `mid` is the spot halfway between (`//` keeps it whole). `ids[3]` is 21, smaller than 42, so 42 must sit to its right: `lo` jumps past `mid`. One look, four spots gone."
+  },
+  {
+    "id": "dsa-binarysearch-002",
+    "type": "trace",
+    "topic": "binarysearch",
+    "level": 2,
+    "hook": "Halve, halve, found. Fill the gap in the table.",
+    "code": "ids = [3, 8, 15, 21, 30, 42, 57]\nlo, hi = 0, len(ids) - 1\nwhile lo <= hi:\n    mid = (lo + hi) // 2\n    if ids[mid] == 30: break\n    if ids[mid] < 30: lo = mid + 1\n    else: hi = mid - 1",
+    "watch": [
+      "lo",
+      "hi",
+      "mid"
+    ],
+    "rows": [
+      [
+        "0",
+        "6",
+        "–"
+      ],
+      [
+        "4",
+        "6",
+        "3"
+      ],
+      [
+        "4",
+        "4",
+        "5"
+      ],
+      [
+        "4",
+        "4",
+        "4"
+      ]
+    ],
+    "blank": [
+      2,
+      1
+    ],
+    "options": [
+      "4",
+      "5",
+      "6",
+      "3"
+    ],
+    "answer": "4",
+    "explanation": "ids[5] is 42, too big for 30, so 30 is left of spot 5: hi drops to mid - 1, which is 4. Then mid is 4, and ids[4] is 30.",
+    "body": "This is the whole loop. `while lo <= hi` keeps going while at least one spot is left to check. Each pass looks at the middle: found it, `break`; too small, move `lo` past `mid`; too big, move `hi` before it. If `lo` ever passes `hi`, the number isn't there."
+  },
+  {
+    "id": "dsa-binarysearch-003",
+    "type": "predict",
+    "topic": "binarysearch",
+    "level": 2,
+    "hook": "Every look says go right. Double the list: how many more looks?",
+    "code": "for n in [1000, 2000, 4000]:\n    lo, hi, looks = 0, n - 1, 0\n    while lo <= hi:\n        lo = (lo + hi) // 2 + 1\n        looks += 1\n    print(n, looks)",
+    "options": [
+      "1000 10\n2000 11\n4000 12",
+      "1000 10\n2000 20\n4000 40",
+      "1000 1000\n2000 2000\n4000 4000",
+      "1000 10\n2000 10\n4000 10"
+    ],
+    "answer": "1000 10\n2000 11\n4000 12",
+    "explanation": "lo jumps past the middle every pass, as if the number were bigger than all of them: the worst case. Doubling n adds just one look, since the first halving cuts 2n back to n. That's O(log n)."
+  },
+  {
+    "id": "dsa-binarysearch-004",
+    "type": "quiz",
+    "topic": "binarysearch",
+    "level": 2,
+    "hook": "Write lo < hi instead of lo <= hi. What gets missed?",
+    "options": [
+      "The last spot left, when lo meets hi",
+      "The first item of the list",
+      "Nothing: both loops do the same",
+      "Every spot with an even number"
+    ],
+    "answer": "The last spot left, when lo meets hi",
+    "explanation": "When lo equals hi, one spot is still unchecked, and lo < hi quits right there. Searching [42] for 42 finds nothing. A slip of exactly one like this is an off-by-one bug."
+  },
+  {
+    "id": "dsa-binarysearch-005",
+    "type": "bug",
+    "topic": "binarysearch",
+    "level": 2,
+    "hook": "The middle spot is 3. So why does Python stop?",
+    "code": "row = [5, 12, 19, 26, 33, 40, 47]\nlo, hi = 0, len(row) - 1\nwhile lo <= hi:\n    mid = (lo + hi) / 2\n    if row[mid] == 40: break\n    if row[mid] < 40: lo = mid + 1\n    else: hi = mid - 1",
+    "fix": "row = [5, 12, 19, 26, 33, 40, 47]\nlo, hi = 0, len(row) - 1\nwhile lo <= hi:\n    mid = (lo + hi) // 2\n    if row[mid] == 40: break\n    if row[mid] < 40: lo = mid + 1\n    else: hi = mid - 1",
+    "error": "TypeError",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 5, in <module>\n    if row[mid] == 40: break\nTypeError: list indices must be integers or slices, not float",
+    "explanation": "/ always gives a decimal: (0 + 6) / 2 is 3.0, not 3. A list spot must be a whole number (an int), and 3.0 is a float. // divides and keeps it whole."
+  },
+  {
+    "id": "dsa-binarysearch-006",
+    "type": "truefalse",
+    "topic": "binarysearch",
+    "level": 2,
+    "hook": "In Python, lo + hi can never grow too big to hold.",
+    "answer": "True",
+    "explanation": "Python's whole numbers grow as big as they need, so (lo + hi) // 2 is always a correct middle. In Java or C it can overflow.",
+    "body": "**Overflow**: in languages like Java or C, a whole number lives in a fixed-size box. Add past its top and it wraps round to a negative. Java's own binary search had exactly this bug. There, write `lo + (hi - lo) // 2`; in Python, the simple way is safe.",
+    "proof": "biggest_64bit = 2 ** 63 - 1\nlo, hi = biggest_64bit - 5, biggest_64bit\nmid = (lo + hi) // 2\nprint(lo + hi > biggest_64bit and lo <= mid <= hi)"
+  },
+  {
+    "id": "dsa-binarysearch-007",
+    "type": "bug",
+    "topic": "binarysearch",
+    "level": 2,
+    "hook": "Seat 30 isn't in this row. The search crashes looking.",
+    "code": "row = [4, 9, 13, 20, 26]\nlo, hi = 0, len(row)\nwhile lo <= hi:\n    mid = (lo + hi) // 2\n    if row[mid] == 30: break\n    if row[mid] < 30: lo = mid + 1\n    else: hi = mid - 1",
+    "fix": "row = [4, 9, 13, 20, 26]\nlo, hi = 0, len(row) - 1\nwhile lo <= hi:\n    mid = (lo + hi) // 2\n    if row[mid] == 30: break\n    if row[mid] < 30: lo = mid + 1\n    else: hi = mid - 1",
+    "error": "IndexError",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 5, in <module>\n    if row[mid] == 30: break\nIndexError: list index out of range",
+    "explanation": "Five seats sit at spots 0 to 4, but hi starts at 5. Hunting something bigger than every seat, lo climbs to 5 and row[5] doesn't exist. The last spot is len(row) - 1."
+  },
+  {
+    "id": "dsa-binarysearch-008",
+    "type": "syntax",
+    "topic": "binarysearch",
+    "level": 2,
+    "doodle": "cricket",
+    "hook": "The first look finds a four. It's not the first four.",
+    "code": "runs = [0, 1, 4, 4, 4, 4, 6]\nlo, hi = 0, len(runs) - 1\nwhile lo <= hi:\n    mid = (lo + hi) // 2\n    if runs[mid] < 4: lo = mid + 1\n    else: hi = mid - 1\nprint(lo)",
+    "output": "2",
+    "body": "Interviews often ask for the **first** spot of a value that repeats. So drop the `==` test. A 4 at `mid` sends `hi` left, and the search keeps going left even after it finds one. When `lo` passes `hi`, `lo` sits on the first 4. Still O(log n), however many 4s there are."
+  },
+  {
+    "id": "dsa-binarysearch-009",
+    "type": "trace",
+    "topic": "binarysearch",
+    "level": 2,
+    "note": "found one? look further left",
+    "hook": "It keeps going left after finding a six. Fill the gap.",
+    "code": "runs = [1, 2, 6, 6, 6, 6, 6]\nlo, hi = 0, len(runs) - 1\nwhile lo <= hi:\n    mid = (lo + hi) // 2\n    if runs[mid] < 6: lo = mid + 1\n    else: hi = mid - 1",
+    "watch": [
+      "lo",
+      "hi",
+      "mid"
+    ],
+    "rows": [
+      [
+        "0",
+        "6",
+        "–"
+      ],
+      [
+        "0",
+        "2",
+        "3"
+      ],
+      [
+        "2",
+        "2",
+        "1"
+      ],
+      [
+        "2",
+        "1",
+        "2"
+      ]
+    ],
+    "blank": [
+      1,
+      1
+    ],
+    "options": [
+      "2",
+      "3",
+      "6",
+      "4"
+    ],
+    "answer": "2",
+    "explanation": "runs[3] is a 6, so hi moves to mid - 1 = 2, even though a 6 was found. There might be an earlier 6, and there is: spot 2."
+  },
+  {
+    "id": "dsa-binarysearch-010",
+    "type": "order",
+    "topic": "binarysearch",
+    "level": 2,
+    "hook": "Find the first size 7 on the shoe shelf. Rebuild it.",
+    "code": "size = [5, 6, 6, 7, 7, 7, 9]\nlo, hi = 0, len(size) - 1\nwhile lo <= hi:\n    mid = (lo + hi) // 2\n    if size[mid] < 7: lo = mid + 1\n    else: hi = mid - 1\nprint(lo)",
+    "output": "3",
+    "explanation": "The list comes first, then lo and hi, then the loop. mid is worked out before the if can use it. print waits until lo has passed hi."
+  },
+  {
+    "id": "dsa-binarysearch-011",
+    "type": "predict",
+    "topic": "binarysearch",
+    "level": 2,
+    "hook": "No bus stop at km 50. Where does lo stop?",
+    "code": "km = [12, 25, 31, 47, 58, 66]\nlo, hi = 0, len(km) - 1\nwhile lo <= hi:\n    mid = (lo + hi) // 2\n    if km[mid] < 50: lo = mid + 1\n    else: hi = mid - 1\nprint(lo, hi)",
+    "options": [
+      "4 3",
+      "3 4",
+      "3 3",
+      "-1 -1"
+    ],
+    "answer": "4 3",
+    "explanation": "With no 50 to find, the loop runs until lo passes hi. lo stops at spot 4, where 58 sits now: exactly where a new stop at km 50 would go, between 47 and 58.",
+    "body": "Spot 4 is the **insert position**: where 50 would go to keep the list sorted. The same loop gives the first 50 if there is one, and the insert position if not. `hi` always ends one spot to the left of `lo`."
+  },
+  {
+    "id": "dsa-binarysearch-012",
+    "type": "quiz",
+    "topic": "binarysearch",
+    "level": 2,
+    "hook": "Change lo < hi to lo <= hi here. What happens?",
+    "code": "ids = [3, 8, 15, 21, 30, 42, 57]\nlo, hi = 0, len(ids) - 1\nwhile lo < hi:\n    mid = (lo + hi) // 2\n    if ids[mid] < 42: lo = mid + 1\n    else: hi = mid\nprint(lo)",
+    "options": [
+      "It never stops once lo meets hi",
+      "It finds 42 one look sooner",
+      "It crashes with an IndexError",
+      "Nothing changes"
+    ],
+    "answer": "It never stops once lo meets hi",
+    "explanation": "When lo equals hi, mid is that same spot, and hi = mid changes nothing: the loop spins forever. hi = mid goes with lo < hi; hi = mid - 1 goes with lo <= hi.",
+    "body": "This is the other common style: `while lo < hi`, with `hi = mid` because the middle might be the answer. The loop stops when `lo` and `hi` meet, both on the answer. Both styles work; mixing them is the bug."
+  },
+  {
+    "id": "dsa-binarysearch-013",
+    "type": "bug",
+    "topic": "binarysearch",
+    "level": 2,
+    "hook": "Hunting the first bus on route 9, it lands on route 11.",
+    "code": "bus = [7, 8, 9, 9, 9, 11]\nlo, hi = 0, len(bus) - 1\nwhile lo <= hi:\n    mid = (lo + hi) // 2\n    if bus[mid] <= 9: lo = mid + 1\n    else: hi = mid - 1\nprint(lo, bus[lo])",
+    "fix": "bus = [7, 8, 9, 9, 9, 11]\nlo, hi = 0, len(bus) - 1\nwhile lo <= hi:\n    mid = (lo + hi) // 2\n    if bus[mid] < 9: lo = mid + 1\n    else: hi = mid - 1\nprint(lo, bus[lo])",
+    "output": "5 11",
+    "explanation": "<= 9 sends lo past every 9, so lo ends just after the last one. For the first 9, only numbers smaller than 9 may move lo: <."
+  },
+  {
+    "id": "dsa-binarysearch-014",
+    "type": "bug",
+    "topic": "binarysearch",
+    "level": 2,
+    "hook": "Find 77 on the leaderboard. The search lands on 98.",
+    "code": "top = [98, 91, 85, 77, 60, 52]\nlo, hi = 0, len(top) - 1\nwhile lo <= hi:\n    mid = (lo + hi) // 2\n    if top[mid] < 77: lo = mid + 1\n    else: hi = mid - 1\nprint(lo, top[lo])",
+    "fix": "top = [98, 91, 85, 77, 60, 52]\nlo, hi = 0, len(top) - 1\nwhile lo <= hi:\n    mid = (lo + hi) // 2\n    if top[mid] > 77: lo = mid + 1\n    else: hi = mid - 1\nprint(lo, top[lo])",
+    "output": "0 98",
+    "explanation": "This list runs biggest first, so bigger scores sit to the left. Binary search must know which way the order runs; on a jumbled list it can't work at all."
+  },
+  {
+    "id": "dsa-binarysearch-015",
+    "type": "syntax",
+    "topic": "binarysearch",
+    "level": 2,
+    "hook": "Python ships both searches ready-made, and they count for free.",
+    "code": "from bisect import bisect_left\nfrom bisect import bisect_right\nruns = [0, 1, 4, 4, 4, 6]\nfirst = bisect_left(runs, 4)\nafter = bisect_right(runs, 4)\nprint(first, after, after - first)",
+    "output": "2 5 3",
+    "body": "The `bisect` module has the loop built in. `bisect_left` gives the first spot where 4 could go: the first 4, or the insert position. `bisect_right` gives the spot just after the last 4. Take one from the other and you've counted the 4s in O(log n), without walking past them."
+  },
+  {
+    "id": "dsa-binarysearch-016",
+    "type": "predict",
+    "topic": "binarysearch",
+    "level": 2,
+    "hook": "Pass mark is 60. Count who failed without a loop.",
+    "code": "from bisect import bisect_left\nmarks = [41, 52, 60, 60, 71, 88]\nunder = bisect_left(marks, 60)\nprint(under, len(marks) - under)",
+    "options": [
+      "2 4",
+      "4 2",
+      "3 3",
+      "2 3"
+    ],
+    "answer": "2 4",
+    "explanation": "The first 60 sits at spot 2, so exactly 2 marks come before it, both under 60. The other 4 passed. Two numbers in O(log n), no walk."
+  },
+  {
+    "id": "dsa-binarysearch-017",
+    "type": "predict",
+    "topic": "binarysearch",
+    "level": 2,
+    "hook": "Two late marks arrive. Slot them in, still sorted.",
+    "code": "from bisect import insort\nmarks = [35, 48, 61, 77]\ninsort(marks, 70)\ninsort(marks, 40)\nprint(marks)",
+    "options": [
+      "[35, 40, 48, 61, 70, 77]",
+      "[35, 48, 61, 77, 70, 40]",
+      "[35, 48, 61, 70, 77, 40]",
+      "[40, 70, 35, 48, 61, 77]"
+    ],
+    "answer": "[35, 40, 48, 61, 70, 77]",
+    "explanation": "insort finds the spot by binary search, then inserts there. Finding is O(log n), but insert shifts every item after it, so each one is still O(n)."
+  },
+  {
+    "id": "dsa-binarysearch-018",
+    "type": "truefalse",
+    "topic": "binarysearch",
+    "level": 2,
+    "hook": "To search a list just once, sorting it first saves time.",
+    "answer": "False",
+    "explanation": "Sorting costs about n log n steps, more than the n steps of walking the list once. Sorting pays off when you'll search the same list many times.",
+    "proof": "count = 0\nclass Mark(int):\n    def __lt__(self, other):\n        global count\n        count += 1\n        return int(self) < int(other)\nmarks = [Mark(i * 37 % 1000) for i in range(1000)]\nmarks.sort()\nbinary = 10\nwalk = len(marks)\nprint(count + binary < walk)"
+  },
+  {
+    "id": "dsa-binarysearch-019",
+    "type": "syntax",
+    "topic": "binarysearch",
+    "level": 2,
+    "note": "answers in order? halve them",
+    "hook": "No list at all, and binary search still finds the answer.",
+    "code": "n = 50\nlo, hi = 0, n\nwhile lo <= hi:\n    mid = (lo + hi) // 2\n    if mid * mid > n: hi = mid - 1\n    else: lo = mid + 1\nprint(hi)",
+    "output": "7",
+    "body": "The whole-number square root of 50, without `math`. The possible answers 0 to 50 are in order: small ones square to 50 or less, big ones go past. So guess the middle and drop half. This is **binary search on the answer**: you search the possible answers, not a list. `hi` ends on the last one that fits."
+  },
+  {
+    "id": "dsa-binarysearch-020",
+    "type": "order",
+    "topic": "binarysearch",
+    "level": 2,
+    "hook": "Rebuild the square-root finder so 30 gives 5.",
+    "code": "n = 30\nlo, hi = 0, n\nwhile lo <= hi:\n    mid = (lo + hi) // 2\n    if mid * mid > n: hi = mid - 1\n    else: lo = mid + 1\nprint(hi)",
+    "output": "5",
+    "explanation": "n comes first, since hi starts at n. Inside the loop, mid is worked out before it's squared. 5 × 5 is 25 and 6 × 6 is 36, so hi ends on 5."
+  },
+  {
+    "id": "dsa-binarysearch-021",
+    "type": "syntax",
+    "topic": "binarysearch",
+    "level": 3,
+    "hook": "Exam in 6 days. What's the slowest pace that still works?",
+    "files": {
+      "days.py": "from math import ceil\npages = [30, 11, 23, 4, 20]\ndef days(speed):\n    total = 0\n    for p in pages:\n        total += ceil(p / speed)\n    return total\n"
+    },
+    "code": "from days import days\nlo, hi = 1, 30\nwhile lo <= hi:\n    mid = (lo + hi) // 2\n    if days(mid) > 6: lo = mid + 1\n    else: hi = mid - 1\nprint(lo, days(lo))",
+    "output": "23 6",
+    "body": "Each day you read up to `speed` pages, all from one subject, so a subject's last few pages take a whole day. `days(speed)` adds that up. Speeds 1 to 30 run in order, from too slow to fast enough, so binary search finds the first that fits 6 days. That's **binary search on the answer**: about 5 checks, not 30."
+  },
+  {
+    "id": "dsa-binarysearch-022",
+    "type": "quiz",
+    "topic": "binarysearch",
+    "level": 3,
+    "hook": "Searching for a speed, not in a list. What must hold?",
+    "options": [
+      "A faster speed never needs more days",
+      "The pages list must be sorted",
+      "Exactly one speed must work",
+      "The answer must be under 100"
+    ],
+    "answer": "A faster speed never needs more days",
+    "explanation": "Every speed past the first good one is good too, so one check tells you which half to drop. The pages can come in any order."
+  },
+  {
+    "id": "dsa-binarysearch-023",
+    "type": "syntax",
+    "topic": "binarysearch",
+    "level": 3,
+    "doodle": "train",
+    "hook": "Trains from 6 pm run past midnight. Find the earliest hour.",
+    "code": "hr = [18, 20, 23, 1, 4, 7]\nlo, hi = 0, len(hr) - 1\nwhile lo < hi:\n    mid = (lo + hi) // 2\n    if hr[mid] < hr[hi]: hi = mid\n    else: lo = mid + 1\nprint(lo, hr[lo])",
+    "output": "3 1",
+    "body": "This list was sorted, then **rotated**: cut in two, halves swapped. Compare the middle with the last item. If the middle is smaller, mid to the end climbs in order, so the smallest is at mid or left of it. If not, the drop to 1 is on the right. O(log n) on a list that isn't quite sorted."
+  },
+  {
+    "id": "dsa-binarysearch-024",
+    "type": "predict",
+    "topic": "binarysearch",
+    "level": 3,
+    "hook": "Same search, on a list that was never rotated at all.",
+    "code": "hr = [1, 4, 7, 18, 20, 23]\nlo, hi = 0, len(hr) - 1\nwhile lo < hi:\n    mid = (lo + hi) // 2\n    if hr[mid] < hr[hi]: hi = mid\n    else: lo = mid + 1\nprint(lo, hr[lo])",
+    "options": [
+      "0 1",
+      "5 23",
+      "2 7",
+      "3 18"
+    ],
+    "answer": "0 1",
+    "explanation": "In a plain sorted list the middle is always smaller than the last item, so hi keeps moving left until it reaches 0. The same code handles any rotation, even none."
+  },
+  {
+    "id": "dsa-binarysearch-025",
+    "type": "predict",
+    "topic": "binarysearch",
+    "level": 3,
+    "mood": "arcade",
+    "hook": "Boss level: first 7 among 1,000 sevens and eights. How many looks?",
+    "files": {
+      "look.py": "seen = []\ndef look(v):\n    seen.append(v)\n    return v\n"
+    },
+    "code": "from bisect import bisect_left\nfrom look import look, seen\nnums = [7] * 600 + [8] * 400\ni = bisect_left(nums, 7, key=look)\nprint(i, len(seen))",
+    "options": [
+      "0 10",
+      "500 1",
+      "0 600",
+      "0 1"
+    ],
+    "answer": "0 10",
+    "explanation": "The first look lands on a 7 at spot 500, but it might not be the first one, so the search keeps halving left. 1,000 halves down to 1 in about 10 steps: 10 looks, O(log n).",
+    "body": "`key=look` makes `bisect_left` call `look` on every item it peeks at, and `look` writes each one down in `seen`. So `len(seen)` counts the looks."
+  },
+  {
+    "id": "dsa-binarysearch-026",
+    "type": "syntax",
+    "topic": "binarysearch",
+    "level": 2,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: a search that says where a number belongs.",
+    "code": "def insert_pos(nums, x):\n    lo, hi = 0, len(nums) - 1\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        if nums[mid] < x:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return lo\nmarks = [35, 48, 61, 61, 77, 90]\nprint(insert_pos(marks, 61))\nprint(insert_pos(marks, 80))",
+    "output": "2\n5",
+    "body": "Now write it in a real file. `insert_pos` returns the first spot of `x`, or where `x` would go to keep the list sorted. Check it against `bisect_left` for every number from 30 to 100. Then write `count(nums, x)` using two searches, like `bisect_right` minus `bisect_left`."
+  }
+]
