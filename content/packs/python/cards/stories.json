@@ -488,5 +488,51 @@
     "hook": "Reusable code libraries are older than most programming languages.",
     "body": "In 1951 Maurice Wilkes, David Wheeler and Stanley Gill published the first book on programming. It described a library of ready-made subroutines for the EDSAC computer in Cambridge, so nobody had to rewrite the same steps.",
     "mood": "zine"
+  },
+  {
+    "id": "py-stories-055",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "speech",
+    "hook": "Programmers fix bugs by explaining their code to a rubber duck.",
+    "body": "The book *The Pragmatic Programmer* (1999) tells of a programmer who kept a rubber duck on the desk and explained the code to it, line by line. Saying each step out loud makes you notice the one that doesn't do what you meant. Any patient listener works.",
+    "mood": "zine"
+  },
+  {
+    "id": "py-stories-056",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "Debugging is twice as hard as writing the code.",
+    "body": "Brian Kernighan, who helped create Unix and the C book, made this point in the 1970s. So if you write code as cleverly as you possibly can, you are not clever enough to debug it. Plain, simple code is easier to fix."
+  },
+  {
+    "id": "py-stories-057",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "rocket",
+    "hook": "A rocket blew up because a number didn't fit.",
+    "body": "In 1996, 37 seconds into its first flight, Europe's Ariane 5 rocket broke apart. Its software, reused from the smaller Ariane 4, squeezed a 64-bit number into a 16-bit space. The faster rocket's number was too big, and the guidance system crashed."
+  },
+  {
+    "id": "py-stories-058",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "rocket",
+    "hook": "A Mars spacecraft was lost over a mix-up of units.",
+    "body": "In 1999 NASA's Mars Climate Orbiter flew too close to Mars and was lost. One team's software gave thruster numbers in pound-force seconds; another team's expected newton-seconds. Nobody's code crashed: it just quietly used the wrong numbers, the hardest kind of bug."
+  },
+  {
+    "id": "py-stories-059",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "bug",
+    "hook": "Old, forgotten code lost a company millions in 45 minutes.",
+    "body": "In 2012, trading firm Knight Capital updated its servers but missed one of eight. On that one, a new setting woke up old code nobody used any more. In 45 minutes it made millions of unwanted trades, losing over $400 million."
   }
 ]
