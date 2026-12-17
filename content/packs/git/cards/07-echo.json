@@ -1,0 +1,211 @@
+[
+  {
+    "id": "git-echo-001",
+    "type": "syntax",
+    "topic": "echo",
+    "level": 1,
+    "hook": "Meet echo: the terminal repeats whatever you tell it.",
+    "code": "echo chai is ready",
+    "output": "chai is ready",
+    "body": "`echo` prints its words straight back on the next line. On its own that sounds useless, but it's how you'll put words into files in a moment. Think of it as the terminal's parrot.",
+    "quirk": "In PowerShell, echo prints each word on its own line. Git Bash and a Mac's Terminal keep them on one.",
+    "note": "the terminal's parrot",
+    "doodle": "speech"
+  },
+  {
+    "id": "git-echo-002",
+    "type": "predict",
+    "topic": "echo",
+    "level": 1,
+    "hook": "Five spaces between two words. How many does echo keep?",
+    "code": "echo chai     samosa",
+    "options": [
+      "chai samosa",
+      "chai     samosa",
+      "chai\nsamosa",
+      "echo: too many spaces"
+    ],
+    "answer": "chai samosa",
+    "explanation": "The terminal splits what you type at the spaces, however many there are. echo gets two words, `chai` and `samosa`, and joins them with one space.",
+    "doodle": "question"
+  },
+  {
+    "id": "git-echo-003",
+    "type": "syntax",
+    "topic": "echo",
+    "level": 1,
+    "hook": "Wrap the words in quotes and every space survives.",
+    "code": "echo chai     samosa\necho \"chai     samosa\"",
+    "output": "chai samosa\nchai     samosa",
+    "body": "Quotes tell the terminal \"this is all one piece, leave it alone\". Without them, extra spaces are just gaps between words and get squashed. With them, echo prints the text exactly as you typed it.",
+    "note": "quotes = keep it exact",
+    "doodle": "sparkle"
+  },
+  {
+    "id": "git-echo-004",
+    "type": "syntax",
+    "topic": "echo",
+    "level": 1,
+    "hook": "Add one arrow and echo's words land in a file.",
+    "code": "echo chai > menu.txt\ncat menu.txt",
+    "output": "chai",
+    "body": "`>` sends a command's output into a file instead of onto the screen. That's why the first line prints nothing: the word went into `menu.txt`. Then `cat` reads it back. Read `>` as \"into\".",
+    "quirk": "Old Windows PowerShell saves > files in a format other tools may show as gibberish. Git Bash writes plain text.",
+    "note": "> means \"into\"",
+    "doodle": "arrow"
+  },
+  {
+    "id": "git-echo-005",
+    "type": "predict",
+    "topic": "echo",
+    "level": 1,
+    "hook": "No touch, no file. Can the arrow still write to it?",
+    "code": "echo samosa > snacks.txt\nls",
+    "options": [
+      "snacks.txt",
+      "samosa\nsnacks.txt",
+      "bash: snacks.txt: No such file or directory",
+      "samosa"
+    ],
+    "answer": "snacks.txt",
+    "explanation": "`>` makes the file if it isn't there yet, so no `touch` needed. The word went into the file, not onto the screen, so only `ls` prints.",
+    "doodle": "tick"
+  },
+  {
+    "id": "git-echo-006",
+    "type": "predict",
+    "topic": "echo",
+    "level": 1,
+    "hook": "Riya adds jalebi to a three-item menu. What's left?",
+    "files": {
+      "menu.txt": "chai\nsamosa\nvada-pav\n"
+    },
+    "code": "echo jalebi > menu.txt\ncat menu.txt",
+    "options": [
+      "chai\nsamosa\nvada-pav\njalebi",
+      "jalebi",
+      "jalebi\nchai\nsamosa\nvada-pav",
+      "bash: menu.txt: File exists"
+    ],
+    "answer": "jalebi",
+    "explanation": "`>` empties the file first, then writes. The three old items are gone, with no warning and no undo. Only jalebi is left.",
+    "note": "the whole menu, gone",
+    "doodle": "samosa"
+  },
+  {
+    "id": "git-echo-007",
+    "type": "syntax",
+    "topic": "echo",
+    "level": 1,
+    "hook": "Two arrows instead of one, and nothing gets wiped.",
+    "files": {
+      "menu.txt": "chai\nsamosa\n"
+    },
+    "code": "echo vada >> menu.txt\ncat menu.txt",
+    "output": "chai\nsamosa\nvada",
+    "body": "`>>` adds a new line to the end of the file and leaves everything above it alone. One arrow starts the file fresh; two arrows add on. Whenever you mean \"one more\", reach for `>>`.",
+    "note": "> starts fresh, >> adds on",
+    "doodle": "star"
+  },
+  {
+    "id": "git-echo-008",
+    "type": "bug",
+    "topic": "echo",
+    "level": 1,
+    "hook": "Riya added vada to the menu. The menu ate everything.",
+    "files": {
+      "menu.txt": "chai\nsamosa\n"
+    },
+    "code": "echo vada > menu.txt\ncat menu.txt",
+    "fix": "echo vada >> menu.txt\ncat menu.txt",
+    "output": "vada",
+    "explanation": "One arrow replaces the whole file, so chai and samosa vanished. Two arrows, `>>`, add vada to the end and keep the rest.",
+    "body": "This is the most common way people lose a file's contents in the terminal. Before you press Enter on a `>`, ask yourself: do I want to replace this file, or add to it?",
+    "doodle": "bug"
+  },
+  {
+    "id": "git-echo-009",
+    "type": "bug",
+    "topic": "echo",
+    "level": 1,
+    "hook": "Today's special should stand alone, but yesterday's kheer won't leave.",
+    "files": {
+      "special.txt": "kheer\n"
+    },
+    "code": "echo jalebi >> special.txt\ncat special.txt",
+    "fix": "echo jalebi > special.txt\ncat special.txt",
+    "output": "kheer\njalebi",
+    "explanation": "`>>` adds to the end, so kheer stayed. To start the file fresh with only jalebi, use one arrow: `>` replaces everything.",
+    "doodle": "circle"
+  },
+  {
+    "id": "git-echo-010",
+    "type": "truefalse",
+    "topic": "echo",
+    "level": 1,
+    "hook": "Two arrows on a file that doesn't exist yet gives an error.",
+    "answer": "False",
+    "explanation": "Just like `>`, `>>` makes the file if it's missing, then adds the line. The only difference is what happens when the file already has words in it.",
+    "proof": "echo chai >> new.txt\n[ \"$(cat new.txt)\" = chai ] && echo False || echo True",
+    "doodle": "tick"
+  },
+  {
+    "id": "git-echo-011",
+    "type": "predict",
+    "topic": "echo",
+    "level": 1,
+    "hook": "Write chai, then add chai again. How does the file read?",
+    "code": "echo chai > order.txt\necho chai >> order.txt\ncat order.txt",
+    "options": [
+      "chai\nchai",
+      "chai",
+      "chaichai",
+      "chai chai"
+    ],
+    "answer": "chai\nchai",
+    "explanation": "Every echo ends its words with a new line, so each one lands on a line of its own. The first made the file; the second added a line.",
+    "doodle": "chai"
+  },
+  {
+    "id": "git-echo-012",
+    "type": "order",
+    "topic": "echo",
+    "level": 1,
+    "hook": "Build a menu reading chai, then samosa, then vada. Show it.",
+    "code": "echo chai > menu.txt\necho samosa >> menu.txt\necho vada >> menu.txt\ncat menu.txt",
+    "output": "chai\nsamosa\nvada",
+    "explanation": "The `>` line must come first: it starts the file fresh. Each `>>` then adds one item below, and `cat` goes last to show the finished menu.",
+    "doodle": "squiggle"
+  },
+  {
+    "id": "git-echo-013",
+    "type": "predict",
+    "topic": "echo",
+    "level": 2,
+    "mood": "arcade",
+    "hook": "Boss round: four echoes, two kinds of arrow. What survives?",
+    "code": "echo chai > m.txt\necho samosa >> m.txt\necho vada > m.txt\necho kheer >> m.txt\ncat m.txt",
+    "options": [
+      "vada\nkheer",
+      "chai\nsamosa\nvada\nkheer",
+      "kheer",
+      "chai\nvada\nkheer"
+    ],
+    "answer": "vada\nkheer",
+    "explanation": "The third line's single arrow wiped chai and samosa and started over with vada. Then `>>` added kheer below it."
+  },
+  {
+    "id": "git-echo-014",
+    "type": "syntax",
+    "topic": "echo",
+    "level": 1,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: write a menu, then wipe it on purpose.",
+    "code": "mkdir echo-test\ncd echo-test\necho hello terminal\necho chai > menu.txt\necho samosa >> menu.txt\ncat menu.txt\necho oops > menu.txt\ncat menu.txt",
+    "output": "hello terminal\nchai\nsamosa\noops",
+    "body": "Open a terminal (Terminal on a Mac, Git Bash on Windows) and type these one at a time. Watch the menu grow with `>>`, then watch one `>` wipe it down to a single line. Better to lose a test menu now than a real file later.",
+    "doodle": "idea"
+  }
+]

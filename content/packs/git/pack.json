@@ -337,6 +337,7 @@
     "cards/04-mkdir.json",
     "cards/05-touch.json",
     "cards/06-cat.json",
+    "cards/07-echo.json",
     "cards/history.json",
     "cards/world.json"
   ]
