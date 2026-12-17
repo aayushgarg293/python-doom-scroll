@@ -1,1 +1,420 @@
-[]
+[
+  {
+    "id": "js-comparisons-001",
+    "type": "syntax",
+    "topic": "comparisons",
+    "level": 1,
+    "doodle": "cricket",
+    "hook": "Ask JavaScript a yes-or-no question. It answers in one word.",
+    "code": "const viratRuns = 82;\nconsole.log(viratRuns > 50);\nconsole.log(viratRuns < 50);",
+    "output": "true\nfalse",
+    "body": "`>` means greater than and `<` means less than, as in school maths. The answer is `true` or `false`: a kind of value called a **boolean**, which is only ever one of those two. No quotes needed: `true` is a value, not text."
+  },
+  {
+    "id": "js-comparisons-002",
+    "type": "predict",
+    "topic": "comparisons",
+    "level": 1,
+    "hook": "Riya scored exactly 40. Is that more than 40?",
+    "code": "const marks = 40;\nconsole.log(marks > 40);",
+    "options": [
+      "true",
+      "false",
+      "40",
+      "Error"
+    ],
+    "answer": "false",
+    "explanation": "> means strictly bigger. 40 is equal to 40, not bigger than it, so the answer is false.",
+    "body": "To include the number itself, add an equals sign: `>=` means greater than or equal to, and `<=` means less than or equal to. So `marks >= 40` would be `true`."
+  },
+  {
+    "id": "js-comparisons-003",
+    "type": "predict",
+    "topic": "comparisons",
+    "level": 1,
+    "hook": "One capital letter, and true stops being true.",
+    "note": "small t!",
+    "code": "const isOpen = True;\nconsole.log(isOpen);",
+    "error": "ReferenceError",
+    "options": [
+      "true",
+      "True",
+      "isOpen",
+      "Error"
+    ],
+    "answer": "Error",
+    "explanation": "JavaScript's booleans are all small letters: true and false. True with a capital looks like a variable nobody made, so JavaScript stops with a ReferenceError."
+  },
+  {
+    "id": "js-comparisons-004",
+    "type": "syntax",
+    "topic": "comparisons",
+    "level": 1,
+    "doodle": "chai",
+    "hook": "Three equals signs ask: are these the same?",
+    "code": "const chaiPrice = 10;\nconsole.log(chaiPrice === 10);\nconsole.log(chaiPrice === 12);\nconsole.log(chaiPrice !== 12);",
+    "output": "true\nfalse\ntrue",
+    "body": "`===` asks \"are these equal?\" and answers `true` or `false`. `!==` asks the opposite: \"are these different?\" Neither one changes `chaiPrice`; they only look. A single `=` is the one that sets a value."
+  },
+  {
+    "id": "js-comparisons-005",
+    "type": "quiz",
+    "topic": "comparisons",
+    "level": 1,
+    "hook": "One equals sign or three? They do different jobs.",
+    "options": [
+      "= sets a value, === checks if equal",
+      "They do exactly the same job",
+      "=== sets a value, = checks if equal",
+      "=== is just a stronger = for const"
+    ],
+    "answer": "= sets a value, === checks if equal",
+    "explanation": "A single = puts a value into a variable. Three === compare two values and answer true or false, without changing either."
+  },
+  {
+    "id": "js-comparisons-006",
+    "type": "syntax",
+    "topic": "comparisons",
+    "level": 1,
+    "hook": "Keep JavaScript's yes-or-no answer in a variable.",
+    "code": "const age = 19;\nconst canVote = age >= 18;\nconsole.log(canVote);",
+    "output": "true",
+    "body": "JavaScript works out the right side first: is 19 at least 18? Yes, so `true`. Then `=` stores that `true` in `canVote`. Names like `canVote` or `isOpen` read like a question, which makes your code easy to follow."
+  },
+  {
+    "id": "js-comparisons-007",
+    "type": "truefalse",
+    "topic": "comparisons",
+    "level": 1,
+    "doodle": "sparkle",
+    "hook": "In JavaScript, 0.1 + 0.2 === 0.3 gives true.",
+    "answer": "False",
+    "explanation": "Remember the decimal surprise? 0.1 + 0.2 is 0.30000000000000004, a hair away from 0.3, so === says false.",
+    "proof": "console.log(0.1 + 0.2 === 0.3);"
+  },
+  {
+    "id": "js-comparisons-008",
+    "type": "predict",
+    "topic": "comparisons",
+    "level": 1,
+    "doodle": "question",
+    "hook": "Two equals or three. Same values, different answers?",
+    "note": "count the equals signs",
+    "code": "console.log('5' == 5);\nconsole.log('5' === 5);",
+    "options": [
+      "true\ntrue",
+      "true\nfalse",
+      "false\nfalse",
+      "false\ntrue"
+    ],
+    "answer": "true\nfalse",
+    "explanation": "== turns the text '5' into the number 5 before comparing, so it says true. === never converts: text isn't a number, so false.",
+    "body": "`==` is called *loose* equality and `===` *strict* equality. This is JavaScript's most famous trap. `==` was there from the start in 1995. `===`, the check that never converts, joined the official rules in 1999."
+  },
+  {
+    "id": "js-comparisons-009",
+    "type": "truefalse",
+    "topic": "comparisons",
+    "level": 1,
+    "hook": "'5' != 5 gives true.",
+    "answer": "False",
+    "explanation": "!= is the loose twin of ==: it turns '5' into 5 first, finds them equal, and says false. The strict !== would say true.",
+    "proof": "console.log('5' != 5);"
+  },
+  {
+    "id": "js-comparisons-010",
+    "type": "predict",
+    "topic": "comparisons",
+    "level": 2,
+    "hook": "Zero, empty text and '0'. Which does == call equal?",
+    "note": "== isn't even fair",
+    "code": "console.log(0 == '');\nconsole.log(0 == '0');\nconsole.log('' == '0');",
+    "options": [
+      "true\ntrue\nfalse",
+      "false\nfalse\nfalse",
+      "true\ntrue\ntrue",
+      "false\ntrue\nfalse"
+    ],
+    "answer": "true\ntrue\nfalse",
+    "explanation": "Next to a number, == turns text into a number: '' becomes 0 and '0' becomes 0. But '' and '0' are both text, compared as text, and they differ."
+  },
+  {
+    "id": "js-comparisons-011",
+    "type": "predict",
+    "topic": "comparisons",
+    "level": 2,
+    "hook": "Two kinds of empty. Does JavaScript call them equal?",
+    "code": "console.log(null == undefined);\nconsole.log(null === undefined);",
+    "options": [
+      "true\nfalse",
+      "true\ntrue",
+      "false\nfalse",
+      "Error"
+    ],
+    "answer": "true\nfalse",
+    "explanation": "== has a special rule that treats null and undefined as equal. === sees two different values and says false.",
+    "body": "`undefined` is what a variable holds before you give it a value. `null` is a value you set on purpose to mean \"nothing here\". You'll meet it properly in the next topic."
+  },
+  {
+    "id": "js-comparisons-012",
+    "type": "truefalse",
+    "topic": "comparisons",
+    "level": 2,
+    "hook": "With ==, empty text and false count as equal.",
+    "answer": "True",
+    "explanation": "== turns both sides into numbers first: '' becomes 0 and false becomes 0. 0 equals 0, so it says true. With ===, it's false.",
+    "proof": "console.log('' == false);"
+  },
+  {
+    "id": "js-comparisons-013",
+    "type": "quiz",
+    "topic": "comparisons",
+    "level": 1,
+    "doodle": "tick",
+    "hook": "So which equals check should you reach for?",
+    "options": [
+      "=== every time",
+      "== every time",
+      "== for numbers, === for text",
+      "Either, they never differ"
+    ],
+    "answer": "=== every time",
+    "explanation": "=== never converts, so it never surprises you. Many style guides ban == outright.",
+    "body": "Need to compare text with a number? Convert it yourself first: `Number('5') === 5` is `true`. Then the code says exactly what you mean, and nobody has to remember `==`'s odd rules."
+  },
+  {
+    "id": "js-comparisons-014",
+    "type": "bug",
+    "topic": "comparisons",
+    "level": 1,
+    "hook": "Nobody typed anything. JavaScript says they typed zero.",
+    "code": "const typed = ''; // empty box\nconst isZero = typed == 0;\nconsole.log('Typed 0?', isZero);",
+    "fix": "const typed = ''; // empty box\nconst isZero = typed === '0';\nconsole.log('Typed 0?', isZero);",
+    "output": "Typed 0? true",
+    "explanation": "== turned the empty text into 0, so it said yes. A form box gives text, so compare it with the text '0' using ===, which never converts."
+  },
+  {
+    "id": "js-comparisons-015",
+    "type": "bug",
+    "topic": "comparisons",
+    "level": 1,
+    "hook": "Asked if there are 3 cups. Now there are 3 cups.",
+    "code": "let chaiCount = 2;\nconsole.log(chaiCount = 3);\nconsole.log(chaiCount);",
+    "fix": "let chaiCount = 2;\nconsole.log(chaiCount === 3);\nconsole.log(chaiCount);",
+    "output": "3\n3",
+    "explanation": "One = sets a value: it put 3 into chaiCount, and console.log showed that 3. Three === only checks: it prints false and leaves the 2 alone."
+  },
+  {
+    "id": "js-comparisons-016",
+    "type": "syntax",
+    "topic": "comparisons",
+    "level": 1,
+    "doodle": "book",
+    "hook": "Which name comes first in the register? Just ask with <.",
+    "code": "console.log('Arjun' < 'Meera');\nconsole.log('Dev' > 'Dosa');",
+    "output": "true\nfalse",
+    "body": "Text compares like a dictionary, letter by letter from the left. A comes before M, so `'Arjun'` counts as smaller. Dev and Dosa both start with D, so the next letters decide: e comes before o, so `'Dev'` is the smaller one."
+  },
+  {
+    "id": "js-comparisons-017",
+    "type": "predict",
+    "topic": "comparisons",
+    "level": 2,
+    "hook": "Is 10 smaller than 9? Put them in quotes and see.",
+    "code": "console.log(10 < 9);\nconsole.log('10' < '9');",
+    "options": [
+      "false\nfalse",
+      "false\ntrue",
+      "true\ntrue",
+      "false\nError"
+    ],
+    "answer": "false\ntrue",
+    "explanation": "Without quotes, 10 is bigger. With quotes both are text, compared letter by letter: '1' comes before '9', so '10' counts as smaller.",
+    "body": "This bites when numbers arrive as text, say from a form. Turn them into numbers before comparing: `Number('10') < Number('9')` is `false`, as it should be."
+  },
+  {
+    "id": "js-comparisons-018",
+    "type": "predict",
+    "topic": "comparisons",
+    "level": 1,
+    "hook": "Zoya or arjun: who comes first in JavaScript's alphabet?",
+    "note": "big Z, small a",
+    "code": "console.log('Zoya' < 'arjun');",
+    "options": [
+      "true",
+      "false",
+      "Error"
+    ],
+    "answer": "true",
+    "explanation": "Every capital letter comes before every small letter, even Z before a. So 'Zoya' counts as smaller than 'arjun'.",
+    "body": "Behind the scenes, every character has a code number, and capitals have the smaller ones (Z is 90, a is 97). To compare names fairly, make both lowercase first: `'zoya' < 'arjun'` is `false`."
+  },
+  {
+    "id": "js-comparisons-019",
+    "type": "truefalse",
+    "topic": "comparisons",
+    "level": 2,
+    "hook": "NaN === NaN gives true.",
+    "answer": "False",
+    "explanation": "NaN is the one value that's never equal to anything, not even to itself. So === says false.",
+    "proof": "console.log(NaN === NaN);"
+  },
+  {
+    "id": "js-comparisons-020",
+    "type": "syntax",
+    "topic": "comparisons",
+    "level": 2,
+    "hook": "So how do you spot a NaN? There's a special check.",
+    "code": "const price = Number('ten');\nconsole.log(price === NaN);\nconsole.log(Number.isNaN(price));",
+    "output": "false\ntrue",
+    "body": "`Number('ten')` can't make a number, so it gives `NaN`. Checking `=== NaN` is always `false`, so it can never find one. `Number.isNaN()` asks exactly the right question and answers `true`."
+  },
+  {
+    "id": "js-comparisons-021",
+    "type": "syntax",
+    "topic": "comparisons",
+    "level": 1,
+    "doodle": "train",
+    "hook": "Ticket and seat? && says yes only if both are there.",
+    "code": "const hasTicket = true;\nconst hasSeat = false;\nconsole.log(hasTicket && hasSeat);",
+    "output": "false",
+    "body": "`&&` means **and**. It gives `true` only when both sides are `true`. You have a ticket but no seat, so the answer is `false`. One missing piece is enough for a no."
+  },
+  {
+    "id": "js-comparisons-022",
+    "type": "predict",
+    "topic": "comparisons",
+    "level": 1,
+    "hook": "Kabir forgot his card, but he has cash. Can he pay?",
+    "code": "const hasCard = false;\nconst hasCash = true;\nconsole.log(hasCard || hasCash);",
+    "options": [
+      "true",
+      "false",
+      "Error"
+    ],
+    "answer": "true",
+    "explanation": "|| means or: it gives true when at least one side is true. Cash is enough, so Kabir can pay.",
+    "body": "`||` is two straight bars (Shift and the backslash key on many keyboards). It only says `false` when **both** sides are `false`. Compare it with `&&`, which needs both sides to be `true`."
+  },
+  {
+    "id": "js-comparisons-023",
+    "type": "predict",
+    "topic": "comparisons",
+    "level": 1,
+    "hook": "An exclamation mark flips the answer around.",
+    "code": "const isRaining = false;\nconsole.log(!isRaining);",
+    "options": [
+      "true",
+      "false",
+      "!false",
+      "Error"
+    ],
+    "answer": "true",
+    "explanation": "! means not: it turns true into false and false into true. It isn't raining, so not raining is true.",
+    "body": "You've met `!` already, inside `!==`. On its own, in front of a value, it flips it. Read `!isRaining` out loud as \"not raining\": a handy way to ask \"is it dry?\""
+  },
+  {
+    "id": "js-comparisons-024",
+    "type": "quiz",
+    "topic": "comparisons",
+    "level": 1,
+    "hook": "Which one needs both sides to be true?",
+    "options": [
+      "&&",
+      "||",
+      "!",
+      "==="
+    ],
+    "answer": "&&",
+    "explanation": "&& says true only when both sides are true. || is happy with just one, and ! flips a single value."
+  },
+  {
+    "id": "js-comparisons-025",
+    "type": "predict",
+    "topic": "comparisons",
+    "level": 2,
+    "doodle": "chai",
+    "hook": "The stall is closed. Can you still buy tea?",
+    "code": "const tea = true;\nconst bun = false;\nconst open = false;\nconst sell = tea || bun && open;\nconsole.log(sell);",
+    "options": [
+      "true",
+      "false",
+      "Error"
+    ],
+    "answer": "true",
+    "explanation": "&& goes first, like × before +: bun && open is false, then tea || false is true. So the code says sell, even though the stall is closed.",
+    "body": "JavaScript read it as `tea || (bun && open)`. You meant \"tea or a bun, and open\". Brackets fix it."
+  },
+  {
+    "id": "js-comparisons-026",
+    "type": "syntax",
+    "topic": "comparisons",
+    "level": 2,
+    "hook": "Brackets decide which question gets asked first.",
+    "code": "const tea = true;\nconst bun = false;\nconst open = false;\nconst sell = (tea || bun) && open;\nconsole.log(sell);",
+    "output": "false",
+    "body": "Brackets go first, just like in maths. Now JavaScript asks \"tea or bun?\" (`true`), then \"and open?\" (`false`). Whenever you mix `&&` and `||`, add brackets, even when the rule would get it right. The next person reading your code will thank you."
+  },
+  {
+    "id": "js-comparisons-027",
+    "type": "bug",
+    "topic": "comparisons",
+    "level": 2,
+    "hook": "Is Meera 18 or older? JavaScript answers with something strange.",
+    "code": "const meeraAge = 20;\nconsole.log(meeraAge => 18);",
+    "fix": "const meeraAge = 20;\nconsole.log(meeraAge >= 18);",
+    "output": "[Function (anonymous)]",
+    "explanation": "Order matters: >= is greater than or equal. Typed the other way round, => makes an arrow function, something you'll meet in the Functions topic, so console.log prints that instead of true.",
+    "body": "No crash, no warning: JavaScript happily made something else. Say it out loud, *greater than or equal*, and type it in that order: `>` first, then `=`."
+  },
+  {
+    "id": "js-comparisons-028",
+    "type": "predict",
+    "topic": "comparisons",
+    "level": 1,
+    "hook": "Ask JavaScript what kind of thing true is.",
+    "code": "console.log(typeof true);\nconsole.log(typeof (5 > 3));",
+    "options": [
+      "boolean\nboolean",
+      "true\nboolean",
+      "boolean\nnumber",
+      "string\nboolean"
+    ],
+    "answer": "boolean\nboolean",
+    "explanation": "true is a boolean, and so is the answer to any comparison: 5 > 3 works out to true before typeof looks at it.",
+    "body": "Booleans are named after George Boole, who wrote down the maths of true and false in the 1800s, long before computers. Every yes-or-no question your code asks comes back as one."
+  },
+  {
+    "id": "js-comparisons-029",
+    "type": "predict",
+    "topic": "comparisons",
+    "level": 2,
+    "mood": "arcade",
+    "doodle": "game",
+    "hook": "Boss level: points, health and one sneaky equals sign.",
+    "code": "const xp = 85;\nconst hp = '0';\nconst won = xp > 80 && hp == 0;\nconst lost = hp === 0 || xp < 50;\nconsole.log(won, lost, !lost);",
+    "options": [
+      "true false true",
+      "false false true",
+      "true true false",
+      "false true false"
+    ],
+    "answer": "true false true",
+    "explanation": "won: 85 > 80, and == turns '0' into 0, so true. lost: hp is text, so === 0 is false, and 85 < 50 is false too. !lost flips that to true.",
+    "body": "In games, **xp** means experience points and **hp** means health points. Notice how `==` and `===` gave opposite answers about the very same `hp`."
+  },
+  {
+    "id": "js-comparisons-030",
+    "type": "syntax",
+    "topic": "comparisons",
+    "level": 1,
+    "doodle": "rocket",
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: make JavaScript check facts about you.",
+    "code": "const myName = 'Riya';\nconst myAge = 20;\nconst typed = '20';\nconsole.log(myAge >= 18);\nconsole.log(myName === 'Riya');\nconst isTeen = myAge < 20;\nconsole.log(!isTeen);\nconsole.log(typed == myAge);\nconsole.log(typed === myAge);",
+    "output": "true\ntrue\ntrue\ntrue\nfalse",
+    "body": "Make a file called `checks.js`, type this in with your own name and age, and run `node checks.js`. Guess each answer before you run it. Then add your own: compare two names with `<`, or mix `&&` and `||` with brackets."
+  }
+]
