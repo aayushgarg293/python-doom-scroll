@@ -41,6 +41,8 @@ import tracebacks from './cards/26-tracebacks.json';
 import debugging from './cards/27-debugging.json';
 import handling from './cards/28-handling.json';
 import style from './cards/29-style.json';
+import cleancode from './cards/30-cleancode.json';
+import testing from './cards/31-testing.json';
 import history from './cards/history.json';
 import stories from './cards/stories.json';
 import world from './cards/world.json';
@@ -85,6 +87,8 @@ const pythonPack: Pack = {
     ...debugging,
     ...handling,
     ...style,
+    ...cleancode,
+    ...testing,
     ...history,
     ...world,
     ...stories,

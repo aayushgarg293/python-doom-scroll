@@ -6,7 +6,7 @@ By now the reader can write real programs: classes, recursion, searching, their 
 
 These are the habits that separate "it works on my laptop" from code other people can use. The writers work from this file, so make changes here first.
 
-**Status:** waves 9 and 10 done: topics 26–29, the `traceback` field, `pick` cards checked with ruff, and 20 facts bring the pack to 977 cards. The stage 3 cover waits for its Codex image. Next: wave 11.
+**Status:** waves 9–11 done: topics 26–31, the `traceback` field, `pick` cards checked with ruff, refactor cards (`before`), real pytest runs (`pytest`) and 30 facts bring the pack to 1,044 cards. The stage 3 cover waits for its Codex image. Next: wave 12 (type hints, then the stage 3 projects).
 
 ## What stays the same
 
@@ -45,6 +45,7 @@ A **refactor** rewrites code to be cleaner without changing what it does. A `pic
 - A card's `files` can include a test file, `test_*.py`.
 - A new `pytest` field says what pytest's summary line must read, e.g. `"1 failed, 2 passed"`. The checker runs pytest in the card's folder and compares that line, with the timing removed.
 - The app shows the summary like a terminal, coloured green or red.
+- **Built in wave 11:** the card's `code` is saved as `main.py`, so tests start `from main import …`. `pytest` holds the `FAILED …` lines too, not just the summary, so a card can show *which* test failed and why. pytest 9.2.0 is pinned. Refactor cards use `before` on syntax cards (and `pick` for before/after choices).
 
 ### Type checks (wave 12)
 
