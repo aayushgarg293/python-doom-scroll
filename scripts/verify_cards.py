@@ -47,6 +47,16 @@ For each pack in content/packs/<id>/ this script:
     that the pack's index.ts registers in its images;
   * checks the look fields: topic colours against src/palette.json, doodles
     against src/doodles/doodles.json, and moods;
+  * JavaScript packs ("runner": "javascript"): every card's code is saved as
+    main.js in a fresh temporary folder and run with `node main.js`, the way a
+    learner runs a file. scripts/js_prelude.cjs is loaded first (never shown):
+    it reports the name of any crash, even one inside a promise, and seeds
+    Math.random for cards with a `seed`. What console.log printed must match
+    the card exactly, as Node prints it ([ 1, 2, 3 ], { name: 'Riya' }). Code
+    using Math.random, setTimeout, setInterval or Date runs several times and
+    must print the same each time. A true/false proof prints true or false.
+    Node's major version must be NODE_MAJOR (an error in CI, a warning
+    elsewhere), since console.log's formatting can change between versions;
   * SQL packs ("runner": "sql"): loads the pack's dataset and runs every
     card's SQL on a fresh in-memory copy of it, with SQLite as the reference
     and cross-checks that the result is the same in the ways PostgreSQL and
@@ -65,7 +75,9 @@ Usage:
 from __future__ import annotations
 
 import json
+import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -121,10 +133,20 @@ MAX_FILES = 2
 FILE_MAX_LINES = 6
 FILE_NAME = re.compile(r"^[A-Za-z0-9_][A-Za-z0-9_.-]*$")
 
-# How to run a card's code, per pack runner. The code is passed as the last argument.
+# How to run a card's code, per pack runner. Python's code is passed as the last argument;
+# JavaScript's is saved as main.js and run as a file (see run_once).
+JS_RUNNER = ["node"]
 RUNNERS = {
     "python": [sys.executable, "-I", "-c"],
+    "javascript": JS_RUNNER,
 }
+JS_PRELUDE = Path(__file__).resolve().parent / "js_prelude.cjs"
+JS_ERROR_MARK = re.compile(r"^@@card-error (.+)$", re.M)
+# JavaScript that can print differently from run to run: random numbers, timers, the clock.
+JS_UNSTEADY = re.compile(r"\bMath\.random\b|\bset(?:Timeout|Interval)\b|\bDate\b|\bperformance\b")
+NODE_MAJOR = 26  # CI pins this Node version (.github/workflows); console.log's formatting can change between majors
+# Fields a JavaScript card can't use: Node has no input(), and tracebacks are Python's.
+NOT_FOR_JS = {"stdin", "traceback"}
 # Runners checked by their own module instead of a command line.
 SQL_RUNNER = "sql"
 
@@ -178,18 +200,28 @@ def run_once(
         # -I keeps the card's folder off sys.path; a card's own .py files must be importable, as they are
         # when you run `python main.py` beside them.
         code = IMPORT_PRELUDE + code
+    command, env = [*runner, code], None
+    if runner is JS_RUNNER:
+        command = [node_path() or "node", "--require", str(JS_PRELUDE), "main.js"]
+        env = {k: v for k, v in os.environ.items() if k not in ("FORCE_COLOR", "NODE_OPTIONS", "CARD_SEED")}
+        env.update({"NO_COLOR": "1", "TZ": "UTC"})
+        if seed is not None:
+            env["CARD_SEED"] = str(int(seed))
     with tempfile.TemporaryDirectory(prefix="card-") as folder:
         for name, contents in (files or {}).items():
             if isinstance(name, str) and isinstance(contents, str) and FILE_NAME.match(name):  # never outside the folder
                 (Path(folder) / name).write_text(contents, encoding="utf-8")
+        if runner is JS_RUNNER:
+            (Path(folder) / "main.js").write_text(code, encoding="utf-8")
         try:
             done = subprocess.run(
-                [*runner, code],
+                command,
                 input=stdin if stdin is not None else "",
                 capture_output=True,
                 text=True,
                 timeout=RUN_TIMEOUT_SECONDS,
                 cwd=folder,
+                env=env,
             )
         except subprocess.TimeoutExpired:
             return -1, "", f"timed out after {RUN_TIMEOUT_SECONDS}s"
@@ -207,7 +239,8 @@ def run_code(
 ) -> tuple[int, str, str]:
     """Like run_once, but code using random or sets runs several times and must behave the same each time."""
     result = run_once(runner, code, stdin, files, seed)
-    if report is not None and UNSTEADY.search(code):
+    unsteady = JS_UNSTEADY if runner is JS_RUNNER else UNSTEADY
+    if report is not None and unsteady.search(code):
         for _ in range(REPEAT_RUNS - 1):
             again = run_once(runner, code, stdin, files, seed)
             if again[:2] != result[:2]:
@@ -220,11 +253,48 @@ def run_code(
 
 
 def error_name(stderr: str) -> str:
-    """The exception name from a Python traceback, e.g. 'NameError'."""
+    """The error's name, e.g. 'NameError': from js_prelude.cjs's report, or the last line of a Python traceback."""
+    mark = JS_ERROR_MARK.findall(stderr)
+    if mark:
+        return mark[-1].strip()
     lines = [line for line in stderr.strip().splitlines() if line.strip()]
     if not lines:
         return ""
     return lines[-1].split(":", 1)[0].strip()
+
+
+def last_error_line(stderr: str, status: int) -> str:
+    """One line saying how code crashed, for messages."""
+    name = error_name(stderr)
+    if JS_ERROR_MARK.search(stderr):
+        return name
+    return stderr.strip().splitlines()[-1] if stderr.strip() else "exit " + str(status)
+
+
+def language(runner: list[str]) -> str:
+    """Who printed it, for messages."""
+    return "Node" if runner is JS_RUNNER else "Python"
+
+
+def node_path() -> str | None:
+    return shutil.which("node")
+
+
+def node_status() -> tuple[str, str] | None:
+    """A problem to report about the Node that runs JavaScript cards, else None."""
+    node = node_path()
+    if node is None:
+        return ("error", f"Node isn't installed, so JavaScript cards can't be checked: install Node {NODE_MAJOR}")
+    try:
+        version = subprocess.run([node, "--version"], capture_output=True, text=True, timeout=10).stdout.strip()
+    except (OSError, subprocess.TimeoutExpired):
+        return ("error", "couldn't run node --version")
+    major = version.lstrip("v").split(".")[0]
+    if major != str(NODE_MAJOR):
+        msg = (f"JavaScript cards are checked on Node {NODE_MAJOR}, but this is Node {version}: "
+               "console.log may format some values differently")
+        return ("error", msg) if os.environ.get("CI") else ("warn", msg)
+    return None
 
 
 def printed(stdout: str) -> str:
@@ -492,6 +562,10 @@ def order_swaps(lines: list[str]) -> list[tuple[str, str, list[str]]]:
         end = start + 1
         while end < len(lines) and indent(lines[end]) > indent(lines[start]):
             end += 1
+        # A block's closing bracket, like a JavaScript function's `}`, belongs to it.
+        if end > start + 1 and end < len(lines) and indent(lines[end]) == indent(lines[start]) \
+                and lines[end].lstrip()[:1] in ("}", ")", "]"):
+            end += 1
         return end
 
     for a in range(len(lines)):
@@ -513,9 +587,12 @@ def check_proof(card: dict, where: str, runner: list[str], report: Report) -> No
     if not isinstance(proof, str):
         return
     status, stdout, stderr = run_code(runner, proof, None, card.get("files"), f"{where} (proof)", report)
+    # JavaScript prints its booleans in lower case.
+    answer = card.get("answer")
+    expected = answer.lower() if runner is JS_RUNNER and isinstance(answer, str) else answer
     if status != 0:
-        report.error(where, f"proof crashed: {stderr.strip().splitlines()[-1] if stderr.strip() else 'exit ' + str(status)}")
-    elif printed(stdout) != card.get("answer"):
+        report.error(where, f"proof crashed: {last_error_line(stderr, status)}")
+    elif printed(stdout) != expected:
         report.error(where, f"proof printed {printed(stdout)!r}, but the card's answer is {card.get('answer')!r}")
 
 
@@ -528,7 +605,7 @@ def check_code(card: dict, where: str, runner: list[str], report: Report, show: 
     shown = printed(stdout)
     if show:
         print(f"--- {where}\n{shown}" + (f"\n[crashed: {error_name(stderr)}]" if status != 0 else ""))
-        if status > 0:
+        if status > 0 and runner is not JS_RUNNER:
             print("[traceback]\n" + card_traceback(runner, card, code))
 
     if status == -1:
@@ -541,12 +618,12 @@ def check_code(card: dict, where: str, runner: list[str], report: Report, show: 
             report.error(where, f"code was meant to crash with {expected_error}, but it ran fine and printed {shown!r}")
         elif error_name(stderr) != expected_error:
             report.error(where, f"code crashed with {error_name(stderr) or 'unknown error'}, not {expected_error}")
-        elif isinstance(card.get("traceback"), str):
+        elif isinstance(card.get("traceback"), str) and runner is not JS_RUNNER:
             real = card_traceback(runner, card, code)
             if real != card["traceback"].rstrip("\n"):
                 report.error(where, f"the traceback differs from what Python prints, which is:\n{real}")
     elif status != 0:
-        report.error(where, f"code crashed: {stderr.strip().splitlines()[-1] if stderr.strip() else 'exit ' + str(status)}")
+        report.error(where, f"code crashed: {last_error_line(stderr, status)}")
         return
 
     if re.search(r"object at 0x[0-9a-fA-F]+|at 0x[0-9a-fA-F]{6,}>", shown):
@@ -561,12 +638,12 @@ def check_code(card: dict, where: str, runner: list[str], report: Report, show: 
                 report.error(where, f"{first} and {second} can swap and it still prints the same: two right answers")
     if ctype == "predict" and not expected_error:
         if shown != card.get("answer"):
-            report.error(where, f"Python printed {shown!r}, but the card's answer is {card.get('answer')!r}")
+            report.error(where, f"{language(runner)} printed {shown!r}, but the card's answer is {card.get('answer')!r}")
     if "output" in card:
         if shown != card["output"]:
-            report.error(where, f"Python printed {shown!r}, but the card says {card['output']!r}")
+            report.error(where, f"{language(runner)} printed {shown!r}, but the card says {card['output']!r}")
     elif ctype == "syntax" and not expected_error and shown:
-        report.error(where, f"Python printed {shown!r}; add it as the card's 'output'")
+        report.error(where, f"{language(runner)} printed {shown!r}; add it as the card's 'output'")
 
     fix = card.get("fix")
     if ctype == "bug" and isinstance(fix, str):
@@ -574,8 +651,7 @@ def check_code(card: dict, where: str, runner: list[str], report: Report, show: 
         if show:
             print(f"--- {where} (fixed)\n{printed(fix_stdout)}")
         if fix_status != 0:
-            last = fix_stderr.strip().splitlines()[-1] if fix_stderr.strip() else "exit " + str(fix_status)
-            report.error(where, f"the fixed code doesn't work either: {last}")
+            report.error(where, f"the fixed code doesn't work either: {last_error_line(fix_stderr, fix_status)}")
         elif not expected_error and printed(fix_stdout) == shown:
             report.error(where, f"the fixed code prints the same as the broken code ({shown!r}), so there's no visible bug")
 
@@ -637,6 +713,16 @@ def check_manifest_look(pack: dict, where_pack: str, report: Report) -> None:
             for key in labels:
                 if key not in LABEL_KEYS:
                     report.error(where_pack, f"'labels': unknown card type {key!r}")
+
+
+def check_runner_fields(card: dict, where: str, runner_name: str | None, report: Report) -> None:
+    """Fields a pack's language can't use."""
+    if runner_name == "javascript":
+        for field in sorted(NOT_FOR_JS & card.keys()):
+            why = "Node has no input()" if field == "stdin" else "tracebacks are Python's"
+            report.error(where, f"'{field}' isn't for JavaScript cards: {why}")
+        if "main.js" in (card.get("files") or {}):
+            report.error(where, "a card's code is main.js, so a file can't take that name")
 
 
 def check_pack(pack_dir: Path, seen_ids: dict[str, str], report: Report, show: bool) -> int:
@@ -757,6 +843,7 @@ def check_pack(pack_dir: Path, seen_ids: dict[str, str], report: Report, show: b
             if not is_sql:
                 for field in sorted(SQL_ONLY_FIELDS & card.keys()):
                     report.error(where, f"'{field}' is only for SQL packs")
+            check_runner_fields(card, where, runner_name, report)
             if is_sql and card.get("type") in CARD_TYPES:
                 if dataset is not None:
                     sqlcheck.check_card(card, where, dataset, report, show)
@@ -789,6 +876,11 @@ def main() -> int:
     total = 0
     for pack_dir in pack_dirs:
         total += check_pack(pack_dir, seen_ids, report, show)
+
+    if any('"runner": "javascript"' in (p / "pack.json").read_text(encoding="utf-8") for p in pack_dirs):
+        status = node_status()
+        if status:
+            (report.error if status[0] == "error" else report.warn)("JavaScript", status[1])
 
     if any((p / "pack.json").read_text(encoding="utf-8").find('"runner": "sql"') != -1 for p in pack_dirs):
         status = sqlcheck.duckdb_status()

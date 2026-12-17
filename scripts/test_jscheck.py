@@ -1,0 +1,164 @@
+"""Tests for the JavaScript side of the card checker (scripts/verify_cards.py).
+
+Run: python3 -m unittest discover -s scripts -p 'test_*.py'
+
+Each test hands the checker a small JavaScript card, runs it with real Node,
+and looks for the error it should (or shouldn't) raise.
+"""
+
+from __future__ import annotations
+
+import unittest
+
+import verify_cards as vc
+
+JS = vc.RUNNERS["javascript"]
+
+
+class Report:
+    def __init__(self) -> None:
+        self.errors: list[str] = []
+        self.warnings: list[str] = []
+
+    def error(self, where: str, msg: str) -> None:
+        self.errors.append(msg)
+
+    def warn(self, where: str, msg: str) -> None:
+        self.warnings.append(msg)
+
+
+def check(**card) -> list[str]:
+    card = {"id": "t", "topic": "basics", "level": 1, "hook": "h", **card}
+    report = Report()
+    vc.check_code(card, "t", JS, report, show=False)
+    vc.check_proof(card, "t", JS, report)
+    vc.check_runner_fields(card, "t", "javascript", report)
+    return report.errors
+
+
+def syntax(code: str, output: str, **extra) -> list[str]:
+    return check(type="syntax", code=code, output=output, body="b", **extra)
+
+
+def predict(code: str, answer: str, **extra) -> list[str]:
+    options = [answer, "something else"]
+    return check(type="predict", code=code, options=options, answer=answer, explanation="e", **extra)
+
+
+def has(errors: list[str], words: str) -> bool:
+    return any(words in e for e in errors)
+
+
+@unittest.skipIf(vc.node_path() is None, "Node isn't installed")
+class Output(unittest.TestCase):
+    def test_a_good_card_passes(self):
+        self.assertEqual(syntax("const chaiCount = 2;\nconsole.log(chaiCount);", "2"), [])
+
+    def test_wrong_output(self):
+        self.assertTrue(has(syntax("console.log(7 / 2);", "3"), "Node printed '3.5'"))
+
+    def test_output_is_exactly_what_node_prints(self):
+        self.assertEqual(syntax("console.log([1, 2, 3]);", "[ 1, 2, 3 ]"), [])
+        self.assertEqual(syntax("console.log({ name: 'Riya' });", "{ name: 'Riya' }"), [])
+        self.assertEqual(syntax("console.log(['chai', 'samosa']);", "[ 'chai', 'samosa' ]"), [])
+        self.assertTrue(has(syntax("console.log([1, 2, 3]);", "[1, 2, 3]"), "printed"))
+
+    def test_a_class_instance_prints_with_its_name(self):
+        code = "class Chai {\n  constructor() { this.price = 15; }\n}\nconsole.log(new Chai());"
+        self.assertEqual(syntax(code, "Chai { price: 15 }"), [])
+
+    def test_runs_as_a_plain_file(self):
+        # A beginner's own main.js isn't in strict mode, so this quietly does nothing.
+        self.assertEqual(predict("const name = 'riya';\nname[0] = 'R';\nconsole.log(name);", "riya"), [])
+
+    def test_top_level_await(self):
+        code = "const wait = (ms) => new Promise((r) => setTimeout(r, ms));\nawait wait(5);\nconsole.log('ready');"
+        self.assertEqual(syntax(code, "ready"), [])
+
+    def test_timers_run_later(self):
+        self.assertEqual(predict("setTimeout(() => console.log('B'), 0);\nconsole.log('A');", "A\nB"), [])
+
+    def test_each_card_starts_in_an_empty_folder(self):
+        code = "const fs = require('fs');\nconsole.log(fs.readdirSync('.'));"
+        self.assertEqual(syntax(code, "[ 'main.js' ]"), [])
+        self.assertEqual(syntax(code, "[ 'main.js', 'menu.txt' ]", files={"menu.txt": "chai\n"}), [])
+
+
+@unittest.skipIf(vc.node_path() is None, "Node isn't installed")
+class Errors(unittest.TestCase):
+    def test_error_names(self):
+        self.assertEqual(predict("console.log(chaiCount);", "Error", error="ReferenceError"), [])
+        self.assertEqual(predict("const total = 5;\ntotal = 6;", "Error", error="TypeError"), [])
+        self.assertEqual(predict("console.log('hi';", "Error", error="SyntaxError"), [])
+
+    def test_the_wrong_error_name(self):
+        errors = predict("console.log(chaiCount);", "Error", error="TypeError")
+        self.assertTrue(has(errors, "crashed with ReferenceError, not TypeError"))
+
+    def test_a_crash_inside_a_promise(self):
+        code = "async function brew() {\n  throw new RangeError('hot');\n}\nbrew();"
+        self.assertEqual(predict(code, "Error", error="RangeError"), [])
+
+    def test_meant_to_crash_but_runs(self):
+        self.assertTrue(has(predict("console.log(1);", "Error", error="TypeError"), "ran fine"))
+
+    def test_an_unexpected_crash(self):
+        self.assertTrue(has(syntax("console.log(chai);", ""), "code crashed: ReferenceError"))
+
+    def test_output_before_a_crash_counts(self):
+        code = "console.log('one');\nconsole.log(two);"
+        self.assertEqual(check(type="syntax", code=code, output="one", error="ReferenceError", body="b"), [])
+
+
+@unittest.skipIf(vc.node_path() is None, "Node isn't installed")
+class Steadiness(unittest.TestCase):
+    def test_a_random_value_is_refused(self):
+        self.assertTrue(has(syntax("console.log(Math.random() < 0.5);", "true"), "different things on different runs"))
+
+    def test_an_always_true_check_is_fine(self):
+        self.assertEqual(syntax("const roll = Math.random();\nconsole.log(roll < 1);", "true"), [])
+
+    def test_seed_gives_one_fixed_run(self):
+        code = "const roll = Math.floor(Math.random() * 6) + 1;\nconsole.log(roll);"
+        status, out, _ = vc.run_once(JS, code, None, None, seed=7)
+        self.assertEqual(status, 0)
+        self.assertEqual(syntax(code, vc.printed(out), seed=7), [])
+
+
+@unittest.skipIf(vc.node_path() is None, "Node isn't installed")
+class OtherCards(unittest.TestCase):
+    def test_proof_prints_lowercase_booleans(self):
+        card = dict(type="truefalse", answer="True", explanation="e")
+        self.assertEqual(check(**card, proof="console.log('5' == 5);"), [])
+        self.assertTrue(has(check(**card, proof="console.log('5' === 5);"), "proof printed 'false'"))
+
+    def test_bug_card(self):
+        card = dict(type="bug", explanation="e", error="TypeError")
+        code = "const name = 'Riya';\nconsole.log(name.length());"
+        fix = "const name = 'Riya';\nconsole.log(name.length);"
+        self.assertEqual(check(**card, code=code, fix=fix), [])
+        self.assertTrue(has(check(**card, code=code, fix=code.replace("Riya", "Meera")), "fixed code doesn't work"))
+
+    def test_order_card_with_two_swappable_functions(self):
+        code = (
+            "function tea() {\n  return 'tea';\n}\n"
+            "function chai() {\n  return 'chai';\n}\n"
+            "console.log(tea(), chai());"
+        )
+        errors = check(type="order", hook="h", code=code, output="tea chai", explanation="e")
+        self.assertTrue(has(errors, "the block at line 1 and the block at line 4"))
+
+    def test_python_only_fields_are_refused(self):
+        errors = syntax("console.log(1);", "1", stdin="5")
+        self.assertTrue(has(errors, "'stdin' isn't for JavaScript cards"))
+
+
+class Blocks(unittest.TestCase):
+    def test_a_closing_brace_belongs_to_its_block(self):
+        lines = ["if (a) {", "  b();", "}", "if (c) {", "  d();", "}"]
+        swaps = [order for _, _, order in vc.order_swaps(lines)]
+        self.assertIn(lines[3:] + lines[:3], swaps)
+
+
+if __name__ == "__main__":
+    unittest.main()
