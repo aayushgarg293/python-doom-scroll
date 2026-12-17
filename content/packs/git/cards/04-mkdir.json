@@ -1,1 +1,146 @@
-[]
+[
+  {
+    "id": "git-mkdir-001",
+    "type": "syntax",
+    "topic": "mkdir",
+    "level": 1,
+    "hook": "Make a brand-new folder with one short word.",
+    "code": "mkdir chai-shop\nls",
+    "output": "chai-shop",
+    "body": "`mkdir` stands for **make directory**: it makes a new, empty folder with the name you give it. Like cd, it says nothing when it works, so `ls` is there to show the new folder. It's the same folder you'd see in Finder or File Explorer.",
+    "note": "make + directory",
+    "doodle": "sparkle"
+  },
+  {
+    "id": "git-mkdir-002",
+    "type": "predict",
+    "topic": "mkdir",
+    "level": 1,
+    "hook": "Make a folder that's already there. What happens?",
+    "setup": "mkdir chai-shop",
+    "scene": "There's already a folder called chai-shop here.",
+    "code": "mkdir chai-shop",
+    "options": [
+      "mkdir: cannot create directory ‘chai-shop’: File exists",
+      "chai-shop",
+      "chai-shop  chai-shop",
+      "mkdir: chai-shop replaced with an empty folder"
+    ],
+    "answer": "mkdir: cannot create directory ‘chai-shop’: File exists",
+    "explanation": "Two things in one folder can't share a name, so mkdir refuses. Your old folder and everything in it stay safe and untouched.",
+    "quirk": "A Mac says it shorter: mkdir: chai-shop: File exists.",
+    "doodle": "tick"
+  },
+  {
+    "id": "git-mkdir-003",
+    "type": "syntax",
+    "topic": "mkdir",
+    "level": 1,
+    "hook": "One mkdir, as many folders as you name.",
+    "code": "mkdir menu bills\nls",
+    "output": "bills  menu",
+    "body": "Give `mkdir` several names, with spaces between them, and it makes one folder for each. `ls` lists them A to Z, so `bills` comes before `menu`, whatever order you typed them in.",
+    "doodle": "star"
+  },
+  {
+    "id": "git-mkdir-004",
+    "type": "bug",
+    "topic": "mkdir",
+    "level": 1,
+    "hook": "A folder inside a folder, and mkdir says no.",
+    "code": "mkdir shop/menu\nls",
+    "fix": "mkdir -p shop/menu\nls",
+    "output": "mkdir: cannot create directory ‘shop/menu’: No such file or directory",
+    "explanation": "shop/menu means a menu folder inside shop, but shop doesn't exist yet. The -p option makes the missing folders in between too.",
+    "body": "Read the error closely: it isn't `menu` that's missing, it's the `shop` folder it should go in. With `-p`, mkdir makes `shop` first, then `menu` inside it. And if they already exist, `-p` doesn't complain."
+  },
+  {
+    "id": "git-mkdir-005",
+    "type": "predict",
+    "topic": "mkdir",
+    "level": 1,
+    "hook": "mkdir -p builds two folders. What's inside shop?",
+    "code": "mkdir -p shop/menu\ncd shop\nls",
+    "options": [
+      "menu",
+      "shop",
+      "shop/menu",
+      "shop  menu"
+    ],
+    "answer": "menu",
+    "explanation": "-p made shop, then menu inside it. After cd shop you're inside, and ls lists what's there: just the menu folder.",
+    "note": "-p for parents",
+    "doodle": "squiggle"
+  },
+  {
+    "id": "git-mkdir-006",
+    "type": "predict",
+    "topic": "mkdir",
+    "level": 1,
+    "hook": "Riya wants one folder called chai shop. What does ls show?",
+    "code": "mkdir chai shop\nls",
+    "options": [
+      "chai  shop",
+      "'chai shop'",
+      "chai-shop",
+      "mkdir: too many names"
+    ],
+    "answer": "chai  shop",
+    "explanation": "A space separates names, so mkdir got two names and made two folders: chai and shop. That's why folder names here use a dash instead of a space.",
+    "body": "Spaces in names cause this kind of surprise all the time in the terminal. A dash (`chai-shop`) or an underscore (`chai_shop`) keeps a name in one piece. A folder truly called `chai shop` is possible, and `ls` shows it in quotes, but it needs quotes every time you type it too.",
+    "doodle": "bug"
+  },
+  {
+    "id": "git-mkdir-007",
+    "type": "truefalse",
+    "topic": "mkdir",
+    "level": 1,
+    "hook": "mkdir makes a folder and moves you into it.",
+    "answer": "False",
+    "proof": "mkdir chai-shop\n[ \"$PWD\" = \"$HOME\" ] && echo False || echo True",
+    "explanation": "mkdir only makes the folder. You stay right where you were, so going in is a separate step: cd chai-shop.",
+    "doodle": "question"
+  },
+  {
+    "id": "git-mkdir-008",
+    "type": "order",
+    "topic": "mkdir",
+    "level": 1,
+    "hook": "Make the shop's folder, step in, check you're there.",
+    "code": "mkdir chai-shop\ncd chai-shop\npwd",
+    "output": "/home/riya/chai-shop",
+    "explanation": "You can't cd into a folder before it's made, and pwd only shows chai-shop once you've stepped in. So: make it, go in, check."
+  },
+  {
+    "id": "git-mkdir-009",
+    "type": "predict",
+    "topic": "mkdir",
+    "level": 2,
+    "mood": "arcade",
+    "hook": "Boss round: three folders deep. What does the last ls show?",
+    "code": "mkdir -p shop/menu\ncd shop\nmkdir bills menu/tea\ncd menu\nls",
+    "options": [
+      "tea",
+      "bills  tea",
+      "bills  menu",
+      "menu  tea"
+    ],
+    "answer": "tea",
+    "explanation": "-p made shop and menu. Inside shop, bills went beside menu, and menu/tea went inside menu. So inside menu there's only tea.",
+    "doodle": "game"
+  },
+  {
+    "id": "git-mkdir-010",
+    "type": "syntax",
+    "topic": "mkdir",
+    "level": 1,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: build a practice folder of your own.",
+    "code": "mkdir practice\ncd practice\npwd\nmkdir notes code\nls",
+    "output": "/home/riya/practice\ncode  notes",
+    "body": "Open a terminal (Terminal on a Mac, Git Bash on Windows) and type these. Your `pwd` shows your own home folder. Then open the same folder in Finder or File Explorer: there they are. Try `mkdir -p` with a folder two levels deep next.",
+    "doodle": "rocket"
+  }
+]
