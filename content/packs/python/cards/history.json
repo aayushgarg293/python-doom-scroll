@@ -399,5 +399,78 @@
     "doodle": "book",
     "hook": "Virtual environments joined Python itself in 2012.",
     "body": "A tool called virtualenv had given each project its own box of add-ons since 2007. Python 3.3 built the idea in as `venv`, so `python -m venv .venv` works with nothing extra to install."
+  },
+  {
+    "id": "py-history-046",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "speech",
+    "hook": "Python 3.10 started suggesting fixes for your typos.",
+    "body": "Since Python 3.10 (2021), a misspelt name gets a hint: `NameError: name 'pirnt' is not defined. Did you mean: 'print'?`. The same release pointed at brackets left open. Pablo Galindo Salgado, one of Python's core developers, led much of this work."
+  },
+  {
+    "id": "py-history-047",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "arrow",
+    "hook": "Python 3.11 learned to point at the exact broken piece.",
+    "body": "Before 2022, a traceback named only the line. Python 3.11 added little `^^^^` marks under the exact part that failed, handy when one line does three things. This app leaves those marks out to keep cards tidy, but your own terminal shows them."
+  },
+  {
+    "id": "py-history-048",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "bug",
+    "hook": "Python has a built-in pause button for hunting bugs.",
+    "body": "Python ships with a debugger called `pdb`: it pauses your program so you can look at every variable, then step one line at a time. Since Python 3.7 (2018), one word starts it: put `breakpoint()` on a line and run the program."
+  },
+  {
+    "id": "py-history-049",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "book",
+    "hook": "Python's style guide was written in 2001, and still rules.",
+    "body": "PEP 8, by Guido van Rossum and Barry Warsaw, sets how Python code should look: snake_case names, 4-space indents, spaces around `=`. Its main reason fits in one line: code is read much more often than it is written."
+  },
+  {
+    "id": "py-history-050",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "speech",
+    "hook": "Python's style guide tells you when to break it.",
+    "body": "One section of PEP 8 is called *A Foolish Consistency is the Hobgoblin of Little Minds*, after a line by the writer Ralph Waldo Emerson. If following a rule would make your code harder to read, the guide says, don't follow it.",
+    "mood": "zine"
+  },
+  {
+    "id": "py-history-051",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "tick",
+    "hook": "The `with` statement only arrived in 2006.",
+    "body": "Before Python 2.5, closing a file safely took a `try`/`finally` block every time. PEP 343 added `with`, which tidies up for you, even when an error happens halfway through. Today `with open(...)` is how almost everyone opens files."
+  },
+  {
+    "id": "py-history-052",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "arrow",
+    "hook": "A style checker had to change its name at Guido's request.",
+    "body": "A popular tool that checked code against PEP 8 was simply called `pep8`. People mixed up the tool with the guide itself, so in 2016 Guido asked for a new name. It became `pycodestyle`, and its rule codes, like E225, live on inside ruff."
+  },
+  {
+    "id": "py-history-053",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "snake",
+    "hook": "Python 3 refuses to mix tabs and spaces.",
+    "body": "Python 2 quietly counted a tab as up to 8 spaces, so code could look lined up and still mean something else. Python 3 stops with a `TabError` when the two are mixed in a confusing way. PEP 8's advice: use 4 spaces, always."
   }
 ]

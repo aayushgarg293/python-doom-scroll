@@ -12,9 +12,10 @@ import { AnswerOptions } from './AnswerOptions';
 import { BugCode } from './BugCode';
 import { OrderLines } from './OrderLines';
 import { usePackLook } from './PackContext';
+import { PickCode } from './PickCode';
 import { TablesBlock } from './ResultTable';
 import { CardHeader } from './CardHeader';
-import { CodeBlock, FileLabel, FilesBlock, hasModule, OutputBlock } from './CodeBlock';
+import { CodeBlock, FileLabel, FilesBlock, hasModule, OutputBlock, TracebackBlock } from './CodeBlock';
 import { Doodle } from './Doodle';
 import { RichText } from './RichText';
 import { Texture } from './Texture';
@@ -32,6 +33,7 @@ const DEFAULT_DOODLE: Record<CardType, string> = {
   truefalse: 'speech',
   bug: 'bug',
   order: 'arrow',
+  pick: 'tick',
   cover: 'sparkle',
 };
 
@@ -87,10 +89,19 @@ function revealSpace(card: Card, answered: boolean, expanded: boolean, width: nu
     const verdict = 18 + 40 + 8 + lines(card.explanation) * lineHeight + (card.body ? 36 : 0);
     return verdict + 80 + 44 + lineCount * (compact ? 20 : 24) + (outputLines - 1) * (compact ? 19 : 22) - 30;
   }
+  if (card.type === 'pick') {
+    if (answered) return 0;
+    // The verdict and what both snippets print replace the "tap one" hint.
+    const verdict = 18 + 40 + 8 + lines(card.explanation) * lineHeight + (card.body ? 36 : 0);
+    return Math.max(0, verdict + (card.output !== undefined ? 8 + 23 * card.output.split('\n').length : 0) - 34);
+  }
   const answerable = card.type === 'predict' || card.type === 'quiz' || card.type === 'truefalse';
   if (answerable) {
     if (answered) return 0;
     const verdict = 18 + 40 + 8 + lines(card.explanation) * lineHeight + (card.error ? 30 : 0) + (card.body ? 36 : 0);
+    // A predict card shows Python's own error message once answered (earlier it would give the answer away).
+    const traceback = card.type === 'predict' && card.traceback ? tracebackHeight(card.traceback, width, compact) : 0;
+    if (traceback) return verdict - 30 + traceback;
     // A true/false card drops its buttons and hint when answered, which frees some room.
     return Math.max(0, card.type === 'truefalse' ? verdict - 112 : verdict);
   }
@@ -99,6 +110,13 @@ function revealSpace(card: Card, answered: boolean, expanded: boolean, width: nu
     return Math.max(0, body - 74);
   }
   return 0;
+}
+
+/** Roughly how tall a card's traceback block is, its long lines wrapped. */
+function tracebackHeight(traceback: string, width: number, compact: boolean): number {
+  const perLine = Math.max(20, Math.floor((width - 48 - 29) / (compact ? 7.2 : 7.8)));
+  const rows = traceback.split('\n').reduce((n, line) => n + Math.max(1, Math.ceil(line.length / perLine)), 0);
+  return (compact ? 10 : 14) + 20 + 17 + rows * (compact ? 17 : 19);
 }
 
 /** Hook size by length, so short hooks shout and long ones still fit. */
@@ -265,6 +283,11 @@ function CardViewInner(props: CardViewProps) {
                 {tablesBlock}
                 <OrderLines card={card} skin={skin} language={language} chosen={chosen} onAnswer={answer} compact={compact} note={note} />
               </View>
+            ) : card.type === 'pick' ? (
+              <View style={[styles.block, compact && styles.blockCompact]}>
+                {card.files ? <FilesBlock files={card.files} skin={skin} language={language} compact={compact} /> : null}
+                <PickCode card={card} skin={skin} language={language} chosen={chosen} onAnswer={answer} compact={compact} note={note} />
+              </View>
             ) : card.type === 'bug' ? (
               <View style={[styles.block, compact && styles.blockCompact]}>
                 {card.files ? <FilesBlock files={card.files} skin={skin} language={language} compact={compact} /> : null}
@@ -278,7 +301,13 @@ function CardViewInner(props: CardViewProps) {
                 {hasModule(card.files) ? <FileLabel name="main.py" skin={skin} extra="the one you run" /> : null}
                 <CodeBlock code={card.code} skin={skin} language={language} stdin={card.stdin} added={card.added} compact={compact} />
                 {note}
-                {card.type === 'syntax' ? (
+                {card.type === 'syntax' && card.traceback ? (
+                  <>
+                    {/* Whatever printed before the crash, then Python's message, as in a terminal. */}
+                    {card.output ? <OutputBlock output={card.output} skin={skin} compact={compact} /> : null}
+                    <TracebackBlock traceback={card.traceback} skin={skin} compact={compact} />
+                  </>
+                ) : card.type === 'syntax' ? (
                   <OutputBlock
                     output={card.output}
                     error={card.error}
@@ -286,6 +315,9 @@ function CardViewInner(props: CardViewProps) {
                     compact={compact}
                     label={card.seed !== undefined ? 'ONE POSSIBLE RUN' : undefined}
                   />
+                ) : null}
+                {card.traceback && (card.type === 'quiz' || card.type === 'truefalse') ? (
+                  <TracebackBlock traceback={card.traceback} skin={skin} compact={compact} />
                 ) : null}
               </View>
             ) : null}
@@ -307,14 +339,15 @@ function CardViewInner(props: CardViewProps) {
               </View>
             ) : null}
 
-            {answered && (card.type === 'predict' || card.type === 'quiz' || card.type === 'truefalse' || card.type === 'bug' || card.type === 'order') ? (
+            {answered && (card.type === 'predict' || card.type === 'quiz' || card.type === 'truefalse' || card.type === 'bug' || card.type === 'order' || card.type === 'pick') ? (
               <Verdict
                 cardId={card.id}
                 skin={skin}
                 correct={correct}
                 answer={card.type === 'bug' ? `line ${bugLine(card)}` : card.type === 'order' ? undefined : card.answer}
                 explanation={card.explanation}
-                error={card.type === 'bug' || card.type === 'order' ? undefined : card.error}
+                error={card.type === 'bug' || card.type === 'order' || card.type === 'pick' ? undefined : card.error}
+                traceback={card.type === 'predict' ? card.traceback : undefined}
                 body={card.body}
                 combo={freshAnswer ? combo : undefined}
                 fresh={freshAnswer}

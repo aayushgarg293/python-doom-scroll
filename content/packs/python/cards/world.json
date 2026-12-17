@@ -341,5 +341,50 @@
     "doodle": "tick",
     "hook": "PyPI made two-step logins compulsory for its most important projects.",
     "body": "In 2022 the Python Package Index began requiring two-factor authentication for the top 1% of projects, so a stolen password alone couldn't publish a poisoned update. From 2024, it was required for everyone who publishes."
+  },
+  {
+    "id": "py-world-039",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "bug",
+    "hook": "A popular crash-catching service began as a small Python add-on.",
+    "body": "Sentry collects the tracebacks from apps crashing on people's phones and servers, so developers can see and fix them. It began in 2008 as a small add-on for Django, a Python web framework, written by David Cramer. Much of it is still Python."
+  },
+  {
+    "id": "py-world-040",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "question",
+    "hook": "Some bugs vanish the moment you look for them.",
+    "body": "Programmers call them heisenbugs, a pun on the physicist Werner Heisenberg. Adding a `print` or running a debugger changes the timing just enough that the bug hides. They usually come from things happening at the same time, which is why they're so slippery."
+  },
+  {
+    "id": "py-world-041",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "star",
+    "hook": "Black, the code formatter, lets you have any style you like.",
+    "body": "As long as it's Black's. The name nods to Henry Ford's joke about the Model T: any colour, so long as it's black. Released in 2018 by Łukasz Langa, it rewrites your spacing one fixed way, so teams stop arguing about it."
+  },
+  {
+    "id": "py-world-042",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "rocket",
+    "hook": "ruff checks Python code, but it isn't written in Python.",
+    "body": "Charlie Marsh released ruff in 2022, written in Rust, a language built for speed. It does the work of many older Python linters, often 10 to 100 times faster, so big projects can check every line in about a second."
+  },
+  {
+    "id": "py-world-043",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "book",
+    "hook": "Google publishes the Python rules its own engineers follow.",
+    "body": "The Google Python Style Guide is free to read online. It builds on PEP 8 and adds house rules, like how to write docstrings and when not to use clever tricks. Many companies have a guide like this, so code reads the same whoever wrote it."
   }
 ]

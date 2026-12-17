@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Animated, Easing, LayoutAnimation, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { fonts, pickFor, type Skin } from '../theme';
+import { TracebackBlock } from './CodeBlock';
 import { Doodle } from './Doodle';
 import { usePackLook } from './PackContext';
 import { RichText } from './RichText';
@@ -14,6 +15,8 @@ interface Props {
   answer?: string;
   explanation?: string;
   error?: string;
+  /** What Python prints as it crashes; shown in place of the one-line error. */
+  traceback?: string;
   body?: string;
   /** Right answers in a row, shown from 2 up. */
   combo?: number;
@@ -24,7 +27,7 @@ interface Props {
 }
 
 /** The stamp, the one-line why, and "tell me more" after an answer. */
-export function Verdict({ cardId, skin, correct, answer, explanation, error, body, combo, fresh, compact, onOpen }: Props) {
+export function Verdict({ cardId, skin, correct, answer, explanation, error, traceback, body, combo, fresh, compact, onOpen }: Props) {
   const { words: packWords } = usePackLook();
   const [open, setOpen] = useState(false);
   const [stamp] = useState(() => new Animated.Value(fresh ? 0 : 1));
@@ -67,7 +70,11 @@ export function Verdict({ cardId, skin, correct, answer, explanation, error, bod
           </Text>
         ) : null}
       </View>
-      {error ? <Text style={[styles.error, { color: skin.ink, fontFamily: skin.textFont }]}>{packWords.errorSentence(error)}</Text> : null}
+      {traceback ? (
+        <TracebackBlock traceback={traceback} skin={skin} compact={compact} />
+      ) : error ? (
+        <Text style={[styles.error, { color: skin.ink, fontFamily: skin.textFont }]}>{packWords.errorSentence(error)}</Text>
+      ) : null}
       {explanation ? (
         <Text style={[styles.explanation, { color: skin.ink, fontFamily: skin.textFont }, compact && styles.explanationCompact]}>
           {explanation}
