@@ -1,1 +1,497 @@
-[]
+[
+  {
+    "id": "js-loops-001",
+    "type": "syntax",
+    "topic": "loops",
+    "level": 1,
+    "doodle": "chai",
+    "hook": "Write a line once, run it three times. Meet the loop.",
+    "code": "for (let i = 0; i < 3; i++) {\n  console.log('Chai number', i);\n}",
+    "output": "Chai number 0\nChai number 1\nChai number 2",
+    "body": "A **loop** is code that repeats. The round brackets hold three parts, split by semicolons: **start** (`let i = 0`), **keep going while** (`i < 3`) and **step** (`i++`, which adds 1, as in Numbers). Each trip through the block is called a **round**. `i` is the name programmers everywhere use for a loop's counter."
+  },
+  {
+    "id": "js-loops-002",
+    "type": "quiz",
+    "topic": "loops",
+    "level": 1,
+    "doodle": "question",
+    "hook": "Three parts inside a for loop's brackets. Which runs only once?",
+    "options": [
+      "let i = 0",
+      "i < 3",
+      "i++",
+      "All three, every round"
+    ],
+    "answer": "let i = 0",
+    "explanation": "The start runs once, before anything else. Then i < 3 is checked before every round, and i++ runs after every round.",
+    "body": "One full trip: check `i < 3`, run the block, do `i++`, check again. The moment the check gives false, the loop is over and JavaScript moves on to the line after its closing `}`."
+  },
+  {
+    "id": "js-loops-003",
+    "type": "predict",
+    "topic": "loops",
+    "level": 1,
+    "note": "< or <= ?",
+    "hook": "Swap one < for <=. How many laps get counted?",
+    "code": "let laps = 0;\nfor (let i = 0; i <= 3; i++) {\n  laps++;\n}\nconsole.log(laps);",
+    "options": [
+      "3",
+      "4",
+      "2",
+      "0"
+    ],
+    "answer": "4",
+    "explanation": "i takes the values 0, 1, 2 and 3, since 3 <= 3 is still true. Four values, four rounds. With i < 3 it would be three.",
+    "body": "Starting at 0, `i < 3` runs 3 times and `i <= 3` runs 4. Being one round out is so common it has a name: an **off-by-one** bug. When a count looks one too big or too small, check the `<` first."
+  },
+  {
+    "id": "js-loops-004",
+    "type": "bug",
+    "topic": "loops",
+    "level": 1,
+    "doodle": "train",
+    "hook": "A five-day trip to Goa. Day 5 never gets planned.",
+    "code": "for (let i = 1; i < 5; i++) {\n  console.log('Day', i);\n}",
+    "fix": "for (let i = 1; i <= 5; i++) {\n  console.log('Day', i);\n}",
+    "output": "Day 1\nDay 2\nDay 3\nDay 4",
+    "explanation": "When i reaches 5, 5 < 5 is false, so the loop ends before Day 5. i <= 5 lets 5 in too."
+  },
+  {
+    "id": "js-loops-005",
+    "type": "syntax",
+    "topic": "loops",
+    "level": 1,
+    "doodle": "rocket",
+    "hook": "Loops can count backwards too. Just flip all three parts.",
+    "code": "for (let i = 3; i > 0; i--) {\n  console.log(i);\n}\nconsole.log('Go!');",
+    "output": "3\n2\n1\nGo!",
+    "body": "Start high (`i = 3`), keep going while `i > 0`, and step with `i--`, which takes 1 away. The step can be any change you like: `i += 2` counts in twos. When i hits 0, `0 > 0` is false, so 0 never prints."
+  },
+  {
+    "id": "js-loops-006",
+    "type": "predict",
+    "topic": "loops",
+    "level": 1,
+    "hook": "Jumping by 3, starting from 1. Does it land on 10?",
+    "code": "for (let i = 1; i <= 10; i += 3) {\n  console.log(i);\n}",
+    "options": [
+      "1\n4\n7",
+      "1\n4\n7\n10",
+      "3\n6\n9",
+      "1\n4\n7\n10\n13"
+    ],
+    "answer": "1\n4\n7\n10",
+    "explanation": "i goes 1, 4, 7, 10. 10 <= 10 is true, so 10 prints. The next jump makes 13, which fails the check, so the loop ends."
+  },
+  {
+    "id": "js-loops-007",
+    "type": "syntax",
+    "topic": "loops",
+    "level": 1,
+    "doodle": "cricket",
+    "hook": "Visit every item in an array. No counting needed.",
+    "code": "const team = ['Dev', 'Om', 'Ira'];\nfor (const name of team) {\n  console.log(`Go, ${name}!`);\n}",
+    "output": "Go, Dev!\nGo, Om!\nGo, Ira!",
+    "body": "`for...of` hands you each item of an array, first to last. Each round, `name` holds the next one. No `i`, no `team[i]`, no off-by-one worries. When you just want every item, this is the loop to reach for. (Why `const` is fine here comes at the end of this topic.)"
+  },
+  {
+    "id": "js-loops-008",
+    "type": "predict",
+    "topic": "loops",
+    "level": 1,
+    "note": "run or runs?",
+    "hook": "Printing each ball of the over. Look very closely.",
+    "code": "const runs = [4, 6, 1];\nfor (const run of runs) {\n  console.log(runs);\n}",
+    "options": [
+      "4\n6\n1",
+      "[ 4, 6, 1 ]\n[ 4, 6, 1 ]\n[ 4, 6, 1 ]",
+      "[ 4, 6, 1 ]",
+      "Error"
+    ],
+    "answer": "[ 4, 6, 1 ]\n[ 4, 6, 1 ]\n[ 4, 6, 1 ]",
+    "explanation": "The loop runs once per item, but the line prints runs, the whole array, every time. console.log(run) would print each ball."
+  },
+  {
+    "id": "js-loops-009",
+    "type": "quiz",
+    "topic": "loops",
+    "level": 1,
+    "hook": "Three of these loop lines are broken. Which one works?",
+    "options": [
+      "for (const dish of menu) {",
+      "for (const dish : menu) {",
+      "for dish of menu {",
+      "for each (dish in menu) {"
+    ],
+    "answer": "for (const dish of menu) {",
+    "explanation": "It needs the round brackets, a new name made with const, the word of, then { to open the block. The others borrow grammar from other languages."
+  },
+  {
+    "id": "js-loops-010",
+    "type": "truefalse",
+    "topic": "loops",
+    "level": 1,
+    "hook": "for...of works on a string too, one letter per round.",
+    "answer": "True",
+    "explanation": "A string is a row of characters (letters, digits, spaces, symbols), so for...of visits them in order. 'chai' gives four rounds: c, h, a, i.",
+    "proof": "let rounds = 0;\nfor (const letter of 'chai') {\n  rounds++;\n}\nconsole.log(rounds === 4);"
+  },
+  {
+    "id": "js-loops-011",
+    "type": "syntax",
+    "topic": "loops",
+    "level": 1,
+    "doodle": "samosa",
+    "hook": "How a shopkeeper adds up your bill, the loop way.",
+    "code": "const bills = [120, 80, 50];\nlet total = 0;\nfor (const bill of bills) {\n  total += bill;\n}\nconsole.log(total);",
+    "output": "250",
+    "body": "This is a **running total**. Make `total` with `let`, set to 0, *before* the loop. Each round, `total += bill` adds the next one: 120, then 200, then 250. The `console.log` sits after the closing `}`, so it runs once, at the end."
+  },
+  {
+    "id": "js-loops-012",
+    "type": "predict",
+    "topic": "loops",
+    "level": 2,
+    "note": "where was total made?",
+    "hook": "The total is made inside the loop. What prints at the end?",
+    "code": "const runs = [4, 6, 2];\nfor (const run of runs) {\n  let total = 0;\n  total += run;\n}\nconsole.log(total);",
+    "error": "ReferenceError",
+    "options": [
+      "12",
+      "2",
+      "0",
+      "Error"
+    ],
+    "answer": "Error",
+    "explanation": "total was made inside the loop's braces, so it doesn't exist after the closing }. The last line asks for a name that isn't there.",
+    "body": "Same rule as an `if`'s braces: a `let` made inside `{ }` lives only inside them. And even printed inside, it would restart at 0 every round. So a total is always made **before** the loop, where it survives all the rounds."
+  },
+  {
+    "id": "js-loops-013",
+    "type": "bug",
+    "topic": "loops",
+    "level": 1,
+    "doodle": "cricket",
+    "hook": "4, 6 and 2 make 12. Why does the scoreboard say 2?",
+    "code": "const runs = [4, 6, 2];\nlet total = 0;\nfor (const run of runs) {\n  total = run;\n}\nconsole.log(total);",
+    "fix": "const runs = [4, 6, 2];\nlet total = 0;\nfor (const run of runs) {\n  total += run;\n}\nconsole.log(total);",
+    "output": "2",
+    "explanation": "total = run replaces the total each round, so only the last ball, 2, is left. total += run adds each ball on top of what's there."
+  },
+  {
+    "id": "js-loops-014",
+    "type": "order",
+    "topic": "loops",
+    "level": 1,
+    "doodle": "chai",
+    "hook": "Two snacks on the bill. Put the adding-up in order.",
+    "code": "let total = 0;\nfor (const price of [20, 15]) {\n  total += price;\n  console.log(total);\n}\nconsole.log('Paid', total);",
+    "output": "20\n35\nPaid 35",
+    "explanation": "total must exist before the loop adds to it. Each round adds a price, then prints the total so far. The last line comes after the closing }, so it runs once, at the end."
+  },
+  {
+    "id": "js-loops-015",
+    "type": "predict",
+    "topic": "loops",
+    "level": 2,
+    "hook": "Glue each letter on the front. What word comes out?",
+    "code": "let word = '';\nfor (const letter of 'chai') {\n  word = letter + word;\n}\nconsole.log(word);",
+    "options": [
+      "chai",
+      "iahc",
+      "c",
+      "i"
+    ],
+    "answer": "iahc",
+    "explanation": "Each new letter goes in front of what's built so far: c, then hc, then ahc, then iahc. The word comes out backwards.",
+    "body": "A running total works for text too: start with `''`, empty text, and add a piece each round. Here the order of the `+` decides everything. `word + letter` would rebuild chai; `letter + word` reverses it."
+  },
+  {
+    "id": "js-loops-016",
+    "type": "predict",
+    "topic": "loops",
+    "level": 1,
+    "doodle": "tick",
+    "hook": "Count only the hot days. What number comes out?",
+    "code": "let hotDays = 0;\nfor (const temp of [31, 38, 40]) {\n  if (temp > 35) {\n    hotDays++;\n  }\n}\nconsole.log(hotDays);",
+    "options": [
+      "2",
+      "3",
+      "78",
+      "1"
+    ],
+    "answer": "2",
+    "explanation": "The if checks one temperature each round. Only 38 and 40 are above 35, so hotDays goes up by 1 twice. It counts days, it doesn't add degrees."
+  },
+  {
+    "id": "js-loops-017",
+    "type": "syntax",
+    "topic": "loops",
+    "level": 1,
+    "hook": "Fill a brand-new array, one push per round.",
+    "code": "const prices = [10, 20, 30];\nconst doubled = [];\nfor (const price of prices) {\n  doubled.push(price * 2);\n}\nconsole.log(doubled);",
+    "output": "[ 20, 40, 60 ]",
+    "body": "Start with an empty array, `[]`, before the loop. Each round, `.push()` adds one new item to its end. The original `prices` array doesn't change at all. `doubled` can stay a `const`: pushing fills the same array, it never swaps it for another."
+  },
+  {
+    "id": "js-loops-018",
+    "type": "predict",
+    "topic": "loops",
+    "level": 1,
+    "hook": "Keep only the passing marks. What does the new array hold?",
+    "code": "const passed = [];\nfor (const mark of [35, 72, 90]) {\n  if (mark >= 40) {\n    passed.push(mark);\n  }\n}\nconsole.log(passed);",
+    "options": [
+      "[ 72, 90 ]",
+      "[ 35 ]",
+      "[ 35, 72, 90 ]",
+      "72\n90"
+    ],
+    "answer": "[ 72, 90 ]",
+    "explanation": "The if lets only marks of 40 or more reach the push. 35 is skipped. The array is printed once, after the loop, so it shows in brackets.",
+    "body": "Keeping only the items you want is called **filtering**. The pattern: an empty array before the loop, an `if` inside, and a `.push()` inside the `if`."
+  },
+  {
+    "id": "js-loops-019",
+    "type": "truefalse",
+    "topic": "loops",
+    "level": 1,
+    "hook": "A loop over an empty array never runs its block.",
+    "answer": "True",
+    "explanation": "No items means no rounds. JavaScript skips the block completely and carries on after the closing }.",
+    "proof": "let rounds = 0;\nfor (const item of []) {\n  rounds++;\n}\nconsole.log(rounds === 0);"
+  },
+  {
+    "id": "js-loops-020",
+    "type": "syntax",
+    "topic": "loops",
+    "level": 2,
+    "note": "in, not of",
+    "hook": "Change one word, and the loop hands you positions instead.",
+    "code": "const team = ['Dev', 'Om'];\nfor (const spot in team) {\n  console.log(spot, team[spot]);\n}",
+    "output": "0 Dev\n1 Om",
+    "body": "`for...in` gives each item's **position**, not the item: 0, then 1. One catch: the positions come as text, `'0'` and `'1'`, not numbers. To remember: `in` gives the places *in* the array, `of` gives the items. Most of the time, you want `of`."
+  },
+  {
+    "id": "js-loops-021",
+    "type": "predict",
+    "topic": "loops",
+    "level": 2,
+    "hook": "Add 1 to each position, so counting starts at 1. Does it?",
+    "code": "const team = ['Dev', 'Om'];\nfor (const spot in team) {\n  console.log(spot + 1);\n}",
+    "options": [
+      "1\n2",
+      "01\n11",
+      "0\n1",
+      "Error"
+    ],
+    "answer": "01\n11",
+    "explanation": "for...in hands over positions as text: '0' and '1'. Text + 1 joins instead of adding, just like '5' + 2, so you get 01 and 11."
+  },
+  {
+    "id": "js-loops-022",
+    "type": "bug",
+    "topic": "loops",
+    "level": 2,
+    "hook": "Adding up three prices gives 0012. What went wrong?",
+    "code": "const prices = [20, 15, 40];\nlet total = 0;\nfor (const price in prices) {\n  total += price;\n}\nconsole.log(total);",
+    "fix": "const prices = [20, 15, 40];\nlet total = 0;\nfor (const price of prices) {\n  total += price;\n}\nconsole.log(total);",
+    "output": "0012",
+    "explanation": "in hands over the positions as text, '0', '1', '2', and adding text joins it on: 0012. of hands over the prices themselves, which add up to 75."
+  },
+  {
+    "id": "js-loops-023",
+    "type": "syntax",
+    "topic": "loops",
+    "level": 1,
+    "doodle": "chai",
+    "hook": "Meet while: the loop that keeps going while something's true.",
+    "code": "let cups = 3;\nwhile (cups > 0) {\n  console.log('Cups left:', cups);\n  cups--;\n}",
+    "output": "Cups left: 3\nCups left: 2\nCups left: 1",
+    "body": "`while` works like an `if` that repeats. It checks the condition; if true, it runs the block, then goes back and checks again. False, and the loop is over. `cups--` is the brake: it moves cups towards 0, so one day `cups > 0` turns false."
+  },
+  {
+    "id": "js-loops-024",
+    "type": "quiz",
+    "topic": "loops",
+    "level": 1,
+    "doodle": "question",
+    "hook": "A while loop whose block never changes its condition. Then what?",
+    "options": [
+      "It prints Pour forever",
+      "It prints Pour three times",
+      "JavaScript stops it with an error",
+      "It never starts"
+    ],
+    "answer": "It prints Pour forever",
+    "explanation": "Nothing inside changes cups, so cups > 0 stays true every check. That's an endless loop. Press Ctrl+C in the terminal to stop it.",
+    "body": "An **endless loop** (or infinite loop) never reaches a false check. JavaScript won't spot it for you: it just keeps going. Every `while` needs something inside that moves it towards the end."
+  },
+  {
+    "id": "js-loops-025",
+    "type": "predict",
+    "topic": "loops",
+    "level": 1,
+    "doodle": "star",
+    "hook": "Saving 300 a month for a 1000 bicycle. How long?",
+    "code": "let saved = 0;\nlet months = 0;\nwhile (saved < 1000) {\n  saved += 300;\n  months++;\n}\nconsole.log(months, saved);",
+    "options": [
+      "4 1200",
+      "3 900",
+      "4 1000",
+      "3 1200"
+    ],
+    "answer": "4 1200",
+    "explanation": "saved goes 300, 600, 900. 900 < 1000 is still true, so one more month makes 1200. Only then is the check false.",
+    "body": "You don't know the number of rounds in advance, so `while` fits. Rule of thumb: `for` when you know how many rounds (or have an array), `while` when you keep going *until* something happens."
+  },
+  {
+    "id": "js-loops-026",
+    "type": "truefalse",
+    "topic": "loops",
+    "level": 2,
+    "hook": "A while loop stops the instant its condition turns false, mid-round.",
+    "answer": "False",
+    "explanation": "The condition is checked only before each round. Once a round starts, every line in it runs, even if the condition has turned false halfway.",
+    "proof": "let fuel = 1;\nlet printed = 0;\nwhile (fuel > 0) {\n  fuel--;\n  printed++;\n}\nconsole.log(printed === 0);"
+  },
+  {
+    "id": "js-loops-027",
+    "type": "syntax",
+    "topic": "loops",
+    "level": 1,
+    "doodle": "arrow",
+    "hook": "Ten tries allowed, but it stops at three. Meet break.",
+    "code": "for (let i = 1; i <= 10; i++) {\n  console.log('Try', i);\n  if (i === 3) {\n    break;\n  }\n}",
+    "output": "Try 1\nTry 2\nTry 3",
+    "body": "`break` is the exit door: it leaves the loop **right now**, even though `i <= 10` is still true, and JavaScript carries on after the closing `}`. It works in `while` loops too. That's how a `while (true)` loop, whose check never turns false, ever ends."
+  },
+  {
+    "id": "js-loops-028",
+    "type": "predict",
+    "topic": "loops",
+    "level": 1,
+    "doodle": "tick",
+    "hook": "Find the first failing mark, then stop looking. What prints?",
+    "code": "const marks = [55, 32, 80, 20];\nfor (const mark of marks) {\n  if (mark < 40) {\n    console.log('Fail:', mark);\n    break;\n  }\n}",
+    "options": [
+      "Fail: 32",
+      "Fail: 32\nFail: 20",
+      "Fail: 20",
+      "Fail: 55"
+    ],
+    "answer": "Fail: 32",
+    "explanation": "32 is the first mark under 40, so it prints, then break ends the loop. 80 and 20 are never even looked at."
+  },
+  {
+    "id": "js-loops-029",
+    "type": "syntax",
+    "topic": "loops",
+    "level": 1,
+    "doodle": "samosa",
+    "hook": "Skip one round, keep the loop going. Meet continue.",
+    "code": "const plates = [2, 0, 3];\nfor (const plate of plates) {\n  if (plate === 0) {\n    continue;\n  }\n  console.log('Serve', plate);\n}",
+    "output": "Serve 2\nServe 3",
+    "body": "`continue` skips whatever is left of *this* round and jumps to the next one. The loop itself keeps going. So the empty plate is skipped, and serving carries on. Compare `break`, which ends the whole loop."
+  },
+  {
+    "id": "js-loops-030",
+    "type": "bug",
+    "topic": "loops",
+    "level": 1,
+    "doodle": "cricket",
+    "hook": "Skip the dot ball, show the rest. Why does the 6 vanish?",
+    "code": "for (const run of [4, 0, 6]) {\n  if (run === 0) {\n    break;\n  }\n  console.log('Runs:', run);\n}",
+    "fix": "for (const run of [4, 0, 6]) {\n  if (run === 0) {\n    continue;\n  }\n  console.log('Runs:', run);\n}",
+    "output": "Runs: 4",
+    "explanation": "break ends the whole loop at the dot ball, so the 6 never gets a round. continue skips only that one round, and the loop carries on to the 6."
+  },
+  {
+    "id": "js-loops-031",
+    "type": "syntax",
+    "topic": "loops",
+    "level": 2,
+    "doodle": "star",
+    "hook": "A loop inside a loop: every seat in every row.",
+    "code": "for (const row of ['A', 'B']) {\n  for (let i = 1; i <= 3; i++) {\n    console.log(row + i);\n  }\n}",
+    "output": "A1\nA2\nA3\nB1\nB2\nB3",
+    "body": "The outer loop picks a row. Then the inner loop runs **all the way through**, seats 1 to 3, before the outer loop moves on to the next row. 2 rows × 3 seats = 6 lines. Each level of loop gets two more spaces of indent."
+  },
+  {
+    "id": "js-loops-032",
+    "type": "predict",
+    "topic": "loops",
+    "level": 2,
+    "hook": "Three outer rounds, two inner. How many times does count grow?",
+    "code": "let count = 0;\nfor (let i = 0; i < 3; i++) {\n  for (let j = 0; j < 2; j++) {\n    count++;\n  }\n}\nconsole.log(count);",
+    "options": [
+      "6",
+      "5",
+      "3",
+      "2"
+    ],
+    "answer": "6",
+    "explanation": "The inner loop runs fully, 2 rounds, for each of the 3 outer rounds. 3 × 2 = 6. The inner counter needs its own name, j, so it doesn't clash with i."
+  },
+  {
+    "id": "js-loops-033",
+    "type": "predict",
+    "topic": "loops",
+    "level": 2,
+    "note": "who does i++ change?",
+    "hook": "A counting loop made with const. What happens?",
+    "code": "for (const i = 0; i < 3; i++) {\n  console.log(i);\n}",
+    "error": "TypeError",
+    "options": [
+      "0\n1\n2",
+      "1\n2\n3",
+      "Nothing prints",
+      "Error"
+    ],
+    "answer": "Error",
+    "explanation": "The first round runs and prints 0. Then i++ tries to change i, which is a const, so JavaScript stops with a TypeError.",
+    "body": "The full message is `TypeError: Assignment to constant variable.`, the same one as changing any `const`. A counting loop keeps changing one `i`, so it needs `let`. Notice the 0 printed first: the crash comes at the first step."
+  },
+  {
+    "id": "js-loops-034",
+    "type": "truefalse",
+    "topic": "loops",
+    "level": 1,
+    "hook": "for (const dish of menu) is fine, even though dish keeps changing.",
+    "answer": "True",
+    "explanation": "for...of makes a brand-new dish for every round, and nothing ever changes it during that round. The counting loop's i++ changes the same i, so that one needs let.",
+    "proof": "const seen = [];\nfor (const dish of ['idli', 'dosa']) {\n  seen.push(dish);\n}\nconsole.log(seen.length === 2);"
+  },
+  {
+    "id": "js-loops-035",
+    "type": "predict",
+    "topic": "loops",
+    "level": 2,
+    "mood": "arcade",
+    "doodle": "game",
+    "hook": "Boss level: every level pays out more stars. Total?",
+    "code": "let stars = 0;\nfor (let n = 1; n <= 3; n++) {\n  for (let i = 0; i < n; i++) {\n    stars += n;\n  }\n}\nconsole.log(stars);",
+    "options": [
+      "14",
+      "6",
+      "9",
+      "18"
+    ],
+    "answer": "14",
+    "explanation": "The inner loop runs n times, adding n each time. Level 1: 1. Level 2: 2 + 2 = 4. Level 3: 3 + 3 + 3 = 9. So 1 + 4 + 9 = 14."
+  },
+  {
+    "id": "js-loops-036",
+    "type": "syntax",
+    "topic": "loops",
+    "level": 1,
+    "doodle": "idea",
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: a shopping cart that adds itself up.",
+    "code": "const prices = [40, 15, 120, 30];\nlet total = 0;\nlet cheap = 0;\nfor (const price of prices) {\n  total += price;\n  if (price < 50) {\n    cheap++;\n  }\n}\nconsole.log('Total:', total);\nconsole.log('Under 50:', cheap);",
+    "output": "Total: 205\nUnder 50: 3",
+    "body": "Make a file called `bill.js`, type this in and run `node bill.js`. Then add your own prices. Bonus: make an empty `pricey` array before the loop and `.push()` every price over 100 into it, then print it at the end."
+  }
+]
