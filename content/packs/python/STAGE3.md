@@ -52,6 +52,7 @@ A **refactor** rewrites code to be cleaner without changing what it does. A `pic
 - A new `mypy` field holds the error mypy reports for the card's code, with the line number and the error code, e.g. `"line 3: arg-type"`. An empty string means mypy finds nothing wrong.
 - The checker runs mypy, pinned, and compares.
 - This is how a card can prove the key surprise of type hints: Python itself ignores them, so the code still runs, but mypy catches the mistake.
+- **Built in wave 12:** `mypy` holds mypy's whole report as it prints it (`main.py:3: error: Argument 1 to "bill" has incompatible type "str"; expected "int"  [arg-type]`, then `Found 1 error in 1 file (checked 1 source file)`), not a shorthand, so the card shows exactly what the reader will see. mypy 2.5.0 is pinned and runs with no config and no cache. Shown like pytest's report, as a little terminal.
 
 ### Tools in CI
 

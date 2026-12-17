@@ -175,23 +175,45 @@ export function OutputBlock({ output, error, skin, compact, label = 'OUTPUT' }: 
   );
 }
 
-interface PytestProps {
+interface ReportProps {
   report: string;
   skin: Skin;
   compact?: boolean;
 }
 
 /** What pytest says about a card's tests, as a terminal line: green when everything passed, red when not. */
-export function PytestBlock({ report, skin, compact }: PytestProps) {
+export function PytestBlock({ report, skin, compact }: ReportProps) {
+  const summary = lastLine(report);
+  return <ToolReport command="$ pytest" report={report} ok={!/failed|error/.test(summary)} skin={skin} compact={compact} />;
+}
+
+/** What mypy, the type checker, says about the card's code: its errors in red, then a green or red summary. */
+export function MypyBlock({ report, skin, compact }: ReportProps) {
+  const summary = lastLine(report);
+  return <ToolReport command="$ mypy main.py" report={report} ok={summary.startsWith('Success')} skin={skin} compact={compact} />;
+}
+
+function lastLine(report: string): string {
+  const lines = report.replace(/\n+$/, '').split('\n');
+  return lines[lines.length - 1] ?? '';
+}
+
+interface ToolReportProps extends ReportProps {
+  command: string;
+  ok: boolean;
+}
+
+/** A tool's report as a little terminal: the command, the problem lines in red (notes dimmed), then the summary. */
+function ToolReport({ command, report, ok, skin, compact }: ToolReportProps) {
   const lines = report.replace(/\n+$/, '').split('\n');
   const summary = lines[lines.length - 1] ?? '';
-  const ok = !/failed|error/.test(summary);
   const arcade = skin.name === 'arcade';
   const zine = skin.name === 'zine';
   const good = arcade ? '#39FF88' : zine ? '#2E7D4F' : '#5BE49B';
   const bad = arcade ? '#FF3EA5' : zine ? '#C8372D' : '#FF9C85';
   const bg = arcade ? '#07070C' : zine ? '#FFF9EA' : ink;
   const text = arcade ? '#C9FFE0' : zine ? '#1F1A16' : cream;
+  const textStyle = [styles.tracebackText, compact && styles.tracebackTextCompact];
   return (
     <View
       style={[
@@ -200,17 +222,15 @@ export function PytestBlock({ report, skin, compact }: PytestProps) {
         zine ? { borderWidth: 1, borderColor: 'rgba(31,26,22,0.35)', borderLeftWidth: 5 } : null,
         compact && styles.tracebackCompact,
       ]}
-      accessibilityLabel={`pytest says: ${report}`}
+      accessibilityLabel={`${command.replace('$ ', '')} says: ${report}`}
     >
-      <Text style={[styles.tracebackText, compact && styles.tracebackTextCompact, { color: text, opacity: 0.6 }]}>$ pytest</Text>
+      <Text style={[textStyle, { color: text, opacity: 0.6 }]}>{command}</Text>
       {lines.slice(0, -1).map((line, i) => (
-        <Text key={i} style={[styles.tracebackText, compact && styles.tracebackTextCompact, { color: bad }]}>
+        <Text key={i} style={[textStyle, line.includes(': note: ') ? { color: text, opacity: 0.6 } : { color: bad }]}>
           {line}
         </Text>
       ))}
-      <Text style={[styles.tracebackText, compact && styles.tracebackTextCompact, styles.tracebackLast, { color: ok ? good : bad }]}>
-        {summary}
-      </Text>
+      <Text style={[textStyle, styles.tracebackLast, { color: ok ? good : bad }]}>{summary}</Text>
     </View>
   );
 }

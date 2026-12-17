@@ -5,7 +5,7 @@ import { tokenizeLine } from '../engine/highlight';
 import { typedLines } from '../engine/typed';
 import type { Card } from '../engine/types';
 import { fonts, type Skin } from '../theme';
-import { OutputBlock, PytestBlock, TracebackBlock } from './CodeBlock';
+import { MypyBlock, OutputBlock, PytestBlock, TracebackBlock } from './CodeBlock';
 
 interface Props {
   card: Card;
@@ -97,6 +97,8 @@ export function BugCode({ card, skin, language, chosen, onAnswer, compact, note 
 
       {card.pytest ? (
         <PytestBlock report={card.pytest} skin={skin} compact={compact} />
+      ) : card.mypy ? (
+        <MypyBlock report={card.mypy} skin={skin} compact={compact} />
       ) : card.traceback ? (
         <TracebackBlock traceback={card.traceback} skin={skin} compact={compact} />
       ) : (
