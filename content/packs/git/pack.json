@@ -340,6 +340,7 @@
     "cards/07-echo.json",
     "cards/08-cp.json",
     "cards/09-mv.json",
+    "cards/10-rm.json",
     "cards/history.json",
     "cards/world.json"
   ]
