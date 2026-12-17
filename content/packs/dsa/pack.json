@@ -50,6 +50,46 @@
         "sindoor",
         "neel"
       ]
+    },
+    {
+      "id": "stacks",
+      "title": "Stacks",
+      "order": 5,
+      "colors": [
+        "haldi",
+        "neel",
+        "sindoor"
+      ]
+    },
+    {
+      "id": "queues",
+      "title": "Queues: deque",
+      "order": 6,
+      "colors": [
+        "peacock",
+        "gulabi",
+        "haldi"
+      ]
+    },
+    {
+      "id": "linkedlists",
+      "title": "Linked lists",
+      "order": 7,
+      "colors": [
+        "sindoor",
+        "cobalt",
+        "mint"
+      ]
+    },
+    {
+      "id": "recursion",
+      "title": "Recursion, interview style",
+      "order": 8,
+      "colors": [
+        "gulabi",
+        "haldi",
+        "cobalt"
+      ]
     }
   ],
   "sprinkleTopics": [
@@ -77,6 +117,10 @@
     "cards/02-arrays.json",
     "cards/03-strings.json",
     "cards/04-hashing.json",
+    "cards/05-stacks.json",
+    "cards/06-queues.json",
+    "cards/07-linkedlists.json",
+    "cards/08-recursion.json",
     "cards/history.json",
     "cards/world.json"
   ]
