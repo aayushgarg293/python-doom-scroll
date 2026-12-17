@@ -1,0 +1,204 @@
+{
+  "id": "javascript",
+  "name": "JavaScript",
+  "tagline": "The language every web page speaks",
+  "colors": [
+    "haldi",
+    "ink",
+    "gulabi"
+  ],
+  "runner": "javascript",
+  "idPrefix": "js-",
+  "topics": [
+    {
+      "id": "basics",
+      "title": "Meet JavaScript",
+      "order": 1,
+      "colors": [
+        "haldi",
+        "neel",
+        "gulabi"
+      ]
+    },
+    {
+      "id": "variables",
+      "title": "let & const",
+      "order": 2,
+      "colors": [
+        "peacock",
+        "haldi",
+        "sindoor"
+      ]
+    },
+    {
+      "id": "numbers",
+      "title": "Numbers",
+      "order": 3,
+      "colors": [
+        "cobalt",
+        "mint",
+        "haldi"
+      ]
+    },
+    {
+      "id": "strings",
+      "title": "Strings & template literals",
+      "order": 4,
+      "colors": [
+        "gulabi",
+        "peacock",
+        "neel"
+      ]
+    },
+    {
+      "id": "comparisons",
+      "title": "Comparisons",
+      "order": 5,
+      "colors": [
+        "mint",
+        "sindoor",
+        "cobalt"
+      ]
+    },
+    {
+      "id": "truthy",
+      "title": "Truthy & falsy",
+      "order": 6,
+      "colors": [
+        "neel",
+        "gulabi",
+        "haldi"
+      ]
+    },
+    {
+      "id": "ifelse",
+      "title": "if / else",
+      "order": 7,
+      "colors": [
+        "sindoor",
+        "mint",
+        "peacock"
+      ]
+    },
+    {
+      "id": "arrays",
+      "title": "Arrays",
+      "order": 8,
+      "colors": [
+        "haldi",
+        "cobalt",
+        "gulabi"
+      ]
+    },
+    {
+      "id": "loops",
+      "title": "Loops",
+      "order": 9,
+      "colors": [
+        "peacock",
+        "neel",
+        "mint"
+      ]
+    },
+    {
+      "id": "functions",
+      "title": "Functions",
+      "order": 10,
+      "colors": [
+        "gulabi",
+        "haldi",
+        "cobalt"
+      ]
+    },
+    {
+      "id": "objects",
+      "title": "Objects",
+      "order": 11,
+      "colors": [
+        "mint",
+        "neel",
+        "sindoor"
+      ]
+    },
+    {
+      "id": "arraymethods",
+      "title": "Array methods",
+      "order": 12,
+      "colors": [
+        "cobalt",
+        "gulabi",
+        "peacock"
+      ]
+    },
+    {
+      "id": "errors",
+      "title": "Errors",
+      "order": 13,
+      "colors": [
+        "sindoor",
+        "haldi",
+        "neel"
+      ]
+    },
+    {
+      "id": "classes",
+      "title": "Classes",
+      "order": 14,
+      "colors": [
+        "peacock",
+        "gulabi",
+        "mint"
+      ]
+    },
+    {
+      "id": "async",
+      "title": "async & await",
+      "order": 15,
+      "colors": [
+        "neel",
+        "mint",
+        "haldi"
+      ]
+    },
+    {
+      "id": "projects",
+      "title": "Mini projects",
+      "order": 16,
+      "colors": [
+        "sindoor",
+        "cobalt",
+        "mint"
+      ]
+    }
+  ],
+  "sprinkleTopics": [
+    {
+      "id": "history",
+      "title": "JavaScript's story",
+      "colors": [
+        "haldi"
+      ],
+      "mood": "zine"
+    },
+    {
+      "id": "world",
+      "title": "JavaScript in the wild",
+      "colors": [
+        "cobalt",
+        "neel",
+        "sindoor"
+      ]
+    },
+    {
+      "id": "web",
+      "title": "Web stories",
+      "colors": [
+        "peacock",
+        "neel",
+        "gulabi"
+      ]
+    }
+  ],
+  "sprinkleEvery": 5,
+  "cardFiles": []
+}
