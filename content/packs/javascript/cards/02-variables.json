@@ -1,1 +1,343 @@
-[]
+[
+  {
+    "id": "js-variables-001",
+    "type": "syntax",
+    "topic": "variables",
+    "level": 1,
+    "doodle": "chai",
+    "hook": "Give a value a name, and JavaScript remembers it.",
+    "code": "let chaiCount = 2;\nconsole.log(chaiCount);",
+    "output": "2",
+    "body": "`chaiCount` is a **variable**: a named box that holds a value. `let` makes a new box, and `=` means \"put this in it\", not \"equals\" like in maths. Later, when you use the name, JavaScript fills in the value."
+  },
+  {
+    "id": "js-variables-002",
+    "type": "predict",
+    "topic": "variables",
+    "level": 1,
+    "doodle": "samosa",
+    "hook": "Quotes around a variable's name. What gets printed?",
+    "note": "spot the quotes",
+    "code": "let samosa = 'tasty';\nconsole.log('samosa');",
+    "options": [
+      "tasty",
+      "samosa",
+      "'samosa'",
+      "Error"
+    ],
+    "answer": "samosa",
+    "explanation": "With quotes, 'samosa' is just text, so JavaScript prints the word itself. Without quotes, it would look inside the box and print tasty."
+  },
+  {
+    "id": "js-variables-003",
+    "type": "syntax",
+    "topic": "variables",
+    "level": 1,
+    "hook": "Boxes can hold words too, not just numbers.",
+    "code": "let city = 'Jaipur';\nconsole.log('I live in', city);",
+    "output": "I live in Jaipur",
+    "body": "Text in quotes is called a **string**. Store it just like a number. Then print it next to other text with a comma: `console.log` puts a space between the pieces."
+  },
+  {
+    "id": "js-variables-004",
+    "type": "syntax",
+    "topic": "variables",
+    "level": 1,
+    "doodle": "chai",
+    "hook": "Changed your mind? A let box takes a new value.",
+    "note": "no let the 2nd time",
+    "code": "let chaiCount = 2;\nchaiCount = 3;\nconsole.log(chaiCount);",
+    "output": "3",
+    "body": "`let` is only for making the box, once. After that, just write the name and `=` to put a new value in. The old value is thrown away: a box holds one value at a time."
+  },
+  {
+    "id": "js-variables-005",
+    "type": "predict",
+    "topic": "variables",
+    "level": 1,
+    "doodle": "chai",
+    "hook": "Print, change, print again. What shows up?",
+    "code": "let cups = 2;\nconsole.log(cups);\ncups = 5;\nconsole.log(cups);",
+    "options": [
+      "2\n5",
+      "5\n5",
+      "2\n2",
+      "Error"
+    ],
+    "answer": "2\n5",
+    "explanation": "Code runs top to bottom. The first console.log runs while cups is still 2; the change to 5 only happens after it."
+  },
+  {
+    "id": "js-variables-006",
+    "type": "truefalse",
+    "topic": "variables",
+    "level": 1,
+    "hook": "A let box holding text can later hold a number.",
+    "answer": "True",
+    "explanation": "A variable is just a name for a box. JavaScript lets you put any kind of value in it, and swap it for another kind later.",
+    "proof": "let order = 'chai';\norder = 2;\nconsole.log(order === 2);"
+  },
+  {
+    "id": "js-variables-007",
+    "type": "predict",
+    "topic": "variables",
+    "level": 1,
+    "doodle": "cricket",
+    "hook": "Making the same box twice. Which score survives?",
+    "code": "let viratRuns = 50;\nlet viratRuns = 82;\nconsole.log(viratRuns);",
+    "error": "SyntaxError",
+    "options": [
+      "50",
+      "82",
+      "132",
+      "Error"
+    ],
+    "answer": "Error",
+    "explanation": "let makes a new box, and a name can only be made once. JavaScript refuses the whole file with a SyntaxError. Drop the second let to change the value.",
+    "body": "A **SyntaxError** means the code breaks JavaScript's grammar rules. JavaScript reads the whole file before running it, so nothing runs at all, not even line 1."
+  },
+  {
+    "id": "js-variables-008",
+    "type": "syntax",
+    "topic": "variables",
+    "level": 1,
+    "doodle": "samosa",
+    "hook": "Some values should never change. Lock them in.",
+    "code": "const samosaPrice = 15;\nconsole.log(samosaPrice);",
+    "output": "15",
+    "body": "`const` (short for *constant*) makes a box like `let` does, with one promise: its value never gets replaced. Use it for things that stay put, like a price, your birthday or the number of players in a team."
+  },
+  {
+    "id": "js-variables-009",
+    "type": "predict",
+    "topic": "variables",
+    "level": 1,
+    "hook": "Trying to change a const. Does JavaScript let you?",
+    "note": "const means const",
+    "code": "const total = 5;\ntotal = 6;\nconsole.log(total);",
+    "error": "TypeError",
+    "options": [
+      "5",
+      "6",
+      "11",
+      "Error"
+    ],
+    "answer": "Error",
+    "explanation": "A const keeps its promise. Line 2 tries to give total a new value, so JavaScript stops with a TypeError.",
+    "body": "The full message is `TypeError: Assignment to constant variable.` **Assignment** is the name for putting a value in a box with `=`. If a value really needs to change, make it with `let` instead."
+  },
+  {
+    "id": "js-variables-010",
+    "type": "predict",
+    "topic": "variables",
+    "level": 2,
+    "hook": "A const with nothing in it yet. Fill it later?",
+    "code": "const total;\ntotal = 40;\nconsole.log(total);",
+    "error": "SyntaxError",
+    "options": [
+      "40",
+      "0",
+      "undefined",
+      "Error"
+    ],
+    "answer": "Error",
+    "explanation": "A const can never be filled later, so it must get its value on the same line it's made. const total; breaks that rule: SyntaxError, and nothing runs.",
+    "body": "The fix is one line: `const total = 40;`. If you truly don't know the value yet, that's a job for `let`."
+  },
+  {
+    "id": "js-variables-011",
+    "type": "quiz",
+    "topic": "variables",
+    "level": 1,
+    "doodle": "train",
+    "hook": "A train always has 72 seats. Which word fits best?",
+    "options": [
+      "const",
+      "let",
+      "var",
+      "let or const, no difference"
+    ],
+    "answer": "const",
+    "explanation": "The seat count never changes, so const fits: it promises the value stays put, and JavaScript stops anyone who tries to change it.",
+    "body": "A good habit: reach for `const` first, and switch to `let` only when the value must change, like a score or a counter. Fewer things that can change means fewer surprises."
+  },
+  {
+    "id": "js-variables-012",
+    "type": "predict",
+    "topic": "variables",
+    "level": 1,
+    "doodle": "train",
+    "hook": "Using a variable one line too early. What happens?",
+    "code": "console.log(trainSeats);\nlet trainSeats = 72;",
+    "error": "ReferenceError",
+    "options": [
+      "72",
+      "0",
+      "trainSeats",
+      "Error"
+    ],
+    "answer": "Error",
+    "explanation": "Code runs top to bottom. On line 1 the box isn't ready yet, so JavaScript stops with a ReferenceError.",
+    "body": "A **ReferenceError** means \"I can't use that name here\". Usually the variable doesn't exist yet, or the name is spelt differently from where you made it."
+  },
+  {
+    "id": "js-variables-013",
+    "type": "bug",
+    "topic": "variables",
+    "level": 1,
+    "hook": "Two samosas should cost 30. JavaScript just gives up.",
+    "code": "const samosaPrice = 15;\nconst plates = 2;\nconsole.log(samosaPrize * plates);",
+    "fix": "const samosaPrice = 15;\nconst plates = 2;\nconsole.log(samosaPrice * plates);",
+    "error": "ReferenceError",
+    "explanation": "Line 3 says samosaPrize with a z, but the box is called samosaPrice. To JavaScript that's an unknown name, so it stops with a ReferenceError."
+  },
+  {
+    "id": "js-variables-014",
+    "type": "syntax",
+    "topic": "variables",
+    "level": 1,
+    "doodle": "cricket",
+    "hook": "A variable that uses itself. Confusing or clever?",
+    "note": "right side first",
+    "code": "let score = 10;\nscore = score + 4;\nconsole.log(score);",
+    "output": "14",
+    "body": "JavaScript works out the right side first, using the old value: `10 + 4` is `14`. Then it puts the result back in `score`. This is how scores, counters and bank balances grow."
+  },
+  {
+    "id": "js-variables-015",
+    "type": "truefalse",
+    "topic": "variables",
+    "level": 1,
+    "doodle": "chai",
+    "hook": "chaiCount = 2; asks whether chaiCount equals 2.",
+    "answer": "False",
+    "explanation": "A single = puts 2 in the box. Asking \"are these equal?\" uses ===, which you'll meet soon."
+  },
+  {
+    "id": "js-variables-016",
+    "type": "quiz",
+    "topic": "variables",
+    "level": 1,
+    "hook": "Only one of these is a legal variable name.",
+    "options": [
+      "samosaPrice",
+      "samosa price",
+      "2samosas",
+      "samosa-price"
+    ],
+    "answer": "samosaPrice",
+    "explanation": "Names can use letters, digits, _ and $, but no spaces or dashes, and they can't start with a digit. JavaScript would read samosa-price as samosa minus price."
+  },
+  {
+    "id": "js-variables-017",
+    "type": "syntax",
+    "topic": "variables",
+    "level": 1,
+    "doodle": "train",
+    "hook": "JavaScript programmers have a favourite way to write names.",
+    "code": "const trainSeats = 72;\nconsole.log(trainSeats);",
+    "output": "72",
+    "body": "Start lowercase, then give each new word a capital: `trainSeats`, `viratRuns`. The capitals stick up like a camel's humps, so it's called **camelCase**. A clear name tells future-you exactly what's in the box."
+  },
+  {
+    "id": "js-variables-018",
+    "type": "predict",
+    "topic": "variables",
+    "level": 2,
+    "doodle": "chai",
+    "hook": "Copy a value, then change the original. Who changes?",
+    "code": "let chai = 5;\nlet samosa = chai;\nchai = 8;\nconsole.log(samosa);",
+    "options": [
+      "5",
+      "8",
+      "13",
+      "Error"
+    ],
+    "answer": "5",
+    "explanation": "let samosa = chai; copies the value 5 at that moment. Changing chai afterwards doesn't touch samosa."
+  },
+  {
+    "id": "js-variables-019",
+    "type": "syntax",
+    "topic": "variables",
+    "level": 1,
+    "doodle": "book",
+    "hook": "You'll meet a third word in old code: var.",
+    "note": "old code only",
+    "code": "var city = 'Pune';\nconsole.log(city);",
+    "output": "Pune",
+    "body": "Before 2015, `var` was the only way to make a variable. It still works, but it has odd rules that cause sneaky bugs, so `let` and `const` replaced it. Recognise it when you read old code; don't write it."
+  },
+  {
+    "id": "js-variables-020",
+    "type": "predict",
+    "topic": "variables",
+    "level": 1,
+    "doodle": "chai",
+    "hook": "A box made with nothing inside. What's in it?",
+    "code": "let chaiCount;\nconsole.log(chaiCount);",
+    "options": [
+      "0",
+      "undefined",
+      "chaiCount",
+      "Error"
+    ],
+    "answer": "undefined",
+    "explanation": "A let box can wait for its value. Until it gets one, it holds undefined: JavaScript's word for \"nothing has been put here yet\"."
+  },
+  {
+    "id": "js-variables-021",
+    "type": "bug",
+    "topic": "variables",
+    "level": 2,
+    "doodle": "chai",
+    "hook": "One more cup of chai, and the whole program crashes.",
+    "code": "const cups = 2;\ncups = cups + 1;\nconsole.log(cups);",
+    "fix": "let cups = 2;\ncups = cups + 1;\nconsole.log(cups);",
+    "error": "TypeError",
+    "explanation": "Line 2 is fine; the real mistake is on line 1. cups has to change, so it can't be a const. Make it with let.",
+    "note": "the crash isn't the bug"
+  },
+  {
+    "id": "js-variables-022",
+    "type": "truefalse",
+    "topic": "variables",
+    "level": 1,
+    "hook": "score and Score are the same variable.",
+    "note": "look at the S",
+    "answer": "False",
+    "explanation": "JavaScript is case-sensitive: one capital letter makes a whole new name. These are two different boxes.",
+    "proof": "let score = 10;\nlet Score = 20;\nconsole.log(score === Score);"
+  },
+  {
+    "id": "js-variables-023",
+    "type": "predict",
+    "topic": "variables",
+    "level": 2,
+    "mood": "arcade",
+    "doodle": "game",
+    "hook": "Boss level: keep track of every coin.",
+    "code": "let coins = 10;\nconst cost = 4;\ncoins = coins - cost;\ncoins = coins + 6;\ncoins = coins - cost;\nconsole.log('Coins:', coins);",
+    "options": [
+      "Coins: 8",
+      "Coins: 12",
+      "Coins: 10",
+      "Error"
+    ],
+    "answer": "Coins: 8",
+    "explanation": "Step by step: 10 - 4 is 6, then 6 + 6 is 12, then 12 - 4 is 8. cost never changes, so const is fine; coins changes, so it's a let."
+  },
+  {
+    "id": "js-variables-024",
+    "type": "syntax",
+    "topic": "variables",
+    "level": 1,
+    "hook": "Your turn: store your own name and age.",
+    "code": "const name = 'Riya';\nlet age = 21;\nconsole.log(name, 'is', age);\nage = age + 1;\nconsole.log('Next year:', age);",
+    "output": "Riya is 21\nNext year: 22",
+    "body": "Make a file called `me.js`, type this with your own name and age, and run `node me.js`. Then try changing `name` on a new line and read the error JavaScript gives you.",
+    "tags": [
+      "try-it"
+    ]
+  }
+]
