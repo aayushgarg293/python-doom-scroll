@@ -170,6 +170,8 @@
     "cards/05-aggregates.json",
     "cards/06-groupby.json",
     "cards/07-null.json",
+    "cards/08-joins.json",
+    "cards/09-changing.json",
     "cards/history.json",
     "cards/world.json"
   ]
