@@ -1,1 +1,178 @@
-[]
+[
+  {
+    "id": "git-cd-001",
+    "type": "syntax",
+    "topic": "cd",
+    "level": 1,
+    "hook": "Two letters walk you into any folder: cd.",
+    "setup": "mkdir chai-shop",
+    "scene": "There's a folder called chai-shop in your home folder.",
+    "code": "cd chai-shop\npwd",
+    "output": "/home/riya/chai-shop",
+    "body": "`cd` stands for **change directory**, and a directory is just another word for a folder. `cd chai-shop` steps inside it, like double-clicking a folder. Then `pwd` proves you moved: you're now in `chai-shop`, inside your home folder.",
+    "note": "directory = folder",
+    "doodle": "arrow"
+  },
+  {
+    "id": "git-cd-002",
+    "type": "truefalse",
+    "topic": "cd",
+    "level": 1,
+    "hook": "When cd works, it prints a message to say so.",
+    "setup": "mkdir chai-shop",
+    "scene": "There's a folder called chai-shop in your home folder.",
+    "answer": "False",
+    "proof": "[ -z \"$(cd chai-shop)\" ] && echo False || echo True",
+    "explanation": "A working cd says nothing at all. In the terminal, silence means success. Only a problem gets a message, so a quiet cd means you moved.",
+    "body": "Not sure where you ended up? Ask with `pwd`. Many commands work this way: they speak up only when something goes wrong."
+  },
+  {
+    "id": "git-cd-003",
+    "type": "predict",
+    "topic": "cd",
+    "level": 1,
+    "hook": "Step into the shop, then look around. What shows up?",
+    "setup": "mkdir chai-shop\ntouch chai-shop/menu.txt chai-shop/prices.txt",
+    "scene": "Your home folder holds chai-shop, with menu.txt and prices.txt inside.",
+    "code": "cd chai-shop\nls",
+    "options": [
+      "menu.txt  prices.txt",
+      "chai-shop",
+      "/home/riya/chai-shop",
+      "chai-shop  menu.txt  prices.txt"
+    ],
+    "answer": "menu.txt  prices.txt",
+    "explanation": "After cd, you're inside chai-shop, so ls lists what's in there: its two files. ls always looks in the folder you're in right now.",
+    "doodle": "chai"
+  },
+  {
+    "id": "git-cd-004",
+    "type": "syntax",
+    "topic": "cd",
+    "level": 1,
+    "hook": "Two dots take you one folder up.",
+    "start": "shop-folder",
+    "code": "pwd\ncd ..\npwd",
+    "output": "/home/riya/chai-shop\n/home/riya",
+    "body": "`..` means **the folder just above this one**. You were in `chai-shop`, inside `riya`, so `cd ..` takes you back out to `/home/riya`. It's the terminal's back button. Paths like this get their own topic later.",
+    "note": "the way back out",
+    "doodle": "arrow"
+  },
+  {
+    "id": "git-cd-005",
+    "type": "predict",
+    "topic": "cd",
+    "level": 1,
+    "hook": "Lost deep in folders? Type cd and nothing else.",
+    "setup": "mkdir -p chai-shop/menu\ncd chai-shop/menu",
+    "scene": "You're in a folder called menu, inside chai-shop, inside your home folder.",
+    "code": "cd\npwd",
+    "options": [
+      "/home/riya",
+      "/home/riya/chai-shop/menu",
+      "/home/riya/chai-shop",
+      "/"
+    ],
+    "answer": "/home/riya",
+    "explanation": "cd with no folder name takes you straight home, however deep you were. It's the quickest way back when you feel lost.",
+    "quirk": "On a Mac, home is /Users/riya, so pwd shows that instead.",
+    "doodle": "heart"
+  },
+  {
+    "id": "git-cd-006",
+    "type": "predict",
+    "topic": "cd",
+    "level": 1,
+    "hook": "Can you walk into a file? Riya tries.",
+    "start": "shop-folder",
+    "code": "cd menu.txt",
+    "options": [
+      "bash: cd: menu.txt: Not a directory",
+      "bash: cd: menu.txt: No such file or directory",
+      "chai\nsamosa",
+      "/home/riya/chai-shop/menu.txt"
+    ],
+    "answer": "bash: cd: menu.txt: Not a directory",
+    "explanation": "menu.txt is there, but it's a file, not a folder (a directory). cd only goes into folders. To read a file, you'll soon meet cat.",
+    "quirk": "A Mac's zsh words it differently: cd: not a directory: menu.txt. Same meaning.",
+    "doodle": "question"
+  },
+  {
+    "id": "git-cd-007",
+    "type": "bug",
+    "topic": "cd",
+    "level": 1,
+    "hook": "The folder is right there, but cd says it isn't.",
+    "setup": "mkdir chai-shop",
+    "scene": "There's a folder called chai-shop in your home folder.",
+    "code": "cd Chai-shop\npwd",
+    "fix": "cd chai-shop\npwd",
+    "output": "bash: cd: Chai-shop: No such file or directory\n/home/riya",
+    "explanation": "Names are case-sensitive: Chai-shop and chai-shop are different names. The cd failed, so pwd shows you never left home.",
+    "quirk": "Mac and Windows disks ignore case by default, so cd Chai-shop works there. Linux usually doesn't.",
+    "note": "capital C!"
+  },
+  {
+    "id": "git-cd-008",
+    "type": "quiz",
+    "topic": "cd",
+    "level": 1,
+    "hook": "Type cd ch, then press the Tab key. What happens?",
+    "options": [
+      "The terminal finishes it: cd chai-shop/",
+      "It runs cd ch straight away",
+      "An error: there's no folder called ch",
+      "It jumps the cursor along a few spaces"
+    ],
+    "answer": "The terminal finishes it: cd chai-shop/",
+    "explanation": "Tab completes a name when only one matches what you've typed. It saves typing and typos. If several match, press Tab twice to list them.",
+    "body": "Use Tab all the time: if it doesn't fill anything in, the name you started probably isn't there. The `/` it adds just marks a folder, and `cd` is happy with or without it.",
+    "doodle": "sparkle"
+  },
+  {
+    "id": "git-cd-009",
+    "type": "order",
+    "topic": "cd",
+    "level": 1,
+    "hook": "Put them in order: go in, check where, look around.",
+    "setup": "mkdir chai-shop\ntouch chai-shop/menu.txt chai-shop/prices.txt",
+    "scene": "Your home folder holds chai-shop, with menu.txt and prices.txt inside.",
+    "code": "cd chai-shop\npwd\nls",
+    "output": "/home/riya/chai-shop\nmenu.txt  prices.txt",
+    "explanation": "cd must come first, or pwd would still say /home/riya and ls would list chai-shop. Then pwd prints where you are, and ls what's there."
+  },
+  {
+    "id": "git-cd-010",
+    "type": "predict",
+    "topic": "cd",
+    "level": 2,
+    "mood": "arcade",
+    "hook": "Boss round: four moves, one pwd. Where is Riya?",
+    "setup": "mkdir -p chai-shop/menu chai-shop/bills",
+    "scene": "In your home folder: chai-shop, holding two folders, menu and bills.",
+    "code": "cd chai-shop\ncd menu\ncd ..\ncd bills\npwd",
+    "options": [
+      "/home/riya/chai-shop/bills",
+      "/home/riya/chai-shop/menu/bills",
+      "/home/riya/bills",
+      "/home/riya/chai-shop/menu"
+    ],
+    "answer": "/home/riya/chai-shop/bills",
+    "explanation": "In to chai-shop, in to menu, back up to chai-shop with cd .., then in to bills. Each cd starts from wherever the last one left you.",
+    "doodle": "game"
+  },
+  {
+    "id": "git-cd-011",
+    "type": "syntax",
+    "topic": "cd",
+    "level": 1,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: walk up and back home in a real terminal.",
+    "code": "pwd\ncd ..\npwd\ncd\npwd",
+    "output": "/home/riya\n/home\n/home/riya",
+    "body": "Open a terminal (Terminal on a Mac, Git Bash on Windows) and type these, pressing Enter after each. Your paths will show your own name, and a Mac's start with `/Users`. Then try `cd` into a folder you know, with Tab to finish its name.",
+    "doodle": "rocket"
+  }
+]
