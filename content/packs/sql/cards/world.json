@@ -1,1 +1,71 @@
-[]
+[
+  {
+    "id": "sql-world-001",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "hook": "Your phone holds hundreds of little databases right now.",
+    "body": "Every Android phone and every iPhone comes with SQLite built in. Apps use it to save their data in small database files, and a single phone holds hundreds of them. So you've been using SQL databases for years without knowing it."
+  },
+  {
+    "id": "sql-world-002",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "sparkle",
+    "hook": "There may be over a trillion SQLite databases out there.",
+    "body": "That's the SQLite team's own estimate. Over 4 billion smartphones are in use, and each holds hundreds of SQLite files. Multiply, and you pass one trillion: more than a hundred for every person on Earth."
+  },
+  {
+    "id": "sql-world-003",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "note": "close the browser first",
+    "hook": "Your browser history is a database you could query.",
+    "body": "Chrome keeps the sites you've visited in a SQLite file called `History`, and Firefox in one called `places.sqlite`. Inside are ordinary tables: Chrome's has one called `urls`, so a single SELECT could list your most visited sites."
+  },
+  {
+    "id": "sql-world-004",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "hook": "A spreadsheet runs out of rows at 1,048,576.",
+    "body": "That's the most rows one Excel sheet can hold, beside 16,384 columns. A busy shop or app can collect more rows than that in a week. Databases are built for far more, even billions of rows, and you still get answers by asking in SQL."
+  },
+  {
+    "id": "sql-world-005",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "speech",
+    "hook": "About half of all developers say they use SQL.",
+    "body": "In Stack Overflow's 2024 survey of developers, 51% said they use SQL, level with Python. Only JavaScript and HTML/CSS, the languages of web pages, scored higher. Not bad for a language from the 1970s."
+  },
+  {
+    "id": "sql-world-006",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "hook": "The database developers use most is free.",
+    "body": "In that same 2024 survey, PostgreSQL was the most used database, picked by 49% of developers, for the second year in a row. It's **open source**: anyone can download it, read its code and use it at no cost. The standard SQL in this pack works in it too."
+  },
+  {
+    "id": "sql-world-007",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "You don't have to be a programmer to write SQL.",
+    "body": "Data analysts write queries all day to answer questions like \"which city ordered the most?\". Backend developers, who build the hidden side of apps, use SQL to save and fetch data. Plenty of product managers and marketers learn just enough to pull their own numbers."
+  },
+  {
+    "id": "sql-world-008",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "heart",
+    "hook": "MySQL's dolphin has a name. So does PostgreSQL's elephant.",
+    "body": "MySQL's dolphin logo is called Sakila, picked from a \"Name the Dolphin\" contest. The winning idea came from a software developer in Eswatini, in southern Africa. PostgreSQL's elephant is called Slonik, from the Russian for \"little elephant\"."
+  }
+]

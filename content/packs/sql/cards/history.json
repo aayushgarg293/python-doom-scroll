@@ -1,1 +1,90 @@
-[]
+[
+  {
+    "id": "sql-history-001",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "book",
+    "hook": "The idea behind every SQL database comes from 1970.",
+    "body": "That year Edgar F. Codd, a researcher at IBM, published a paper saying data should live in simple tables of rows and columns. He called it the **relational model**: *relation* is the maths word he used for a table. Every database in this pack grew from that one paper."
+  },
+  {
+    "id": "sql-history-002",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "note": "say it either way!",
+    "hook": "SQL was first called SEQUEL, until a name clash.",
+    "body": "In 1974, Donald Chamberlin and Raymond Boyce at IBM designed a way to ask Codd's tables questions: SEQUEL, the Structured English Query Language. A **query** is a question you ask a database. Another company already owned the name SEQUEL, so it became SQL. People still say it both ways: \"S-Q-L\" or \"sequel\"."
+  },
+  {
+    "id": "sql-history-003",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "The first SQL database you could buy was \"Version 2\".",
+    "body": "In 1979 a small company, Relational Software, released Oracle Version 2, the first SQL database on sale. There was never a public Version 1. IBM, where SQL was invented, launched its own SQL product in 1981. The small company later renamed itself after its product: Oracle."
+  },
+  {
+    "id": "sql-history-004",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "star",
+    "hook": "In 1981, computing's biggest prize went to tables.",
+    "body": "Edgar Codd won the 1981 Turing Award, often called the Nobel Prize of computing, for his work on databases. Before his idea, getting data out meant knowing exactly how it was stored on disk. With tables, you just ask for what you want and the database works out how to find it."
+  },
+  {
+    "id": "sql-history-005",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "SQL got an official rulebook in 1986.",
+    "body": "In 1986 the American standards body ANSI published the first SQL standard, and the world body ISO adopted it in 1987. A **standard** is a shared rulebook that database makers agree to follow. It's why the basic queries in this pack work in many different databases."
+  },
+  {
+    "id": "sql-history-006",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "PostgreSQL's name means \"the one after Ingres\".",
+    "body": "Michael Stonebraker at the University of California, Berkeley, built Ingres, one of the first table-based databases. In the mid-1980s he started its successor, POSTGRES (post-Ingres). It grew into PostgreSQL, free for anyone to use. In 2014 Stonebraker won the Turing Award for his database work."
+  },
+  {
+    "id": "sql-history-007",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "heart",
+    "note": "My is a name!",
+    "hook": "MySQL and MariaDB are named after one dad's daughters.",
+    "body": "Michael \"Monty\" Widenius co-created MySQL, first released in 1995, and named it after his daughter My. Years later he started a spin-off of MySQL called MariaDB, named after his younger daughter, Maria. So the \"My\" in MySQL was never the word *my*."
+  },
+  {
+    "id": "sql-history-008",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "All or nothing: Jim Gray's idea keeps money transfers safe.",
+    "body": "Moving money means two changes: take it from one account, add it to another. A **transaction** bundles changes so either all happen or none do, even if the power cuts out halfway. Jim Gray's research on transactions won him the 1998 Turing Award."
+  },
+  {
+    "id": "sql-history-009",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "A whole database in one file, given away to everyone.",
+    "body": "In 2000, D. Richard Hipp wrote SQLite: a small database that keeps all its tables in a single file. He put it in the **public domain**, which means anyone may use it for anything, free, without asking. Every query in this pack is checked by running it in SQLite."
+  },
+  {
+    "id": "sql-history-010",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "bug",
+    "note": "always check typed text",
+    "hook": "Meet Little Bobby Tables, the boy who deleted a school's records.",
+    "body": "In a 2007 xkcd comic, a school's records vanish because a pupil's name is `Robert'); DROP TABLE Students;--`. When the school typed it in, the database ran that hidden command and deleted the whole table. This trick is called **SQL injection**, and programmers still share the comic as a warning."
+  }
+]
