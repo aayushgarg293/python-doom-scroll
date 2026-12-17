@@ -1,0 +1,224 @@
+[
+  {
+    "id": "git-pwd-001",
+    "type": "fact",
+    "topic": "pwd",
+    "level": 1,
+    "hook": "A terminal is just a window where you type instead of click.",
+    "body": "Every day you open folders by clicking them. A **terminal** does the same jobs with words: you type a short command, press Enter, and it answers with a line of text. No magic, no hacking. It's a calmer, faster way to tell your computer what you want.",
+    "doodle": "idea",
+    "note": "it's only text"
+  },
+  {
+    "id": "git-pwd-002",
+    "type": "truefalse",
+    "topic": "pwd",
+    "level": 1,
+    "hook": "You have to be a hacker to use a terminal.",
+    "answer": "False",
+    "explanation": "Designers, writers, scientists and students use one every day. You only need a handful of short commands, and this pack teaches them one card at a time.",
+    "doodle": "heart"
+  },
+  {
+    "id": "git-pwd-003",
+    "type": "quiz",
+    "topic": "pwd",
+    "level": 1,
+    "hook": "You type a command. Which program reads it and runs it?",
+    "options": [
+      "The shell, a program like bash",
+      "The internet",
+      "Git",
+      "The keyboard"
+    ],
+    "answer": "The shell, a program like bash",
+    "explanation": "The terminal is the window; the shell is the program inside it that reads your command and runs it. The most common shell is called bash.",
+    "body": "Think of the terminal as a phone and the shell as the person on the other end. A Mac's shell is called **zsh**, a close cousin of bash. Every command in this pack works the same in both."
+  },
+  {
+    "id": "git-pwd-004",
+    "type": "quiz",
+    "topic": "pwd",
+    "level": 1,
+    "hook": "On Windows, which terminal understands this pack's commands?",
+    "options": [
+      "Git Bash",
+      "Command Prompt",
+      "Notepad",
+      "File Explorer"
+    ],
+    "answer": "Git Bash",
+    "explanation": "Git Bash comes with Git for Windows and runs bash, the shell this pack uses. Command Prompt is a terminal too, but it uses other commands (dir instead of ls).",
+    "quirk": "PowerShell understands some of these commands, like ls and pwd, but not all. Git Bash understands every one.",
+    "doodle": "question"
+  },
+  {
+    "id": "git-pwd-005",
+    "type": "syntax",
+    "topic": "pwd",
+    "level": 1,
+    "hook": "Your first command asks a simple question: where am I?",
+    "code": "pwd",
+    "output": "/home/riya",
+    "body": "`pwd` stands for **print working directory**. A directory is just a folder, and the working one is where you are right now. A new terminal always starts in your **home folder**, here Riya's. The `$` in front is the prompt: the terminal saying \"ready\". You don't type it.",
+    "quirk": "On a Mac, your home folder shows as /Users/riya. In Git Bash on Windows, it's /c/Users/riya.",
+    "note": "the $ is not yours",
+    "doodle": "arrow"
+  },
+  {
+    "id": "git-pwd-006",
+    "type": "quiz",
+    "topic": "pwd",
+    "level": 1,
+    "hook": "A tutorial shows $ pwd. What do you actually type?",
+    "options": [
+      "pwd",
+      "$ pwd",
+      "$pwd",
+      "$ pwd $"
+    ],
+    "answer": "pwd",
+    "explanation": "The $ is the prompt: the terminal saying \"ready\". Type it and the shell looks for a command called $, then says: bash: $: command not found.",
+    "quirk": "On a Mac (zsh), that mistake reads: zsh: command not found: $",
+    "doodle": "speech"
+  },
+  {
+    "id": "git-pwd-007",
+    "type": "predict",
+    "topic": "pwd",
+    "level": 1,
+    "hook": "Riya is inside her chai-shop folder. Where does pwd say she is?",
+    "start": "shop-folder",
+    "code": "pwd",
+    "options": [
+      "/home/riya/chai-shop",
+      "chai-shop",
+      "/home/riya",
+      "/chai-shop"
+    ],
+    "answer": "/home/riya/chai-shop",
+    "explanation": "pwd gives the full address: start at the top, then home, then riya, then chai-shop, with a / between each folder. It's like a postal address, from the country down to the house.",
+    "doodle": "chai"
+  },
+  {
+    "id": "git-pwd-008",
+    "type": "predict",
+    "topic": "pwd",
+    "level": 1,
+    "hook": "Same three letters, but in capitals. Does the shell care?",
+    "code": "PWD",
+    "options": [
+      "/home/riya",
+      "bash: PWD: command not found",
+      "/HOME/RIYA",
+      "PWD"
+    ],
+    "answer": "bash: PWD: command not found",
+    "explanation": "Commands are case-sensitive: PWD and pwd are different names, and there's no command called PWD. Commands are almost always lower case.",
+    "quirk": "On a Mac (zsh), it reads: zsh: command not found: PWD",
+    "note": "small letters only"
+  },
+  {
+    "id": "git-pwd-009",
+    "type": "predict",
+    "topic": "pwd",
+    "level": 1,
+    "hook": "A typo, then the right command. Did the typo break anything?",
+    "code": "pdw\npwd",
+    "options": [
+      "bash: pdw: command not found\n/home/riya",
+      "bash: pdw: command not found",
+      "/home/riya\n/home/riya",
+      "/home/riya"
+    ],
+    "answer": "bash: pdw: command not found\n/home/riya",
+    "explanation": "The shell says it doesn't know pdw, then carries on. The next command works as if nothing happened. A typo can't hurt your computer: it just gets a polite no.",
+    "body": "\"command not found\" is the message you'll see most, and it's the friendliest. Nothing ran, nothing changed. Read the name it complains about, fix the spelling, try again.",
+    "doodle": "tick"
+  },
+  {
+    "id": "git-pwd-010",
+    "type": "truefalse",
+    "topic": "pwd",
+    "level": 1,
+    "hook": "Pressing the up arrow brings back the command you typed last.",
+    "answer": "True",
+    "explanation": "The shell remembers what you typed. Press ↑ to bring back your last command, again for the one before. Fix a typo, press Enter, done.",
+    "note": "saves so much typing"
+  },
+  {
+    "id": "git-pwd-011",
+    "type": "quiz",
+    "topic": "pwd",
+    "level": 1,
+    "hook": "A command is stuck and won't finish. How do you stop it?",
+    "options": [
+      "Press Ctrl+C",
+      "Type stop and press Enter",
+      "Restart the computer",
+      "Press the up arrow"
+    ],
+    "answer": "Press Ctrl+C",
+    "explanation": "Ctrl+C tells the running command to stop, and the prompt comes back. Typing words doesn't help: a busy command isn't listening for new ones.",
+    "quirk": "On a Mac it's Control+C too, not Command+C. Command+C copies text.",
+    "doodle": "sparkle"
+  },
+  {
+    "id": "git-pwd-012",
+    "type": "quiz",
+    "topic": "pwd",
+    "level": 1,
+    "hook": "pwd says /home/riya/chai-shop. Where else can you find it?",
+    "options": [
+      "In Finder or Explorer: it's the same folder",
+      "Nowhere: it exists only in the terminal",
+      "On the internet",
+      "Inside Git"
+    ],
+    "answer": "In Finder or Explorer: it's the same folder",
+    "explanation": "The terminal and Finder (or File Explorer) are two views of the same folders. Make a file in one, and it shows up in the other.",
+    "doodle": "circle"
+  },
+  {
+    "id": "git-pwd-013",
+    "type": "order",
+    "topic": "pwd",
+    "level": 1,
+    "hook": "Riya: a typo, then capitals, then success. Order her tries.",
+    "code": "pdw\nPWD\npwd",
+    "output": "bash: pdw: command not found\nbash: PWD: command not found\n/home/riya",
+    "explanation": "First a mixed-up spelling, then capitals, and only lower-case pwd works. Each error names the exact word the shell didn't know."
+  },
+  {
+    "id": "git-pwd-014",
+    "type": "predict",
+    "topic": "pwd",
+    "level": 2,
+    "mood": "arcade",
+    "hook": "Boss round: capitals first, then small letters. What shows?",
+    "start": "shop-folder",
+    "code": "PWD\npwd",
+    "options": [
+      "bash: PWD: command not found\n/home/riya/chai-shop",
+      "bash: PWD: command not found",
+      "/home/riya/chai-shop\n/home/riya/chai-shop",
+      "bash: PWD: command not found\n/home/riya"
+    ],
+    "answer": "bash: PWD: command not found\n/home/riya/chai-shop",
+    "explanation": "PWD fails, but an error never stops the next line. The real pwd then shows where you are: the chai-shop folder, not home."
+  },
+  {
+    "id": "git-pwd-015",
+    "type": "syntax",
+    "topic": "pwd",
+    "level": 1,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: open a terminal and ask where you are.",
+    "code": "pwd\nPWD\npwd",
+    "output": "/home/riya\nbash: PWD: command not found\n/home/riya",
+    "body": "Open **Terminal** on a Mac or Linux, or **Git Bash** on Windows. Type each line and press Enter. Yours will show your own name instead of riya. Then press ↑ twice to bring back a command without retyping it.",
+    "doodle": "rocket"
+  }
+]

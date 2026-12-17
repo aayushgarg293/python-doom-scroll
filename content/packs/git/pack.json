@@ -329,5 +329,14 @@
       "says": "You and Arjun each have a copy of the shop, shared through a server"
     }
   ],
-  "cardFiles": []
+  "cardFiles": [
+    "cards/01-pwd.json",
+    "cards/02-ls.json",
+    "cards/03-cd.json",
+    "cards/04-mkdir.json",
+    "cards/05-touch.json",
+    "cards/06-cat.json",
+    "cards/history.json",
+    "cards/world.json"
+  ]
 }

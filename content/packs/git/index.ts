@@ -3,10 +3,18 @@ import type { Card, Pack, PackManifest } from '../../../src/engine/types';
 import manifest from './pack.json';
 // Every file in pack.json's cardFiles must be imported here
 // (scripts/verify_cards.py checks this).
+import pwd from './cards/01-pwd.json';
+import ls from './cards/02-ls.json';
+import cd from './cards/03-cd.json';
+import mkdir from './cards/04-mkdir.json';
+import touch from './cards/05-touch.json';
+import cat from './cards/06-cat.json';
+import history from './cards/history.json';
+import world from './cards/world.json';
 
 const gitPack: Pack = {
   manifest: manifest as PackManifest,
-  cards: [] as Card[],
+  cards: [...pwd, ...ls, ...cd, ...mkdir, ...touch, ...cat, ...history, ...world] as Card[],
 };
 
 export default gitPack;
