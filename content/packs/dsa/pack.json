@@ -90,6 +90,46 @@
         "haldi",
         "cobalt"
       ]
+    },
+    {
+      "id": "sorting",
+      "title": "Sorting",
+      "order": 9,
+      "colors": [
+        "cobalt",
+        "mint",
+        "sindoor"
+      ]
+    },
+    {
+      "id": "binarysearch",
+      "title": "Binary search",
+      "order": 10,
+      "colors": [
+        "haldi",
+        "peacock",
+        "gulabi"
+      ]
+    },
+    {
+      "id": "trees",
+      "title": "Trees & BSTs",
+      "order": 11,
+      "colors": [
+        "mint",
+        "neel",
+        "gulabi"
+      ]
+    },
+    {
+      "id": "bfsdfs",
+      "title": "BFS & DFS",
+      "order": 12,
+      "colors": [
+        "sindoor",
+        "haldi",
+        "peacock"
+      ]
     }
   ],
   "sprinkleTopics": [
@@ -121,6 +161,10 @@
     "cards/06-queues.json",
     "cards/07-linkedlists.json",
     "cards/08-recursion.json",
+    "cards/09-sorting.json",
+    "cards/10-binarysearch.json",
+    "cards/11-trees.json",
+    "cards/12-bfsdfs.json",
     "cards/history.json",
     "cards/world.json"
   ]

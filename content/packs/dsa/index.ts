@@ -11,12 +11,16 @@ import stacks from './cards/05-stacks.json';
 import queues from './cards/06-queues.json';
 import linkedlists from './cards/07-linkedlists.json';
 import recursion from './cards/08-recursion.json';
+import sorting from './cards/09-sorting.json';
+import binarysearch from './cards/10-binarysearch.json';
+import trees from './cards/11-trees.json';
+import bfsdfs from './cards/12-bfsdfs.json';
 import history from './cards/history.json';
 import world from './cards/world.json';
 
 const dsaPack: Pack = {
   manifest: manifest as PackManifest,
-  cards: [...bigo, ...arrays, ...strings, ...hashing, ...stacks, ...queues, ...linkedlists, ...recursion, ...history, ...world] as Card[],
+  cards: [...bigo, ...arrays, ...strings, ...hashing, ...stacks, ...queues, ...linkedlists, ...recursion, ...sorting, ...binarysearch, ...trees, ...bfsdfs, ...history, ...world] as Card[],
 };
 
 export default dsaPack;
