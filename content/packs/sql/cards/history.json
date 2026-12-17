@@ -339,5 +339,45 @@
     "note": "LIMIT isn't in the rulebook",
     "hook": "For years, every database said \"just the top 10\" its own way.",
     "body": "The SQL rulebook long had no simple way to ask for the first few rows, so databases made up their own. MySQL, PostgreSQL and SQLite say LIMIT 10. SQL Server says TOP 10. Oracle used ROWNUM. The 2008 edition picked one: `FETCH FIRST 10 ROWS ONLY`. PostgreSQL understands it, and Oracle added it in version 12c. SQLite still says LIMIT."
+  },
+  {
+    "id": "sql-history-038",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "book",
+    "note": "biggest unit first",
+    "hook": "Why the world agreed to write dates year first.",
+    "body": "India writes 9/3/2024 for 9 March; the US reads it as 3 September. In 1988 the world standards body ISO published **ISO 8601**: year, month, day, biggest first, like `2024-03-09`. A bonus: sorted as plain text, these dates land in time order, as long as every month and day has two digits. SQLite's date functions use this format."
+  },
+  {
+    "id": "sql-history-039",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "bug",
+    "note": "00 comes before 99",
+    "hook": "Two missing digits had the whole world fixing code before 2000.",
+    "body": "Older programs often stored years as two digits, like `99`, to save precious storage. In the year 2000 that becomes `00`, which sorts before `99`: so 2000 looked older than 1999, and ages came out negative. Programmers spent years fixing this **Y2K** problem. When 1 January 2000 arrived, very little went wrong."
+  },
+  {
+    "id": "sql-history-040",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "squiggle",
+    "note": "cut is not round",
+    "hook": "A stock index lost half its value to tiny cut-off digits.",
+    "body": "In 1982 the Vancouver Stock Exchange started a new index at 1,000. It was recalculated after every trade, thousands of times a day, and each time cut to three decimals instead of rounded. Each cut lost a sliver. By late 1983 it read about 524; worked out properly, it was nearly 1,100. Small slips add up."
+  },
+  {
+    "id": "sql-history-041",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "idea",
+    "note": "each row adds the one above",
+    "hook": "The first spreadsheet app was dreamed up in a business class.",
+    "body": "At Harvard Business School, Dan Bricklin watched a professor fix one number in a table on the blackboard, then redo every number that depended on it. With Bob Frankston he built VisiCalc, released in 1979 for the Apple II. Change one cell, and every total below updates. SQL's `SUM() OVER (ORDER BY ...)` builds that same running total."
   }
 ]
