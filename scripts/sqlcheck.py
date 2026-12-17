@@ -579,12 +579,18 @@ def check_card(card: dict, where: str, dataset: Dataset, report, show: bool) -> 
         if not pref.ok:
             report.error(where, f"proof fails: {pref.error}")
         elif pref.rows is None or len(pref.rows) != 1 or len(pref.rows[0]) != 1:
-            report.error(where, "proof must return one value: 1 (true) or 0 (false)")
+            report.error(where, "proof must return one value: 1 (true) or 0 (false), or the card's answer")
         else:
+            # Like a Python proof: it gives the card's answer, or true (1) on a card without one.
+            expected = card["answer"] if isinstance(card.get("answer"), str) else "True"
             value = pref.rows[0][0]
-            said = "True" if value in (1, True) else "False" if value in (0, False) else repr(value)
-            if said != card.get("answer"):
-                report.error(where, f"proof returned {value!r} ({said}), but the card's answer is {card.get('answer')!r}")
+            if expected in ("True", "False"):
+                said = "True" if value in (1, True) else "False" if value in (0, False) else repr(value)
+            else:
+                said = "NULL" if value is None else str(value)
+            if said != expected:
+                what = "answer" if "answer" in card else "claim (a card without an answer proves it by returning 1)"
+                report.error(where, f"proof returned {value!r} ({said}), but the card's {what} is {expected!r}")
 
     check_shown_tables(card, where, dataset, report)
 

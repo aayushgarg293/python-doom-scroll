@@ -47,6 +47,13 @@ export interface Card {
   judgement?: boolean;
   /** Bug cards: `code` with exactly one line corrected. The changed line is the bug the reader taps. */
   fix?: string;
+  /**
+   * Hidden code the checker runs to prove the card right; never shown. It prints the card's `answer`,
+   * or True on a card without one (a fact, say). Any card type but cover.
+   */
+  proof?: string;
+  /** Where a claim nothing runs comes from (an RFC, a book, a page); for the checker, never shown. */
+  source?: string;
   /** Pretend typing for code that asks the user for input. */
   stdin?: string;
   /** The mini-project series this card is a part of (an id from the pack's `series`). Parts sit together, in order. */
@@ -118,6 +125,10 @@ export interface PackManifest {
   /** The .sql files that build the tables every card's code runs on (SQL packs). */
   dataset?: string[];
   idPrefix?: string;
+  /** Checker only: a folder of Python modules the pack's hidden proofs can import (never shipped). */
+  proofHelpers?: string;
+  /** Checker only: every card without code or a proof must name its `source`. */
+  sourceRequired?: boolean;
   /** The learning path, in order. */
   topics: Topic[];
   /** Topics sprinkled into the path instead of walked in order (history, fun facts). */

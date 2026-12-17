@@ -24,8 +24,14 @@ For each pack in content/packs/<id>/ this script:
         way a terminal shows it ("Your name? Riya" on its own line);
       - syntax cards with `seed`: random is seeded with it first, so a
         program using random (a series finale) prints one fixed sample run;
-      - true/false cards with `proof`: the hidden proof code must print the
-        card's answer, True or False;
+      - cards with `proof` (any type but cover): hidden code that must print
+        the card's `answer` (True or False on a true/false card, an option on
+        a quiz), or `True` on a card without one (a fact, say), proving its
+        claim. A pack's `proofHelpers` folder holds modules its proofs (and
+        only its proofs) can import, like a tiny local web server;
+      - code and proofs stay offline: anything that opens a socket may only
+        reach this machine (127.0.0.1, localhost), and runs a few times, since
+        it must print the same on every run;
       - order cards: `code` is the program in the right order, and must
         print `output`. The app shows its lines jumbled. Swapping any two
         neighbouring lines, or two neighbouring blocks (a line with the
@@ -52,6 +58,9 @@ For each pack in content/packs/<id>/ this script:
     that the pack's index.ts registers in its images;
   * checks the look fields: topic colours against src/palette.json, doodles
     against src/doodles/doodles.json, and moods;
+  * packs with "sourceRequired": true: a card that has neither code nor a
+    proof (a concept or a piece of history) must name a `source` (an RFC, a
+    book, a page), which the app doesn't show;
   * SQL packs ("runner": "sql"): loads the pack's dataset and runs every
     card's SQL on a fresh in-memory copy of it, with SQLite as the reference
     and cross-checks that the result is the same in the ways PostgreSQL and
@@ -101,7 +110,7 @@ REQUIRED_BY_TYPE = {
 OPTIONAL_FIELDS = {
     "body", "code", "output", "options", "answer", "explanation", "error", "stdin", "tags",
     "mood", "note", "doodle", "proof", "fix", "files", "series", "added", "seed", "image", "traceback",
-    "alt", "rule", "judgement",
+    "alt", "rule", "judgement", "source",
     "setup", "tables", "quirk",  # SQL packs only
 }
 SQL_ONLY_FIELDS = {"setup", "tables", "quirk"}
@@ -130,6 +139,10 @@ MAX_OPTION_CHARS = 60
 NOTE_MAX_WORDS = 6
 RUN_TIMEOUT_SECONDS = 5
 REPEAT_RUNS = 12  # code using random or sets must print the same thing this many times
+NETWORK_RUNS = 4  # code that opens a socket (slower to start) must print the same thing this many times
+# Code that talks over a network: a socket, a web server or client, or a pack's proof helper.
+NETWORK = re.compile(r"\bsocket\b|\bhttp\.(server|client)\b|\burllib\.request\b|\bnetlab\b")
+OFFLINE_MESSAGE = "card code must stay offline"
 # random, set(), a set literal like {"chai", "tea"} (no colon, so not a dictionary), .add(
 UNSTEADY = re.compile(r"""\brandom\b|\bset\(|\{\s*["'][^{}:]*\}|\.add\(""")
 MAX_FILES = 2
@@ -180,6 +193,41 @@ ECHO_PRELUDE = (
 )
 
 
+# The checker has no internet and must never need it. Code that opens sockets may only reach this machine:
+# connecting, sending or looking up any other address fails with OFFLINE_MESSAGE.
+OFFLINE_PRELUDE = (
+    "def _offline():\n"
+    "    import ipaddress, socket\n"
+    "    def local(host):\n"
+    "        if host in (None, '', 'localhost', b'localhost'):\n"
+    "            return True\n"
+    "        if isinstance(host, bytes):\n"
+    "            host = host.decode()\n"
+    "        try:\n"
+    "            ip = ipaddress.ip_address(str(host).split('%')[0])\n"
+    "        except ValueError:\n"
+    "            return False\n"
+    "        return ip.is_loopback or ip.is_unspecified\n"
+    "    def check(host):\n"
+    f"        if not local(host):\n"
+    f"            raise OSError('{OFFLINE_MESSAGE}: it tried to reach ' + repr(host))\n"
+    "    def guard(real, pick):\n"
+    "        def wrapped(*args, **kwargs):\n"
+    "            check(pick(args))\n"
+    "            return real(*args, **kwargs)\n"
+    "        return wrapped\n"
+    "    addr = lambda a: a[1][0] if isinstance(a[1], tuple) else None\n"
+    "    s = socket.socket\n"
+    "    s.connect = guard(s.connect, addr)\n"
+    "    s.connect_ex = guard(s.connect_ex, addr)\n"
+    "    s.sendto = guard(s.sendto, lambda a: a[-1][0] if isinstance(a[-1], tuple) else None)\n"
+    "    for name in ('getaddrinfo', 'gethostbyname', 'gethostbyname_ex', 'gethostbyaddr'):\n"
+    "        setattr(socket, name, guard(getattr(socket, name), lambda a: a[0]))\n"
+    "_offline()\n"
+    "del _offline\n"
+)
+
+
 def run_once(
     runner: list[str], code: str, stdin: str | None, files: dict | None, seed: int | None = None
 ) -> tuple[int, str, str]:
@@ -187,6 +235,8 @@ def run_once(
     Returns (exit code, stdout, stderr); exit code -1 means it timed out."""
     if seed is not None and runner == RUNNERS["python"]:
         code = f"import random as _r\n_r.seed({int(seed)})\ndel _r\n" + code
+    if runner == RUNNERS["python"] and NETWORK.search(code):
+        code = OFFLINE_PRELUDE + code
     if stdin is not None and runner == RUNNERS["python"]:
         code = ECHO_PRELUDE + code
     if any(isinstance(name, str) and name.endswith(".py") for name in (files or {})) and runner == RUNNERS["python"]:
@@ -222,8 +272,11 @@ def run_code(
 ) -> tuple[int, str, str]:
     """Like run_once, but code using random or sets runs several times and must behave the same each time."""
     result = run_once(runner, code, stdin, files, seed)
-    if report is not None and UNSTEADY.search(code):
-        for _ in range(REPEAT_RUNS - 1):
+    if OFFLINE_MESSAGE in result[2] and report is not None:
+        report.error(where, f"{OFFLINE_MESSAGE}: it may only connect to 127.0.0.1 or localhost (the checker has no internet)")
+    runs = REPEAT_RUNS if UNSTEADY.search(code) else NETWORK_RUNS if NETWORK.search(code) else 1
+    if report is not None and runs > 1:
+        for _ in range(runs - 1):
             again = run_once(runner, code, stdin, files, seed)
             if again[:2] != result[:2]:
                 report.error(
@@ -305,9 +358,12 @@ def check_fields(card: dict, where: str, topic_ids: set[str], report: Report) ->
     for field in sorted(card.keys() - COMMON_REQUIRED - OPTIONAL_FIELDS):
         report.error(where, f"unknown field '{field}' (typo?)")
 
-    for field in ("id", "topic", "hook", "body", "code", "output", "answer", "explanation", "error", "stdin", "note", "proof", "fix", "series", "setup", "quirk"):
+    for field in ("id", "topic", "hook", "body", "code", "output", "answer", "explanation", "error", "stdin", "note", "proof", "fix", "series", "setup", "quirk", "source"):
         if field in card and not isinstance(card[field], str):
             report.error(where, f"'{field}' must be text")
+    for field in ("proof", "source"):
+        if isinstance(card.get(field), str) and not card[field].strip():
+            report.error(where, f"'{field}' is empty")
     if not isinstance(card.get("level"), int) or isinstance(card.get("level"), bool) or card.get("level", 0) < 1:
         report.error(where, "'level' must be a whole number, 1 or more")
     if card.get("topic") not in topic_ids:
@@ -374,8 +430,8 @@ def check_fields(card: dict, where: str, topic_ids: set[str], report: Report) ->
             report.error(where, "true/false cards have no 'options': the choices are always True and False")
         if card.get("answer") not in ("True", "False"):
             report.error(where, f"answer must be \"True\" or \"False\", got {card.get('answer')!r}")
-    elif "proof" in card:
-        report.error(where, "'proof' is only for true/false cards")
+    if ctype == "cover" and "proof" in card:
+        report.error(where, "a cover card claims nothing, so it has no 'proof'")
     if "mood" in card and card["mood"] not in MOODS:
         report.error(where, f"unknown mood {card['mood']!r} (known: {sorted(MOODS)})")
     if "doodle" in card and card["doodle"] not in DOODLES:
@@ -556,16 +612,34 @@ def order_swaps(lines: list[str]) -> list[tuple[str, str, list[str]]]:
     return out
 
 
-def check_proof(card: dict, where: str, runner: list[str], report: Report) -> None:
-    """A true/false card's hidden proof must print the card's answer."""
+def proof_expects(card: dict) -> str:
+    """What a card's proof must print: the card's answer, or True on a card without one (a fact, say)."""
+    return card["answer"] if isinstance(card.get("answer"), str) else "True"
+
+
+def check_proof(card: dict, where: str, runner: list[str], report: Report, helpers: Path | None = None) -> None:
+    """A card's hidden proof must print its answer (or True, on a card without one). Proofs can import the
+    modules in the pack's proofHelpers folder; the card's own code can't, so it stays code a learner can run."""
     proof = card.get("proof")
-    if not isinstance(proof, str):
+    if not isinstance(proof, str) or not proof.strip():
         return
+    if helpers is not None:
+        proof = f"import sys as _s\n_s.path.insert(0, {str(helpers)!r})\ndel _s\n" + proof
     status, stdout, stderr = run_code(runner, proof, None, card.get("files"), f"{where} (proof)", report)
+    expected = proof_expects(card)
     if status != 0:
         report.error(where, f"proof crashed: {stderr.strip().splitlines()[-1] if stderr.strip() else 'exit ' + str(status)}")
-    elif printed(stdout) != card.get("answer"):
-        report.error(where, f"proof printed {printed(stdout)!r}, but the card's answer is {card.get('answer')!r}")
+    elif printed(stdout) != expected:
+        what = "answer" if "answer" in card else "claim (a card without an answer proves it by printing True)"
+        report.error(where, f"proof printed {printed(stdout)!r}, but the card's {what} is {expected!r}")
+
+
+def check_source(card: dict, where: str, report: Report) -> None:
+    """In a pack with "sourceRequired": a card that neither runs code nor has a proof is a claim nothing
+    checks, so it must name where the claim comes from: an RFC, a book, a page."""
+    if card.get("type") == "cover" or "code" in card or "proof" in card or "source" in card:
+        return
+    report.error(where, "no code and no proof, so nothing checks it: name the 'source' its claim comes from (e.g. \"RFC 791, section 3.1\")")
 
 
 _RUFF: list[str] | None = None
@@ -740,6 +814,10 @@ def check_manifest_look(pack: dict, where_pack: str, report: Report) -> None:
         colors = pack["colors"]
         if not isinstance(colors, list) or not colors or any(c not in PALETTE for c in colors):
             report.error(where_pack, f"'colors' must be a list of palette names ({sorted(PALETTE)})")
+    if "sourceRequired" in pack and not isinstance(pack["sourceRequired"], bool):
+        report.error(where_pack, "'sourceRequired' must be true or false")
+    if "proofHelpers" in pack and (not isinstance(pack["proofHelpers"], str) or not FILE_NAME.match(pack["proofHelpers"])):
+        report.error(where_pack, "'proofHelpers' must name a folder in the pack, like \"proofs\"")
     if "outputFormat" in pack and pack["outputFormat"] not in OUTPUT_FORMATS:
         report.error(where_pack, f"'outputFormat' must be one of {sorted(OUTPUT_FORMATS)}")
     if "errorLine" in pack and (not isinstance(pack["errorLine"], str) or "{error}" not in pack["errorLine"]):
@@ -823,6 +901,16 @@ def check_pack(pack_dir: Path, seen_ids: dict[str, str], report: Report, show: b
     if is_sql and index_src and "'./data/tables.json'" not in index_src:
         report.error(str(index_path.relative_to(ROOT)), "doesn't import ./data/tables.json, so cards can't show the tables")
 
+    helpers = None
+    if isinstance(pack.get("proofHelpers"), str) and FILE_NAME.match(pack["proofHelpers"]):
+        helpers = pack_dir / pack["proofHelpers"]
+        if not helpers.is_dir():
+            report.error(where_pack, f"proofHelpers names {pack['proofHelpers']!r}, which isn't a folder in the pack")
+            helpers = None
+        elif runner != RUNNERS["python"]:
+            report.error(where_pack, "'proofHelpers' is only for packs whose runner is python")
+    source_required = pack.get("sourceRequired") is True
+
     id_prefix = pack.get("idPrefix", "")
     series_parts: dict[str, list[tuple[str, int, dict]]] = {}
     hooks: dict[str, str] = {}
@@ -860,6 +948,8 @@ def check_pack(pack_dir: Path, seen_ids: dict[str, str], report: Report, show: b
                     report.error(where, f"same hook as {hooks[key]}")
                 hooks[key] = str(card_id)
             check_fields(card, where, topic_ids, report)
+            if source_required:
+                check_source(card, where, report)
             image = card.get("image")
             if card.get("type") == "cover" and isinstance(image, str):
                 art = pack_dir / "art" / f"{image}.png"
@@ -884,7 +974,7 @@ def check_pack(pack_dir: Path, seen_ids: dict[str, str], report: Report, show: b
                 check_code(card, where, runner, report, show)
                 if card.get("type") == "pick":
                     check_pick(card, where, runner, report, show)
-                check_proof(card, where, runner, report)
+                check_proof(card, where, runner, report, helpers)
             elif "code" in card and not runner and not is_sql:
                 report.warn(where, "pack has no runner, so this code wasn't run")
     if series_parts or "series" in pack:
