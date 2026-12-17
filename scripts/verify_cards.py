@@ -38,7 +38,12 @@ For each pack in content/packs/<id>/ this script:
         runs, so a card can't promise one;
       - bug cards: `fix` is `code` with exactly one line changed. The broken
         code must crash with `error`, or print `output` (its wrong result);
-        the fix must run without crashing and behave differently.
+        the fix must run without crashing and behave differently;
+      - trace cards: the table of `watch`ed variables, before the first loop
+        and after each pass, must be exactly what Python records (see
+        scripts/tracecheck.py), and the blank cell must hold the answer;
+      - code that imports time or timeit is refused: a timing changes from
+        run to run, so speed is shown by counting steps instead;
   * checks series (multi-part mini projects): every part names a series
     listed in pack.json, a series' parts sit together in one file, and its
     last part is a try-it card holding the whole program (up to
@@ -72,6 +77,7 @@ import tempfile
 from pathlib import Path
 
 import sqlcheck
+import tracecheck
 
 ROOT = Path(__file__).resolve().parent.parent
 PACKS_DIR = ROOT / "content" / "packs"
@@ -80,7 +86,7 @@ PALETTE = set(json.loads((ROOT / "src" / "palette.json").read_text(encoding="utf
 DOODLES = set(json.loads((ROOT / "src" / "doodles" / "doodles.json").read_text(encoding="utf-8")))
 MOODS = {"arcade", "zine"}
 
-CARD_TYPES = {"fact", "syntax", "predict", "quiz", "truefalse", "bug", "order", "cover"}
+CARD_TYPES = {"fact", "syntax", "predict", "quiz", "truefalse", "bug", "order", "cover", "trace"}
 COMMON_REQUIRED = {"id", "type", "topic", "level", "hook"}
 REQUIRED_BY_TYPE = {
     "fact": {"body"},
@@ -91,12 +97,17 @@ REQUIRED_BY_TYPE = {
     "bug": {"code", "fix", "explanation"},
     "order": {"code", "output", "explanation"},
     "cover": {"image"},
+    "trace": {"code", "watch", "rows", "blank", "options", "answer", "explanation"},
 }
 OPTIONAL_FIELDS = {
     "body", "code", "output", "options", "answer", "explanation", "error", "stdin", "tags",
     "mood", "note", "doodle", "proof", "fix", "files", "series", "added", "seed", "image", "traceback",
     "setup", "tables", "quirk",  # SQL packs only
+    "watch", "rows", "blank",  # trace cards only
 }
+TRACE_ONLY_FIELDS = {"watch", "rows", "blank"}
+# Timings change from run to run (and phone to phone), so no card may rest on one.
+TIMING = re.compile(r"^\s*(?:import\s+(?:time|timeit)\b|from\s+(?:time|timeit)\s+import\b)", re.M)
 SQL_ONLY_FIELDS = {"setup", "tables", "quirk"}
 QUIRK_MAX_WORDS = 25
 OUTPUT_FORMATS = {"text", "table"}
@@ -413,6 +424,19 @@ def check_fields(card: dict, where: str, topic_ids: set[str], report: Report) ->
         if "error" in card:
             report.error(where, "an order card's program must run: its reward is seeing what it prints")
 
+    if ctype == "trace":
+        tracecheck.check_fields(card, where, report)
+    else:
+        for field in sorted(TRACE_ONLY_FIELDS & card.keys()):
+            report.error(where, f"'{field}' is only for trace cards")
+
+    for field in ("code", "fix", "proof"):
+        if isinstance(card.get(field), str) and TIMING.search(card[field]):
+            report.error(where, f"'{field}' imports time or timeit: timings change from run to run, so count steps instead")
+    for name, contents in (card.get("files") or {}).items() if isinstance(card.get("files"), dict) else []:
+        if isinstance(contents, str) and str(name).endswith(".py") and TIMING.search(contents):
+            report.error(where, f"{name} imports time or timeit: timings change from run to run, so count steps instead")
+
     if ctype == "cover":
         for field in ("code", "options", "answer", "explanation", "series"):
             if field in card:
@@ -568,6 +592,9 @@ def check_code(card: dict, where: str, runner: list[str], report: Report, show: 
     elif ctype == "syntax" and not expected_error and shown:
         report.error(where, f"Python printed {shown!r}; add it as the card's 'output'")
 
+    if ctype == "trace" and status == 0:
+        tracecheck.check_run(card, where, runner, run_once, report, show)
+
     fix = card.get("fix")
     if ctype == "bug" and isinstance(fix, str):
         fix_status, fix_stdout, fix_stderr = run_code(runner, fix, card.get("stdin"), card.get("files"), f"{where} (fix)", report)
@@ -625,6 +652,8 @@ def check_manifest_look(pack: dict, where_pack: str, report: Report) -> None:
         colors = pack["colors"]
         if not isinstance(colors, list) or not colors or any(c not in PALETTE for c in colors):
             report.error(where_pack, f"'colors' must be a list of palette names ({sorted(PALETTE)})")
+    if "language" in pack and (not isinstance(pack["language"], str) or not pack["language"].strip()):
+        report.error(where_pack, "'language' must be the language's name, e.g. \"Python\"")
     if "outputFormat" in pack and pack["outputFormat"] not in OUTPUT_FORMATS:
         report.error(where_pack, f"'outputFormat' must be one of {sorted(OUTPUT_FORMATS)}")
     if "errorLine" in pack and (not isinstance(pack["errorLine"], str) or "{error}" not in pack["errorLine"]):
