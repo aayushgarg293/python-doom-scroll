@@ -28,8 +28,9 @@ For each pack in content/packs/<id>/ this script:
         card's answer, True or False;
       - order cards: `code` is the program in the right order, and must
         print `output`. The app shows its lines jumbled. Swapping any two
-        neighbouring lines must not work just as well (that would be a
-        second right answer);
+        neighbouring lines, or two neighbouring blocks (a line with the
+        indented lines under it, like two whole functions), must not work
+        just as well (that would be a second right answer);
       - any printed `object at 0x…` fails: memory addresses change between
         runs, so a card can't promise one;
       - bug cards: `fix` is `code` with exactly one line changed. The broken
@@ -395,6 +396,37 @@ def check_fields(card: dict, where: str, topic_ids: set[str], report: Report) ->
                         report.warn(where, f"{name} line {n} is {len(line)} characters; it may scroll sideways on a phone")
 
 
+def order_swaps(lines: list[str]) -> list[tuple[str, str, list[str]]]:
+    """Other orders an order card's lines could be tapped in that are easy to land on: every two neighbouring
+    lines swapped, and every two neighbouring blocks (a line with the indented lines under it, like two
+    whole functions) swapped. Each comes as (what moved, what it swapped with, the new order)."""
+    out = []
+    for i in range(len(lines) - 1):
+        if lines[i] != lines[i + 1]:
+            out.append((f"lines {i + 1}", f"{i + 2}", lines[:i] + [lines[i + 1], lines[i]] + lines[i + 2 :]))
+
+    def indent(line: str) -> int:
+        return len(line) - len(line.lstrip(" "))
+
+    def block_end(start: int) -> int:
+        end = start + 1
+        while end < len(lines) and indent(lines[end]) > indent(lines[start]):
+            end += 1
+        return end
+
+    for a in range(len(lines)):
+        b = block_end(a)
+        if b >= len(lines) or indent(lines[b]) != indent(lines[a]):
+            continue
+        c = block_end(b)
+        if b - a == 1 and c - b == 1:
+            continue  # two single lines: already tried above
+        out.append(
+            (f"the block at line {a + 1}", f"the block at line {b + 1}", lines[:a] + lines[b:c] + lines[a:b] + lines[c:])
+        )
+    return out
+
+
 def check_proof(card: dict, where: str, runner: list[str], report: Report) -> None:
     """A true/false card's hidden proof must print the card's answer."""
     proof = card.get("proof")
@@ -437,13 +469,10 @@ def check_code(card: dict, where: str, runner: list[str], report: Report, show: 
     ctype = card["type"]
     if ctype == "order" and status == 0 and shown == card.get("output"):
         lines = code.split("\n")
-        for i in range(len(lines) - 1):
-            if lines[i] == lines[i + 1]:
-                continue
-            swapped = lines[:i] + [lines[i + 1], lines[i]] + lines[i + 2 :]
+        for first, second, swapped in order_swaps(lines):
             s_status, s_out, _ = run_code(runner, "\n".join(swapped), card.get("stdin"), card.get("files"))
             if s_status == 0 and printed(s_out) == shown:
-                report.error(where, f"lines {i + 1} and {i + 2} can swap and it still prints the same: two right answers")
+                report.error(where, f"{first} and {second} can swap and it still prints the same: two right answers")
     if ctype == "predict" and not expected_error:
         if shown != card.get("answer"):
             report.error(where, f"Python printed {shown!r}, but the card's answer is {card.get('answer')!r}")
