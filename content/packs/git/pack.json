@@ -1,0 +1,333 @@
+{
+  "id": "git",
+  "name": "Git & the terminal",
+  "tagline": "Learn the terminal and Git, one command at a time",
+  "colors": [
+    "ink",
+    "mint",
+    "haldi"
+  ],
+  "runner": "shell",
+  "prompt": "$ ",
+  "labels": {
+    "predict": "What does the terminal show?"
+  },
+  "idPrefix": "git-",
+  "topics": [
+    {
+      "id": "pwd",
+      "title": "Meet the terminal",
+      "order": 1,
+      "colors": [
+        "ink",
+        "mint",
+        "haldi"
+      ]
+    },
+    {
+      "id": "ls",
+      "title": "ls: look around",
+      "order": 2,
+      "colors": [
+        "mint",
+        "cobalt",
+        "gulabi"
+      ]
+    },
+    {
+      "id": "cd",
+      "title": "cd: move around",
+      "order": 3,
+      "colors": [
+        "haldi",
+        "neel",
+        "sindoor"
+      ]
+    },
+    {
+      "id": "mkdir",
+      "title": "mkdir: make folders",
+      "order": 4,
+      "colors": [
+        "peacock",
+        "gulabi",
+        "haldi"
+      ]
+    },
+    {
+      "id": "touch",
+      "title": "touch: make files",
+      "order": 5,
+      "colors": [
+        "cobalt",
+        "mint",
+        "sindoor"
+      ]
+    },
+    {
+      "id": "cat",
+      "title": "cat: read files",
+      "order": 6,
+      "colors": [
+        "gulabi",
+        "peacock",
+        "neel"
+      ]
+    },
+    {
+      "id": "echo",
+      "title": "echo and >",
+      "order": 7,
+      "colors": [
+        "sindoor",
+        "haldi",
+        "cobalt"
+      ]
+    },
+    {
+      "id": "cp",
+      "title": "cp: copy",
+      "order": 8,
+      "colors": [
+        "neel",
+        "mint",
+        "gulabi"
+      ]
+    },
+    {
+      "id": "mv",
+      "title": "mv: move and rename",
+      "order": 9,
+      "colors": [
+        "haldi",
+        "peacock",
+        "cobalt"
+      ]
+    },
+    {
+      "id": "rm",
+      "title": "rm, safely",
+      "order": 10,
+      "colors": [
+        "sindoor",
+        "ink",
+        "mint"
+      ]
+    },
+    {
+      "id": "paths",
+      "title": "Paths, .. and ~",
+      "order": 11,
+      "colors": [
+        "cobalt",
+        "gulabi",
+        "haldi"
+      ]
+    },
+    {
+      "id": "why",
+      "title": "Why Git",
+      "order": 12,
+      "colors": [
+        "ink",
+        "haldi",
+        "gulabi"
+      ]
+    },
+    {
+      "id": "init",
+      "title": "git init",
+      "order": 13,
+      "colors": [
+        "mint",
+        "sindoor",
+        "cobalt"
+      ]
+    },
+    {
+      "id": "status",
+      "title": "git status",
+      "order": 14,
+      "colors": [
+        "haldi",
+        "peacock",
+        "gulabi"
+      ]
+    },
+    {
+      "id": "add",
+      "title": "git add",
+      "order": 15,
+      "colors": [
+        "cobalt",
+        "gulabi",
+        "mint"
+      ]
+    },
+    {
+      "id": "commit",
+      "title": "git commit",
+      "order": 16,
+      "colors": [
+        "sindoor",
+        "neel",
+        "haldi"
+      ]
+    },
+    {
+      "id": "log",
+      "title": "git log",
+      "order": 17,
+      "colors": [
+        "peacock",
+        "haldi",
+        "cobalt"
+      ]
+    },
+    {
+      "id": "diff",
+      "title": "git diff",
+      "order": 18,
+      "colors": [
+        "gulabi",
+        "mint",
+        "neel"
+      ]
+    },
+    {
+      "id": "ignore",
+      "title": ".gitignore",
+      "order": 19,
+      "colors": [
+        "neel",
+        "haldi",
+        "sindoor"
+      ]
+    },
+    {
+      "id": "branches",
+      "title": "Branches",
+      "order": 20,
+      "colors": [
+        "mint",
+        "gulabi",
+        "cobalt"
+      ]
+    },
+    {
+      "id": "merge",
+      "title": "git merge",
+      "order": 21,
+      "colors": [
+        "cobalt",
+        "sindoor",
+        "mint"
+      ]
+    },
+    {
+      "id": "conflicts",
+      "title": "Merge conflicts",
+      "order": 22,
+      "colors": [
+        "sindoor",
+        "haldi",
+        "neel"
+      ]
+    },
+    {
+      "id": "undo",
+      "title": "Restore and undo",
+      "order": 23,
+      "colors": [
+        "peacock",
+        "gulabi",
+        "haldi"
+      ]
+    },
+    {
+      "id": "remotes",
+      "title": "Push, pull, clone",
+      "order": 24,
+      "colors": [
+        "neel",
+        "mint",
+        "gulabi"
+      ]
+    },
+    {
+      "id": "prs",
+      "title": "Pull requests",
+      "order": 25,
+      "colors": [
+        "haldi",
+        "cobalt",
+        "peacock"
+      ]
+    },
+    {
+      "id": "teamday",
+      "title": "A team day",
+      "order": 26,
+      "colors": [
+        "gulabi",
+        "ink",
+        "mint"
+      ]
+    }
+  ],
+  "sprinkleTopics": [
+    {
+      "id": "history",
+      "title": "The story of Git",
+      "colors": [
+        "ink"
+      ],
+      "mood": "zine"
+    },
+    {
+      "id": "world",
+      "title": "Git in the wild",
+      "colors": [
+        "peacock",
+        "haldi",
+        "gulabi"
+      ]
+    }
+  ],
+  "sprinkleEvery": 5,
+  "setups": [
+    {
+      "id": "shop-folder",
+      "says": "A chai-shop folder with menu.txt and prices.txt, not a repo yet"
+    },
+    {
+      "id": "shop-new-repo",
+      "says": "A brand-new repo; menu.txt isn't added yet"
+    },
+    {
+      "id": "shop-one-commit",
+      "says": "A repo with one commit: \"Add menu\""
+    },
+    {
+      "id": "shop-two-commits",
+      "says": "A repo with two commits on main"
+    },
+    {
+      "id": "shop-menu-branch",
+      "says": "Two commits on main, and a branch called menu with one more"
+    },
+    {
+      "id": "shop-conflict",
+      "says": "main and menu both changed the first line of menu.txt"
+    },
+    {
+      "id": "shop-with-server",
+      "says": "Your repo, pushed to a server; you're up to date"
+    },
+    {
+      "id": "shop-team",
+      "says": "You and Arjun each have a copy of the shop, shared through a server"
+    }
+  ],
+  "cardFiles": []
+}

@@ -4,8 +4,10 @@ Pack #3 in the same app, beside Python and SQL. Beginners are scared of the
 command line and of Git. This pack makes them comfortable with both, one
 command per card. Writers work from this file, so change it here first.
 
-**Status:** draft, waiting for Aayush's answers to the open questions at the
-end. No cards written yet.
+**Status:** plan approved. Hashes are masked (open question 1: Aayush chose
+masking). Wave 0 is done: the shell runner (`scripts/termcheck.py`), its tests,
+the pack skeleton and the shared setups. The pack isn't in
+`content/packs/index.ts` yet, so the app doesn't show it (question 2).
 
 ## Who it's for
 
@@ -95,7 +97,14 @@ so `git log` order after a merge matches a learner's.
    changes between Git versions. Push, pull and clone cards say in their body
    that Git also shows a few progress lines.
 3. Spaces at line ends go (Git pads `remote:` lines).
-4. Commit hashes: see the first open question.
+4. Every real object id in the card's repos (commits, files) is masked as
+   `●●●●●●●`, the same length: `[main ●●●●●●●] Add menu`,
+   `●●●●●●●..●●●●●●●  main -> main`. A learner's ids differ from ours, so the
+   card shows that there's a code without promising which one. Body text can
+   say "a code unique to your commit".
+
+Also dropped: Git's "hint: Waiting for your editor to close the file..."
+line, which a real terminal erases once the editor closes.
 
 **Refusals.**
 
@@ -419,7 +428,7 @@ About **214 cards**.
 | 2 | Newest first | Reading it upside down |
 | 3 | `-2`: only the last two | |
 | 4 | `--format="%an: %s"`: who did what | |
-| 5 | The full `git log` tour: commit id, Author, Date, message (if hashes may be shown; see open question 1) | |
+| 5 | The full `git log` tour: commit id (masked), Author, Date, message; your dates and ids will be your own | |
 | 6 | Every commit has a unique id; yours will differ from anyone's (quiz) | |
 | 7 | `git log -- menu.txt`: only commits that touched a file | |
 
@@ -601,7 +610,7 @@ clean; push only when CI's checks would pass.
 
 ## Open questions for Aayush
 
-1. **Hashes.** They show up in more than `git log`. `git commit` prints
+1. **Hashes.** *Decided: mask them.* They show up in more than `git log`. `git commit` prints
    `[main 7e89b22] Add menu`; push and pull print `7e89b22..b3319a9  main ->
    main`; a fast-forward merge prints `Updating ac49bde..3495923`; `git diff`
    prints `index d25ef14..6e5ebcd`. Under your rule (refuse every hash), those
