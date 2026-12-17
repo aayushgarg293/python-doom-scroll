@@ -31,6 +31,12 @@ import classes from './cards/20-classes.json';
 import classes2 from './cards/21-classes2.json';
 import recursion from './cards/22-recursion.json';
 import algorithms from './cards/23-algorithms.json';
+import packages from './cards/24-packages.json';
+import bank2 from './cards/25-projects2-1-bank.json';
+import reverseguess from './cards/25-projects2-2-reverseguess.json';
+import quizgame from './cards/25-projects2-3-quizgame.json';
+import foldersize from './cards/25-projects2-4-foldersize.json';
+import contacts from './cards/25-projects2-5-contacts.json';
 import history from './cards/history.json';
 import stories from './cards/stories.json';
 import world from './cards/world.json';
@@ -65,6 +71,12 @@ const pythonPack: Pack = {
     ...classes2,
     ...recursion,
     ...algorithms,
+    ...packages,
+    ...bank2,
+    ...reverseguess,
+    ...quizgame,
+    ...foldersize,
+    ...contacts,
     ...history,
     ...world,
     ...stories,

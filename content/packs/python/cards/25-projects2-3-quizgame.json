@@ -1,0 +1,95 @@
+[
+  {
+    "id": "py-projects2-quizgame-01",
+    "type": "syntax",
+    "topic": "projects2",
+    "series": "quizgame",
+    "level": 2,
+    "doodle": "question",
+    "hook": "New project: a quiz game. Each question becomes an object.",
+    "code": "class Question:\n    def __init__(self, text, ans):\n        self.text = text\n        self.ans = ans\nfirst = Question(\"2 + 3? \", \"5\")\nprint(first.text + first.ans)",
+    "output": "2 + 3? 5",
+    "body": "A `Question` holds two things: its text and its answer (`ans` for short). The text ends in a space, ready to be an `input()` prompt later. The answer is text too, `\"5\"` in quotes, because `input()` always hands back text."
+  },
+  {
+    "id": "py-projects2-quizgame-02",
+    "type": "predict",
+    "topic": "projects2",
+    "series": "quizgame",
+    "level": 2,
+    "hook": "Two questions in one list. Which answer does quiz[1] hold?",
+    "code": "class Question:\n    def __init__(self, text, ans):\n        self.text = text\n        self.ans = ans\nquiz = [Question(\"2 + 3? \", \"5\"),\n        Question(\"9 // 2? \", \"4\")]\nprint(quiz[1].ans, len(quiz))",
+    "added": [
+      5,
+      6,
+      7
+    ],
+    "options": [
+      "4 2",
+      "5 2",
+      "4.5 2",
+      "Error"
+    ],
+    "answer": "4 2",
+    "explanation": "A list can hold objects. quiz[1] is the second one, since counting starts at 0, and .ans reaches its answer: \"4\". len counts two questions."
+  },
+  {
+    "id": "py-projects2-quizgame-03",
+    "type": "bug",
+    "topic": "projects2",
+    "series": "quizgame",
+    "level": 2,
+    "hook": "The player types 5 for 2 + 3. The game says wrong.",
+    "code": "class Question:\n    def __init__(self, text, ans):\n        self.text = text\n        self.ans = ans\nfirst = Question(\"2 + 3? \", 5)\nsaid = input(first.text)\nprint(said == first.ans)",
+    "fix": "class Question:\n    def __init__(self, text, ans):\n        self.text = text\n        self.ans = ans\nfirst = Question(\"2 + 3? \", \"5\")\nsaid = input(first.text)\nprint(said == first.ans)",
+    "stdin": "5",
+    "output": "2 + 3? 5\nFalse",
+    "explanation": "input() always gives text, \"5\". The answer was stored as the number 5, and text never equals a number. Store the answer as text, \"5\", and they match."
+  },
+  {
+    "id": "py-projects2-quizgame-04",
+    "type": "predict",
+    "topic": "projects2",
+    "series": "quizgame",
+    "level": 2,
+    "note": "tidy the reply first",
+    "hook": "A player types Guido, with stray spaces. Still right?",
+    "code": "ans = \"guido\"\nsaid = \"  Guido \"\nprint(said == ans)\nsaid = said.strip().lower()\nprint(said == ans)",
+    "options": [
+      "False\nTrue",
+      "True\nTrue",
+      "False\nFalse",
+      "True\nFalse"
+    ],
+    "answer": "False\nTrue",
+    "explanation": ".strip() cuts spaces off both ends and .lower() makes every letter small, so the reply becomes \"guido\". Clean replies first, and a capital or a space never costs a point."
+  },
+  {
+    "id": "py-projects2-quizgame-05",
+    "type": "order",
+    "topic": "projects2",
+    "series": "quizgame",
+    "level": 2,
+    "hook": "Start the score at zero, check each answer, then report.",
+    "code": "score = 0\nfor ans in [\"5\", \"4\", \"8\"]:\n    if input(\"Answer? \") == ans:\n        score += 1\nprint(\"Score:\", score)",
+    "stdin": "5\n4.5\n8",
+    "output": "Answer? 5\nAnswer? 4.5\nAnswer? 8\nScore: 2",
+    "explanation": "score must exist before anything adds to it. The if goes inside the loop to check every answer, += 1 inside the if, and the print after the loop, so it runs once."
+  },
+  {
+    "id": "py-projects2-quizgame-06",
+    "type": "syntax",
+    "topic": "projects2",
+    "series": "quizgame",
+    "level": 2,
+    "tags": [
+      "try-it"
+    ],
+    "doodle": "sparkle",
+    "hook": "Your quiz game, ready to play. Type it out and run it.",
+    "code": "class Question:\n    def __init__(self, text, ans):\n        self.text = text\n        self.ans = ans\nquiz = [Question(\"2 + 3? \", \"5\"),\n        Question(\"9 // 2? \", \"4\"),\n        Question(\"2 ** 3? \", \"8\")]\nscore = 0\nfor q in quiz:\n    if input(q.text) == q.ans:\n        score += 1\nprint(f\"You got {score} out of 3\")",
+    "stdin": "5\n4.5\n8",
+    "output": "2 + 3? 5\n9 // 2? 4.5\n2 ** 3? 8\nYou got 2 out of 3",
+    "body": "Save it as `quiz_game.py` and play (`q` is short for question). Then make it yours: add questions, write `len(quiz)` instead of 3, and tidy each reply with `.strip().lower()` from part 4, so a stray space never costs a point."
+  }
+]

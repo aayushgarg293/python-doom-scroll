@@ -1,0 +1,104 @@
+[
+  {
+    "id": "py-projects2-foldersize-01",
+    "type": "syntax",
+    "topic": "projects2",
+    "series": "foldersize",
+    "level": 2,
+    "doodle": "idea",
+    "note": "dictionary = folder",
+    "hook": "A folder is a dictionary. A file is just its size.",
+    "code": "def size(box):\n    if not isinstance(box, dict):\n        return box\n    return 0\nprint(size(300))\nprint(size({\"a.jpg\": 120}))",
+    "output": "300\n0",
+    "body": "Picture a drive as a dictionary: each name holds a number (a file's size in KB, kilobytes) or another dictionary (a folder). `isinstance(box, dict)` asks: is this a dictionary? If not, it's a file, and its size is just its number. That's the base case. Folders get a stand-in `return 0` until the next part."
+  },
+  {
+    "id": "py-projects2-foldersize-02",
+    "type": "predict",
+    "topic": "projects2",
+    "series": "foldersize",
+    "level": 2,
+    "doodle": "question",
+    "hook": "Now size opens the folder and weighs each thing inside.",
+    "code": "def size(box):\n    if not isinstance(box, dict):\n        return box\n    inside = box.values()\n    return sum(map(size, inside))\ntrip = {\"a.jpg\": 120, \"b.jpg\": 80}\nprint(size(trip))",
+    "added": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "options": [
+      "200",
+      "120",
+      "0",
+      "Error"
+    ],
+    "answer": "200",
+    "explanation": "map runs size on each file in trip. Each is a number, so the base case hands back 120 and 80, and sum adds them.",
+    "body": "For a folder, `box.values()` gives everything inside it. `map(size, inside)` calls `size` on each of those, and `sum` adds the answers up. So `size` calls itself, but always on something smaller than before."
+  },
+  {
+    "id": "py-projects2-foldersize-03",
+    "type": "predict",
+    "topic": "projects2",
+    "series": "foldersize",
+    "level": 2,
+    "doodle": "star",
+    "note": "a folder in a folder",
+    "hook": "A folder hides inside the folder. Does size still cope?",
+    "code": "def size(box):\n    if not isinstance(box, dict):\n        return box\n    inside = box.values()\n    return sum(map(size, inside))\nprint(size({\"cv.pdf\": 9,\n    \"goa\": {\"a.jpg\": 300}}))",
+    "added": [
+      6,
+      7
+    ],
+    "options": [
+      "309",
+      "9",
+      "300",
+      "Error"
+    ],
+    "answer": "309",
+    "explanation": "cv.pdf is a file: 9. goa is a folder, so size calls itself on it, and that call hands back 300. 9 + 300 is 309.",
+    "body": "Nobody told `size` how deep the folders go, and it doesn't need to know. Each folder is weighed by another call of `size`, which opens whatever is inside. Ten folders deep works just the same."
+  },
+  {
+    "id": "py-projects2-foldersize-04",
+    "type": "bug",
+    "topic": "projects2",
+    "series": "foldersize",
+    "level": 2,
+    "hook": "The trip folder weighs None KB. Spot the bug.",
+    "code": "def size(box):\n    if not isinstance(box, dict):\n        return box\n    inside = box.values()\n    sum(map(size, inside))\ntrip = {\"a.jpg\": 120, \"b.jpg\": 80}\nprint(size(trip))",
+    "fix": "def size(box):\n    if not isinstance(box, dict):\n        return box\n    inside = box.values()\n    return sum(map(size, inside))\ntrip = {\"a.jpg\": 120, \"b.jpg\": 80}\nprint(size(trip))",
+    "output": "None",
+    "explanation": "Line 5 adds up the sizes, then throws the total away. A function that ends without return hands back None. return sends the total back to whoever asked."
+  },
+  {
+    "id": "py-projects2-foldersize-05",
+    "type": "truefalse",
+    "topic": "projects2",
+    "series": "foldersize",
+    "level": 2,
+    "doodle": "tick",
+    "hook": "Every file, however deep, passes through size's base case.",
+    "answer": "True",
+    "explanation": "size only stops at files, so every file ends up in the base case. One extra line there can note each file it meets.",
+    "body": "So `size` can count files too. Make an empty list, `found = []`, before the function, and put `found.append(box)` in the base case. After one call, `len(found)` is the number of files and `max(found)` is the biggest one.",
+    "proof": "found = []\ndef size(box):\n    if not isinstance(box, dict):\n        found.append(box)\n        return box\n    return sum(map(size, box.values()))\nsize({\"cv.pdf\": 9, \"goa\": {\"a.jpg\": 300, \"old\": {\"b.jpg\": 5}}})\nprint(sorted(found) == [5, 9, 300])"
+  },
+  {
+    "id": "py-projects2-foldersize-06",
+    "type": "syntax",
+    "topic": "projects2",
+    "series": "foldersize",
+    "level": 2,
+    "doodle": "rocket",
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Weigh a whole drive, count its files, find the biggest.",
+    "code": "found = []\ndef size(box):\n    if not isinstance(box, dict):\n        found.append(box)\n        return box\n    inside = box.values()\n    return sum(map(size, inside))\ndrive = {\"cv.pdf\": 9,\n         \"pics\": {\"goa.jpg\": 300}}\nprint(size(drive), \"KB\")\nprint(len(found), \"files\")\nprint(\"Biggest file:\", max(found))",
+    "output": "309 KB\n2 files\nBiggest file: 300",
+    "body": "Save this as `folder.py` and run it. Then grow the drive: put a folder inside `pics`, add an empty folder `{}`, and check the three answers still add up. `found` fills up as `size` walks, so call `size` once before reading it."
+  }
+]
