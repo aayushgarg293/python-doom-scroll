@@ -53,5 +53,51 @@
     "doodle": "rocket",
     "hook": "PayPal built the same page twice, in two languages.",
     "body": "In 2013, PayPal's account page was built by two teams at once: one in Java, one in JavaScript with Node.js. The Node version was finished almost twice as fast, by fewer people, in a third fewer lines of code. PayPal then moved many of its web apps to Node."
+  },
+  {
+    "id": "js-world-007",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "JavaScript also runs on tiny chips inside gadgets.",
+    "body": "A **microcontroller** is a whole small computer on one chip, the kind inside toys and gadgets. In 2013, Gordon Williams raised money on Kickstarter for **Espruino**, a little board that runs JavaScript on one. Plug it into a computer, type JavaScript, and its lights blink. No other language needed."
+  },
+  {
+    "id": "js-world-008",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "game",
+    "hook": "At a 2019 conference, the name badge was a JavaScript smartwatch.",
+    "body": "People at NodeConf EU, a Node.js conference in Ireland, got **Bangle.js**, a watch made by Gordon Williams, Espruino's creator, with the company NearForm. Its apps are written in JavaScript, and anyone can change them. After the conference it went on sale through Kickstarter, and a second model followed."
+  },
+  {
+    "id": "js-world-009",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "star",
+    "hook": "In 2019, npm's shelf of free code passed a million packages.",
+    "body": "**npm** started in 2010 as a way to share Node code. A **package** is a bundle of code someone wrote and shared, like a tool for dates or colours. On June 4, 2019, npm counted its millionth one. It has kept growing since: counts in 2026 run to several million."
+  },
+  {
+    "id": "js-world-010",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "rocket",
+    "hook": "In 2025, TypeScript became the most used language on GitHub.",
+    "body": "**GitHub** is a website where millions of coders keep and share code. Its yearly Octoverse report found that in August 2025, more people worked in **TypeScript** each month than in any other language, passing Python and JavaScript. TypeScript is JavaScript plus **types**: labels that catch mistakes before the code runs."
+  },
+  {
+    "id": "js-world-011",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "sparkle",
+    "note": "try it in a sheet",
+    "hook": "Google Sheets has JavaScript hiding inside it.",
+    "body": "**Google Apps Script**, launched in 2009, lets you write JavaScript that works with Google's apps. A short script can fill in a spreadsheet, add events to a calendar or send emails for you. Open a sheet, choose Extensions, then Apps Script, and you're writing JavaScript."
   }
 ]

@@ -71,5 +71,60 @@
     "doodle": "train",
     "hook": "In 2009, JavaScript escaped from the web browser.",
     "body": "Ryan Dahl built **Node.js**, which runs JavaScript straight on a computer, no browser needed. He showed it to the world at a conference in Berlin in November 2009. Every code card in this pack is checked by running it with Node."
+  },
+  {
+    "id": "js-history-009",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "speech",
+    "note": "that's why === exists",
+    "hook": "Early users asked for the loose ==. Its maker regrets saying yes.",
+    "body": "Soon after JavaScript first came out, users asked Brendan Eich to let `==` compare a number with text, so `12 == '12'` would be `true`. Text typed into web pages arrives as strings, so it seemed handy. He agreed, and later called it a big regret. In 1999 the rulebook added a second, strict one: `===`."
+  },
+  {
+    "id": "js-history-010",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "book",
+    "hook": "A famous JavaScript book calls == and != the evil twins.",
+    "body": "In May 2008, Douglas Crockford published *JavaScript: The Good Parts*, a slim book of about 170 pages. His idea: use the good bits and skip the rest. Its \"Bad Parts\" section says `==` and `!=` follow rules that are complicated and hard to remember, so use `===` and `!==` instead. Many style guides still say the same."
+  },
+  {
+    "id": "js-history-011",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "squiggle",
+    "hook": "JavaScript went ten years without a new edition. Here's why.",
+    "body": "The third edition of the rulebook came out in 1999. Work on a giant fourth, **ES4**, dragged on for years while the committee argued. At a meeting in Oslo in July 2008, they dropped it. A smaller **ES5** arrived in December 2009, and ES4 was never published. Many of its ideas came back later, in ES2015."
+  },
+  {
+    "id": "js-history-012",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "circle",
+    "hook": "New JavaScript features climb stages, and one stage is numbered 2.7.",
+    "body": "**TC39** is the committee at Ecma International that decides what goes into JavaScript. Its members come from browser makers and other tech companies, and it meets about every two months. An idea climbs from stage 0 to stage 4, and only stage 4 ideas join the next yearly edition. Stage 2.7, between 2 and 3, was added recently."
+  },
+  {
+    "id": "js-history-013",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "The way apps send data borrowed JavaScript's way of writing it.",
+    "body": "**JSON** (JavaScript Object Notation) is plain text for writing data, like a name and a score, so programs can swap it. Douglas Crockford described it on a web page in 2001 and set up json.org in 2002. It looks like JavaScript, yet almost every language can read it. It became an official standard in 2013."
+  },
+  {
+    "id": "js-history-014",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "heart",
+    "hook": "JavaScript's creator later helped start Mozilla, then Brave.",
+    "body": "In 1998, Netscape shared its browser's code with the world, and Brendan Eich helped found **Mozilla**, the project that later made the Firefox browser. In 2015 he co-founded **Brave Software**, whose Brave browser blocks ads and trackers. The person who made JavaScript has spent decades building the programs that run it."
   }
 ]

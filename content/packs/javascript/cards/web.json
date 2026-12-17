@@ -44,5 +44,60 @@
     "doodle": "rocket",
     "hook": "In 2008, Google started a race to run JavaScript faster.",
     "body": "Google's new browser, Chrome, came with a fresh **engine** called V8. An engine is the part that reads your code and runs it. V8 was so quick that other browsers rushed to catch up, and big apps inside a web page started to feel smooth."
+  },
+  {
+    "id": "js-web-006",
+    "type": "fact",
+    "topic": "web",
+    "level": 1,
+    "doodle": "book",
+    "hook": "The first web browser could also edit the pages it showed.",
+    "body": "Tim Berners-Lee wrote it at CERN on a NeXT computer and had it working by Christmas Day 1990. He named it **WorldWideWeb**, then renamed it **Nexus**, so nobody would mix up the program with the web itself. You could read a page and change it in the same window."
+  },
+  {
+    "id": "js-web-007",
+    "type": "fact",
+    "topic": "web",
+    "level": 1,
+    "doodle": "question",
+    "hook": "Around 2002, nearly everyone online used the same browser.",
+    "body": "After the **browser wars** of the late 1990s, Microsoft's Internet Explorer beat Netscape. It came free with Windows. By 2002 and 2003, it had about 95% of users, by most counts. With little competition left, Microsoft went five years between Internet Explorer 6 (2001) and 7 (2006)."
+  },
+  {
+    "id": "js-web-008",
+    "type": "fact",
+    "topic": "web",
+    "level": 1,
+    "doodle": "heart",
+    "hook": "Fans paid for a Firefox ad in the New York Times.",
+    "body": "Firefox 1.0, a free browser from Mozilla, came out on November 9, 2004. Its fans raised the money for a two-page ad in the New York Times that December, printed with the names of thousands of people who chipped in. Firefox went on to win back many users from Internet Explorer."
+  },
+  {
+    "id": "js-web-009",
+    "type": "fact",
+    "topic": "web",
+    "level": 1,
+    "doodle": "tick",
+    "hook": "One library made JavaScript behave the same in every browser.",
+    "body": "In the 2000s, each browser ran JavaScript a little differently, which drove coders mad. In January 2006, John Resig showed **jQuery** at BarCamp NYC. A **library** is ready-made code you use in your own. jQuery smoothed out the differences with short commands. In 2026, W3Techs still found it on over 60% of the top 10 million websites."
+  },
+  {
+    "id": "js-web-010",
+    "type": "fact",
+    "topic": "web",
+    "level": 1,
+    "doodle": "game",
+    "hook": "Flash ran the web's games and videos, then shut down on schedule.",
+    "body": "For years, **Flash**, a **plug-in** (an add-on you installed in your browser) from Adobe, powered web games, cartoons and videos. In July 2017, Adobe announced its end. Support stopped on December 31, 2020, and from January 12, 2021, Flash content was blocked. By then, browsers did those jobs with HTML5 and JavaScript."
+  },
+  {
+    "id": "js-web-011",
+    "type": "fact",
+    "topic": "web",
+    "level": 1,
+    "doodle": "squiggle",
+    "note": "wat?!",
+    "hook": "A four-minute joke talk about JavaScript became a programmer classic.",
+    "body": "In 2012, Gary Bernhardt gave a short talk called **Wat** at CodeMash, a conference in Ohio. He typed tiny sums into Ruby and JavaScript, got baffling answers, and the room laughed at each one. Many of JavaScript's \"wat\" moments come from type conversion, the same rules behind `'5' * 2` and the loose `==`."
   }
 ]
