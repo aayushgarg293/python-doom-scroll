@@ -1,1 +1,114 @@
-[]
+[
+  {
+    "id": "dsa-history-001",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "book",
+    "hook": "Big O is older than computers. It began in 1894.",
+    "body": "The German mathematician Paul Bachmann used a big letter O in an 1894 book on number theory. O stood for *Ordnung*, German for \"order\". Edmund Landau later made it popular. Decades on, computer scientists borrowed it to say how fast an algorithm's work grows."
+  },
+  {
+    "id": "dsa-history-002",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "speech",
+    "hook": "Big O has two lesser-known cousins: Omega and Theta.",
+    "body": "Big O means \"grows no faster than this\". In 1976 Donald Knuth wrote a short paper, \"Big Omicron and Big Omega and Big Theta\", asking computing to also use Ω (omega, \"at least this\") and Θ (theta, \"exactly this rate\"). In everyday talk, most people still say O."
+  },
+  {
+    "id": "dsa-history-003",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "A 1965 paper asked: how much work does a problem really need?",
+    "body": "Juris Hartmanis and Richard Stearns measured problems by the steps and memory a machine needs to solve them. Their 1965 paper, \"On the Computational Complexity of Algorithms\", gave a whole field its name: **complexity theory**. In 1993 it won them the Turing Award, computing's top prize."
+  },
+  {
+    "id": "dsa-history-004",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "speech",
+    "hook": "Knuth: optimising too early is the root of all evil.",
+    "body": "In a 1974 paper, Donald Knuth wrote: \"We should forget about small efficiencies, say about 97% of the time: premature optimization is the root of all evil.\" His point: write clear code first. Then find the slow part, and fix its algorithm, not every line."
+  },
+  {
+    "id": "dsa-history-005",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "Why do lists start at 0? Dijkstra wrote a note.",
+    "body": "In a short 1982 note, \"Why numbering should start at zero\", Edsger Dijkstra argued for counting from 0. Write the positions as 0 ≤ i < n and the end number, n, is exactly how many items there are. Python agrees: `range(5)` gives 0 to 4, five numbers.",
+    "code": "team = [\"Rohit\", \"Virat\", \"Gill\"]\nprint(team[0])\nprint(list(range(len(team))))",
+    "output": "Rohit\n[0, 1, 2]"
+  },
+  {
+    "id": "dsa-history-006",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "rocket",
+    "hook": "A statistician heard a puzzle and solved it within a minute.",
+    "body": "In 1977 Ulf Grenander asked: in a list of numbers, which unbroken stretch has the biggest total? Michael Shamos found a fast answer and presented the puzzle at a Carnegie Mellon seminar. Statistician Jay Kadane, in the audience, came up with a faster one, a single pass, within about a minute."
+  },
+  {
+    "id": "dsa-history-007",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "star",
+    "hook": "Dijkstra's flag puzzle still turns up in interviews.",
+    "body": "In his 1976 book *A Discipline of Programming*, Edsger Dijkstra set a puzzle: red, white and blue balls lie in a jumbled row. Sort them into the stripes of the Dutch flag by swapping. Three pointers do it in one pass. Interviewers now ask it as \"sort a list of 0s, 1s and 2s\"."
+  },
+  {
+    "id": "dsa-history-008",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "idea",
+    "hook": "Two prize winners found text by turning words into numbers.",
+    "body": "In 1987 Richard Karp and Michael Rabin, both Turing Award winners, published a clever search. Turn each window of text into a number, a **hash**, and compare it with the word's number. Sliding one letter along updates the number cheaply. Only when the numbers match do you check the letters."
+  },
+  {
+    "id": "dsa-history-009",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "book",
+    "hook": "Hashing began in a 1953 IBM memo.",
+    "body": "In January 1953 Hans Peter Luhn wrote an internal memo at IBM: to find a record fast, turn its key into a number that says which bucket to look in, and chain together records that share a bucket. That's hashing, the idea inside every Python dict and set."
+  },
+  {
+    "id": "dsa-history-010",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "bug",
+    "hook": "In 2011, researchers slowed web servers down with clashing keys.",
+    "body": "At a hacker conference in Berlin in December 2011, Alexander Klink and Julian Wälde showed an attack: send a server thousands of keys with the same hash, and every dict lookup becomes a long search. Python's fix: since 3.3, string hashes get a new random seed each time Python starts. That's why `hash(\"chai\")` differs from run to run."
+  },
+  {
+    "id": "dsa-history-011",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "heart",
+    "hook": "Dictionaries remember your order thanks to a memory-saving idea.",
+    "body": "In 2012 Raymond Hettinger, a Python core developer, suggested a more compact layout for dicts. CPython 3.6 (2016) used it, and as a side effect dicts kept keys in the order you added them. Python 3.7 (2018) made that order a promise.",
+    "code": "scores = {}\nscores[\"Virat\"] = 82\nscores[\"Rohit\"] = 45\nscores[\"Ashwin\"] = 12\nprint(list(scores))",
+    "output": "['Virat', 'Rohit', 'Ashwin']"
+  },
+  {
+    "id": "dsa-history-012",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "question",
+    "hook": "This children's counting game became a famous interview filter.",
+    "body": "FizzBuzz: count from 1 to 100, but say \"Fizz\" for multiples of 3, \"Buzz\" for multiples of 5 and \"FizzBuzz\" for both. In 2007 Imran Ghory blogged that many job applicants couldn't write it, and Jeff Atwood's blog spread the story. Try writing it yourself now."
+  }
+]

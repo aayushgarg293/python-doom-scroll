@@ -1,1 +1,113 @@
-[]
+[
+  {
+    "id": "dsa-world-001",
+    "type": "fact",
+    "topic": "world",
+    "level": 2,
+    "doodle": "train",
+    "hook": "Twenty cities make 60 quadrillion round trips. Which is shortest?",
+    "body": "Fix the start city, order the other 19, then halve, since each trip can be driven backwards. That's the **travelling salesman problem**. Nobody knows a method that is always fast for it. Whether one exists is part of P vs NP, a $1 million Millennium Prize problem.",
+    "code": "import math\nothers = 19\nprint(math.factorial(others) // 2)",
+    "output": "60822550204416000"
+  },
+  {
+    "id": "dsa-world-002",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "rocket",
+    "hook": "Faster chips gave 1,000×. Better algorithms gave 43,000×.",
+    "body": "A 2010 report to the US President looked at one big planning problem. Solved in 1988 with that day's computers and methods, it would have taken 82 years. By 2003 it took about a minute. Faster hardware explained about 1,000× of that; better algorithms about 43,000×."
+  },
+  {
+    "id": "dsa-world-003",
+    "type": "fact",
+    "topic": "world",
+    "level": 2,
+    "doodle": "arrow",
+    "hook": "Add 100 items to a list. It grows only 11 times.",
+    "body": "A Python list keeps spare room at its end. When that runs out, it grabs a bigger chunk of memory at once, not one slot. So most `append`s just drop into spare room. That's why `append` is O(1) **on average over many appends** (\"amortised\"), though now and then one is slow.",
+    "code": "import sys\nnums, sizes = [], set()\nfor i in range(100):\n    nums.append(i)\n    sizes.add(sys.getsizeof(nums))\nprint(len(sizes))",
+    "output": "11"
+  },
+  {
+    "id": "dsa-world-004",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "arrow",
+    "hook": "Much of the internet's data travels inside a sliding window.",
+    "body": "TCP, one of the internet's core rule books, lets a sender have only a window's worth of data on its way without a reply. Each time the receiver says \"got it\", the window slides forward. It's the same idea as a sliding window over a list."
+  },
+  {
+    "id": "dsa-world-005",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "question",
+    "hook": "One thumbs-up emoji, but len() says 2.",
+    "body": "`len()` counts **code points**: the numbered building blocks of Unicode, the world's list of characters. The skin tone is its own code point, glued onto the thumb. Many Indian scripts work alike: a letter with a vowel sign is two code points.",
+    "code": "print(len(\"👍\"))\nprint(len(\"👍🏽\"))",
+    "output": "1\n2"
+  },
+  {
+    "id": "dsa-world-006",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "squiggle",
+    "hook": "Your DNA is a string about 3 billion letters long.",
+    "body": "The human genome is written with four letters, A, C, G and T, about 3 billion of them. Finding a gene means searching that giant string for a pattern. BLAST, a 1990 tool for finding similar stretches of DNA, became one of the most cited science papers ever.",
+    "code": "dna = \"GATTACA\"\nprint(dna.count(\"A\"))\nprint(dna.find(\"TAC\"))",
+    "output": "3\n3"
+  },
+  {
+    "id": "dsa-world-007",
+    "type": "fact",
+    "topic": "world",
+    "level": 2,
+    "doodle": "sparkle",
+    "hook": "The fastest way to find a word: don't read every letter.",
+    "body": "Robert Boyer and J Strother Moore's 1977 search checks the last letter of the word first. If the text there has a letter that isn't in the word at all, it jumps a whole word's length ahead. So longer words are often found faster. GNU grep, a classic search tool, uses this idea."
+  },
+  {
+    "id": "dsa-world-008",
+    "type": "fact",
+    "topic": "world",
+    "level": 2,
+    "doodle": "question",
+    "hook": "Python's hash of 5 is 5. The hash of -1 isn't -1.",
+    "body": "For small whole numbers, Python's hash is just the number. Except -1: inside CPython, which is written in C, -1 means \"something went wrong\". So `hash(-1)` is quietly -2, the same as `hash(-2)`. Two keys, one hash: a **collision**, and dicts handle it fine.",
+    "code": "print(hash(5))\nprint(hash(-1))\nprint(hash(-2))",
+    "output": "5\n-2\n-2"
+  },
+  {
+    "id": "dsa-world-009",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "heart",
+    "hook": "Just 23 people make a shared birthday more likely than not.",
+    "body": "With 23 people, the chance that two share a birthday is just over 50%. Hash tables face the same maths: drop keys into slots, and **collisions** (two keys, one slot) show up far sooner than you'd guess. So dicts are built to handle them, not avoid them.",
+    "code": "p = 1\nfor k in range(23):\n    p *= (365 - k) / 365\nprint(round(1 - p, 3))",
+    "output": "0.507"
+  },
+  {
+    "id": "dsa-world-010",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "tick",
+    "hook": "Every Git commit is named by a hash.",
+    "body": "That code like `3f2a9c1` on GitHub is the start of a 40-character name. By default Git makes it with SHA-1, a hash of the commit's contents. Change one letter anywhere and the name changes completely, so Git spots changes and tells versions apart instantly."
+  },
+  {
+    "id": "dsa-world-011",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "speech",
+    "hook": "Google's head of people called brainteasers a complete waste of time.",
+    "body": "In a 2013 interview with The New York Times, Laszlo Bock, who ran people operations (hiring included) at Google, took on questions like \"How many golf balls can you fit into an airplane?\" They don't predict anything, he said, and mostly make the interviewer feel smart."
+  }
+]
