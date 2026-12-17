@@ -77,6 +77,9 @@ ties; cities and categories repeat, so GROUP BY has groups; Tigers play 3
 innings and the others 2, so HAVING has something to filter. Whole numbers and
 text only: decimals and dates print differently in each database.
 
+Stage 2 adds a fifth table, **exams** (two test scores for four students, with
+ties on purpose, for ranking): see `STAGE2.md`.
+
 ## How a SQL card works
 
 - **What does this return?** A result is a small table. In the card JSON it's

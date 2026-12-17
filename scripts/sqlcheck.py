@@ -452,9 +452,9 @@ def run_card_sql(
                 report.warn(w, f"result line {n} is {len(line)} characters; it may scroll sideways on a phone")
         last = top_level(code[-1])
         if len(ref.rows) >= 2 and not has_order_by(code[-1]) and re.search(
-            r"\b(GROUP\s+BY|JOIN|DISTINCT|UNION|INTERSECT|EXCEPT)\b", last, re.I
+            r"\b(GROUP\s+BY|JOIN|DISTINCT|UNION|INTERSECT|EXCEPT|OVER)\b", last, re.I
         ):
-            report.error(w, "add ORDER BY: grouped, joined or DISTINCT rows can come back in any order")
+            report.error(w, "add ORDER BY: grouped, joined, combined (UNION ...), windowed (OVER) or DISTINCT rows can come back in any order")
 
     if card.get("quirk") or not cross:
         return ref, text
