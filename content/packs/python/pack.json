@@ -233,6 +233,26 @@
         "sindoor",
         "neel"
       ]
+    },
+    {
+      "id": "packages",
+      "title": "Packages & virtual environments",
+      "order": 24,
+      "colors": [
+        "peacock",
+        "haldi",
+        "gulabi"
+      ]
+    },
+    {
+      "id": "projects2",
+      "title": "Stage 2 projects",
+      "order": 25,
+      "colors": [
+        "cobalt",
+        "gulabi",
+        "mint"
+      ]
     }
   ],
   "sprinkleTopics": [
@@ -284,6 +304,26 @@
     {
       "id": "todo",
       "title": "To-do list that remembers"
+    },
+    {
+      "id": "bank",
+      "title": "Bank account"
+    },
+    {
+      "id": "reverseguess",
+      "title": "The computer guesses"
+    },
+    {
+      "id": "quizgame",
+      "title": "Quiz game"
+    },
+    {
+      "id": "foldersize",
+      "title": "How big is this folder?"
+    },
+    {
+      "id": "contacts",
+      "title": "Contact book"
     }
   ],
   "cardFiles": [
@@ -314,6 +354,12 @@
     "cards/21-classes2.json",
     "cards/22-recursion.json",
     "cards/23-algorithms.json",
+    "cards/24-packages.json",
+    "cards/25-projects2-1-bank.json",
+    "cards/25-projects2-2-reverseguess.json",
+    "cards/25-projects2-3-quizgame.json",
+    "cards/25-projects2-4-foldersize.json",
+    "cards/25-projects2-5-contacts.json",
     "cards/history.json",
     "cards/world.json",
     "cards/stories.json"

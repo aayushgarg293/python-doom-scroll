@@ -52,3 +52,24 @@ brackets at code, the lightbulb at "thinking".
 
 Make 3 or 4 versions and pick the one that's still clear when shrunk to the
 size of a thumbnail.
+
+## Stage 3: "Good habits" (`stage3-cover.png`)
+
+Not made yet. Prompt for Codex:
+
+> A square illustration for a mobile learning app, in a hand-drawn doodle
+> style. The same friendly cartoon snake (not the Python logo), now wearing
+> small round glasses, holding a big magnifying glass and peering at a little
+> cartoon beetle sitting on a sheet of paper with a few wavy lines on it (no
+> real writing). A small green tick mark and a small checklist box beside the
+> paper. Two small sparkle marks. Style: thick, even, slightly wobbly ink
+> outlines in near-black #1C1410, rounded line ends, like a felt-tip marker
+> sketch; flat colour fills only, no gradients, no shading, no 3D, no
+> texture. Limited palette: turmeric yellow #F2B630, vermilion red #D63A2F,
+> teal #0E7C7B, pink #FF6FB1, mint #34D399; leave plenty of white space.
+> Plain flat background #FFF9EA. Centred, with a generous margin so nothing
+> touches the edges. No words, no letters, no numbers, no logos, no
+> signature. 1024 × 1024.
+
+Why these things: the magnifying glass and the beetle are debugging, the
+glasses are careful reading, the tick and checklist are tests.

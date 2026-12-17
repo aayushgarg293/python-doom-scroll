@@ -31,7 +31,7 @@ v0 (build these first):
 - `quiz`: multiple choice on a concept
 - `truefalse` (added after v0): a statement on a paper chit; drag it left for False, right for True (or tap the buttons)
 - `bug` (added in wave 1): spot the bug. Numbered code lines; tap the broken one, then see the fixed line
-- `order` (added in wave 5): put it in order. The code's lines come jumbled; tap them in the order they run. `code` is the right order, `output` what it prints. 3–7 lines, and no two neighbouring lines may swap and still print the same (the checker tries every swap), so there is only one right answer
+- `order` (added in wave 5): put it in order. The code's lines come jumbled; tap them in the order they run. `code` is the right order, `output` what it prints. 3–7 lines, and no two neighbouring lines or blocks (like two whole functions) may swap and still print the same (the checker tries every such swap), so there is only one right answer
 - `cover` (added for stage 2): opens a stage with one illustration, a title (`hook`) and a line of text (`body`). Its `image` names a PNG in the pack's `art/` folder, which the pack's `index.ts` imports into `images`. Art style and Codex prompts: `content/packs/python/art/BRIEF.md`
 - series (added in wave 4): a mini project told over several cards ("Part 2/5"). Not a card type but a field, so every part can still be a predict, bug or syntax card
 
@@ -109,7 +109,7 @@ Decided with Aayush on a mockup canvas (four directions compared; D won). Keep t
 
 History & fun-fact cards are sprinkled throughout and aren't tied to the path.
 
-After topic 17, later stages continue in the same feed (outline in `content/packs/python/PLAN.md`; stage 2's detailed map is `STAGE2.md` beside it): thinking like a programmer (OOP, comprehensions, recursion, algorithm basics), good habits (style, debugging, testing), how Python works inside (names vs objects, memory, bytecode), and famous libraries (NumPy, pandas, Matplotlib). Deep data structures and algorithms get their own pack.
+After topic 17, later stages continue in the same feed (outline in `content/packs/python/PLAN.md`; stage 2's and stage 3's detailed maps are `STAGE2.md` and `STAGE3.md` beside it): thinking like a programmer (OOP, comprehensions, recursion, algorithm basics), good habits (style, debugging, testing), how Python works inside (names vs objects, memory, bytecode), and famous libraries (NumPy, pandas, Matplotlib). Deep data structures and algorithms get their own pack.
 
 ## Writing style for cards
 

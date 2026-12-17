@@ -7,7 +7,7 @@ Stage 2 gives them the tools that make programs **shorter** (comprehensions,
 functions as values), **organised** (classes) and **smarter** (recursion,
 algorithms). The writers work from this file, so change it here first.
 
-**Status:** waves 5–7 done (topics 18–23: 187 cards with 18 put-in-order cards, plus 35 facts and the stage cover), 787 cards in the pack. Next: wave 8, packages and the stage 2 projects.
+**Status:** done. Waves 5–8 shipped topics 18–25: 240 cards (23 of them put-in-order), plus 43 facts and the stage cover, so the pack has 848 cards. Next: stage 3, good habits (see PLAN.md).
 
 ## What stays the same
 
@@ -40,9 +40,10 @@ algorithms). The writers work from this file, so change it here first.
   instead.
 - **Try-it cards may run to 12 lines** (wave 6), like a series finale: a
   class with two methods doesn't fit in 7.
-- **Your own modules** (wave 8). The checker will let a card's `files`
-  include a `.py` file that the card's code can `import`. Then "make your own
-  module" is shown for real.
+- **Your own modules** (wave 8, built). A card's `files` may hold a `.py`
+  file that its code imports; the app labels it and the card's code `main.py`.
+- **Order cards also swap whole blocks** (wave 8): two independent functions
+  could trade places and still work, so the checker tries that too.
 
 ## The waves
 
