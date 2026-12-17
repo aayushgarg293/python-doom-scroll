@@ -1,1 +1,317 @@
-[]
+[
+  {
+    "id": "sql-subqueries-001",
+    "type": "syntax",
+    "topic": "subqueries",
+    "level": 1,
+    "note": "inside out!",
+    "doodle": "circle",
+    "hook": "Who got the top mark? Ask two questions in one.",
+    "code": "SELECT name, marks\nFROM students\nWHERE marks = (\n  SELECT MAX(marks)\n  FROM students\n);",
+    "output": "name | marks\nMeera | 91",
+    "body": "A query can hold another query in brackets: a **subquery**. The inner one runs first and finds the top mark, 91. The outer one then reads it as `WHERE marks = 91` and finds who scored it. You never had to look up 91 yourself."
+  },
+  {
+    "id": "sql-subqueries-002",
+    "type": "predict",
+    "topic": "subqueries",
+    "level": 1,
+    "hook": "Who beat the class average? The first thing everyone tries.",
+    "code": "SELECT name\nFROM students\nWHERE marks > AVG(marks);",
+    "options": [
+      "name\nRiya\nMeera\nDev",
+      "name\nMeera",
+      "name\nArjun\nKabir\nZoya",
+      "Error"
+    ],
+    "answer": "Error",
+    "error": "aggregate misuse",
+    "explanation": "WHERE checks one row at a time, and one row has no average. AVG needs all six rows at once, so the database won't allow it in WHERE."
+  },
+  {
+    "id": "sql-subqueries-003",
+    "type": "syntax",
+    "topic": "subqueries",
+    "level": 1,
+    "doodle": "arrow",
+    "hook": "The fix: let a little query work out the average.",
+    "code": "SELECT name, marks\nFROM students\nWHERE marks > (\n  SELECT AVG(marks)\n  FROM students\n);",
+    "output": "name | marks\nRiya | 82\nMeera | 91\nDev | 88",
+    "body": "The inner query looks at all six students and works out the average: about 76.67. The outer query then checks each student against that one number. Riya (82), Meera (91) and Dev (88) beat it. The brackets keep the two queries apart, so AVG gets every row it needs."
+  },
+  {
+    "id": "sql-subqueries-004",
+    "type": "quiz",
+    "topic": "subqueries",
+    "level": 1,
+    "doodle": "question",
+    "hook": "In the above-average query, what does the inner part hand over?",
+    "options": [
+      "One number: the average, about 76.67",
+      "All six marks",
+      "The names Riya, Meera and Dev",
+      "A yes or no for each student"
+    ],
+    "answer": "One number: the average, about 76.67",
+    "explanation": "AVG squeezes six marks into one number. So WHERE compares each student's marks with that single value, just as if you'd typed it."
+  },
+  {
+    "id": "sql-subqueries-005",
+    "type": "bug",
+    "topic": "subqueries",
+    "level": 1,
+    "hook": "Dishes pricier than average. Why won't the database even start?",
+    "code": "SELECT item, price\nFROM menu\nWHERE price > (\n  AVG(price)\n  FROM menu\n);",
+    "fix": "SELECT item, price\nFROM menu\nWHERE price > (\n  SELECT AVG(price)\n  FROM menu\n);",
+    "error": "syntax error",
+    "explanation": "The inner query is a full query, so it needs its own SELECT. With it, the average comes out near 31.67, and Masala Dosa (60) and Lassi (40) beat it."
+  },
+  {
+    "id": "sql-subqueries-006",
+    "type": "predict",
+    "topic": "subqueries",
+    "level": 1,
+    "doodle": "train",
+    "hook": "Who lives in the same city as Kabir?",
+    "code": "SELECT name\nFROM students\nWHERE city = (\n  SELECT city\n  FROM students\n  WHERE name = 'Kabir'\n);",
+    "options": [
+      "name\nRiya",
+      "name\nRiya\nKabir",
+      "name\nPune",
+      "Error"
+    ],
+    "answer": "name\nRiya\nKabir",
+    "explanation": "The inner query finds Kabir's city: Pune. The outer one keeps everyone in Pune, and that includes Kabir himself, next to Riya.",
+    "body": "A subquery doesn't have to be an average. Any query that returns one value works with `=`: here, a city. To leave Kabir out, add `AND name <> 'Kabir'` at the end of the outer query."
+  },
+  {
+    "id": "sql-subqueries-007",
+    "type": "quiz",
+    "topic": "subqueries",
+    "level": 1,
+    "doodle": "question",
+    "hook": "The inner query finds two students. Can = handle that?",
+    "code": "SELECT name\nFROM students\nWHERE id = (\n  SELECT student_id\n  FROM orders\n  WHERE item_id = 1\n);",
+    "options": [
+      "PostgreSQL and MySQL refuse it",
+      "It finds Riya and Kabir",
+      "It finds nobody",
+      "It finds every student"
+    ],
+    "answer": "PostgreSQL and MySQL refuse it",
+    "explanation": "Chai (item 1) was ordered by students 1 and 4. `=` compares with one value, and two don't fit, so the database refuses. A list is a job for IN.",
+    "quirk": "SQLite doesn't refuse: it quietly uses the first row the inner query finds, and shows only Riya."
+  },
+  {
+    "id": "sql-subqueries-008",
+    "type": "syntax",
+    "topic": "subqueries",
+    "level": 1,
+    "note": "the list writes itself",
+    "hook": "A whole list from one query, checked with IN.",
+    "code": "SELECT name\nFROM students\nWHERE id IN (\n  SELECT student_id\n  FROM orders\n)\nORDER BY name;",
+    "output": "name\nDev\nKabir\nMeera\nRiya",
+    "body": "You met `IN ('Pune', 'Delhi')` with a list you typed. Here a subquery makes the list: every `student_id` in orders (1, 1, 3, 4, 6, 3, 4). Repeats don't matter, since IN only asks \"is this id in there?\" So each buyer shows up once, Riya too, though she ordered twice."
+  },
+  {
+    "id": "sql-subqueries-009",
+    "type": "bug",
+    "topic": "subqueries",
+    "level": 1,
+    "note": "wrong id column",
+    "hook": "Only buyers wanted. So why are all six students here?",
+    "code": "SELECT name\nFROM students\nWHERE id IN (\n  SELECT id\n  FROM orders\n)\nORDER BY name;",
+    "fix": "SELECT name\nFROM students\nWHERE id IN (\n  SELECT student_id\n  FROM orders\n)\nORDER BY name;",
+    "output": "name\nArjun\nDev\nKabir\nMeera\nRiya\nZoya",
+    "explanation": "orders.id just numbers the orders, 1 to 7, so every student id from 1 to 6 is in that list. Who bought is in student_id."
+  },
+  {
+    "id": "sql-subqueries-010",
+    "type": "quiz",
+    "topic": "subqueries",
+    "level": 1,
+    "hook": "Buyers' names beside the dishes they ordered. Subquery or JOIN?",
+    "options": [
+      "JOIN, which puts both tables' columns side by side",
+      "A subquery in WHERE, since it can reach orders",
+      "Both work the same way here"
+    ],
+    "answer": "JOIN, which puts both tables' columns side by side",
+    "explanation": "A subquery in WHERE only decides which rows stay. Its columns never reach the result, so the dish can't show up. JOIN brings them in.",
+    "body": "Rule of thumb: need columns from the other table? JOIN. Only need to know *whether* a match exists? A subquery says it plainly, and never repeats a row: IN lists Riya once, while students JOIN orders lists her twice, once per order."
+  },
+  {
+    "id": "sql-subqueries-011",
+    "type": "order",
+    "topic": "subqueries",
+    "level": 1,
+    "doodle": "samosa",
+    "hook": "Dishes somebody ordered two or more of. Build the query.",
+    "code": "SELECT item\nFROM menu\nWHERE id IN (\n  SELECT item_id\n  FROM orders\n  WHERE qty > 1\n)",
+    "output": "item\nChai\nSamosa\nVada Pav\nLassi",
+    "explanation": "The outer query goes SELECT, FROM, WHERE. The inner one sits inside WHERE's brackets with its own SELECT, FROM and WHERE, and the closing bracket ends it."
+  },
+  {
+    "id": "sql-subqueries-012",
+    "type": "syntax",
+    "topic": "subqueries",
+    "level": 1,
+    "hook": "Flip it with NOT IN: who never ordered anything?",
+    "code": "SELECT name\nFROM students\nWHERE id NOT IN (\n  SELECT student_id\n  FROM orders\n)\nORDER BY name;",
+    "output": "name\nArjun\nZoya",
+    "body": "`NOT IN` keeps the students whose id is missing from the list: Arjun (2) and Zoya (5). The LEFT JOIN trick finds them too; this way reads almost like English. Remember the NULL trap with NOT IN? It can't bite here, because `student_id` in orders is never NULL."
+  },
+  {
+    "id": "sql-subqueries-013",
+    "type": "predict",
+    "topic": "subqueries",
+    "level": 1,
+    "doodle": "chai",
+    "hook": "Who has never ordered a single Chai?",
+    "code": "SELECT name\nFROM students\nWHERE id NOT IN (\n  SELECT student_id\n  FROM orders\n  WHERE item_id = 1\n);",
+    "options": [
+      "name\nArjun\nMeera\nZoya\nDev",
+      "name\nArjun\nZoya",
+      "name\nRiya\nKabir",
+      "name\nMeera\nDev"
+    ],
+    "answer": "name\nArjun\nMeera\nZoya\nDev",
+    "explanation": "Chai is item 1, ordered by Riya (1) and Kabir (4). Everyone else stays, including Arjun and Zoya, who never ordered anything at all."
+  },
+  {
+    "id": "sql-subqueries-014",
+    "type": "predict",
+    "topic": "subqueries",
+    "level": 2,
+    "note": "the NULL trap, hiding",
+    "hook": "Clubs no Delhi student is in. Who belongs to one?",
+    "code": "SELECT name\nFROM students\nWHERE club NOT IN (\n  SELECT club\n  FROM students\n  WHERE city = 'Delhi'\n);",
+    "options": [
+      "name",
+      "name\nMeera\nKabir",
+      "name\nArjun\nMeera\nKabir\nZoya",
+      "Error"
+    ],
+    "answer": "name",
+    "explanation": "Delhi's students are Dev (Music) and Arjun (no club), so the list is Music and NULL. Is Coding different from an unknown? Nobody can say, so every row drops out.",
+    "body": "With a subquery, the NULL hides: you never typed it. Keep NULLs out of the inner list by adding `AND club IS NOT NULL` to its WHERE. Then the list is just Music, and Meera and Kabir (Coding) come back."
+  },
+  {
+    "id": "sql-subqueries-015",
+    "type": "syntax",
+    "topic": "subqueries",
+    "level": 1,
+    "doodle": "tick",
+    "hook": "EXISTS asks just one thing: is there at least one?",
+    "code": "SELECT s.name\nFROM students AS s\nWHERE EXISTS (\n  SELECT 1\n  FROM orders AS o\n  WHERE o.student_id = s.id\n);",
+    "output": "name\nRiya\nMeera\nKabir\nDev",
+    "body": "`EXISTS (...)` is true when the inner query finds at least one row. Picture it running once per student, looking in orders for that student's id (`s.id`, borrowed from the outer query). Riya, Meera, Kabir and Dev have orders. `SELECT 1` is a habit: EXISTS never reads the columns, only whether a row turns up."
+  },
+  {
+    "id": "sql-subqueries-016",
+    "type": "predict",
+    "topic": "subqueries",
+    "level": 1,
+    "hook": "NOT EXISTS: which dish has no order at all?",
+    "code": "SELECT m.item\nFROM menu AS m\nWHERE NOT EXISTS (\n  SELECT 1\n  FROM orders AS o\n  WHERE o.item_id = m.id\n);",
+    "options": [
+      "item\nGulab Jamun",
+      "item",
+      "item\nChai\nSamosa\nVada Pav\nMasala Dosa\nLassi",
+      "Error"
+    ],
+    "answer": "item\nGulab Jamun",
+    "explanation": "For each dish, the inner query looks for an order with its id. Only Gulab Jamun (6) finds none, so NOT EXISTS is true just for it."
+  },
+  {
+    "id": "sql-subqueries-017",
+    "type": "truefalse",
+    "topic": "subqueries",
+    "level": 1,
+    "hook": "Inside EXISTS, SELECT 1 and SELECT * give the same answer.",
+    "answer": "True",
+    "explanation": "EXISTS only checks whether the inner query finds a row; it never looks at the columns. So 1, * or any column name all work the same.",
+    "proof": "SELECT (SELECT COUNT(*) FROM students AS s WHERE EXISTS (SELECT 1 FROM orders AS o WHERE o.student_id = s.id)) = (SELECT COUNT(*) FROM students AS s WHERE EXISTS (SELECT * FROM orders AS o WHERE o.student_id = s.id));"
+  },
+  {
+    "id": "sql-subqueries-018",
+    "type": "syntax",
+    "topic": "subqueries",
+    "level": 1,
+    "note": "a table made on the spot",
+    "hook": "Average of totals? Build a little table, then ask it.",
+    "code": "SELECT AVG(total) AS avg_plates\nFROM (\n  SELECT SUM(qty) AS total\n  FROM orders\n  GROUP BY student_id\n) AS t;",
+    "output": "avg_plates\n3",
+    "body": "The inner query makes a small table, one row per buyer: Riya 3 plates, Meera 3, Kabir 4, Dev 2. `AS t` names it, and the outer query reads it like any table: (3 + 3 + 4 + 2) ÷ 4 = 3. Writing `AVG(SUM(qty))` won't run: one aggregate can't sit inside another."
+  },
+  {
+    "id": "sql-subqueries-019",
+    "type": "bug",
+    "topic": "subqueries",
+    "level": 1,
+    "hook": "Averaging plates per buyer, and the database can't find a column.",
+    "code": "SELECT AVG(qty) AS avg_plates\nFROM (\n  SELECT SUM(qty) AS total\n  FROM orders\n  GROUP BY student_id\n) AS t;",
+    "fix": "SELECT AVG(total) AS avg_plates\nFROM (\n  SELECT SUM(qty) AS total\n  FROM orders\n  GROUP BY student_id\n) AS t;",
+    "error": "unknown column",
+    "explanation": "The outer query only sees the columns of t, and t has just one: total. qty stayed behind inside the inner query."
+  },
+  {
+    "id": "sql-subqueries-020",
+    "type": "predict",
+    "topic": "subqueries",
+    "level": 1,
+    "doodle": "cricket",
+    "hook": "Each team's best innings, then the average of those.",
+    "code": "SELECT AVG(best) AS avg_best\nFROM (\n  SELECT MAX(runs) AS best\n  FROM matches\n  GROUP BY team\n) AS t;",
+    "options": [
+      "avg_best\n187",
+      "avg_best\n164",
+      "avg_best\n201",
+      "Error"
+    ],
+    "answer": "avg_best\n187",
+    "explanation": "The little table t holds each team's best: Tigers 172, Kings 201, Riders 188. Their average is 561 ÷ 3 = 187. (164 is the average of all seven innings.)"
+  },
+  {
+    "id": "sql-subqueries-021",
+    "type": "truefalse",
+    "topic": "subqueries",
+    "level": 1,
+    "hook": "Every database runs a FROM subquery that has no name.",
+    "answer": "False",
+    "explanation": "MySQL refuses a subquery in FROM without a name like `AS t`. Name it every time and it runs everywhere.",
+    "quirk": "SQLite, and PostgreSQL from version 16, do run it without a name. MySQL refuses: every such table needs one."
+  },
+  {
+    "id": "sql-subqueries-022",
+    "type": "predict",
+    "topic": "subqueries",
+    "level": 2,
+    "mood": "arcade",
+    "doodle": "game",
+    "hook": "Boss round: which team beats the league's average innings?",
+    "code": "SELECT team\nFROM matches\nGROUP BY team\nHAVING AVG(runs) > (\n  SELECT AVG(runs)\n  FROM matches\n);",
+    "options": [
+      "team\nKings",
+      "team\nKings\nRiders",
+      "team\nRiders\nTigers",
+      "team\nTigers"
+    ],
+    "answer": "team\nKings",
+    "explanation": "All seven innings average 164. Per team: Kings 173, Riders 160.5, Tigers about 160.33. Tigers hit 172 once, but 149 drags them down. Only Kings clear 164."
+  },
+  {
+    "id": "sql-subqueries-023",
+    "type": "syntax",
+    "topic": "subqueries",
+    "level": 1,
+    "tags": [
+      "try-it"
+    ],
+    "doodle": "rocket",
+    "hook": "Make your own scoreboard and find who beat the average.",
+    "code": "CREATE TABLE players\n(name VARCHAR(30), runs INTEGER);\nINSERT INTO players VALUES\n('Asha', 40), ('Ravi', 75),\n('Neha', 20), ('Kiran', 65);\nSELECT name, runs\nFROM players\nWHERE runs > (\n  SELECT AVG(runs)\n  FROM players\n)\nORDER BY runs DESC;",
+    "output": "name | runs\nRavi | 75\nKiran | 65",
+    "body": "Paste this into the free `sqlite3` program on a computer, or any online SQL playground. The average is 50, so Ravi and Kiran come back. Then play: change `>` to `<`, or use `=` with `MAX(runs)` to find the top scorer. Guess each result before you run it."
+  }
+]
