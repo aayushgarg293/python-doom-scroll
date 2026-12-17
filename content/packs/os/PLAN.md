@@ -454,8 +454,8 @@ green before every push.
    merge the Git branch into mine now and fix the conflict, or wait until the
    Git chat lands it on a shared branch? Either way, `oscheck.py` only calls
    termcheck's terminal runner; it doesn't edit the file.
-3. **Sources.** This sandbox can't reach the OSTEP site, man7.org or
-   docs.kernel.org. I'll ask for those three hosts to be allowed so concept
-   cards are checked against the real text.
+3. **Sources.** Settled: the OSTEP site, man7.org and docs.kernel.org are now
+   reachable from the `python-doom-scroll` cloud environment, so concept cards
+   are checked against the real text. Nothing to decide.
 4. Tagline: "Look under the hood of your computer". Keep or change?
 5. Is ~325 cards the right size for this pack's first version?
