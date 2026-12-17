@@ -12,7 +12,7 @@ import { BugCode } from './BugCode';
 import { OrderLines } from './OrderLines';
 import { PickCode } from './PickCode';
 import { CardHeader } from './CardHeader';
-import { CodeBlock, FileLabel, FilesBlock, hasModule, OutputBlock, TracebackBlock } from './CodeBlock';
+import { CodeBlock, FileLabel, FilesBlock, hasModule, OutputBlock, PytestBlock, TracebackBlock } from './CodeBlock';
 import { Doodle } from './Doodle';
 import { RichText } from './RichText';
 import { Texture } from './Texture';
@@ -94,7 +94,8 @@ function revealSpace(card: Card, answered: boolean, expanded: boolean, width: nu
     if (answered) return 0;
     const verdict = 18 + 40 + 8 + lines(card.explanation) * lineHeight + (card.error ? 30 : 0) + (card.body ? 36 : 0);
     // A predict card shows Python's own error message once answered (earlier it would give the answer away).
-    const traceback = card.type === 'predict' && card.traceback ? tracebackHeight(card.traceback, width, compact) : 0;
+    const shown = card.type === 'predict' ? (card.traceback ?? card.pytest) : undefined;
+    const traceback = shown ? tracebackHeight(shown, width, compact) : 0;
     if (traceback) return verdict - 30 + traceback;
     // A true/false card drops its buttons and hint when answered, which frees some room.
     return Math.max(0, card.type === 'truefalse' ? verdict - 112 : verdict);
@@ -272,7 +273,19 @@ function CardViewInner(props: CardViewProps) {
             ) : card.code ? (
               <View style={[styles.block, compact && styles.blockCompact]}>
                 {card.files ? <FilesBlock files={card.files} skin={skin} language={language} compact={compact} /> : null}
-                {hasModule(card.files) ? <FileLabel name="main.py" skin={skin} extra="the one you run" /> : null}
+                {hasModule(card.files) ? (
+                  <FileLabel name="main.py" skin={skin} extra={card.pytest ? 'the code the tests check' : 'the one you run'} />
+                ) : null}
+                {card.before ? (
+                  // A refactor: the old code, dimmed, above the new one. Both print the same.
+                  <>
+                    <View style={styles.before}>
+                      <Text style={[styles.stepLabel, { color: skin.inkSoft }]}>BEFORE</Text>
+                      <CodeBlock code={card.before} skin={skin} language={language} compact />
+                    </View>
+                    <Text style={[styles.stepLabel, styles.afterLabel, { color: skin.ink }]}>AFTER: SAME OUTPUT, CLEANER</Text>
+                  </>
+                ) : null}
                 <CodeBlock code={card.code} skin={skin} language={language} stdin={card.stdin} added={card.added} compact={compact} />
                 {note}
                 {card.type === 'syntax' && card.traceback ? (
@@ -281,7 +294,7 @@ function CardViewInner(props: CardViewProps) {
                     {card.output ? <OutputBlock output={card.output} skin={skin} compact={compact} /> : null}
                     <TracebackBlock traceback={card.traceback} skin={skin} compact={compact} />
                   </>
-                ) : card.type === 'syntax' ? (
+                ) : card.type === 'syntax' && !(card.pytest && card.output === undefined) ? (
                   <OutputBlock
                     output={card.output}
                     error={card.error}
@@ -289,6 +302,9 @@ function CardViewInner(props: CardViewProps) {
                     compact={compact}
                     label={card.seed !== undefined ? 'ONE POSSIBLE RUN' : undefined}
                   />
+                ) : null}
+                {card.pytest && (card.type === 'syntax' || card.type === 'quiz') ? (
+                  <PytestBlock report={card.pytest} skin={skin} compact={compact} />
                 ) : null}
                 {card.traceback && (card.type === 'quiz' || card.type === 'truefalse') ? (
                   <TracebackBlock traceback={card.traceback} skin={skin} compact={compact} />
@@ -320,6 +336,7 @@ function CardViewInner(props: CardViewProps) {
                 explanation={card.explanation}
                 error={card.type === 'bug' || card.type === 'order' || card.type === 'pick' ? undefined : card.error}
                 traceback={card.type === 'predict' ? card.traceback : undefined}
+                pytest={card.type === 'predict' ? card.pytest : undefined}
                 body={card.body}
                 combo={freshAnswer ? combo : undefined}
                 fresh={freshAnswer}
@@ -437,6 +454,9 @@ const styles = StyleSheet.create({
   chipPixel: { fontSize: 11, lineHeight: 18, textShadowColor: 'rgba(57,255,136,0.7)', textShadowRadius: 10 },
   hook: { letterSpacing: -0.6 },
   block: { marginTop: 22 },
+  before: { opacity: 0.75 },
+  stepLabel: { fontFamily: fonts.display, fontSize: 11, letterSpacing: 1.2, marginBottom: 6 },
+  afterLabel: { marginTop: 12 },
   blockCompact: { marginTop: 14 },
   note: {
     alignSelf: 'flex-end',

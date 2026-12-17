@@ -175,6 +175,46 @@ export function OutputBlock({ output, error, skin, compact, label = 'OUTPUT' }: 
   );
 }
 
+interface PytestProps {
+  report: string;
+  skin: Skin;
+  compact?: boolean;
+}
+
+/** What pytest says about a card's tests, as a terminal line: green when everything passed, red when not. */
+export function PytestBlock({ report, skin, compact }: PytestProps) {
+  const lines = report.replace(/\n+$/, '').split('\n');
+  const summary = lines[lines.length - 1] ?? '';
+  const ok = !/failed|error/.test(summary);
+  const arcade = skin.name === 'arcade';
+  const zine = skin.name === 'zine';
+  const good = arcade ? '#39FF88' : zine ? '#2E7D4F' : '#5BE49B';
+  const bad = arcade ? '#FF3EA5' : zine ? '#C8372D' : '#FF9C85';
+  const bg = arcade ? '#07070C' : zine ? '#FFF9EA' : ink;
+  const text = arcade ? '#C9FFE0' : zine ? '#1F1A16' : cream;
+  return (
+    <View
+      style={[
+        styles.traceback,
+        { backgroundColor: bg, borderLeftColor: ok ? good : bad },
+        zine ? { borderWidth: 1, borderColor: 'rgba(31,26,22,0.35)', borderLeftWidth: 5 } : null,
+        compact && styles.tracebackCompact,
+      ]}
+      accessibilityLabel={`pytest says: ${report}`}
+    >
+      <Text style={[styles.tracebackText, compact && styles.tracebackTextCompact, { color: text, opacity: 0.6 }]}>$ pytest</Text>
+      {lines.slice(0, -1).map((line, i) => (
+        <Text key={i} style={[styles.tracebackText, compact && styles.tracebackTextCompact, { color: bad }]}>
+          {line}
+        </Text>
+      ))}
+      <Text style={[styles.tracebackText, compact && styles.tracebackTextCompact, styles.tracebackLast, { color: ok ? good : bad }]}>
+        {summary}
+      </Text>
+    </View>
+  );
+}
+
 interface TracebackProps {
   traceback: string;
   skin: Skin;
