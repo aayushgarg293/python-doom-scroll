@@ -1,0 +1,117 @@
+[
+  {
+    "id": "os-history-001",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "The first job scheduler was a person you could sweet-talk.",
+    "body": "On old mainframes, one program ran at a time. A human **operator** chose which job went next, so smart programmers were nice to them, hoping to jump the queue. Jobs ran one after another, in a **batch**. Letting people sit and use the computer live cost too much: it would mostly sit idle.",
+    "doodle": "chai",
+    "source": "OSTEP ch. 2, Introduction to Operating Systems"
+  },
+  {
+    "id": "os-history-002",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "Unix began with a game that cost $75 a round.",
+    "body": "In 1969, Ken Thompson wrote a game called Space Travel. On the company computer, each game cost about $75 of paid computer time. So he moved it to a small, mostly unused PDP-7. Then his wife took a month's holiday, and he spent it writing a new operating system there, with Dennis Ritchie's help. It became Unix.",
+    "note": "$75 per game!",
+    "doodle": "rocket",
+    "source": "Wikipedia History of Unix"
+  },
+  {
+    "id": "os-history-003",
+    "type": "truefalse",
+    "topic": "history",
+    "level": 1,
+    "hook": "Unix's name started as a joke about another system.",
+    "answer": "True",
+    "explanation": "Multics was a big system shared by many users at once. The new one began by running one program at a time, so in 1970 it was nicknamed Unics: \"uni\" (one) against \"multi\" (many). Brian Kernighan gets the credit.",
+    "source": "Wikipedia History of Unix"
+  },
+  {
+    "id": "os-history-004",
+    "type": "quiz",
+    "topic": "history",
+    "level": 1,
+    "hook": "In 1973, Unix was rewritten in a new language. Which one?",
+    "options": [
+      "C",
+      "Python",
+      "Java",
+      "Assembly"
+    ],
+    "answer": "C",
+    "explanation": "Unix was first written in assembly: one computer's own instructions. Most people thought an OS had to be. Written in C, far less of it needed changing to move it to another kind of computer.",
+    "source": "Wikipedia History of Unix"
+  },
+  {
+    "id": "os-history-005",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "Bell Labs wasn't allowed to sell Unix, so it posted copies.",
+    "body": "Unix was shown to the world in 1973, and people wanted copies. But a 1956 court settlement kept Bell Labs' parent company out of any business except phone services, so Unix couldn't be a product. Ken Thompson quietly mailed out tapes and disks for the cost of the tape and postage. People everywhere added to it: early open source.",
+    "doodle": "train",
+    "source": "Wikipedia History of Unix; OSTEP ch. 2, Introduction to Operating Systems"
+  },
+  {
+    "id": "os-history-006",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "Linux was announced as \"just a hobby\". It wasn't.",
+    "body": "On 25 August 1991, Linus Torvalds, a 21-year-old Finnish student, posted to an online discussion group: *\"I'm doing a (free) operating system (just a hobby, won't be big and professional like gnu)\"*. GNU was a large free-software project. On 17 September he released the first version, Linux 0.01.",
+    "note": "famous last words",
+    "doodle": "speech",
+    "source": "Wikipedia History of Linux"
+  },
+  {
+    "id": "os-history-007",
+    "type": "truefalse",
+    "topic": "history",
+    "level": 1,
+    "hook": "Linux was built by copying Unix's code.",
+    "answer": "False",
+    "explanation": "Linus wrote his own version of Unix. He borrowed its ideas, not its code, which kept Linux clear of legal fights. Helpers from all over the world joined in.",
+    "source": "OSTEP ch. 2, Introduction to Operating Systems"
+  },
+  {
+    "id": "os-history-008",
+    "type": "quiz",
+    "topic": "history",
+    "level": 1,
+    "hook": "On Mac OS 9, one stuck program could do what?",
+    "options": [
+      "Freeze the whole computer",
+      "Crash only itself",
+      "Delete your files",
+      "Turn off the screen"
+    ],
+    "answer": "Freeze the whole computer",
+    "explanation": "Mac OS 9 and earlier trusted each program to hand the processor back now and then. One stuck in an endless loop never did, so the whole system hung until you restarted.",
+    "body": "One famous textbook calls the first PCs \"a great leap backwards\": they forgot lessons the bigger computers had learned. Early DOS had no **memory protection** (walls between programs' memory), so one buggy app could scribble over memory other programs were using.",
+    "source": "OSTEP ch. 2, Introduction to Operating Systems; OSTEP ch. 6, Limited Direct Execution"
+  },
+  {
+    "id": "os-history-009",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "In 1988, Microsoft hired a veteran to build a new Windows.",
+    "body": "Dave Cutler was one of the leaders who built VMS, the operating system for DEC's VAX computers. In October 1988 he left DEC for Microsoft and led the development of **Windows NT**. A famous textbook calls NT \"a great leap forward\": the point where Windows began taking in the big ideas of computing history.",
+    "doodle": "star",
+    "source": "Wikipedia Dave Cutler; OSTEP ch. 2, Introduction to Operating Systems"
+  },
+  {
+    "id": "os-history-010",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "hook": "Early operating systems were just a bag of shared code.",
+    "body": "At first, an OS was a **library**: handy functions any program could call. But then any program could also read any file on the disk. The fix was the **system call**, pioneered by the Atlas computer: a guarded doorway into the OS that also switches on the OS's extra powers, in one step.",
+    "doodle": "idea",
+    "source": "OSTEP ch. 2, Introduction to Operating Systems"
+  }
+]

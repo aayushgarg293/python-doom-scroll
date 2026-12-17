@@ -1,0 +1,596 @@
+[
+  {
+    "id": "os-files-001",
+    "type": "fact",
+    "topic": "files",
+    "level": 1,
+    "hook": "Every file on your computer hangs off one big tree.",
+    "picture": "/\n+-- etc\n+-- dev\n+-- home\n    +-- riya\n        +-- notes.txt",
+    "body": "Linux keeps every file in one tree of folders. The top folder is called `/`, the **root directory**: the whole tree starts there. Below it sit `/etc` for settings, `/dev` for devices and `/home` for people's home folders. A USB stick doesn't get a letter like D: either; it joins the same tree.",
+    "source": "man 7 hier; OSTEP ch. 39, Files and Directories",
+    "doodle": "tick",
+    "note": "one tree, one root"
+  },
+  {
+    "id": "os-files-002",
+    "type": "predict",
+    "topic": "files",
+    "level": 1,
+    "hook": "Step into a new folder. Where are you now?",
+    "code": "mkdir shop\ncd shop\npwd",
+    "options": [
+      "/home/riya/shop",
+      "/shop",
+      "shop",
+      "/home/shop"
+    ],
+    "answer": "/home/riya/shop",
+    "explanation": "`shop` has no `/` in front, so it's a relative path: it starts from where you stood, /home/riya. `pwd` always answers with the full path from `/`.",
+    "body": "A path that starts with `/` is **absolute**: it begins at the top of the tree and works from anywhere. Any other path is **relative**: it begins at the folder you're in right now.",
+    "doodle": "arrow"
+  },
+  {
+    "id": "os-files-003",
+    "type": "quiz",
+    "topic": "files",
+    "level": 1,
+    "hook": "Which path finds menu.txt from any folder at all?",
+    "picture": "/\n+-- home\n    +-- riya      <- you are here\n        +-- shop\n            +-- menu.txt",
+    "options": [
+      "/home/riya/shop/menu.txt",
+      "shop/menu.txt",
+      "./shop/menu.txt",
+      "../shop/menu.txt"
+    ],
+    "answer": "/home/riya/shop/menu.txt",
+    "explanation": "It starts with `/`, so the OS starts at the top of the tree. The other three start from wherever you happen to be, so they break when you move.",
+    "source": "OSTEP ch. 39, Files and Directories",
+    "doodle": "question"
+  },
+  {
+    "id": "os-files-004",
+    "type": "syntax",
+    "topic": "files",
+    "level": 1,
+    "hook": "This folder holds a file that plain ls won't show.",
+    "setup": "mkdir shop\ntouch shop/menu.txt shop/.secret",
+    "scene": "A folder shop with two files inside",
+    "code": "cd shop\nls\nls -a",
+    "output": "menu.txt\n.  ..  .secret  menu.txt",
+    "body": "A name that starts with a dot is **hidden**: plain `ls` skips it. `ls -a` (all) shows everything, plus two entries every folder has: `.` is the folder itself and `..` is the folder one level up. That's why `cd ..` takes you a step up the tree.",
+    "source": "OSTEP ch. 39, Files and Directories",
+    "note": "dot means hidden",
+    "doodle": "sparkle"
+  },
+  {
+    "id": "os-files-005",
+    "type": "syntax",
+    "topic": "files",
+    "level": 1,
+    "hook": "Ask the OS: is this a file or a folder?",
+    "files": {
+      "notes.txt": "Buy milk\n"
+    },
+    "code": "mkdir shop\nstat -c %F notes.txt\nstat -c %F shop",
+    "output": "regular file\ndirectory",
+    "body": "`stat` prints facts the OS keeps about a file, and `-c %F` picks one: its type. To the OS a folder is a **directory**, a special file that holds a list of names. A file of ordinary stored bytes, like notes.txt, is a **regular file**.",
+    "quirk": "On a Mac, stat uses -f instead of -c: stat -f %HT notes.txt",
+    "source": "OSTEP ch. 39, Files and Directories",
+    "doodle": "book"
+  },
+  {
+    "id": "os-files-006",
+    "type": "predict",
+    "topic": "files",
+    "level": 1,
+    "hook": "A brand-new file with nothing in it. What's its type?",
+    "code": "touch todo.txt\nstat -c %F todo.txt",
+    "options": [
+      "regular empty file",
+      "regular file",
+      "empty",
+      "directory"
+    ],
+    "answer": "regular empty file",
+    "explanation": "`touch` makes a file with 0 bytes inside, and stat is honest about it: still a regular file, just an empty one.",
+    "doodle": "circle"
+  },
+  {
+    "id": "os-files-007",
+    "type": "predict",
+    "topic": "files",
+    "level": 2,
+    "hook": "Even a device can pretend to be a file.",
+    "code": "echo hi > /dev/null\nstat -c %F /dev/null",
+    "options": [
+      "character special file",
+      "regular file",
+      "directory",
+      "No such file or directory"
+    ],
+    "answer": "character special file",
+    "explanation": "The folder /dev holds device files: names for devices, not stored text. Programs open them like files. Here `hi` went in and nothing came out on screen.",
+    "source": "man 7 hier",
+    "doodle": "idea"
+  },
+  {
+    "id": "os-files-008",
+    "type": "syntax",
+    "topic": "files",
+    "level": 1,
+    "hook": "How big is this menu? Count the way the OS does.",
+    "files": {
+      "menu.txt": "chai\nsamosa\n"
+    },
+    "code": "stat -c %s menu.txt",
+    "output": "12",
+    "body": "`%s` is the size in **bytes**. To the OS a file is just a row of bytes, and a plain English letter takes one. Line breaks are bytes too: `chai` 4 + break 1 + `samosa` 6 + break 1 = 12.",
+    "quirk": "On a Mac, stat uses -f instead of -c: stat -f %z menu.txt",
+    "source": "OSTEP ch. 39, Files and Directories",
+    "note": "line breaks count!",
+    "doodle": "samosa"
+  },
+  {
+    "id": "os-files-009",
+    "type": "truefalse",
+    "topic": "files",
+    "level": 2,
+    "hook": "A file's size is how many letters it holds.",
+    "files": {
+      "cup.txt": "☕\n"
+    },
+    "code": "stat -c %s cup.txt",
+    "output": "4",
+    "answer": "False",
+    "explanation": "Size counts bytes, not letters. The cup emoji alone takes 3 bytes, plus 1 for the line break, so stat says 4.",
+    "doodle": "chai"
+  },
+  {
+    "id": "os-files-010",
+    "type": "syntax",
+    "topic": "files",
+    "level": 1,
+    "hook": "Every file carries nine tiny yes-or-no switches.",
+    "files": {
+      "notes.txt": "Buy milk\n"
+    },
+    "code": "stat -c %A notes.txt",
+    "output": "-rw-r--r--",
+    "body": "`%A` shows a file's **permissions**: who may do what. Skip the first `-` (it means a plain file). Then come three groups of three, for the **owner**, the file's **group** and **others**. Each slot is `r` read, `w` write, `x` execute (run it as a program), or `-` for no.",
+    "quirk": "On a Mac, stat uses -f instead of -c: stat -f %Sp notes.txt",
+    "source": "OSTEP ch. 39, Files and Directories",
+    "note": "owner, group, others",
+    "doodle": "tick"
+  },
+  {
+    "id": "os-files-011",
+    "type": "quiz",
+    "topic": "files",
+    "level": 1,
+    "hook": "Who can't even read this file?",
+    "picture": "-  rwx   r-x   ---\n   |     |     |\n owner group others",
+    "options": [
+      "Others",
+      "The group",
+      "The owner",
+      "Nobody: all can read"
+    ],
+    "answer": "Others",
+    "explanation": "The last three slots are for others, and `---` means no read, no write, no run. The owner has rwx and the group r-x, so both of them can read.",
+    "source": "OSTEP ch. 39, Files and Directories",
+    "doodle": "question"
+  },
+  {
+    "id": "os-files-012",
+    "type": "predict",
+    "topic": "files",
+    "level": 1,
+    "hook": "A new folder gets permissions too. Which ones?",
+    "code": "mkdir shop\nstat -c %A shop",
+    "options": [
+      "drwxr-xr-x",
+      "-rw-r--r--",
+      "drw-r--r--",
+      "-rwxr-xr-x"
+    ],
+    "answer": "drwxr-xr-x",
+    "explanation": "The first `d` marks a directory. New folders also get x in all three groups, because on a folder x means you may go inside.",
+    "source": "OSTEP ch. 39, Files and Directories",
+    "doodle": "train"
+  },
+  {
+    "id": "os-files-013",
+    "type": "syntax",
+    "topic": "files",
+    "level": 1,
+    "hook": "Permissions have a number code. Here's how to read it.",
+    "files": {
+      "notes.txt": "Buy milk\n"
+    },
+    "code": "stat -c %a notes.txt",
+    "output": "644",
+    "picture": "rw-    r--    r--\n4+2+0  4+0+0  4+0+0\n 6      4      4",
+    "body": "Small `%a` shows the same permissions as digits, one per group. Each letter has a value: `r` = 4, `w` = 2, `x` = 1. Add them up: `rw-` is 4 + 2 = **6**, and `r--` is **4**. So `rw-r--r--` is **644**.",
+    "quirk": "On a Mac, stat uses -f instead of -c: stat -f %Lp notes.txt",
+    "source": "man 1 chmod",
+    "note": "r=4 w=2 x=1",
+    "doodle": "star"
+  },
+  {
+    "id": "os-files-014",
+    "type": "quiz",
+    "topic": "files",
+    "level": 1,
+    "hook": "Which single digit means read, write and run?",
+    "picture": "r    w    x\n4  + 2  + 1  = ?",
+    "options": [
+      "7",
+      "3",
+      "421",
+      "6"
+    ],
+    "answer": "7",
+    "explanation": "r is 4, w is 2 and x is 1, and 4 + 2 + 1 = 7. So 7 means everything allowed, and 0 means nothing at all.",
+    "source": "man 1 chmod",
+    "doodle": "game"
+  },
+  {
+    "id": "os-files-015",
+    "type": "syntax",
+    "topic": "files",
+    "level": 1,
+    "hook": "One short command lets you run your own script.",
+    "files": {
+      "run.sh": "echo Shop is open\n"
+    },
+    "code": "chmod u+x run.sh\nstat -c %A run.sh",
+    "output": "-rwxr--r--",
+    "body": "`chmod` (change mode) changes permissions. Read `u+x` as: for the **u**ser who owns it, add e**x**ecute. `g` means the group, `o` others and `a` all three; `-` takes away instead of adding. Only the owner's slot changed here.",
+    "quirk": "On a Mac, stat uses -f instead of -c: stat -f %Sp run.sh",
+    "source": "man 1 chmod",
+    "doodle": "rocket"
+  },
+  {
+    "id": "os-files-016",
+    "type": "quiz",
+    "topic": "files",
+    "level": 1,
+    "hook": "Riya types chmod a+r. Who can read her notes now?",
+    "files": {
+      "notes.txt": "Buy milk\n"
+    },
+    "code": "chmod 600 notes.txt\nchmod a+r notes.txt\nstat -c %A notes.txt",
+    "output": "-rw-r--r--",
+    "options": [
+      "Owner, group and others",
+      "Only the owner",
+      "Only others",
+      "Only the group"
+    ],
+    "answer": "Owner, group and others",
+    "explanation": "`a` means all: the owner (u), the group (g) and others (o). stat now shows -rw-r--r--, an r in every group.",
+    "doodle": "heart"
+  },
+  {
+    "id": "os-files-017",
+    "type": "predict",
+    "topic": "files",
+    "level": 1,
+    "hook": "Hide your notes from everyone but you.",
+    "files": {
+      "notes.txt": "Buy milk\n"
+    },
+    "code": "chmod go-r notes.txt\nstat -c %A notes.txt",
+    "options": [
+      "-rw-------",
+      "-rw-r--r--",
+      "----r--r--",
+      "-rw-rw-rw-"
+    ],
+    "answer": "-rw-------",
+    "explanation": "`go-r` takes read away from the group and from others. The owner's `rw-` is untouched, so only Riya can read it now.",
+    "doodle": "squiggle"
+  },
+  {
+    "id": "os-files-018",
+    "type": "predict",
+    "topic": "files",
+    "level": 1,
+    "hook": "Three digits, nine switches. What does 640 set?",
+    "files": {
+      "notes.txt": "Buy milk\n"
+    },
+    "code": "chmod 640 notes.txt\nstat -c %A notes.txt",
+    "options": [
+      "-rw-r-----",
+      "-rw-r--r--",
+      "-r--rw----",
+      "-rwxr-----"
+    ],
+    "answer": "-rw-r-----",
+    "explanation": "The digits go owner, group, others. 6 = 4 + 2 = rw- for the owner, 4 = r-- for the group, 0 = --- for others.",
+    "doodle": "star"
+  },
+  {
+    "id": "os-files-019",
+    "type": "predict",
+    "topic": "files",
+    "level": 1,
+    "hook": "Riya saved a script. Will it run?",
+    "files": {
+      "run.sh": "echo Shop is open\n"
+    },
+    "code": "./run.sh",
+    "options": [
+      "Shop is open",
+      "bash: ./run.sh: Permission denied",
+      "bash: ./run.sh: command not found",
+      "Nothing at all"
+    ],
+    "answer": "bash: ./run.sh: Permission denied",
+    "explanation": "A new file starts as rw-r--r--: no x anywhere. Without x the OS won't run it as a program, not even for its owner.",
+    "body": "`./run.sh` means \"the file run.sh in this folder\", since `.` is the folder you're in. It's how you run a program that isn't installed.",
+    "doodle": "bug"
+  },
+  {
+    "id": "os-files-020",
+    "type": "truefalse",
+    "topic": "files",
+    "level": 2,
+    "hook": "Without x permission, a script can never run.",
+    "files": {
+      "run.sh": "echo Shop is open\n"
+    },
+    "code": "bash run.sh",
+    "output": "Shop is open",
+    "answer": "False",
+    "explanation": "`bash run.sh` starts bash and hands it the file to read, and reading only needs r. x matters when you run the file itself, as in ./run.sh.",
+    "doodle": "speech"
+  },
+  {
+    "id": "os-files-021",
+    "type": "syntax",
+    "topic": "files",
+    "level": 1,
+    "hook": "Lock a file so tight that even you can't read it.",
+    "files": {
+      "notes.txt": "Buy milk\n"
+    },
+    "code": "chmod 000 notes.txt\ncat notes.txt",
+    "output": "cat: notes.txt: Permission denied",
+    "body": "`000` switches off all nine: no read, write or run for anyone. `cat` asks the kernel to open the file, the kernel checks the permissions and says no. Riya can still unlock it, though: a file's owner (or root) may always change its permissions.",
+    "source": "man 2 chmod",
+    "note": "even the owner",
+    "doodle": "bug"
+  },
+  {
+    "id": "os-files-022",
+    "type": "predict",
+    "topic": "files",
+    "level": 2,
+    "hook": "Others get everything, the owner nothing. Can Riya read?",
+    "files": {
+      "notes.txt": "Buy milk\n"
+    },
+    "code": "chmod 077 notes.txt\ncat notes.txt",
+    "options": [
+      "Buy milk",
+      "cat: notes.txt: Permission denied",
+      "cat: notes.txt: No such file or directory",
+      "Nothing at all"
+    ],
+    "answer": "cat: notes.txt: Permission denied",
+    "explanation": "The kernel checks just one group. Riya owns the file, so only the owner's slots count, and they're `---`. The rwx for others doesn't help her.",
+    "source": "man 7 path_resolution",
+    "note": "only one group counts",
+    "doodle": "question"
+  },
+  {
+    "id": "os-files-023",
+    "type": "predict",
+    "topic": "files",
+    "level": 2,
+    "hook": "Riya takes away her own write permission, then writes anyway.",
+    "files": {
+      "notes.txt": "Buy milk\n"
+    },
+    "code": "chmod u-w notes.txt\necho Buy tea > notes.txt\ncat notes.txt",
+    "options": [
+      "bash: notes.txt: Permission denied\nBuy milk",
+      "Buy tea",
+      "Buy milk\nBuy tea",
+      "bash: notes.txt: Permission denied\nBuy tea"
+    ],
+    "answer": "bash: notes.txt: Permission denied\nBuy milk",
+    "explanation": "`>` makes bash open the file for writing before echo runs. With no w the kernel says no, nothing gets written, and the old note stays.",
+    "doodle": "chai"
+  },
+  {
+    "id": "os-files-024",
+    "type": "truefalse",
+    "topic": "files",
+    "level": 2,
+    "hook": "chmod 000 stops anyone deleting a file.",
+    "files": {
+      "notes.txt": "Buy milk\n"
+    },
+    "code": "chmod 000 notes.txt\nrm -f notes.txt\nls",
+    "output": "",
+    "answer": "False",
+    "explanation": "Deleting takes the file's name out of its folder, so the folder's w is what counts, not the file's. Riya's home folder allows it, and ls finds nothing left.",
+    "doodle": "squiggle",
+    "source": "man 2 unlink"
+  },
+  {
+    "id": "os-files-025",
+    "type": "predict",
+    "topic": "files",
+    "level": 1,
+    "hook": "Take x away from a folder. Can you still walk in?",
+    "code": "mkdir shop\nchmod u-x shop\ncd shop",
+    "options": [
+      "bash: cd: shop: Permission denied",
+      "Nothing: you're inside shop",
+      "bash: cd: shop: No such file or directory",
+      "bash: cd: shop: Not a directory"
+    ],
+    "answer": "bash: cd: shop: Permission denied",
+    "explanation": "On a folder, x means \"may go in\" (the man pages call it search). Without it, cd is refused, even though the folder is Riya's own.",
+    "source": "OSTEP ch. 39, Files and Directories",
+    "doodle": "train"
+  },
+  {
+    "id": "os-files-026",
+    "type": "syntax",
+    "topic": "files",
+    "level": 1,
+    "hook": "On a folder, r means something slightly different.",
+    "code": "mkdir shop\nchmod u-r shop\nls shop",
+    "output": "ls: cannot open directory 'shop': Permission denied",
+    "body": "A folder is a list of names. **r** lets you read that list, so without it `ls` can't show what's inside. **x** lets you go in and reach the files, and **w** (with x) lets you add names, that is, create files there.",
+    "source": "OSTEP ch. 39, Files and Directories; man 7 path_resolution",
+    "doodle": "book"
+  },
+  {
+    "id": "os-files-027",
+    "type": "syntax",
+    "topic": "files",
+    "level": 1,
+    "hook": "Why does every new file start as rw-r--r--?",
+    "code": "umask\ntouch todo.txt\nstat -c %a todo.txt",
+    "output": "0022\n644",
+    "picture": "asked for  rw- rw- rw-   666\numask      --- -w- -w-   022\nyou get    rw- r-- r--   644",
+    "body": "Programs usually ask for a new file as `666`: read and write for all. The **umask** is a list of permissions to take away from every new file. The usual one is `022`: w for the group and w for others. What's left is `644`.",
+    "source": "man 2 umask",
+    "note": "umask takes away",
+    "doodle": "sparkle"
+  },
+  {
+    "id": "os-files-028",
+    "type": "predict",
+    "topic": "files",
+    "level": 2,
+    "hook": "Make every new file private from the very start.",
+    "code": "umask 077\ntouch diary.txt\nstat -c %A diary.txt",
+    "options": [
+      "-rw-------",
+      "-rw-r--r--",
+      "----rwxrwx",
+      "-rwx------"
+    ],
+    "answer": "-rw-------",
+    "explanation": "umask 077 takes away everything (7) from the group and from others. touch asked for rw-rw-rw-, so the owner keeps rw- and the rest is gone.",
+    "source": "man 2 umask",
+    "doodle": "heart"
+  },
+  {
+    "id": "os-files-029",
+    "type": "truefalse",
+    "topic": "files",
+    "level": 1,
+    "hook": "Root can read a file even after chmod 000.",
+    "picture": "notes.txt   ----------\nriya: cat -> Permission denied\nroot: cat -> Buy milk",
+    "answer": "True",
+    "explanation": "root, user number 0, is the superuser and skips the usual permission checks on files. That's what makes root risky: whoever gets in as root can read everything.",
+    "source": "man 7 path_resolution; OSTEP ch. 39, Files and Directories",
+    "doodle": "idea"
+  },
+  {
+    "id": "os-files-030",
+    "type": "quiz",
+    "topic": "files",
+    "level": 2,
+    "hook": "Root runs a script that nobody may execute. What happens?",
+    "picture": "run.sh   -rw-r--r--\n         no x anywhere\nroot: ./run.sh -> ?",
+    "options": [
+      "Permission denied, even for root",
+      "It runs: root skips every check",
+      "It runs, with a warning",
+      "The file gets deleted"
+    ],
+    "answer": "Permission denied, even for root",
+    "explanation": "Root's pass covers reading and writing, but it runs a file only if at least one of the three x slots is on. Here none is, so even root is refused.",
+    "source": "man 7 path_resolution",
+    "note": "root's one limit",
+    "doodle": "rocket"
+  },
+  {
+    "id": "os-files-031",
+    "type": "bug",
+    "topic": "files",
+    "level": 1,
+    "hook": "Riya meant to give herself rw-r--r--. Spot the slip.",
+    "files": {
+      "notes.txt": "Buy milk\n"
+    },
+    "code": "chmod 466 notes.txt\necho Buy tea > notes.txt\ncat notes.txt",
+    "fix": "chmod 644 notes.txt\necho Buy tea > notes.txt\ncat notes.txt",
+    "output": "bash: notes.txt: Permission denied\nBuy milk",
+    "explanation": "The digits go owner, group, others. 466 gives the owner only r (4) and the others rw (6), so Riya can't write. 644 puts the 6 first.",
+    "doodle": "bug"
+  },
+  {
+    "id": "os-files-032",
+    "type": "bug",
+    "topic": "files",
+    "level": 1,
+    "hook": "Riya unlocked her script, but it still won't run.",
+    "files": {
+      "run.sh": "echo Shop is open\n"
+    },
+    "code": "chmod u+r run.sh\n./run.sh",
+    "fix": "chmod u+x run.sh\n./run.sh",
+    "output": "bash: ./run.sh: Permission denied",
+    "explanation": "Running a file needs x, not r. u+r adds read, which Riya already had. u+x adds execute, and the script prints Shop is open.",
+    "doodle": "bug"
+  },
+  {
+    "id": "os-files-033",
+    "type": "bug",
+    "topic": "files",
+    "level": 1,
+    "hook": "Riya locked her notes. Now she can't get back in.",
+    "files": {
+      "notes.txt": "Buy milk\n"
+    },
+    "code": "chmod 000 notes.txt\nchmod -r notes.txt\ncat notes.txt",
+    "fix": "chmod 000 notes.txt\nchmod +r notes.txt\ncat notes.txt",
+    "output": "cat: notes.txt: Permission denied",
+    "explanation": "`-` takes permissions away and `+` adds them. `-r` removes a read that was already gone; `+r` gives it back, and cat prints Buy milk.",
+    "doodle": "bug"
+  },
+  {
+    "id": "os-files-034",
+    "type": "quiz",
+    "topic": "files",
+    "level": 2,
+    "mood": "arcade",
+    "hook": "Boss: a stranger tries Riya's files. Which one opens?",
+    "picture": "menu.txt    -rw-r--r--\nrun.sh      -rwxr-x---\ndiary.txt   -rw-------",
+    "options": [
+      "menu.txt",
+      "run.sh",
+      "diary.txt",
+      "All three"
+    ],
+    "answer": "menu.txt",
+    "explanation": "A stranger is neither the owner nor in the group, so only the last three slots count. Only menu.txt has an r there (r--).",
+    "source": "man 7 path_resolution; OSTEP ch. 39, Files and Directories",
+    "doodle": "game"
+  },
+  {
+    "id": "os-files-035",
+    "type": "syntax",
+    "topic": "files",
+    "level": 1,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Now try it: make a script and switch it on.",
+    "code": "mkdir shop\ncd shop\necho \"echo Shop is open\" > run.sh\nstat -c %A run.sh\n./run.sh\nchmod u+x run.sh\nstat -c %A run.sh\n./run.sh",
+    "output": "-rw-r--r--\nbash: ./run.sh: Permission denied\n-rwxr--r--\nShop is open",
+    "body": "Open a terminal and type these lines one at a time. You'll make a folder, write a one-line script, watch the OS refuse to run it, give yourself x, and run it for real.",
+    "quirk": "On a Mac, use stat -f %Sp run.sh. The Mac's shell, zsh, words the refusal its own way.",
+    "doodle": "rocket"
+  }
+]

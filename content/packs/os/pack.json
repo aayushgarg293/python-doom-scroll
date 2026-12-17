@@ -1,0 +1,194 @@
+{
+  "id": "os",
+  "name": "Operating Systems",
+  "tagline": "Look under the hood of your computer",
+  "colors": [
+    "peacock",
+    "sindoor",
+    "ink"
+  ],
+  "runner": "shell",
+  "shellProfile": "os",
+  "prompt": "$ ",
+  "labels": {
+    "predict": "What does the terminal show?"
+  },
+  "idPrefix": "os-",
+  "proofRunner": "python",
+  "proofPath": "sim",
+  "sources": [
+    {
+      "id": "OSTEP",
+      "title": "Operating Systems: Three Easy Pieces, Remzi and Andrea Arpaci-Dusseau",
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/"
+    },
+    {
+      "id": "man",
+      "title": "The Linux man pages",
+      "url": "https://man7.org/linux/man-pages/"
+    },
+    {
+      "id": "kernel.org",
+      "title": "The Linux kernel documentation",
+      "url": "https://docs.kernel.org/"
+    },
+    {
+      "id": "Wikipedia",
+      "title": "Wikipedia, for dates and names in history facts only",
+      "url": "https://en.wikipedia.org/"
+    }
+  ],
+  "topics": [
+    {
+      "id": "os",
+      "title": "What an OS is",
+      "order": 1,
+      "colors": [
+        "peacock",
+        "sindoor",
+        "haldi"
+      ]
+    },
+    {
+      "id": "files",
+      "title": "Files & permissions",
+      "order": 2,
+      "colors": [
+        "haldi",
+        "neel",
+        "mint"
+      ]
+    },
+    {
+      "id": "processes",
+      "title": "Processes",
+      "order": 3,
+      "colors": [
+        "sindoor",
+        "cobalt",
+        "haldi"
+      ]
+    },
+    {
+      "id": "signals",
+      "title": "Signals",
+      "order": 4,
+      "colors": [
+        "gulabi",
+        "ink",
+        "mint"
+      ]
+    },
+    {
+      "id": "scheduling",
+      "title": "Scheduling",
+      "order": 5,
+      "colors": [
+        "cobalt",
+        "haldi",
+        "sindoor"
+      ],
+      "simulated": true
+    },
+    {
+      "id": "threads",
+      "title": "Threads",
+      "order": 6,
+      "colors": [
+        "mint",
+        "peacock",
+        "gulabi"
+      ]
+    },
+    {
+      "id": "memory",
+      "title": "Memory",
+      "order": 7,
+      "colors": [
+        "neel",
+        "haldi",
+        "gulabi"
+      ],
+      "simulated": true
+    },
+    {
+      "id": "concurrency",
+      "title": "Races & deadlock",
+      "order": 8,
+      "colors": [
+        "sindoor",
+        "mint",
+        "cobalt"
+      ],
+      "simulated": true
+    },
+    {
+      "id": "syscalls",
+      "title": "System calls",
+      "order": 9,
+      "colors": [
+        "ink",
+        "haldi",
+        "peacock"
+      ]
+    },
+    {
+      "id": "boot",
+      "title": "Booting up",
+      "order": 10,
+      "colors": [
+        "peacock",
+        "gulabi",
+        "haldi"
+      ]
+    },
+    {
+      "id": "environment",
+      "title": "The shell's settings",
+      "order": 11,
+      "colors": [
+        "mint",
+        "sindoor",
+        "neel"
+      ]
+    },
+    {
+      "id": "run",
+      "title": "Running python main.py",
+      "order": 12,
+      "colors": [
+        "ink",
+        "mint",
+        "haldi"
+      ]
+    }
+  ],
+  "sprinkleTopics": [
+    {
+      "id": "history",
+      "title": "The story of operating systems",
+      "colors": [
+        "ink"
+      ],
+      "mood": "zine"
+    },
+    {
+      "id": "world",
+      "title": "Operating systems in the wild",
+      "colors": [
+        "peacock",
+        "haldi",
+        "gulabi"
+      ]
+    }
+  ],
+  "sprinkleEvery": 5,
+  "cardFiles": [
+    "cards/01-os.json",
+    "cards/02-files.json",
+    "cards/03-processes.json",
+    "cards/04-signals.json",
+    "cards/history.json",
+    "cards/world.json"
+  ]
+}

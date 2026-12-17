@@ -3,9 +3,14 @@
 The map for the OS pack, a pack of its own in the same app. The writers work
 from this file, so change it here first.
 
-**Status:** draft, waiting for Aayush's OK (open questions at the end). No
-cards are written yet. The branch is based on the SQL branch
-(`claude/charming-hawking-sscbh9`), which has the multi-pack engine.
+**Status:** plan approved by Aayush (the `picture` field and merging the Git
+branch's shell runner too; tagline and size kept). Wave 0 is done: the
+simulators (`sim/`, tested by `scripts/test_os_sim.py`), the OS command runner
+(`scripts/oscheck.py`), `proof` on any card, the `source` and `simulated`
+rules, and `picture` in the app. Wave 1 (topics 1–2 and the first facts) is
+being written. The pack isn't in `content/packs/index.ts` yet, so the app
+doesn't show it; it also needs the Git chat's app work for shell packs (the
+`$ ` prompt and `scene` line).
 
 ## Who it's for
 
@@ -148,9 +153,8 @@ thread is.
     online), with a chapter: `"OSTEP ch. 6, Limited Direct Execution"`
   - `man`: the Linux man pages, with page and section: `"man 2 fork"`
   - `kernel.org`: kernel documentation, with the page
-  - for history facts only: a primary or well-known record, named
-    (`"Ritchie, The Evolution of the Unix Time-sharing System (1979)"`,
-    `"Torvalds, comp.os.minix post, 25 Aug 1991"`)
+  - `Wikipedia`, for dates and names in history facts only, with the
+    article: `"Wikipedia History of Linux"`
 - Writers quote nothing they haven't checked against that source.
 
 ## `proof` on any card type (checker change)
@@ -440,22 +444,14 @@ Each wave: one writer per topic, each editing only its own card file
 per topic; `python3 scripts/verify_cards.py --pack os` and the whole checker
 green before every push.
 
-## Open questions for Aayush
+## Decisions (from the open questions)
 
-1. **The picture in words.** Simulation and concept cards need a small
-   monospace text block that isn't run. My proposal: an optional `picture`
-   field on any card, drawn like a code block without the `$ ` prompt or
-   highlighting, labelled "PICTURE". That's a small app change (one field in
-   `src/engine/types.ts`, one block in the card component), outside my lanes,
-   so I'd like your OK. Without it, those cards can only describe the picture
-   in sentences.
-2. **The shell runner.** The Git branch's `scripts/termcheck.py` doesn't merge
-   cleanly into the SQL branch yet (both changed `verify_cards.py`). Shall I
-   merge the Git branch into mine now and fix the conflict, or wait until the
-   Git chat lands it on a shared branch? Either way, `oscheck.py` only calls
-   termcheck's terminal runner; it doesn't edit the file.
-3. **Sources.** Settled: the OSTEP site, man7.org and docs.kernel.org are now
-   reachable from the `python-doom-scroll` cloud environment, so concept cards
-   are checked against the real text. Nothing to decide.
-4. Tagline: "Look under the hood of your computer". Keep or change?
-5. Is ~325 cards the right size for this pack's first version?
+1. **Picture in words:** approved. `picture` is a card field, drawn under the
+   hook on dashed graph paper, labelled PICTURE.
+2. **Shell runner:** the Git branch is merged into this one; `oscheck.py` calls
+   termcheck's pieces and never edits it.
+3. **Sources:** the OSTEP site, man7.org, docs.kernel.org and en.wikipedia.org
+   are reachable from the `python-doom-scroll` cloud environment. History facts
+   cite Wikipedia for dates and names (`"Wikipedia History of Unix"`); concept
+   cards cite OSTEP, man pages or kernel.org.
+4. Tagline "Look under the hood of your computer" and ~325 cards: kept.

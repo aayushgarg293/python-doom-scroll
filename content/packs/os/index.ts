@@ -1,0 +1,18 @@
+import type { Card, Pack, PackManifest } from '../../../src/engine/types';
+
+import manifest from './pack.json';
+// Every file in pack.json's cardFiles must be imported here
+// (scripts/verify_cards.py checks this).
+import os from './cards/01-os.json';
+import files from './cards/02-files.json';
+import processes from './cards/03-processes.json';
+import signals from './cards/04-signals.json';
+import history from './cards/history.json';
+import world from './cards/world.json';
+
+const osPack: Pack = {
+  manifest: manifest as PackManifest,
+  cards: [...os, ...files, ...processes, ...signals, ...history, ...world] as Card[],
+};
+
+export default osPack;

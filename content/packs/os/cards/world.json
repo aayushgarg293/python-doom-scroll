@@ -1,0 +1,62 @@
+[
+  {
+    "id": "os-world-001",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "hook": "Your Android phone and a supercomputer share the same core.",
+    "body": "Android runs on the **Linux kernel**: the core of the OS that drives the hardware and shares it out between apps. Supercomputers run on it too. Android leaves out many of the usual Linux extras, but underneath it's the same kernel. Counting Android, Linux was the most installed general-purpose OS in the world by 2022.",
+    "doodle": "sparkle",
+    "source": "Wikipedia Linux"
+  },
+  {
+    "id": "os-world-002",
+    "type": "truefalse",
+    "topic": "world",
+    "level": 1,
+    "hook": "All 500 of the world's fastest supercomputers run Linux.",
+    "answer": "True",
+    "explanation": "The TOP500 list ranks the 500 most powerful supercomputers twice a year. Since November 2017, every machine on it has run an operating system built on the Linux kernel.",
+    "note": "all 500 of them",
+    "source": "Wikipedia TOP500"
+  },
+  {
+    "id": "os-world-003",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "hook": "Ctrl+Alt+Delete was a secret shortcut, never meant for you.",
+    "body": "In 1981, David Bradley, an engineer on the first IBM PC, made a key combination to restart the machine without switching it off. Ctrl+Alt+Esc was too easy to bump by accident, so it became Ctrl+Alt+Delete: impossible to press with one hand on that keyboard. It was for the builders only, until IBM's manual let the secret out.",
+    "picture": "+------+ +-----+       +--------+\n| Ctrl | | Alt |  ...  | Delete |\n+------+ +-----+       +--------+\n  left hand          right hand",
+    "source": "Wikipedia Control-Alt-Delete"
+  },
+  {
+    "id": "os-world-004",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "hook": "Why is Linux's mascot a penguin? Blame a zoo.",
+    "body": "Linus Torvalds says a little penguin nibbled him at a zoo in Canberra, Australia, in 1993 or so. In 1996 he described the mascot he wanted: a slightly fat penguin, sitting down after a great meal. Larry Ewing drew it with GIMP, a free drawing program. The penguin is called **Tux**.",
+    "doodle": "heart",
+    "source": "Wikipedia Tux (mascot)"
+  },
+  {
+    "id": "os-world-005",
+    "type": "quiz",
+    "topic": "world",
+    "level": 2,
+    "hook": "Some computers' clocks will run out of numbers. When?",
+    "picture": "seconds since 1 January 1970\n\n         0  1970\n1000000000  2001\n2147483647  ????  the last one",
+    "options": [
+      "19 January 2038",
+      "1 January 2000",
+      "31 December 2099",
+      "1 January 2100"
+    ],
+    "answer": "19 January 2038",
+    "explanation": "Many systems count time in seconds since 1 January 1970. Stored in a signed 32-bit number, the count tops out at 2,147,483,647, which is 03:14:07 UTC on 19 January 2038.",
+    "body": "A **signed 32-bit number** has 32 on/off bits, one of them for the plus or minus sign. One second past the top, the count flips negative and reads as 13 December 1901. Newer systems use 64 bits, which last 292 billion years. Old devices that never get updated are most at risk.",
+    "proof": "from datetime import datetime, timezone\nt = datetime.fromtimestamp(2**31 - 1, timezone.utc)\nprint(f\"{t.day} {t:%B %Y}\")",
+    "source": "Wikipedia Year 2038 problem"
+  }
+]

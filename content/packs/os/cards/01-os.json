@@ -1,0 +1,330 @@
+[
+  {
+    "id": "os-os-001",
+    "type": "fact",
+    "topic": "os",
+    "level": 1,
+    "hook": "One program runs all your other programs.",
+    "picture": " browser   music   python\n ------------------------\n    operating system\n ------------------------\n CPU  memory  disk  screen",
+    "body": "An **operating system** (OS) is the software in charge of the computer. It starts your programs, lets many of them seem to run at once, gives them memory, and talks to devices like the disk for them. Windows, macOS, Linux and Android are all operating systems.",
+    "source": "OSTEP ch. 2, Introduction to Operating Systems",
+    "doodle": "idea",
+    "note": "the boss of the machine"
+  },
+  {
+    "id": "os-os-002",
+    "type": "truefalse",
+    "topic": "os",
+    "level": 1,
+    "hook": "The OS is just the desktop and wallpaper you see.",
+    "picture": " what you see:\n   desktop, icons, wallpaper\n ---------------------------\n what does the work:\n   ???",
+    "answer": "False",
+    "explanation": "The desktop is only the part you see. Underneath, the OS runs your programs, shares out memory and talks to the hardware, all out of sight.",
+    "source": "OSTEP ch. 2, Introduction to Operating Systems",
+    "doodle": "question"
+  },
+  {
+    "id": "os-os-003",
+    "type": "quiz",
+    "topic": "os",
+    "level": 1,
+    "hook": "Why doesn't every app carry its own code for the disk?",
+    "picture": " chat   music   game\n   \\      |      /\n    v     v     v\n   operating system\n          |\n          v\n   disk  screen  keys",
+    "options": [
+      "The OS does that work once, for every app",
+      "Disks don't need any code",
+      "Every app really does carry it",
+      "The disk runs the apps"
+    ],
+    "answer": "The OS does that work once, for every app",
+    "explanation": "Talking to a device is fiddly work. Even the earliest operating systems did it once, as shared code, so programmers didn't have to write it again for each program.",
+    "source": "OSTEP ch. 2, Introduction to Operating Systems (Early Operating Systems: Just Libraries)",
+    "doodle": "arrow"
+  },
+  {
+    "id": "os-os-004",
+    "type": "fact",
+    "topic": "os",
+    "level": 1,
+    "hook": "Every OS has a core, and it's called the kernel.",
+    "picture": "   apps and the shell\n   (ordinary programs)\n  +--------------------+\n  |       kernel       |\n  |  full power over   |\n  |    the hardware    |\n  +--------------------+",
+    "body": "The **kernel** is the heart of the OS. When the computer starts, a loader puts the kernel in memory. The kernel sets up the hardware, and only then starts the first ordinary program. From then on it's the host, and every app (even the shell you type into) is a guest.",
+    "source": "man 7 boot (Kernel); OSTEP ch. 6, Limited Direct Execution",
+    "doodle": "heart",
+    "note": "apps are guests here"
+  },
+  {
+    "id": "os-os-005",
+    "type": "fact",
+    "topic": "os",
+    "level": 1,
+    "hook": "Your CPU has a locked room that apps can't enter.",
+    "picture": " +-------------+-------------+\n |  user mode  | kernel mode |\n |             |             |\n |  your apps  | the kernel  |\n |  limited    | can do      |\n |  powers     | anything    |\n +-------------+-------------+",
+    "body": "The CPU itself has two modes. Apps run in **user mode**: the hardware stops them from touching the disk, the network or another program's memory. The kernel runs in **kernel mode**, where it can do anything. You'll also hear them called **user space** and **kernel space**.",
+    "source": "OSTEP ch. 2, Introduction to Operating Systems (Beyond Libraries: Protection)",
+    "doodle": "star"
+  },
+  {
+    "id": "os-os-006",
+    "type": "quiz",
+    "topic": "os",
+    "level": 1,
+    "hook": "An app in user mode tries to drive the disk itself. Then?",
+    "picture": "  app: \"write to the disk!\"\n        |\n        X   the CPU says no\n        v\n  kernel takes over",
+    "options": [
+      "The CPU stops it, and the app is likely ended",
+      "The disk does what the app asked",
+      "The app quietly gets kernel powers",
+      "The computer restarts"
+    ],
+    "answer": "The CPU stops it, and the app is likely ended",
+    "explanation": "In user mode the hardware refuses disk requests. It raises an alarm, the kernel takes over, and its usual answer is to end the app. One strike and you're out.",
+    "source": "OSTEP ch. 6, Limited Direct Execution",
+    "doodle": "bug"
+  },
+  {
+    "id": "os-os-007",
+    "type": "quiz",
+    "topic": "os",
+    "level": 1,
+    "hook": "So how does an app save a file at all?",
+    "picture": "  app (user mode)\n    | \"please save this\"\n    v\n  kernel (kernel mode)\n    | checks, then writes\n    v\n  disk",
+    "options": [
+      "It asks the kernel with a system call",
+      "It switches itself into kernel mode",
+      "It waits for the disk to come and get it",
+      "It can't: apps never save files"
+    ],
+    "answer": "It asks the kernel with a system call",
+    "explanation": "A system call is a request to the kernel. The CPU jumps into kernel mode, the kernel checks the request and does the work, then hands control back to the app.",
+    "body": "A typical OS offers a few hundred system calls: open a file, read from it, start a program, and so on. They get a whole topic of their own later.",
+    "source": "OSTEP ch. 6, Limited Direct Execution; OSTEP ch. 2, Introduction to Operating Systems",
+    "doodle": "speech"
+  },
+  {
+    "id": "os-os-008",
+    "type": "quiz",
+    "topic": "os",
+    "level": 1,
+    "hook": "Why lock apps out of the hardware in the first place?",
+    "picture": "  [ chat ]  [ game ]  [ bank ]\n    walls between every app\n  ----------------------------\n           the kernel",
+    "options": [
+      "So one bad app can't harm the others",
+      "To make every app run faster",
+      "To save battery",
+      "So apps take up less space"
+    ],
+    "answer": "So one bad app can't harm the others",
+    "explanation": "Many programs run at once. A buggy or sneaky one mustn't read every file, poke at other programs' memory or harm the OS itself. This guarding is called protection.",
+    "source": "OSTEP ch. 2, Introduction to Operating Systems (Design Goals)",
+    "doodle": "tick"
+  },
+  {
+    "id": "os-os-009",
+    "type": "truefalse",
+    "topic": "os",
+    "level": 1,
+    "hook": "If the OS crashes, every app goes down with it.",
+    "picture": "  chat  music  game  shell\n  ------------------------\n    the OS:   CRASH!\n  ------------------------\n        ...then what?",
+    "answer": "True",
+    "explanation": "Every app depends on the OS to run at all, so when it fails, they all fail. That's why OS makers work so hard to make it reliable.",
+    "source": "OSTEP ch. 2, Introduction to Operating Systems (Design Goals)",
+    "doodle": "rocket"
+  },
+  {
+    "id": "os-os-010",
+    "type": "syntax",
+    "topic": "os",
+    "level": 1,
+    "hook": "Even the shell you type into is just a program.",
+    "code": "type cd",
+    "output": "cd is a shell builtin",
+    "body": "The **shell** (here bash) is an ordinary program that reads your commands and runs them. A few commands, like `cd`, are **built in**: the shell does them itself. `type` tells you what a command really is.",
+    "source": "man 1 bash",
+    "doodle": "speech"
+  },
+  {
+    "id": "os-os-011",
+    "type": "predict",
+    "topic": "os",
+    "level": 1,
+    "hook": "Is ls part of the shell, or a program of its own?",
+    "code": "type -t ls",
+    "options": [
+      "file",
+      "builtin",
+      "keyword",
+      "kernel"
+    ],
+    "answer": "file",
+    "explanation": "ls isn't built into bash. It's a separate program file: bash searches a list of folders for it, then starts it as a program of its own.",
+    "source": "man 1 bash (COMMAND EXECUTION)",
+    "doodle": "question"
+  },
+  {
+    "id": "os-os-012",
+    "type": "bug",
+    "topic": "os",
+    "level": 1,
+    "hook": "Riya copied this from a blurry photo. One line stays silent.",
+    "code": "type -t cd\ntype -t 1s",
+    "fix": "type -t cd\ntype -t ls",
+    "output": "builtin",
+    "explanation": "Line 2 says 1s: the digit 1, not the letter l. No command is called 1s, so type finds nothing and prints nothing for it.",
+    "source": "man 1 bash (type)",
+    "doodle": "bug",
+    "note": "1 is not l"
+  },
+  {
+    "id": "os-os-013",
+    "type": "quiz",
+    "topic": "os",
+    "level": 1,
+    "hook": "Which of these is NOT the OS's job?",
+    "picture": "        the OS's jobs\n  share the CPU, share memory,\n  juggle many things at once,\n  keep files safe for later",
+    "options": [
+      "Fixing typos in your essay",
+      "Sharing the CPU between apps",
+      "Giving each app its own memory",
+      "Keeping your files safe on disk"
+    ],
+    "answer": "Fixing typos in your essay",
+    "explanation": "Spell-checking is an app's job. The OS shares the CPU and memory between programs, juggles many things at once, and keeps files safe for the long run.",
+    "body": "The book *Operating Systems: Three Easy Pieces* calls these **virtualization**, **concurrency** and **persistence**. Big words, simple ideas, and each gets its own topic later.",
+    "source": "OSTEP ch. 2, Introduction to Operating Systems",
+    "doodle": "sparkle"
+  },
+  {
+    "id": "os-os-014",
+    "type": "quiz",
+    "topic": "os",
+    "level": 1,
+    "hook": "Two apps want the CPU at the same moment. Who decides?",
+    "picture": "  music app       game\n        \\         /\n         v       v\n      [  referee  ]\n            |\n            v\n           CPU",
+    "options": [
+      "The OS",
+      "The two apps, between them",
+      "The CPU, at random",
+      "You, every time"
+    ],
+    "answer": "The OS",
+    "explanation": "The OS is a resource manager. The CPU, memory and disk are resources, and the OS hands them out, aiming to be quick and fair.",
+    "source": "OSTEP ch. 2, Introduction to Operating Systems",
+    "doodle": "cricket"
+  },
+  {
+    "id": "os-os-015",
+    "type": "predict",
+    "topic": "os",
+    "level": 1,
+    "hook": "This file always names the program reading it.",
+    "code": "cat /proc/self/comm",
+    "options": [
+      "cat",
+      "bash",
+      "self",
+      "comm"
+    ],
+    "answer": "cat",
+    "explanation": "/proc isn't a normal folder: it's a window the kernel opens onto its own records. /proc/self always points at the program doing the reading, here cat.",
+    "quirk": "A Mac has no /proc folder, so this one needs Linux.",
+    "source": "man 5 proc",
+    "doodle": "sparkle"
+  },
+  {
+    "id": "os-os-016",
+    "type": "predict",
+    "topic": "os",
+    "level": 1,
+    "hook": "Same file, two readers. What does each one see?",
+    "code": "cat /proc/self/comm\nhead /proc/self/comm",
+    "options": [
+      "cat\nhead",
+      "cat\ncat",
+      "bash\nbash",
+      "self\nself"
+    ],
+    "answer": "cat\nhead",
+    "explanation": "Each command runs as its own program, and the kernel keeps track of every one. So /proc/self means cat on the first line and head on the second.",
+    "quirk": "A Mac has no /proc folder, so this one needs Linux.",
+    "source": "man 5 proc",
+    "doodle": "arrow",
+    "note": "self = whoever asks"
+  },
+  {
+    "id": "os-os-017",
+    "type": "truefalse",
+    "topic": "os",
+    "level": 1,
+    "hook": "Your phone has an operating system too.",
+    "picture": " +---------------+\n |   your apps   |\n |      ???      |\n |   hardware    |\n +---------------+",
+    "answer": "True",
+    "explanation": "A phone runs many apps, shares out memory and keeps files safe, so it needs an OS too. Today's phones run operating systems much like the ones big shared computers ran in the 1970s.",
+    "source": "OSTEP ch. 2, Introduction to Operating Systems",
+    "doodle": "game"
+  },
+  {
+    "id": "os-os-018",
+    "type": "quiz",
+    "topic": "os",
+    "level": 1,
+    "hook": "Which of these runs on the Linux kernel?",
+    "picture": "  +-----------------+\n  |   phone apps    |\n  +-----------------+\n  |   kernel: ???   |\n  +-----------------+",
+    "options": [
+      "Android",
+      "iOS",
+      "Windows",
+      "macOS"
+    ],
+    "answer": "Android",
+    "explanation": "Android is built on the Linux kernel. Thanks to Android, Linux-based systems had the most installs of any general-purpose OS family by 2022.",
+    "source": "Wikipedia Linux",
+    "doodle": "train"
+  },
+  {
+    "id": "os-os-019",
+    "type": "truefalse",
+    "topic": "os",
+    "level": 1,
+    "hook": "Deep inside every Mac sits Unix.",
+    "picture": "  macOS\n    desktop and apps\n      ...peel back...\n        what's inside?",
+    "answer": "True",
+    "explanation": "macOS has Unix at its core. Steve Jobs brought his Unix-based NeXTStep system with him to Apple. Many Mac users never notice.",
+    "source": "OSTEP ch. 2, Introduction to Operating Systems (Aside: And Then Came Linux)",
+    "doodle": "chai"
+  },
+  {
+    "id": "os-os-020",
+    "type": "quiz",
+    "topic": "os",
+    "level": 2,
+    "mood": "arcade",
+    "hook": "Boss round: which job belongs to the kernel?",
+    "picture": "  +--------+      +--------+\n  | KERNEL |  vs  |  APPS  |\n  +--------+      +--------+\n     sort the jobs!",
+    "options": [
+      "Deciding which app runs next",
+      "Drawing a chat bubble",
+      "Checking your spelling",
+      "Picking the next song"
+    ],
+    "answer": "Deciding which app runs next",
+    "explanation": "Sharing the CPU between apps is the kernel's call. The other three are an app's own work: apps only ask the kernel when they need the hardware.",
+    "source": "OSTEP ch. 2, Introduction to Operating Systems",
+    "doodle": "game"
+  },
+  {
+    "id": "os-os-021",
+    "type": "syntax",
+    "topic": "os",
+    "level": 1,
+    "hook": "Now try it in your own terminal: meet the OS.",
+    "code": "type -t cd\ntype -t ls\ntype -t type\ncat /proc/self/comm",
+    "output": "builtin\nfile\nbuiltin\ncat",
+    "body": "Open a terminal and type these four lines. You'll meet a built-in command, a separate program file, `type` itself (built in too), and a program the kernel names as it runs. Small peeks under the hood.",
+    "quirk": "A Mac has no /proc folder, so the last line needs Linux.",
+    "tags": [
+      "try-it"
+    ],
+    "doodle": "rocket"
+  }
+]
