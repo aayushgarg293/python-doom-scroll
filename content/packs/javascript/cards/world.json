@@ -1,1 +1,57 @@
-[]
+[
+  {
+    "id": "js-world-001",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "sparkle",
+    "hook": "Almost every website you visit runs some JavaScript.",
+    "body": "W3Techs, a company that surveys the top 10 million websites, found JavaScript on about 99% of them in 2026. It's the language that makes pages react: menus that open, like buttons that light up, forms that warn you before you send."
+  },
+  {
+    "id": "js-world-002",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "star",
+    "hook": "Ask developers what they use, and JavaScript keeps winning.",
+    "body": "Stack Overflow, a huge question-and-answer site for coders, surveys developers every year. In its 2025 survey, about two in three said they use JavaScript, more than any other language. It has topped that list for over ten years."
+  },
+  {
+    "id": "js-world-003",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "VS Code, Slack and Discord are web pages in disguise.",
+    "body": "These desktop apps are built with **Electron**, a free toolkit that packs a browser engine and Node.js into a normal app. Their screens are made with JavaScript and the same building blocks as a website, so one set of code runs on Windows, Mac and Linux."
+  },
+  {
+    "id": "js-world-004",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "heart",
+    "note": "yes, this one!",
+    "hook": "The app you're scrolling right now is built with JavaScript.",
+    "body": "It's made with **React Native**, a toolkit Facebook released in 2015 for building phone apps in JavaScript. Its code is written in **TypeScript**, which is JavaScript with extra checks on top. One set of code can become both an Android and an iPhone app."
+  },
+  {
+    "id": "js-world-005",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "speech",
+    "hook": "A programmer once predicted JavaScript would swallow everything.",
+    "body": "In 2007, Jeff Atwood, who later co-founded Stack Overflow, wrote: \"Any application that can be written in JavaScript, will eventually be written in JavaScript.\" It was half a joke. People call it **Atwood's Law**, and chat apps, code editors and phone apps keep proving it right."
+  },
+  {
+    "id": "js-world-006",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "rocket",
+    "hook": "PayPal built the same page twice, in two languages.",
+    "body": "In 2013, PayPal's account page was built by two teams at once: one in Java, one in JavaScript with Node.js. The Node version was finished almost twice as fast, by fewer people, in a third fewer lines of code. PayPal then moved many of its web apps to Node."
+  }
+]

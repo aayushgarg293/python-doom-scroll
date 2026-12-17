@@ -1,1 +1,75 @@
-[]
+[
+  {
+    "id": "js-history-001",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "rocket",
+    "hook": "The first JavaScript was built in just ten days.",
+    "body": "In May 1995, Brendan Eich, a programmer at Netscape, wrote the first version of JavaScript in about ten days. It was a rough first draft, made in a hurry for a demo. A few of its rushed choices still surprise coders today, and you'll meet some on your path."
+  },
+  {
+    "id": "js-history-002",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "question",
+    "hook": "JavaScript went by two other names before this one.",
+    "body": "Its first code name was **Mocha**. In September 1995 it appeared in a test version of Netscape's browser as **LiveScript**. Then, in December 1995, Netscape and Sun Microsystems announced it under its final name: **JavaScript**."
+  },
+  {
+    "id": "js-history-003",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "star",
+    "hook": "JavaScript borrowed Java's name to ride its fame.",
+    "body": "In 1995, **Java**, a language from Sun Microsystems, was the hottest thing in tech. Netscape had teamed up with Sun, and calling its new language *JavaScript* made it sound like Java's little helper. The name was mostly a marketing move."
+  },
+  {
+    "id": "js-history-004",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "squiggle",
+    "note": "not the same thing!",
+    "hook": "Java and JavaScript are related like car and carpet.",
+    "body": "That's a popular joke among programmers, and it's true. The two languages were made by different people, for different jobs, and work in very different ways. Learning JavaScript here won't teach you Java. Mixing up the two names is a classic beginner slip."
+  },
+  {
+    "id": "js-history-005",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "bug",
+    "hook": "Microsoft made its own JavaScript and gave it another name.",
+    "body": "JavaScript first ran in Netscape Navigator 2. In August 1996, Microsoft shipped its own version, **JScript**, inside Internet Explorer 3. The two didn't always behave the same, so a web page could work in one browser and break in the other."
+  },
+  {
+    "id": "js-history-006",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "book",
+    "hook": "JavaScript's official rulebook calls it by a different name.",
+    "body": "To keep every browser in step, the language was handed to a standards group, Ecma International. Its rulebook, **ECMAScript**, came out in June 1997. Why not \"JavaScript\"? Sun owned that name as a **trademark** (a protected brand name), and Oracle got it when it bought Sun in 2010."
+  },
+  {
+    "id": "js-history-007",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "sparkle",
+    "hook": "The let and const you're learning only arrived in 2015.",
+    "body": "For twenty years, JavaScript had just one word for making variables: `var`. The big 2015 update, **ES2015** (also called ES6), added `let`, `const` and template literals, plus more you'll meet later. Since then, a new edition of JavaScript has come out every year."
+  },
+  {
+    "id": "js-history-008",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "train",
+    "hook": "In 2009, JavaScript escaped from the web browser.",
+    "body": "Ryan Dahl built **Node.js**, which runs JavaScript straight on a computer, no browser needed. He showed it to the world at a conference in Berlin in November 2009. Every code card in this pack is checked by running it with Node."
+  }
+]

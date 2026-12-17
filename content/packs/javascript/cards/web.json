@@ -1,1 +1,48 @@
-[]
+[
+  {
+    "id": "js-web-001",
+    "type": "fact",
+    "topic": "web",
+    "level": 1,
+    "doodle": "book",
+    "hook": "The very first website had no pictures and no JavaScript.",
+    "body": "In August 1991, Tim Berners-Lee, a scientist at CERN in Geneva, put the first website online. It explained what the World Wide Web was, using only words and links. JavaScript was still four years away. A copy still lives at info.cern.ch."
+  },
+  {
+    "id": "js-web-002",
+    "type": "fact",
+    "topic": "web",
+    "level": 1,
+    "doodle": "speech",
+    "note": "do NOT unplug",
+    "hook": "The first web server had a handwritten warning stuck on it.",
+    "body": "It was Tim Berners-Lee's NeXT computer at CERN. A label in red ink said: \"This machine is a server. DO NOT POWER IT DOWN!!\" A **server** is a computer that hands out web pages when asked. Switching it off would have taken the first website offline."
+  },
+  {
+    "id": "js-web-003",
+    "type": "fact",
+    "topic": "web",
+    "level": 1,
+    "doodle": "sparkle",
+    "hook": "In 1993, a student's browser put pictures beside the words.",
+    "body": "Marc Andreessen, a student, and Eric Bina built **Mosaic** at a university lab in Illinois. It showed images right inside the page, and the web took off. In 1994 Andreessen co-founded Netscape, the company where JavaScript was born."
+  },
+  {
+    "id": "js-web-004",
+    "type": "fact",
+    "topic": "web",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "Gmail felt like magic because the page never reloaded.",
+    "body": "Most sites used to load a whole new page with every click. Gmail (2004) and Google Maps (2005) used JavaScript to fetch new bits quietly in the background instead. In 2005 the trick got a name, **AJAX**, and sites everywhere copied it."
+  },
+  {
+    "id": "js-web-005",
+    "type": "fact",
+    "topic": "web",
+    "level": 1,
+    "doodle": "rocket",
+    "hook": "In 2008, Google started a race to run JavaScript faster.",
+    "body": "Google's new browser, Chrome, came with a fresh **engine** called V8. An engine is the part that reads your code and runs it. V8 was so quick that other browsers rushed to catch up, and big apps inside a web page started to feel smooth."
+  }
+]
