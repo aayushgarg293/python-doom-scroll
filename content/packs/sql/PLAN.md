@@ -5,7 +5,7 @@ SQL on the pack picker; each pack keeps its own progress. The writers work from
 this file, so change it here first.
 
 **Status:** plan approved by Aayush (answers to the open questions: defaults kept).
-Waves 1–2 are written: topics 1–7 (Meet SQL through NULL) and 32 facts.
+Waves 1–3 are written: topics 1–9 (Meet SQL through INSERT, UPDATE, DELETE) and 44 facts.
 Convention from wave 1: a try-it card's code is self-contained (it
 creates and fills a tiny table of its own), since a learner's database doesn't
 have our dataset.
