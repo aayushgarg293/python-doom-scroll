@@ -4,7 +4,7 @@ The map for the JavaScript pack, pack #3 in the same app, beside Python and
 SQL on the pack picker. Each pack keeps its own progress. The writers work from
 this file, so change it here first.
 
-**Status:** plan written, waiting for Aayush's go-ahead. No cards yet. The
+**Status:** plan approved by Aayush. Wave 1 (topics 1–4 and facts) is being written. The
 checker already runs JavaScript (see "How every card is checked").
 
 ## Who it's for
@@ -161,7 +161,7 @@ beginner path (564).
 
 | # | Idea | Mistake it targets |
 |---|---|---|
-| 1 | Your first line: `console.log('Namaste, world!');` | |
+| 1 | Your first line: `console.log('Hello, world!');` | |
 | 2 | What JavaScript is: the language of web pages, and (with Node) of servers and apps too | Thinking it's Java |
 | 3 | `console.log` shows what's inside the brackets | |
 | 4 | Text in quotes is shown as is; maths without quotes is worked out | `console.log('2 + 3')` |

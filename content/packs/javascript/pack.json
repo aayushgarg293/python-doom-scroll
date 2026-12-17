@@ -200,5 +200,13 @@
     }
   ],
   "sprinkleEvery": 5,
-  "cardFiles": []
+  "cardFiles": [
+    "cards/01-basics.json",
+    "cards/02-variables.json",
+    "cards/03-numbers.json",
+    "cards/04-strings.json",
+    "cards/history.json",
+    "cards/world.json",
+    "cards/web.json"
+  ]
 }
