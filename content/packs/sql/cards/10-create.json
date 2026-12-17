@@ -1,1 +1,390 @@
-[]
+[
+  {
+    "id": "sql-create-001",
+    "type": "syntax",
+    "topic": "create",
+    "level": 1,
+    "doodle": "sparkle",
+    "hook": "Build your very own table, from the name up.",
+    "code": "CREATE TABLE snacks (\n  name VARCHAR(30),\n  price INTEGER\n);\nINSERT INTO snacks\nVALUES ('Kachori', 20);\nSELECT * FROM snacks;",
+    "output": "name | price\nKachori | 20",
+    "body": "The try-it cards made little tables and promised to explain later. Here it is: `CREATE TABLE`, a name, then each column inside brackets with its **type**, the kind of value it holds. `VARCHAR(30)` is text up to 30 characters, `INTEGER` a whole number. Commas go between columns. The new table starts empty; INSERT fills it."
+  },
+  {
+    "id": "sql-create-002",
+    "type": "predict",
+    "topic": "create",
+    "level": 1,
+    "note": "empty, not broken",
+    "hook": "A table you just made, with no rows yet. Ask for everything.",
+    "code": "CREATE TABLE trains (\n  name VARCHAR(30),\n  seats INTEGER\n);\nSELECT * FROM trains;",
+    "options": [
+      "name | seats",
+      "name | seats\nNULL | NULL",
+      "Error"
+    ],
+    "answer": "name | seats",
+    "explanation": "The table exists, so there's no error, but nothing is in it yet. You get the column names with no rows under them, until an INSERT adds one."
+  },
+  {
+    "id": "sql-create-003",
+    "type": "quiz",
+    "topic": "create",
+    "level": 1,
+    "doodle": "question",
+    "hook": "What does the 30 in VARCHAR(30) mean?",
+    "options": [
+      "Text of up to 30 characters",
+      "A number no bigger than 30",
+      "The column can hold 30 rows",
+      "Text of exactly 30 characters"
+    ],
+    "answer": "Text of up to 30 characters",
+    "explanation": "VARCHAR is text whose length can vary: 'Chai' uses 4 characters, 'Masala Dosa' 11. The number is the most it may hold. A table can have any number of rows."
+  },
+  {
+    "id": "sql-create-004",
+    "type": "quiz",
+    "topic": "create",
+    "level": 1,
+    "hook": "A dosa costs 62.50 rupees. Which type stores that exactly?",
+    "options": [
+      "DECIMAL(6, 2)",
+      "INTEGER",
+      "VARCHAR(30)",
+      "DATE"
+    ],
+    "answer": "DECIMAL(6, 2)",
+    "explanation": "DECIMAL stores exact numbers with digits after the point: made for money. INTEGER takes whole numbers only, and DATE holds days, like a birthday.",
+    "body": "In `DECIMAL(6, 2)`, 6 is the most digits in all and 2 of them come after the point, so it goes up to 9999.99. Our tables keep prices in whole rupees, since decimals and dates print a little differently in each database."
+  },
+  {
+    "id": "sql-create-005",
+    "type": "syntax",
+    "topic": "create",
+    "level": 1,
+    "doodle": "train",
+    "hook": "Give every row its own number that nobody else gets.",
+    "code": "CREATE TABLE trains (\n  id INTEGER PRIMARY KEY,\n  name VARCHAR(30)\n);\nINSERT INTO trains VALUES\n(1, 'Rajdhani'), (2, 'Duronto');\nSELECT * FROM trains ORDER BY id;",
+    "output": "id | name\n1 | Rajdhani\n2 | Duronto",
+    "body": "You met primary keys with JOINs; now you write one. `PRIMARY KEY` after a column makes it the table's key: every row must have a value there, and no two rows may share one. So id 1 always means the Rajdhani, and another table can point at it safely."
+  },
+  {
+    "id": "sql-create-006",
+    "type": "predict",
+    "topic": "create",
+    "level": 1,
+    "hook": "Two trains share a name, but not an id. Allowed?",
+    "code": "CREATE TABLE trains (\n  id INTEGER PRIMARY KEY,\n  name VARCHAR(30)\n);\nINSERT INTO trains VALUES\n(1, 'Rajdhani'), (2, 'Rajdhani');\nSELECT name FROM trains;",
+    "options": [
+      "name\nRajdhani\nRajdhani",
+      "name\nRajdhani",
+      "Error"
+    ],
+    "answer": "name\nRajdhani\nRajdhani",
+    "explanation": "Only id is the primary key, so only id must be different. Two Rajdhanis with ids 1 and 2 are fine, like two trains of the same name on different routes."
+  },
+  {
+    "id": "sql-create-007",
+    "type": "syntax",
+    "topic": "create",
+    "level": 1,
+    "doodle": "cricket",
+    "hook": "Write your own rule: this cell may never be empty.",
+    "code": "CREATE TABLE players (\n  name VARCHAR(30) NOT NULL,\n  team VARCHAR(30)\n);\nINSERT INTO players (name)\nVALUES ('Ishan');\nSELECT * FROM players;",
+    "output": "name | team\nIshan | NULL",
+    "body": "Earlier, the menu refused a dish with no price: that was a `NOT NULL` rule. Now you write it yourself, after the column's type. Here every player must have a name, but the team can wait: leave it out and it's NULL. A column without NOT NULL may be empty."
+  },
+  {
+    "id": "sql-create-008",
+    "type": "bug",
+    "topic": "create",
+    "level": 1,
+    "doodle": "bug",
+    "hook": "Idli gets turned away. The table's own rules are to blame.",
+    "code": "CREATE TABLE tiffin (\n  dish VARCHAR(30) NOT NULL,\n  note VARCHAR(30) NOT NULL\n);\nINSERT INTO tiffin (dish)\nVALUES ('Idli');\nSELECT * FROM tiffin;",
+    "fix": "CREATE TABLE tiffin (\n  dish VARCHAR(30) NOT NULL,\n  note VARCHAR(30)\n);\nINSERT INTO tiffin (dish)\nVALUES ('Idli');\nSELECT * FROM tiffin;",
+    "error": "NOT NULL constraint",
+    "explanation": "note is marked NOT NULL, so a dish without a note is refused. Notes should be optional here: drop NOT NULL from that line, and Idli goes in with a NULL note."
+  },
+  {
+    "id": "sql-create-009",
+    "type": "predict",
+    "topic": "create",
+    "level": 1,
+    "doodle": "cricket",
+    "hook": "Two players both want jersey number 18.",
+    "code": "CREATE TABLE squad (\n  name VARCHAR(30) NOT NULL,\n  jersey INTEGER UNIQUE\n);\nINSERT INTO squad VALUES\n('Virat', 18), ('Rohan', 18);\nSELECT name FROM squad;",
+    "options": [
+      "name\nVirat",
+      "name\nVirat\nRohan",
+      "name",
+      "Error"
+    ],
+    "answer": "Error",
+    "error": "UNIQUE constraint",
+    "explanation": "UNIQUE means no two rows may share a value in that column. Rohan's 18 is already Virat's, so the database refuses the whole INSERT, Virat included.",
+    "body": "`UNIQUE` is a no-repeats rule for columns other than the key. The menu's item column has it, so there can't be two Samosas. Unlike a primary key, a UNIQUE column may still be left empty (NULL)."
+  },
+  {
+    "id": "sql-create-010",
+    "type": "truefalse",
+    "topic": "create",
+    "level": 1,
+    "hook": "A primary key is just UNIQUE and NOT NULL rolled into one.",
+    "answer": "True",
+    "explanation": "PRIMARY KEY means no repeats and never empty, so each value names exactly one row. A table has only one primary key, but it can have many UNIQUE columns.",
+    "quirk": "SQLite, for old reasons, lets some primary key columns hold NULL. PostgreSQL and MySQL never do."
+  },
+  {
+    "id": "sql-create-011",
+    "type": "syntax",
+    "topic": "create",
+    "level": 1,
+    "doodle": "chai",
+    "hook": "Order chai without saying how many cups. You get one.",
+    "code": "CREATE TABLE chai_orders (\n  name VARCHAR(30) NOT NULL,\n  cups INTEGER DEFAULT 1\n);\nINSERT INTO chai_orders (name)\nVALUES ('Asha');\nSELECT * FROM chai_orders;",
+    "output": "name | cups\nAsha | 1",
+    "body": "`DEFAULT 1` is the value a column gets when an INSERT leaves it out. Asha didn't say how many cups, so her row gets 1 instead of NULL. Defaults suit values that are usually the same: one cup, zero goals, the most common city."
+  },
+  {
+    "id": "sql-create-012",
+    "type": "predict",
+    "topic": "create",
+    "level": 1,
+    "note": "given beats default",
+    "hook": "Ravi asks for NULL cups. Does the default step in?",
+    "code": "CREATE TABLE chai_orders (\n  name VARCHAR(30) NOT NULL,\n  cups INTEGER DEFAULT 1\n);\nINSERT INTO chai_orders\nVALUES ('Ravi', NULL);\nSELECT * FROM chai_orders;",
+    "options": [
+      "name | cups\nRavi | NULL",
+      "name | cups\nRavi | 1",
+      "name | cups\nRavi | 0",
+      "Error"
+    ],
+    "answer": "name | cups\nRavi | NULL",
+    "explanation": "A default only fills a column you leave out. Ravi's INSERT gave cups a value, NULL, so NULL is stored. Leave cups out of the INSERT to get the 1."
+  },
+  {
+    "id": "sql-create-013",
+    "type": "predict",
+    "topic": "create",
+    "level": 1,
+    "doodle": "samosa",
+    "hook": "Free samosas for everyone? The table has a rule about that.",
+    "code": "CREATE TABLE snacks (\n  name VARCHAR(30) NOT NULL,\n  price INTEGER CHECK (price > 0)\n);\nINSERT INTO snacks\nVALUES ('Samosa', 0);\nSELECT * FROM snacks;",
+    "options": [
+      "name | price\nSamosa | 0",
+      "name | price\nSamosa | NULL",
+      "name | price",
+      "Error"
+    ],
+    "answer": "Error",
+    "error": "CHECK constraint",
+    "explanation": "CHECK (price > 0) tests every new row. 0 > 0 is false, so the free samosa is refused. A price of 1 or more would pass.",
+    "body": "`CHECK` writes your own test into the table, in brackets, like a WHERE condition. Every row you INSERT or UPDATE must pass it, or the database refuses. Use it to stop impossible values: a price of 0 or less, marks above 100, a negative number of seats."
+  },
+  {
+    "id": "sql-create-014",
+    "type": "bug",
+    "topic": "create",
+    "level": 1,
+    "doodle": "bug",
+    "hook": "This rule turns away a perfectly normal 20-rupee samosa.",
+    "code": "CREATE TABLE snacks (\n  name VARCHAR(30) NOT NULL,\n  price INTEGER CHECK (price < 0)\n);\nINSERT INTO snacks\nVALUES ('Samosa', 20);\nSELECT * FROM snacks;",
+    "fix": "CREATE TABLE snacks (\n  name VARCHAR(30) NOT NULL,\n  price INTEGER CHECK (price > 0)\n);\nINSERT INTO snacks\nVALUES ('Samosa', 20);\nSELECT * FROM snacks;",
+    "error": "CHECK constraint",
+    "explanation": "CHECK (price < 0) lets in only prices below zero, so every real price fails. The sign points the wrong way: with price > 0, the 20 goes in."
+  },
+  {
+    "id": "sql-create-015",
+    "type": "syntax",
+    "topic": "create",
+    "level": 1,
+    "doodle": "arrow",
+    "hook": "Point a new table at the students you already have.",
+    "code": "CREATE TABLE lockers (\n  num INTEGER PRIMARY KEY,\n  student_id INTEGER\n    REFERENCES students (id)\n);\nINSERT INTO lockers VALUES (7, 3);\nSELECT * FROM lockers;",
+    "output": "num | student_id\n7 | 3",
+    "body": "`REFERENCES students (id)` makes student_id a **foreign key**, just like `orders.student_id`. Every value in it must be a real student's id: 3 is Meera, so locker 7 is hers. Try student 9 instead, and the database refuses: there's no such student."
+  },
+  {
+    "id": "sql-create-016",
+    "type": "predict",
+    "topic": "create",
+    "level": 1,
+    "hook": "Arjun has no orders, so he's free to leave. Or is he?",
+    "code": "CREATE TABLE lockers (\n  student_id INTEGER\n    REFERENCES students (id));\nINSERT INTO lockers VALUES (2);\nDELETE FROM students WHERE id = 2;\nSELECT COUNT(*) AS students\nFROM students;",
+    "options": [
+      "students\n5",
+      "students\n6",
+      "Error"
+    ],
+    "answer": "Error",
+    "error": "FOREIGN KEY constraint",
+    "explanation": "Your new lockers row points at id 2: Arjun. Deleting him would leave a locker pointing at nobody, so the database refuses. Every table that points at students guards it."
+  },
+  {
+    "id": "sql-create-017",
+    "type": "bug",
+    "topic": "create",
+    "level": 1,
+    "hook": "Two columns, one tiny slip, and the table never gets made.",
+    "code": "CREATE TABLE trains (\n  name VARCHAR(30) NOT NULL\n  seats INTEGER\n);\nINSERT INTO trains\nVALUES ('Duronto', 72);\nSELECT * FROM trains;",
+    "fix": "CREATE TABLE trains (\n  name VARCHAR(30) NOT NULL,\n  seats INTEGER\n);\nINSERT INTO trains\nVALUES ('Duronto', 72);\nSELECT * FROM trains;",
+    "error": "syntax error",
+    "explanation": "Columns in CREATE TABLE are separated by commas, as in SELECT. Without one after NOT NULL, the database can't tell where the name column ends, and stops at seats."
+  },
+  {
+    "id": "sql-create-018",
+    "type": "predict",
+    "topic": "create",
+    "level": 1,
+    "note": "one name, one table",
+    "hook": "Make a fresh students table. The college already has one.",
+    "code": "CREATE TABLE students (\n  name VARCHAR(30)\n);\nINSERT INTO students (name)\nVALUES ('Isha');\nSELECT name FROM students;",
+    "options": [
+      "name\nIsha",
+      "name",
+      "Error"
+    ],
+    "answer": "Error",
+    "error": "table already exists",
+    "explanation": "Each table name can belong to one table only. students already exists, so CREATE TABLE is refused before any row is touched. Pick a new name, like new_students."
+  },
+  {
+    "id": "sql-create-019",
+    "type": "bug",
+    "topic": "create",
+    "level": 1,
+    "hook": "Tiffin box sounds fine to you. The database disagrees.",
+    "code": "CREATE TABLE tiffin box (\n  dish VARCHAR(30) NOT NULL\n);\nINSERT INTO tiffin_box\nVALUES ('Upma');\nSELECT * FROM tiffin_box;",
+    "fix": "CREATE TABLE tiffin_box (\n  dish VARCHAR(30) NOT NULL\n);\nINSERT INTO tiffin_box\nVALUES ('Upma');\nSELECT * FROM tiffin_box;",
+    "error": "syntax error",
+    "explanation": "A name can't have a space in it: the database reads tiffin as the table's name, then trips over box. Join the words with an underscore: tiffin_box."
+  },
+  {
+    "id": "sql-create-020",
+    "type": "quiz",
+    "topic": "create",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "Which is the best name for a table of cricket players?",
+    "options": [
+      "players",
+      "PlayersList",
+      "data",
+      "players_and_matches"
+    ],
+    "answer": "players",
+    "explanation": "Short and lower case, it says what each row is: a player. data says nothing, and matches are a different kind of thing, so they get a table of their own.",
+    "body": "Habits that keep names easy: lower case, words joined with underscores (`train_seats`), no spaces. And one table per kind of thing: players in one, matches in another, linked by a key. That's why the canteen has separate students, menu and orders tables."
+  },
+  {
+    "id": "sql-create-021",
+    "type": "predict",
+    "topic": "create",
+    "level": 1,
+    "note": "no undo button",
+    "hook": "DELETE left an empty table. What does DROP TABLE leave?",
+    "code": "DROP TABLE matches;\nSELECT COUNT(*) AS innings\nFROM matches;",
+    "options": [
+      "innings\n0",
+      "innings\n7",
+      "Error"
+    ],
+    "answer": "Error",
+    "error": "unknown table",
+    "explanation": "DROP TABLE removes the table itself: rows, columns, name and all. The SELECT looks for matches and finds no such table. DELETE would have left it there, empty, counting 0.",
+    "body": "That's why DROP TABLE is scary: one short line, no question asked, and usually no undo. Before you drop anything real, make sure there's a copy (a **backup**), and read the table's name twice."
+  },
+  {
+    "id": "sql-create-022",
+    "type": "truefalse",
+    "topic": "create",
+    "level": 1,
+    "hook": "You can DROP the students table while orders still point at it.",
+    "answer": "False",
+    "explanation": "orders.student_id points at students. Dropping students would leave seven orders pointing at nobody, so the database refuses. Drop orders first, and then students can go."
+  },
+  {
+    "id": "sql-create-023",
+    "type": "syntax",
+    "topic": "create",
+    "level": 1,
+    "doodle": "cricket",
+    "hook": "Forgot a column? Add it to a table that already has rows.",
+    "code": "ALTER TABLE matches\nADD COLUMN venue VARCHAR(30);\nSELECT team, runs, venue\nFROM matches\nWHERE id = 1;",
+    "output": "team | runs | venue\nTigers | 172 | NULL",
+    "body": "`ALTER TABLE` changes a table that already exists, rows and all. `ADD COLUMN` adds a new column at the end, with its type. The 7 innings already in matches have no venue yet, so every one of them gets NULL there. An UPDATE can fill them in later."
+  },
+  {
+    "id": "sql-create-024",
+    "type": "predict",
+    "topic": "create",
+    "level": 1,
+    "hook": "Every innings had 20 overs. Add that column, then total it.",
+    "code": "ALTER TABLE matches\nADD COLUMN overs INTEGER\n  DEFAULT 20;\nSELECT SUM(overs) AS total\nFROM matches;",
+    "options": [
+      "total\n140",
+      "total\n20",
+      "total\nNULL",
+      "Error"
+    ],
+    "answer": "total\n140",
+    "explanation": "With a DEFAULT, old rows get the default instead of NULL: all 7 innings get 20 overs. SUM adds them: 7 × 20 = 140. Without DEFAULT 20, the total would be NULL."
+  },
+  {
+    "id": "sql-create-025",
+    "type": "truefalse",
+    "topic": "create",
+    "level": 1,
+    "note": "SQLite never counts",
+    "hook": "In SQLite, VARCHAR(5) happily stores the 8-letter word Rajdhani.",
+    "answer": "True",
+    "explanation": "SQLite reads VARCHAR(5) as plain text and never counts the letters. PostgreSQL and MySQL would refuse Rajdhani as too long. So pick sizes that fit, even where nobody checks.",
+    "quirk": "PostgreSQL and MySQL (in its default strict mode) refuse text longer than the VARCHAR size. SQLite ignores the number.",
+    "proof": "CREATE TABLE codes (name VARCHAR(5));\nINSERT INTO codes VALUES ('Rajdhani');\nSELECT LENGTH(name) = 8 FROM codes;"
+  },
+  {
+    "id": "sql-create-026",
+    "type": "order",
+    "topic": "create",
+    "level": 1,
+    "doodle": "samosa",
+    "hook": "Build a snack table with rules, fill it, then look inside.",
+    "code": "CREATE TABLE snacks (\n  name VARCHAR(30) NOT NULL,\n  price INTEGER CHECK (price > 0)\n);\nINSERT INTO snacks\nVALUES ('Kachori', 20);\nSELECT name, price FROM snacks",
+    "output": "name | price\nKachori | 20",
+    "explanation": "CREATE TABLE comes first, its columns inside the brackets and a ; after them. Only then is there a table to INSERT into. The SELECT comes last, to see the row."
+  },
+  {
+    "id": "sql-create-027",
+    "type": "predict",
+    "topic": "create",
+    "level": 2,
+    "mood": "arcade",
+    "doodle": "game",
+    "hook": "Boss round: a default, a check and two bus tickets.",
+    "code": "CREATE TABLE bus (\n  seat INTEGER PRIMARY KEY,\n  fare INTEGER DEFAULT 40\n    CHECK (fare > 30));\nINSERT INTO bus (seat) VALUES (4);\nINSERT INTO bus VALUES (9, 35);\nSELECT SUM(fare) AS paid FROM bus;",
+    "options": [
+      "paid\n75",
+      "paid\n35",
+      "paid\n40",
+      "Error"
+    ],
+    "answer": "paid\n75",
+    "explanation": "Seat 4 named no fare, so DEFAULT gives it 40, and 40 > 30 passes the CHECK. Seat 9's 35 passes too. 40 + 35 = 75."
+  },
+  {
+    "id": "sql-create-028",
+    "type": "syntax",
+    "topic": "create",
+    "level": 1,
+    "tags": [
+      "try-it"
+    ],
+    "doodle": "rocket",
+    "hook": "Your turn: design a table with rules, then try breaking them.",
+    "code": "CREATE TABLE tiffin (\n  id INTEGER PRIMARY KEY,\n  dish VARCHAR(30) NOT NULL,\n  price INTEGER\n    CHECK (price > 0),\n  stock INTEGER DEFAULT 10\n);\nINSERT INTO tiffin\n  (id, dish, price)\nVALUES (1, 'Idli', 30),\n       (2, 'Poha', 25);\nSELECT * FROM tiffin;",
+    "output": "id | dish | price | stock\n1 | Idli | 30 | 10\n2 | Poha | 25 | 10",
+    "body": "Paste this into the free `sqlite3` program on a computer, or any online SQL playground. Then break the rules on purpose: add a dish priced 0, reuse id 1, or leave out the dish. Read each refusal. Then add a column of your own with `ALTER TABLE`."
+  }
+]
