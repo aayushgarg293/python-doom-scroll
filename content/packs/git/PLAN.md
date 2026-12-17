@@ -6,8 +6,25 @@ command per card. Writers work from this file, so change it here first.
 
 **Status:** plan approved. Hashes are masked (open question 1: Aayush chose
 masking). Wave 0 is done: the shell runner (`scripts/termcheck.py`), its tests,
-the pack skeleton and the shared setups. The pack isn't in
-`content/packs/index.ts` yet, so the app doesn't show it (question 2).
+the pack skeleton and the shared setups. Wave 1 is written: topics 1–6
+(67 cards) and 12 facts. The pack isn't in `content/packs/index.ts` yet, so the
+app doesn't show it (question 2).
+
+Lessons from wave 1, for the next writers:
+- Check with the Git CI uses (2.56.1 in December 2026). Messages and date
+  formats change between versions: 2.43 and 2.56 already differ. The checker
+  prints the version it ran with.
+- An option is at most 60 characters, line breaks included, so two-line
+  answers with an error message rarely fit. Use short file names in those.
+- An order card's output only shows after you answer, so its hook must give
+  away the order ("a typo, then capitals, then success").
+- A predict card can't have an empty answer. "Prints nothing" becomes a
+  true/false card with a proof, or a predict that ends with `ls`.
+- GNU `mkdir` quotes names with curly quotes (‘shop’); `ls`, `touch` and `cat`
+  use straight ones. Copy what the checker prints.
+- Mac wording differs (zsh: `zsh: command not found: PWD`; BSD tools:
+  `ls: chai-shp: No such file or directory`). It goes in a `quirk`, never in
+  the answer.
 
 ## Who it's for
 
