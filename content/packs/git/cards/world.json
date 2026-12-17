@@ -1,1 +1,38 @@
-[]
+[
+  {
+    "id": "git-world-001",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "speech",
+    "hook": "Open Terminal on a new Mac and it isn't bash at all.",
+    "body": "Since macOS Catalina in 2019, a new Mac account starts in **zsh**, the Z shell, instead of bash. Every command in this pack works the same in both; only a few messages are worded differently. The prompt just looks a little different, often ending in `%` where bash shows `$`."
+  },
+  {
+    "id": "git-world-002",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "note": "q gets you out",
+    "hook": "Forgot what a command does? It comes with a manual.",
+    "body": "On a Mac or Linux, `man ls` opens the manual page for `ls`, with every option explained. Scroll with the arrow keys, and press `q` to leave. Git has its own: `git help commit` opens the guide to `commit`. In Git Bash on Windows, `git help` opens it in your web browser."
+  },
+  {
+    "id": "git-world-003",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "star",
+    "hook": "More than 9 in 10 developers use one tool. Guess which.",
+    "body": "In Stack Overflow's 2022 survey, which over 70,000 developers answered, 93% said they use Git. That's why coding jobs, open-source projects and tutorials almost all expect it. Learning Git isn't learning one app's quirks: it's learning how most of the software world saves its work."
+  },
+  {
+    "id": "git-world-004",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "rocket",
+    "hook": "Microsoft moved all of Windows into Git.",
+    "body": "In 2017, Microsoft finished moving Windows' code into Git: about 3.5 million files, around 300 GB, worked on by thousands of engineers. Microsoft called it the largest Git **repo** (a project Git keeps track of) on the planet. Plain Git struggled at that size, so Microsoft built extra software to speed it up and gave it away free."
+  }
+]
