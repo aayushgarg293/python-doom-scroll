@@ -1,1 +1,327 @@
-[]
+[
+  {
+    "id": "js-truthy-001",
+    "type": "syntax",
+    "topic": "truthy",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "Every value secretly answers yes or no.",
+    "code": "console.log(Boolean(5));\nconsole.log(Boolean(0));\nconsole.log(Boolean('chai'));\nconsole.log(Boolean(''));",
+    "output": "true\nfalse\ntrue\nfalse",
+    "body": "Not just `true` and `false`: any value can stand in for yes or no. A value that acts like `true` is called **truthy**, and one that acts like `false` is **falsy**. `Boolean()` turns a value into a plain `true` or `false`, so you can see which it is."
+  },
+  {
+    "id": "js-truthy-002",
+    "type": "predict",
+    "topic": "truthy",
+    "level": 1,
+    "hook": "Minus three degrees in Shimla. Yes or no?",
+    "code": "const temp = -3;\nconsole.log(Boolean(temp));",
+    "options": [
+      "true",
+      "false",
+      "-3",
+      "Error"
+    ],
+    "answer": "true",
+    "explanation": "Only zero and NaN are falsy numbers. Every other number counts as true, below zero too, so -3 is truthy."
+  },
+  {
+    "id": "js-truthy-003",
+    "type": "syntax",
+    "topic": "truthy",
+    "level": 1,
+    "note": "learn these six",
+    "hook": "The short list of values that act as false.",
+    "code": "console.log(Boolean(false));\nconsole.log(Boolean(0));\nconsole.log(Boolean(''));\nconsole.log(Boolean(null));\nconsole.log(Boolean(undefined));\nconsole.log(Boolean(NaN));",
+    "output": "false\nfalse\nfalse\nfalse\nfalse\nfalse",
+    "body": "These six are the falsy values: `false`, `0`, `''` (empty text), `null`, `undefined` and `NaN`. `null` is new: it means \"nothing here, on purpose\". There are a couple of rare cousins, like `-0`, but learn the six. **Everything else is truthy.**"
+  },
+  {
+    "id": "js-truthy-004",
+    "type": "predict",
+    "topic": "truthy",
+    "level": 1,
+    "hook": "Empty text versus text holding one space.",
+    "note": "look closely at the quotes",
+    "code": "console.log(Boolean(''));\nconsole.log(Boolean(' '));",
+    "options": [
+      "false\nfalse",
+      "false\ntrue",
+      "true\ntrue",
+      "true\nfalse"
+    ],
+    "answer": "false\ntrue",
+    "explanation": "'' has nothing inside, so it's falsy. ' ' holds one character, a space. Any text that isn't empty is truthy, even if you can't see it."
+  },
+  {
+    "id": "js-truthy-005",
+    "type": "truefalse",
+    "topic": "truthy",
+    "level": 1,
+    "hook": "The text 'false' counts as false.",
+    "answer": "False",
+    "explanation": "'false' is a string with five letters in it, and any non-empty string is truthy. JavaScript doesn't read the word; it only checks whether the text is empty.",
+    "proof": "console.log(Boolean('false') === false);"
+  },
+  {
+    "id": "js-truthy-006",
+    "type": "truefalse",
+    "topic": "truthy",
+    "level": 1,
+    "hook": "Boolean('0') is false, because 0 is falsy.",
+    "answer": "False",
+    "explanation": "The number 0 is falsy, but '0' in quotes is text with one character in it. Non-empty text is truthy, so Boolean('0') is true.",
+    "body": "This one bites when numbers arrive as text, like a score typed into a form. Turn it into a number first: `Boolean(Number('0'))` is `false`.",
+    "proof": "console.log(Boolean('0') === false);"
+  },
+  {
+    "id": "js-truthy-007",
+    "type": "quiz",
+    "topic": "truthy",
+    "level": 1,
+    "hook": "Only one of these acts as false. Which?",
+    "options": [
+      "'0'",
+      "' '",
+      "NaN",
+      "'false'"
+    ],
+    "answer": "NaN",
+    "explanation": "NaN is on the falsy list. The other three are strings with something inside them (a 0, a space, a word), and non-empty strings are always truthy."
+  },
+  {
+    "id": "js-truthy-008",
+    "type": "predict",
+    "topic": "truthy",
+    "level": 2,
+    "hook": "An empty list and an empty box. Surely they're false?",
+    "code": "console.log(Boolean([]));\nconsole.log(Boolean({}));",
+    "options": [
+      "true\ntrue",
+      "false\nfalse",
+      "true\nfalse",
+      "Error"
+    ],
+    "answer": "true\ntrue",
+    "explanation": "[] and {} aren't on the falsy list of six, so they're truthy, even with nothing inside. Empty text is falsy; an empty list or box is not.",
+    "body": "`[]` is an empty list and `{}` an empty box of named values. You'll meet them properly later, as **arrays** and **objects**. For now, just remember: they aren't on the list of six, so they count as true even when they're empty."
+  },
+  {
+    "id": "js-truthy-009",
+    "type": "syntax",
+    "topic": "truthy",
+    "level": 1,
+    "hook": "Two exclamation marks: the quick way to ask yes or no.",
+    "code": "const name = 'Zoya';\nconsole.log(!name);\nconsole.log(!!name);",
+    "output": "false\ntrue",
+    "body": "`!` flips, and it works on any value: it first decides truthy or falsy, then gives the opposite. `'Zoya'` is truthy, so `!name` is `false`. A second `!` flips it back: `!!name` is `true`. So `!!value` is a short way to write `Boolean(value)`."
+  },
+  {
+    "id": "js-truthy-010",
+    "type": "predict",
+    "topic": "truthy",
+    "level": 2,
+    "hook": "Turn 'ten' into a number, then ask yes or no.",
+    "code": "const price = Number('ten');\nconsole.log(!!price);",
+    "options": [
+      "true",
+      "false",
+      "10",
+      "NaN"
+    ],
+    "answer": "false",
+    "explanation": "Number('ten') can't read the word, so price is NaN. NaN is on the falsy list, so !! turns it into false.",
+    "body": "Handy: a failed number check is falsy, just like `0`. Remember `Number('42px')` from the strings cards? That's `NaN` too, so `!!Number('42px')` is `false`."
+  },
+  {
+    "id": "js-truthy-011",
+    "type": "syntax",
+    "topic": "truthy",
+    "level": 1,
+    "doodle": "question",
+    "hook": "Two ways to say nothing: null and undefined.",
+    "code": "let winner;\nconsole.log(winner);\nconst middleName = null;\nconsole.log(middleName);",
+    "output": "undefined\nnull",
+    "body": "`undefined` means **never set**: JavaScript puts it in a box nobody has filled yet. `null` means **empty on purpose**: you put it there yourself, to say \"I checked, and there's nothing\". Both are falsy."
+  },
+  {
+    "id": "js-truthy-012",
+    "type": "quiz",
+    "topic": "truthy",
+    "level": 1,
+    "hook": "Riya has no middle name. Which value says that best?",
+    "options": [
+      "null",
+      "undefined",
+      "0",
+      "false"
+    ],
+    "answer": "null",
+    "explanation": "You know she has none, so it's empty on purpose: null. undefined is for a value nobody has set yet, and 0 and false are real values, not \"nothing\"."
+  },
+  {
+    "id": "js-truthy-013",
+    "type": "predict",
+    "topic": "truthy",
+    "level": 2,
+    "hook": "Ask JavaScript what kind of thing null is.",
+    "note": "a bug from 1995",
+    "code": "console.log(typeof null);",
+    "options": [
+      "null",
+      "object",
+      "undefined",
+      "Error"
+    ],
+    "answer": "object",
+    "explanation": "typeof null says object, which is wrong: null is its own kind of value. It's a mistake from JavaScript's very first version.",
+    "body": "In 1995, null was stored in a way that looked like an object, and `typeof` was fooled. By the time anyone wanted to fix it, millions of web pages depended on it, and a fix was turned down. So it stays. (`typeof undefined` is `undefined`, as you'd hope.)"
+  },
+  {
+    "id": "js-truthy-014",
+    "type": "syntax",
+    "topic": "truthy",
+    "level": 1,
+    "hook": "|| doesn't only say true. It can hand back a value.",
+    "code": "console.log('' || 'guest');\nconsole.log('Riya' || 'guest');",
+    "output": "guest\nRiya",
+    "body": "`||` looks at the left side. If it's truthy, you get it back as it is. If it's falsy, you get the right side. That makes a **default**: a value used when nothing real was given. Nobody typed a name? Call them guest."
+  },
+  {
+    "id": "js-truthy-015",
+    "type": "predict",
+    "topic": "truthy",
+    "level": 2,
+    "hook": "Both sides are falsy. What does || give back?",
+    "code": "console.log(null || 0);",
+    "options": [
+      "null",
+      "0",
+      "false",
+      "true"
+    ],
+    "answer": "0",
+    "explanation": "|| hands back a value, not a plain true or false. null is falsy, so it moves on to the right side and gives that back, even though 0 is falsy too."
+  },
+  {
+    "id": "js-truthy-016",
+    "type": "predict",
+    "topic": "truthy",
+    "level": 1,
+    "hook": "Kabir turned the music all the way down. Now what?",
+    "code": "const volume = 0;\nconst level = volume || 50;\nconsole.log(level);",
+    "options": [
+      "0",
+      "50",
+      "true",
+      "false"
+    ],
+    "answer": "50",
+    "explanation": "0 is falsy, so || throws it away and hands back 50. But 0 was Kabir's real choice: the default just switched his music back on.",
+    "body": "This is the classic trap with `||`: it can't tell \"nothing given\" from a real `0` or `''`. Whenever 0 is a sensible value (a count, a volume, a score), `||` is the wrong tool. The next card shows the right one."
+  },
+  {
+    "id": "js-truthy-017",
+    "type": "syntax",
+    "topic": "truthy",
+    "level": 1,
+    "doodle": "sparkle",
+    "hook": "Two question marks: a default that leaves 0 alone.",
+    "code": "console.log(0 ?? 10);\nconsole.log(null ?? 10);\nconsole.log(undefined ?? 10);",
+    "output": "0\n10\n10",
+    "body": "`??` replaces only `null` and `undefined`, the two \"nothing\" values. A real `0`, `''` or `false` is kept. Its full name is the **nullish coalescing** operator: nullish means \"null or undefined\". Use `??` when 0 or empty text is a fair answer, and `||` when it isn't."
+  },
+  {
+    "id": "js-truthy-018",
+    "type": "bug",
+    "topic": "truthy",
+    "level": 1,
+    "doodle": "chai",
+    "hook": "No chai today. So why does the tracker say 5?",
+    "code": "const cups = 0;\nconst shown = cups || 5;\nconsole.log(`Cups: ${shown}`);",
+    "fix": "const cups = 0;\nconst shown = cups ?? 5;\nconsole.log(`Cups: ${shown}`);",
+    "output": "Cups: 5",
+    "explanation": "0 is falsy, so || swapped it for the default 5. ?? only steps in for null or undefined, so it keeps the real 0 and prints Cups: 0."
+  },
+  {
+    "id": "js-truthy-019",
+    "type": "predict",
+    "topic": "truthy",
+    "level": 1,
+    "hook": "Same zero bonus, two kinds of default. What prints?",
+    "code": "const bonus = 0;\nconsole.log(bonus || 100);\nconsole.log(bonus ?? 100);",
+    "options": [
+      "100\n0",
+      "0\n100",
+      "100\n100",
+      "0\n0"
+    ],
+    "answer": "100\n0",
+    "explanation": "|| drops anything falsy, so 0 becomes 100. ?? only drops null and undefined, and 0 is neither, so it stays 0."
+  },
+  {
+    "id": "js-truthy-020",
+    "type": "truefalse",
+    "topic": "truthy",
+    "level": 1,
+    "hook": "?? swaps empty text '' for the default.",
+    "answer": "False",
+    "explanation": "?? only steps in for null and undefined. '' is empty, but it's still a real string, so ?? keeps it. || is the one that would swap it.",
+    "proof": "console.log(('' ?? 'guest') === 'guest');"
+  },
+  {
+    "id": "js-truthy-021",
+    "type": "bug",
+    "topic": "truthy",
+    "level": 2,
+    "hook": "Nobody typed a name, and the greeting comes out broken.",
+    "code": "const typed = '';\nconst name = typed ?? 'guest';\nconsole.log(`Hi, ${name}!`);",
+    "fix": "const typed = '';\nconst name = typed || 'guest';\nconsole.log(`Hi, ${name}!`);",
+    "output": "Hi, !",
+    "explanation": "?? keeps empty text, since '' isn't null or undefined. Here empty means \"no name\", so || is right: it swaps the falsy '' for guest.",
+    "body": "Neither tool is always right. Ask: is the empty value a real answer? A count of `0` is real, so use `??`. An empty name isn't, so use `||`."
+  },
+  {
+    "id": "js-truthy-022",
+    "type": "syntax",
+    "topic": "truthy",
+    "level": 2,
+    "hook": "&& hands back a value too, just the other way round.",
+    "code": "console.log('chai' && 'samosa');\nconsole.log(0 && 'samosa');",
+    "output": "samosa\n0",
+    "body": "`&&` also looks at the left side first. If it's falsy, you get it straight back: `0`. If it's truthy, you get the right side: `samosa`. So `&&` stops at the first falsy value, and `||` stops at the first truthy one."
+  },
+  {
+    "id": "js-truthy-023",
+    "type": "predict",
+    "topic": "truthy",
+    "level": 2,
+    "mood": "arcade",
+    "doodle": "game",
+    "hook": "Boss level: no name, zero lives. What does the screen say?",
+    "code": "const typed = '';\nconst lives = 0;\nconst name = typed || 'guest';\nconst left = lives ?? 3;\nconsole.log(name, left, !!left);",
+    "options": [
+      "guest 0 false",
+      "guest 3 true",
+      "guest 0 true",
+      "guest 3 false"
+    ],
+    "answer": "guest 0 false",
+    "explanation": "'' is falsy, so || gives guest. ?? keeps the real 0. And 0 is falsy, so !!left is false."
+  },
+  {
+    "id": "js-truthy-024",
+    "type": "syntax",
+    "topic": "truthy",
+    "level": 1,
+    "tags": [
+      "try-it"
+    ],
+    "doodle": "rocket",
+    "hook": "Your turn: test which values JavaScript counts as true.",
+    "code": "// Change these and run again\nconst typed = '';\nconst cups = 0;\nconsole.log(Boolean(typed));\nconsole.log(!!cups);\nconsole.log(typed || 'guest');\nconsole.log(cups || 5);\nconsole.log(cups ?? 5);",
+    "output": "false\nfalse\nguest\n5\n0",
+    "body": "Make a file called `truthy.js`, type this in and run `node truthy.js`. Guess each line before it prints. Then put your name in `typed`, set `cups` to `null`, or try `' '` and `'0'`. Which ones surprise you?"
+  }
+]
