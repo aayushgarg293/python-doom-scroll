@@ -299,5 +299,45 @@
     "note": "boxes are tables",
     "hook": "Boxes, diamonds and lines: how a database gets drawn.",
     "body": "In 1976, Peter Chen, a computer scientist born in Taiwan, published the **entity-relationship model**. Entities are the things you store, drawn as boxes: students, dishes. Relationships are how they link, drawn as diamonds: a student *orders* a dish. Designers still sketch these ER diagrams before writing a single CREATE TABLE."
+  },
+  {
+    "id": "sql-history-034",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "squiggle",
+    "note": "it feeds itself!",
+    "hook": "Following a chain of unknown length took SQL until 1999.",
+    "body": "Some questions loop: who is my boss's boss's boss, all the way up? A plain query can't follow a chain of unknown length. The 1999 edition of the SQL rulebook added **WITH RECURSIVE**: a query that feeds its new rows back into itself until no more turn up. Oracle had long done it its own way, with CONNECT BY."
+  },
+  {
+    "id": "sql-history-035",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "question",
+    "note": "share the view, not the table",
+    "hook": "Hiding the salary column: one of the oldest jobs for views.",
+    "body": "In 1976, Patricia Griffiths and Bradford Wade described how IBM's System R decided who may see what. A table's owner could grant others the right to use it, and take it back. To show someone a table without its salaries, give them a **view**: a saved query showing only the safe columns. Databases still guard data this way."
+  },
+  {
+    "id": "sql-history-036",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "book",
+    "note": "an average has no row",
+    "hook": "One of Codd's rules is all about changing data through views.",
+    "body": "Among Codd's 1985 rules for a true table database, Rule 6 is about **views**, saved queries you use like tables. If a change to a view could clearly pass to the real table, the database should make it. A view of averages can't: no single row holds an average. PostgreSQL updates only simple views; SQLite's manual calls its views read-only."
+  },
+  {
+    "id": "sql-history-037",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "book",
+    "note": "LIMIT isn't in the rulebook",
+    "hook": "For years, every database said \"just the top 10\" its own way.",
+    "body": "The SQL rulebook long had no simple way to ask for the first few rows, so databases made up their own. MySQL, PostgreSQL and SQLite say LIMIT 10. SQL Server says TOP 10. Oracle used ROWNUM. The 2008 edition picked one: `FETCH FIRST 10 ROWS ONLY`. PostgreSQL understands it, and Oracle added it in version 12c. SQLite still says LIMIT."
   }
 ]
