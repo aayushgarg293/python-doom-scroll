@@ -1,0 +1,74 @@
+[
+  {
+    "id": "net-history-001",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "The first message on the internet's ancestor was \"LO\".",
+    "body": "29 October 1969: at UCLA, student Charley Kline tried to log in to a computer at SRI, hundreds of kilometres away, over the new ARPANET. He typed L, then O, and the system crashed. Soon after, the full login worked.",
+    "source": "Leonard Kleinrock's account of the first ARPANET message (UCLA, 29 October 1969)"
+  },
+  {
+    "id": "net-history-002",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "Two researchers sketched TCP/IP in a paper in 1974.",
+    "body": "Vint Cerf and Bob Kahn published *A Protocol for Packet Network Intercommunication*: a way to join different networks into one, with packets that could cross any of them. Their idea became TCP and IP, the rules your phone uses right now.",
+    "source": "V. Cerf and R. Kahn, IEEE Transactions on Communications, May 1974"
+  },
+  {
+    "id": "net-history-003",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "On one New Year's Day, the whole network switched languages.",
+    "body": "On 1 January 1983, every computer on ARPANET had to stop using its old protocol, NCP, and speak TCP/IP instead. Machines that hadn't switched were cut off. That \"flag day\" is often called the birthday of the internet.",
+    "source": "RFC 801, NCP/TCP Transition Plan (J. Postel, November 1981)"
+  },
+  {
+    "id": "net-history-004",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "You can still visit the very first website.",
+    "body": "Tim Berners-Lee, a scientist at CERN in Switzerland, invented the World Wide Web. His first website, at `info.cern.ch`, explained the web itself and ran on his NeXT computer. He announced the web to the world in August 1991.",
+    "source": "CERN, \"The birth of the Web\" (home.cern)"
+  },
+  {
+    "id": "net-history-005",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "The first .com name was registered in 1985.",
+    "body": "On 15 March 1985, a computer company called Symbolics registered `symbolics.com`. It was the first .com name ever. Today there are well over a hundred million.",
+    "source": "Verisign and Wikipedia, \".com\" (first registration, symbolics.com, 15 March 1985)"
+  },
+  {
+    "id": "net-history-006",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "The world's spare IPv4 addresses were handed out in 2011.",
+    "body": "On 3 February 2011, IANA, the body at the top of the address system, gave out its last five big blocks of IPv4 addresses, one to each regional registry. New networks have had to share addresses or use IPv6 ever since.",
+    "source": "ICANN/NRO announcement, 3 February 2011 (IANA's last five /8 blocks)"
+  },
+  {
+    "id": "net-history-007",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "Ethernet began as a memo in 1973.",
+    "body": "At Xerox PARC in California, Bob Metcalfe wrote a memo describing a way to link the lab's computers with one shared cable. He named it after the \"ether\", the imaginary stuff once thought to carry light. Ethernet still wires offices today.",
+    "source": "Bob Metcalfe's Ethernet memo, Xerox PARC, 22 May 1973 (Computer History Museum)"
+  },
+  {
+    "id": "net-history-008",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "\"Wi-Fi\" doesn't stand for anything.",
+    "body": "Many people think it means *wireless fidelity*. It doesn't: in 1999 a branding agency, Interbrand, made up the name because \"IEEE 802.11b Direct Sequence\" was hard to sell. The *wireless fidelity* line came later, as a slogan.",
+    "source": "Phil Belanger, founding member of the Wi-Fi Alliance, on the 1999 naming by Interbrand"
+  }
+]

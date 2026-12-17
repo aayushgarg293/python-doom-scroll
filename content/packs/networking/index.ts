@@ -4,10 +4,14 @@ import manifest from './pack.json';
 // Every file in pack.json's cardFiles must be imported here
 // (scripts/verify_cards.py checks this). The proofs/ folder is the checker's
 // alone: its Python never ships in the app.
+import network from './cards/01-network.json';
+import binary from './cards/02-binary.json';
+import ip from './cards/03-ip.json';
+import history from './cards/history.json';
 
 const networkingPack: Pack = {
   manifest: manifest as PackManifest,
-  cards: [] as Card[],
+  cards: [...network, ...binary, ...ip, ...history] as Card[],
 };
 
 export default networkingPack;

@@ -6,10 +6,19 @@ explains how the internet actually works, from "what is an IP address" to
 looked inside. One idea per card. The writers work from this file, so change
 it here first.
 
-**Status:** plan written, waiting for Aayush's go. No cards yet. Built so far:
-the checker's `proof` on any card type, `source` on concept cards, the offline
-guard, the pack's skeleton (`pack.json`, `index.ts`) and its proof helper
-(`proofs/netlab.py`). The pack joins the pack picker with wave 1.
+**Status:** plan approved by Aayush. Wave 1 is written: topics 1–3 and 8
+facts, 56 cards, and the pack is on the picker. Built with it: the checker's
+`proof` on any card type, `source` on concept cards, the offline guard, and
+the pack's proof helper (`proofs/netlab.py`).
+
+**Sources still to confirm (wave 1).** This container can't open any source
+page (rfc-editor.org, CERN, Wikipedia and the rest fail at the network), so
+wave 1's `source` fields are cited from memory of the RFCs and histories. The
+facts written are only well-documented ones; details that are often disputed
+(the time of the "LO" message, exact traffic shares) were left out. To confirm
+before a public launch: every `net-history-*` card, and the RFC section numbers
+in topics 1 and 3. Allowing rfc-editor.org (and home.cern, wikipedia.org) for
+this environment would let a later wave check them for real.
 
 ## Who it's for
 
@@ -316,6 +325,12 @@ be pinned to a source isn't written.
 | 5 | 10 routing & NAT, 11 Wi-Fi, 12 tools, 13 URL series + 4 facts | ≈ 50 | |
 
 About 250 cards in all. Levels: 1 for waves 1–2, 2 for waves 3–5.
+
+## Decisions so far
+
+- Name and tagline kept. On the web preview the poster title cuts off
+  ("Networ…"): React Native Web ignores `adjustsFontSizeToFit`, while
+  Android and iOS shrink it to fit.
 
 ## Open questions for Aayush
 

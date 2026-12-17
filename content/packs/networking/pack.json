@@ -155,5 +155,10 @@
       "mood": "zine"
     }
   ],
-  "cardFiles": []
+  "cardFiles": [
+    "cards/01-network.json",
+    "cards/02-binary.json",
+    "cards/03-ip.json",
+    "cards/history.json"
+  ]
 }

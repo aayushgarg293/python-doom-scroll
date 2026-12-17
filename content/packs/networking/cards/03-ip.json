@@ -1,0 +1,281 @@
+[
+  {
+    "id": "net-ip-001",
+    "type": "quiz",
+    "topic": "ip",
+    "level": 1,
+    "hook": "Every device online needs one of these to get messages.",
+    "options": [
+      "An IP address",
+      "An email address",
+      "A phone number",
+      "A password"
+    ],
+    "answer": "An IP address",
+    "explanation": "An IP address says where packets should be delivered, like a postal address for computers.",
+    "body": "IP stands for **Internet Protocol**, the rules for addressing and delivering packets. When you open a website, packets go out stamped with the site's address and come back stamped with yours.",
+    "source": "RFC 791, section 1.2 (the internet protocol delivers datagrams to addresses)"
+  },
+  {
+    "id": "net-ip-002",
+    "type": "syntax",
+    "topic": "ip",
+    "level": 1,
+    "hook": "An IPv4 address is four numbers joined by dots.",
+    "code": "from ipaddress import ip_address\nhome = ip_address(\"192.168.1.10\")\nprint(home)\nprint(home.version)",
+    "output": "192.168.1.10\n4",
+    "body": "IPv4 addresses are four numbers from 0 to 255, joined by dots. Python's `ipaddress` module understands them: it checks an address is valid and knows its version."
+  },
+  {
+    "id": "net-ip-003",
+    "type": "predict",
+    "topic": "ip",
+    "level": 1,
+    "hook": "Can one part of an IPv4 address be 256?",
+    "code": "from ipaddress import ip_address\nprint(ip_address(\"192.168.1.256\"))",
+    "options": [
+      "192.168.1.256",
+      "192.168.2.0",
+      "Error"
+    ],
+    "answer": "Error",
+    "error": "ValueError",
+    "explanation": "Each part is one byte, 0 to 255. 256 doesn't fit, so Python refuses the address."
+  },
+  {
+    "id": "net-ip-004",
+    "type": "quiz",
+    "topic": "ip",
+    "level": 1,
+    "hook": "How many bits long is an IPv4 address?",
+    "options": [
+      "4",
+      "32",
+      "64",
+      "128"
+    ],
+    "answer": "32",
+    "explanation": "Four parts of one byte each: 4 × 8 = 32 bits.",
+    "proof": "from ipaddress import ip_address\nprint(ip_address(\"192.168.1.10\").max_prefixlen)"
+  },
+  {
+    "id": "net-ip-005",
+    "type": "predict",
+    "topic": "ip",
+    "level": 1,
+    "hook": "To a computer, an IP address is one big number.",
+    "code": "from ipaddress import ip_address\nprint(int(ip_address(\"0.0.1.1\")))",
+    "options": [
+      "2",
+      "11",
+      "257",
+      "1001"
+    ],
+    "answer": "257",
+    "explanation": "The parts are bytes, so the second-last one counts 256s: 1 × 256 + 1 = 257. The dots are just for humans."
+  },
+  {
+    "id": "net-ip-006",
+    "type": "syntax",
+    "topic": "ip",
+    "level": 1,
+    "hook": "Here's what 192.168.1.10 looks like to your router.",
+    "code": "parts = \"192.168.1.10\".split(\".\")\nfor num in parts:\n    print(format(int(num), \"08b\"))",
+    "output": "11000000\n10101000\n00000001\n00001010",
+    "body": "Each of the four numbers is one byte. In binary they make one long row of 32 bits. Routers work with these bits, not with the dots."
+  },
+  {
+    "id": "net-ip-007",
+    "type": "predict",
+    "topic": "ip",
+    "level": 1,
+    "hook": "How many IPv4 addresses can there ever be?",
+    "code": "print(2 ** 32)",
+    "options": [
+      "4294967296",
+      "4000000000",
+      "255255255255",
+      "256"
+    ],
+    "answer": "4294967296",
+    "explanation": "32 bits give 2 to the 32nd patterns: about 4.3 billion addresses.",
+    "body": "That sounded endless when IPv4 was written in 1981. Today there are more phones, laptops and gadgets than people, and the fresh IPv4 addresses ran out. The fixes: sharing addresses (NAT, later in this pack) and IPv6.",
+    "source": "RFC 791 (September 1981)"
+  },
+  {
+    "id": "net-ip-008",
+    "type": "quiz",
+    "topic": "ip",
+    "level": 1,
+    "hook": "Which address could be your laptop on home Wi-Fi?",
+    "options": [
+      "192.168.1.5",
+      "8.8.8.8",
+      "1.1.1.1"
+    ],
+    "answer": "192.168.1.5",
+    "explanation": "192.168.x.x is one of three ranges kept for private networks. It never travels on the public internet.",
+    "body": "RFC 1918 set aside three ranges anyone may use inside a home or office: `10.x.x.x`, `172.16.x.x` to `172.31.x.x`, and `192.168.x.x`. Millions of homes reuse them, and that's fine.",
+    "proof": "from ipaddress import ip_address, ip_network\noptions = ['192.168.1.5', '8.8.8.8', '1.1.1.1']\ndef ok(o):\n    return any(ip_address(o) in ip_network(n) for n in ('10.0.0.0/8', '172.16.0.0/12', '192.168.0.0/16'))\nhits = [o for o in options if ok(o)]\nassert len(hits) == 1, hits\nprint(hits[0])",
+    "source": "RFC 1918, section 3 (the three private ranges)"
+  },
+  {
+    "id": "net-ip-009",
+    "type": "truefalse",
+    "topic": "ip",
+    "level": 1,
+    "hook": "Your neighbour's laptop can also be 192.168.1.5.",
+    "answer": "True",
+    "explanation": "Private addresses are reused in millions of homes. They only have to be unique inside one network.",
+    "proof": "from ipaddress import ip_address\nprint(ip_address(\"192.168.1.5\").is_private)",
+    "source": "RFC 1918, section 3 (the three private ranges)"
+  },
+  {
+    "id": "net-ip-010",
+    "type": "predict",
+    "topic": "ip",
+    "level": 1,
+    "hook": "172.20.1.1: private or public?",
+    "code": "from ipaddress import ip_address\naddr = ip_address(\"172.20.1.1\")\nprint(addr.is_private)",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": "True",
+    "explanation": "The middle private range runs from 172.16.0.0 to 172.31.255.255, so 172.20 is inside it."
+  },
+  {
+    "id": "net-ip-011",
+    "type": "syntax",
+    "topic": "ip",
+    "level": 1,
+    "hook": "127.0.0.1 always means this very computer.",
+    "code": "from ipaddress import ip_address\nme = ip_address(\"127.0.0.1\")\nprint(me.is_loopback)",
+    "output": "True",
+    "body": "It's called **loopback**: packets sent there never leave your machine. Programmers use it to try out servers on their own laptop. The name `localhost` points to it too.",
+    "source": "RFC 1122, section 3.2.1.3 (127.x.x.x is the loopback block)"
+  },
+  {
+    "id": "net-ip-012",
+    "type": "predict",
+    "topic": "ip",
+    "level": 1,
+    "hook": "Is 127.45.6.7 also your own computer?",
+    "code": "from ipaddress import ip_address\naddr = ip_address(\"127.45.6.7\")\nprint(addr.is_loopback)",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": "True",
+    "explanation": "The whole 127.x.x.x block is loopback: over 16 million addresses, all meaning \"me\"."
+  },
+  {
+    "id": "net-ip-013",
+    "type": "quiz",
+    "topic": "ip",
+    "level": 1,
+    "hook": "IPv6 addresses are how many bits long?",
+    "options": [
+      "32",
+      "64",
+      "128",
+      "256"
+    ],
+    "answer": "128",
+    "explanation": "IPv6 uses 128 bits, four times IPv4's 32.",
+    "body": "IPv6 was designed in the 1990s for the day IPv4 ran out. Its addresses are written in hex, in eight groups of four digits, like `2001:db8::1`.",
+    "proof": "from ipaddress import ip_address\nprint(ip_address(\"2001:db8::1\").max_prefixlen)"
+  },
+  {
+    "id": "net-ip-014",
+    "type": "fact",
+    "topic": "ip",
+    "level": 1,
+    "hook": "IPv6 has 340 undecillion addresses. That's 39 digits.",
+    "body": "2 to the 128th is 340,282,366,920,938,463,463,374,607,431,768,211,456. Hand out a billion addresses every second and you'd still be going after 10 sextillion years.",
+    "proof": "n = 2 ** 128\nyears = n // (10 ** 9 * 365 * 24 * 3600)\nprint(len(str(n)) == 39 and f\"{n:,}\" == \"340,282,366,920,938,463,463,374,607,431,768,211,456\" and years > 10 ** 22)"
+  },
+  {
+    "id": "net-ip-015",
+    "type": "predict",
+    "topic": "ip",
+    "level": 1,
+    "hook": "What does :: hide in an IPv6 address?",
+    "code": "from ipaddress import ip_address\nshort = ip_address(\"2001:db8::1\")\nprint(short.exploded)",
+    "options": [
+      "2001:0db8:0000:0000:0000:0000:0000:0001",
+      "2001:0db8:0001",
+      "2001:db8:0:1",
+      "Error"
+    ],
+    "answer": "2001:0db8:0000:0000:0000:0000:0000:0001",
+    "explanation": ":: stands for a run of all-zero groups. Filled in, an IPv6 address always has eight groups of four hex digits."
+  },
+  {
+    "id": "net-ip-016",
+    "type": "predict",
+    "topic": "ip",
+    "level": 1,
+    "hook": "Python can squash a long IPv6 address. How short?",
+    "code": "from ipaddress import ip_address\nlong = \"2001:0db8:0000:0000:\"\nlong += \"0000:0000:0000:0042\"\nprint(ip_address(long).compressed)",
+    "options": [
+      "2001:db8::42",
+      "2001:0db8::0042",
+      "2001:db8:0:42",
+      "21:db8::42"
+    ],
+    "answer": "2001:db8::42",
+    "explanation": "Leading zeros in each group drop off, and the longest run of zero groups becomes ::."
+  },
+  {
+    "id": "net-ip-017",
+    "type": "truefalse",
+    "topic": "ip",
+    "level": 1,
+    "hook": "An IPv6 address can use :: twice.",
+    "answer": "False",
+    "explanation": "With two ::, nobody could tell how many zero groups each one hides. So :: may appear only once.",
+    "proof": "from ipaddress import ip_address\ntry:\n    ip_address(\"2001::db8::1\")\n    print(True)\nexcept ValueError:\n    print(False)",
+    "source": "RFC 4291, section 2.2 (:: can appear only once)"
+  },
+  {
+    "id": "net-ip-018",
+    "type": "quiz",
+    "topic": "ip",
+    "level": 1,
+    "hook": "Which of these is an IPv6 address?",
+    "options": [
+      "2001:db8::7",
+      "192.168.1.7",
+      "203.0.113.7",
+      "chai.example"
+    ],
+    "answer": "2001:db8::7",
+    "explanation": "IPv6 uses hex and colons. IPv4 uses four numbers and dots, and chai.example is a name, not an address.",
+    "proof": "from ipaddress import ip_address, ip_network\noptions = ['2001:db8::7', '192.168.1.7', '203.0.113.7', 'chai.example']\ndef ok(o):\n    try:\n        return ip_address(o).version == 6\n    except ValueError:\n        return False\nhits = [o for o in options if ok(o)]\nassert len(hits) == 1, hits\nprint(hits[0])"
+  },
+  {
+    "id": "net-ip-019",
+    "type": "fact",
+    "topic": "ip",
+    "level": 1,
+    "hook": "Some addresses exist only for examples, like this pack's.",
+    "body": "`192.0.2.x`, `198.51.100.x` and `203.0.113.x`, plus `2001:db8::` in IPv6, are kept for books and guides, so an example never points at someone's real computer. Names ending in `.example` are reserved the same way. That's why our chai shop lives at `chai.example`.",
+    "source": "RFC 5737 (IPv4 example ranges), RFC 3849 (2001:db8::/32), RFC 2606 (.example)"
+  },
+  {
+    "id": "net-ip-020",
+    "type": "predict",
+    "topic": "ip",
+    "level": 1,
+    "hook": "Two different-looking addresses. Same address?",
+    "code": "from ipaddress import ip_address\na = ip_address(\"2001:db8:0:0::1\")\nb = ip_address(\"2001:db8::1\")\nprint(a == b)",
+    "options": [
+      "True",
+      "False",
+      "Error"
+    ],
+    "answer": "True",
+    "explanation": "Both mean 2001:0db8:0000:...:0001. Zeros can be written short or squashed into ::, but the 128 bits are the same."
+  }
+]
