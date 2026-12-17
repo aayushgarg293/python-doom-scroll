@@ -1,1 +1,565 @@
-[]
+[
+  {
+    "id": "dsa-trees-001",
+    "type": "syntax",
+    "topic": "trees",
+    "level": 1,
+    "note": "the root is at the top",
+    "hook": "Your laptop's folders form a tree. It just grows upside down.",
+    "code": "photos = {\"Goa\": {}, \"Ooty\": {}}\nlaptop = {\"Photos\": photos,\n          \"Notes\": {}}\nprint(list(laptop))\nprint(list(laptop[\"Photos\"]))",
+    "output": "['Photos', 'Notes']\n['Goa', 'Ooty']",
+    "body": "A **tree** stores data in branches. The top item is the **root** (laptop). The items just below a node are its **children**, and it is their **parent**. A node with no children (Goa, Ooty, Notes) is a **leaf**. Every node has exactly one parent, except the root, which has none. Here each folder is a dict of its children."
+  },
+  {
+    "id": "dsa-trees-002",
+    "type": "syntax",
+    "topic": "trees",
+    "level": 1,
+    "note": "3 left, 10 right, 8 above",
+    "hook": "A linked list node, but with two arrows instead of one.",
+    "files": {
+      "tree.py": "class Node:\n    def __init__(self, val,\n                 left=None,\n                 right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n"
+    },
+    "code": "from tree import Node\nroot = Node(8, Node(3), Node(10))\nprint(root.val)\nprint(root.left.val)\nprint(root.right.val)\nprint(root.left.left)",
+    "output": "8\n3\n10\nNone",
+    "body": "In a **binary tree** every node has at most two children, `left` and `right`. `Node` lives in `tree.py`: a value and two links, both `None` unless you pass them. Nested calls build from the inside out. 8 is the root; 3 and 10 are leaves. Printing a node itself would show a memory address, so print `.val`."
+  },
+  {
+    "id": "dsa-trees-003",
+    "type": "predict",
+    "topic": "trees",
+    "level": 1,
+    "hook": "Left, then right. Which city do you land on?",
+    "files": {
+      "tree.py": "class Node:\n    def __init__(self, val,\n                 left=None,\n                 right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n"
+    },
+    "code": "from tree import Node\nbhopal = Node(\"Bhopal\")\nroot = Node(\"Delhi\",\n    Node(\"Agra\", None, bhopal),\n    Node(\"Jaipur\"))\nprint(root.left.right.val)",
+    "options": [
+      "Bhopal",
+      "Jaipur",
+      "Agra",
+      "Error"
+    ],
+    "answer": "Bhopal",
+    "explanation": "root.left is Agra. Agra was built with None on its left and Bhopal on its right, so one step right from Agra lands on Bhopal."
+  },
+  {
+    "id": "dsa-trees-004",
+    "type": "quiz",
+    "topic": "trees",
+    "level": 1,
+    "hook": "Which numbers here have nothing hanging below them?",
+    "files": {
+      "tree.py": "class Node:\n    def __init__(self, val,\n                 left=None,\n                 right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n"
+    },
+    "code": "from tree import Node\nroot = Node(8, Node(3, Node(1),\n               Node(6)), Node(10))",
+    "options": [
+      "1, 6 and 10",
+      "1 and 6",
+      "8",
+      "3 and 10"
+    ],
+    "answer": "1, 6 and 10",
+    "explanation": "Those are the leaves: no children at all. 10 sits higher up than 1 and 6, but it has no children either. 3 has two children, and so does 8, the root."
+  },
+  {
+    "id": "dsa-trees-005",
+    "type": "syntax",
+    "topic": "trees",
+    "level": 2,
+    "hook": "Count every node in a tree with four lines.",
+    "files": {
+      "tree.py": "class Node:\n    def __init__(self, val,\n                 left=None,\n                 right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n"
+    },
+    "code": "from tree import Node\ndef size(node):\n    if node is None: return 0\n    return (1 + size(node.left)\n            + size(node.right))\nkid = Node(2, Node(1))\nprint(size(Node(5, kid, Node(9))))",
+    "output": "4",
+    "body": "A tree is a root with two smaller trees hanging off it, its left and right **subtrees**. So recursion fits perfectly. Base case: an empty tree (`None`) has 0 nodes. Otherwise: 1 for this node, plus the sizes of both subtrees. Trust the calls. Every node is visited once: O(n)."
+  },
+  {
+    "id": "dsa-trees-006",
+    "type": "predict",
+    "topic": "trees",
+    "level": 2,
+    "note": "count the empty spots",
+    "hook": "The base case returns 1 instead of 0. Now what?",
+    "files": {
+      "tree.py": "class Node:\n    def __init__(self, val,\n                 left=None,\n                 right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n"
+    },
+    "code": "from tree import Node\ndef size(node):\n    if node is None: return 1\n    return (1 + size(node.left)\n            + size(node.right))\nroot = Node(5, Node(2), Node(9))\nprint(size(root))",
+    "options": [
+      "7",
+      "3",
+      "4",
+      "6"
+    ],
+    "answer": "7",
+    "explanation": "Now every empty spot counts too. 3 nodes leave 4 empty spots (two under each leaf), so 3 + 4 = 7. A tree of n nodes always has n + 1 empty spots."
+  },
+  {
+    "id": "dsa-trees-007",
+    "type": "syntax",
+    "topic": "trees",
+    "level": 2,
+    "note": "8, then 3, then 1",
+    "hook": "How tall is a tree? Measure the longest way down.",
+    "files": {
+      "tree.py": "class Node:\n    def __init__(self, val,\n                 left=None,\n                 right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n"
+    },
+    "code": "from tree import Node\ndef height(node):\n    if node is None: return 0\n    return max(height(node.left),\n        height(node.right)) + 1\nroot = Node(8, Node(3, Node(1)))\nprint(height(root))",
+    "output": "3",
+    "body": "A tree's **height** is the number of nodes on its longest path from the root down to a leaf. An empty tree has height 0; otherwise it's 1 for this node plus the taller of its two subtrees. Careful: some books count the arrows (**edges**) instead, which gives one less. Visits every node: O(n)."
+  },
+  {
+    "id": "dsa-trees-008",
+    "type": "predict",
+    "topic": "trees",
+    "level": 2,
+    "hook": "The root has no left child at all. How tall?",
+    "files": {
+      "tree.py": "class Node:\n    def __init__(self, val,\n                 left=None,\n                 right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n"
+    },
+    "code": "from tree import Node\ndef height(node):\n    if node is None: return 0\n    return max(height(node.left),\n        height(node.right)) + 1\nkid = Node(3, Node(1), Node(4))\nprint(height(Node(5, None, kid)))",
+    "options": [
+      "3",
+      "2",
+      "4",
+      "5"
+    ],
+    "answer": "3",
+    "explanation": "The longest way down is 5, 3, then 1 (or 4): three nodes. The empty left side scores 0, and max simply takes the taller right side. 4 would be the size, not the height."
+  },
+  {
+    "id": "dsa-trees-009",
+    "type": "bug",
+    "topic": "trees",
+    "level": 2,
+    "hook": "Counted in arrows, one lone node is 0 tall. This says 1.",
+    "files": {
+      "tree.py": "class Node:\n    def __init__(self, val,\n                 left=None,\n                 right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n"
+    },
+    "code": "from tree import Node\n# counts edges: one node is 0\ndef height(node):\n    if node is None: return 0\n    return max(height(node.left),\n        height(node.right)) + 1\nprint(height(Node(7)))",
+    "fix": "from tree import Node\n# counts edges: one node is 0\ndef height(node):\n    if node is None: return -1\n    return max(height(node.left),\n        height(node.right)) + 1\nprint(height(Node(7)))",
+    "output": "1",
+    "explanation": "Counting edges, an empty tree must score -1, so a lone node gets 1 + (-1) = 0. Every height drops by one. Interviewers mean either kind, so ask which."
+  },
+  {
+    "id": "dsa-trees-010",
+    "type": "predict",
+    "topic": "trees",
+    "level": 3,
+    "hook": "The shortest way down to a leaf. Is this right?",
+    "files": {
+      "tree.py": "class Node:\n    def __init__(self, val,\n                 left=None,\n                 right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n"
+    },
+    "code": "from tree import Node\ndef min_depth(node):\n    if node is None: return 0\n    left = min_depth(node.left)\n    right = min_depth(node.right)\n    return 1 + min(left, right)\nprint(min_depth(Node(5, Node(2))))",
+    "options": [
+      "1",
+      "2",
+      "0",
+      "Error"
+    ],
+    "answer": "1",
+    "explanation": "The empty right side scores 0, so min picks it and says 1. But 5 isn't a leaf: the nearest leaf, 2, is two levels down. A correct min depth must skip empty sides.",
+    "body": "A node's **depth** counts the nodes from the root down to it, both included. The **min depth** of a tree is the depth of its nearest leaf. It looks like height with min in place of max, but an empty side is not a leaf, so it must not count."
+  },
+  {
+    "id": "dsa-trees-011",
+    "type": "syntax",
+    "topic": "trees",
+    "level": 2,
+    "hook": "Visit every node once. Print first, then go down.",
+    "files": {
+      "tree.py": "class Node:\n    def __init__(self, val,\n                 left=None,\n                 right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n"
+    },
+    "code": "from tree import Node\ndef walk(node):\n    if node is None: return\n    print(node.val)\n    walk(node.left)\n    walk(node.right)\nwalk(Node(8, Node(3), Node(10)))",
+    "output": "8\n3\n10",
+    "body": "Visiting every node once is a **traversal**. Here the print comes before both calls, so each node is shown before anything below it: **preorder** (pre means before). The left call finishes the whole left side before the right call starts. n nodes, one visit each: O(n)."
+  },
+  {
+    "id": "dsa-trees-012",
+    "type": "predict",
+    "topic": "trees",
+    "level": 2,
+    "hook": "Move the print between the two calls. What comes out?",
+    "files": {
+      "tree.py": "class Node:\n    def __init__(self, val,\n                 left=None,\n                 right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n"
+    },
+    "code": "from tree import Node\ndef walk(node):\n    if node is None: return\n    walk(node.left)\n    print(node.val)\n    walk(node.right)\nwalk(Node(8, Node(3), Node(10)))",
+    "options": [
+      "3\n8\n10",
+      "8\n3\n10",
+      "3\n10\n8",
+      "10\n8\n3"
+    ],
+    "answer": "3\n8\n10",
+    "explanation": "This is inorder: the whole left side, then the node, then the right side. Here that's small to big. Hold on to that thought."
+  },
+  {
+    "id": "dsa-trees-013",
+    "type": "syntax",
+    "topic": "trees",
+    "level": 2,
+    "hook": "Print last, and the root comes out last.",
+    "files": {
+      "tree.py": "class Node:\n    def __init__(self, val,\n                 left=None,\n                 right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n"
+    },
+    "code": "from tree import Node\ndef walk(node):\n    if node is None: return\n    walk(node.left)\n    walk(node.right)\n    print(node.val)\nwalk(Node(8, Node(3), Node(10)))",
+    "output": "3\n10\n8",
+    "body": "**Postorder** (post means after): a node is shown only after everything below it. Use it when the children must be done first, like adding up a folder's size: you need the size of everything inside before the total. Three spots for one print: pre, in, post. The rest of the code never changes."
+  },
+  {
+    "id": "dsa-trees-014",
+    "type": "quiz",
+    "topic": "trees",
+    "level": 2,
+    "hook": "A folder can only be deleted once it's empty. Which walk?",
+    "options": [
+      "Postorder: children, then the folder",
+      "Preorder: the folder, then children",
+      "Inorder: left, the folder, right",
+      "Any order works"
+    ],
+    "answer": "Postorder: children, then the folder",
+    "explanation": "Postorder reaches a folder only after everything inside it is done, so each folder is already empty when its turn comes. Preorder would try to delete full folders first."
+  },
+  {
+    "id": "dsa-trees-015",
+    "type": "order",
+    "topic": "trees",
+    "level": 2,
+    "hook": "Rebuild it: list every folder before what's inside it.",
+    "code": "def show(name, kids):\n    print(name)\n    for kid in kids:\n        show(kid, kids[kid])\nshow(\"PC\", {\"Pics\": {\"Goa\": {}},\n            \"Docs\": {}})",
+    "output": "PC\nPics\nGoa\nDocs",
+    "explanation": "The print comes before the loop, so a folder shows before its contents: preorder. A tree can have any number of children, so a loop calls show on each. Pics is finished before Docs starts."
+  },
+  {
+    "id": "dsa-trees-016",
+    "type": "bug",
+    "topic": "trees",
+    "level": 2,
+    "hook": "Add up every node's marks. It crashes at the bottom.",
+    "files": {
+      "tree.py": "class Node:\n    def __init__(self, val,\n                 left=None,\n                 right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n"
+    },
+    "code": "from tree import Node\ndef total(node):\n    if node.val is None: return 0\n    return (node.val\n            + total(node.left)\n            + total(node.right))\nprint(total(Node(40, Node(35))))",
+    "fix": "from tree import Node\ndef total(node):\n    if node is None: return 0\n    return (node.val\n            + total(node.left)\n            + total(node.right))\nprint(total(Node(40, Node(35))))",
+    "error": "AttributeError",
+    "explanation": "Below every leaf, total gets None, an empty spot, and None has no .val. Check the node itself first: if node is None, return 0."
+  },
+  {
+    "id": "dsa-trees-017",
+    "type": "syntax",
+    "topic": "trees",
+    "level": 2,
+    "note": "6 hangs right of 3",
+    "hook": "Smaller to the left, bigger to the right. Every single time.",
+    "files": {
+      "tree.py": "class Node:\n    def __init__(self, val,\n                 left=None,\n                 right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n"
+    },
+    "code": "from tree import Node\ncur = Node(8, Node(3, None,\n           Node(6)), Node(10))\nwhile cur and cur.val != 6:\n    if 6 < cur.val: cur = cur.left\n    else: cur = cur.right\nprint(cur.val)",
+    "output": "6",
+    "body": "A **binary search tree** (BST) keeps one rule at every node: everything in its left subtree is smaller, everything in its right subtree is bigger. Searching works like binary search: compare, then drop a whole side. Each step goes one level down, so a search costs O(height). `cur and` stops safely if the value is missing."
+  },
+  {
+    "id": "dsa-trees-018",
+    "type": "order",
+    "topic": "trees",
+    "level": 2,
+    "hook": "Rebuild the walk down to the biggest mark.",
+    "files": {
+      "tree.py": "class Node:\n    def __init__(self, val,\n                 left=None,\n                 right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n"
+    },
+    "code": "from tree import Node\ncur = Node(5, Node(2),\n      Node(8, Node(7), Node(9)))\nwhile cur:\n    print(cur.val)\n    cur = cur.right",
+    "output": "5\n8\n9",
+    "explanation": "In a BST bigger values live to the right, so the biggest sits at the end of the right edge. Print before stepping, or you skip 5 and crash on None. O(height)."
+  },
+  {
+    "id": "dsa-trees-019",
+    "type": "trace",
+    "topic": "trees",
+    "level": 2,
+    "note": "path: 8, 3, 6, 4",
+    "hook": "Search for 5, which isn't there. Where does it stop?",
+    "files": {
+      "tree.py": "class Node:\n    def __init__(self, val,\n                 left=None,\n                 right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n"
+    },
+    "code": "from tree import Node\ncur = Node(8, Node(3, None,\n           Node(6, Node(4))))\nwhile cur:\n    val = cur.val\n    if 5 < val: cur = cur.left\n    else: cur = cur.right",
+    "watch": [
+      "val"
+    ],
+    "rows": [
+      [
+        "–"
+      ],
+      [
+        "8"
+      ],
+      [
+        "3"
+      ],
+      [
+        "6"
+      ],
+      [
+        "4"
+      ]
+    ],
+    "blank": [
+      4,
+      0
+    ],
+    "options": [
+      "4",
+      "6",
+      "3",
+      "5"
+    ],
+    "answer": "4",
+    "explanation": "5 is smaller than 6, so go left to 4; bigger than 4, so go right: nothing there. The search ends under 4, and that empty spot is exactly where a new 5 would go."
+  },
+  {
+    "id": "dsa-trees-020",
+    "type": "syntax",
+    "topic": "trees",
+    "level": 2,
+    "hook": "Adding a mark is just a search that hits an empty spot.",
+    "files": {
+      "tree.py": "class Node:\n    def __init__(self, val,\n                 left=None,\n                 right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n"
+    },
+    "code": "from tree import Node\ndef insert(node, val):\n    if not node: return Node(val)\n    if val < node.val:\n        node.left = insert(node.left, val)\n    else: node.right = insert(node.right, val)\n    return node",
+    "body": "To **insert**, walk down as if searching. At the empty spot where the search fails, make the new node. Each call returns its subtree, so the parent links the new node in (`not node` is true for `None`). Call it as `root = insert(root, 6)`; for an empty tree, start from `None`. Like search, it costs O(height)."
+  },
+  {
+    "id": "dsa-trees-021",
+    "type": "truefalse",
+    "topic": "trees",
+    "level": 2,
+    "hook": "Walk a BST in preorder, and the values come out sorted.",
+    "answer": "False",
+    "explanation": "Preorder prints the root first, and the root is rarely the smallest. For 5 with 2 and 8 below, preorder gives 5 2 8; inorder gives 2 5 8.",
+    "body": "Only **inorder** sorts a BST: everything smaller (the left side), then the node, then everything bigger (the right side), at every level. So inserting marks and walking inorder is a way to sort them.",
+    "proof": "class Node:\n    def __init__(self, val, left=None, right=None):\n        self.val, self.left, self.right = val, left, right\ndef pre(n):\n    return [n.val] + pre(n.left) + pre(n.right) if n else []\ndef ino(n):\n    return ino(n.left) + [n.val] + ino(n.right) if n else []\nroot = Node(5, Node(2), Node(8))\nassert ino(root) == [2, 5, 8]\nprint(pre(root) == sorted(pre(root)))"
+  },
+  {
+    "id": "dsa-trees-022",
+    "type": "quiz",
+    "topic": "trees",
+    "level": 2,
+    "hook": "A neat tree holds a million marks. How many steps to search?",
+    "options": [
+      "About 20",
+      "About 1,000",
+      "About 500,000",
+      "1,000,000"
+    ],
+    "answer": "About 20",
+    "explanation": "Each level down doubles the room: 20 levels hold over a million nodes. A search goes down one level per step, so it's O(log n) when the tree is balanced.",
+    "body": "A tree is **balanced** when, at every node, the left and right sides are about equally tall. Then the height stays near log n, and so does every search and insert."
+  },
+  {
+    "id": "dsa-trees-023",
+    "type": "trace",
+    "topic": "trees",
+    "level": 2,
+    "hook": "Keep going left. Which mark is in the last row?",
+    "files": {
+      "tree.py": "class Node:\n    def __init__(self, val,\n                 left=None,\n                 right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n"
+    },
+    "code": "from tree import Node\ncur = Node(8, Node(3, Node(1),\n           Node(6)), Node(10))\nhops = 0\nwhile cur:\n    val, hops = cur.val, hops + 1\n    cur = cur.left",
+    "watch": [
+      "val",
+      "hops"
+    ],
+    "rows": [
+      [
+        "–",
+        "0"
+      ],
+      [
+        "8",
+        "1"
+      ],
+      [
+        "3",
+        "2"
+      ],
+      [
+        "1",
+        "3"
+      ]
+    ],
+    "blank": [
+      3,
+      0
+    ],
+    "options": [
+      "1",
+      "6",
+      "3",
+      "10"
+    ],
+    "answer": "1",
+    "explanation": "Smaller values always sit to the left, so the far-left node is the smallest. 1 has no left child, so the loop ends there. hops counts the nodes on the way down: O(height)."
+  },
+  {
+    "id": "dsa-trees-024",
+    "type": "quiz",
+    "topic": "trees",
+    "level": 2,
+    "hook": "Marks arrive already sorted: 10, 20, 30, 40. What grows?",
+    "options": [
+      "A straight line leaning right",
+      "A neat, balanced tree",
+      "A straight line leaning left",
+      "Two equal halves"
+    ],
+    "answer": "A straight line leaning right",
+    "explanation": "Each new mark is the biggest so far, so it goes right of the last one. The tree is a linked list in disguise: height n, and searches become O(n)."
+  },
+  {
+    "id": "dsa-trees-025",
+    "type": "predict",
+    "topic": "trees",
+    "level": 2,
+    "note": "a tree that's just a line",
+    "hook": "Marks 4, 3, 2, 1 arrived in order. How far to 1?",
+    "files": {
+      "tree.py": "class Node:\n    def __init__(self, val,\n                 left=None,\n                 right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n"
+    },
+    "code": "from tree import Node\ncur = Node(4, Node(3, Node(2,\n           Node(1))))\nhops = 0\nwhile cur.val != 1:\n    cur, hops = cur.left, hops + 1\nprint(hops)",
+    "options": [
+      "3",
+      "2",
+      "1",
+      "4"
+    ],
+    "answer": "3",
+    "explanation": "Each mark was the smallest so far, so it went left of the last: a line. Finding 1 visits every node, 3 hops for 4 marks. With n marks that's O(n), no better than a list."
+  },
+  {
+    "id": "dsa-trees-026",
+    "type": "syntax",
+    "topic": "trees",
+    "level": 2,
+    "hook": "Swap left and right at every node: the mirror image.",
+    "code": "def flip(node):\n    if node is None: return\n    node.left, node.right = (\n        node.right, node.left)\n    flip(node.left)\n    flip(node.right)",
+    "body": "To **invert** (mirror) a tree, swap each node's two children, then do the same below. The right side of the tuple is built first, from the old values, so the swap needs no spare name. An empty tree is already its own mirror. One visit per node: O(n)."
+  },
+  {
+    "id": "dsa-trees-027",
+    "type": "truefalse",
+    "topic": "trees",
+    "level": 2,
+    "hook": "Mirror a BST, and inorder prints its values biggest first.",
+    "answer": "True",
+    "explanation": "After the flip, the bigger side is on the left. Inorder still goes left, node, right, so it now meets the biggest first. The proof flips a BST and checks.",
+    "proof": "class Node:\n    def __init__(self, val, left=None, right=None):\n        self.val, self.left, self.right = val, left, right\ndef flip(n):\n    if n:\n        n.left, n.right = n.right, n.left\n        flip(n.left)\n        flip(n.right)\ndef ino(n):\n    return ino(n.left) + [n.val] + ino(n.right) if n else []\nroot = Node(50, Node(30, Node(20), Node(40)), Node(80, Node(60)))\nbefore = ino(root)\nflip(root)\nprint(ino(root) == before[::-1] == [80, 60, 50, 40, 30, 20])"
+  },
+  {
+    "id": "dsa-trees-028",
+    "type": "truefalse",
+    "topic": "trees",
+    "level": 3,
+    "hook": "If every parent sits between its two children, it's a BST.",
+    "answer": "False",
+    "explanation": "Picture 8 with left child 3, whose right child is 9. Every parent sits between its children, yet 9 is on 8's left side, where everything must be smaller than 8.",
+    "body": "To check a BST properly, pass each node a range it must fit in. Going left, the range's top becomes the parent's value; going right, its bottom does. 9 must fit under 8 there, and it doesn't. Or check that inorder comes out sorted. Both are O(n).",
+    "proof": "class Node:\n    def __init__(self, val, left=None, right=None):\n        self.val, self.left, self.right = val, left, right\ndef kids_ok(n):\n    if n is None:\n        return True\n    if n.left and n.left.val >= n.val:\n        return False\n    if n.right and n.right.val <= n.val:\n        return False\n    return kids_ok(n.left) and kids_ok(n.right)\ndef in_range(n, lo, hi):\n    if n is None:\n        return True\n    return lo < n.val < hi and in_range(n.left, lo, n.val) and in_range(n.right, n.val, hi)\nroot = Node(8, Node(3, None, Node(9)))\nassert kids_ok(root) and not in_range(root, 0, 100)\nprint(kids_ok(root) == in_range(root, 0, 100))"
+  },
+  {
+    "id": "dsa-trees-029",
+    "type": "trace",
+    "topic": "trees",
+    "level": 3,
+    "hook": "Walk toward 4 and 7 together. What's val in the last row?",
+    "files": {
+      "tree.py": "class Node:\n    def __init__(self, val,\n                 left=None,\n                 right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n"
+    },
+    "code": "from tree import Node\nsix = Node(6, Node(4), Node(7))\ncur = Node(8, Node(3, None, six))\nwhile not 4 <= cur.val <= 7:\n    val = cur.val\n    if val > 7: cur = cur.left\n    else: cur = cur.right",
+    "watch": [
+      "val"
+    ],
+    "rows": [
+      [
+        "–"
+      ],
+      [
+        "8"
+      ],
+      [
+        "3"
+      ]
+    ],
+    "blank": [
+      2,
+      0
+    ],
+    "options": [
+      "3",
+      "6",
+      "8",
+      "4"
+    ],
+    "answer": "3",
+    "explanation": "4 and 7 are both under 8, so go left to 3. Both are over 3, so go right to 6. 6 lies between them, so the loop ends on 6 without another row: 6 is their lowest common ancestor.",
+    "body": "An **ancestor** of a node is any node on the path above it. The **lowest common ancestor** (LCA) of two nodes is the deepest node above both. In a BST: both smaller, go left; both bigger, go right; otherwise their paths split right here. O(height)."
+  },
+  {
+    "id": "dsa-trees-030",
+    "type": "predict",
+    "topic": "trees",
+    "level": 3,
+    "note": "a node is its own ancestor",
+    "hook": "Now find the meeting point of 3 and 4.",
+    "files": {
+      "tree.py": "class Node:\n    def __init__(self, val,\n                 left=None,\n                 right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n"
+    },
+    "code": "from tree import Node\nsix = Node(6, Node(4), Node(7))\ncur = Node(8, Node(3, None, six))\nwhile not 3 <= cur.val <= 4:\n    if cur.val > 4: cur = cur.left\n    else: cur = cur.right\nprint(cur.val)",
+    "options": [
+      "3",
+      "6",
+      "8",
+      "4"
+    ],
+    "answer": "3",
+    "explanation": "8 is above both, so go left to 3. 3 is inside the range 3 to 4, so the loop stops: 4 lives below 3, so 3 itself is the lowest common ancestor."
+  },
+  {
+    "id": "dsa-trees-031",
+    "type": "predict",
+    "topic": "trees",
+    "level": 3,
+    "mood": "arcade",
+    "hook": "Boss level: one walk fills three lists. Which is which?",
+    "files": {
+      "tree.py": "class Node:\n    def __init__(self, val,\n                 left=None,\n                 right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n",
+      "walks.py": "def walk(node, a, b, c):\n    if node is None: return\n    a.append(node.val)\n    walk(node.left, a, b, c)\n    b.append(node.val)\n    walk(node.right, a, b, c)\n    c.append(node.val)\n"
+    },
+    "code": "from tree import Node\nfrom walks import walk\nroot = Node(4, Node(2, Node(1),\n            Node(3)), Node(5))\na, b, c = [], [], []\nwalk(root, a, b, c)\nprint(a, b, c, sep=\"\\n\")",
+    "options": [
+      "[4, 2, 1, 3, 5]\n[1, 2, 3, 4, 5]\n[1, 3, 2, 5, 4]",
+      "[1, 2, 3, 4, 5]\n[4, 2, 1, 3, 5]\n[1, 3, 2, 5, 4]",
+      "[4, 2, 1, 3, 5]\n[1, 3, 2, 5, 4]\n[1, 2, 3, 4, 5]",
+      "[1, 3, 2, 5, 4]\n[1, 2, 3, 4, 5]\n[4, 2, 1, 3, 5]"
+    ],
+    "answer": "[4, 2, 1, 3, 5]\n[1, 2, 3, 4, 5]\n[1, 3, 2, 5, 4]",
+    "explanation": "a fills before both calls: preorder, root 4 first. b fills between them: inorder, sorted since it's a BST. c fills after both: postorder, root 4 last."
+  },
+  {
+    "id": "dsa-trees-032",
+    "type": "syntax",
+    "topic": "trees",
+    "level": 2,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: build a BST and read it back in order.",
+    "files": {
+      "tree.py": "class Node:\n    def __init__(self, val,\n                 left=None,\n                 right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n",
+      "test_bst.py": "from main import insert, inorder\ndef test_comes_out_sorted():\n    root = None\n    for mark in [5, 3, 8, 2, 4]:\n        root = insert(root, mark)\n    want = [2, 3, 4, 5, 8]\n    assert inorder(root) == want\n"
+    },
+    "code": "from tree import Node\ndef insert(node, val):\n    if not node: return Node(val)\n    if val < node.val:\n        node.left = insert(node.left, val)\n    else: node.right = insert(node.right, val)\n    return node\ndef inorder(node):\n    if not node: return []\n    return (inorder(node.left)\n            + [node.val]\n            + inorder(node.right))",
+    "pytest": "1 passed",
+    "body": "Now write it in a real file, with `tree.py` beside it. `insert` walks down and fills the empty spot; `inorder` returns the values smallest first. The test inserts five marks and checks. Then wrap both in a `BST` class that keeps `root`, with `insert` and `inorder` methods."
+  }
+]
