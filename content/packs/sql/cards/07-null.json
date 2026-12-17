@@ -1,1 +1,310 @@
-[]
+[
+  {
+    "id": "sql-null-001",
+    "type": "syntax",
+    "topic": "null",
+    "level": 1,
+    "doodle": "question",
+    "hook": "Arjun's club isn't empty. It's something stranger.",
+    "code": "SELECT name, club\nFROM students;",
+    "output": "name | club\nRiya | Music\nArjun | NULL\nMeera | Coding\nKabir | Coding\nZoya | NULL\nDev | Music",
+    "body": "Arjun and Zoya never joined a club, so their `club` cell holds **NULL**: SQL's word for \"no value here\". It means missing or unknown. It isn't the number 0, and it isn't empty text `''`. It's a gap, and SQL treats gaps in its own special way, as this topic shows."
+  },
+  {
+    "id": "sql-null-002",
+    "type": "quiz",
+    "topic": "null",
+    "level": 1,
+    "hook": "Zoya's club says NULL. What does the database mean?",
+    "options": [
+      "There's no value: it's missing or unknown",
+      "Her club is called NULL",
+      "Her club is the number 0",
+      "Her club is empty text, ''"
+    ],
+    "answer": "There's no value: it's missing or unknown",
+    "explanation": "NULL marks a gap. 0 is a real number and '' is real (empty) text, but NULL says nothing is known at all."
+  },
+  {
+    "id": "sql-null-003",
+    "type": "predict",
+    "topic": "null",
+    "level": 1,
+    "note": "no error, just nothing",
+    "doodle": "circle",
+    "hook": "Hunting for students without a club, the obvious way.",
+    "code": "SELECT name\nFROM students\nWHERE club = NULL;",
+    "options": [
+      "name",
+      "name\nArjun\nZoya",
+      "Error"
+    ],
+    "answer": "name",
+    "explanation": "= NULL asks \"is the club equal to unknown?\" Nobody can say yes, so the answer is unknown for every row. WHERE keeps only rows that are surely true: none."
+  },
+  {
+    "id": "sql-null-004",
+    "type": "syntax",
+    "topic": "null",
+    "level": 1,
+    "doodle": "tick",
+    "hook": "Two little words that actually find the missing clubs.",
+    "code": "SELECT name\nFROM students\nWHERE club IS NULL;",
+    "output": "name\nArjun\nZoya",
+    "body": "`IS NULL` asks \"is this cell empty?\", and that question always gets a clear yes or no. Arjun and Zoya say yes. Never write `= NULL`: comparing anything with an unknown gives unknown, so it finds nobody. With NULL, always say `IS`."
+  },
+  {
+    "id": "sql-null-005",
+    "type": "truefalse",
+    "topic": "null",
+    "level": 1,
+    "hook": "WHERE club = 'NULL' finds Arjun and Zoya.",
+    "answer": "False",
+    "explanation": "In quotes, 'NULL' is just four letters of text, like a club named NULL. No club has that name, so nobody comes back. Use IS NULL.",
+    "proof": "SELECT COUNT(*) FROM students WHERE club = 'NULL';"
+  },
+  {
+    "id": "sql-null-006",
+    "type": "predict",
+    "topic": "null",
+    "level": 1,
+    "hook": "In a club, and under 80 marks. Who's left?",
+    "code": "SELECT name\nFROM students\nWHERE club IS NOT NULL\nAND marks < 80;",
+    "options": [
+      "name\nKabir",
+      "name\nArjun\nKabir\nZoya",
+      "name\nArjun\nZoya",
+      "name"
+    ],
+    "answer": "name\nKabir",
+    "explanation": "IS NOT NULL keeps the four club members: Riya, Meera, Kabir and Dev. Of those, only Kabir (74) is under 80. Arjun and Zoya are out: no club."
+  },
+  {
+    "id": "sql-null-007",
+    "type": "bug",
+    "topic": "null",
+    "level": 1,
+    "hook": "Everyone who joined a club, please. Why is the list empty?",
+    "code": "SELECT name, club\nFROM students\nWHERE club <> NULL;",
+    "fix": "SELECT name, club\nFROM students\nWHERE club IS NOT NULL;",
+    "output": "name | club",
+    "explanation": "<> NULL compares with an unknown, so every row's answer is unknown and nothing passes. IS NOT NULL asks plainly \"is there a value?\""
+  },
+  {
+    "id": "sql-null-008",
+    "type": "truefalse",
+    "topic": "null",
+    "level": 1,
+    "note": "unknown vs unknown",
+    "doodle": "question",
+    "hook": "In SQL, NULL = NULL is true.",
+    "answer": "False",
+    "explanation": "Two unknowns might match or might not, so NULL = NULL is unknown, not true. A WHERE with it keeps no rows at all.",
+    "body": "SQL has three answers, not two: true, false and **unknown**. Anything compared with NULL gives unknown, even NULL itself. WHERE only keeps rows whose answer is true, so unknown rows quietly drop out.",
+    "proof": "SELECT COUNT(*) FROM students WHERE NULL = NULL;"
+  },
+  {
+    "id": "sql-null-009",
+    "type": "predict",
+    "topic": "null",
+    "level": 1,
+    "note": "where did Arjun go?",
+    "hook": "Everyone who isn't in the Music club. Count carefully.",
+    "code": "SELECT name\nFROM students\nWHERE club <> 'Music';",
+    "options": [
+      "name\nMeera\nKabir",
+      "name\nArjun\nMeera\nKabir\nZoya",
+      "name\nArjun\nZoya",
+      "Error"
+    ],
+    "answer": "name\nMeera\nKabir",
+    "explanation": "Arjun and Zoya have no club, so \"is NULL different from Music?\" is unknown, and WHERE drops them. Add OR club IS NULL to keep them."
+  },
+  {
+    "id": "sql-null-010",
+    "type": "order",
+    "topic": "null",
+    "level": 1,
+    "hook": "The two lowest scorers who joined a club. Build the query.",
+    "code": "SELECT name, club\nFROM students\nWHERE club IS NOT NULL\nORDER BY marks\nLIMIT 2",
+    "output": "name | club\nKabir | Coding\nRiya | Music",
+    "explanation": "WHERE removes Arjun and Zoya first. ORDER BY then lines up the rest by marks, and LIMIT keeps Kabir (74) and Riya (82)."
+  },
+  {
+    "id": "sql-null-011",
+    "type": "predict",
+    "topic": "null",
+    "level": 1,
+    "hook": "How many different clubs are there? Is NULL one?",
+    "code": "SELECT\n  COUNT(DISTINCT club) AS clubs\nFROM students;",
+    "options": [
+      "clubs\n2",
+      "clubs\n3",
+      "clubs\n4",
+      "clubs\n6"
+    ],
+    "answer": "clubs\n2",
+    "explanation": "Like every COUNT of a column, it skips NULLs: just Music and Coding. Careful: SELECT DISTINCT club would still list NULL as a row of its own."
+  },
+  {
+    "id": "sql-null-012",
+    "type": "bug",
+    "topic": "null",
+    "level": 1,
+    "hook": "Counting students with no club. Why does it say 0?",
+    "code": "SELECT COUNT(club) AS no_club\nFROM students\nWHERE club IS NULL;",
+    "fix": "SELECT COUNT(*) AS no_club\nFROM students\nWHERE club IS NULL;",
+    "output": "no_club\n0",
+    "explanation": "WHERE leaves Arjun and Zoya, but COUNT(club) skips NULL cells, and theirs are all NULL. COUNT(*) counts rows, so it says 2."
+  },
+  {
+    "id": "sql-null-013",
+    "type": "predict",
+    "topic": "null",
+    "level": 1,
+    "doodle": "book",
+    "hook": "Arjun missed the test. Does his blank drag the average down?",
+    "setup": "CREATE TABLE test_scores (name VARCHAR(30), score INTEGER);\nINSERT INTO test_scores (name, score) VALUES ('Riya', 8), ('Arjun', NULL), ('Meera', 10), ('Kabir', 6);",
+    "tables": {
+      "test_scores": "name | score\nRiya | 8\nArjun | NULL\nMeera | 10\nKabir | 6"
+    },
+    "code": "SELECT SUM(score) AS total,\n       AVG(score) AS average\nFROM test_scores;",
+    "options": [
+      "total | average\n24 | 8",
+      "total | average\n24 | 6",
+      "total | average\nNULL | NULL",
+      "Error"
+    ],
+    "answer": "total | average\n24 | 8",
+    "explanation": "SUM and AVG skip NULLs. The total is 8 + 10 + 6 = 24, and the average shares it among the 3 real scores: 8. Arjun isn't counted as 0."
+  },
+  {
+    "id": "sql-null-014",
+    "type": "syntax",
+    "topic": "null",
+    "level": 1,
+    "hook": "Multiply a missing score by 10. You don't get 0.",
+    "setup": "CREATE TABLE test_scores (name VARCHAR(30), score INTEGER);\nINSERT INTO test_scores (name, score) VALUES ('Riya', 8), ('Arjun', NULL), ('Meera', 10), ('Kabir', 6);",
+    "tables": {
+      "test_scores": "name | score\nRiya | 8\nArjun | NULL\nMeera | 10\nKabir | 6"
+    },
+    "code": "SELECT name,\n       score * 10 AS percent\nFROM test_scores;",
+    "output": "name | percent\nRiya | 80\nArjun | NULL\nMeera | 100\nKabir | 60",
+    "body": "Do maths with a NULL and you get NULL back: an unknown score times 10 is still unknown. No crash, no 0. That goes for `+`, `-` and `*`, even `NULL * 0`. One NULL in a sum of columns makes the whole answer NULL."
+  },
+  {
+    "id": "sql-null-015",
+    "type": "syntax",
+    "topic": "null",
+    "level": 1,
+    "doodle": "sparkle",
+    "hook": "Swap every NULL for a friendly word, right in the result.",
+    "code": "SELECT name,\n  COALESCE(club, 'None') AS club\nFROM students\nWHERE city IN ('Delhi', 'Mumbai');",
+    "output": "name | club\nArjun | None\nZoya | None\nDev | Music",
+    "body": "`COALESCE(club, 'None')` gives back the club if there is one, and `'None'` if it's NULL. Dev keeps Music; Arjun and Zoya get None. The table itself doesn't change: only the result does. Handy for reports, or `COALESCE(score, 0)` before doing maths."
+  },
+  {
+    "id": "sql-null-016",
+    "type": "predict",
+    "topic": "null",
+    "level": 1,
+    "hook": "COALESCE with a city as the backup. What does each get?",
+    "code": "SELECT name,\n       COALESCE(club, city) AS tag\nFROM students\nWHERE marks < 75;",
+    "options": [
+      "name | tag\nArjun | Delhi\nKabir | Coding\nZoya | Mumbai",
+      "name | tag\nArjun | NULL\nKabir | Coding\nZoya | NULL",
+      "name | tag\nArjun | Delhi\nKabir | Pune\nZoya | Mumbai",
+      "Error"
+    ],
+    "answer": "name | tag\nArjun | Delhi\nKabir | Coding\nZoya | Mumbai",
+    "explanation": "COALESCE picks the first value that isn't NULL. Kabir has a club, so he gets Coding. Arjun and Zoya have none, so their city fills in."
+  },
+  {
+    "id": "sql-null-017",
+    "type": "predict",
+    "topic": "null",
+    "level": 1,
+    "doodle": "circle",
+    "hook": "Group by club. Do the two NULLs get one row or two?",
+    "code": "SELECT club, MIN(marks) AS lowest\nFROM students\nGROUP BY club\nORDER BY lowest;",
+    "options": [
+      "club | lowest\nNULL | 58\nCoding | 74\nMusic | 82",
+      "club | lowest\nCoding | 74\nMusic | 82",
+      "club | lowest\nNULL | 58\nNULL | 67\nCoding | 74\nMusic | 82"
+    ],
+    "answer": "club | lowest\nNULL | 58\nCoding | 74\nMusic | 82",
+    "explanation": "GROUP BY puts all the NULLs into one group of their own: Arjun (67) and Zoya (58), lowest 58. They aren't dropped, and they aren't split up."
+  },
+  {
+    "id": "sql-null-018",
+    "type": "syntax",
+    "topic": "null",
+    "level": 1,
+    "note": "it depends on the database",
+    "hook": "Sorting by club. Where do the blanks end up?",
+    "code": "SELECT name, club\nFROM students\nWHERE marks < 80\nORDER BY club, name;",
+    "output": "name | club\nArjun | NULL\nZoya | NULL\nKabir | Coding",
+    "body": "NULL isn't bigger or smaller than anything, so each database just picks a spot for it. SQLite and MySQL treat NULL as the smallest value, so Arjun and Zoya come first. If the spot matters, check your database, or replace NULLs with `COALESCE` before sorting.",
+    "quirk": "SQLite and MySQL sort NULLs first, PostgreSQL sorts them last. With DESC, each flips the other way."
+  },
+  {
+    "id": "sql-null-019",
+    "type": "predict",
+    "topic": "null",
+    "level": 2,
+    "note": "one NULL spoils it all",
+    "hook": "Not 15, not 20, not unknown. Which dishes come back?",
+    "code": "SELECT item\nFROM menu\nWHERE price NOT IN (15, 20, NULL);",
+    "options": [
+      "item",
+      "item\nVada Pav\nMasala Dosa\nLassi\nGulab Jamun",
+      "item\nChai\nSamosa",
+      "Error"
+    ],
+    "answer": "item",
+    "explanation": "For Lassi, SQL asks: is 40 not 15, not 20, and not unknown? That last part is unknown, so the whole answer is unknown. Every row drops out.",
+    "body": "`NOT IN` means \"different from every item in the list\". Against a NULL, nobody can be sure, so no row passes. This bites for real when the list comes from another query (subqueries, later in the pack) and one value in it is NULL. Plain `IN` is safe: a match is still a match."
+  },
+  {
+    "id": "sql-null-020",
+    "type": "order",
+    "topic": "null",
+    "level": 1,
+    "hook": "Each club's top mark, Chennai left out. Put the clauses in order.",
+    "code": "SELECT club, MAX(marks) AS top\nFROM students\nWHERE city <> 'Chennai'\nGROUP BY club\nORDER BY top DESC",
+    "output": "club | top\nMusic | 88\nCoding | 74\nNULL | 67",
+    "explanation": "WHERE drops Meera before grouping. GROUP BY then makes three groups, NULL included, and ORDER BY sorts them by top mark."
+  },
+  {
+    "id": "sql-null-021",
+    "type": "predict",
+    "topic": "null",
+    "level": 2,
+    "mood": "arcade",
+    "doodle": "game",
+    "hook": "Boss round: unknown meets OR, then COUNT. Two numbers.",
+    "code": "SELECT COUNT(club) AS clubbed,\n       COUNT(*) AS everyone\nFROM students\nWHERE club <> 'Music'\nOR marks < 70;",
+    "options": [
+      "clubbed | everyone\n2 | 4",
+      "clubbed | everyone\n4 | 4",
+      "clubbed | everyone\n2 | 2",
+      "clubbed | everyone\n0 | 2"
+    ],
+    "answer": "clubbed | everyone\n2 | 4",
+    "explanation": "Meera and Kabir pass the club test. For Arjun and Zoya it's unknown, but marks < 70 is true, and unknown OR true is true. Four rows; two have a club."
+  },
+  {
+    "id": "sql-null-022",
+    "type": "syntax",
+    "topic": "null",
+    "level": 1,
+    "tags": [
+      "try-it"
+    ],
+    "doodle": "rocket",
+    "hook": "Make your own blank and go hunting for it.",
+    "code": "CREATE TABLE pets (\n  name VARCHAR(30),\n  age INTEGER\n);\nINSERT INTO pets\nVALUES ('Moti', 3),\n       ('Bholu', NULL),\n       ('Chiku', 5);\nSELECT name, age\nFROM pets\nWHERE age IS NULL;",
+    "output": "name | age\nBholu | NULL",
+    "body": "Paste this into the free `sqlite3` program on a computer, or any online SQL playground. The first lines make a tiny pets table, with one age nobody knows. Then play: try `age = NULL`, `COUNT(age)`, `AVG(age)` or `COALESCE(age, 0)`. Guess each result before you run it."
+  }
+]
