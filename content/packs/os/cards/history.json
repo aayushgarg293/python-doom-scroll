@@ -113,5 +113,58 @@
     "body": "At first, an OS was a **library**: handy functions any program could call. But then any program could also read any file on the disk. The fix was the **system call**, pioneered by the Atlas computer: a guarded doorway into the OS that also switches on the OS's extra powers, in one step.",
     "doodle": "idea",
     "source": "OSTEP ch. 2, Introduction to Operating Systems"
+  },
+  {
+    "id": "os-history-011",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "Unix grew out of a giant project its makers quit.",
+    "body": "In the mid-1960s, MIT, Bell Labs and General Electric built **Multics**, a system many people could share at once. It had great ideas but grew big and complicated. Bell Labs slowly pulled out. Its last researchers to leave, among them Ken Thompson and Dennis Ritchie, decided to redo the work on a much smaller scale.",
+    "doodle": "squiggle",
+    "source": "Wikipedia History of Unix"
+  },
+  {
+    "id": "os-history-012",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "Unix's big idea: small programs, snapped together.",
+    "body": "Early Unix was built on one principle: small, powerful programs that connect into bigger jobs. The shell's **pipe**, written `|`, feeds one program's output straight into the next. To count the lines of a menu that mention chai, chain two tiny tools: `grep` keeps the chai lines, `wc -l` counts them.",
+    "picture": "grep chai menu.txt | wc -l\n\nmenu.txt -> [grep] -> [wc -l] -> 2\n            keeps     counts\n            chai      lines",
+    "note": "Lego for programs",
+    "doodle": "arrow",
+    "source": "OSTEP ch. 2, Introduction to Operating Systems; Wikipedia History of Unix"
+  },
+  {
+    "id": "os-history-013",
+    "type": "truefalse",
+    "topic": "history",
+    "level": 1,
+    "hook": "Unix's two creators won a famous computing prize for it.",
+    "answer": "True",
+    "explanation": "Ken Thompson and Dennis Ritchie were given the Turing Award in 1983 for their work on Unix: fourteen years after it began on that spare PDP-7.",
+    "source": "Wikipedia History of Unix"
+  },
+  {
+    "id": "os-history-014",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "A university team took Unix and made it better.",
+    "body": "Unix's kernel was small, written in C and easy to read, so people loved tinkering with it. A group at the University of California, Berkeley, led by Bill Joy, made their own version: **BSD**, the Berkeley Software Distribution, with better memory handling, files and networking. The vi text editor came from BSD too. Joy later co-founded Sun Microsystems.",
+    "doodle": "book",
+    "source": "OSTEP ch. 2, Introduction to Operating Systems; Wikipedia History of Unix"
+  },
+  {
+    "id": "os-history-015",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "In 1992, a famous professor declared Linux obsolete.",
+    "body": "Andrew Tanenbaum wrote MINIX, the small Unix-like teaching system Linus used while building Linux. His 1992 post, \"Linux is obsolete\", said its design was old-fashioned and too tied to Intel's 386 chips. He expected another system, GNU Hurd, to replace it. It didn't: Linux has since been moved to every major kind of computer.",
+    "note": "plot twist",
+    "doodle": "speech",
+    "source": "Wikipedia History of Linux"
   }
 ]

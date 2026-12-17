@@ -1,1 +1,302 @@
-[]
+[
+  {
+    "id": "os-signals-001",
+    "type": "fact",
+    "topic": "signals",
+    "level": 1,
+    "hook": "Programs can get a tap on the shoulder.",
+    "picture": "   kernel\n     |  \"SIGINT!\"\n     v\n +-----------+\n |  process  |  stop? pause?\n +-----------+",
+    "body": "A **signal** is a tiny message the kernel delivers to a process. Each one has a name, like SIGINT, and a number. When it arrives, the process does that signal's default thing (often: end), or runs code of its own to handle it. Signals are how you stop, pause and wake programs.",
+    "source": "man 7 signal; OSTEP ch. 5, Process API",
+    "doodle": "speech",
+    "note": "SIG = signal"
+  },
+  {
+    "id": "os-signals-002",
+    "type": "quiz",
+    "topic": "signals",
+    "level": 1,
+    "hook": "You press Ctrl+C on a stuck program. What did you send?",
+    "picture": " [Ctrl] + [C]\n      |\n      v   the kernel delivers\n +-------------+\n |  sleep 100  |\n +-------------+",
+    "options": [
+      "SIGINT, an interrupt",
+      "SIGKILL, a forced kill",
+      "The letter C",
+      "Nothing: the window closes"
+    ],
+    "answer": "SIGINT, an interrupt",
+    "explanation": "In most shells, Ctrl+C is set up to send SIGINT (interrupt) to the program that's running. Unless the program handles it, SIGINT ends it.",
+    "source": "OSTEP ch. 5, Process API; man 7 signal",
+    "doodle": "question"
+  },
+  {
+    "id": "os-signals-003",
+    "type": "syntax",
+    "topic": "signals",
+    "level": 1,
+    "hook": "Every signal has a name and a number.",
+    "code": "kill -l 2\nkill -l 9\nkill -l 15",
+    "output": "INT\nKILL\nTERM",
+    "body": "`kill -l` with a number tells you that signal's name, with the SIG left off. INT is SIGINT (interrupt, what Ctrl+C sends), KILL is SIGKILL, TERM is SIGTERM (terminate). These three numbers are the same on every kind of Linux machine.",
+    "source": "man 7 signal (Signal numbering for standard signals)",
+    "doodle": "star",
+    "note": "2, 9, 15: worth knowing"
+  },
+  {
+    "id": "os-signals-004",
+    "type": "predict",
+    "topic": "signals",
+    "level": 1,
+    "hook": "Now the other way round: name in, number out.",
+    "code": "kill -l TERM",
+    "options": [
+      "15",
+      "9",
+      "2",
+      "TERM"
+    ],
+    "answer": "15",
+    "explanation": "Give kill -l a name and it answers with the number. SIGTERM is signal 15: a polite \"please finish up\".",
+    "doodle": "arrow"
+  },
+  {
+    "id": "os-signals-005",
+    "type": "syntax",
+    "topic": "signals",
+    "level": 1,
+    "hook": "Plain kill, no signal named. What goes out?",
+    "code": "(sleep 30 &\nkill $!\nwait $!\necho $?)",
+    "output": "143",
+    "body": "`sleep 30 &` starts a process in the background, and `$!` is its id. With no signal named, `kill` sends **SIGTERM** (15), which ends sleep. `wait` waits for it to finish, and `echo $?` shows its exit code: 143. The `( )` keep the job inside a little shell of its own.",
+    "source": "man 1 kill; man 1 bash (kill)",
+    "doodle": "circle"
+  },
+  {
+    "id": "os-signals-006",
+    "type": "predict",
+    "topic": "signals",
+    "level": 1,
+    "hook": "Pause it, then wake it. Does sleep still finish?",
+    "code": "(sleep 1 &\nkill -STOP $!\nkill -CONT $!\nwait $!\necho $?)",
+    "options": [
+      "0",
+      "143",
+      "137",
+      "19"
+    ],
+    "answer": "0",
+    "explanation": "kill only sends a signal, and not every signal ends a process. STOP paused sleep, CONT let it carry on, so it finished its second and ended normally: exit code 0.",
+    "source": "man 7 signal",
+    "doodle": "squiggle",
+    "note": "kill = send a signal"
+  },
+  {
+    "id": "os-signals-007",
+    "type": "predict",
+    "topic": "signals",
+    "level": 1,
+    "hook": "Same job, but this time kill -9. What's the code?",
+    "code": "(sleep 30 &\nkill -9 $!\nwait $!\necho $?)",
+    "options": [
+      "137",
+      "143",
+      "9",
+      "1"
+    ],
+    "answer": "137",
+    "explanation": "When a signal ends a process, bash reports 128 plus the signal's number. SIGKILL is 9, so 128 + 9 = 137. Plain kill gave 128 + 15 = 143.",
+    "source": "man 1 bash (EXIT STATUS)",
+    "doodle": "cricket"
+  },
+  {
+    "id": "os-signals-008",
+    "type": "quiz",
+    "topic": "signals",
+    "level": 1,
+    "hook": "Ctrl+C sends SIGINT, signal 2. Which exit code follows?",
+    "picture": " sleep 100\n ^C        <- you press Ctrl+C\n echo $?\n ???",
+    "options": [
+      "130",
+      "2",
+      "0",
+      "143"
+    ],
+    "answer": "130",
+    "explanation": "When a signal ends a process, bash reports 128 plus the signal's number. SIGINT is 2, so 128 + 2 = 130.",
+    "source": "man 1 bash (EXIT STATUS); man 7 signal (Signal numbering for standard signals)",
+    "doodle": "tick"
+  },
+  {
+    "id": "os-signals-009",
+    "type": "predict",
+    "topic": "signals",
+    "level": 2,
+    "hook": "A program ended with code 143. Who stopped it?",
+    "code": "kill -l 143",
+    "options": [
+      "TERM",
+      "KILL",
+      "INT",
+      "143"
+    ],
+    "answer": "TERM",
+    "explanation": "bash's kill -l also reads exit codes above 128: it takes 128 away and names the signal. 143 - 128 = 15, and 15 is TERM.",
+    "source": "man 1 bash (kill)",
+    "doodle": "idea",
+    "note": "an exit-code decoder"
+  },
+  {
+    "id": "os-signals-010",
+    "type": "truefalse",
+    "topic": "signals",
+    "level": 1,
+    "hook": "A program can catch kill -9 and refuse to die.",
+    "picture": "  kill -15  ->  \"one sec, saving\"\n  kill -9   ->  ???",
+    "answer": "False",
+    "explanation": "SIGKILL (9) can't be caught, blocked or ignored, and neither can SIGSTOP. The program gets no chance to clean up. SIGTERM (15) can be caught.",
+    "source": "man 7 signal; man 1 kill",
+    "doodle": "heart"
+  },
+  {
+    "id": "os-signals-011",
+    "type": "quiz",
+    "topic": "signals",
+    "level": 1,
+    "hook": "Why try plain kill before reaching for kill -9?",
+    "picture": " step 1:  kill     \"please stop\"\n step 2:  kill -9  only if it\n                   won't go",
+    "options": [
+      "SIGTERM lets the program clean up first",
+      "kill -9 only works on Linux",
+      "SIGTERM is faster than SIGKILL",
+      "kill -9 restarts the computer"
+    ],
+    "answer": "SIGTERM lets the program clean up first",
+    "explanation": "A program can catch SIGTERM to save its work and tidy up before it quits. SIGKILL gives it no chance. So ask politely first, and force it only if it won't stop.",
+    "source": "man 1 kill",
+    "doodle": "chai"
+  },
+  {
+    "id": "os-signals-012",
+    "type": "syntax",
+    "topic": "signals",
+    "level": 1,
+    "hook": "A shell can catch a signal and carry on.",
+    "code": "trap 'echo bye' TERM\nkill -TERM $$\necho still here",
+    "output": "bye\nstill here",
+    "body": "`trap` sets a command to run when a signal arrives. `$$` is this shell's own id, so line 2 sends SIGTERM to the shell itself. Instead of its default action, the shell runs `echo bye` and goes on. Other programs can catch signals too, with handler code of their own.",
+    "source": "man 1 bash (trap); man 7 signal",
+    "doodle": "cricket"
+  },
+  {
+    "id": "os-signals-013",
+    "type": "predict",
+    "topic": "signals",
+    "level": 2,
+    "hook": "A script gets SIGTERM halfway. What does it print?",
+    "files": {
+      "job.sh": "trap 'echo saving; exit 1' TERM\nkill $$\necho finished\n"
+    },
+    "code": "bash job.sh\necho $?",
+    "options": [
+      "saving\n1",
+      "saving\nfinished\n0",
+      "finished\n0",
+      "143"
+    ],
+    "answer": "saving\n1",
+    "explanation": "In a script, $$ is the script's own id, so it sends SIGTERM to itself. The trap prints saving, then exit 1 ends the script before line 3 runs.",
+    "source": "man 1 bash (trap)",
+    "doodle": "book"
+  },
+  {
+    "id": "os-signals-014",
+    "type": "bug",
+    "topic": "signals",
+    "level": 1,
+    "hook": "Riya's trap should say bye. One line is broken.",
+    "code": "trap echo bye TERM\nkill -TERM $$\necho still here",
+    "fix": "trap 'echo bye' TERM\nkill -TERM $$\necho still here",
+    "output": "bash: trap: bye: invalid signal specification\n\nstill here",
+    "explanation": "Without quotes, trap took echo as the command and bye as a signal name. So the trap printed an empty line. Quote the whole command: trap 'echo bye' TERM.",
+    "source": "man 1 bash (trap)",
+    "doodle": "bug",
+    "note": "quote the command"
+  },
+  {
+    "id": "os-signals-015",
+    "type": "bug",
+    "topic": "signals",
+    "level": 2,
+    "hook": "Riya wanted sleep to get a chance to tidy up.",
+    "code": "(sleep 30 &\nkill -9 $!\nwait $!\necho $?)",
+    "fix": "(sleep 30 &\nkill $!\nwait $!\necho $?)",
+    "output": "137",
+    "explanation": "kill -9 sends SIGKILL, which can't be caught, so there's no time to tidy up. Plain kill sends SIGTERM, which a program can catch to clean up first. Exit code: 143.",
+    "source": "man 1 kill",
+    "doodle": "bug"
+  },
+  {
+    "id": "os-signals-016",
+    "type": "quiz",
+    "topic": "signals",
+    "level": 1,
+    "hook": "Ctrl+Z doesn't end your program. So what does it do?",
+    "picture": " running --Ctrl+Z--> stopped\n    ^                  |\n    +------- fg -------+",
+    "options": [
+      "Pauses it, and fg lets it carry on",
+      "Ends it, just like Ctrl+C",
+      "Undoes your last command",
+      "Saves it to a file"
+    ],
+    "answer": "Pauses it, and fg lets it carry on",
+    "explanation": "Ctrl+Z sends SIGTSTP, a stop signal typed at the terminal. The program freezes where it is until you type fg, which continues it in the front.",
+    "source": "OSTEP ch. 5, Process API; man 7 signal; man 1 bash (JOB CONTROL)",
+    "doodle": "train"
+  },
+  {
+    "id": "os-signals-017",
+    "type": "truefalse",
+    "topic": "signals",
+    "level": 1,
+    "hook": "Every signal ends a program unless the program catches it.",
+    "picture": " signal   default action\n INT      end it\n STOP     pause it\n CONT     carry on\n WINCH    ignore it",
+    "answer": "False",
+    "explanation": "Each signal has a default action. Many end the process, but STOP pauses it, CONT wakes it, and WINCH (the window was resized) is simply ignored.",
+    "source": "man 7 signal (Signal dispositions)",
+    "doodle": "sparkle"
+  },
+  {
+    "id": "os-signals-018",
+    "type": "quiz",
+    "topic": "signals",
+    "level": 2,
+    "mood": "arcade",
+    "hook": "Boss round: three jobs ended. Who sent what?",
+    "picture": "  job    exit code\n   A        130\n   B        143\n   C        137",
+    "options": [
+      "A Ctrl+C, B kill, C kill -9",
+      "A kill, B kill -9, C Ctrl+C",
+      "A kill -9, B Ctrl+C, C kill",
+      "A Ctrl+C, B kill -9, C kill"
+    ],
+    "answer": "A Ctrl+C, B kill, C kill -9",
+    "explanation": "Take 128 away from each. 2 is INT (Ctrl+C), 15 is TERM (plain kill), 9 is KILL (kill -9).",
+    "source": "man 1 bash (EXIT STATUS); man 7 signal (Signal numbering for standard signals)",
+    "doodle": "game"
+  },
+  {
+    "id": "os-signals-019",
+    "type": "syntax",
+    "topic": "signals",
+    "level": 1,
+    "hook": "Now try it in your own terminal: stop a program.",
+    "code": "(sleep 30 &\nkill $!\nwait $!\necho $?)\nkill -l 143",
+    "output": "143\nTERM",
+    "body": "Type these lines, then try the real keys: run `sleep 100`, press **Ctrl+C**, and type `echo $?`. You'll see 130, and `kill -l 130` says INT. Then run `sleep 100` again, press **Ctrl+Z** to pause it, and type `fg` to bring it back.",
+    "quirk": "A Mac's Terminal starts zsh. Type bash first to get the same shell as here.",
+    "tags": [
+      "try-it"
+    ],
+    "doodle": "rocket"
+  }
+]

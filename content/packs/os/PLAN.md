@@ -279,7 +279,7 @@ Card counts are rough targets. Pack colours: peacock, sindoor, ink.
 - `kill` doesn't always kill: it sends a signal, SIGTERM by default
 - `kill -l 15` → `TERM`, `kill -l 9` → `KILL`, `kill -l 2` → `INT`
 - `(sleep 30 & kill $!; wait $!; echo $?)` → `143` = 128 + 15
-- Killed with 9: 137 = 128 + 9; Ctrl+C: 130
+- Killed with 9: 137 = 128 + 9; Ctrl+C: 130 (a quiz, not a run: a background job ignores SIGINT when job control is off, so `kill -INT $!` in a card is racy)
 - SIGKILL can't be caught; SIGTERM can (`trap 'echo bye' TERM`)
 - `trap` in a script: clean up before quitting
 - Ctrl+Z pauses (SIGTSTP), `fg` resumes (concept)

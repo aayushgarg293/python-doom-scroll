@@ -1,1 +1,473 @@
-[]
+[
+  {
+    "id": "os-processes-001",
+    "type": "fact",
+    "topic": "processes",
+    "level": 1,
+    "hook": "A program just sits there. A process is one running.",
+    "picture": "  on the disk        in memory\n +-----------+     +-----------+\n |  program  | --> |  process  |\n |  (recipe) | run | (cooking) |\n +-----------+     +-----------+\n    sits still       doing it",
+    "body": "A **program** is a file of instructions on the disk, like a recipe in a book. A **process** is that program running: the OS copies it into memory and sets it going, like cooking the recipe. The book on the shelf doesn't feed anyone. The cooking does.",
+    "source": "OSTEP ch. 4, The Abstraction: The Process",
+    "doodle": "chai",
+    "note": "recipe vs cooking"
+  },
+  {
+    "id": "os-processes-002",
+    "type": "quiz",
+    "topic": "processes",
+    "level": 1,
+    "hook": "Two terminals both start python3. How many processes is that?",
+    "picture": " terminal 1      terminal 2\n $ python3       $ python3\n >>>             >>>\n      \\           /\n   one python3 file on disk",
+    "options": [
+      "Two: one for each run",
+      "One, shared by both",
+      "None: python3 is just a file",
+      "Three: two runs plus the file"
+    ],
+    "answer": "Two: one for each run",
+    "explanation": "One program on the disk, two runs of it. Each run is its own process with its own memory, so closing one window leaves the other running.",
+    "source": "OSTEP ch. 4, The Abstraction: The Process",
+    "doodle": "snake"
+  },
+  {
+    "id": "os-processes-003",
+    "type": "syntax",
+    "topic": "processes",
+    "level": 1,
+    "hook": "Every process gets its own number. Watch it change.",
+    "files": {
+      "pid.py": "import os\nprint(os.getpid())\n"
+    },
+    "code": "python3 pid.py > one.txt\npython3 pid.py > two.txt\ndiff -q one.txt two.txt",
+    "output": "Files one.txt and two.txt differ",
+    "body": "When the OS starts a process, it hands it a number: its **process ID**, or **PID**. Here the same program ran twice and saved its PID each time. `diff -q` only says whether two files match, and they don't: each run got a new number. That's why these cards never print a PID.",
+    "source": "OSTEP ch. 5, Interlude: Process API",
+    "doodle": "star"
+  },
+  {
+    "id": "os-processes-004",
+    "type": "quiz",
+    "topic": "processes",
+    "level": 1,
+    "hook": "The OS pauses a process. What must it note down?",
+    "picture": "  a process, paused mid-step\n +--------------------------+\n | its memory        (kept) |\n | its open files    (kept) |\n | where it was up to:  ??? |\n +--------------------------+",
+    "options": [
+      "Its registers, which say where it was up to",
+      "Only its name",
+      "The colour of its window",
+      "Nothing: it starts again from the top"
+    ],
+    "answer": "Its registers, which say where it was up to",
+    "explanation": "Registers are the CPU's tiny scratch slots. One holds which instruction runs next. The OS saves them when it pauses a process and puts them back to carry on.",
+    "source": "OSTEP ch. 4, The Abstraction: The Process (4.1 and 4.5)",
+    "doodle": "idea"
+  },
+  {
+    "id": "os-processes-005",
+    "type": "fact",
+    "topic": "processes",
+    "level": 1,
+    "hook": "Every process is running, ready, or stuck waiting.",
+    "picture": " running <-----------> ready\n    |     OS decides      ^\n    | waits for disk      |\n    v                     |\n blocked --- disk done ---+",
+    "body": "In the simple picture, a process is in one of three **states**. **Running**: on the CPU right now. **Ready**: could run, but it's another process's turn. **Blocked**: waiting for something slow, like the disk, so it couldn't use the CPU anyway. When the wait is over, it's ready again.",
+    "source": "OSTEP ch. 4, The Abstraction: The Process (4.4 Process States)",
+    "doodle": "circle"
+  },
+  {
+    "id": "os-processes-006",
+    "type": "predict",
+    "topic": "processes",
+    "level": 1,
+    "hook": "A process reads its own state. What does it find?",
+    "code": "grep State /proc/self/status",
+    "options": [
+      "State:  R (running)",
+      "State:  S (sleeping)",
+      "State:  Z (zombie)",
+      "State:  T (stopped)"
+    ],
+    "answer": "State:  R (running)",
+    "explanation": "/proc/self/status is grep's own record, filled in by the kernel the moment grep reads it. grep is busy reading, so right then it's running: R.",
+    "quirk": "A Mac has no /proc folder, so this one needs Linux.",
+    "source": "man 5 proc_pid_status",
+    "doodle": "sparkle",
+    "note": "caught in the act"
+  },
+  {
+    "id": "os-processes-007",
+    "type": "quiz",
+    "topic": "processes",
+    "level": 1,
+    "hook": "A is stuck waiting for the disk. What does the CPU do?",
+    "picture": "  A: reading a file...  blocked\n  B: all set to go     ready\n\n           CPU: ???",
+    "options": [
+      "Runs B until A's data arrives",
+      "Sits idle until A is done",
+      "Ends A for being slow",
+      "Restarts the disk"
+    ],
+    "answer": "Runs B until A's data arrives",
+    "explanation": "A blocked process can't use the CPU anyway, so the OS hands it to a ready one. When the disk finishes, A becomes ready again and gets its turn.",
+    "source": "OSTEP ch. 4, The Abstraction: The Process (4.4 Process States)",
+    "doodle": "train"
+  },
+  {
+    "id": "os-processes-008",
+    "type": "truefalse",
+    "topic": "processes",
+    "level": 1,
+    "hook": "Your laptop only runs the apps you can see.",
+    "picture": "  on screen:   browser, music\n  ---------------------------\n  out of sight:   ...?",
+    "answer": "False",
+    "explanation": "A typical system may run tens or even hundreds of processes at once. Most work out of sight, and the OS gives each a turn on the CPU.",
+    "source": "OSTEP ch. 4, The Abstraction: The Process",
+    "doodle": "question"
+  },
+  {
+    "id": "os-processes-009",
+    "type": "syntax",
+    "topic": "processes",
+    "level": 1,
+    "hook": "Every command finishes by handing back a number.",
+    "code": "true\necho $?\nfalse\necho $?",
+    "output": "0\n1",
+    "body": "That number is the command's **exit code** (or exit status). **0 means success**; anything else means something went wrong. `$?` holds the exit code of the last command. `true` and `false` are tiny commands that do nothing except succeed or fail.",
+    "source": "man 1 bash (EXIT STATUS)",
+    "doodle": "tick",
+    "note": "0 = all good"
+  },
+  {
+    "id": "os-processes-010",
+    "type": "predict",
+    "topic": "processes",
+    "level": 1,
+    "hook": "ls can't find the file. Which exit code comes back?",
+    "code": "ls nowhere\necho $?",
+    "options": [
+      "ls: cannot access 'nowhere': No such file or directory\n2",
+      "ls: cannot access 'nowhere': No such file or directory\n0",
+      "ls: cannot access 'nowhere': No such file or directory",
+      "2"
+    ],
+    "answer": "ls: cannot access 'nowhere': No such file or directory\n2",
+    "explanation": "ls failed, so its code isn't 0. Which number is up to each program: ls says 2 for serious trouble, like a missing file. The error line shows first.",
+    "source": "man 1 ls (Exit status)",
+    "doodle": "bug"
+  },
+  {
+    "id": "os-processes-011",
+    "type": "predict",
+    "topic": "processes",
+    "level": 1,
+    "hook": "Your own program can pick its exit code too.",
+    "code": "python3 -c \"exit(7)\"\necho $?",
+    "options": [
+      "7",
+      "0",
+      "1",
+      "exit(7)"
+    ],
+    "answer": "7",
+    "explanation": "exit(7) ends Python with exit code 7, and the shell puts it in $?. Programs use different numbers to say what went wrong.",
+    "doodle": "snake"
+  },
+  {
+    "id": "os-processes-012",
+    "type": "predict",
+    "topic": "processes",
+    "level": 2,
+    "hook": "Check $? twice in a row. Same number both times?",
+    "code": "false\necho $?\necho $?",
+    "options": [
+      "1\n0",
+      "1\n1",
+      "0\n0",
+      "0\n1"
+    ],
+    "answer": "1\n0",
+    "explanation": "$? is the exit code of the most recent command. After false it's 1. But the first echo worked, so by the second echo, $? is echo's 0.",
+    "source": "man 1 bash (Special Parameters)",
+    "doodle": "question",
+    "note": "$? forgets fast"
+  },
+  {
+    "id": "os-processes-013",
+    "type": "predict",
+    "topic": "processes",
+    "level": 1,
+    "hook": "Type a command that doesn't exist. What number comes back?",
+    "code": "chai\necho $?",
+    "options": [
+      "bash: chai: command not found\n127",
+      "bash: chai: command not found\n1",
+      "bash: chai: command not found\n0",
+      "chai\n0"
+    ],
+    "answer": "bash: chai: command not found\n127",
+    "explanation": "No program called chai exists, so bash can't start one. It reports 127, its special exit code for \"command not found\".",
+    "source": "man 1 bash (EXIT STATUS)",
+    "doodle": "chai"
+  },
+  {
+    "id": "os-processes-014",
+    "type": "bug",
+    "topic": "processes",
+    "level": 1,
+    "hook": "Riya's file is right there. Why exit code 2?",
+    "files": {
+      "menu.txt": "chai\nsamosa\n"
+    },
+    "code": "ls Menu.txt\necho $?",
+    "fix": "ls menu.txt\necho $?",
+    "output": "ls: cannot access 'Menu.txt': No such file or directory\n2",
+    "explanation": "On Linux, capitals count: Menu.txt and menu.txt are different names. With the right name, ls lists the file and $? is 0.",
+    "quirk": "A Mac's disk usually ignores capitals, so there Menu.txt would find menu.txt.",
+    "doodle": "bug",
+    "note": "M is not m"
+  },
+  {
+    "id": "os-processes-015",
+    "type": "syntax",
+    "topic": "processes",
+    "level": 1,
+    "hook": "&& means: carry on only if that worked.",
+    "code": "mkdir shop && cd shop && pwd",
+    "output": "/home/riya/shop",
+    "body": "`&&` joins commands. Each one runs only if the one before it **succeeded** (exit code 0). Here mkdir made the folder, so cd ran, then pwd showed where you ended up. If mkdir had failed, the chain would stop right there.",
+    "source": "man 1 bash (Lists)",
+    "doodle": "arrow"
+  },
+  {
+    "id": "os-processes-016",
+    "type": "predict",
+    "topic": "processes",
+    "level": 1,
+    "hook": "The first command fails. Does the echo still run?",
+    "code": "cd nowhere && echo \"made it\"",
+    "options": [
+      "bash: cd: nowhere: No such file or directory",
+      "bash: cd: nowhere: No such file or directory\nmade it",
+      "made it"
+    ],
+    "answer": "bash: cd: nowhere: No such file or directory",
+    "explanation": "cd failed, so its exit code wasn't 0, and && skipped the echo. Only the error shows.",
+    "doodle": "squiggle"
+  },
+  {
+    "id": "os-processes-017",
+    "type": "predict",
+    "topic": "processes",
+    "level": 1,
+    "hook": "|| is the backup plan. Does it kick in here?",
+    "code": "cat menu.txt || echo \"no menu yet\"",
+    "options": [
+      "cat: menu.txt: No such file or directory\nno menu yet",
+      "cat: menu.txt: No such file or directory",
+      "no menu yet",
+      "menu.txt"
+    ],
+    "answer": "cat: menu.txt: No such file or directory\nno menu yet",
+    "explanation": "|| runs the next command only if the last one failed. There's no menu.txt, so cat failed (after printing its error), and the backup echo ran too.",
+    "source": "man 1 bash (Lists)",
+    "doodle": "heart"
+  },
+  {
+    "id": "os-processes-018",
+    "type": "bug",
+    "topic": "processes",
+    "level": 1,
+    "hook": "Riya wants a cheer when the menu exists. Silence.",
+    "code": "touch menu.txt\ntest -f menu.txt || echo yay",
+    "fix": "touch menu.txt\ntest -f menu.txt && echo yay",
+    "output": "",
+    "explanation": "test -f succeeds when the file exists. || only runs the echo on failure, so the cheer never came. && runs it on success.",
+    "source": "man 1 bash (Lists; test)",
+    "doodle": "bug"
+  },
+  {
+    "id": "os-processes-019",
+    "type": "fact",
+    "topic": "processes",
+    "level": 1,
+    "hook": "Most commands you type become children of your shell.",
+    "picture": "           bash\n       (the parent)\n      /     |     \\\n    ls     cat    python3\n       (its children)",
+    "body": "A process that starts another is its **parent**, and the new one is its **child**. When you type a command, the shell starts a child process to run it, waits for it to finish, then shows the prompt again. So processes form a family tree.",
+    "source": "OSTEP ch. 5, Interlude: Process API (5.4)",
+    "doodle": "heart"
+  },
+  {
+    "id": "os-processes-020",
+    "type": "syntax",
+    "topic": "processes",
+    "level": 1,
+    "hook": "ps lists the processes in your terminal.",
+    "code": "ps -o comm=\necho $?",
+    "output": "bash\nps\n0",
+    "body": "`ps` lists **p**rocess**es**. `-o comm=` asks for just their names, no numbers. Two show up: bash, your shell, and ps itself, its child. The `0` after is ps's exit code: it worked.",
+    "quirk": "On a Mac, ps may also list your other terminal windows, and the shell is usually zsh.",
+    "doodle": "speech"
+  },
+  {
+    "id": "os-processes-021",
+    "type": "fact",
+    "topic": "processes",
+    "level": 1,
+    "hook": "Starting ls takes two steps: copy, then swap.",
+    "picture": " bash\n  |  fork: copy me\n  v\n bash (the child copy)\n  |  exec: become ls\n  v\n ls  (same process, new program)",
+    "body": "Two **system calls** (requests to the kernel) do it. **fork** makes a near-exact copy of the shell: a child process. The child then calls **exec**, which swaps the program inside it for ls. Meanwhile the parent shell **waits** for the child to finish.",
+    "source": "OSTEP ch. 5, Interlude: Process API",
+    "doodle": "squiggle",
+    "note": "copy, then swap"
+  },
+  {
+    "id": "os-processes-022",
+    "type": "truefalse",
+    "topic": "processes",
+    "level": 2,
+    "hook": "A forked child runs its program again from the top.",
+    "picture": " step 1\n step 2\n fork()   <- the copy is made\n step 3\n step 4",
+    "answer": "False",
+    "explanation": "The child comes to life as if it had just called fork itself, so it carries on from that line. Steps 1 and 2 ran once, in the parent. Steps 3 and 4 run in both.",
+    "source": "OSTEP ch. 5, Interlude: Process API (5.1)",
+    "doodle": "star"
+  },
+  {
+    "id": "os-processes-023",
+    "type": "quiz",
+    "topic": "processes",
+    "level": 1,
+    "hook": "exec swaps the program. What happens to the process?",
+    "picture": " [ a process ]  running: bash\n       |\n       | exec ls\n       v\n [ a process ]  running: ls",
+    "options": [
+      "Same process, now running a new program",
+      "A brand-new process starts beside it",
+      "The parent process gets replaced",
+      "Both programs share it, taking turns"
+    ],
+    "answer": "Same process, now running a new program",
+    "explanation": "exec doesn't create a process. It loads the new program into the one that called it, replacing the old code. Even its PID stays the same.",
+    "source": "man 2 execve (NOTES); OSTEP ch. 5, Interlude: Process API (5.3)",
+    "doodle": "rocket"
+  },
+  {
+    "id": "os-processes-024",
+    "type": "predict",
+    "topic": "processes",
+    "level": 2,
+    "hook": "One Python program splits in two. Who speaks first?",
+    "files": {
+      "kid.py": "import os\nif os.fork() == 0:\n    print(\"child\")\nelse:\n    os.wait()\n    print(\"parent\")\n"
+    },
+    "code": "python3 kid.py",
+    "options": [
+      "child\nparent",
+      "parent\nchild",
+      "child",
+      "parent"
+    ],
+    "answer": "child\nparent",
+    "explanation": "os.fork() makes a copy. In the copy (the child), fork gives back 0, so it prints child. The parent waits with os.wait() until the child is done, then prints.",
+    "body": "Take out `os.wait()` and either could print first: the OS picks who runs next, and you can't count on its choice.",
+    "source": "OSTEP ch. 5, Interlude: Process API (5.1, 5.2)",
+    "doodle": "snake"
+  },
+  {
+    "id": "os-processes-025",
+    "type": "quiz",
+    "topic": "processes",
+    "level": 2,
+    "hook": "A child finished, but its parent never asked how. Now what?",
+    "picture": " parent:  busy, hasn't asked\n    |\n child:   done, exit code 0\n          waiting to be asked",
+    "options": [
+      "It's a zombie: done, but not cleared away",
+      "It starts again from the top",
+      "It's wiped out straight away",
+      "It becomes the parent"
+    ],
+    "answer": "It's a zombie: done, but not cleared away",
+    "explanation": "The kernel keeps a small record of a finished child, like its exit code, until the parent asks with wait. Till then it's a zombie. Once asked, it's cleared away.",
+    "body": "One zombie is harmless. But each takes a slot in the kernel's list of processes, and if that list fills up, no new process can start.",
+    "source": "man 2 wait (NOTES); OSTEP ch. 4, The Abstraction: The Process",
+    "doodle": "bug",
+    "note": "yes, really: zombie"
+  },
+  {
+    "id": "os-processes-026",
+    "type": "truefalse",
+    "topic": "processes",
+    "level": 2,
+    "hook": "If a parent quits first, its children are left parentless.",
+    "picture": "  parent   X  (ended)\n    |\n  child    still running\n    |\n  new parent?",
+    "answer": "False",
+    "explanation": "They get adopted, usually by init, the first process the kernel starts (or by a stand-in chosen for the job). It collects their exit codes when they finish.",
+    "source": "man 2 _exit; man 2 wait (NOTES); man 7 boot",
+    "doodle": "heart"
+  },
+  {
+    "id": "os-processes-027",
+    "type": "syntax",
+    "topic": "processes",
+    "level": 1,
+    "hook": "Add & and the shell stops waiting.",
+    "code": "(sleep 1 &)\nps -o comm=\necho \"no waiting\"",
+    "output": "bash\nsleep\nps\nno waiting",
+    "body": "Normally the shell waits for each command to finish. `&` starts it in the **background** instead: sleep (which just waits a second) keeps going while you carry on, so ps catches it. The brackets only stop bash from printing a job number and PID.",
+    "quirk": "On a Mac, ps may also list your other terminal windows, and the shell is usually zsh.",
+    "doodle": "rocket"
+  },
+  {
+    "id": "os-processes-028",
+    "type": "predict",
+    "topic": "processes",
+    "level": 2,
+    "hook": "Ask for exit code 256. What comes back?",
+    "code": "bash -c \"exit 256\"\necho $?",
+    "options": [
+      "0",
+      "256",
+      "255",
+      "1"
+    ],
+    "answer": "0",
+    "explanation": "Exit codes fit in one byte: 0 to 255. Bigger numbers wrap around like a car's odometer, so 256 comes back as 0, which looks like success!",
+    "source": "man 2 _exit; man 1 bash (EXIT STATUS)",
+    "doodle": "sparkle",
+    "note": "sneaky"
+  },
+  {
+    "id": "os-processes-029",
+    "type": "predict",
+    "topic": "processes",
+    "level": 2,
+    "mood": "arcade",
+    "hook": "Boss round: two chains. Which letters make it out?",
+    "code": "false && echo a || echo b\ntrue || echo c && echo d",
+    "options": [
+      "b\nd",
+      "a\nc",
+      "b\nc\nd",
+      "b"
+    ],
+    "answer": "b\nd",
+    "explanation": "Line 1: false fails, so && skips a and || runs b. Line 2: true succeeds, so || skips c. The chain still counts as success, so && runs d.",
+    "source": "man 1 bash (Lists)",
+    "doodle": "game"
+  },
+  {
+    "id": "os-processes-030",
+    "type": "syntax",
+    "topic": "processes",
+    "level": 1,
+    "hook": "Now try it in your own terminal: pick an exit code.",
+    "files": {
+      "check.py": "import sys\nprint(\"checking the chai...\")\nsys.exit(7)\n"
+    },
+    "code": "python3 check.py\necho $?\npython3 check.py && echo good\npython3 check.py || echo \"uh oh\"",
+    "output": "checking the chai...\n7\nchecking the chai...\nchecking the chai...\nuh oh",
+    "body": "Save `check.py`, then run these four lines. Now change the 7 to 0 and run them again: watch which echo fires. This is how scripts and tools decide whether a step worked.",
+    "tags": [
+      "try-it"
+    ],
+    "doodle": "rocket"
+  }
+]

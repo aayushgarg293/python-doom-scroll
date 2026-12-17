@@ -58,5 +58,65 @@
     "body": "A **signed 32-bit number** has 32 on/off bits, one of them for the plus or minus sign. One second past the top, the count flips negative and reads as 13 December 1901. Newer systems use 64 bits, which last 292 billion years. Old devices that never get updated are most at risk.",
     "proof": "from datetime import datetime, timezone\nt = datetime.fromtimestamp(2**31 - 1, timezone.utc)\nprint(f\"{t.day} {t:%B %Y}\")",
     "source": "Wikipedia Year 2038 problem"
+  },
+  {
+    "id": "os-world-006",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "hook": "Background programs are named after a demon from physics.",
+    "body": "A **daemon** is a program that runs in the background, with no one typing to it. Around 1963, a team at MIT's Project MAC borrowed the name from **Maxwell's demon**, an imaginary helper in physics that sorts molecules. Their daemons \"worked tirelessly to perform system chores\". Unix kept the word. The reading \"disk and execution monitor\" was made up later.",
+    "doodle": "sparkle",
+    "source": "Wikipedia Daemon (computing)"
+  },
+  {
+    "id": "os-world-007",
+    "type": "truefalse",
+    "topic": "world",
+    "level": 1,
+    "hook": "A program named sshd is probably a daemon.",
+    "picture": "sshd     answers SSH logins\nsyslogd  keeps the system log\n   ^\n   d for daemon",
+    "answer": "True",
+    "explanation": "By custom, a daemon's name ends in d. sshd waits for SSH connections (logins from other computers), and syslogd collects the system's log messages.",
+    "source": "Wikipedia Daemon (computing)"
+  },
+  {
+    "id": "os-world-008",
+    "type": "fact",
+    "topic": "world",
+    "level": 2,
+    "hook": "One program that copies itself can choke a whole computer.",
+    "body": "A **fork bomb** is a process that keeps making copies of itself, and every copy does the same: 1, 2, 4, 8... Soon the CPU is busy copying and the kernel's table of processes is full, so everything slows down or crashes. That's why, since 2011, Linux limits by default how many processes one user may run.",
+    "picture": "round 1:  *\nround 2:  * *\nround 3:  * * * *\nround 4:  * * * * * * * *\nround 5:  too many to draw",
+    "doodle": "rocket",
+    "source": "Wikipedia Fork bomb"
+  },
+  {
+    "id": "os-world-009",
+    "type": "quiz",
+    "topic": "world",
+    "level": 2,
+    "hook": "1996: how long did Linux take to switch programs?",
+    "options": [
+      "About 6 microseconds",
+      "About 6 milliseconds",
+      "About half a second",
+      "About 6 seconds"
+    ],
+    "answer": "About 6 microseconds",
+    "explanation": "A microsecond is a millionth of a second. On a 200 MHz chip, Linux 1.3.37 switched processes in about 6. Today's machines do it in under one.",
+    "body": "Switching programs is a **context switch**: the OS saves one process's place and loads another's. It happens many times a second, so it must be quick. The same 1996 test timed a system call at about 4 microseconds. Things got faster with faster chips, but not always as much: many OS jobs lean on memory, which sped up less.",
+    "source": "OSTEP ch. 6, Limited Direct Execution"
+  },
+  {
+    "id": "os-world-010",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "hook": "Root's famous warning is older than Spider-Man.",
+    "body": "**Root**, the superuser, may stop any user's process, even one it didn't start. Ordinary users can't. One textbook says being root is like being Spider-Man: with great power comes great responsibility. But a quote hunter traced the idea to 1793, in decrees of the French Revolution. Spider-Man's comic printed it in 1962.",
+    "note": "sorry, Stan",
+    "doodle": "star",
+    "source": "OSTEP ch. 5, Process API"
   }
 ]
