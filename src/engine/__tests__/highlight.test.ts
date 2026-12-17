@@ -22,4 +22,24 @@ describe('python highlighting', () => {
   it('leaves unknown languages plain', () => {
     expect(tokenizeLine('SELECT 1', undefined)).toEqual([{ text: 'SELECT 1', kind: 'plain' }]);
   });
+
+  it('colours JavaScript: keywords, console.log, quotes, template literals and comments', () => {
+    expect(tokenizeLine("const chai = 'a // b'; // note", 'javascript')).toEqual([
+      { text: 'const', kind: 'keyword' },
+      { text: ' chai = ', kind: 'plain' },
+      { text: "'a // b'", kind: 'string' },
+      { text: '; ', kind: 'plain' },
+      { text: '// note', kind: 'comment' },
+    ]);
+    expect(tokenizeLine('console.log(`${n} cups`, 2);', 'javascript').map((t) => [t.text, t.kind])).toEqual([
+      ['console', 'builtin'],
+      ['.', 'plain'],
+      ['log', 'builtin'],
+      ['(', 'plain'],
+      ['`${n} cups`', 'string'],
+      [', ', 'plain'],
+      ['2', 'number'],
+      [');', 'plain'],
+    ]);
+  });
 });

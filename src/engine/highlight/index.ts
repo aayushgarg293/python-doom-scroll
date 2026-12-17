@@ -1,3 +1,4 @@
+import { tokenizeJavascript } from './javascript';
 import { tokenizePython } from './python';
 import { tokenizeSql } from './sql';
 
@@ -14,6 +15,7 @@ type Tokenizer = (line: string) => Token[];
 const TOKENIZERS: Record<string, Tokenizer> = {
   python: tokenizePython,
   sql: tokenizeSql,
+  javascript: tokenizeJavascript,
 };
 
 export function tokenizeLine(line: string, language: string | undefined): Token[] {

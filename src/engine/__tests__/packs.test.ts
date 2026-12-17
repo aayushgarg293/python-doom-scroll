@@ -133,7 +133,7 @@ describe('the engine', () => {
       const code = readFileSync(f, 'utf8')
         .replace(/\/\*[\s\S]*?\*\//g, '')
         .replace(/\/\/.*$/gm, '');
-      return /python|\bsql\b/i.test(code);
+      return /python|javascript|\bsql\b/i.test(code);
     });
     expect(offenders).toEqual([]);
   });
