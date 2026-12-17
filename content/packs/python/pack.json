@@ -273,6 +273,26 @@
         "cobalt",
         "gulabi"
       ]
+    },
+    {
+      "id": "handling",
+      "title": "Errors, handled properly",
+      "order": 28,
+      "colors": [
+        "peacock",
+        "haldi",
+        "sindoor"
+      ]
+    },
+    {
+      "id": "style",
+      "title": "Style & naming",
+      "order": 29,
+      "colors": [
+        "neel",
+        "gulabi",
+        "mint"
+      ]
     }
   ],
   "sprinkleTopics": [
@@ -382,6 +402,8 @@
     "cards/25-projects2-5-contacts.json",
     "cards/26-tracebacks.json",
     "cards/27-debugging.json",
+    "cards/28-handling.json",
+    "cards/29-style.json",
     "cards/history.json",
     "cards/world.json",
     "cards/stories.json"

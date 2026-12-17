@@ -152,6 +152,11 @@ class OtherCards(unittest.TestCase):
         errors = syntax("console.log(1);", "1", stdin="5")
         self.assertTrue(has(errors, "'stdin' isn't for JavaScript cards"))
 
+    def test_pick_cards_are_refused(self):
+        report = Report()
+        vc.check_runner_fields({"type": "pick"}, "t", "javascript", report)
+        self.assertTrue(has(report.errors, "pick cards are checked with ruff"))
+
 
 class Blocks(unittest.TestCase):
     def test_a_closing_brace_belongs_to_its_block(self):

@@ -43,3 +43,12 @@ describe('python highlighting', () => {
     ]);
   });
 });
+
+describe('tabs', () => {
+  it('draws a tab as a visible arrow, 4 columns wide', () => {
+    const text = tokenizeLine('\treturn total', 'python')
+      .map((t) => t.text)
+      .join('');
+    expect(text).toBe('→   return total');
+  });
+});

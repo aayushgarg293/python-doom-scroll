@@ -40,9 +40,9 @@ jobs:
           node-version: '26'
           cache: npm
 
-      # DuckDB is the second database SQL cards are cross-checked in.
+      # ruff checks Python style cards; DuckDB is the second database SQL cards are cross-checked in.
       - name: Install the card checker's tools
-        run: pip install -r scripts/requirements.txt
+        run: pip install -r requirements-dev.txt -r scripts/requirements.txt
 
       - name: Verify every card (real Python and Node; SQL in SQLite, cross-checked in DuckDB)
         run: python scripts/verify_cards.py

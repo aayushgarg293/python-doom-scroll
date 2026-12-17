@@ -6,7 +6,7 @@ By now the reader can write real programs: classes, recursion, searching, their 
 
 These are the habits that separate "it works on my laptop" from code other people can use. The writers work from this file, so make changes here first.
 
-**Status:** wave 9 done: topics 26 (26 cards) and 27 (28 cards), the `traceback` field and 10 facts bring the pack to 912 cards. The stage 3 cover waits for its Codex image. Next: wave 10.
+**Status:** waves 9 and 10 done: topics 26–29, the `traceback` field, `pick` cards checked with ruff, and 20 facts bring the pack to 977 cards. The stage 3 cover waits for its Codex image. Next: wave 11.
 
 ## What stays the same
 
@@ -34,6 +34,7 @@ Two short snippets, A and B, sit side by side or one above the other. You tap th
 - **Same behaviour:** the checker runs both snippets, and they must print the same thing. So the choice is never about which one works; it's about which one reads better.
 - **Style claims:** when the card names a style rule ("names use snake_case", "spaces around `=`"), the linter ([ruff](https://docs.astral.sh/ruff/), pinned) must flag the worse snippet with that rule's code and the better snippet must be clean.
 - **Judgement calls:** a card can be about something no linter checks, like a clearer function name. It then says so with a `"judgement": true` field, and it needs a short reason in `explanation`.
+- **Built in wave 10:** `code` is snippet A, `alt` snippet B, `answer` `"A"` or `"B"`, `output` what both print. The checker runs ruff 0.17.8 with `--preview` (some pycodestyle rules, like E225, only exist there). The better snippet must pass the E, W, F, N and A rule sets, leaving out the blank-line rules (E3) and E226, which only count when a card names them. ruff has no rule for a one-line `def` (pycodestyle's E704 isn't in ruff), so a card about that is a judgement call.
 
 ### Refactor cards (wave 11)
 
