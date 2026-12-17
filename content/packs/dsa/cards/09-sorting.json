@@ -1,1 +1,523 @@
-[]
+[
+  {
+    "id": "dsa-sorting-001",
+    "type": "syntax",
+    "topic": "sorting",
+    "level": 1,
+    "hook": "Sort a list once, and hard questions turn easy.",
+    "code": "marks = [72, 95, 60, 81, 95]\nmarks.sort()\nprint(marks)\nprint(marks[-3:])",
+    "output": "[60, 72, 81, 95, 95]\n[81, 95, 95]",
+    "body": "**Sorting** puts items in order, smallest first. After that, lots of questions get easy: the top 3 marks are the last 3, and repeats sit side by side. Binary search, the next topic, needs a sorted list too. So many interview answers begin: \"First, sort it.\" This topic shows how sorting works, and what it costs."
+  },
+  {
+    "id": "dsa-sorting-002",
+    "type": "quiz",
+    "topic": "sorting",
+    "level": 1,
+    "hook": "The marks are sorted. How do you spot a repeat?",
+    "options": [
+      "Compare each mark with the one next to it",
+      "Compare every mark with every other mark",
+      "Call marks.count() on each mark",
+      "Sort the list again and look closer"
+    ],
+    "answer": "Compare each mark with the one next to it",
+    "explanation": "Sorting puts equal marks side by side, so one walk comparing neighbours finds a repeat: O(n). Comparing every pair, or calling count for each mark, is O(n²)."
+  },
+  {
+    "id": "dsa-sorting-003",
+    "type": "quiz",
+    "topic": "sorting",
+    "level": 1,
+    "hook": "Bubble sort walks the whole list and swaps nothing. Now what?",
+    "options": [
+      "Stop: the list is already sorted",
+      "Walk once more, just to be sure",
+      "Start again from the other end",
+      "Swap the first two and carry on"
+    ],
+    "answer": "Stop: the list is already sorted",
+    "explanation": "No swaps means every neighbour pair is already in order, so the whole list is. Stopping there saves all the walks still to come.",
+    "body": "A quick review from the Python pack: **bubble sort** walks the list, comparing neighbours, and swaps any pair in the wrong order. One walk is a **pass**. After each pass the biggest item left has bubbled to the end, so n items need at most n − 1 passes."
+  },
+  {
+    "id": "dsa-sorting-004",
+    "type": "truefalse",
+    "topic": "sorting",
+    "level": 2,
+    "hook": "With the early stop, a sorted list takes bubble sort one pass.",
+    "answer": "True",
+    "explanation": "The first pass checks each neighbour pair once, n − 1 checks, swaps nothing and stops: O(n). Without the stop, it would keep walking: O(n²).",
+    "proof": "def bubble(a):\n    checks = 0\n    for p in range(len(a) - 1):\n        swapped = False\n        for i in range(len(a) - 1 - p):\n            checks += 1\n            if a[i] > a[i + 1]:\n                a[i], a[i + 1] = a[i + 1], a[i]\n                swapped = True\n        if not swapped:\n            break\n    return checks\none = bubble(list(range(100))) == 99\ntwo = bubble(list(range(200))) == 199\nprint(one and two)"
+  },
+  {
+    "id": "dsa-sorting-005",
+    "type": "syntax",
+    "topic": "sorting",
+    "level": 1,
+    "hook": "Find the smallest, swap it to the front. Repeat.",
+    "code": "a = [29, 10, 14, 37, 13]\nfor i in range(len(a) - 1):\n    m = a.index(min(a[i:]), i)\n    a[i], a[m] = a[m], a[i]\nprint(a)",
+    "output": "[10, 13, 14, 29, 37]",
+    "body": "**Selection sort**: on pass i, find the smallest item in the unsorted part, `a[i:]`, and swap it into seat i. `a.index(x, i)` says where it sits, searching from seat i. After each pass, one more seat holds its final item. It sorts **in place**: inside the same list, with no second list."
+  },
+  {
+    "id": "dsa-sorting-006",
+    "type": "trace",
+    "topic": "sorting",
+    "level": 2,
+    "hook": "Swap the smallest of the rest into place. Fill the gap.",
+    "code": "a = [4, 3, 1, 2]\nfor i in range(len(a) - 1):\n    m = a.index(min(a[i:]), i)\n    a[i], a[m] = a[m], a[i]",
+    "watch": [
+      "i",
+      "m",
+      "a"
+    ],
+    "rows": [
+      [
+        "–",
+        "–",
+        "[4, 3, 1, 2]"
+      ],
+      [
+        "0",
+        "2",
+        "[1, 3, 4, 2]"
+      ],
+      [
+        "1",
+        "3",
+        "[1, 2, 4, 3]"
+      ],
+      [
+        "2",
+        "3",
+        "[1, 2, 3, 4]"
+      ]
+    ],
+    "blank": [
+      2,
+      2
+    ],
+    "options": [
+      "[1, 2, 4, 3]",
+      "[1, 2, 3, 4]",
+      "[1, 3, 2, 4]",
+      "[1, 4, 3, 2]"
+    ],
+    "answer": "[1, 2, 4, 3]",
+    "explanation": "On pass 1 the smallest of 3, 4, 2 is the 2 in seat 3, so seats 1 and 3 swap. The 3 lands where the 2 was, behind the 4: not sorted yet."
+  },
+  {
+    "id": "dsa-sorting-007",
+    "type": "syntax",
+    "topic": "sorting",
+    "level": 2,
+    "note": "about n²/2 checks",
+    "hook": "Double the list, and selection sort does four times the work.",
+    "code": "def comps(n):\n    count = 0\n    for i in range(n - 1):\n        for j in range(i + 1, n):\n            count += 1\n    return count\nprint(comps(100), comps(200))",
+    "output": "4950 19900",
+    "body": "To find the smallest of the rest, pass i checks every item after seat i. A **comparison** is one \"is this smaller?\" check. That's (n − 1) + (n − 2) + … + 1, about n²/2. Twice the items, 4× the checks: **O(n²)**, sorted input or not. Bubble and insertion sort are O(n²) too."
+  },
+  {
+    "id": "dsa-sorting-008",
+    "type": "syntax",
+    "topic": "sorting",
+    "level": 1,
+    "hook": "Sort like a hand of cards: slide each new one in.",
+    "code": "hand = []\nfor card in [7, 3, 5, 2]:\n    i = len(hand)\n    while i and hand[i-1] > card:\n        i -= 1\n    hand.insert(i, card)\nprint(hand)",
+    "output": "[2, 3, 5, 7]",
+    "body": "**Insertion sort** picks up one card at a time. `i` starts at the end of the hand and steps left while the card before it is bigger; the new card goes in at `i`. So the hand is sorted after every card. Interviews often ask for it in place, shifting items along one list: the same steps."
+  },
+  {
+    "id": "dsa-sorting-009",
+    "type": "trace",
+    "topic": "sorting",
+    "level": 2,
+    "hook": "Each new card slides left past bigger ones. Where does 6 land?",
+    "code": "hand = []\nfor card in [5, 7, 3, 6]:\n    i = len(hand)\n    while i and hand[i-1] > card:\n        i -= 1\n    hand.insert(i, card)",
+    "watch": [
+      "card",
+      "i",
+      "hand"
+    ],
+    "rows": [
+      [
+        "–",
+        "–",
+        "[]"
+      ],
+      [
+        "5",
+        "0",
+        "[5]"
+      ],
+      [
+        "7",
+        "1",
+        "[5, 7]"
+      ],
+      [
+        "3",
+        "0",
+        "[3, 5, 7]"
+      ],
+      [
+        "6",
+        "2",
+        "[3, 5, 6, 7]"
+      ]
+    ],
+    "blank": [
+      4,
+      1
+    ],
+    "options": [
+      "2",
+      "3",
+      "1",
+      "0"
+    ],
+    "answer": "2",
+    "explanation": "i starts at 3, after the 7. 7 is bigger than 6, so i steps back to 2; 5 isn't, so it stops. 6 slides past one card and goes in at 2."
+  },
+  {
+    "id": "dsa-sorting-010",
+    "type": "quiz",
+    "topic": "sorting",
+    "level": 2,
+    "hook": "A sorted list with one mark out of place. Which sort?",
+    "options": [
+      "Insertion sort: only that one mark slides",
+      "Selection sort: it makes the fewest swaps",
+      "Bubble sort, without the early stop",
+      "Any of them: they all do the same work"
+    ],
+    "answer": "Insertion sort: only that one mark slides",
+    "explanation": "Insertion sort costs one look per item plus one per slide, so nearly sorted input is about O(n). Selection sort still scans all the rest on every pass: O(n²) on any input."
+  },
+  {
+    "id": "dsa-sorting-011",
+    "type": "order",
+    "topic": "sorting",
+    "level": 2,
+    "hook": "Halve the list, then halve the halves, down to single items.",
+    "code": "def split(a):\n    print(a)\n    if len(a) > 1:\n        split(a[:len(a) // 2])\n        split(a[len(a) // 2:])\nsplit([45, 12, 78, 30])",
+    "output": "[45, 12, 78, 30]\n[45, 12]\n[45]\n[12]\n[78, 30]\n[78]\n[30]",
+    "explanation": "Print the piece first, then split its left half all the way down, then its right half. Swap the two calls and the right side prints first.",
+    "body": "**Merge sort** has two steps. Split: cut the list in half, then cut each half, until every piece holds one item. A piece of one is already sorted. Merge: join the pieces back up, in order (next card). Halving n items down to single ones takes about log n rounds."
+  },
+  {
+    "id": "dsa-sorting-012",
+    "type": "order",
+    "topic": "sorting",
+    "level": 2,
+    "hook": "Two sorted lines become one. Always take the smaller front.",
+    "code": "from collections import deque\nL, R = deque([2, 9]), deque([4])\nwhile L and R:\n    q = R if R[0] < L[0] else L\n    print(q.popleft())\nprint(list(L + R))",
+    "output": "2\n4\n[9]",
+    "explanation": "Pick the side with the smaller front, then pop from it, until one side is empty. Only then do the leftovers, here 9, go at the end.",
+    "body": "The **merge** step: L and R are sorted halves. Compare their fronts and take the smaller; it's the smallest item left anywhere. A deque takes from the front in O(1). When one side runs out, the other side's leftovers are already in order. Each item is taken once: O(n)."
+  },
+  {
+    "id": "dsa-sorting-013",
+    "type": "bug",
+    "topic": "sorting",
+    "level": 2,
+    "note": "one side runs out first",
+    "hook": "Merge two sorted lists. Where did the 8 go?",
+    "code": "from collections import deque\nL, R = deque([3, 8]), deque([6])\nout = []\nwhile L and R:\n    q = R if R[0] < L[0] else L\n    out.append(q.popleft())\nprint(out)",
+    "fix": "from collections import deque\nL, R = deque([3, 8]), deque([6])\nout = []\nwhile L and R:\n    q = R if R[0] < L[0] else L\n    out.append(q.popleft())\nprint(out + list(L) + list(R))",
+    "output": "[3, 6]",
+    "explanation": "The loop stops the moment R is empty, with 8 still waiting in L. Leftovers are already sorted, so add whatever is left in both to the end."
+  },
+  {
+    "id": "dsa-sorting-014",
+    "type": "syntax",
+    "topic": "sorting",
+    "level": 2,
+    "hook": "Every merge touches each item once. Add up all the merges.",
+    "code": "def work(n):\n    if n < 2: return 0\n    left = work(n // 2)\n    right = work(n - n // 2)\n    return left + right + n\nprint(work(1000), work(2000))",
+    "output": "9976 21952",
+    "body": "Merging pieces that hold n items in all takes each item once: n steps. `work` adds that up over every merge, splitting just as merge sort does. About log n levels of halving, each handling all n items: **O(n log n)**. Double n and the work grows a bit more than 2×, far less than the 4× of O(n²)."
+  },
+  {
+    "id": "dsa-sorting-015",
+    "type": "truefalse",
+    "topic": "sorting",
+    "level": 2,
+    "hook": "Merge sort has no bad day: any order costs O(n log n).",
+    "answer": "True",
+    "explanation": "It always halves the list, whatever the numbers, so there are always about log n levels of n steps. The proof counts comparisons on sorted, reversed and mixed lists: all under n log n.",
+    "proof": "from collections import deque\nfrom math import log2\ncount = 0\ndef merge_sort(a):\n    global count\n    if len(a) < 2:\n        return a\n    mid = len(a) // 2\n    L = deque(merge_sort(a[:mid]))\n    R = deque(merge_sort(a[mid:]))\n    out = []\n    while L and R:\n        count += 1\n        q = R if R[0] < L[0] else L\n        out.append(q.popleft())\n    return out + list(L) + list(R)\nn, worst = 1024, 0\nups = list(range(n))\nmixed = [(i * 37) % n for i in range(n)]\nfor a in (ups, ups[::-1], mixed):\n    count = 0\n    assert merge_sort(a) == ups\n    worst = max(worst, count)\nprint(worst <= n * log2(n))"
+  },
+  {
+    "id": "dsa-sorting-016",
+    "type": "syntax",
+    "topic": "sorting",
+    "level": 2,
+    "hook": "Pick one item. Smaller ones go left, bigger ones go right.",
+    "code": "runs = [40, 10, 70, 30, 90]\npivot = runs[0]\nL = [r for r in runs if r < pivot]\nR = [r for r in runs if r > pivot]\nprint(L, pivot, R)",
+    "output": "[10, 30] 40 [70, 90]",
+    "body": "**Quick sort** starts by picking one item, the **pivot**: here, the first. Splitting the rest into smaller and bigger is a **partition**. The pivot is now in its final spot: exactly 2 runs are smaller, so 40 belongs third. L and R aren't sorted yet. Next card: sort each side the same way."
+  },
+  {
+    "id": "dsa-sorting-017",
+    "type": "syntax",
+    "topic": "sorting",
+    "level": 2,
+    "hook": "Now partition each side again, and again. That's quick sort.",
+    "code": "def quick(a):\n    if len(a) < 2: return a\n    L = [v for v in a if v < a[0]]\n    R = [v for v in a if v > a[0]]\n    M = [a[0]] * a.count(a[0])\n    return quick(L) + M + quick(R)\nprint(quick([40, 10, 70, 40, 30]))",
+    "output": "[10, 30, 40, 40, 70]",
+    "body": "`a[0]` is the pivot. Recursion sorts L and R; a list of 0 or 1 items is the base case. `M` holds the pivot as many times as it appears, so repeats survive. Each level of partitions looks at every item once. A pivot near the middle halves the list, so about log n levels: O(n log n)."
+  },
+  {
+    "id": "dsa-sorting-018",
+    "type": "bug",
+    "topic": "sorting",
+    "level": 2,
+    "hook": "Three 5s go in. After sorting, only one comes out.",
+    "code": "def quick(a):\n    if len(a) < 2: return a\n    L = [v for v in a if v < a[0]]\n    R = [v for v in a if v > a[0]]\n    M = [a[0]]\n    return quick(L) + M + quick(R)\nprint(quick([5, 2, 5, 8, 5]))",
+    "fix": "def quick(a):\n    if len(a) < 2: return a\n    L = [v for v in a if v < a[0]]\n    R = [v for v in a if v > a[0]]\n    M = [a[0]] * a.count(a[0])\n    return quick(L) + M + quick(R)\nprint(quick([5, 2, 5, 8, 5]))",
+    "output": "[2, 5, 8]",
+    "explanation": "L takes items below the pivot and R items above it, so the other 5s fit in neither. M must keep every copy of the pivot, not just one."
+  },
+  {
+    "id": "dsa-sorting-019",
+    "type": "predict",
+    "topic": "sorting",
+    "level": 2,
+    "mood": "arcade",
+    "hook": "Same seven numbers, sorted or mixed. Which makes quick sort sweat?",
+    "files": {
+      "sorts.py": "def work(a):\n    n = len(a)\n    if n < 2: return 0\n    L = [v for v in a if v < a[0]]\n    R = [v for v in a if v > a[0]]\n    return n + work(L) + work(R)\n"
+    },
+    "code": "from sorts import work\nprint(work([1, 2, 3, 4, 5, 6, 7]))\nprint(work([4, 2, 6, 1, 3, 5, 7]))",
+    "options": [
+      "27\n13",
+      "13\n27",
+      "13\n13",
+      "27\n27"
+    ],
+    "answer": "27\n13",
+    "explanation": "Sorted, the first item is always the smallest: L is empty and R gets everything else, so 7 + 6 + … + 2. Mixed, the 4 splits it evenly, 7 + 3 + 3.",
+    "body": "`work` has quick sort's shape, but instead of sorting it adds up how many items each partition looks at."
+  },
+  {
+    "id": "dsa-sorting-020",
+    "type": "syntax",
+    "topic": "sorting",
+    "level": 3,
+    "hook": "Quick sort's bad day: sorted input. Double it and watch.",
+    "files": {
+      "sorts.py": "def work(a):\n    n = len(a)\n    if n < 2: return 0\n    L = [v for v in a if v < a[0]]\n    R = [v for v in a if v > a[0]]\n    return n + work(L) + work(R)\n"
+    },
+    "code": "from sorts import work\nfor n in [100, 200]:\n    print(n, work(list(range(n))))",
+    "output": "100 5049\n200 20099",
+    "body": "With the first item as pivot, a sorted list splits into nothing and everything else. So there are about n levels, not log n: n + (n − 1) + … + 2, about n²/2. Double n and the work grows about 4×: **O(n²)**, quick sort's worst case. A reversed list is just as bad."
+  },
+  {
+    "id": "dsa-sorting-021",
+    "type": "quiz",
+    "topic": "sorting",
+    "level": 2,
+    "hook": "How do real quick sorts dodge the sorted-input trap?",
+    "options": [
+      "Pick the pivot at random",
+      "Always pick the first item",
+      "Sort the list before quick sort",
+      "Always pick the biggest item"
+    ],
+    "answer": "Pick the pivot at random",
+    "explanation": "A random pivot is hardly ever the smallest or biggest, so the splits come out fairly even: O(n log n) on average, whatever the input. Some versions take the middle item instead."
+  },
+  {
+    "id": "dsa-sorting-022",
+    "type": "predict",
+    "topic": "sorting",
+    "level": 2,
+    "hook": "Hand sorted() a dict of marks. What comes out?",
+    "code": "marks = {\"Riya\": 82, \"Dev\": 91,\n         \"Om\": 75}\nprint(sorted(marks))",
+    "options": [
+      "['Dev', 'Om', 'Riya']",
+      "[75, 82, 91]",
+      "['Om', 'Riya', 'Dev']",
+      "[('Dev', 91), ('Om', 75), ('Riya', 82)]"
+    ],
+    "answer": "['Dev', 'Om', 'Riya']",
+    "explanation": "Looping over a dict gives its keys, so sorted sorts the names A to Z. To order the names by marks, give it a key: key=marks.get."
+  },
+  {
+    "id": "dsa-sorting-023",
+    "type": "syntax",
+    "topic": "sorting",
+    "level": 2,
+    "hook": "Two students tie on marks. Who comes first after sorting?",
+    "code": "marks = {\"Riya\": 82, \"Om\": 75,\n         \"Meera\": 82, \"Dev\": 75}\nranked = sorted(marks,\n                key=marks.get)\nprint(ranked)",
+    "output": "['Om', 'Dev', 'Riya', 'Meera']",
+    "body": "`key=marks.get` sorts the names by their marks. Om and Dev tie on 75, and Om came first, so Om stays first. A sort that keeps ties in their original order is **stable**. Python's `sorted` and `.sort()` always are, and so is merge sort. Selection sort isn't: a long swap can jump an item past its twin."
+  },
+  {
+    "id": "dsa-sorting-024",
+    "type": "predict",
+    "topic": "sorting",
+    "level": 3,
+    "note": "ties keep their order",
+    "hook": "Same marks, highest first. Do the ties flip too?",
+    "code": "marks = {\"Riya\": 82, \"Om\": 75,\n         \"Meera\": 82, \"Dev\": 75}\ntop = sorted(marks, key=marks.get,\n             reverse=True)\nprint(top)",
+    "options": [
+      "['Riya', 'Meera', 'Om', 'Dev']",
+      "['Meera', 'Riya', 'Dev', 'Om']",
+      "['Riya', 'Meera', 'Dev', 'Om']",
+      "['Meera', 'Riya', 'Om', 'Dev']"
+    ],
+    "answer": "['Riya', 'Meera', 'Om', 'Dev']",
+    "explanation": "reverse=True flips the marks, not the ties: Riya still comes before Meera, as in the dict. Flipping the sorted list with [::-1] would flip the ties too."
+  },
+  {
+    "id": "dsa-sorting-025",
+    "type": "order",
+    "topic": "sorting",
+    "level": 2,
+    "hook": "Marks first, and names A to Z within a tie. Sort twice.",
+    "code": "marks = {\"Riya\": 82, \"Om\": 75,\n         \"Meera\": 82, \"Dev\": 75}\nnames = sorted(marks)\nnames.sort(key=marks.get)\nprint(names)",
+    "output": "['Dev', 'Om', 'Meera', 'Riya']",
+    "explanation": "Sort by the tie-breaker first, names A to Z, then by marks. Because the sort is stable, names that tie on marks stay A to Z."
+  },
+  {
+    "id": "dsa-sorting-026",
+    "type": "predict",
+    "topic": "sorting",
+    "level": 2,
+    "hook": "Most runs first, ties A to Z, all in one sort.",
+    "code": "runs = {\"Rohit\": 45, \"Gill\": 70,\n        \"Virat\": 70, \"Pant\": 45}\ndef rank(name):\n    return (-runs[name], name)\nprint(sorted(runs, key=rank))",
+    "options": [
+      "['Gill', 'Virat', 'Pant', 'Rohit']",
+      "['Gill', 'Virat', 'Rohit', 'Pant']",
+      "['Virat', 'Gill', 'Rohit', 'Pant']",
+      "['Pant', 'Rohit', 'Gill', 'Virat']"
+    ],
+    "answer": "['Gill', 'Virat', 'Pant', 'Rohit']",
+    "explanation": "Tuples compare item by item. -70 is less than -45, so the 70s come first; on a tie the name decides, A to Z. The minus sign turns most-first into smallest-first."
+  },
+  {
+    "id": "dsa-sorting-027",
+    "type": "predict",
+    "topic": "sorting",
+    "level": 2,
+    "note": "1 comes before 9",
+    "hook": "Page numbers stored as text. Sort them. What order?",
+    "code": "pages = [\"10\", \"9\", \"100\"]\nprint(sorted(pages))\nprint(sorted(pages, key=int))",
+    "options": [
+      "['10', '100', '9']\n['9', '10', '100']",
+      "['9', '10', '100']\n['9', '10', '100']",
+      "['10', '100', '9']\n['10', '100', '9']",
+      "['100', '10', '9']\n['9', '10', '100']"
+    ],
+    "answer": "['10', '100', '9']\n['9', '10', '100']",
+    "explanation": "Text compares character by character, like words in a dictionary: \"1\" comes before \"9\", so \"100\" lands before \"9\". key=int compares them as numbers, but keeps the text."
+  },
+  {
+    "id": "dsa-sorting-028",
+    "type": "bug",
+    "topic": "sorting",
+    "level": 2,
+    "hook": "Sort names, ignoring capitals. It crashes before sorting a thing.",
+    "code": "names = [\"meera\", \"Arjun\",\n         \"dev\", \"Kabir\"]\norder = sorted(names,\n               key=str.lower())\nprint(order)",
+    "fix": "names = [\"meera\", \"Arjun\",\n         \"dev\", \"Kabir\"]\norder = sorted(names,\n               key=str.lower)\nprint(order)",
+    "error": "TypeError",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 4, in <module>\n    key=str.lower())\nTypeError: unbound method str.lower() needs an argument",
+    "explanation": "str.lower() calls lower straight away, with no text to lower. key wants the function itself, str.lower, so sorted can call it on each name.",
+    "body": "Without a key, capitals sort first: Arjun and Kabir before dev. Comparing lowered copies fixes that, and the names come out just as they went in."
+  },
+  {
+    "id": "dsa-sorting-029",
+    "type": "predict",
+    "topic": "sorting",
+    "level": 2,
+    "hook": "Sort by distance from zero. Do the minus signs survive?",
+    "code": "temps = [-7, 3, -1, 5, -4]\nprint(sorted(temps, key=abs))",
+    "options": [
+      "[-1, 3, -4, 5, -7]",
+      "[1, 3, 4, 5, 7]",
+      "[-7, -4, -1, 3, 5]",
+      "[-1, -4, -7, 3, 5]"
+    ],
+    "answer": "[-1, 3, -4, 5, -7]",
+    "explanation": "abs(-7) is 7, so key=abs orders by size, ignoring the sign. The key only decides the order; the items come out exactly as they went in."
+  },
+  {
+    "id": "dsa-sorting-030",
+    "type": "truefalse",
+    "topic": "sorting",
+    "level": 3,
+    "hook": "Python's sort finishes an already sorted list in one quick walk.",
+    "answer": "True",
+    "explanation": "Python's sort, Timsort, first looks for runs: stretches already in order. A sorted list is one long run, so n − 1 comparisons, O(n). The proof counts 999 for 1,000 items.",
+    "proof": "class Num:\n    count = 0\n    def __init__(self, v):\n        self.v = v\n    def __lt__(self, other):\n        Num.count += 1\n        return self.v < other.v\nnums = [Num(v) for v in range(1000)]\nsorted(nums)\nprint(Num.count == 999)"
+  },
+  {
+    "id": "dsa-sorting-031",
+    "type": "predict",
+    "topic": "sorting",
+    "level": 2,
+    "note": "then check only neighbours",
+    "hook": "Three meetings, one room. Which two clash?",
+    "code": "slots = [(9, 11), (14, 15),\n         (10, 12)]\nslots.sort()\nfor a, b in zip(slots, slots[1:]):\n    if b[0] < a[1]:\n        print(a, b)",
+    "options": [
+      "(9, 11) (10, 12)",
+      "(10, 12) (14, 15)",
+      "(9, 11) (14, 15)",
+      "Nothing: no clash"
+    ],
+    "answer": "(9, 11) (10, 12)",
+    "explanation": "Sorted by start time, a meeting can only clash with the one just before it: it starts before that one ends. Sort in O(n log n), then one walk over neighbours."
+  },
+  {
+    "id": "dsa-sorting-032",
+    "type": "quiz",
+    "topic": "sorting",
+    "level": 2,
+    "hook": "An interviewer says: sort a million marks. Your first answer?",
+    "options": [
+      "Python's sorted(): O(n log n), well tested",
+      "Bubble sort: it's the easiest to explain",
+      "Selection sort: it makes the fewest swaps",
+      "Insertion sort: it's quick on sorted input"
+    ],
+    "answer": "Python's sorted(): O(n log n), well tested",
+    "explanation": "The built-in sort is O(n log n), stable, and fast on nearly sorted data. Say that first, then write merge or quick sort yourself if they ask to see one."
+  },
+  {
+    "id": "dsa-sorting-033",
+    "type": "predict",
+    "topic": "sorting",
+    "level": 3,
+    "mood": "arcade",
+    "hook": "Boss level: six cards, sorted then reversed. Count every slide.",
+    "files": {
+      "sorts.py": "def place(hand, card):\n    i = len(hand)\n    while i and hand[i-1] > card:\n        i -= 1\n    hand.insert(i, card)\n    return len(hand) - 1 - i\n"
+    },
+    "code": "from sorts import place\nup = [1, 2, 3, 4, 5, 6]\nfor cards in (up, up[::-1]):\n    hand, moved = [], 0\n    for card in cards:\n        moved += place(hand, card)\n    print(moved)",
+    "options": [
+      "0\n15",
+      "5\n15",
+      "0\n36",
+      "6\n21"
+    ],
+    "answer": "0\n15",
+    "explanation": "Sorted, each new card is the biggest yet: no slides, one look each, O(n). Reversed, each card slides past every card before it: 1 + 2 + 3 + 4 + 5 = 15, O(n²).",
+    "body": "`place` is insertion sort's inner step: slide one card into a sorted hand, and return how many cards it slid past."
+  },
+  {
+    "id": "dsa-sorting-034",
+    "type": "syntax",
+    "topic": "sorting",
+    "level": 2,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: merge sort, from split to merge, in 12 lines.",
+    "code": "from collections import deque\ndef merge_sort(a):\n    if len(a) < 2: return deque(a)\n    L = merge_sort(a[:len(a)//2])\n    R = merge_sort(a[len(a)//2:])\n    out = deque()\n    while L and R:\n        q = L\n        if R[0] < L[0]: q = R\n        out.append(q.popleft())\n    return out + L + R\nprint(merge_sort([6, 2, 9, 1, 5]))",
+    "output": "deque([1, 2, 5, 6, 9])",
+    "body": "Now write it in a real file. A piece under 2 items comes back as a deque, already sorted. Each half is sorted by the same function, then merged. `q` starts as L and switches to R only when R's front is smaller, so ties come from L: stable. Then add a counter and compare n with 2n."
+  }
+]
