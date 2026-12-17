@@ -117,6 +117,7 @@ OPTIONAL_FIELDS = {
     "setup", "tables", "quirk",  # SQL packs only
 }
 SQL_ONLY_FIELDS = {"setup", "tables", "quirk"}
+PYTHON_ONLY_FIELDS = {"traceback", "alt", "rule", "judgement"}
 QUIRK_MAX_WORDS = 25
 OUTPUT_FORMATS = {"text", "table"}
 ALLOWED_TAGS = {"try-it"}
@@ -959,6 +960,11 @@ def check_pack(pack_dir: Path, seen_ids: dict[str, str], report: Report, show: b
             if not is_sql:
                 for field in sorted(SQL_ONLY_FIELDS & card.keys()):
                     report.error(where, f"'{field}' is only for SQL packs")
+            else:
+                for field in sorted(PYTHON_ONLY_FIELDS & card.keys()):
+                    report.error(where, f"'{field}' is only for Python packs")
+                if card.get("type") == "pick":
+                    report.error(where, "pick cards are checked with ruff, so they're only for Python packs")
             check_runner_fields(card, where, runner_name, report)
             if is_sql and card.get("type") in CARD_TYPES:
                 if dataset is not None:

@@ -255,5 +255,45 @@
     "note": "a post is a row",
     "hook": "Behind every WordPress post sits a row in a table.",
     "body": "WordPress, the free tool behind millions of websites, keeps its content in a MySQL or MariaDB database. Each post and each page is a row in a table called `wp_posts`. Every reader's comment is a row in `wp_comments`. So writing a new post adds a row."
+  },
+  {
+    "id": "sql-world-029",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "tick",
+    "note": "BEGIN, many rows, COMMIT",
+    "hook": "SQLite saves rows fast but transactions slowly. Bundle them.",
+    "body": "SQLite's own FAQ says it can easily do 50,000 INSERTs a second, but only a few dozen **transactions**. Each transaction waits until the disk confirms the data is truly saved. On its own, every INSERT is a transaction. Wrap a thousand of them in one BEGIN and COMMIT, and the slow wait happens once."
+  },
+  {
+    "id": "sql-world-030",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "bug",
+    "note": "test your backups",
+    "hook": "GitLab once wiped its main database, then streamed the rescue.",
+    "body": "In January 2017, a GitLab engineer working late meant to wipe a copy of its PostgreSQL database, but deleted the main one. Several backup methods turned out to be broken. A six-hour-old copy saved the day, but issues and comments from those hours were lost. GitLab streamed the repair live and wrote it all up."
+  },
+  {
+    "id": "sql-world-031",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "idea",
+    "note": "V for vertical",
+    "hook": "Spreadsheet fans already know a JOIN. It's called VLOOKUP.",
+    "body": "In Excel or Google Sheets, `VLOOKUP` takes a value, finds it in the first column of another table and brings back one column from that row. That's a tiny JOIN. The differences: VLOOKUP stops at the first match and fetches one column at a time. A JOIN brings every matching row, with as many columns as you like."
+  },
+  {
+    "id": "sql-world-032",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "book",
+    "note": "a table about tables",
+    "hook": "Every SQLite database keeps a table listing its own tables.",
+    "body": "It's called `sqlite_schema` (older versions say `sqlite_master`), and you can SELECT from it like any table. Each row describes one table, index or view, with the exact CREATE statement that made it. PostgreSQL and MySQL keep the same kind of list too, under the name `information_schema`."
   }
 ]

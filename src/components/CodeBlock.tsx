@@ -195,7 +195,7 @@ interface TracebackProps {
   compact?: boolean;
 }
 
-/** The lines Python prints when the code crashes, as a little terminal: the last line (the error) stands out. */
+/** The lines the language prints when the code crashes, as a little terminal: the last line (the error) stands out. */
 export function TracebackBlock({ traceback, skin, compact }: TracebackProps) {
   const { words } = usePackLook();
   const look =
@@ -203,7 +203,7 @@ export function TracebackBlock({ traceback, skin, compact }: TracebackProps) {
       ? { bg: '#07070C', edge: '#FF3EA5', text: '#C9FFE0', dim: 'rgba(201,255,224,0.55)', error: '#FF3EA5', label: '> ERROR LOG' }
       : skin.name === 'zine'
         ? { bg: '#FFF9EA', edge: '#C8372D', text: '#1F1A16', dim: 'rgba(31,26,22,0.55)', error: '#C8372D', label: 'The error' }
-        : { bg: ink, edge: '#FF6B57', text: cream, dim: 'rgba(246,235,214,0.55)', error: '#FF9C85', label: words.says };
+        : { bg: ink, edge: '#FF6B57', text: cream, dim: 'rgba(246,235,214,0.55)', error: '#FF9C85', label: words.says.toUpperCase() };
   const lines = traceback.replace(/\n+$/, '').split('\n');
   return (
     <View

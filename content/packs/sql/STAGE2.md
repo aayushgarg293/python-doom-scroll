@@ -9,7 +9,7 @@ step**, and building databases that stay **correct** (good design,
 transactions) and **fast** (indexes). It ends with mini projects. The
 writers work from this file, so change it here first.
 
-**Status:** approved (open questions answered with the defaults below). Wave 5 (topics 13–14) is being written.
+**Status:** approved (open questions answered with the defaults below). Wave 5 is written: topics 13–14 (44 cards) and 8 facts, 407 cards in all. Wave 6 (topics 15–16) is next.
 
 ## What stays the same
 
@@ -152,7 +152,7 @@ steps and a JOIN.
 | 7 | A window function can't go in WHERE (refused) | `WHERE ROW_NUMBER() ... = 1` |
 | 8 | **Top one per group**: ROW_NUMBER in a WITH, then `WHERE rn = 1` (level 3) | |
 | 9 | `COUNT(*) OVER (PARTITION BY city)`: how many share my city | |
-| 10 | Window functions came in SQL:2003; MySQL got them in 8.0 (fact tie-in) | |
+| 10 | Window functions came in SQL:2003; MySQL got them in 8.0 (already told as fact sql-history-032: link to it, don't repeat it) | |
 
 Try it: rank a small scoreboard. Boss: RANK vs DENSE_RANK vs ROW_NUMBER on
 the Maths scores, side by side.
@@ -247,6 +247,11 @@ MySQL 8.0 (2018); the B-tree (Bayer and McCreight, 1970), the shape behind
 most indexes; recursive queries in SQL:1999; famous outages from a missing
 WHERE or a dropped table, where the company wrote it up; spreadsheets'
 VLOOKUP as a one-column JOIN; how real apps send parameters.
+
+Told in wave 5 (don't repeat): window functions' arrival (history-032), the
+B-tree (030), set maths behind UNION (031), the ER diagram (033), SQLite's
+bundled transactions (world-029), GitLab's 2017 deleted database (030),
+VLOOKUP (031), `sqlite_schema` (032).
 
 ## Not in stage 2
 

@@ -14,7 +14,7 @@ export interface PackWords {
   errorShort: string;
   /** The sentence under a wrong answer when the code fails. */
   errorSentence: (error: string) => string;
-  /** Label over the crash message a card shows as a little terminal: "PYTHON SAYS". */
+  /** Over a crash message, as the language prints it: "Python says". */
   says: string;
 }
 
@@ -30,6 +30,6 @@ export function packWords(manifest: PackManifest): PackWords {
     nothing: table ? 'returns no table' : 'prints nothing',
     errorShort: table ? 'refused' : 'crashes',
     errorSentence: (error) => line.replace('{name}', manifest.name).replace('{error}', error),
-    says: `${manifest.name.toUpperCase()} SAYS`,
+    says: `${manifest.name} says`,
   };
 }

@@ -260,5 +260,44 @@
     "doodle": "star",
     "hook": "In 1988, IBM's database and its Berkeley rival shared one prize.",
     "body": "In the 1970s, two teams built Codd's tables for real, side by side: IBM's System R, and Ingres at the University of California, Berkeley, led by Michael Stonebraker and Eugene Wong. In 1988 the ACM, a big computing society, gave its Software System Award to both. Together they'd shown a table database could be practical and fast."
+  },
+  {
+    "id": "sql-history-030",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "idea",
+    "note": "B for... nobody knows!",
+    "hook": "The shape behind most indexes was invented at Boeing.",
+    "body": "Around 1970, Rudolf Bayer and Edward McCreight, at Boeing's research labs, invented the **B-tree**: a way to keep a long sorted list on disk so any item is found in a few hops. Most database indexes still use it. What does the B stand for? Boeing? Bayer? Balanced? McCreight joked that the more you wonder, the better you understand B-trees."
+  },
+  {
+    "id": "sql-history-031",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "circle",
+    "note": "a set has no repeats",
+    "hook": "UNION, INTERSECT and EXCEPT come from school set maths.",
+    "body": "Long before databases, mathematicians combined **sets**, collections with no repeats: union (in either), intersection (in both), difference (in the first only). In the early 1970s, Edgar Codd built them into his maths for tables, and SQL took them over. That's why plain UNION drops repeats. Oracle long spelled EXCEPT as MINUS."
+  },
+  {
+    "id": "sql-history-032",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "book",
+    "hook": "Window functions took years to reach MySQL and SQLite.",
+    "body": "The 2003 edition of the SQL rulebook includes **window functions**: ranks and running totals that keep every row. Databases took their time. PostgreSQL added them in 2009, in version 8.4. MySQL and SQLite both waited until 2018: MySQL in version 8.0, SQLite in version 3.25."
+  },
+  {
+    "id": "sql-history-033",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "arrow",
+    "note": "boxes are tables",
+    "hook": "Boxes, diamonds and lines: how a database gets drawn.",
+    "body": "In 1976, Peter Chen, a computer scientist born in Taiwan, published the **entity-relationship model**. Entities are the things you store, drawn as boxes: students, dishes. Relationships are how they link, drawn as diamonds: a student *orders* a dish. Designers still sketch these ER diagrams before writing a single CREATE TABLE."
   }
 ]
