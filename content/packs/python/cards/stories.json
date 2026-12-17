@@ -534,5 +534,23 @@
     "doodle": "bug",
     "hook": "Old, forgotten code lost a company millions in 45 minutes.",
     "body": "In 2012, trading firm Knight Capital updated its servers but missed one of eight. On that one, a new setting woke up old code nobody used any more. In 45 minutes it made millions of unwanted trades, losing over $400 million."
+  },
+  {
+    "id": "py-stories-060",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "Naming things is famously one of programming's hardest problems.",
+    "body": "A well-known joke, usually credited to Netscape programmer Phil Karlton: there are only two hard things in computer science, cache invalidation and naming things. A good name saves every future reader a puzzle, so it's worth a minute's thought."
+  },
+  {
+    "id": "py-stories-061",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "heart",
+    "hook": "People who indent with spaces reported higher pay than tab users.",
+    "body": "In 2017, a data scientist at Stack Overflow, David Robinson, looked at their developer survey and found that space users reported higher salaries than tab users. Nobody thinks the spaces caused it, but it made the old tabs-or-spaces argument even louder."
   }
 ]
