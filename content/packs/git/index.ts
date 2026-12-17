@@ -11,12 +11,13 @@ import touch from './cards/05-touch.json';
 import cat from './cards/06-cat.json';
 import echo from './cards/07-echo.json';
 import cp from './cards/08-cp.json';
+import mv from './cards/09-mv.json';
 import history from './cards/history.json';
 import world from './cards/world.json';
 
 const gitPack: Pack = {
   manifest: manifest as PackManifest,
-  cards: [...pwd, ...ls, ...cd, ...mkdir, ...touch, ...cat, ...echo, ...cp, ...history, ...world] as Card[],
+  cards: [...pwd, ...ls, ...cd, ...mkdir, ...touch, ...cat, ...echo, ...cp, ...mv, ...history, ...world] as Card[],
 };
 
 export default gitPack;
