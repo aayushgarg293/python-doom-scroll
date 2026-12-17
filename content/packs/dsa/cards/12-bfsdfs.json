@@ -1,1 +1,494 @@
-[]
+[
+  {
+    "id": "dsa-bfsdfs-001",
+    "type": "syntax",
+    "topic": "bfsdfs",
+    "level": 1,
+    "doodle": "train",
+    "hook": "Maps, friend lists and metro lines all share one secret shape.",
+    "code": "roads = {\n    \"Delhi\": [\"Agra\", \"Jaipur\"],\n    \"Agra\": [\"Delhi\", \"Jaipur\"],\n    \"Jaipur\": [\"Delhi\", \"Agra\"],\n}\nprint(roads[\"Agra\"])\nprint(len(roads[\"Delhi\"]))",
+    "output": "['Delhi', 'Jaipur']\n2",
+    "body": "A **graph** is dots joined by lines. The dots are **nodes** (cities), the lines are **edges** (roads). Two nodes joined by an edge are **neighbours**. Python keeps a graph as a dict: each node maps to a list of its neighbours. These roads go both ways, so each is listed twice. A tree is a graph with no loops."
+  },
+  {
+    "id": "dsa-bfsdfs-002",
+    "type": "syntax",
+    "topic": "bfsdfs",
+    "level": 1,
+    "note": "whole level, then deeper",
+    "hook": "Meet everyone one step away before anyone two steps away.",
+    "files": {
+      "tree.py": "kids = {\"A\": [\"B\", \"C\"],\n        \"B\": [\"D\", \"E\"],\n        \"C\": [\"F\"],\n        \"D\": [], \"E\": [], \"F\": []}\n"
+    },
+    "code": "from tree import kids\nlevel = [\"A\"]\nwhile level:\n    print(level)\n    level = [k for n in level\n             for k in kids[n]]",
+    "output": "['A']\n['B', 'C']\n['D', 'E', 'F']",
+    "body": "**Breadth-first search** (BFS) explores a graph level by level. A **level** is every node the same number of steps from the start: A is level 0, B and C are level 1. Each round, the two-line list collects the kids of every node on this level, and that's the next level. A whole level first, then one step deeper."
+  },
+  {
+    "id": "dsa-bfsdfs-003",
+    "type": "trace",
+    "topic": "bfsdfs",
+    "level": 2,
+    "note": "front out, kids in back",
+    "hook": "One leaves the front, its kids join the back. What's waiting?",
+    "files": {
+      "tree.py": "kids = {1: [2, 3], 2: [4, 5],\n        3: [], 4: [], 5: []}\n"
+    },
+    "code": "from collections import deque\nfrom tree import kids\nqueue = deque([1])\nwhile queue:\n    node = queue.popleft()\n    queue.extend(kids[node])",
+    "watch": [
+      "node",
+      "queue"
+    ],
+    "rows": [
+      [
+        "–",
+        "deque([1])"
+      ],
+      [
+        "1",
+        "deque([2, 3])"
+      ],
+      [
+        "2",
+        "deque([3, 4, 5])"
+      ],
+      [
+        "3",
+        "deque([4, 5])"
+      ],
+      [
+        "4",
+        "deque([5])"
+      ],
+      [
+        "5",
+        "deque([])"
+      ]
+    ],
+    "blank": [
+      2,
+      1
+    ],
+    "options": [
+      "deque([3, 4, 5])",
+      "deque([4, 5, 3])",
+      "deque([4, 5])",
+      "deque([3])"
+    ],
+    "answer": "deque([3, 4, 5])",
+    "explanation": "Node 2 left the front, and its kids 4 and 5 joined the back, behind 3, who was already waiting.",
+    "body": "This is BFS with a deque, the queue from the queues topic. `popleft` takes the node at the front; `extend` adds its kids at the back. Nodes wait their turn, so a whole level leaves before the next one starts. Each node joins and leaves once: O(n) for n nodes."
+  },
+  {
+    "id": "dsa-bfsdfs-004",
+    "type": "predict",
+    "topic": "bfsdfs",
+    "level": 2,
+    "hook": "One branch goes deep, one stops short. What does BFS print?",
+    "files": {
+      "tree.py": "kids = {\"A\": [\"B\", \"C\"],\n        \"B\": [\"D\"],\n        \"C\": [],\n        \"D\": [\"E\"],\n        \"E\": []}\n"
+    },
+    "code": "from collections import deque\nfrom tree import kids\nqueue = deque([\"A\"])\nwhile queue:\n    node = queue.popleft()\n    print(node, end=\" \")\n    queue.extend(kids[node])",
+    "options": [
+      "A B C D E ",
+      "A B D E C ",
+      "A C B D E ",
+      "E D B C A "
+    ],
+    "answer": "A B C D E ",
+    "explanation": "BFS finishes each level before the next: A, then B and C, then D, then E. How deep a branch goes doesn't matter, only how far a node is from A."
+  },
+  {
+    "id": "dsa-bfsdfs-005",
+    "type": "order",
+    "topic": "bfsdfs",
+    "level": 2,
+    "note": "1 on top; 2, 3 below",
+    "hook": "Node n's kids are 2n and 2n + 1. Rebuild BFS.",
+    "code": "from collections import deque\nqueue = deque([1])\nwhile len(queue) < 4:\n    n = queue.popleft()\n    queue += [2 * n, 2 * n + 1]\nprint(list(queue))",
+    "output": "[4, 5, 6, 7]",
+    "explanation": "Pop the front first, then add its kids at the back. When the queue holds four, it's exactly one whole level: 4, 5, 6, 7."
+  },
+  {
+    "id": "dsa-bfsdfs-006",
+    "type": "syntax",
+    "topic": "bfsdfs",
+    "level": 1,
+    "hook": "Open a folder, then its first folder, all the way down.",
+    "files": {
+      "folders.py": "subs = {\"home\": [\"docs\", \"pics\"],\n        \"docs\": [\"cv\", \"notes\"],\n        \"pics\": [\"goa\"],\n        \"cv\": [], \"notes\": [],\n        \"goa\": []}\n"
+    },
+    "code": "from folders import subs\ndef dfs(name):\n    print(name)\n    for sub in subs[name]:\n        dfs(sub)\ndfs(\"home\")",
+    "output": "home\ndocs\ncv\nnotes\npics\ngoa",
+    "body": "**Depth-first search** (DFS) follows one branch as deep as it goes, then backs up and tries the next. Recursion does the backing up: each call waits on the call stack until its folder is done. On a tree, this is the preorder walk from the trees topic. Each node is visited once: O(n)."
+  },
+  {
+    "id": "dsa-bfsdfs-007",
+    "type": "predict",
+    "topic": "bfsdfs",
+    "level": 2,
+    "hook": "Same lopsided tree, now depth-first. What order this time?",
+    "files": {
+      "tree.py": "kids = {\"A\": [\"B\", \"C\"],\n        \"B\": [\"D\"],\n        \"C\": [],\n        \"D\": [\"E\"],\n        \"E\": []}\n"
+    },
+    "code": "from tree import kids\ndef dfs(node):\n    print(node, end=\" \")\n    for kid in kids[node]:\n        dfs(kid)\ndfs(\"A\")",
+    "options": [
+      "A B D E C ",
+      "A B C D E ",
+      "A B D C E ",
+      "A C B D E "
+    ],
+    "answer": "A B D E C ",
+    "explanation": "DFS follows B all the way down to D and then E before it comes back for C. BFS printed A B C D E."
+  },
+  {
+    "id": "dsa-bfsdfs-008",
+    "type": "syntax",
+    "topic": "bfsdfs",
+    "level": 2,
+    "note": "reversed: first kid on top",
+    "hook": "Swap the queue for a stack, and BFS turns into DFS.",
+    "files": {
+      "tree.py": "kids = {\"A\": [\"B\", \"C\"],\n        \"B\": [\"D\"],\n        \"C\": [],\n        \"D\": [\"E\"],\n        \"E\": []}\n"
+    },
+    "code": "from tree import kids\nstack = [\"A\"]\nwhile stack:\n    node = stack.pop()\n    print(node, end=\" \")\n    stack += kids[node][::-1]",
+    "output": "A B D E C ",
+    "body": "Recursion isn't the only way to go deep. Keep a **stack** (a list, using `append` and `pop` at its end) instead of a queue. The newest node goes next, so the walk dives down. Push the kids **reversed** (`[::-1]`), so the first kid lands on top and goes first. Same order as the recursive DFS: A B D E C."
+  },
+  {
+    "id": "dsa-bfsdfs-009",
+    "type": "trace",
+    "topic": "bfsdfs",
+    "level": 2,
+    "hook": "The stack's top is its end. What's waiting after node 2?",
+    "files": {
+      "tree.py": "kids = {1: [2, 3], 2: [4, 5],\n        3: [], 4: [], 5: []}\n"
+    },
+    "code": "from tree import kids\nstack = [1]\nwhile stack:\n    node = stack.pop()\n    stack += kids[node][::-1]",
+    "watch": [
+      "node",
+      "stack"
+    ],
+    "rows": [
+      [
+        "–",
+        "[1]"
+      ],
+      [
+        "1",
+        "[3, 2]"
+      ],
+      [
+        "2",
+        "[3, 5, 4]"
+      ],
+      [
+        "4",
+        "[3, 5]"
+      ],
+      [
+        "5",
+        "[3]"
+      ],
+      [
+        "3",
+        "[]"
+      ]
+    ],
+    "blank": [
+      2,
+      1
+    ],
+    "options": [
+      "[3, 5, 4]",
+      "[3, 4, 5]",
+      "[4, 5, 3]",
+      "[5, 4]"
+    ],
+    "answer": "[3, 5, 4]",
+    "explanation": "2 came off the top, and its kids went on reversed, 5 then 4, so 4 is on top and goes next. 3 still waits at the bottom."
+  },
+  {
+    "id": "dsa-bfsdfs-010",
+    "type": "bug",
+    "topic": "bfsdfs",
+    "level": 2,
+    "hook": "This BFS should go level by level. It jumps around instead.",
+    "files": {
+      "tree.py": "kids = {\"A\": [\"B\", \"C\"],\n        \"B\": [\"D\", \"E\"],\n        \"C\": [\"F\"],\n        \"D\": [], \"E\": [], \"F\": []}\n"
+    },
+    "code": "from collections import deque\nfrom tree import kids\nqueue = deque([\"A\"])\nwhile queue:\n    node = queue.pop()\n    print(node, end=\" \")\n    queue.extend(kids[node])",
+    "fix": "from collections import deque\nfrom tree import kids\nqueue = deque([\"A\"])\nwhile queue:\n    node = queue.popleft()\n    print(node, end=\" \")\n    queue.extend(kids[node])",
+    "output": "A C F B E D ",
+    "explanation": "pop() takes the newest node from the back, so the deque acts as a stack and the walk dives deep. popleft() takes the oldest: A B C D E F."
+  },
+  {
+    "id": "dsa-bfsdfs-011",
+    "type": "order",
+    "topic": "bfsdfs",
+    "level": 2,
+    "hook": "Kids 2n and 2n + 1 again, now depth-first. Rebuild it.",
+    "code": "def dfs(n):\n    if n > 7: return\n    print(n)\n    dfs(2 * n)\n    dfs(2 * n + 1)\ndfs(1)",
+    "output": "1\n2\n4\n5\n3\n6\n7",
+    "explanation": "Stop past 7 first, print the node, then go left (2n) all the way down before right (2n + 1). Print after the calls, and the order changes."
+  },
+  {
+    "id": "dsa-bfsdfs-012",
+    "type": "quiz",
+    "topic": "bfsdfs",
+    "level": 2,
+    "hook": "Fewest metro stops from home to the airport. Which search?",
+    "options": [
+      "BFS: it reaches 1-stop places before 2-stop ones",
+      "DFS: diving deep gets there faster",
+      "Either: both find the fewest stops first",
+      "Neither: sort the stations first"
+    ],
+    "answer": "BFS: it reaches 1-stop places before 2-stop ones",
+    "explanation": "BFS spreads one stop at a time, so the first time it reaches the airport is by the fewest stops. To ask only \"is there any route?\", either works, and DFS is often shorter to write."
+  },
+  {
+    "id": "dsa-bfsdfs-013",
+    "type": "syntax",
+    "topic": "bfsdfs",
+    "level": 2,
+    "hook": "A grid is a graph too. Who are a cell's neighbours?",
+    "code": "r, c = 0, 2\nfor dr, dc in [(-1, 0), (1, 0),\n               (0, -1), (0, 1)]:\n    i, j = r + dr, c + dc\n    if 0 <= i < 3 and 0 <= j < 3:\n        print(i, j)",
+    "output": "1 2\n0 1",
+    "body": "A **grid** is rows and columns of cells, like `grid[r][c]` from the arrays topic. As a graph, a cell's neighbours are the cells up, down, left and right: the four `(dr, dc)` moves. A move off the edge lands nowhere, so check the row and column stay within 0 to 2. Corner (0, 2) keeps just two."
+  },
+  {
+    "id": "dsa-bfsdfs-014",
+    "type": "predict",
+    "topic": "bfsdfs",
+    "level": 2,
+    "note": "-1 wraps round!",
+    "hook": "No edge check this time. Does the corner cell crash?",
+    "code": "grid = [\"..#\", \"#..\", \"...\"]\nr, c = 0, 0\nfor dr, dc in [(-1, 0), (1, 0),\n               (0, -1), (0, 1)]:\n    i, j = r + dr, c + dc\n    if grid[i][j] == \".\":\n        print(i, j)",
+    "options": [
+      "0 1",
+      "-1 0\n0 1",
+      "Error",
+      "1 0\n0 1"
+    ],
+    "answer": "-1 0\n0 1",
+    "explanation": "grid[-1] quietly means the last row, so the corner gets a fake neighbour above the top edge. No crash, just a wrong answer: check 0 <= i < rows first."
+  },
+  {
+    "id": "dsa-bfsdfs-015",
+    "type": "predict",
+    "topic": "bfsdfs",
+    "level": 2,
+    "hook": "No visited set, three cities in a row. Five steps of BFS?",
+    "files": {
+      "roads.py": "roads = {\n    \"Agra\": [\"Delhi\"],\n    \"Delhi\": [\"Agra\", \"Jaipur\"],\n    \"Jaipur\": [\"Delhi\"],\n}\n"
+    },
+    "code": "from collections import deque\nfrom roads import roads\nqueue = deque([\"Delhi\"])\nfor step in range(5):\n    city = queue.popleft()\n    print(city)\n    queue.extend(roads[city])",
+    "options": [
+      "Delhi\nAgra\nJaipur\nDelhi\nDelhi",
+      "Delhi\nAgra\nJaipur",
+      "Delhi\nAgra\nJaipur\nDelhi\nAgra",
+      "Delhi\nAgra\nDelhi\nJaipur\nDelhi"
+    ],
+    "answer": "Delhi\nAgra\nJaipur\nDelhi\nDelhi",
+    "explanation": "Agra and Jaipur each queue Delhi again, so Delhi comes back twice, and it will queue them again. Nothing remembers where BFS has been; only range(5) stops this loop."
+  },
+  {
+    "id": "dsa-bfsdfs-016",
+    "type": "quiz",
+    "topic": "bfsdfs",
+    "level": 2,
+    "hook": "BFS on a grid, but nothing remembers visited cells. Then what?",
+    "options": [
+      "It never ends: cells keep queuing each other",
+      "It visits every cell exactly once",
+      "It crashes with an IndexError",
+      "It stops at the first wall"
+    ],
+    "answer": "It never ends: cells keep queuing each other",
+    "explanation": "Two open cells side by side are each other's neighbours, so each queues the other, again and again. A visited set lets each cell join the queue only once."
+  },
+  {
+    "id": "dsa-bfsdfs-017",
+    "type": "syntax",
+    "topic": "bfsdfs",
+    "level": 2,
+    "doodle": "train",
+    "note": "ring k = k stops away",
+    "hook": "This metro map loops back. Remember every station you've reached.",
+    "files": {
+      "metro.py": "lines = {\"A\": [\"B\", \"C\"],\n         \"B\": [\"A\", \"D\"],\n         \"C\": [\"A\", \"D\"],\n         \"D\": [\"B\", \"C\", \"E\"],\n         \"E\": [\"D\"]}\n"
+    },
+    "code": "from metro import lines\nring, seen = [\"A\"], {\"A\"}\nwhile ring:\n    print(ring)\n    ring = sorted({n for s in ring\n        for n in lines[s]} - seen)\n    seen.update(ring)",
+    "output": "['A']\n['B', 'C']\n['D']\n['E']",
+    "body": "The lines loop (A, B, D, C, back to A), so keep a **visited** set, `seen`: every station reached so far. The next **ring** is every neighbour of this ring, minus `seen` (sorted, for a steady order). Ring k holds the stations exactly k stops from A. Each station (V) and link (E) is handled once: O(V + E)."
+  },
+  {
+    "id": "dsa-bfsdfs-018",
+    "type": "truefalse",
+    "topic": "bfsdfs",
+    "level": 2,
+    "hook": "Mark nodes seen as they leave the queue, and some join twice.",
+    "answer": "True",
+    "explanation": "If B and C are both checked before D leaves the queue, both add D. Mark a node seen the moment it joins, and the second check says no.",
+    "body": "In a deque BFS, the line that queues a neighbour and the line that adds it to `seen` sit side by side, inside the same `if nb not in seen:`.",
+    "proof": "from collections import deque\ng = {\"A\": [\"B\", \"C\"], \"B\": [\"D\"], \"C\": [\"D\"], \"D\": []}\nseen, queue, joined = set(), deque([\"A\"]), []\nwhile queue:\n    node = queue.popleft()\n    seen.add(node)\n    for nb in g[node]:\n        if nb not in seen:\n            queue.append(nb)\n            joined.append(nb)\nprint(joined.count(\"D\") == 2)"
+  },
+  {
+    "id": "dsa-bfsdfs-019",
+    "type": "bug",
+    "topic": "bfsdfs",
+    "level": 2,
+    "hook": "It ticks off every station, then crashes anyway. Why?",
+    "files": {
+      "metro.py": "lines = {\"A\": [\"B\", \"C\"],\n         \"B\": [\"A\", \"D\"],\n         \"C\": [\"A\", \"D\"],\n         \"D\": [\"B\", \"C\", \"E\"],\n         \"E\": [\"D\"]}\n"
+    },
+    "code": "from metro import lines\nseen = set()\ndef dfs(stop):\n    seen.add(stop)\n    for nb in lines[stop]:\n        dfs(nb)\ndfs(\"A\")",
+    "fix": "from metro import lines\nseen = set()\ndef dfs(stop):\n    seen.add(stop)\n    for nb in lines[stop]:\n        if nb not in seen: dfs(nb)\ndfs(\"A\")",
+    "error": "RecursionError",
+    "explanation": "It marks stations but never reads the marks: A calls B, B calls A again, forever, until Python's limit of about 1,000 calls stops it. Check seen before going in."
+  },
+  {
+    "id": "dsa-bfsdfs-020",
+    "type": "order",
+    "topic": "bfsdfs",
+    "level": 2,
+    "hook": "Stations 0 to 5 on a circle line. Rebuild the DFS.",
+    "code": "def visit(n, seen):\n    seen.append(n)\n    for m in (n+1) % 6, (n-1) % 6:\n        if m not in seen:\n            visit(m, seen)\n    return seen\nprint(visit(0, []))",
+    "output": "[0, 1, 2, 3, 4, 5]",
+    "explanation": "Mark a station before exploring its neighbours. Mark it after, and station 5 leads back to 0, which isn't marked yet, so the calls go round forever."
+  },
+  {
+    "id": "dsa-bfsdfs-021",
+    "type": "trace",
+    "topic": "bfsdfs",
+    "level": 3,
+    "mood": "arcade",
+    "note": "5 is a wall",
+    "hook": "A wall blocks the middle. Which cells are three moves away?",
+    "files": {
+      "maze.py": "# 1 2 3\n# 4 # 6\n# 7 8 9\nnbrs = {1: [2, 4], 2: [1, 3],\n        3: [2, 6], 4: [1, 7],\n        6: [3, 9], 7: [4, 8],\n        8: [7, 9], 9: [6, 8]}\n"
+    },
+    "code": "from maze import nbrs\nring, seen, steps = [1], {1}, 0\nwhile 9 not in ring:\n    ring = sorted({n for c in ring\n        for n in nbrs[c]} - seen)\n    seen.update(ring)\n    steps += 1",
+    "watch": [
+      "steps",
+      "ring"
+    ],
+    "rows": [
+      [
+        "0",
+        "[1]"
+      ],
+      [
+        "1",
+        "[2, 4]"
+      ],
+      [
+        "2",
+        "[3, 7]"
+      ],
+      [
+        "3",
+        "[6, 8]"
+      ],
+      [
+        "4",
+        "[9]"
+      ]
+    ],
+    "blank": [
+      3,
+      1
+    ],
+    "options": [
+      "[6, 8]",
+      "[5, 6, 8]",
+      "[3, 6, 8]",
+      "[9]"
+    ],
+    "answer": "[6, 8]",
+    "explanation": "Ring 3 holds the cells three moves from 1: 6 (past 3) and 8 (past 7). The wall, 5, is nobody's neighbour. 9 arrives in ring 4, so the shortest path is 4 moves.",
+    "body": "The **shortest path** is the route with the fewest moves. BFS finds it by counting rings: the first ring that holds the target gives its distance. Each cell is handled once, so a grid of R rows and C columns takes O(R × C)."
+  },
+  {
+    "id": "dsa-bfsdfs-022",
+    "type": "truefalse",
+    "topic": "bfsdfs",
+    "level": 2,
+    "hook": "DFS's first route to the exit is always the shortest one.",
+    "answer": "False",
+    "explanation": "DFS dives down the first branch it meets, so it can reach the exit the long way round. BFS reaches every 1-stop place before any 2-stop place, so its first arrival is the shortest.",
+    "proof": "g = {\"A\": [\"B\", \"D\"], \"B\": [\"C\"], \"C\": [\"D\"], \"D\": []}\ndef dfs(node, path):\n    if node == \"D\":\n        return path\n    for nb in g[node]:\n        found = dfs(nb, path + [nb])\n        if found:\n            return found\nprint(len(dfs(\"A\", [\"A\"])) - 1 == 1)"
+  },
+  {
+    "id": "dsa-bfsdfs-023",
+    "type": "predict",
+    "topic": "bfsdfs",
+    "level": 3,
+    "hook": "Tap the paint bucket on cell 1. Which cells change colour?",
+    "files": {
+      "wall.py": "# 1 2 #\n# 4 # 6\n# # 8 9\nnbrs = {1: [2, 4], 2: [1],\n        4: [1], 6: [9],\n        8: [9], 9: [6, 8]}\n"
+    },
+    "code": "from wall import nbrs\nring, seen = [1], {1}\nwhile ring:\n    ring = sorted({n for c in ring\n        for n in nbrs[c]} - seen)\n    seen.update(ring)\nprint(sorted(seen))",
+    "options": [
+      "[1, 2, 4]",
+      "[1, 2, 4, 6, 8, 9]",
+      "[1, 2, 4, 8]",
+      "[2, 4]"
+    ],
+    "answer": "[1, 2, 4]",
+    "explanation": "Paint spreads only through open neighbours. Walls 3, 5 and 7 cut the board in two, so 6, 8 and 9 stay unpainted.",
+    "body": "That's **flood fill**, the paint bucket in any drawing app: BFS (or DFS) from one cell, spreading until nothing new is reachable. Each connected patch is a **region**. On a map of land and water, each patch of land is an **island**, so counting islands means counting flood fills."
+  },
+  {
+    "id": "dsa-bfsdfs-024",
+    "type": "quiz",
+    "topic": "bfsdfs",
+    "level": 2,
+    "hook": "BFS covers a grid of R rows and C columns. Cost?",
+    "options": [
+      "O(R × C): each cell joins the queue once",
+      "O(R + C): one pass along each side",
+      "O((R × C)²): every cell checks every cell",
+      "O(4 × R × C), slower than O(R × C)"
+    ],
+    "answer": "O(R × C): each cell joins the queue once",
+    "explanation": "With a visited set, each cell is queued once and checks its 4 neighbours: about 4 × R × C steps, and Big O drops the 4. On any graph it's O(V + E): each node and edge once."
+  },
+  {
+    "id": "dsa-bfsdfs-025",
+    "type": "predict",
+    "topic": "bfsdfs",
+    "level": 3,
+    "mood": "arcade",
+    "hook": "Boss level: BFS spreads from corner 1. Which cells light together?",
+    "files": {
+      "board.py": "# cells: 1 2 3 / 4 5 6 / 7 8 9\nnbrs = {1: [2, 4], 2: [1, 3, 5],\n        3: [2, 6], 4: [1, 5, 7],\n        5: [2, 4, 6, 8],\n        6: [3, 5, 9], 7: [4, 8],\n        8: [5, 7, 9], 9: [6, 8]}\n"
+    },
+    "code": "from board import nbrs\nring, seen = [1], {1}\nwhile ring:\n    print(*ring)\n    ring = sorted({n for c in ring\n        for n in nbrs[c]} - seen)\n    seen.update(ring)",
+    "options": [
+      "1\n2 4\n3 5 7\n6 8\n9",
+      "1\n2 3\n4 5 6\n7 8 9",
+      "1\n2 4\n5\n3 7\n6 8\n9",
+      "1\n2 4 5\n3 6 7 8\n9"
+    ],
+    "answer": "1\n2 4\n3 5 7\n6 8\n9",
+    "explanation": "Each wave is one more move from 1. The centre, 5, is two moves away, just like corners 3 and 7, so they light up together. The far corner, 9, needs four."
+  },
+  {
+    "id": "dsa-bfsdfs-026",
+    "type": "syntax",
+    "topic": "bfsdfs",
+    "level": 3,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: count the islands on a map of land and water.",
+    "files": {
+      "sea.py": "rows = [\"1101\",\n        \"0100\",\n        \"0011\"]\ngrid = {}\nfor r, row in enumerate(rows):\n    for c, ch in enumerate(row):\n        grid[r, c] = int(ch)\n"
+    },
+    "code": "from sea import grid\ndef sink(r, c):\n    if grid.get((r, c)) == 1:\n        grid[r, c] = 0\n        for d in (1, -1):\n            sink(r + d, c)\n            sink(r, c + d)\ncount = 0\nfor r, c in grid:\n    count += grid[r, c]\n    sink(r, c)\nprint(count)",
+    "output": "3",
+    "body": "Now write it in a real file. `sea.py` keeps the map as a dict keyed by (row, col), so `grid.get()` gives None off the edge: no bounds checks. A cell still 1 starts a new island: count it, then `sink` it, a DFS that turns its whole island to 0. O(rows × cols). Then draw a bigger map."
+  }
+]
