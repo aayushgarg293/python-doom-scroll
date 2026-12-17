@@ -1,1 +1,479 @@
-[]
+[
+  {
+    "id": "js-strings-001",
+    "type": "syntax",
+    "topic": "strings",
+    "level": 1,
+    "doodle": "speech",
+    "hook": "Text in code has a funny name: a string.",
+    "code": "const dish = 'masala dosa';\nconsole.log(dish);",
+    "output": "masala dosa",
+    "body": "Text inside quotes is called a **string**: letters threaded one after another, like beads on a string. Single quotes `'dosa'` and double quotes `\"dosa\"` both work. The quotes only mark where the text starts and ends, so they don't get printed."
+  },
+  {
+    "id": "js-strings-002",
+    "type": "quiz",
+    "topic": "strings",
+    "level": 1,
+    "hook": "One of these strings is broken. Which one?",
+    "options": [
+      "'chai'",
+      "\"chai\"",
+      "'chai\"",
+      "\"it's\""
+    ],
+    "answer": "'chai\"",
+    "explanation": "A string ends at the same kind of quote that started it. 'chai\" opens with a single quote that never closes, so JavaScript can't find the end."
+  },
+  {
+    "id": "js-strings-003",
+    "type": "predict",
+    "topic": "strings",
+    "level": 1,
+    "hook": "Riya's chai, in single quotes. What could go wrong?",
+    "code": "console.log('Riya's chai');",
+    "error": "SyntaxError",
+    "options": [
+      "Riya's chai",
+      "Riyas chai",
+      "Riya",
+      "Error"
+    ],
+    "answer": "Error",
+    "explanation": "The ' in Riya's ends the string early. JavaScript sees 'Riya' followed by stray letters, so it refuses to run the file at all.",
+    "body": "A **SyntaxError** means the code breaks JavaScript's grammar, so not a single line runs. The fix: put the other kind of quote outside, `\"Riya's chai\"`. Double quotes outside, an apostrophe inside, no clash."
+  },
+  {
+    "id": "js-strings-004",
+    "type": "syntax",
+    "topic": "strings",
+    "level": 1,
+    "hook": "The plus sign has a second job: gluing text together.",
+    "code": "const first = 'Riya';\nconst last = 'Sharma';\nconsole.log(first + ' ' + last);",
+    "output": "Riya Sharma",
+    "body": "With numbers, `+` adds. With strings, it joins them end to end. JavaScript puts nothing in between, not even a space. So we glue in `' '`, a tiny string holding just one space."
+  },
+  {
+    "id": "js-strings-005",
+    "type": "predict",
+    "topic": "strings",
+    "level": 1,
+    "doodle": "chai",
+    "hook": "Joining two words. So where did the space go?",
+    "note": "+ never adds spaces",
+    "code": "const food = 'chai';\nconsole.log('I love' + food);",
+    "options": [
+      "I love chai",
+      "I lovechai",
+      "I love + chai",
+      "Error"
+    ],
+    "answer": "I lovechai",
+    "explanation": "+ joins strings exactly as they are. 'I love' has no space at the end, so the words bump into each other. Write 'I love ' instead."
+  },
+  {
+    "id": "js-strings-006",
+    "type": "predict",
+    "topic": "strings",
+    "level": 1,
+    "doodle": "question",
+    "hook": "JavaScript's most famous surprise. What does this print?",
+    "note": "the quotes change everything",
+    "code": "console.log('5' + 2);",
+    "options": [
+      "7",
+      "52",
+      "5 2",
+      "Error"
+    ],
+    "answer": "52",
+    "explanation": "'5' is text. When either side of + is text, JavaScript turns the other side into text too and joins them: '5' and '2' make 52.",
+    "body": "This catches everyone, beginners and pros. Without quotes, `5 + 2` is 7. With them, `'5' + 2` is 52. Numbers typed into apps and web forms arrive as text, so this mix-up turns up everywhere."
+  },
+  {
+    "id": "js-strings-007",
+    "type": "predict",
+    "topic": "strings",
+    "level": 1,
+    "hook": "Plus joined them. So what do times and minus do?",
+    "code": "console.log('5' * 2);\nconsole.log('5' - 2);",
+    "options": [
+      "10\n3",
+      "55\nError",
+      "52\n53",
+      "Error"
+    ],
+    "answer": "10\n3",
+    "explanation": "Only + knows how to join text. * and - only do maths, so JavaScript turns '5' into the number 5 first: 5 * 2 is 10 and 5 - 2 is 3."
+  },
+  {
+    "id": "js-strings-008",
+    "type": "truefalse",
+    "topic": "strings",
+    "level": 1,
+    "hook": "'5' + '5' gives you 10.",
+    "answer": "False",
+    "explanation": "Both 5s are in quotes, so both are text, and + joins them into 55. Only real numbers add up: 5 + 5 is 10.",
+    "proof": "console.log('5' + '5' === 10);"
+  },
+  {
+    "id": "js-strings-009",
+    "type": "predict",
+    "topic": "strings",
+    "level": 2,
+    "hook": "Numbers first, text last. Does the order matter?",
+    "code": "console.log(2 + 3 + '5');",
+    "options": [
+      "55",
+      "10",
+      "235",
+      "Error"
+    ],
+    "answer": "55",
+    "explanation": "JavaScript works left to right. 2 + 3 are both numbers, so that's 5. Then 5 + '5' has text on one side, so it joins: 55."
+  },
+  {
+    "id": "js-strings-010",
+    "type": "syntax",
+    "topic": "strings",
+    "level": 1,
+    "hook": "Backticks turn text into a fill-in-the-blanks form.",
+    "code": "const name = 'Riya';\nconsole.log(`Hi, ${name}!`);",
+    "output": "Hi, Riya!",
+    "body": "Text between backticks (the key left of 1 on most keyboards) is a **template literal**. Inside it, `${ }` is a slot: JavaScript drops the variable's value in there. No `+`, no fiddly spaces to remember."
+  },
+  {
+    "id": "js-strings-011",
+    "type": "predict",
+    "topic": "strings",
+    "level": 1,
+    "hook": "Same slot, ordinary quotes. Does it still fill in?",
+    "note": "look at the quotes",
+    "code": "const team = 'India';\nconsole.log('Go ${team}!');",
+    "options": [
+      "Go India!",
+      "Go ${team}!",
+      "Go team!",
+      "Error"
+    ],
+    "answer": "Go ${team}!",
+    "explanation": "${} only works between backticks. In single quotes it's plain text, so JavaScript prints the dollar sign and the braces exactly as typed."
+  },
+  {
+    "id": "js-strings-012",
+    "type": "predict",
+    "topic": "strings",
+    "level": 1,
+    "doodle": "cricket",
+    "hook": "Can you do maths inside the slot?",
+    "code": "const runs = 82;\nconsole.log(`Runs: ${runs + 18}`);",
+    "options": [
+      "Runs: 100",
+      "Runs: 8218",
+      "Runs: ${runs + 18}",
+      "Error"
+    ],
+    "answer": "Runs: 100",
+    "explanation": "Whatever sits inside ${} is worked out first. runs + 18 is a number plus a number, so it's 100. Only then does it become text.",
+    "body": "Any sum fits in the slot: `${price * 2}`, `${total - 5}`. You never have to turn the number into text yourself. The template literal does that for you."
+  },
+  {
+    "id": "js-strings-013",
+    "type": "quiz",
+    "topic": "strings",
+    "level": 1,
+    "hook": "With name = 'Arjun', which one prints Hi, Arjun!?",
+    "options": [
+      "`Hi, ${name}!`",
+      "'Hi, ${name}!'",
+      "`Hi, {name}!`",
+      "`Hi, $name!`"
+    ],
+    "answer": "`Hi, ${name}!`",
+    "explanation": "You need both: backticks around the text and a $ before the braces. Leave out either one and the slot is printed as plain text."
+  },
+  {
+    "id": "js-strings-014",
+    "type": "syntax",
+    "topic": "strings",
+    "level": 1,
+    "hook": "Ask any string how long it is. No brackets needed.",
+    "code": "const city = 'Kochi';\nconsole.log(city.length);",
+    "output": "5",
+    "body": "`.length` counts the **characters**: every letter, digit, space and symbol. It's a **property**, a fact the string carries around, read with a dot. No brackets after it: you're reading a fact, not asking for an action."
+  },
+  {
+    "id": "js-strings-015",
+    "type": "truefalse",
+    "topic": "strings",
+    "level": 1,
+    "hook": "Spaces count when JavaScript measures a string's length.",
+    "answer": "True",
+    "explanation": "Every character counts, spaces too. 'Hi Riya' is 2 letters, 1 space and 4 more letters: a length of 7.",
+    "proof": "console.log('Hi Riya'.length === 7);"
+  },
+  {
+    "id": "js-strings-016",
+    "type": "bug",
+    "topic": "strings",
+    "level": 1,
+    "hook": "Counting the letters in a name. Why the crash?",
+    "code": "const name = 'Meera';\nconst size = name.length();\nconsole.log(size);",
+    "fix": "const name = 'Meera';\nconst size = name.length;\nconsole.log(size);",
+    "error": "TypeError",
+    "explanation": ".length is a fact you read, so it takes no brackets. The () tried to run it like an action, and JavaScript stopped with a TypeError.",
+    "body": "A **TypeError** means a value was the wrong kind for the job. Node says `name.length is not a function`: a **function** is something you run with `()`, and the number 5 isn't one."
+  },
+  {
+    "id": "js-strings-017",
+    "type": "syntax",
+    "topic": "strings",
+    "level": 1,
+    "hook": "JavaScript counts from zero, and it trips everyone up.",
+    "note": "counting starts at 0",
+    "code": "const city = 'Kochi';\nconsole.log(city[0]);\nconsole.log(city.at(-1));",
+    "output": "K\ni",
+    "body": "Square brackets pick one character by its position, called its **index**. The first is at index 0, the second at 1, and so on. To count from the end, use `.at()` with a minus: `.at(-1)` is the last character, `.at(-2)` the one before."
+  },
+  {
+    "id": "js-strings-018",
+    "type": "predict",
+    "topic": "strings",
+    "level": 1,
+    "doodle": "samosa",
+    "hook": "Which letter lives at position 2?",
+    "code": "const snack = 'samosa';\nconsole.log(snack[2]);",
+    "options": [
+      "a",
+      "m",
+      "o",
+      "s"
+    ],
+    "answer": "m",
+    "explanation": "Count from 0: s is 0, a is 1, m is 2. If you picked a, you counted from 1, like most humans!"
+  },
+  {
+    "id": "js-strings-019",
+    "type": "quiz",
+    "topic": "strings",
+    "level": 1,
+    "hook": "Which one always gives you a city's last letter?",
+    "options": [
+      "city.at(-1)",
+      "city[-1]",
+      "city[city.length]",
+      "city.at(0)"
+    ],
+    "answer": "city.at(-1)",
+    "explanation": "Only .at() understands -1 as \"one from the end\". city[-1] and city[city.length] point at nothing and give undefined, and .at(0) is the first letter."
+  },
+  {
+    "id": "js-strings-020",
+    "type": "predict",
+    "topic": "strings",
+    "level": 1,
+    "hook": "Ask for a letter that isn't there. Crash?",
+    "code": "const name = 'Dev';\nconsole.log(name[3]);",
+    "options": [
+      "v",
+      "undefined",
+      "Dev",
+      "Error"
+    ],
+    "answer": "undefined",
+    "explanation": "Dev has positions 0, 1 and 2. Position 3 holds nothing, and JavaScript says so with undefined instead of crashing.",
+    "body": "`undefined` is JavaScript's word for \"nothing here\". No crash sounds kind, but it's sneaky: a wrong position won't stop your program, it just quietly hands you `undefined`."
+  },
+  {
+    "id": "js-strings-021",
+    "type": "syntax",
+    "topic": "strings",
+    "level": 1,
+    "hook": "One word makes any text SHOUT.",
+    "code": "const dish = 'Pav Bhaji';\nconsole.log(dish.toUpperCase());\nconsole.log(dish.toLowerCase());",
+    "output": "PAV BHAJI\npav bhaji",
+    "body": "`.toUpperCase()` is a **method**: an action a value can do, written after a dot. The `()` at the end means \"do it now\". It hands back a shouting copy; `.toLowerCase()` hands back a quiet one. Watch the capital C in both names."
+  },
+  {
+    "id": "js-strings-022",
+    "type": "predict",
+    "topic": "strings",
+    "level": 1,
+    "hook": "Someone typed spaces around their name. Clean it up?",
+    "code": "const typed = '  Zoya  ';\nconsole.log(typed.trim() + '!');",
+    "options": [
+      "Zoya!",
+      "Zoya  !",
+      "ZOYA!",
+      "Error"
+    ],
+    "answer": "Zoya!",
+    "explanation": ".trim() removes spaces from both ends of the text, never from the middle. So '  Zoya  ' becomes 'Zoya', and + glues the ! straight on.",
+    "body": "People add stray spaces when they type all the time. `.trim()` is the first thing to reach for before you check or store a name."
+  },
+  {
+    "id": "js-strings-023",
+    "type": "bug",
+    "topic": "strings",
+    "level": 1,
+    "hook": "One small letter, and the whole thing crashes.",
+    "code": "const name = 'arjun';\nconst loud = name.toUppercase();\nconsole.log(loud);",
+    "fix": "const name = 'arjun';\nconst loud = name.toUpperCase();\nconsole.log(loud);",
+    "error": "TypeError",
+    "explanation": "JavaScript is fussy about capitals: the method is toUpperCase, with a capital C. toUppercase doesn't exist, so trying to run it is a TypeError."
+  },
+  {
+    "id": "js-strings-024",
+    "type": "predict",
+    "topic": "strings",
+    "level": 2,
+    "hook": "The method is right there. So why no shouting?",
+    "note": "where are the brackets?",
+    "code": "const name = 'arjun';\nconsole.log(name.toUpperCase);",
+    "options": [
+      "ARJUN",
+      "arjun",
+      "[Function: toUpperCase]",
+      "Error"
+    ],
+    "answer": "[Function: toUpperCase]",
+    "explanation": "Without (), the method never runs. console.log shows the method itself instead, which Node prints as [Function: toUpperCase].",
+    "body": "The `()` is the \"do it\" button. Leave it off and you're pointing at the button instead of pressing it. No error, just a strange line where your answer should be."
+  },
+  {
+    "id": "js-strings-025",
+    "type": "syntax",
+    "topic": "strings",
+    "level": 1,
+    "doodle": "chai",
+    "hook": "Is there chai in the order? Ask the string.",
+    "code": "const tea = 'masala chai';\nconsole.log(tea.includes('chai'));\nconsole.log(tea.startsWith('M'));",
+    "output": "true\nfalse",
+    "body": "`.includes()` checks whether some text appears anywhere inside. `.startsWith()` checks only the very beginning. Each answers `true` (yes) or `false` (no). Capitals count: the order starts with a small m, so `'M'` gives `false`."
+  },
+  {
+    "id": "js-strings-026",
+    "type": "syntax",
+    "topic": "strings",
+    "level": 1,
+    "hook": "Cut a piece out of a word, like a slice of cake.",
+    "code": "const city = 'Chandigarh';\nconsole.log(city.slice(0, 5));",
+    "output": "Chand",
+    "body": "`.slice(start, end)` gives the characters from start up to, *but not including*, end. So `.slice(0, 5)` gives indexes 0 to 4. The original string stays whole."
+  },
+  {
+    "id": "js-strings-027",
+    "type": "predict",
+    "topic": "strings",
+    "level": 1,
+    "doodle": "train",
+    "hook": "The end number in a slice is a sneaky one.",
+    "code": "const train = 'Rajdhani';\nconsole.log(train.slice(1, 3));",
+    "options": [
+      "aj",
+      "Raj",
+      "ajd",
+      "Ra"
+    ],
+    "answer": "aj",
+    "explanation": "Start at index 1 (a) and stop just before index 3. You get indexes 1 and 2: a and j."
+  },
+  {
+    "id": "js-strings-028",
+    "type": "predict",
+    "topic": "strings",
+    "level": 2,
+    "hook": "Swap the first letter: Riya becomes Piya. Or does she?",
+    "note": "no error, no change",
+    "code": "const name = 'Riya';\nname[0] = 'P';\nconsole.log(name);",
+    "options": [
+      "Riya",
+      "Piya",
+      "P",
+      "Error"
+    ],
+    "answer": "Riya",
+    "explanation": "A string can't be changed letter by letter. JavaScript quietly ignores line 2: no error, no change. So name is still Riya.",
+    "body": "To get Piya, build a new string: `'P' + name.slice(1)`. Every string method works like that: it hands back a new string and leaves the old one alone. (In some stricter files, line 2 crashes with a TypeError instead.)"
+  },
+  {
+    "id": "js-strings-029",
+    "type": "truefalse",
+    "topic": "strings",
+    "level": 2,
+    "hook": "Calling toUpperCase() changes the text inside the variable.",
+    "answer": "False",
+    "explanation": ".toUpperCase() hands back a new, capital copy. If nothing stores it, it's lost, and name still holds 'arjun'. Keep it with const loud = name.toUpperCase();",
+    "proof": "const name = 'arjun';\nname.toUpperCase();\nconsole.log(name === 'ARJUN');"
+  },
+  {
+    "id": "js-strings-030",
+    "type": "syntax",
+    "topic": "strings",
+    "level": 1,
+    "hook": "Text that looks like a number? Turn it into one.",
+    "code": "const typed = '42';\nconst age = Number(typed);\nconsole.log(age + 1);",
+    "output": "43",
+    "body": "`Number()` turns text into a real number, so `+` adds instead of joining: 43, not 421. `String()` goes the other way: `String(42)` is the text `'42'`. Anything typed into an app arrives as text, so you'll use these a lot."
+  },
+  {
+    "id": "js-strings-031",
+    "type": "predict",
+    "topic": "strings",
+    "level": 1,
+    "hook": "Turn '42px' into a number. What comes out?",
+    "code": "const size = '42px';\nconsole.log(Number(size));",
+    "options": [
+      "42",
+      "NaN",
+      "42px",
+      "Error"
+    ],
+    "answer": "NaN",
+    "explanation": "Number() needs the whole text to be a number. The px spoils it, so you get NaN, Not a Number, instead of a crash.",
+    "body": "Remember `NaN` from numbers? It spreads: `NaN + 1` is still `NaN`. When a sum prints NaN, look for some text that wasn't a clean number."
+  },
+  {
+    "id": "js-strings-032",
+    "type": "bug",
+    "topic": "strings",
+    "level": 2,
+    "doodle": "samosa",
+    "hook": "The bill says 1015. Someone is going to be upset.",
+    "code": "const chai = 10;\nconst bun = 15;\nconsole.log('Bill ' + chai + bun);",
+    "fix": "const chai = 10;\nconst bun = 15;\nconsole.log(`Bill ${chai + bun}`);",
+    "output": "Bill 1015",
+    "explanation": "Left to right, 'Bill ' + chai is already text, so bun gets joined on, not added. Inside ${}, chai + bun is worked out first: 25."
+  },
+  {
+    "id": "js-strings-033",
+    "type": "predict",
+    "topic": "strings",
+    "level": 2,
+    "mood": "arcade",
+    "doodle": "game",
+    "hook": "Boss round: slice it, shout it, multiply it.",
+    "code": "const word = 'cricket';\nconst cut = word.slice(0, 3);\nconst loud = cut.toUpperCase();\nconsole.log(loud + '5' * 2);",
+    "options": [
+      "CRI10",
+      "CRI52",
+      "CRI55",
+      "cri10"
+    ],
+    "answer": "CRI10",
+    "explanation": "slice(0, 3) gives 'cri', which shouts as 'CRI'. Then * goes before +: '5' * 2 is the number 10, and + joins it on: CRI10."
+  },
+  {
+    "id": "js-strings-034",
+    "type": "syntax",
+    "topic": "strings",
+    "level": 1,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: make JavaScript shout your name and count it.",
+    "code": "const name = 'Riya';\nconst first = name[0];\nconst size = name.length;\nconsole.log(name.toUpperCase());\nconsole.log(`First: ${first}`);\nconsole.log(`Letters: ${size}`);",
+    "output": "RIYA\nFirst: R\nLetters: 4",
+    "body": "Make a file called `name.js`, type this in with your own name, and run `node name.js`. Then play: try `name.at(-1)`, `name.slice(0, 2)` or `name + 5`. Break something on purpose and read the error. That's how it sticks."
+  }
+]
