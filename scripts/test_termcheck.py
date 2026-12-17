@@ -82,8 +82,9 @@ class PinsGitDown(unittest.TestCase):
                          "Riya Sharma <riya@example.com>\nmain")
 
     def test_each_git_command_is_a_minute_later(self) -> None:
-        out = shown("git log --format=%ad --date=iso-strict", start="shop-two-commits")
-        self.assertEqual(out, "2026-01-05T10:03:00+00:00\n2026-01-05T10:02:00+00:00")
+        # (--date=iso-strict is no good here: Git 2.56 writes UTC as Z, older Gits as +00:00.)
+        out = shown("git log --format=%ad --date=format:'%Y-%m-%d %H:%M'", start="shop-two-commits")
+        self.assertEqual(out, "2026-01-05 10:03\n2026-01-05 10:02")
 
     def test_push_shows_no_progress_lines(self) -> None:
         out = shown("echo vada >> menu.txt\ngit commit -qam 'Add vada'\ngit push", start="shop-with-server")
