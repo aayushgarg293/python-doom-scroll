@@ -7,13 +7,16 @@ import basics from './cards/01-basics.json';
 import variables from './cards/02-variables.json';
 import numbers from './cards/03-numbers.json';
 import strings from './cards/04-strings.json';
+import comparisons from './cards/05-comparisons.json';
+import truthy from './cards/06-truthy.json';
+import ifelse from './cards/07-ifelse.json';
 import history from './cards/history.json';
 import world from './cards/world.json';
 import web from './cards/web.json';
 
 const javascriptPack: Pack = {
   manifest: manifest as PackManifest,
-  cards: [...basics, ...variables, ...numbers, ...strings, ...history, ...world, ...web] as Card[],
+  cards: [...basics, ...variables, ...numbers, ...strings, ...comparisons, ...truthy, ...ifelse, ...history, ...world, ...web] as Card[],
 };
 
 export default javascriptPack;

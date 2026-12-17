@@ -205,6 +205,9 @@
     "cards/02-variables.json",
     "cards/03-numbers.json",
     "cards/04-strings.json",
+    "cards/05-comparisons.json",
+    "cards/06-truthy.json",
+    "cards/07-ifelse.json",
     "cards/history.json",
     "cards/world.json",
     "cards/web.json"
