@@ -499,5 +499,41 @@
     "doodle": "star",
     "hook": "pytest began as one part of a bigger toolbox.",
     "body": "Around 2004 Holger Krekel and others built `py`, a library of handy tools, and `py.test` was one of them. It let you test with a plain `assert` instead of special methods. It grew into pytest, today the most popular way to test Python code."
+  },
+  {
+    "id": "py-history-057",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "Python ignores type hints. So why did it add them?",
+    "body": "A type hint is a note saying what kind of value something should be, like `bill: int`. Hints arrived in Python 3.5, in 2015, through a proposal called PEP 484 by Guido van Rossum, Jukka Lehtosalo and Łukasz Langa. When your code runs, Python ignores them. They're for readers, and for checking tools."
+  },
+  {
+    "id": "py-history-058",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "book",
+    "hook": "mypy, a Python type checker, began as a PhD project.",
+    "body": "Jukka Lehtosalo started mypy as research for his PhD at the University of Cambridge. At first it was its own language that looked like Python. Later it became a checker for ordinary Python code: it reads your type hints and points out values that don't match them."
+  },
+  {
+    "id": "py-history-059",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "tick",
+    "hook": "Variables got their own type hints a year later.",
+    "body": "Hints on variables, like `count: int = 0`, came in Python 3.6, through PEP 526. Read it as: `count` should hold an `int`, a whole number, and starts at 0. The `: int` is the hint; `= 0` is the ordinary assignment you already know."
+  },
+  {
+    "id": "py-history-060",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "arrow",
+    "hook": "Simple type hints used to need an import first.",
+    "body": "Since Python 3.9 you can write `list[int]`, a list of whole numbers, with no import (PEP 585). Since Python 3.10, `int | None` means an int or nothing (PEP 604). Before that, people imported `List` and `Optional` from the `typing` module. Older code still shows them."
   }
 ]

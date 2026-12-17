@@ -598,5 +598,33 @@
     "doodle": "bug",
     "hook": "A radiation machine's untested software hurt patients in the 1980s.",
     "body": "The Therac-25, a cancer treatment machine, gave massive overdoses to at least six patients between 1985 and 1987. Its software had race conditions that showed up only when operators typed quickly, and it had never been properly tested on its own. It changed how safety software is checked."
+  },
+  {
+    "id": "py-stories-067",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "question",
+    "hook": "If it quacks like a duck, Python treats it as one.",
+    "body": "That's duck typing: if it walks like a duck and quacks like a duck, it's a duck. Python doesn't check what kind of thing a value is, only whether it can do what you ask. Call `.upper()`, and anything that has an `.upper()` works. The phrase spread through the Python community around 2000.",
+    "mood": "zine"
+  },
+  {
+    "id": "py-stories-068",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "speech",
+    "hook": "A type hint can be any text. Python won't mind.",
+    "body": "This line runs fine: `def chai(cups: \"how many cups?\"):`. Python stores each hint in the function's `__annotations__`, a little dictionary, then moves on without checking it. Hints are notes, not rules: Python itself never stops a value for having the wrong type."
+  },
+  {
+    "id": "py-stories-069",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "arrow",
+    "hook": "You don't have to add type hints everywhere at once.",
+    "body": "Adding hints one function at a time is called gradual typing, a name Jeremy Siek and Walid Taha gave the idea in 2006. By default, mypy doesn't check inside a function that has no hints at all. So a big project can start with one function and grow from there."
   }
 ]
