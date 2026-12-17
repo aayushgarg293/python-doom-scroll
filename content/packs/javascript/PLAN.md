@@ -4,8 +4,9 @@ The map for the JavaScript pack, pack #3 in the same app, beside Python and
 SQL on the pack picker. Each pack keeps its own progress. The writers work from
 this file, so change it here first.
 
-**Status:** plan approved by Aayush. Wave 1 (topics 1–4 and facts) is being written. The
-checker already runs JavaScript (see "How every card is checked").
+**Status:** plan approved by Aayush. Wave 1 is written: topics 1–4 (103 cards)
+and 19 facts, 122 cards in all, every one run on Node 26. The pack is on the
+pack picker. Next: wave 2 (topics 5–7).
 
 ## Who it's for
 
