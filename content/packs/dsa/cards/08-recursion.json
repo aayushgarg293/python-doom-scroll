@@ -1,1 +1,305 @@
-[]
+[
+  {
+    "id": "dsa-recursion-001",
+    "type": "syntax",
+    "topic": "recursion",
+    "level": 2,
+    "hook": "Interviewers love recursion. Every answer follows one recipe.",
+    "code": "def power(x, n):\n    if n == 0:\n        return 1\n    return x * power(x, n - 1)\nprint(power(2, 5))",
+    "output": "32",
+    "body": "The interview recipe has three steps. **Base case**: the smallest problem you can answer straight away (any x to the power 0 is 1). **Recursive case**: make the problem a little smaller (n − 1) and build on its answer. **Trust the call**: assume `power(x, n - 1)` is right, and don't trace it in your head."
+  },
+  {
+    "id": "dsa-recursion-002",
+    "type": "quiz",
+    "topic": "recursion",
+    "level": 2,
+    "hook": "Trust the call: power(2, 9) is right. Now get power(2, 10).",
+    "options": [
+      "Multiply it by 2",
+      "Add 2 to it",
+      "Square it",
+      "Call power(2, 10) again"
+    ],
+    "answer": "Multiply it by 2",
+    "explanation": "2¹⁰ is 2 × 2⁹. Take the smaller answer on trust and build one step on it: that's the whole recursive case. Squaring would give 2¹⁸."
+  },
+  {
+    "id": "dsa-recursion-003",
+    "type": "predict",
+    "topic": "recursion",
+    "level": 2,
+    "hook": "Each call knocks n down by one. How many calls for 2¹⁰?",
+    "code": "calls = []\ndef power(x, n):\n    calls.append(n)\n    if n == 0:\n        return 1\n    return x * power(x, n - 1)\nprint(power(2, 10), len(calls))",
+    "options": [
+      "1024 11",
+      "1024 10",
+      "1024 1024",
+      "1024 2"
+    ],
+    "answer": "1024 11",
+    "explanation": "n goes 10, 9, … 1, 0: that's 11 calls, one per step down, counting the base case. xⁿ takes n + 1 calls, so it's O(n)."
+  },
+  {
+    "id": "dsa-recursion-004",
+    "type": "predict",
+    "topic": "recursion",
+    "level": 2,
+    "hook": "2¹⁰ is just 2⁵ squared. Which n values get visited?",
+    "note": "halve, don't step",
+    "code": "def power(x, n):\n    print(n, end=\" \")\n    if n == 0: return 1\n    half = power(x, n // 2)\n    sq = half * half\n    return sq * x if n % 2 else sq\nprint(power(2, 10))",
+    "options": [
+      "10 5 2 1 0 1024",
+      "10 9 8 7 6 5 4 3 2 1 0 1024",
+      "10 5 3 2 1 0 1024",
+      "10 5 2 1 1024"
+    ],
+    "answer": "10 5 2 1 0 1024",
+    "explanation": "// halves and drops any remainder: 10, 5, 2, 1, 0. Five calls instead of eleven; for n = 1,000,000 it's 21. n halves each call, so O(log n).",
+    "body": "**Fast power**: xⁿ is x to the half of n, squared, with one extra x when n is odd (2⁵ = 2² × 2² × 2). Work out the half once, keep it in `half`, then square it. The last line multiplies by x only when `n % 2` is 1."
+  },
+  {
+    "id": "dsa-recursion-005",
+    "type": "order",
+    "topic": "recursion",
+    "level": 2,
+    "hook": "Rebuild fast power so 3⁵ comes out right.",
+    "code": "def power(x, n):\n    if n == 0: return 1\n    half = power(x, n // 2)\n    sq = half * half\n    return sq * x if n % 2 else sq\nprint(power(3, 5))",
+    "output": "243",
+    "explanation": "The base case comes first, or power(x, 0) would call itself forever. Then get the half, square it, and only then return."
+  },
+  {
+    "id": "dsa-recursion-006",
+    "type": "bug",
+    "topic": "recursion",
+    "level": 2,
+    "hook": "Fast power again, but Python gives up before answering.",
+    "code": "def power(x, n):\n    if n == 0: return 1\n    half = power(x, n / 2)\n    sq = half * half\n    return sq * x if n % 2 else sq\nprint(power(2, 10))",
+    "fix": "def power(x, n):\n    if n == 0: return 1\n    half = power(x, n // 2)\n    sq = half * half\n    return sq * x if n % 2 else sq\nprint(power(2, 10))",
+    "error": "RecursionError",
+    "explanation": "/ gives decimals: 5.0, 2.5, 1.25… They shrink, but never reach 0 within Python's 1,000-call limit, so the base case never runs. // keeps whole numbers: 5, 2, 1, 0."
+  },
+  {
+    "id": "dsa-recursion-007",
+    "type": "syntax",
+    "topic": "recursion",
+    "level": 2,
+    "hook": "Same sum, no copies: pass an index, not a slice.",
+    "code": "def add(bills, i):\n    if i == len(bills):\n        return 0\n    rest = add(bills, i + 1)\n    return bills[i] + rest\nprint(add([120, 80, 45], 0))",
+    "output": "245",
+    "body": "In the Python pack you added up a list with `nums[1:]`. But a slice is a copy of the rest of the list, so every call copies up to n items. Instead, pass the same list down with an **index** `i` saying where to start. Nothing is copied: one call per item, O(n) in all."
+  },
+  {
+    "id": "dsa-recursion-008",
+    "type": "predict",
+    "topic": "recursion",
+    "level": 2,
+    "hook": "Slicing 100 bills, again and again. How many items get copied?",
+    "note": "slices are copies!",
+    "code": "def cost(bills):\n    if not bills:\n        return 0\n    rest = bills[1:]\n    return len(rest) + cost(rest)\nprint(cost(list(range(100))))",
+    "options": [
+      "4950",
+      "100",
+      "99",
+      "10000"
+    ],
+    "answer": "4950",
+    "explanation": "The slices hold 99, then 98, … then 0 items: 99 + 98 + … + 1 = 4,950. That's about n²/2, so slicing turns an O(n) sum into O(n²).",
+    "body": "`cost` walks the list the slice way, like the old `add(nums[1:])`. Each call builds `rest`, a fresh copy of everything after the first item, and adds up how many items it copied."
+  },
+  {
+    "id": "dsa-recursion-009",
+    "type": "order",
+    "topic": "recursion",
+    "level": 2,
+    "hook": "Rebuild it: the top score, one index at a time.",
+    "code": "def best(runs, i):\n    if i == len(runs) - 1:\n        return runs[i]\n    rest = best(runs, i + 1)\n    return max(runs[i], rest)\nprint(best([45, 82, 30, 67], 0))",
+    "output": "82",
+    "explanation": "The last item is the base case: it's the best of a one-item stretch. Every other call asks the rest for its best first, then compares it with its own item."
+  },
+  {
+    "id": "dsa-recursion-010",
+    "type": "bug",
+    "topic": "recursion",
+    "level": 2,
+    "hook": "Meera is right there in the team. Why None?",
+    "code": "def find(team, name, i):\n    if i == len(team): return -1\n    if team[i] == name: return i\n    find(team, name, i + 1)\nteam = [\"Asha\", \"Ravi\", \"Meera\"]\nprint(find(team, \"Meera\", 0))",
+    "fix": "def find(team, name, i):\n    if i == len(team): return -1\n    if team[i] == name: return i\n    return find(team, name, i + 1)\nteam = [\"Asha\", \"Ravi\", \"Meera\"]\nprint(find(team, \"Meera\", 0))",
+    "output": "None",
+    "explanation": "The deepest call finds Meera at 2 and returns it, but the calls above drop that answer and fall off the end, returning None. Each call must return what the smaller call found."
+  },
+  {
+    "id": "dsa-recursion-011",
+    "type": "predict",
+    "topic": "recursion",
+    "level": 2,
+    "hook": "The index sum again, on 5,000 bills. What happens?",
+    "code": "def add(bills, i):\n    if i == len(bills):\n        return 0\n    rest = add(bills, i + 1)\n    return bills[i] + rest\nprint(add([1] * 5000, 0))",
+    "options": [
+      "5000",
+      "Error",
+      "0",
+      "1000"
+    ],
+    "answer": "Error",
+    "error": "RecursionError",
+    "explanation": "The base case is fine, but every call waits on the next one, so 5,000 calls pile up at once. Python stops at 1,000 with a RecursionError.",
+    "body": "Each waiting call sits on the **call stack**, a stack of unfinished calls where only the top one runs. `sys.getrecursionlimit()` is 1000, a guard against endless recursion. You could raise it, but for a long list interviewers want a plain loop."
+  },
+  {
+    "id": "dsa-recursion-012",
+    "type": "truefalse",
+    "topic": "recursion",
+    "level": 2,
+    "hook": "Adding up a list by recursion takes no extra memory.",
+    "answer": "False",
+    "explanation": "Each waiting call keeps its own variables on the call stack. 100 items means 101 calls waiting at once: O(n) memory. A loop with one total needs O(1).",
+    "proof": "most = [0, 0]  # waiting now, most ever\ndef add(bills, i):\n    most[0] += 1\n    most[1] = max(most)\n    if i == len(bills):\n        total = 0\n    else:\n        total = bills[i] + add(bills, i + 1)\n    most[0] -= 1\n    return total\nadd([5] * 100, 0)\nprint(most[1] == 1)"
+  },
+  {
+    "id": "dsa-recursion-013",
+    "type": "predict",
+    "topic": "recursion",
+    "level": 2,
+    "hook": "fib(10) keeps asking for fib(2). How many times?",
+    "note": "same work, again and again",
+    "code": "seen = []\ndef fib(n):\n    seen.append(n)\n    if n < 2:\n        return n\n    return fib(n - 1) + fib(n - 2)\nprint(fib(10), seen.count(2))",
+    "options": [
+      "55 34",
+      "55 1",
+      "55 9",
+      "55 55"
+    ],
+    "answer": "55 34",
+    "explanation": "fib(2) is worked out from scratch 34 times, the same answer every time. Remembering it after the first time is dynamic programming, topic 15.",
+    "body": "Each fib call makes two more calls. That's **branching**: the calls spread out like a family tree, and the same small calls turn up on many branches. `seen` records every n asked for; `count(2)` counts the fib(2)s."
+  },
+  {
+    "id": "dsa-recursion-014",
+    "type": "trace",
+    "topic": "recursion",
+    "level": 2,
+    "hook": "Each row counts fib's calls. Fill in the last one.",
+    "note": "counts calls, not fib",
+    "code": "def calls(n):\n    if n < 2: return 1\n    left = calls(n - 1)\n    return 1 + left + calls(n - 2)\nfor n in range(2, 7):\n    c = calls(n)",
+    "watch": [
+      "n",
+      "c"
+    ],
+    "rows": [
+      [
+        "–",
+        "–"
+      ],
+      [
+        "2",
+        "3"
+      ],
+      [
+        "3",
+        "5"
+      ],
+      [
+        "4",
+        "9"
+      ],
+      [
+        "5",
+        "15"
+      ],
+      [
+        "6",
+        "25"
+      ]
+    ],
+    "blank": [
+      5,
+      1
+    ],
+    "options": [
+      "25",
+      "24",
+      "30",
+      "21"
+    ],
+    "answer": "25",
+    "explanation": "fib(6) is one call, plus all 15 of fib(5)'s and all 9 of fib(4)'s: 1 + 15 + 9 = 25.",
+    "body": "`calls(n)` doesn't work out Fibonacci: it counts the calls fib(n) makes, one for itself plus all of fib(n − 1)'s and fib(n − 2)'s. Each row is about 1.6 times the last. Growth that multiplies like that is **exponential**, roughly O(2ⁿ): fib(30) makes 2.7 million calls."
+  },
+  {
+    "id": "dsa-recursion-015",
+    "type": "syntax",
+    "topic": "recursion",
+    "level": 2,
+    "hook": "Two toppings, four pizzas. Recursion finds every mix.",
+    "code": "menu = [\"corn\", \"paneer\"]\ndef pick(i, bag):\n    if i == len(menu): print(bag)\n    else:\n        pick(i+1, bag + [menu[i]])\n        pick(i+1, bag)\npick(0, [])",
+    "output": "['corn', 'paneer']\n['corn']\n['paneer']\n[]",
+    "body": "A **subset** is any pick from a list, from none to all. Each item gives two choices, take it or leave it, so `pick` makes both calls: with the item in the bag, and without. Once i passes the end, the bag is one finished subset. n items give 2ⁿ subsets (2 × 2 × … n times)."
+  },
+  {
+    "id": "dsa-recursion-016",
+    "type": "truefalse",
+    "topic": "recursion",
+    "level": 2,
+    "hook": "Add one more topping, and the number of mixes doubles.",
+    "answer": "True",
+    "explanation": "Every old mix now comes in two versions: without the new topping, and with it. So 2 toppings make 4 mixes, 3 make 8, and n make 2ⁿ.",
+    "proof": "def subsets(items):\n    if not items:\n        return [[]]\n    rest = subsets(items[1:])\n    return rest + [s + [items[0]] for s in rest]\nsix = len(subsets(list(range(6))))\nfive = len(subsets(list(range(5))))\nprint(six == 2 * five)"
+  },
+  {
+    "id": "dsa-recursion-017",
+    "type": "syntax",
+    "topic": "recursion",
+    "level": 3,
+    "hook": "Rohit, Virat, Dhoni: every possible batting order, printed.",
+    "code": "def orders(got, bag):\n    if not bag:\n        print(got)\n    for i in range(len(bag)):\n        rest = bag[:i] + bag[i+1:]\n        orders(got + bag[i], rest)\norders(\"\", \"RVD\")",
+    "output": "RVD\nRDV\nVRD\nVDR\nDRV\nDVR",
+    "body": "A **permutation** is one ordering of all the items. Pick any letter to go first, then line up the rest the same way. `got` is the order so far, `bag` the letters still waiting. An empty bag means one full order, and the loop has nothing left to try. 3 × 2 × 1 = 6 orders."
+  },
+  {
+    "id": "dsa-recursion-018",
+    "type": "quiz",
+    "topic": "recursion",
+    "level": 2,
+    "hook": "Six friends, one photo row. How many different orders?",
+    "options": [
+      "720",
+      "36",
+      "64",
+      "21"
+    ],
+    "answer": "720",
+    "explanation": "Any of 6 can stand first, then 5 are left, then 4…: 6 × 5 × 4 × 3 × 2 × 1 = 720. That's n! (n factorial), which grows even faster than 2ⁿ."
+  },
+  {
+    "id": "dsa-recursion-019",
+    "type": "predict",
+    "topic": "recursion",
+    "level": 3,
+    "mood": "arcade",
+    "hook": "Boss level: 4 toppings. How many mixes, and how many calls?",
+    "code": "calls = []\ndef pick(i, n):\n    calls.append(i)\n    if i == n: return 1\n    take = pick(i + 1, n)\n    return take + pick(i + 1, n)\nprint(pick(0, 4), len(calls))",
+    "options": [
+      "16 31",
+      "16 16",
+      "16 32",
+      "8 15"
+    ],
+    "answer": "16 31",
+    "explanation": "The calls double at each level: 1 + 2 + 4 + 8 + 16 = 31, and the 16 at the bottom are the mixes. About 2 × 2ⁿ calls, so O(2ⁿ).",
+    "body": "`pick` counts subsets without building them. `take` counts the mixes that include item i; the second call counts those that leave it out. Each call that reaches i == n is one finished mix."
+  },
+  {
+    "id": "dsa-recursion-020",
+    "type": "syntax",
+    "topic": "recursion",
+    "level": 2,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: flatten boxes inside boxes, any depth.",
+    "code": "def flatten(box, out):\n    for item in box:\n        if isinstance(item, list):\n            flatten(item, out)\n        else:\n            out.append(item)\n    return out\nshelf = [1, [2, [3, [4]]], 5]\nprint(flatten(shelf, []))",
+    "output": "[1, 2, 3, 4, 5]",
+    "body": "Now write it in a real file. A list item means another box: recurse into it. Anything else is a plain item: the base case, so add it to `out`. One shared `out` list means nothing is copied, so it's O(n) in all. Then try `[[[]]]`, and a version that returns a new list instead."
+  }
+]
