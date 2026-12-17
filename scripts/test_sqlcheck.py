@@ -116,6 +116,16 @@ class Rules(unittest.TestCase):
         self.assertTrue(has(syntax("select name\nfrom students\nwhere id = 1;", "name\nRiya"), "capitals"))
         self.assertTrue(has(syntax("SELECT IFNULL(club, 'none') AS c\nFROM students\nWHERE id = 2;", "c\nnone"), "isn't the same"))
 
+    def test_division_needs_a_decimal_on_one_side(self):
+        division = sqlcheck.whole_number_division
+        for ok in ["SELECT 7 * 1.0 / 2", "SELECT ROUND(100.0 * passed / total, 1)", "SELECT marks / 2.0",
+                   "SELECT (marks * 1.0) / 2", "SELECT a + 1.5 * b / c", "SELECT 'a/b' AS t"]:
+            self.assertFalse(division(sqlcheck.mask(ok)), ok)
+        for bad in ["SELECT 7 / 2", "SELECT passed / total * 100.0", "SELECT 1.5 + passed / total",
+                    "SELECT CAST(7 AS DECIMAL(5,2)) / 2", "SELECT ROUND(1.0, 1) + a / b"]:
+            self.assertTrue(division(sqlcheck.mask(bad)), bad)
+        self.assertEqual(syntax("SELECT ROUND(price * 1.0 / 4, 2) AS q\nFROM menu\nWHERE id = 1;", "q\n3.75"), [])
+
     def test_grouped_rows_need_order_by(self):
         errors = syntax("SELECT city, COUNT(*) AS n\nFROM students\nGROUP BY city;", "")
         self.assertTrue(has(errors, "add ORDER BY"), errors)
