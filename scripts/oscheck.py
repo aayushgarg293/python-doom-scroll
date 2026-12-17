@@ -305,7 +305,9 @@ def run(pack_dir: Path, card: dict, code: str) -> termcheck.Run:
                 last = (done.stderr.strip().splitlines() or [f"exit {done.returncode}"])[-1]
                 return termcheck.Run(-2, "", [f"the setup failed: {termcheck.clean(last, root)}"])
             cwd = Path(where_file.read_text(encoding="utf-8").strip())
-        status, raw = _run_in_terminal(termcheck._to_real(code, home), cwd, env)
+        # A trailing no-op, so bash never hands its own process over to the last command (as `bash -c`
+        # does). In a real terminal the shell stays: `ps -o comm=` shows bash and ps, not just ps.
+        status, raw = _run_in_terminal(termcheck._to_real(code, home) + "\n:", cwd, env)
         text = termcheck.clean(raw.decode("utf-8", errors="replace"), root)
         problems = []
         if termcheck.ANSI.search(text) or "\x1b" in text:

@@ -41,6 +41,9 @@ class Running(unittest.TestCase):
         self.assertEqual(shows("echo $HOME\necho $USER"), "/home/riya\nriya")
         self.assertEqual(shows("cat /proc/self/comm"), "cat")
 
+    def test_the_shell_stays_as_in_a_terminal(self):
+        self.assertEqual(shows("ps -o comm="), "bash\nps")
+
     def test_background_job_line_is_refused(self):
         result = oscheck.run(HERE, {}, "(sleep 0.1 &)\nsleep 0.2 &\nwait")
         self.assertTrue(any("job-control" in p for p in result.problems), result.problems)
