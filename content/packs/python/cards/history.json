@@ -472,5 +472,32 @@
     "doodle": "snake",
     "hook": "Python 3 refuses to mix tabs and spaces.",
     "body": "Python 2 quietly counted a tab as up to 8 spaces, so code could look lined up and still mean something else. Python 3 stops with a `TabError` when the two are mixed in a confusing way. PEP 8's advice: use 4 spaces, always."
+  },
+  {
+    "id": "py-history-054",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "tick",
+    "hook": "Python's built-in testing kit was copied from Java.",
+    "body": "Steve Purcell wrote PyUnit, a Python version of Java's JUnit, and it joined Python 2.1 in 2001 as the `unittest` module. That's why it uses classes and names like `assertEqual`, which feel more Java than Python."
+  },
+  {
+    "id": "py-history-055",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "book",
+    "hook": "Some of Python's tests hide inside docstrings.",
+    "body": "Tim Peters, author of the Zen of Python, wrote `doctest`: it finds examples in docstrings that look like a Python session (`>>> add(2, 3)` then `5`), runs them and checks the answers. So a function's examples can never quietly go out of date."
+  },
+  {
+    "id": "py-history-056",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "star",
+    "hook": "pytest began as one part of a bigger toolbox.",
+    "body": "Around 2004 Holger Krekel and others built `py`, a library of handy tools, and `py.test` was one of them. It let you test with a plain `assert` instead of special methods. It grew into pytest, today the most popular way to test Python code."
   }
 ]
