@@ -354,5 +354,32 @@
     "doodle": "star",
     "hook": "@dataclass only arrived in Python 3.7, in 2018.",
     "body": "Before that, every small class needed its own `__init__` and its own way to print. Data classes write those for you from a list of fields, and they quickly became a favourite."
+  },
+  {
+    "id": "py-history-041",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "question",
+    "hook": "Python's creator said no to a famous recursion trick.",
+    "body": "Some languages reuse memory when a function's last step is calling itself, so recursion never runs out of room. In 2009 Guido explained why Python won't: error messages would lose the trail of calls that helps you find bugs."
+  },
+  {
+    "id": "py-history-042",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "book",
+    "hook": "Python has binary search built in, in a module called bisect.",
+    "body": "`import bisect` gives you ready-made, well-tested functions that find where a value belongs in a sorted list, halving each time. Writing your own is great practice; for real work, use the one that's already there."
+  },
+  {
+    "id": "py-history-043",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "rocket",
+    "hook": "One line above a function can make recursion thousands of times faster.",
+    "body": "`@lru_cache`, from the `functools` module since Python 3.2 (2011), remembers every answer a function has already worked out. A recursive Fibonacci that repeats the same work millions of times then does each step just once."
   }
 ]

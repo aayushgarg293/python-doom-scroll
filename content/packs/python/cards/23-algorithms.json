@@ -1,0 +1,432 @@
+[
+  {
+    "id": "py-algorithms-001",
+    "type": "syntax",
+    "topic": "algorithms",
+    "level": 2,
+    "doodle": "chai",
+    "hook": "An algorithm is just a recipe a computer can follow.",
+    "code": "recipe = [\"boil water\", \"add tea\",\n          \"add milk\", \"pour\"]\nfor step in recipe:\n    print(step)",
+    "output": "boil water\nadd tea\nadd milk\npour",
+    "body": "An **algorithm** is a recipe: exact steps, in a fixed order, that always reach the goal. Every program you've written is one. Coders care about *which* recipe, because two recipes can reach the same answer with very different amounts of work. That difference is what this topic is about."
+  },
+  {
+    "id": "py-algorithms-002",
+    "type": "truefalse",
+    "topic": "algorithms",
+    "level": 2,
+    "hook": "Swap two steps of a recipe and you get the same result.",
+    "answer": "False",
+    "explanation": "Order is part of the recipe. Add a 20 tip and then double, you get 240. Double first and then add the tip, you get 220.",
+    "proof": "bill = 100\ntip_first = (bill + 20) * 2\ndouble_first = bill * 2 + 20\nprint(tip_first == double_first)"
+  },
+  {
+    "id": "py-algorithms-003",
+    "type": "syntax",
+    "topic": "algorithms",
+    "level": 2,
+    "note": "stops at the first match",
+    "hook": "The simplest search: look at every item, one at a time.",
+    "code": "team = [\"Gill\", \"Pant\", \"Virat\"]\nfor name in team:\n    print(\"checking\", name)\n    if name == \"Pant\":\n        print(\"found!\")\n        break",
+    "output": "checking Gill\nchecking Pant\nfound!",
+    "body": "This is **linear search**: start at the front and check each item in turn, like reading a list with your finger. *Linear* means *in a line*. The moment it finds a match, `break` stops the loop, so Virat is never checked."
+  },
+  {
+    "id": "py-algorithms-004",
+    "type": "syntax",
+    "topic": "algorithms",
+    "level": 2,
+    "hook": "How hard did the search work? Count its steps.",
+    "code": "marks = [35, 72, 40, 91, 58]\nsteps = 0\nfor mark in marks:\n    steps += 1\n    if mark == 91:\n        break\nprint(\"steps:\", steps)",
+    "output": "steps: 4",
+    "body": "A **step count** measures work: add 1 every time the loop checks an item. Coders compare recipes this way, not with a stopwatch, because a stopwatch gives a different time on every phone and every run. The count is always the same: 91 sits fourth, so 4 steps."
+  },
+  {
+    "id": "py-algorithms-005",
+    "type": "predict",
+    "topic": "algorithms",
+    "level": 2,
+    "hook": "Search the menu for vada. How many checks does it take?",
+    "code": "menu = [\"chai\", \"dosa\", \"poha\"]\nsteps = 0\nfor dish in menu:\n    steps += 1\n    if dish == \"vada\":\n        break\nprint(steps)",
+    "options": [
+      "0",
+      "1",
+      "3",
+      "Error"
+    ],
+    "answer": "3",
+    "explanation": "vada isn't on the menu, so break never runs. The search has to check every dish before it can be sure: 3 steps for 3 dishes."
+  },
+  {
+    "id": "py-algorithms-006",
+    "type": "bug",
+    "topic": "algorithms",
+    "level": 2,
+    "hook": "Found on the second check, yet the counter says 4.",
+    "code": "marks = [35, 91, 40, 58]\nsteps = 0\nfor mark in marks:\n    steps += 1\n    if mark == 91:\n        print(\"found\")\nprint(steps)",
+    "fix": "marks = [35, 91, 40, 58]\nsteps = 0\nfor mark in marks:\n    steps += 1\n    if mark == 91:\n        break\nprint(steps)",
+    "output": "found\n4",
+    "explanation": "Nothing tells the loop to stop, so it keeps checking 40 and 58 after the match. break ends the search at 91, and the count is 2."
+  },
+  {
+    "id": "py-algorithms-007",
+    "type": "predict",
+    "topic": "algorithms",
+    "level": 2,
+    "hook": "find hands back where the dish sits. Where's poha?",
+    "code": "def find(menu, dish):\n    for spot in range(len(menu)):\n        if menu[spot] == dish:\n            return spot\n    return -1\nmenu = [\"chai\", \"dosa\", \"poha\"]\nprint(find(menu, \"poha\"))",
+    "options": [
+      "2",
+      "3",
+      "poha",
+      "-1"
+    ],
+    "answer": "2",
+    "explanation": "Spots start at 0: chai is 0, dosa 1, poha 2. return hands back the spot the moment it matches, and the function stops there."
+  },
+  {
+    "id": "py-algorithms-008",
+    "type": "predict",
+    "topic": "algorithms",
+    "level": 2,
+    "note": "-1 means not found",
+    "hook": "Same find, but vada isn't on the menu. What comes back?",
+    "code": "def find(menu, dish):\n    for spot in range(len(menu)):\n        if menu[spot] == dish:\n            return spot\n    return -1\nmenu = [\"chai\", \"dosa\", \"poha\"]\nprint(find(menu, \"vada\"))",
+    "options": [
+      "-1",
+      "None",
+      "3",
+      "Error"
+    ],
+    "answer": "-1",
+    "explanation": "The loop checks all three dishes without a match, so it ends and the line after it runs: return -1. No real spot is ever -1, so it clearly means not found."
+  },
+  {
+    "id": "py-algorithms-009",
+    "type": "bug",
+    "topic": "algorithms",
+    "level": 2,
+    "hook": "dosa is right there, yet find says it's missing.",
+    "code": "def find(menu, dish):\n    for spot in range(len(menu)):\n        if menu[spot] == dish:\n            return spot\n        return -1\nmenu = [\"chai\", \"dosa\", \"poha\"]\nprint(find(menu, \"dosa\"))",
+    "fix": "def find(menu, dish):\n    for spot in range(len(menu)):\n        if menu[spot] == dish:\n            return spot\n    return -1\nmenu = [\"chai\", \"dosa\", \"poha\"]\nprint(find(menu, \"dosa\"))",
+    "output": "-1",
+    "explanation": "Inside the loop, return -1 runs right after checking chai, and the function quits. Moved out of the loop, it only runs once every dish has been checked."
+  },
+  {
+    "id": "py-algorithms-010",
+    "type": "order",
+    "topic": "algorithms",
+    "level": 2,
+    "hook": "Write the search, then ask it where dal sits.",
+    "code": "def find(menu, dish):\n    for spot in range(len(menu)):\n        if menu[spot] == dish:\n            return spot\n    return -1\nprint(find([\"tea\", \"dal\"], \"dal\"))",
+    "output": "1",
+    "explanation": "def opens the function, the loop walks the spots, and the if checks each one. return spot sits inside the if; return -1 waits until the loop ends. The call comes last, once find exists."
+  },
+  {
+    "id": "py-algorithms-011",
+    "type": "syntax",
+    "topic": "algorithms",
+    "level": 2,
+    "note": "sorted: smallest to biggest",
+    "hook": "Guess a number from 1 to 100. Always guess the middle.",
+    "code": "low, high, tries = 1, 100, []\nwhile 37 not in tries:\n    mid = (low + high) // 2\n    tries.append(mid)\n    if mid < 37: low = mid + 1\n    else: high = mid - 1\nprint(tries)",
+    "output": "[50, 25, 37]",
+    "body": "This is **binary search**. The numbers are **sorted** (in order, smallest to biggest), so one guess tells you which half to throw away. 50 is too big, so only 1 to 49 is left. 25 is too small: 26 to 49. Then 37. An `if` with one short line can sit on the same line."
+  },
+  {
+    "id": "py-algorithms-012",
+    "type": "truefalse",
+    "topic": "algorithms",
+    "level": 2,
+    "hook": "Guess the middle: any number from 1 to 100 within 7 tries.",
+    "answer": "True",
+    "explanation": "Each guess halves what's left: 100, 50, 25, 12, 6, 3, 1. By the 7th guess only one number is left. The proof tries all 100 secrets.",
+    "proof": "def count(secret):\n    low, high, tries = 1, 100, []\n    while secret not in tries:\n        mid = (low + high) // 2\n        tries.append(mid)\n        if mid < secret: low = mid + 1\n        else: high = mid - 1\n    return len(tries)\nprint(max(count(s) for s in range(1, 101)) <= 7)"
+  },
+  {
+    "id": "py-algorithms-013",
+    "type": "order",
+    "topic": "algorithms",
+    "level": 2,
+    "hook": "Halve 1,000 items again and again, until one is left.",
+    "code": "items = 1000\nwhile items > 1:\n    items = items // 2\n    print(items)",
+    "output": "500\n250\n125\n62\n31\n15\n7\n3\n1",
+    "explanation": "items must exist before while can test it. Inside, each turn halves it first and prints after, so you see 500 down to 1. Nine halvings: that's binary search's whole job on 1,000 items."
+  },
+  {
+    "id": "py-algorithms-014",
+    "type": "predict",
+    "topic": "algorithms",
+    "level": 2,
+    "hook": "Linear search for 999 among 1,000 numbers. How many steps?",
+    "code": "steps = 0\nfor number in range(1000):\n    steps += 1\n    if number == 999:\n        break\nprint(steps)",
+    "options": [
+      "1000",
+      "999",
+      "10",
+      "1"
+    ],
+    "answer": "1000",
+    "explanation": "range(1000) runs from 0 to 999, and 999 is the very last one. Linear search checks all 1,000 numbers to reach it, counting 1 per check."
+  },
+  {
+    "id": "py-algorithms-015",
+    "type": "predict",
+    "topic": "algorithms",
+    "level": 2,
+    "doodle": "rocket",
+    "hook": "Same 1,000 numbers, but halving. How many guesses to 999?",
+    "code": "low, high, tries = 0, 999, []\nwhile 999 not in tries:\n    mid = (low + high) // 2\n    tries.append(mid)\n    if mid < 999: low = mid + 1\n    else: high = mid - 1\nprint(len(tries))",
+    "options": [
+      "10",
+      "1000",
+      "500",
+      "3"
+    ],
+    "answer": "10",
+    "explanation": "Each guess throws away half of what's left, and 1,000 can only be halved about 10 times. So 10 guesses instead of 1,000 steps."
+  },
+  {
+    "id": "py-algorithms-016",
+    "type": "predict",
+    "topic": "algorithms",
+    "level": 2,
+    "hook": "Binary search on a sorted list. Which spot holds 42?",
+    "code": "nums = [5, 7, 15, 30, 42, 63, 88]\nlow, high = 0, len(nums) - 1\nwhile low < high:\n    mid = (low + high) // 2\n    if nums[mid] >= 42: high = mid\n    else: low = mid + 1\nprint(low)",
+    "options": [
+      "4",
+      "5",
+      "42",
+      "3"
+    ],
+    "answer": "4",
+    "explanation": "Middle spot 3 holds 30, too small, so low jumps to 4. Spot 5 holds 63, so high drops to 5. Spot 4 holds 42: high drops to 4 and they meet.",
+    "body": "Here low and high are **spots** in the list, not the numbers themselves. If the middle item is 42 or bigger, 42 is at the middle or to its left, so `high = mid` keeps it in range. If it's smaller, 42 must be to the right. The loop stops when low and high meet."
+  },
+  {
+    "id": "py-algorithms-017",
+    "type": "bug",
+    "topic": "algorithms",
+    "level": 2,
+    "note": "halving needs order",
+    "hook": "15 is right there in the list. The search says it isn't.",
+    "code": "nums = [42, 7, 88, 15, 63, 30, 5]\nlow, high = 0, len(nums) - 1\nwhile low < high:\n    mid = (low + high) // 2\n    if nums[mid] >= 15: high = mid\n    else: low = mid + 1\nprint(nums[low] == 15)",
+    "fix": "nums = [5, 7, 15, 30, 42, 63, 88]\nlow, high = 0, len(nums) - 1\nwhile low < high:\n    mid = (low + high) // 2\n    if nums[mid] >= 15: high = mid\n    else: low = mid + 1\nprint(nums[low] == 15)",
+    "output": "False",
+    "explanation": "Binary search trusts that smaller numbers sit to the left. In a jumbled list that's false, so it throws away the half holding 15. Sort the list first and it works."
+  },
+  {
+    "id": "py-algorithms-018",
+    "type": "syntax",
+    "topic": "algorithms",
+    "level": 2,
+    "hook": "Big O: how the work grows as the list grows.",
+    "code": "def count_steps(items):\n    steps = 0\n    for item in items:\n        steps += 1\n    return steps\nprint(count_steps(range(10)))\nprint(count_steps(range(1000)))",
+    "output": "10\n1000",
+    "body": "**Big O** is a short label for how the work grows as the list gets bigger. `n` stands for the number of items. A loop that visits each item once is **O(n)**: 10 items, 10 steps; 1,000 items, 1,000 steps. Linear search is O(n). The O is for *order*, as in *order of size*."
+  },
+  {
+    "id": "py-algorithms-019",
+    "type": "quiz",
+    "topic": "algorithms",
+    "level": 2,
+    "hook": "marks[0] in a list of a million. How much work is that?",
+    "options": [
+      "One step: O(1), whatever the size",
+      "A million steps: O(n)",
+      "About 20 steps: O(log n)",
+      "It depends on the mark"
+    ],
+    "answer": "One step: O(1), whatever the size",
+    "explanation": "A list knows where each spot is, so marks[0] jumps straight there. Work that stays the same however big the list grows is O(1)."
+  },
+  {
+    "id": "py-algorithms-020",
+    "type": "predict",
+    "topic": "algorithms",
+    "level": 2,
+    "note": "log n: the halving one",
+    "hook": "A list a thousand times bigger. How many more halvings?",
+    "code": "for size in [1000, 1000000]:\n    steps = 0\n    while size > 1:\n        size = size // 2\n        steps += 1\n    print(steps)",
+    "options": [
+      "9\n19",
+      "9\n9000",
+      "9\n9",
+      "1000\n1000000"
+    ],
+    "answer": "9\n19",
+    "explanation": "About 10 halvings shrink a list 1,000 times, so a list 1,000 times bigger needs only about 10 more. Work that grows this slowly is O(log n): log counts the halvings."
+  },
+  {
+    "id": "py-algorithms-021",
+    "type": "truefalse",
+    "topic": "algorithms",
+    "level": 2,
+    "hook": "Binary search on 2,000 items takes twice the steps of 1,000.",
+    "answer": "False",
+    "explanation": "Doubling the list adds just one halving: the first guess cuts 2,000 back to 1,000. That slow growth is O(log n).",
+    "proof": "def halvings(size):\n    steps = 0\n    while size > 1:\n        size = size // 2\n        steps += 1\n    return steps\nprint(halvings(2000) == 2 * halvings(1000))"
+  },
+  {
+    "id": "py-algorithms-022",
+    "type": "predict",
+    "topic": "algorithms",
+    "level": 2,
+    "doodle": "cricket",
+    "hook": "Every player faces every player. How many steps for three?",
+    "code": "team = [\"Gill\", \"Pant\", \"Virat\"]\nsteps = 0\nfor first in team:\n    for second in team:\n        steps += 1\nprint(steps)",
+    "options": [
+      "9",
+      "3",
+      "6",
+      "27"
+    ],
+    "answer": "9",
+    "explanation": "For each of the 3 outer turns, the inner loop runs all 3 times: 3 × 3 = 9. Work that grows as items × items is O(n²).",
+    "body": "A **loop inside a loop** multiplies. 10 players means 10 × 10 = 100 steps; 1,000 means a million. Big O writes this as **O(n²)**, said *n squared*. It's fine for small lists, but it gets slow fast."
+  },
+  {
+    "id": "py-algorithms-023",
+    "type": "order",
+    "topic": "algorithms",
+    "level": 2,
+    "hook": "Count a loop inside a loop over 10 items.",
+    "code": "def pair_steps(items):\n    steps = 0\n    for first in items:\n        for second in items:\n            steps += 1\n    return steps\nprint(pair_steps(range(10)))",
+    "output": "100",
+    "explanation": "steps starts at 0 before any looping. The inner loop sits inside the outer one, and adding 1 sits inside both. return comes after both loops, and the call needs the finished function. 10 × 10 = 100."
+  },
+  {
+    "id": "py-algorithms-024",
+    "type": "quiz",
+    "topic": "algorithms",
+    "level": 2,
+    "hook": "An O(n²) recipe takes 100 steps for 10 items. And for 1,000?",
+    "options": [
+      "About 1,000,000 steps",
+      "About 10,000 steps",
+      "About 1,000 steps",
+      "About 100 steps"
+    ],
+    "answer": "About 1,000,000 steps",
+    "explanation": "O(n²) means items × items. 1,000 × 1,000 is a million. The list grew 100 times, but the work grew 10,000 times."
+  },
+  {
+    "id": "py-algorithms-025",
+    "type": "syntax",
+    "topic": "algorithms",
+    "level": 2,
+    "doodle": "squiggle",
+    "hook": "Sort by hand: the big numbers bubble to the end.",
+    "code": "runs = [45, 82, 12, 60]\nfor turn in range(len(runs)):\n    for i in range(len(runs) - 1):\n        pair = runs[i], runs[i+1]\n        runs[i] = min(pair)\n        runs[i+1] = max(pair)\nprint(runs)",
+    "output": "[12, 45, 60, 82]",
+    "body": "**Bubble sort** walks the list comparing neighbours, spot `i` and spot `i+1`, putting the smaller one first. Each walk pushes the biggest leftover number to the end, like a bubble rising. Repeat once per item and it's sorted. It's a loop inside a loop, so it's O(n²)."
+  },
+  {
+    "id": "py-algorithms-026",
+    "type": "predict",
+    "topic": "algorithms",
+    "level": 2,
+    "hook": "Just one walk of bubble sort. What does the list look like?",
+    "code": "runs = [82, 45, 60, 12]\nfor i in range(len(runs) - 1):\n    pair = runs[i], runs[i+1]\n    runs[i] = min(pair)\n    runs[i+1] = max(pair)\nprint(runs)",
+    "options": [
+      "[45, 60, 12, 82]",
+      "[12, 45, 60, 82]",
+      "[45, 82, 60, 12]",
+      "[82, 60, 45, 12]"
+    ],
+    "answer": "[45, 60, 12, 82]",
+    "explanation": "82 is carried right at every comparison until it reaches the end. 12 only moves one spot left, so one walk isn't enough. More walks finish the job."
+  },
+  {
+    "id": "py-algorithms-027",
+    "type": "bug",
+    "topic": "algorithms",
+    "level": 2,
+    "note": "the last spot has no neighbour",
+    "hook": "Bubble sort crashes on its very first walk. Why?",
+    "code": "runs = [45, 82, 12, 60]\nfor turn in range(len(runs)):\n    for i in range(len(runs)):\n        pair = runs[i], runs[i+1]\n        runs[i] = min(pair)\n        runs[i+1] = max(pair)\nprint(runs)",
+    "fix": "runs = [45, 82, 12, 60]\nfor turn in range(len(runs)):\n    for i in range(len(runs) - 1):\n        pair = runs[i], runs[i+1]\n        runs[i] = min(pair)\n        runs[i+1] = max(pair)\nprint(runs)",
+    "error": "IndexError",
+    "explanation": "When i reaches 3, the last spot, runs[i+1] asks for spot 4, which doesn't exist. Four items have only three neighbour pairs, so the inner range stops one early."
+  },
+  {
+    "id": "py-algorithms-028",
+    "type": "syntax",
+    "topic": "algorithms",
+    "level": 2,
+    "hook": "A set or a dictionary jumps straight to the answer.",
+    "code": "menu = {\"chai\": 10, \"dosa\": 40}\nprint(\"dosa\" in menu)\nprint(\"vada\" in menu)",
+    "output": "True\nFalse",
+    "body": "`in` on a **list** is a linear search: it checks item after item, O(n). A **set** or **dictionary** works out where each key lives from the key itself, like a locker number, and looks only there. So `in` takes about one step whatever the size: O(1). Lots of `in` checks? Use a set."
+  },
+  {
+    "id": "py-algorithms-029",
+    "type": "truefalse",
+    "topic": "algorithms",
+    "level": 2,
+    "hook": "Checking in on a set of 1,000 looks at all 1,000 items.",
+    "answer": "False",
+    "explanation": "A set works out where an item would live and looks only there, so it's about one look. A list is the one that checks item after item.",
+    "proof": "looks = 0\nclass Dish:\n    def __init__(self, name):\n        self.name = name\n    def __eq__(self, other):\n        global looks\n        looks += 1\n        return self.name == other.name\n    def __hash__(self):\n        return hash(self.name)\nmenu = set(Dish(str(n)) for n in range(1000))\nassert Dish(\"999\") in menu\nprint(looks == 1000)"
+  },
+  {
+    "id": "py-algorithms-030",
+    "type": "quiz",
+    "topic": "algorithms",
+    "level": 2,
+    "hook": "Your app must sort a million marks. What should you use?",
+    "options": [
+      "Python's own sorted(marks)",
+      "Your own bubble sort",
+      "A loop inside a loop you write",
+      "Sort them by hand first"
+    ],
+    "answer": "Python's own sorted(marks)",
+    "explanation": "Bubble sort on a million items is about a million million steps. sorted uses Timsort, tuned by experts for years. Write a sort to learn; use sorted for real work."
+  },
+  {
+    "id": "py-algorithms-031",
+    "type": "quiz",
+    "topic": "algorithms",
+    "level": 2,
+    "hook": "The list grows from 1,000 to 1,000,000. Which barely notices?",
+    "options": [
+      "Binary search on a sorted list",
+      "Linear search",
+      "Bubble sort",
+      "A loop inside a loop"
+    ],
+    "answer": "Binary search on a sorted list",
+    "explanation": "Binary search is O(log n): about 10 halvings become about 20. Linear search grows 1,000 times; the loop inside a loop, a million times."
+  },
+  {
+    "id": "py-algorithms-032",
+    "type": "predict",
+    "topic": "algorithms",
+    "level": 3,
+    "mood": "arcade",
+    "hook": "Boss level: 100 players, two counters. What does each count?",
+    "code": "team = range(100)\nouter, inner = 0, 0\nfor first in team:\n    outer += 1\n    for second in team:\n        inner += 1\nprint(outer, inner)",
+    "options": [
+      "100 10000",
+      "100 100",
+      "100 200",
+      "10000 10000"
+    ],
+    "answer": "100 10000",
+    "explanation": "outer adds 1 once per player: O(n), 100 steps. inner sits inside both loops, so it runs 100 times for each of 100 players: O(n²), 10,000 steps."
+  },
+  {
+    "id": "py-algorithms-033",
+    "type": "syntax",
+    "topic": "algorithms",
+    "level": 2,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: race linear search against binary search.",
+    "code": "runs = list(range(1, 101))\nlinear, binary, low = 0, 0, 0\nhigh = len(runs) - 1\nfor run in runs:\n    linear += 1\n    if run == 91: break\nwhile low < high:\n    mid = (low + high) // 2\n    binary += 1\n    if runs[mid] >= 91: high = mid\n    else: low = mid + 1\nprint(linear, binary)",
+    "output": "91 6",
+    "body": "Type this into a real file and run it. Both searches hunt for 91: linear checks one by one, binary halves. Then swap in your own **sorted** list and target (change both 91s), and try a list of 10,000. Which count barely moves?"
+  }
+]

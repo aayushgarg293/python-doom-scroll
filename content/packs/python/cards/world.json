@@ -305,5 +305,14 @@
     "doodle": "heart",
     "hook": "Pinterest's first version was built with a Python web toolkit.",
     "body": "Pinterest started in 2010 on Django, the Python toolkit for websites. It kept growing on Python as millions of people pinned recipes, outfits and room ideas."
+  },
+  {
+    "id": "py-world-035",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "snake",
+    "hook": "There's a Python that is written in Python.",
+    "body": "PyPy is a version of Python built mostly in a cut-down Python. It watches your program run and turns busy loops into fast machine code, so many programs run several times faster than in the usual Python."
   }
 ]
