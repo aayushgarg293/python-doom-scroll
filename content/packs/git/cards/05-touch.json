@@ -1,1 +1,128 @@
-[]
+[
+  {
+    "id": "git-touch-001",
+    "type": "syntax",
+    "topic": "touch",
+    "level": 1,
+    "hook": "One word makes a brand-new file appear.",
+    "code": "touch menu.txt\nls",
+    "output": "menu.txt",
+    "body": "`touch` makes a new, **empty** file: nothing inside, not even a blank line. Like `mkdir`, it prints nothing when it works, so `ls` is how you check the file is really there. Filling files with words comes a couple of topics from now.",
+    "note": "silent, but it worked",
+    "doodle": "sparkle"
+  },
+  {
+    "id": "git-touch-002",
+    "type": "truefalse",
+    "topic": "touch",
+    "level": 1,
+    "hook": "Touching a file that already has words in it wipes them.",
+    "files": {
+      "menu.txt": "chai\nsamosa\n"
+    },
+    "answer": "False",
+    "explanation": "If the file exists, touch only updates its \"last changed\" time, which is where the name comes from. The words inside stay exactly as they were.",
+    "proof": "touch menu.txt\n[ \"$(cat menu.txt)\" = \"$(printf 'chai\\nsamosa')\" ] && echo False || echo True",
+    "doodle": "heart"
+  },
+  {
+    "id": "git-touch-003",
+    "type": "predict",
+    "topic": "touch",
+    "level": 1,
+    "hook": "Two touches, one with .txt and one without. How many files?",
+    "code": "touch menu\ntouch menu.txt\nls",
+    "options": [
+      "menu  menu.txt",
+      "menu.txt",
+      "menu",
+      "touch: cannot touch 'menu.txt': File exists"
+    ],
+    "answer": "menu  menu.txt",
+    "explanation": "`.txt` is just the end of the name, not magic. `menu` and `menu.txt` are two different names, so you get two files.",
+    "body": "An ending like `.txt` or `.py` is a hint for you and your apps about what's inside. The terminal doesn't care: a file called `menu` is a perfectly good file."
+  },
+  {
+    "id": "git-touch-004",
+    "type": "syntax",
+    "topic": "touch",
+    "level": 1,
+    "hook": "Need three files? Name them all in one touch.",
+    "code": "touch vada.txt chai.txt idli.txt\nls",
+    "output": "chai.txt  idli.txt  vada.txt",
+    "body": "Give `touch` several names, with a space between each, and it makes them all at once, just like `mkdir menu bills`. `ls` still lists them A to Z, whatever order you typed.",
+    "doodle": "chai"
+  },
+  {
+    "id": "git-touch-005",
+    "type": "predict",
+    "topic": "touch",
+    "level": 1,
+    "hook": "Touch the same file twice. Does the terminal complain?",
+    "code": "touch menu.txt\ntouch menu.txt\nls",
+    "options": [
+      "menu.txt",
+      "menu.txt  menu.txt",
+      "touch: cannot touch 'menu.txt': File exists\nmenu.txt",
+      "menu(1).txt  menu.txt"
+    ],
+    "answer": "menu.txt",
+    "explanation": "The second touch finds the file already there and just leaves it be. No copy, no error, unlike `mkdir`, which says \"File exists\".",
+    "doodle": "question"
+  },
+  {
+    "id": "git-touch-006",
+    "type": "bug",
+    "topic": "touch",
+    "level": 1,
+    "hook": "This file was meant to land inside shop. Spot the slip.",
+    "code": "mkdir bills\ntouch shop/menu.txt\nls shop",
+    "fix": "mkdir shop\ntouch shop/menu.txt\nls shop",
+    "output": "touch: cannot touch 'shop/menu.txt': No such file or directory\nls: cannot access 'shop': No such file or directory",
+    "explanation": "`touch` makes files, never folders. `shop/menu.txt` means \"menu.txt inside shop\", so `shop` must exist first. The first line made `bills` instead.",
+    "quirk": "On a Mac the error reads \"touch: shop/menu.txt: No such file or directory\". Same problem, shorter words."
+  },
+  {
+    "id": "git-touch-007",
+    "type": "order",
+    "topic": "touch",
+    "level": 1,
+    "hook": "Make a shop folder with a menu file inside it.",
+    "code": "mkdir shop\ncd shop\ntouch menu.txt\nls",
+    "output": "menu.txt",
+    "explanation": "Make the folder, step into it, make the file there, then look. Touch before `cd` and the file lands in your home folder instead.",
+    "doodle": "arrow"
+  },
+  {
+    "id": "git-touch-008",
+    "type": "predict",
+    "topic": "touch",
+    "level": 2,
+    "mood": "arcade",
+    "hook": "Boss round: a space sneaks in after the folder's name.",
+    "code": "mkdir shop\ntouch shop menu.txt\nls\nls shop",
+    "options": [
+      "menu.txt  shop",
+      "shop\nmenu.txt",
+      "touch: cannot touch 'shop': File exists",
+      "shop"
+    ],
+    "answer": "menu.txt  shop",
+    "explanation": "The space split it into two names: `shop` (already there, so touch leaves it be) and `menu.txt`, made right here at home. `ls shop` prints nothing: the folder is empty.",
+    "body": "To put a file inside a folder, join them with a slash: `touch shop/menu.txt`. A space always means \"next name\"."
+  },
+  {
+    "id": "git-touch-009",
+    "type": "syntax",
+    "topic": "touch",
+    "level": 1,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: build a tiny shop with real files.",
+    "code": "mkdir chai-shop\ncd chai-shop\ntouch menu.txt prices.txt\nls\ntouch menu.txt\nls",
+    "output": "menu.txt  prices.txt\nmenu.txt  prices.txt",
+    "body": "Open a terminal (Terminal on a Mac, Git Bash on Windows) and type these one at a time. Then open the `chai-shop` folder in Finder or Explorer: the two files are there, both empty. Touching `menu.txt` again changed nothing you can see.",
+    "doodle": "chai"
+  }
+]
