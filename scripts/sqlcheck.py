@@ -12,7 +12,7 @@ and MySQL, so the same query also runs three more ways, and all must agree:
     default ('pune' = 'Pune' is true there);
   * DuckDB, a strict database that behaves like PostgreSQL: it refuses a
     GROUP BY that names a column it can't pick, divides 7 / 2 as 3.5 (MySQL
-    does too; PostgreSQL gives 3), treats "double quotes" as names, and sorts
+    does too; PostgreSQL gives 3, so / needs a decimal on one side), treats "double quotes" as names, and sorts
     NULLs last;
   * DuckDB again, with every table's rows added in the opposite order, so a
     result that depends on the order rows happen to be stored in (LIMIT
@@ -65,6 +65,7 @@ ERROR_KINDS: dict[str, str] = {
     "table already exists": r"table \S+ already exists",
     "wrong number of values": r"values for \d+ columns|has \d+ columns but \d+ values were supplied|same number of terms",
     "aggregate misuse": r"misuse of aggregate",
+    "window misuse": r"misuse of window function",  # e.g. ROW_NUMBER() in WHERE
 }
 
 # Things that work in SQLite but not the same way in PostgreSQL and MySQL.
@@ -72,7 +73,6 @@ ERROR_KINDS: dict[str, str] = {
 LINTS: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r'"'), 'double quotes: use single quotes for text (PostgreSQL reads "x" as a column name, MySQL as text)'),
     (re.compile(r"\|\|"), "|| joins text in PostgreSQL and SQLite but means OR in MySQL: use CONCAT(a, b)"),
-    (re.compile(r"/"), "/ divides whole numbers differently (7 / 2 is 3 in PostgreSQL, 3.5000 in MySQL)"),
     (re.compile(r"=="), "== is SQLite-only: use ="),
     (re.compile(r"\bLIMIT\s+\d+\s*,", re.I), "LIMIT a, b is MySQL-only: use LIMIT b OFFSET a"),
     (re.compile(r"\b(IFNULL|IIF|GROUP_CONCAT|TOTAL|PRINTF|INSTR|TYPEOF|DATETIME|STRFTIME|JULIANDAY|UNIXEPOCH|RANDOM|ISNULL)\s*\(", re.I),
@@ -203,12 +203,56 @@ def normalize(v: object) -> object:
     return v
 
 
+DIVISION_MESSAGE = ("/ divides whole numbers differently (7 / 2 is 3 in PostgreSQL and SQLite, 3.5000 in MySQL): "
+                    "make one side a decimal, as in 7 * 1.0 / 2 or 100.0 * passed / total")
+DECIMAL = re.compile(r"(?<![\w.])\d+\.\d+")
+# Words that end the term on the left of a /, e.g. SELECT in "SELECT 7 / 2".
+TERM_START = re.compile(r"\b(SELECT|WHERE|AND|OR|NOT|THEN|ELSE|WHEN|CASE|ON|BY|HAVING|SET|AS|IN|IS|LIKE|BETWEEN)\b", re.I)
+
+
+def left_term(masked: str, slash: int) -> str:
+    """The multiplication chain just left of the / at `slash`: "100.0 * passed" in "ROUND(100.0 * passed / total, 1)"."""
+    depth, j = 0, slash - 1
+    while j >= 0:
+        c = masked[j]
+        if c == ")":
+            depth += 1
+        elif c == "(":
+            if depth == 0:
+                break
+            depth -= 1
+        elif depth == 0 and c in "+-,=<>;":
+            break
+        j -= 1
+    term = masked[j + 1:slash]
+    starts = [m.end() for m in TERM_START.finditer(term)]
+    return term[starts[-1]:] if starts else term
+
+
+def whole_number_division(masked: str) -> bool:
+    """A / with no decimal number on either side, which PostgreSQL and MySQL work out differently.
+
+    Allowed: a decimal in the multiplication just before it (7 * 1.0 / 2, 100.0 * passed / total)
+    or straight after it (marks / 2.0). Not allowed: passed / total * 100.0, which divides first.
+    """
+    for m in re.finditer(r"/", masked):
+        right = masked[m.end():]
+        if re.match(r"\s*\(?\s*\d+\.\d+", right):
+            continue
+        if DECIMAL.search(left_term(masked, m.start())):
+            continue
+        return True
+    return False
+
+
 def lint(sql: str) -> list[str]:
     masked = mask(sql)
     problems = []
     for pattern, message in LINTS:
         if pattern.search(masked):
             problems.append(message)
+    if whole_number_division(masked):
+        problems.append(DIVISION_MESSAGE)
     return problems
 
 

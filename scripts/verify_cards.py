@@ -123,7 +123,7 @@ TRACE_ONLY_FIELDS = {"watch", "rows", "blank"}
 # Timings change from run to run (and phone to phone), so no card may rest on one.
 TIMING = re.compile(r"^\s*(?:import\s+(?:time|timeit)\b|from\s+(?:time|timeit)\s+import\b)", re.M)
 SQL_ONLY_FIELDS = {"setup", "tables", "quirk"}
-PYTHON_ONLY_FIELDS = {"traceback", "alt", "rule", "judgement"}
+PYTHON_ONLY_FIELDS = {"traceback", "alt", "rule", "judgement", "before", "pytest"}
 QUIRK_MAX_WORDS = 25
 OUTPUT_FORMATS = {"text", "table"}
 ALLOWED_TAGS = {"try-it"}

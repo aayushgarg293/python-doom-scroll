@@ -161,6 +161,46 @@
         "sindoor",
         "mint"
       ]
+    },
+    {
+      "id": "with",
+      "title": "WITH & views",
+      "order": 15,
+      "colors": [
+        "neel",
+        "haldi",
+        "gulabi"
+      ]
+    },
+    {
+      "id": "ranking",
+      "title": "Ranking",
+      "order": 16,
+      "colors": [
+        "sindoor",
+        "peacock",
+        "cobalt"
+      ]
+    },
+    {
+      "id": "running",
+      "title": "Running totals",
+      "order": 17,
+      "colors": [
+        "mint",
+        "gulabi",
+        "neel"
+      ]
+    },
+    {
+      "id": "text",
+      "title": "Text, numbers & safety",
+      "order": 18,
+      "colors": [
+        "haldi",
+        "sindoor",
+        "peacock"
+      ]
     }
   ],
   "sprinkleTopics": [
@@ -198,6 +238,10 @@
     "cards/12-case.json",
     "cards/13-combining.json",
     "cards/14-morejoins.json",
+    "cards/15-with.json",
+    "cards/16-ranking.json",
+    "cards/17-running.json",
+    "cards/18-text.json",
     "cards/history.json",
     "cards/world.json"
   ]

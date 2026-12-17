@@ -295,5 +295,84 @@
     "note": "a table about tables",
     "hook": "Every SQLite database keeps a table listing its own tables.",
     "body": "It's called `sqlite_schema` (older versions say `sqlite_master`), and you can SELECT from it like any table. Each row describes one table, index or view, with the exact CREATE statement that made it. PostgreSQL and MySQL keep the same kind of list too, under the name `information_schema`."
+  },
+  {
+    "id": "sql-world-033",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "star",
+    "note": "a tie skips the next place",
+    "hook": "Two golds, no silver: the Olympics rank ties like RANK().",
+    "body": "At the Tokyo 2020 Olympics, high jumpers Mutaz Essa Barshim and Gianmarco Tamberi tied, and chose to share the gold. No silver was given; the next jumper got bronze. That's **standard competition ranking**: 1, 1, 3. SQL's RANK() counts the same way. DENSE_RANK() closes the gap instead: 1, 1, 2."
+  },
+  {
+    "id": "sql-world-034",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "game",
+    "note": "next column breaks the tie",
+    "hook": "A football league table is just ORDER BY with tie-breakers.",
+    "body": "England's Premier League sorts teams by points. Level on points? Goal difference decides, then goals scored. In SQL that's `ORDER BY points DESC, goal_diff DESC, goals_for DESC`: each extra column only matters where the ones before it tie. Cricket tables often break ties on points with net run rate, the same way."
+  },
+  {
+    "id": "sql-world-035",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "speech",
+    "hook": "Stack Overflow has a whole tag for one puzzle: top per group.",
+    "body": "The best mark in each subject. The newest order from each customer. Programmers call this puzzle **greatest-n-per-group**, and Stack Overflow has a tag with that very name, full of questions. Before window functions, the answers needed tricky joins. Now ROW_NUMBER() OVER (PARTITION BY ...) in a WITH, then a WHERE on that number, does it."
+  },
+  {
+    "id": "sql-world-036",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "game",
+    "note": "one query, whole puzzle",
+    "hook": "SQLite's manual has one query that solves a Sudoku.",
+    "body": "SQLite's page on WITH ends with some deliberately over-the-top examples of WITH RECURSIVE. One query draws the Mandelbrot set, a famous swirly pattern from maths, as text art. Another solves a Sudoku, trying digits square by square until every one fits. The same trick that counts from 1 to 5 can crack a whole puzzle."
+  },
+  {
+    "id": "sql-world-037",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "snake",
+    "note": "? keeps text as text",
+    "hook": "Python's own manual warns you not to glue text into SQL.",
+    "body": "Python's `sqlite3` manual says building queries with string tools invites SQL injection. Instead you write a **placeholder**, `?`, where a value goes: `WHERE name = ?`, then pass the value separately. The database gets the query and the value apart, so whatever someone typed is only ever data, never a command. Other databases work the same way."
+  },
+  {
+    "id": "sql-world-038",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "bug",
+    "note": "the fix: parameters",
+    "hook": "Security experts ranked injection the top web risk, three times running.",
+    "body": "OWASP, an open community of security experts, publishes a list of the ten biggest risks for web apps. Injection, SQL injection included, was number one in the 2010, 2013 and 2017 editions, and third in 2021. Its main advice: **parameterised queries**, where values travel separately from the SQL, so typed text can't become a command."
+  },
+  {
+    "id": "sql-world-039",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "chai",
+    "note": "₹500 is 50000 paise",
+    "hook": "Payment apps count your money in paise, not rupees.",
+    "body": "Razorpay and Stripe both take amounts in the smallest unit of money: to charge ₹500, an app sends 50000 paise. Why? Computers can't store most decimals, like 0.1, exactly, so sums of them can drift by tiny amounts. Whole numbers add up exactly. In a database, keep money as whole paise, or in a DECIMAL column, never FLOAT."
+  },
+  {
+    "id": "sql-world-040",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "question",
+    "note": "text should stay text",
+    "hook": "Scientists renamed human genes because Excel kept turning them into dates.",
+    "body": "Genes have short names like SEPT1 and MARCH1. Type those into Excel and it helpfully changes them to dates: 1 September, 1 March. A 2016 study found such mix-ups in about a fifth of papers that shared gene lists in Excel files. In 2020 the official naming committee gave up and renamed them, to SEPTIN1 and MARCHF1."
   }
 ]
