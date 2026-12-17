@@ -1,1 +1,474 @@
-[]
+[
+  {
+    "id": "dsa-hashing-001",
+    "type": "syntax",
+    "topic": "hashing",
+    "level": 1,
+    "note": "% gives the remainder",
+    "doodle": "idea",
+    "hook": "A dictionary never searches. So how does it find things?",
+    "code": "shelves = 8\nkey = 13\nprint(hash(key))\nprint(hash(key) % shelves)",
+    "output": "13\n5",
+    "body": "Python runs every key through a **hash function**: a recipe that turns a key into a number, its **hash**. The remainder after dividing by the number of shelves (called **buckets**) picks one shelf. To find 13 later, Python does the same sum and looks on shelf 5 only. No searching, so a **lookup** takes about one step."
+  },
+  {
+    "id": "dsa-hashing-002",
+    "type": "quiz",
+    "topic": "hashing",
+    "level": 1,
+    "hook": "Is 4021 in a set of a million? How many checks?",
+    "options": [
+      "About 1",
+      "About 20",
+      "About 500,000",
+      "All 1,000,000"
+    ],
+    "answer": "About 1",
+    "explanation": "The hash of 4021 points to one shelf, so Python checks about one item, however big the set is. That's O(1), constant time, on average."
+  },
+  {
+    "id": "dsa-hashing-003",
+    "type": "truefalse",
+    "topic": "hashing",
+    "level": 2,
+    "hook": "Double the set, and a lookup still takes about one check.",
+    "answer": "True",
+    "explanation": "The shelf comes from the key's hash, not from the set's size. With 1,000 items or 2,000, a lookup compares about one item: O(1).",
+    "proof": "checks = 0\nclass Roll:\n    def __init__(self, n):\n        self.n = n\n    def __hash__(self):\n        return hash(self.n)\n    def __eq__(self, other):\n        global checks\n        checks += 1\n        return self.n == other.n\ndef cost(size):\n    global checks\n    rolls = set(map(Roll, range(size)))\n    checks = 0\n    Roll(size - 1) in rolls\n    return checks\nprint(cost(1000) == cost(2000) == 1)"
+  },
+  {
+    "id": "dsa-hashing-004",
+    "type": "predict",
+    "topic": "hashing",
+    "level": 2,
+    "hook": "Eight shelves, two keys. Which shelves do they land on?",
+    "code": "shelves = 8\na = hash(5) % shelves\nb = hash(13) % shelves\nprint(a, b)",
+    "options": [
+      "5 5",
+      "5 13",
+      "5 6",
+      "0 5"
+    ],
+    "answer": "5 5",
+    "explanation": "hash(5) is 5 and hash(13) is 13, and both leave 5 after dividing by 8. Two keys on one shelf: that's called a collision."
+  },
+  {
+    "id": "dsa-hashing-005",
+    "type": "syntax",
+    "topic": "hashing",
+    "level": 2,
+    "note": "rare, but it happens",
+    "hook": "Two keys want the same shelf. Python still finds both.",
+    "code": "stalls = {5: \"chai\", 13: \"dosa\"}\nprint(stalls[13])\nprint(len(stalls))",
+    "output": "dosa\n2",
+    "body": "5 and 13 both want shelf 5: a **collision**. Python keeps both, moving the second key to another free shelf. On a lookup it compares keys along the way until it finds 13. Collisions are rare, so a lookup is O(1) in the **average case**. If every key collided, it would check them all: O(n), the **worst case**."
+  },
+  {
+    "id": "dsa-hashing-006",
+    "type": "truefalse",
+    "topic": "hashing",
+    "level": 2,
+    "hook": "If every key lands on one shelf, lookups check every key.",
+    "answer": "True",
+    "explanation": "With every key colliding, Python must compare its way through them, just like a list: O(n), the worst case. Good hash functions make this very rare.",
+    "proof": "checks = 0\nclass Roll:\n    def __init__(self, n):\n        self.n = n\n    def __hash__(self):\n        return 1\n    def __eq__(self, other):\n        global checks\n        checks += 1\n        return self.n == other.n\ntable = {Roll(n): n for n in range(100)}\nchecks = 0\nRoll(99) in table\nprint(checks == 100)"
+  },
+  {
+    "id": "dsa-hashing-007",
+    "type": "syntax",
+    "topic": "hashing",
+    "level": 2,
+    "hook": "A seat with two numbers can still be a key.",
+    "code": "seats = {(2, 5): \"Riya\"}\nseats[(3, 1)] = \"Arjun\"\nprint(seats[(3, 1)])\nprint(len(seats))",
+    "output": "Arjun\n2",
+    "body": "A key's hash says which shelf it sits on, so a key must never change. If it did, its hash would change and Python would look on the wrong shelf. So keys must be **hashable**: things that can't change, like numbers, text and tuples. A (row, seat) tuple makes a fine key for a grid."
+  },
+  {
+    "id": "dsa-hashing-008",
+    "type": "predict",
+    "topic": "hashing",
+    "level": 2,
+    "hook": "Swap the tuple for a list. Does the key still work?",
+    "code": "seats = {}\nseats[[2, 5]] = \"Riya\"\nprint(seats)",
+    "options": [
+      "{[2, 5]: 'Riya'}",
+      "{(2, 5): 'Riya'}",
+      "{}",
+      "Error"
+    ],
+    "answer": "Error",
+    "error": "TypeError",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 2, in <module>\n    seats[[2, 5]] = \"Riya\"\nTypeError: unhashable type: 'list'",
+    "explanation": "A list can change, so Python refuses to hash it: TypeError, unhashable type. For a key with parts, use a tuple."
+  },
+  {
+    "id": "dsa-hashing-009",
+    "type": "truefalse",
+    "topic": "hashing",
+    "level": 2,
+    "hook": "hash(\"chai\") gives the same number every time you run Python.",
+    "answer": "False",
+    "explanation": "Text hashes change from run to run, on purpose, to block attacks. Within one run they stay put, which is all a dict needs. It's also why a printed set of words can change order.",
+    "proof": "import subprocess, sys\ncode = 'print(hash(\"chai\"))'\ndef run(seed):\n    return subprocess.run(\n        [sys.executable, \"-c\", code],\n        env={\"PYTHONHASHSEED\": seed},\n        capture_output=True,\n        text=True).stdout\nprint(run(\"1\") == run(\"2\"))"
+  },
+  {
+    "id": "dsa-hashing-010",
+    "type": "syntax",
+    "topic": "hashing",
+    "level": 2,
+    "doodle": "book",
+    "hook": "Find the first roll number entered twice, in one walk.",
+    "code": "rolls = [104, 117, 109, 117, 104]\nseen = set()\nfor r in rolls:\n    if r in seen:\n        print(\"repeat:\", r)\n        break\n    seen.add(r)",
+    "output": "repeat: 117",
+    "body": "A set answers *have I seen this?* in one step. Walk the list once: if the number is already in `seen`, it's the repeat; if not, add it. n numbers, one O(1) check each: O(n) in all. Comparing every pair with two loops would be O(n²)."
+  },
+  {
+    "id": "dsa-hashing-011",
+    "type": "predict",
+    "topic": "hashing",
+    "level": 2,
+    "mood": "arcade",
+    "note": "r in seen checks every item",
+    "hook": "Seen is a list now. Double the input. How much more work?",
+    "code": "def checks(n):\n    seen, steps = [], 0\n    for r in range(n):\n        steps += len(seen)\n        seen.append(r)\n    return steps\nprint(checks(200) // checks(100))",
+    "options": [
+      "1",
+      "2",
+      "4",
+      "8"
+    ],
+    "answer": "4",
+    "explanation": "r in seen on a list checks every item, so the work is 0 + 1 + 2 + … Double n and it grows 4×: O(n²). With a set it would be O(n)."
+  },
+  {
+    "id": "dsa-hashing-012",
+    "type": "quiz",
+    "topic": "hashing",
+    "level": 2,
+    "hook": "An interviewer asks: does this list have any repeat? Fastest plan?",
+    "options": [
+      "Compare every pair: O(n²)",
+      "Sort, then check neighbours: O(n log n)",
+      "Keep a set of seen items: O(n)",
+      "Binary search each item: O(log n)"
+    ],
+    "answer": "Keep a set of seen items: O(n)",
+    "explanation": "One walk with an O(1) set check per item is O(n). Sorting works too, but O(n log n) is slower. Binary search needs a sorted list first."
+  },
+  {
+    "id": "dsa-hashing-013",
+    "type": "trace",
+    "topic": "hashing",
+    "level": 2,
+    "hook": "Drop the repeats but keep the order. What's in the blank?",
+    "code": "seen, unique = set(), []\nfor r in [3, 1, 3, 2, 1]:\n    if r not in seen:\n        seen.add(r)\n        unique.append(r)\nprint(unique)",
+    "watch": [
+      "r",
+      "unique"
+    ],
+    "rows": [
+      [
+        "–",
+        "[]"
+      ],
+      [
+        "3",
+        "[3]"
+      ],
+      [
+        "1",
+        "[3, 1]"
+      ],
+      [
+        "3",
+        "[3, 1]"
+      ],
+      [
+        "2",
+        "[3, 1, 2]"
+      ],
+      [
+        "1",
+        "[3, 1, 2]"
+      ]
+    ],
+    "blank": [
+      3,
+      1
+    ],
+    "options": [
+      "[3, 1]",
+      "[3, 1, 3]",
+      "[1, 3]",
+      "[3]"
+    ],
+    "answer": "[3, 1]",
+    "explanation": "3 is already in seen, so the if is skipped and unique stays [3, 1]. The set does the checking, the list keeps the order: O(n)."
+  },
+  {
+    "id": "dsa-hashing-014",
+    "type": "trace",
+    "topic": "hashing",
+    "level": 2,
+    "hook": "Count how often each score comes up. Fill in the last row.",
+    "code": "count = {}\nfor r in [4, 6, 4]:\n    count[r] = count.get(r, 0) + 1",
+    "watch": [
+      "r",
+      "count"
+    ],
+    "rows": [
+      [
+        "–",
+        "{}"
+      ],
+      [
+        "4",
+        "{4: 1}"
+      ],
+      [
+        "6",
+        "{4: 1, 6: 1}"
+      ],
+      [
+        "4",
+        "{4: 2, 6: 1}"
+      ]
+    ],
+    "blank": [
+      3,
+      1
+    ],
+    "options": [
+      "{4: 2, 6: 1}",
+      "{4: 1, 6: 1}",
+      "{6: 1, 4: 2}",
+      "{4: 1, 6: 2}"
+    ],
+    "answer": "{4: 2, 6: 1}",
+    "explanation": "4 is already a key, so get gives 1 and it becomes 2. It keeps its first place: a dict keeps keys in the order they were first added."
+  },
+  {
+    "id": "dsa-hashing-015",
+    "type": "order",
+    "topic": "hashing",
+    "level": 2,
+    "hook": "Which score came up most often? Tap the lines in order.",
+    "code": "count = {}\nfor r in [4, 6, 1, 6, 4, 6]:\n    count[r] = count.get(r, 0) + 1\nbest = max(count, key=count.get)\nprint(best, count[best])",
+    "output": "6 3",
+    "explanation": "Count everything in one walk first, then max picks the key with the biggest count. Two O(n) walks are still O(n).",
+    "body": "`max(count, key=count.get)` walks the keys, but compares them by `count.get(key)`, their counts. So it hands back the key that was counted most: 6, seen 3 times."
+  },
+  {
+    "id": "dsa-hashing-016",
+    "type": "syntax",
+    "topic": "hashing",
+    "level": 2,
+    "doodle": "cricket",
+    "hook": "Python ships a dictionary that does the counting for you.",
+    "code": "from collections import Counter\nballs = [4, 6, 1, 6, 4, 6]\ncount = Counter(balls)\nprint(count[6], count[2])",
+    "output": "3 0",
+    "body": "`Counter`, from the `collections` module, counts a list (or the letters of a text) in one line. Underneath it's a dict: item → how many times. A missing key gives 0 instead of a KeyError, so 2, never hit, counts 0."
+  },
+  {
+    "id": "dsa-hashing-017",
+    "type": "predict",
+    "topic": "hashing",
+    "level": 2,
+    "hook": "Which letter wins in malayalam? Counter knows.",
+    "code": "from collections import Counter\ncount = Counter(\"malayalam\")\nprint(count.most_common(1))",
+    "options": [
+      "[('a', 4)]",
+      "[('m', 2)]",
+      "('a', 4)",
+      "{'a': 4}"
+    ],
+    "answer": "[('a', 4)]",
+    "explanation": "most_common(1) gives a list holding the top (letter, count) pair. malayalam has four a's, more than any other letter."
+  },
+  {
+    "id": "dsa-hashing-018",
+    "type": "syntax",
+    "topic": "hashing",
+    "level": 2,
+    "note": "value in, index out",
+    "hook": "Need the partner that makes 100? Ask a dict where it is.",
+    "code": "prices = [40, 25, 60, 15]\nwhere = {}\nfor i, p in enumerate(prices):\n    where[p] = i\nneed = 100 - 40\nprint(need, \"is at\", where[need])",
+    "output": "60 is at 2",
+    "body": "This dict maps each value to its index, answering *where did I see it?* Any partner is now one O(1) lookup away. That's the heart of **two-sum**, an interview favourite: find two numbers that add up to a target. For each number `n`, look up `target - n`."
+  },
+  {
+    "id": "dsa-hashing-019",
+    "type": "predict",
+    "topic": "hashing",
+    "level": 2,
+    "hook": "5 sits in two places. Which index does the dict keep?",
+    "code": "nums = [5, 3, 5]\nwhere = {}\nfor i, n in enumerate(nums):\n    where[n] = i\nprint(where)",
+    "options": [
+      "{5: 2, 3: 1}",
+      "{5: 0, 3: 1}",
+      "{3: 1, 5: 2}",
+      "{5: 0, 3: 1, 5: 2}"
+    ],
+    "answer": "{5: 2, 3: 1}",
+    "explanation": "A key appears only once, so the second 5 overwrites the first: 5 → 2. Updating a key doesn't move it, so 5 still comes first."
+  },
+  {
+    "id": "dsa-hashing-020",
+    "type": "trace",
+    "topic": "hashing",
+    "level": 3,
+    "note": "check first, then store",
+    "hook": "Hunting for a pair that makes 11. What's stored when it stops?",
+    "code": "nums = [2, 7, 4, 9]\nwhere = {}\nfor i, n in enumerate(nums):\n    if 11 - n in where:\n        break\n    where[n] = i\nprint(where[11 - n], i)",
+    "watch": [
+      "i",
+      "n",
+      "where"
+    ],
+    "rows": [
+      [
+        "–",
+        "–",
+        "{}"
+      ],
+      [
+        "0",
+        "2",
+        "{2: 0}"
+      ],
+      [
+        "1",
+        "7",
+        "{2: 0, 7: 1}"
+      ],
+      [
+        "2",
+        "4",
+        "{2: 0, 7: 1}"
+      ]
+    ],
+    "blank": [
+      3,
+      2
+    ],
+    "options": [
+      "{2: 0, 7: 1}",
+      "{2: 0, 7: 1, 4: 2}",
+      "{2: 0, 4: 2}",
+      "{7: 1, 4: 2}"
+    ],
+    "answer": "{2: 0, 7: 1}",
+    "explanation": "11 - 4 is 7, already in where, so break runs before 4 is stored. The pair is at indexes 1 and 2."
+  },
+  {
+    "id": "dsa-hashing-021",
+    "type": "syntax",
+    "topic": "hashing",
+    "level": 2,
+    "hook": "tea and eat use the same letters. Put them in one group.",
+    "code": "groups = {}\nfor w in [\"tea\", \"ant\", \"eat\"]:\n    key = \"\".join(sorted(w))\n    if key not in groups:\n        groups[key] = []\n    groups[key].append(w)\nprint(groups)",
+    "output": "{'aet': ['tea', 'eat'], 'ant': ['ant']}",
+    "body": "Words made of the same letters are **anagrams**. Sort each word's letters and every anagram gives the same text, `'aet'`, which makes a perfect key. One walk, one lookup per word. `collections.defaultdict(list)` would make the empty list for you, so the `if` could go."
+  },
+  {
+    "id": "dsa-hashing-022",
+    "type": "bug",
+    "topic": "hashing",
+    "level": 2,
+    "hook": "Group the anagrams. It crashes before the first word lands.",
+    "code": "groups = {}\nfor w in [\"tea\", \"eat\"]:\n    key = sorted(w)\n    if key not in groups:\n        groups[key] = []\n    groups[key].append(w)\nprint(groups)",
+    "fix": "groups = {}\nfor w in [\"tea\", \"eat\"]:\n    key = tuple(sorted(w))\n    if key not in groups:\n        groups[key] = []\n    groups[key].append(w)\nprint(groups)",
+    "error": "TypeError",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 4, in <module>\n    if key not in groups:\nTypeError: unhashable type: 'list'",
+    "explanation": "sorted() hands back a list, and a list can't be a key because it could change. A tuple of the same letters can't change, so it works."
+  },
+  {
+    "id": "dsa-hashing-023",
+    "type": "predict",
+    "topic": "hashing",
+    "level": 2,
+    "hook": "Two clubs share some students. How many students in all?",
+    "code": "chess = {101, 104, 117}\ncoding = {104, 117, 120, 125}\nprint(len(chess | coding))",
+    "options": [
+      "5",
+      "7",
+      "2",
+      "3"
+    ],
+    "answer": "5",
+    "explanation": "| joins the sets, and a set keeps each roll number once: 101, 104, 117, 120 and 125. Each item costs one O(1) check."
+  },
+  {
+    "id": "dsa-hashing-024",
+    "type": "quiz",
+    "topic": "hashing",
+    "level": 2,
+    "hook": "Chess players who don't do coding. Which one finds them?",
+    "options": [
+      "chess - coding",
+      "coding - chess",
+      "chess & coding",
+      "chess | coding"
+    ],
+    "answer": "chess - coding",
+    "explanation": "- keeps what's in the left set and drops anything also in the right one. & gives students in both, | students in either."
+  },
+  {
+    "id": "dsa-hashing-025",
+    "type": "quiz",
+    "topic": "hashing",
+    "level": 2,
+    "hook": "The leaderboard must print in order. Set or sorted list?",
+    "options": [
+      "A sorted list: it keeps order",
+      "A set: it's faster at everything",
+      "A set, printed as it is",
+      "Either one: both keep order"
+    ],
+    "answer": "A sorted list: it keeps order",
+    "explanation": "A set has no order, so printing one gives a jumble. When order matters, keep a sorted list; binary search still finds an item in O(log n)."
+  },
+  {
+    "id": "dsa-hashing-026",
+    "type": "bug",
+    "topic": "hashing",
+    "level": 2,
+    "doodle": "samosa",
+    "hook": "Remove the sold-out snacks. The loop crashes instead.",
+    "code": "stock = {\"chai\": 5, \"vada\": 0}\nfor snack in stock:\n    if stock[snack] == 0:\n        del stock[snack]\nprint(stock)",
+    "fix": "stock = {\"chai\": 5, \"vada\": 0}\nfor snack in list(stock):\n    if stock[snack] == 0:\n        del stock[snack]\nprint(stock)",
+    "error": "RuntimeError",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 2, in <module>\n    for snack in stock:\nRuntimeError: dictionary changed size during iteration",
+    "explanation": "A dict can't change size while a loop walks over it: RuntimeError. list(stock) copies the keys first, so deleting is safe."
+  },
+  {
+    "id": "dsa-hashing-027",
+    "type": "predict",
+    "topic": "hashing",
+    "level": 3,
+    "mood": "arcade",
+    "hook": "Boss level: which two snacks add up to 12? Count the lookups.",
+    "code": "prices = [8, 3, 11, 5, 7, 2]\nwhere, looks = {}, 0\nfor i, p in enumerate(prices):\n    looks += 1\n    if 12 - p in where: break\n    where[p] = i\nprint(where[12 - p], i, looks)",
+    "options": [
+      "3 4 5",
+      "3 4 4",
+      "4 3 5",
+      "3 4 6"
+    ],
+    "answer": "3 4 5",
+    "explanation": "5 needs 7, not seen yet, so 5 is stored at 3. Then 7 finds 12 - 7 = 5: indexes 3 and 4, on lookup 5. One lookup per price: O(n)."
+  },
+  {
+    "id": "dsa-hashing-028",
+    "type": "syntax",
+    "topic": "hashing",
+    "level": 2,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: find the first letter that appears only once.",
+    "code": "from collections import Counter\n\ndef first_single(word):\n    count = Counter(word)\n    for ch in word:\n        if count[ch] == 1:\n            return ch\n    return None\n\nprint(first_single(\"racecar\"))\nprint(first_single(\"swiss\"))\nprint(first_single(\"aabb\"))",
+    "output": "e\nw\nNone",
+    "body": "Two walks: count every letter, then return the first one counted once. Both are O(n). Now write it in a real file and try your own name. Then try it without `Counter`, using a plain dict and `.get()`."
+  }
+]
