@@ -75,6 +75,16 @@ export interface Card {
   tables?: Record<string, string>;
   /** A heads-up shown on the card where tools differ (e.g. "MySQL ignores case here"). */
   quirk?: string;
+  /**
+   * A picture in words: a small drawing in text (a queue of jobs, three page
+   * frames, a folder tree), shown in monospace like code but never run.
+   * At most 7 lines of 34 characters (checked).
+   */
+  picture?: string;
+  /** Hidden: code the checker runs to prove the card's answer (or output). Never shown. */
+  proof?: string;
+  /** Hidden: where a concept card's facts come from ("OSTEP ch. 6", "man 2 fork"). Never shown. */
+  source?: string;
 }
 
 export interface Topic {
@@ -85,6 +95,8 @@ export interface Topic {
   colors?: string[];
   /** A mood every card in this topic wears, unless a card sets its own. */
   mood?: Mood;
+  /** Checker only: the topic's numbers (scheduling, paging...) come from a simulator, through each card's proof. */
+  simulated?: boolean;
 }
 
 /** A mini project told over several cards ("Part 2/5"). */
@@ -127,6 +139,16 @@ export interface PackManifest {
   /** Multi-part mini projects; their cards say which one they belong to. */
   series?: Series[];
   cardFiles: string[];
+  /** Shell packs: the prompt drawn before each command, e.g. "$ ". */
+  prompt?: string;
+  /** Checker only: which rules a shell pack's commands follow ("os": run as an ordinary user, nothing that changes). */
+  shellProfile?: string;
+  /** Checker only: the language cards' proofs are written in, when it isn't the pack's runner. */
+  proofRunner?: string;
+  /** Checker only: a folder in the pack whose modules proofs may import (the OS pack's simulators). */
+  proofPath?: string;
+  /** Checker only: the sources a concept card's `source` may name. */
+  sources?: { id: string; title: string; url?: string }[];
 }
 
 export interface Pack {

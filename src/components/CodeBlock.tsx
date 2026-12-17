@@ -189,6 +189,38 @@ export function OutputBlock({ output, error, skin, compact, label }: OutputProps
   );
 }
 
+interface PictureProps {
+  picture: string;
+  skin: Skin;
+  compact?: boolean;
+}
+
+/** A picture in words: a small drawing in text, on a sheet of graph paper. Never run, so no prompt or colours. */
+export function PictureBlock({ picture, skin, compact }: PictureProps) {
+  const arcade = skin.name === 'arcade';
+  const look = arcade
+    ? { bg: '#07070C', edge: '#39FF88', text: '#C9FFE0', label: '#39FF88', shadow: '0 0 12px rgba(57,255,136,0.35)' }
+    : { bg: '#FFF9EE', edge: ink, text: ink, label: 'rgba(28,20,16,0.6)', shadow: `4px 4px 0px ${ink}` };
+  const lines = picture.replace(/\n+$/, '').split('\n');
+  return (
+    <View
+      style={[styles.picture, { backgroundColor: look.bg, borderColor: look.edge, boxShadow: look.shadow }, compact && styles.pictureCompact]}
+      accessibilityLabel={`Picture: ${picture}`}
+    >
+      <Text style={[styles.outputLabel, { color: look.label }]}>PICTURE</Text>
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} nestedScrollEnabled>
+        <View>
+          {lines.map((line, i) => (
+            <Text key={i} style={[styles.code, compact && styles.codeCompact, { color: look.text }]}>
+              {line === '' ? ' ' : line}
+            </Text>
+          ))}
+        </View>
+      </ScrollView>
+    </View>
+  );
+}
+
 interface TracebackProps {
   traceback: string;
   skin: Skin;
@@ -278,6 +310,8 @@ const styles = StyleSheet.create({
     transform: [{ rotate: '-1.5deg' }],
   },
   outputCompact: { marginTop: 10, paddingVertical: 6 },
+  picture: { borderWidth: 2, borderStyle: 'dashed', borderRadius: 12, paddingHorizontal: 14, paddingVertical: 10, marginBottom: 14 },
+  pictureCompact: { paddingVertical: 6, marginBottom: 10 },
   outputLabel: { fontFamily: fonts.display, fontSize: 11, letterSpacing: 1.2, marginBottom: 2 },
   outputText: { fontFamily: fonts.monoBold, fontSize: 18, lineHeight: 26 },
   files: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, marginBottom: 14 },

@@ -15,7 +15,7 @@ import { usePackLook } from './PackContext';
 import { PickCode } from './PickCode';
 import { TablesBlock } from './ResultTable';
 import { CardHeader } from './CardHeader';
-import { CodeBlock, FileLabel, FilesBlock, hasModule, OutputBlock, TracebackBlock } from './CodeBlock';
+import { CodeBlock, FileLabel, FilesBlock, hasModule, OutputBlock, PictureBlock, TracebackBlock } from './CodeBlock';
 import { Doodle } from './Doodle';
 import { RichText } from './RichText';
 import { Texture } from './Texture';
@@ -276,6 +276,13 @@ function CardViewInner(props: CardViewProps) {
             ) : null}
 
             {tablesBlock && !card.code ? <View style={[styles.block, compact && styles.blockCompact]}>{tablesBlock}</View> : null}
+
+            {card.picture ? (
+              // A picture in words (a queue of jobs, page frames): read it, nothing runs.
+              <View style={[styles.block, compact && styles.blockCompact]}>
+                <PictureBlock picture={card.picture} skin={skin} compact={compact} />
+              </View>
+            ) : null}
 
             {card.type === 'order' ? (
               <View style={[styles.block, compact && styles.blockCompact]}>
