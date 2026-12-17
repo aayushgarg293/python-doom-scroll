@@ -396,5 +396,69 @@
     "doodle": "star",
     "hook": "Barbara Liskov won computing's top prize for ideas behind classes.",
     "body": "In 1968 she became one of the first women in the US to earn a PhD in computer science. Her language CLU, from the 1970s, shaped how classes hide their insides. She won the Turing Award for 2008."
+  },
+  {
+    "id": "py-stories-045",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "bug",
+    "hook": "Java's binary search had a hidden bug for nine years.",
+    "body": "In 2006 Joshua Bloch found it: the middle was worked out as `(low + high) / 2`. With over a billion items, that sum was too big for Java's numbers and turned negative. Python's whole numbers never overflow like that."
+  },
+  {
+    "id": "py-stories-046",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "chai",
+    "hook": "The famous shortest-path algorithm was invented in 20 minutes at a café.",
+    "body": "In 1956 Edsger Dijkstra was shopping in Amsterdam with his fiancée. Resting on a café terrace, he worked out how to find the shortest route between two cities, without pencil or paper. Maps apps still use ideas from it."
+  },
+  {
+    "id": "py-stories-047",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "sparkle",
+    "hook": "A puzzle from 1883 is the classic recursion example.",
+    "body": "In the Tower of Hanoi, invented by mathematician Édouard Lucas, you move a stack of discs between three pegs, never putting a big disc on a small one. To move n discs, move n - 1 out of the way first: recursion."
+  },
+  {
+    "id": "py-stories-048",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "book",
+    "hook": "\"Fibonacci\" numbers were known in India centuries before Fibonacci.",
+    "body": "Indian scholars studying the rhythms of poetry, from Pingala to Virahanka and Hemachandra, counted patterns of short and long beats and found 1, 2, 3, 5, 8, 13… Each is the sum of the two before. Fibonacci wrote about them in 1202.",
+    "mood": "zine"
+  },
+  {
+    "id": "py-stories-049",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "star",
+    "hook": "He pays a reward for every mistake found in his books.",
+    "body": "Donald Knuth began The Art of Computer Programming in 1962 and is still writing it. Anyone who finds an error gets $2.56, which he calls one hexadecimal dollar. For years it came as a real cheque, and many winners framed it instead of cashing it."
+  },
+  {
+    "id": "py-stories-050",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "bug",
+    "hook": "Binary search took 16 years to be printed without a bug.",
+    "body": "The idea was published in 1946, but Donald Knuth noted that the first version that worked for every list size appeared only in 1962. Halving sounds simple; getting the edges exactly right is the hard part."
+  },
+  {
+    "id": "py-stories-051",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "squiggle",
+    "hook": "Search Google for recursion and it asks: did you mean recursion?",
+    "body": "For years Google has answered a search for \"recursion\" with a suggestion to search for recursion. Click it, and you land on the same page again. A programmer joke hidden in plain sight."
   }
 ]
