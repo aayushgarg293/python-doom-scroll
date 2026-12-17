@@ -1,0 +1,83 @@
+{
+  "id": "dsa",
+  "name": "DSA",
+  "tagline": "Crack coding interviews, one card at a time",
+  "colors": [
+    "neel",
+    "mint",
+    "haldi"
+  ],
+  "language": "Python",
+  "runner": "python",
+  "idPrefix": "dsa-",
+  "topics": [
+    {
+      "id": "bigo",
+      "title": "Big O by counting steps",
+      "order": 1,
+      "colors": [
+        "neel",
+        "mint",
+        "haldi"
+      ]
+    },
+    {
+      "id": "arrays",
+      "title": "Arrays & two pointers",
+      "order": 2,
+      "colors": [
+        "cobalt",
+        "haldi",
+        "gulabi"
+      ]
+    },
+    {
+      "id": "strings",
+      "title": "Strings",
+      "order": 3,
+      "colors": [
+        "gulabi",
+        "peacock",
+        "mint"
+      ]
+    },
+    {
+      "id": "hashing",
+      "title": "Hashing: dicts & sets",
+      "order": 4,
+      "colors": [
+        "mint",
+        "sindoor",
+        "neel"
+      ]
+    }
+  ],
+  "sprinkleTopics": [
+    {
+      "id": "history",
+      "title": "Algorithm stories",
+      "colors": [
+        "cobalt"
+      ],
+      "mood": "zine"
+    },
+    {
+      "id": "world",
+      "title": "Algorithms in the wild",
+      "colors": [
+        "peacock",
+        "neel",
+        "sindoor"
+      ]
+    }
+  ],
+  "sprinkleEvery": 5,
+  "cardFiles": [
+    "cards/01-bigo.json",
+    "cards/02-arrays.json",
+    "cards/03-strings.json",
+    "cards/04-hashing.json",
+    "cards/history.json",
+    "cards/world.json"
+  ]
+}

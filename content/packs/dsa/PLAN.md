@@ -4,7 +4,7 @@ The map for the DSA pack (data structures and algorithms, in Python), pack #3
 in the same app, beside Python and SQL. The writers work from this file, so
 change it here first.
 
-**Status:** draft, waiting for Aayush's OK. No cards written yet.
+**Status:** plan and the `trace` card approved by Aayush (open questions: defaults kept, 5 waves, picker name "DSA"). Wave 1 under way.
 
 ## Who it's for
 
@@ -65,7 +65,7 @@ proofs. On top of that:
   must print something that changes when two lines swap (a step counter or
   the visit order usually does it).
 
-## A new card type: `trace` (proposal, needs your OK before I build it)
+## A new card type: `trace` (approved)
 
 Interviewers ask you to "dry-run" your code: write a table of the variables
 after each pass of the loop. A trace card is that table with one cell
@@ -78,13 +78,13 @@ missing.
   "topic": "arrays",
   "level": 2,
   "hook": "Two pointers walk inwards. What is right on the third row?",
-  "code": "nums = [1, 3, 4, 6, 9]\nleft, right = 0, 4\nwhile nums[left] + nums[right] != 10:\n    if nums[left] + nums[right] < 10:\n        left += 1\n    else:\n        right -= 1",
+  "code": "nums = [2, 3, 4, 6, 9]\nleft, right = 0, 4\nwhile nums[left] + nums[right] != 10:\n    if nums[left] + nums[right] < 10:\n        left += 1\n    else:\n        right -= 1",
   "watch": ["left", "right"],
-  "rows": [["0", "4"], ["0", "3"], ["1", "3"]],
+  "rows": [["0", "4"], ["0", "3"], ["1", "3"], ["2", "3"]],
   "blank": [2, 1],
   "options": ["2", "3", "4", "1"],
   "answer": "3",
-  "explanation": "1 + 6 is 7, too small, so left steps right; right stays at 3."
+  "explanation": "2 + 6 is 8, too small, so left steps right; right stays at 3."
 }
 ```
 
@@ -584,9 +584,8 @@ interviewers grade talking through your idea, not just the code (as a quiz).
 Tries, union-find, segment trees, bit manipulation, backtracking beyond
 subsets, advanced DP (knapsack, intervals), and a "mock interview" mode.
 
-## Open questions for Aayush
+## Decided
 
-1. Build the `trace` card type? (Recommended: yes.)
-2. 554 cards in 5 waves, or a smaller first wave to try the formats on your
-   phone first?
-3. Pack name on the picker: "DSA" or "DSA in Python"?
+- **Trace cards:** yes, built in wave 1 (`trace` type).
+- **Waves:** five, as above.
+- **Picker name:** "DSA".
