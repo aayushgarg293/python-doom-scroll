@@ -68,5 +68,41 @@
     "level": 1,
     "hook": "Git's inventor handed it over after about four months.",
     "body": "Linus Torvalds wanted to get back to Linux. So in July 2005 he passed Git into the care of Junio Hamano, one of its early helpers. Junio has led Git ever since, and was still its maintainer at Git's 20th birthday in 2025. A **maintainer** decides which changes get in."
+  },
+  {
+    "id": "git-history-009",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "bug",
+    "hook": "One delete command nearly wiped out Toy Story 2.",
+    "body": "Around 1998, while Pixar was making *Toy Story 2*, someone ran an `rm` command that deletes whole folders on the film's files. Most of the movie vanished, and the backups turned out to be broken. The rescue: Galyn Susman, working from home after having a baby, had a copy on her home computer. Only a few days' work was lost."
+  },
+  {
+    "id": "git-history-010",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "note": "small tools, big ideas",
+    "hook": "Unix grew from one idea: small tools that work together.",
+    "body": "At Bell Labs, Doug McIlroy spent years asking for a way to plug programs into each other. In 1973, Ken Thompson added one to Unix: the **pipe**, written `|`, which feeds one command's output into the next. In 1978, McIlroy wrote the idea down: \"Make each program do one thing well.\" That's why `ls` only lists and `cat` only shows."
+  },
+  {
+    "id": "git-history-011",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "squiggle",
+    "hook": "Early Unix made you type five letters to change folder.",
+    "body": "In early Unix, the command to change folder was `chdir`, short for *change directory*. (**Directory** is the older word for folder.) A Unix manual page from 1974 still lists it that way. By the end of the 1970s, shells had shortened it to `cd`. Unix people loved short names: `ls`, `cp`, `mv` and `rm` save keystrokes too."
+  },
+  {
+    "id": "git-history-012",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "speech",
+    "hook": "Git had a twin, born the same month for the same reason.",
+    "body": "When Linux lost free use of BitKeeper in April 2005, Linus Torvalds wasn't the only one to start coding. About two weeks later, Olivia Mackall announced **Mercurial**, another tool keeping a full copy of a project's history on every computer. Its command is `hg`, the chemical symbol for mercury. Git became far more popular, but Mercurial is still in use."
   }
 ]

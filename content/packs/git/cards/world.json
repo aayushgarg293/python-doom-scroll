@@ -34,5 +34,32 @@
     "doodle": "rocket",
     "hook": "Microsoft moved all of Windows into Git.",
     "body": "In 2017, Microsoft finished moving Windows' code into Git: about 3.5 million files, around 300 GB, worked on by thousands of engineers. Microsoft called it the largest Git **repo** (a project Git keeps track of) on the planet. Plain Git struggled at that size, so Microsoft built extra software to speed it up and gave it away free."
+  },
+  {
+    "id": "git-world-005",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "star",
+    "hook": "GitHub started as a small website. Microsoft paid billions for it.",
+    "body": "**GitHub** is a website that keeps copies of Git projects online, so teams can share them. Chris Wanstrath, PJ Hyett and Tom Preston-Werner launched it in April 2008. Ten years later, in 2018, Microsoft bought it for $7.5 billion, paid in Microsoft shares. Git itself is a different thing: a free program that no company owns."
+  },
+  {
+    "id": "git-world-006",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "note": "see you in 3020",
+    "hook": "There's a copy of GitHub's code inside an Arctic mountain.",
+    "body": "On 2 February 2020, GitHub took a snapshot of every active public project and wrote it onto special film: about 21 terabytes, on nearly 200 reels. Since July 2020, the reels have sat in the Arctic World Archive, inside an old coal mine in Svalbard, Norway, deep under the frozen ground. GitHub hopes they'll last a thousand years."
+  },
+  {
+    "id": "git-world-007",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "rocket",
+    "hook": "GitHub hit a giant number two years early.",
+    "body": "In 2019, GitHub set itself a goal: 100 million developers using it by 2025. On 25 January 2023, it announced it had already passed that mark. More than 10 million of them were in India. Plenty of them started right where you are: one command at a time."
   }
 ]
