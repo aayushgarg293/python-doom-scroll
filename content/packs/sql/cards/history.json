@@ -148,5 +148,60 @@
     "doodle": "idea",
     "hook": "SQLite was born on a project for US Navy warships.",
     "body": "Around 2000, Richard Hipp was working for General Dynamics on software for US Navy destroyers. The big database it used was a hassle to set up. So he wrote a tiny one that needs no setup at all, and no separate program to start first: SQLite."
+  },
+  {
+    "id": "sql-history-018",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "question",
+    "note": "a spy project, really",
+    "hook": "Oracle, the database company, took its name from a CIA project.",
+    "body": "Before Oracle was a database, it was a codename. Larry Ellison, Bob Miner and Ed Oates had worked on a project called Oracle for the CIA, the US spy agency. When they built their own SQL database, they got permission to reuse the name. Later the company took it too."
+  },
+  {
+    "id": "sql-history-019",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "Microsoft's big database started out as another company's.",
+    "body": "In 1989 Microsoft released SQL Server 1.0, made in a deal with Sybase, a California database company. Under the hood it was Sybase's own database, adapted to run on OS/2, a system for PCs. In the 1990s the partners went separate ways, and Microsoft kept building SQL Server alone. It still sells it today."
+  },
+  {
+    "id": "sql-history-020",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "idea",
+    "note": "one fact, one place",
+    "hook": "Why do databases split everything into separate tables?",
+    "body": "In 1971 Edgar Codd described **normal forms**: rules for splitting data into linked tables so each fact is stored once. Copy a customer's city into every order, and one UPDATE can miss a copy, so the rows disagree. Store the city once, link to it, and a JOIN brings it back."
+  },
+  {
+    "id": "sql-history-021",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "book",
+    "hook": "Codd's famous 12 rules for databases are actually 13.",
+    "body": "By 1985 many companies called their products relational, Codd's word for table-based. In Computerworld magazine he set out rules a real one must follow. Rule 1: every piece of information sits as a value in a table. The rules run from 0 to 12, so there are 13."
+  },
+  {
+    "id": "sql-history-022",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "bug",
+    "hook": "On Christmas Day 1998, a hacker magazine revealed a database trick.",
+    "body": "That day the magazine Phrack printed an article by a writer called rain.forest.puppy. It showed how text typed into a web page could slip extra commands to the database behind it. It's one of the earliest public write-ups of the trick later named **SQL injection**."
+  },
+  {
+    "id": "sql-history-023",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "speech",
+    "hook": "The first \"NoSQL\" database was still made of tables.",
+    "body": "In 1998 Carlo Strozzi named his small table database NoSQL, because you asked it questions without SQL. In 2009 the name came back for a San Francisco meetup about new databases that skip tables altogether. Strozzi said those should have been called NoREL instead: not relational."
   }
 ]
