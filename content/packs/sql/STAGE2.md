@@ -9,7 +9,7 @@ step**, and building databases that stay **correct** (good design,
 transactions) and **fast** (indexes). It ends with mini projects. The
 writers work from this file, so change it here first.
 
-**Status:** approved (open questions answered with the defaults below). Wave 5 is written: topics 13–14 (44 cards) and 8 facts, 407 cards in all. Wave 6 (topics 15–16) is being written.
+**Status:** approved (open questions answered with the defaults below). Waves 5–6 are written: topics 13–16 (94 cards) and 16 facts, 465 cards in all. Wave 7 (topics 17–18) is next.
 
 ## What stays the same
 
