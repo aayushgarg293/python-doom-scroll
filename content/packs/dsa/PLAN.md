@@ -4,7 +4,7 @@ The map for the DSA pack (data structures and algorithms, in Python), pack #3
 in the same app, beside Python and SQL. The writers work from this file, so
 change it here first.
 
-**Status:** plan and the `trace` card approved by Aayush (open questions: defaults kept, 5 waves, picker name "DSA"). Waves 1 and 2 are written: topics 1–8, 197 path cards (15 of them trace cards) and 42 facts, 239 cards. Next: wave 3 (topics 9–12).
+**Status:** plan and the `trace` card approved by Aayush (open questions: defaults kept, 5 waves, picker name "DSA"). Waves 1 to 3 are written: topics 1–12, 315 path cards (25 of them trace cards) and 66 facts, 381 cards. Next: wave 4 (topics 13–16).
 
 ## Who it's for
 
