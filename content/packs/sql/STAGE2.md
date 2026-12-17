@@ -9,7 +9,7 @@ step**, and building databases that stay **correct** (good design,
 transactions) and **fast** (indexes). It ends with mini projects. The
 writers work from this file, so change it here first.
 
-**Status:** approved (open questions answered with the defaults below). Wave 5 is written: topics 13–14 (44 cards) and 8 facts, 407 cards in all. Wave 6 (topics 15–16) is next.
+**Status:** approved (open questions answered with the defaults below). Waves 5–6 are written: topics 13–16 (94 cards) and 16 facts, 465 cards in all. Wave 7 (topics 17–18) is next.
 
 ## What stays the same
 
@@ -252,6 +252,12 @@ Told in wave 5 (don't repeat): window functions' arrival (history-032), the
 B-tree (030), set maths behind UNION (031), the ER diagram (033), SQLite's
 bundled transactions (world-029), GitLab's 2017 deleted database (030),
 VLOOKUP (031), `sqlite_schema` (032).
+
+Told in wave 6: WITH RECURSIVE in SQL:1999 (history-034), views for hiding
+columns in System R (035), Codd's view-updating rule (036), FETCH FIRST vs
+LIMIT/TOP (037), the shared Tokyo high-jump gold as RANK (world-033), league
+tables as ORDER BY with tie-breakers (034), greatest-n-per-group (035),
+SQLite's Sudoku query (036).
 
 ## Not in stage 2
 
