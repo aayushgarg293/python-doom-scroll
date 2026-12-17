@@ -6,12 +6,13 @@ command per card. Writers work from this file, so change it here first.
 
 **Status:** plan approved. Hashes are masked (open question 1: Aayush chose
 masking). Wave 0 is done: the shell runner (`scripts/termcheck.py`), its tests,
-the pack skeleton and the shared setups. Wave 1 is written: topics 1–6
-(67 cards) and 12 facts. The pack is in the app: the picker shows it, cards draw the `$ `
+the pack skeleton and the shared setups. Waves 1 and 2 are written: the
+whole terminal part, topics 1–11 (126 cards), and 19 facts. Next is wave 3,
+the first Git topics. The pack is in the app: the picker shows it, cards draw the `$ `
 prompt, the starting point ("STARTING POINT" above the code) and, where a
 card shows ●●●●●●●, the pack's `maskNote`.
 
-Lessons from wave 1, for the next writers:
+Lessons from waves 1 and 2, for the next writers:
 - Check with the Git CI uses (2.56.1 in December 2026). Messages and date
   formats change between versions: 2.43 and 2.56 already differ. The checker
   prints the version it ran with.
@@ -31,6 +32,19 @@ Lessons from wave 1, for the next writers:
 - Mac wording differs (zsh: `zsh: command not found: PWD`; BSD tools:
   `ls: chai-shp: No such file or directory`). It goes in a `quirk`, never in
   the answer.
+- `cp`, `mv`, `rm` and `rmdir` quote names with straight quotes, unlike
+  `mkdir`. When a name has a space, `ls` puts quotes around it and adds a
+  space before the other names.
+- `mv menu.txt old` quietly renames the file when there's no `old` folder;
+  `old/` refuses instead. Good bug-card material.
+- Moods: `zine` is for history and stories, not for a safety card or a
+  how-to. A mood goes on about 1 card in 8, and the boss cards already
+  take `arcade`.
+- Don't write "this pack never…" about cards in other files: some other
+  card usually does it.
+- A try-it card works inside its own folder (`practice`, `cp-test`) so a
+  learner's own files never show up, and it may tidy up with `rm -r` at the
+  end once `rm` has been taught.
 
 ## Who it's for
 
