@@ -4,7 +4,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { buildFeed } from '../engine/feed';
-import { tokenizeLine } from '../engine/highlight';
+import { codeTokens } from '../engine/highlight';
 import { packColors, type PackSummary } from '../engine/summary';
 import type { Pack } from '../engine/types';
 import { usePackSummaries } from '../engine/usePackSummaries';
@@ -45,7 +45,7 @@ function PackPoster({ pack, index, summary, onPress }: { pack: Pack; index: numb
   const sample = useMemo(() => buildFeed(pack).find((c) => c.code)?.code?.split('\n')[0], [pack]);
   const started = !!summary && summary.resumeAt > 0;
   const share = summary && summary.total ? Math.min(1, summary.seen / summary.total) : 0;
-  const { name, tagline, runner } = pack.manifest;
+  const { name, tagline, runner, prompt } = pack.manifest;
 
   return (
     <Pressable
@@ -78,7 +78,7 @@ function PackPoster({ pack, index, summary, onPress }: { pack: Pack; index: numb
       {sample ? (
         <View style={[styles.code, { backgroundColor: skin.code.bg }]}>
           <Text style={styles.codeText} numberOfLines={1}>
-            {tokenizeLine(sample, runner).map((t, j) => (
+            {codeTokens(sample, runner, prompt).map((t, j) => (
               <Text key={j} style={{ color: skin.code.colors[t.kind] }}>
                 {t.text}
               </Text>

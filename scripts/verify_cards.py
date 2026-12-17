@@ -574,6 +574,9 @@ def check_manifest_look(pack: dict, where_pack: str, report: Report) -> None:
             report.error(where_pack, f"'colors' must be a list of palette names ({sorted(PALETTE)})")
     if "outputFormat" in pack and pack["outputFormat"] not in OUTPUT_FORMATS:
         report.error(where_pack, f"'outputFormat' must be one of {sorted(OUTPUT_FORMATS)}")
+    mask_note = pack.get("maskNote")
+    if mask_note is not None and (not isinstance(mask_note, str) or "●" not in mask_note or word_count(mask_note) > 25):
+        report.error(where_pack, "'maskNote' must be text of 25 words or fewer that shows the mask (●●●●●●●)")
     if "errorLine" in pack and (not isinstance(pack["errorLine"], str) or "{error}" not in pack["errorLine"]):
         report.error(where_pack, "'errorLine' must be text containing {error}")
     labels = pack.get("labels")

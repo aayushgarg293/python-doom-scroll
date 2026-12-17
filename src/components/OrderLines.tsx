@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { shuffledLines } from '../engine/answer';
-import { tokenizeLine } from '../engine/highlight';
+import { codeTokens } from '../engine/highlight';
 import type { Card } from '../engine/types';
 import { fonts, ink, type Skin } from '../theme';
 import { OutputBlock } from './CodeBlock';
@@ -12,6 +12,8 @@ interface Props {
   card: Card;
   skin: Skin;
   language?: string;
+  /** The pack's prompt ("$ "), drawn before each line. */
+  prompt?: string;
   /** The program as the reader put it together, once answered. */
   chosen?: string;
   onAnswer: (program: string) => void;
@@ -29,7 +31,7 @@ const WRONG_ROW = 'rgba(255,90,79,0.30)';
  * placed line to take it back. Filling the last slot answers. Slots and tiles
  * keep their places throughout (a used tile only fades), so nothing jumps.
  */
-export function OrderLines({ card, skin, language, chosen, onAnswer, compact, note }: Props) {
+export function OrderLines({ card, skin, language, prompt, chosen, onAnswer, compact, note }: Props) {
   const { words } = usePackLook();
   const c = skin.code;
   const pixel = skin.name === 'arcade';
@@ -51,8 +53,8 @@ export function OrderLines({ card, skin, language, chosen, onAnswer, compact, no
 
   const codeLine = (line: string) => (
     <Text style={[styles.code, { color: c.text }, compact && styles.codeCompact]}>
-      {tokenizeLine(line, language).map((t, j) => (
-        <Text key={j} style={{ color: c.colors[t.kind], fontStyle: t.kind === 'comment' ? 'italic' : 'normal' }}>
+      {codeTokens(line, language, prompt).map((t, j) => (
+        <Text key={j} style={{ color: c.colors[t.kind], fontStyle: t.kind === 'comment' && !t.prompt ? 'italic' : 'normal' }}>
           {t.text}
         </Text>
       ))}

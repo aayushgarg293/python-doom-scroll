@@ -4,10 +4,11 @@ import { Image, LayoutAnimation, Pressable, ScrollView, StyleSheet, Text, useWin
 import { answerOf, bugLine } from '../engine/answer';
 import type { SeriesPlace } from '../engine/feed';
 import type { CardProgress } from '../engine/progress';
+import { showsMask, startingPoint } from '../engine/start';
 import { tablesFor } from '../engine/table';
 import type { Card, CardType, Mood } from '../engine/types';
 import { playSound } from '../sound';
-import { fonts, skinFor, type Skin } from '../theme';
+import { fonts, ink, skinFor, type Skin } from '../theme';
 import { AnswerOptions } from './AnswerOptions';
 import { BugCode } from './BugCode';
 import { OrderLines } from './OrderLines';
@@ -164,7 +165,20 @@ function CardViewInner(props: CardViewProps) {
     setExpanded(true);
   };
 
-  const tablesBlock = tables.length ? <TablesBlock tables={tables} skin={skin} compact={compact} /> : null;
+  const prompt = pack.manifest.prompt;
+  const scene = startingPoint(card, pack.manifest);
+  // Where the code starts (shell packs), shown with the tables and files: what's there before it runs.
+  const tablesBlock =
+    tables.length || scene ? (
+      <>
+        {scene ? <SceneBlock text={scene} skin={skin} compact={compact} /> : null}
+        {tables.length ? <TablesBlock tables={tables} skin={skin} compact={compact} /> : null}
+      </>
+    ) : null;
+  const maskNote =
+    pack.manifest.maskNote && showsMask(card) ? (
+      <Text style={[styles.maskNote, { color: skin.inkSoft, fontFamily: skin.textFont }]}>{pack.manifest.maskNote}</Text>
+    ) : null;
   const quirk = card.quirk ? (
     <View style={[styles.quirk, { borderColor: skin.ink }]}>
       <Text style={[styles.quirkText, { color: skin.ink, fontFamily: skin.textFont }]}>
@@ -263,20 +277,20 @@ function CardViewInner(props: CardViewProps) {
               <View style={[styles.block, compact && styles.blockCompact]}>
                 {card.files ? <FilesBlock files={card.files} skin={skin} language={language} compact={compact} /> : null}
                 {tablesBlock}
-                <OrderLines card={card} skin={skin} language={language} chosen={chosen} onAnswer={answer} compact={compact} note={note} />
+                <OrderLines card={card} skin={skin} language={language} prompt={prompt} chosen={chosen} onAnswer={answer} compact={compact} note={note} />
               </View>
             ) : card.type === 'bug' ? (
               <View style={[styles.block, compact && styles.blockCompact]}>
                 {card.files ? <FilesBlock files={card.files} skin={skin} language={language} compact={compact} /> : null}
                 {tablesBlock}
-                <BugCode card={card} skin={skin} language={language} chosen={chosen} onAnswer={answer} compact={compact} note={note} />
+                <BugCode card={card} skin={skin} language={language} prompt={prompt} chosen={chosen} onAnswer={answer} compact={compact} note={note} />
               </View>
             ) : card.code ? (
               <View style={[styles.block, compact && styles.blockCompact]}>
                 {card.files ? <FilesBlock files={card.files} skin={skin} language={language} compact={compact} /> : null}
                 {tablesBlock}
                 {hasModule(card.files) ? <FileLabel name="main.py" skin={skin} extra="the one you run" /> : null}
-                <CodeBlock code={card.code} skin={skin} language={language} stdin={card.stdin} added={card.added} compact={compact} />
+                <CodeBlock code={card.code} skin={skin} language={language} prompt={prompt} stdin={card.stdin} added={card.added} compact={compact} />
                 {note}
                 {card.type === 'syntax' ? (
                   <OutputBlock
@@ -291,6 +305,7 @@ function CardViewInner(props: CardViewProps) {
             ) : null}
 
             {quirk}
+            {maskNote}
 
             {card.type === 'truefalse' ? (
               <View style={[styles.block, compact && styles.blockCompact]}>
@@ -372,6 +387,28 @@ function CardViewInner(props: CardViewProps) {
 
         {props.showSwipeHint ? <Text style={[styles.swipeHint, { color: skin.inkSoft }]}>swipe up for the next card ↑</Text> : null}
       </View>
+    </View>
+  );
+}
+
+/** "STARTING POINT": where a card's commands begin, said in words instead of showing the hidden setup. */
+function SceneBlock({ text, skin, compact }: { text: string; skin: Skin; compact: boolean }) {
+  const arcade = skin.name === 'arcade';
+  return (
+    <View
+      style={[
+        styles.scene,
+        arcade
+          ? { backgroundColor: '#07070C', borderColor: '#4FD8FF', boxShadow: '0 0 12px rgba(79,216,255,0.35)' }
+          : { backgroundColor: '#FFFDF6', borderColor: ink, boxShadow: `3px 3px 0px ${ink}` },
+        compact && styles.sceneCompact,
+      ]}
+      accessibilityLabel={`Starting point: ${text}`}
+    >
+      <Text style={[styles.sceneLabel, { color: arcade ? '#4FD8FF' : 'rgba(28,20,16,0.65)' }]}>STARTING POINT</Text>
+      <Text style={[styles.sceneText, { color: arcade ? '#C9F4FF' : ink, fontFamily: skin.textFont }, compact && styles.sceneTextCompact]}>
+        {text}
+      </Text>
     </View>
   );
 }
@@ -465,4 +502,19 @@ const styles = StyleSheet.create({
   quirk: { marginTop: 14, borderWidth: 2, borderStyle: 'dashed', borderRadius: 10, paddingHorizontal: 12, paddingVertical: 8 },
   quirkLabel: { fontSize: 12, letterSpacing: 1 },
   quirkText: { fontSize: 15, lineHeight: 21 },
+  maskNote: { fontSize: 14, lineHeight: 19, marginTop: 10, fontStyle: 'italic' },
+  scene: {
+    alignSelf: 'flex-start',
+    maxWidth: '100%',
+    borderWidth: 2,
+    borderRadius: 6,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    marginBottom: 14,
+    transform: [{ rotate: '-0.8deg' }],
+  },
+  sceneCompact: { marginBottom: 10, paddingVertical: 4 },
+  sceneLabel: { fontFamily: fonts.display, fontSize: 11, letterSpacing: 1.2, marginBottom: 2 },
+  sceneText: { fontSize: 15, lineHeight: 21 },
+  sceneTextCompact: { fontSize: 13, lineHeight: 18 },
 });
