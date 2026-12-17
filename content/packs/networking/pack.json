@@ -1,0 +1,159 @@
+{
+  "id": "networking",
+  "name": "Networking",
+  "tagline": "How the internet really works, from IP to HTTPS",
+  "colors": [
+    "peacock",
+    "mint",
+    "neel"
+  ],
+  "runner": "python",
+  "proofHelpers": "proofs",
+  "sourceRequired": true,
+  "idPrefix": "net-",
+  "sprinkleEvery": 5,
+  "topics": [
+    {
+      "id": "network",
+      "title": "What a network is",
+      "order": 1,
+      "colors": [
+        "peacock",
+        "haldi",
+        "gulabi"
+      ]
+    },
+    {
+      "id": "binary",
+      "title": "Bits, bytes & binary",
+      "order": 2,
+      "colors": [
+        "neel",
+        "mint",
+        "gulabi"
+      ]
+    },
+    {
+      "id": "ip",
+      "title": "IP addresses",
+      "order": 3,
+      "colors": [
+        "cobalt",
+        "haldi",
+        "mint"
+      ]
+    },
+    {
+      "id": "subnets",
+      "title": "Subnets & CIDR",
+      "order": 4,
+      "colors": [
+        "sindoor",
+        "peacock",
+        "haldi"
+      ]
+    },
+    {
+      "id": "ports",
+      "title": "Ports & sockets",
+      "order": 5,
+      "colors": [
+        "gulabi",
+        "neel",
+        "mint"
+      ]
+    },
+    {
+      "id": "tcpudp",
+      "title": "TCP & UDP",
+      "order": 6,
+      "colors": [
+        "haldi",
+        "cobalt",
+        "sindoor"
+      ]
+    },
+    {
+      "id": "dns",
+      "title": "DNS",
+      "order": 7,
+      "colors": [
+        "mint",
+        "neel",
+        "gulabi"
+      ]
+    },
+    {
+      "id": "http",
+      "title": "HTTP & status codes",
+      "order": 8,
+      "colors": [
+        "peacock",
+        "gulabi",
+        "haldi"
+      ]
+    },
+    {
+      "id": "https",
+      "title": "HTTPS & TLS",
+      "order": 9,
+      "colors": [
+        "neel",
+        "mint",
+        "sindoor"
+      ]
+    },
+    {
+      "id": "routing",
+      "title": "Routing & NAT",
+      "order": 10,
+      "colors": [
+        "cobalt",
+        "gulabi",
+        "mint"
+      ]
+    },
+    {
+      "id": "wifi",
+      "title": "Wi-Fi & Ethernet",
+      "order": 11,
+      "colors": [
+        "haldi",
+        "peacock",
+        "neel"
+      ]
+    },
+    {
+      "id": "tools",
+      "title": "ping, traceroute & curl",
+      "order": 12,
+      "colors": [
+        "ink",
+        "haldi",
+        "mint"
+      ]
+    },
+    {
+      "id": "url",
+      "title": "Type a URL, press Enter",
+      "order": 13,
+      "colors": [
+        "sindoor",
+        "cobalt",
+        "haldi"
+      ]
+    }
+  ],
+  "sprinkleTopics": [
+    {
+      "id": "history",
+      "title": "Internet stories",
+      "colors": [
+        "cobalt",
+        "sindoor"
+      ],
+      "mood": "zine"
+    }
+  ],
+  "cardFiles": []
+}
