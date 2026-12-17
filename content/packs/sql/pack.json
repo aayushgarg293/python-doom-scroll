@@ -167,6 +167,9 @@
     "cards/02-select.json",
     "cards/03-where.json",
     "cards/04-orderby.json",
+    "cards/05-aggregates.json",
+    "cards/06-groupby.json",
+    "cards/07-null.json",
     "cards/history.json",
     "cards/world.json"
   ]

@@ -11,12 +11,15 @@ import meet from './cards/01-meet.json';
 import select from './cards/02-select.json';
 import where from './cards/03-where.json';
 import orderby from './cards/04-orderby.json';
+import aggregates from './cards/05-aggregates.json';
+import groupby from './cards/06-groupby.json';
+import nullCards from './cards/07-null.json';
 import history from './cards/history.json';
 import world from './cards/world.json';
 
 const sqlPack: Pack = {
   manifest: manifest as PackManifest,
-  cards: [...meet, ...select, ...where, ...orderby, ...history, ...world] as Card[],
+  cards: [...meet, ...select, ...where, ...orderby, ...aggregates, ...groupby, ...nullCards, ...history, ...world] as Card[],
   tables,
 };
 
