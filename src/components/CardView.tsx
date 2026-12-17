@@ -10,6 +10,7 @@ import { fonts, skinFor, type Skin } from '../theme';
 import { AnswerOptions } from './AnswerOptions';
 import { BugCode } from './BugCode';
 import { OrderLines } from './OrderLines';
+import { PickCode } from './PickCode';
 import { CardHeader } from './CardHeader';
 import { CodeBlock, FileLabel, FilesBlock, hasModule, OutputBlock, TracebackBlock } from './CodeBlock';
 import { Doodle } from './Doodle';
@@ -29,6 +30,7 @@ const DEFAULT_DOODLE: Record<CardType, string> = {
   truefalse: 'speech',
   bug: 'bug',
   order: 'arrow',
+  pick: 'tick',
   cover: 'sparkle',
 };
 
@@ -80,6 +82,12 @@ function revealSpace(card: Card, answered: boolean, expanded: boolean, width: nu
     const lineCount = (card.code ?? '').split('\n').length;
     const verdict = 18 + 40 + 8 + lines(card.explanation) * lineHeight + (card.body ? 36 : 0);
     return verdict + 80 + 44 + lineCount * (compact ? 20 : 24) - 30;
+  }
+  if (card.type === 'pick') {
+    if (answered) return 0;
+    // The verdict and what both snippets print replace the "tap one" hint.
+    const verdict = 18 + 40 + 8 + lines(card.explanation) * lineHeight + (card.body ? 36 : 0);
+    return Math.max(0, verdict + (card.output !== undefined ? 80 + 26 * card.output.split('\n').length : 0) - 34);
   }
   const answerable = card.type === 'predict' || card.type === 'quiz' || card.type === 'truefalse';
   if (answerable) {
@@ -251,6 +259,11 @@ function CardViewInner(props: CardViewProps) {
                 {card.files ? <FilesBlock files={card.files} skin={skin} language={language} compact={compact} /> : null}
                 <OrderLines card={card} skin={skin} language={language} chosen={chosen} onAnswer={answer} compact={compact} note={note} />
               </View>
+            ) : card.type === 'pick' ? (
+              <View style={[styles.block, compact && styles.blockCompact]}>
+                {card.files ? <FilesBlock files={card.files} skin={skin} language={language} compact={compact} /> : null}
+                <PickCode card={card} skin={skin} language={language} chosen={chosen} onAnswer={answer} compact={compact} note={note} />
+              </View>
             ) : card.type === 'bug' ? (
               <View style={[styles.block, compact && styles.blockCompact]}>
                 {card.files ? <FilesBlock files={card.files} skin={skin} language={language} compact={compact} /> : null}
@@ -298,14 +311,14 @@ function CardViewInner(props: CardViewProps) {
               </View>
             ) : null}
 
-            {answered && (card.type === 'predict' || card.type === 'quiz' || card.type === 'truefalse' || card.type === 'bug' || card.type === 'order') ? (
+            {answered && (card.type === 'predict' || card.type === 'quiz' || card.type === 'truefalse' || card.type === 'bug' || card.type === 'order' || card.type === 'pick') ? (
               <Verdict
                 cardId={card.id}
                 skin={skin}
                 correct={correct}
                 answer={card.type === 'bug' ? `line ${bugLine(card)}` : card.type === 'order' ? undefined : card.answer}
                 explanation={card.explanation}
-                error={card.type === 'bug' || card.type === 'order' ? undefined : card.error}
+                error={card.type === 'bug' || card.type === 'order' || card.type === 'pick' ? undefined : card.error}
                 traceback={card.type === 'predict' ? card.traceback : undefined}
                 body={card.body}
                 combo={freshAnswer ? combo : undefined}

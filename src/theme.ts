@@ -91,6 +91,7 @@ const HOME_LABELS: Skin['labels'] = {
   truefalse: 'TRUE OR FALSE?',
   bug: 'SPOT THE BUG',
   order: 'PUT IT IN ORDER',
+  pick: 'WHICH IS BETTER?',
   cover: 'NEW STAGE',
   'try-it': 'TRY IT YOURSELF',
 };
@@ -170,6 +171,7 @@ const ARCADE: Skin = {
     truefalse: '> TRUE OR FALSE?',
     bug: '> BUG HUNT',
     order: '> SORT THE CODE',
+    pick: '> PICK ONE',
     cover: '> NEW WORLD',
     'try-it': '> SIDE QUEST',
   },
@@ -213,6 +215,7 @@ const ZINE: Skin = {
     truefalse: 'True or false?',
     bug: 'Spot the bug',
     order: 'Put it in order',
+    pick: 'Which reads better?',
     cover: 'A new chapter',
     'try-it': 'Try it yourself',
   },
