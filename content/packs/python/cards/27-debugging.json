@@ -1,0 +1,376 @@
+[
+  {
+    "id": "py-debugging-001",
+    "type": "syntax",
+    "topic": "debugging",
+    "level": 2,
+    "doodle": "bug",
+    "note": "higher than every mark?",
+    "hook": "The worst bugs don't crash. They just quietly give wrong answers.",
+    "code": "marks = [80, 90, 70]\naverage = sum(marks) / 2\nprint(\"Average:\", average)",
+    "output": "Average: 120.0",
+    "body": "A **bug** is a mistake in a program, and **debugging** is finding and fixing it. A crash at least tells you something broke. This program runs happily and prints an average higher than every single mark. No red text, no warning. Only you can notice, because only you know what it should print."
+  },
+  {
+    "id": "py-debugging-002",
+    "type": "truefalse",
+    "topic": "debugging",
+    "level": 2,
+    "hook": "No error message means your code is correct.",
+    "answer": "False",
+    "explanation": "Python only complains when it can't run a line. Dividing by 2 instead of 3 runs fine; it's just the wrong maths. Python can't know what you meant.",
+    "proof": "marks = [80, 90, 70]\naverage = sum(marks) / 2\nprint(average == 80)"
+  },
+  {
+    "id": "py-debugging-003",
+    "type": "predict",
+    "topic": "debugging",
+    "level": 2,
+    "hook": "You type 2, then 3. What does this adding code print?",
+    "code": "first = input()\nsecond = input()\nprint(first + second)",
+    "stdin": "2\n3\n",
+    "options": [
+      "5",
+      "23",
+      "2 3",
+      "Error"
+    ],
+    "answer": "23",
+    "explanation": "input() always hands back text. Adding two texts joins them, so \"2\" + \"3\" is \"23\". No crash, just a wrong answer: the quiet kind of bug."
+  },
+  {
+    "id": "py-debugging-004",
+    "type": "syntax",
+    "topic": "debugging",
+    "level": 2,
+    "hook": "Print the values in the middle, and the bug shows itself.",
+    "code": "runs = [4, 6, 1]\nfor r in runs:\n    total = 0\n    total += r\n    print(\"total:\", total)\nprint(\"final:\", total)",
+    "output": "total: 4\ntotal: 6\ntotal: 1\nfinal: 1",
+    "body": "Add `print` lines in the middle of your code to watch each value change. That's **print debugging**, and pros use it every day. Give each print a label, so you know what you're looking at. Here total never grows: `total = 0` sits inside the loop, so it resets every round. Move it above the loop."
+  },
+  {
+    "id": "py-debugging-005",
+    "type": "quiz",
+    "topic": "debugging",
+    "level": 2,
+    "hook": "Your debug prints show 3, 15, 45. What would make them clearer?",
+    "code": "cups = 3\nprice = 15\nbill = cups * price\nprint(cups)\nprint(price)\nprint(bill)",
+    "options": [
+      "A label in each, like print(\"bill:\", bill)",
+      "One print: print(cups, price, bill)",
+      "Fewer prints, just print(bill)",
+      "The same prints in another order"
+    ],
+    "answer": "A label in each, like print(\"bill:\", bill)",
+    "explanation": "A bare 45 could be any variable. A label says which value each line shows, so nothing gets mixed up, even with ten prints on screen."
+  },
+  {
+    "id": "py-debugging-006",
+    "type": "predict",
+    "topic": "debugging",
+    "level": 2,
+    "hook": "Invite every guest on the list. What does invited hold?",
+    "code": "guests = [\"Riya\", \"Arjun\", \"Zoya\"]\nfor name in guests:\n    invited = []\n    invited.append(name)\nprint(invited)",
+    "options": [
+      "['Riya', 'Arjun', 'Zoya']",
+      "['Zoya']",
+      "['Riya']",
+      "[]"
+    ],
+    "answer": "['Zoya']",
+    "explanation": "invited = [] runs every round, so each round starts with a fresh empty list. Only the last guest survives. Make the empty list once, above the loop."
+  },
+  {
+    "id": "py-debugging-007",
+    "type": "syntax",
+    "topic": "debugging",
+    "level": 2,
+    "note": "the = does the labelling",
+    "hook": "Add one = inside an f-string, and it labels itself.",
+    "code": "chai_count = 3\nprice = 12\nprint(f\"{chai_count=}\")\nprint(f\"{chai_count * price=}\")",
+    "output": "chai_count=3\nchai_count * price=36",
+    "body": "Put `=` right after the name inside the braces, and Python prints the name, an equals sign, then the value: a label you can't mistype. It works on sums too. The trick needs Python 3.8 or later, which any recent install has."
+  },
+  {
+    "id": "py-debugging-008",
+    "type": "predict",
+    "topic": "debugging",
+    "level": 2,
+    "hook": "typed and goal both look like 5. Are they equal?",
+    "code": "typed = \"5\"\ngoal = 5\nprint(f\"{typed=} {goal=}\")\nprint(typed == goal)",
+    "options": [
+      "typed=5 goal=5\nTrue",
+      "typed='5' goal=5\nFalse",
+      "typed='5' goal=5\nTrue",
+      "typed=5 goal=5\nFalse"
+    ],
+    "answer": "typed='5' goal=5\nFalse",
+    "explanation": "The = trick shows text with its quotes, so you can see typed is text and goal is a number. Text never equals a number, even when they look alike."
+  },
+  {
+    "id": "py-debugging-009",
+    "type": "order",
+    "topic": "debugging",
+    "level": 2,
+    "hook": "Add the tip, split it in two, and print every step.",
+    "code": "bill = 450\nprint(\"bill:\", bill)\nbill = bill + 50\nprint(\"with tip:\", bill)\nbill = bill // 2\nprint(\"each pays:\", bill)",
+    "output": "bill: 450\nwith tip: 500\neach pays: 250",
+    "explanation": "Each print shows bill right after the line above changed it: 450, then 500 with the tip, then 250 each. A labelled print after every step lets you watch a value change."
+  },
+  {
+    "id": "py-debugging-010",
+    "type": "syntax",
+    "topic": "debugging",
+    "level": 2,
+    "hook": "Write your guess next to each line. Then see where it breaks.",
+    "code": "cups = 4\nprice = 15\nbill = cups + price  # expect 60\nprint(f\"{bill=}\")",
+    "output": "bill=19",
+    "body": "Debugging is comparing what you **expected** with what **really** happened. Write your guess down first, like the comment here. You expected 60; Python says 19. The first place where reality differs from your guess is where to look: the line that made bill. It adds instead of multiplying."
+  },
+  {
+    "id": "py-debugging-011",
+    "type": "quiz",
+    "topic": "debugging",
+    "level": 2,
+    "hook": "It printed total=240, count=4, average=60.0. Which line is wrong?",
+    "code": "marks = [70, 80, 90]\ntotal = sum(marks)\nprint(f\"{total=}\")\ncount = len(marks) + 1\nprint(f\"{count=}\")\naverage = total / count\nprint(f\"{average=}\")",
+    "options": [
+      "count = len(marks) + 1",
+      "total = sum(marks)",
+      "average = total / count",
+      "print(f\"{average=}\")"
+    ],
+    "answer": "count = len(marks) + 1",
+    "explanation": "Check each print against your own guess. total=240 is right. count=4 is the first wrong value (there are 3 marks), so its line holds the bug. average is wrong only because count was."
+  },
+  {
+    "id": "py-debugging-012",
+    "type": "syntax",
+    "topic": "debugging",
+    "level": 2,
+    "hook": "Bug somewhere in a long program? Check the middle first.",
+    "code": "price = 120\nprice = price - 20\nprice = price * 2\nprint(\"middle:\", price)\nprice = price + 15\nprice = price % 2\nprint(\"end:\", price)",
+    "output": "middle: 200\nend: 1",
+    "body": "You wanted 107 at the end and got 1. Don't reread every line: print halfway. middle: 200 is what you expected, so the top half is fine and the bug is below. Then halve that part again. Like binary search, each check rules out half the code. (Here `%` should be `//`.)"
+  },
+  {
+    "id": "py-debugging-013",
+    "type": "truefalse",
+    "topic": "debugging",
+    "level": 2,
+    "note": "1000, 500, 250...",
+    "hook": "Halving finds a bug in 1,000 lines in about 10 checks.",
+    "answer": "True",
+    "explanation": "Each check rules out half: 1,000 lines, then 500, 250, 125, and so on down to 1 in 10 steps. It's binary search again, aimed at your own code.",
+    "proof": "lines = 1000\nchecks = 0\nwhile lines > 1:\n    lines = (lines + 1) // 2\n    checks += 1\nprint(checks == 10)"
+  },
+  {
+    "id": "py-debugging-014",
+    "type": "bug",
+    "topic": "debugging",
+    "level": 2,
+    "hook": "Five overs in this match. The scoreboard stops at Over 4.",
+    "code": "overs = 5\nfor over in range(1, overs):\n    print(\"Over\", over)",
+    "output": "Over 1\nOver 2\nOver 3\nOver 4",
+    "fix": "overs = 5\nfor over in range(1, overs + 1):\n    print(\"Over\", over)",
+    "explanation": "range stops just before its end number, so range(1, 5) gives 1 to 4. Missing by exactly one is an **off-by-one** bug, one of the most common. overs + 1 lets 5 in."
+  },
+  {
+    "id": "py-debugging-015",
+    "type": "predict",
+    "topic": "debugging",
+    "level": 2,
+    "hook": "Print everyone in the team. Who goes missing?",
+    "code": "team = [\"Rohit\", \"Gill\", \"Pant\"]\nfor i in range(1, len(team)):\n    print(team[i])",
+    "options": [
+      "Rohit\nGill\nPant",
+      "Gill\nPant",
+      "Rohit\nGill",
+      "Error"
+    ],
+    "answer": "Gill\nPant",
+    "explanation": "Lists count from 0, so Rohit is team[0]. range(1, 3) starts at 1 and skips him. Another off-by-one: start at 0, or simply loop for name in team."
+  },
+  {
+    "id": "py-debugging-016",
+    "type": "bug",
+    "topic": "debugging",
+    "level": 2,
+    "hook": "One equals sign short, and Python refuses to run anything.",
+    "code": "score = 10\nif score = 10:\n    print(\"Perfect!\")",
+    "error": "SyntaxError",
+    "traceback": "  File \"main.py\", line 2\n    if score = 10:\n       ^^^^^^^^^^\nSyntaxError: invalid syntax. Maybe you meant '==' or ':=' instead of '='?",
+    "fix": "score = 10\nif score == 10:\n    print(\"Perfect!\")",
+    "explanation": "= stores a value; == asks a question. An if needs a question, so Python refuses to run any of it. The message even suggests '=='. (Its other guess, :=, is a rarer tool.)"
+  },
+  {
+    "id": "py-debugging-017",
+    "type": "bug",
+    "topic": "debugging",
+    "level": 2,
+    "hook": "Ten players, two teams. Why does each team get 5.0?",
+    "code": "players = 10\nper_team = players / 2\nprint(\"Each team gets\", per_team)",
+    "output": "Each team gets 5.0",
+    "fix": "players = 10\nper_team = players // 2\nprint(\"Each team gets\", per_team)",
+    "explanation": "/ always gives a decimal number (a float), even when it divides evenly. // divides and keeps the whole number, the right tool for counting people."
+  },
+  {
+    "id": "py-debugging-018",
+    "type": "bug",
+    "topic": "debugging",
+    "level": 2,
+    "note": "where did 35 go?",
+    "hook": "Remove every mark under 40. One failing mark survives.",
+    "code": "marks = [30, 35, 80, 90]\nfor m in marks:\n    if m < 40:\n        marks.remove(m)\nprint(marks)",
+    "output": "[35, 80, 90]",
+    "fix": "marks = [30, 35, 80, 90]\nfor m in marks.copy():\n    if m < 40:\n        marks.remove(m)\nprint(marks)",
+    "explanation": "Removing 30 shifts every mark one place left, so 35 slides into the spot the loop just checked, and gets skipped. Loop over marks.copy() and remove from the real list."
+  },
+  {
+    "id": "py-debugging-019",
+    "type": "bug",
+    "topic": "debugging",
+    "level": 2,
+    "hook": "They type 5 for 2 + 3. The quiz says try again.",
+    "code": "answer = input(\"2 + 3? \")\nif answer == 5:\n    print(\"Correct!\")\nelse:\n    print(\"Try again\")",
+    "stdin": "5\n",
+    "output": "2 + 3? 5\nTry again",
+    "fix": "answer = input(\"2 + 3? \")\nif int(answer) == 5:\n    print(\"Correct!\")\nelse:\n    print(\"Try again\")",
+    "explanation": "input() hands back text, so answer is \"5\", not 5, and text never equals a number. int(answer) turns it into a number before comparing."
+  },
+  {
+    "id": "py-debugging-020",
+    "type": "quiz",
+    "topic": "debugging",
+    "level": 2,
+    "doodle": "speech",
+    "hook": "Rubber duck debugging. What do you actually do with the duck?",
+    "options": [
+      "Explain your code to it, line by line, out loud",
+      "Ask it which line is wrong",
+      "Keep it by the screen for luck",
+      "Read your code to it backwards"
+    ],
+    "answer": "Explain your code to it, line by line, out loud",
+    "explanation": "Saying each line out loud makes you check what it really does, not what you meant. Often you hear the bug as you say it. The duck just listens."
+  },
+  {
+    "id": "py-debugging-021",
+    "type": "quiz",
+    "topic": "debugging",
+    "level": 2,
+    "hook": "Python reaches a line saying breakpoint(). What happens?",
+    "options": [
+      "It pauses, so you can look at every variable",
+      "It crashes with a BreakpointError",
+      "It skips to the end of the program",
+      "It prints every variable and carries on"
+    ],
+    "answer": "It pauses, so you can look at every variable",
+    "explanation": "breakpoint() stops your program on that line and opens Python's debugger. You can look at any variable, then let the program carry on.",
+    "body": "A **debugger** is a tool that runs your program under your control: pause it, look inside, then move on one line at a time. Python's own debugger is called pdb, and `breakpoint()` starts it right where you put it. Code editors like VS Code have one too, with buttons."
+  },
+  {
+    "id": "py-debugging-022",
+    "type": "truefalse",
+    "topic": "debugging",
+    "level": 2,
+    "hook": "A debugger can run your program one line at a time.",
+    "answer": "True",
+    "explanation": "That's called stepping. In pdb, typing n runs the next line and pauses again, and p total shows total. You watch the bug happen instead of guessing."
+  },
+  {
+    "id": "py-debugging-023",
+    "type": "quiz",
+    "topic": "debugging",
+    "level": 2,
+    "hook": "Wrong output. You change five things at once. What's the risk?",
+    "options": [
+      "You won't know which change fixed it, or what it broke",
+      "Python allows only one change per run",
+      "None: more changes means a faster fix",
+      "The program runs five times slower"
+    ],
+    "answer": "You won't know which change fixed it, or what it broke",
+    "explanation": "Change one thing, run, look. If it helped, you know why. If not, undo it. Five changes at once can fix one bug and quietly add two more."
+  },
+  {
+    "id": "py-debugging-024",
+    "type": "predict",
+    "topic": "debugging",
+    "level": 2,
+    "hook": "Two lines changed at once to fix the total. Now what prints?",
+    "code": "prices = [10, 20, 30]\ntotal = 1        # changed\nfor p in prices:\n    total += p   # changed\nprint(total)",
+    "options": [
+      "60",
+      "61",
+      "30",
+      "31"
+    ],
+    "answer": "61",
+    "explanation": "Changing = to += was the real fix. But total now starts at 1, so it ends 1 too high. One change, then a run, would have shown 60 and stopped you there.",
+    "body": "Before, the loop said `total = p`, so it printed 30, the last price. Someone changed that line and the start line in one go, then ran it once."
+  },
+  {
+    "id": "py-debugging-025",
+    "type": "predict",
+    "topic": "debugging",
+    "level": 3,
+    "hook": "It's Monday. Holiday or work day, the way Python reads it?",
+    "code": "day = \"Mon\"\nif day == \"Sat\" or \"Sun\":\n    print(\"Holiday!\")\nelse:\n    print(\"Work day\")",
+    "options": [
+      "Work day",
+      "Holiday!",
+      "Holiday!\nWork day",
+      "Error"
+    ],
+    "answer": "Holiday!",
+    "explanation": "Python reads (day == \"Sat\") or \"Sun\". The comparison is False, but \"Sun\" on its own counts as true, so the if always runs. Write day == \"Sat\" or day == \"Sun\".",
+    "body": "Read your code word by word, the way Python does, not the way you'd say it in English. Each side of `or` is checked on its own. A text that isn't empty counts as true by itself, so `or \"Sun\"` makes the whole condition true every time."
+  },
+  {
+    "id": "py-debugging-026",
+    "type": "predict",
+    "topic": "debugging",
+    "level": 3,
+    "note": "look at the indent",
+    "hook": "70 passes, 30 fails. So did anyone fail?",
+    "code": "def any_fail(marks):\n    for m in marks:\n        if m < 40:\n            return True\n        return False\nprint(any_fail([70, 30]))",
+    "options": [
+      "True",
+      "False",
+      "None",
+      "Error"
+    ],
+    "answer": "False",
+    "explanation": "return False sits inside the loop, so it runs right after checking the first mark. 70 passes, so the function answers False before it ever sees 30. Move it out of the loop."
+  },
+  {
+    "id": "py-debugging-027",
+    "type": "bug",
+    "topic": "debugging",
+    "level": 3,
+    "mood": "arcade",
+    "doodle": "game",
+    "hook": "Boss level: the pass total comes out 10 too high. Trace it.",
+    "code": "marks = [10, 45, 60]\ntotal = 0\nfor m in marks:\n    if m >= 40:\n        print(\"pass:\", m)\n    total += m\nprint(\"Total passed:\", total)",
+    "output": "pass: 45\npass: 60\nTotal passed: 115",
+    "fix": "marks = [10, 45, 60]\ntotal = 0\nfor m in marks:\n    if m >= 40:\n        print(\"pass:\", m)\n        total += m\nprint(\"Total passed:\", total)",
+    "explanation": "Trace the round where m is 10: it fails the if, but total += m still runs, because it sits outside the if. So 10 sneaks in: 115, not 105. Indent it under the if.",
+    "body": "To trace a loop, go round by round and write down every variable, just as `print(f\"{m=} {total=}\")` inside the loop would. Round 1: m=10, nothing printed, yet total=10. That's the first moment reality differs from your guess."
+  },
+  {
+    "id": "py-debugging-028",
+    "type": "syntax",
+    "topic": "debugging",
+    "level": 2,
+    "doodle": "rocket",
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: this bill has two hidden bugs. Hunt them down.",
+    "code": "menu = {\"chai\": 15, \"vada\": 20}\norder = [\"chai\", \"vada\", \"chai\"]\ntotal = 0\ncups = 0\nfor item in order:\n    total = menu[item]\n    if item == \"Chai\":\n        cups += 1\nprint(\"Chai cups:\", cups)\nprint(\"Total:\", total)",
+    "output": "Chai cups: 0\nTotal: 15",
+    "body": "Type it into a real file and run it. It should say 2 cups and 50, but prints 0 and 15, with no error at all. Add labelled prints inside the loop, like `print(f\"{item=} {total=}\")`, to watch each round. Find both bugs, fix one at a time, and run again after each fix."
+  }
+]
