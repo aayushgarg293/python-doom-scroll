@@ -1,0 +1,26 @@
+# Art brief: SQL pack covers
+
+Cover cards (type `cover`) open a stage with one illustration. Follow the
+style section of `content/packs/python/art/BRIEF.md` exactly (felt-tip ink
+outlines, flat fills, the five palette colours, no words, letters, numbers
+or logos, square 1024 × 1024, flat `#FFF9EA` or transparent background), so
+the two packs' covers look like one family.
+
+## Stage 2: "Asking harder questions" (`stage2-cover.png`)
+
+Not made yet. Once it exists, save it here at 1024 × 1024 (a 64-colour
+palette keeps it near 110 KB), and the cover card can open topic 13.
+
+Prompt for Codex:
+
+> A square illustration for a mobile learning app, in a hand-drawn doodle
+> style. Three small, friendly cartoon tables (grids of cells, like
+> spreadsheets with thick borders) standing side by side like a podium:
+> the middle one is tallest, wearing a tiny crown, the other two smaller.
+> Simple curved arrows loop between them, as if they're passing notes. A few
+> loose doodle stars and sparkles around them. Thick, even, slightly wobbly
+> near-black (#1C1410) felt-tip outlines with rounded ends; flat fills only,
+> no gradients, shading, glow or 3D. Colours: turmeric #F2B630, teal
+> #0E7C7B and pink #FF6FB1, on a flat cream #FFF9EA background, with plenty
+> of empty space. No words, letters, numbers, logos or signatures. One clear
+> subject that reads at thumbnail size.

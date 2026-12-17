@@ -120,6 +120,12 @@ class Rules(unittest.TestCase):
         errors = syntax("SELECT city, COUNT(*) AS n\nFROM students\nGROUP BY city;", "")
         self.assertTrue(has(errors, "add ORDER BY"), errors)
 
+    def test_combined_and_windowed_rows_need_order_by(self):
+        union = syntax("SELECT city AS place\nFROM students\nUNION\nSELECT category\nFROM menu;", "")
+        self.assertTrue(has(union, "add ORDER BY"), union)
+        window = syntax("SELECT name,\n  RANK() OVER (ORDER BY marks) AS r\nFROM students;", "")
+        self.assertTrue(has(window, "add ORDER BY"), window)
+
     def test_reordered_distractor_is_refused_without_order_by(self):
         errors = check(
             type="predict",
