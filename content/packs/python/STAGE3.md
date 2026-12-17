@@ -6,7 +6,7 @@ By now the reader can write real programs: classes, recursion, searching, their 
 
 These are the habits that separate "it works on my laptop" from code other people can use. The writers work from this file, so make changes here first.
 
-**Status:** planned, not started. Next: wave 9.
+**Status:** wave 9 done: topics 26 (26 cards) and 27 (28 cards), the `traceback` field and 10 facts bring the pack to 912 cards. The stage 3 cover waits for its Codex image. Next: wave 10.
 
 ## What stays the same
 
@@ -23,8 +23,8 @@ These are the habits that separate "it works on my laptop" from code other peopl
 
 Topic 14 showed only an error's name (`NameError`). Now cards show the whole message Python prints, called the traceback.
 
-- The checker runs the code as `main.py`, captures the real traceback, and requires the card's `traceback` text to match it exactly. Python prints the file path and, on some versions, little `^^^^` markers; both are trimmed to one standard form first.
-- The app shows the traceback in a red-edged terminal block under the code.
+- The checker runs the code as `main.py`, captures the real traceback, and requires the card's `traceback` text to match it exactly. Folders are trimmed to bare file names, and the `^^^^` markers under runtime errors are dropped (a SyntaxError keeps its `^`). `--show` prints the text to copy. **Built in wave 9.**
+- The app shows it as a red-edged terminal block ("PYTHON SAYS"): under the code on quiz, true/false and syntax cards; in place of the symptom on bug cards; after the answer on predict cards, where it would otherwise give the answer away.
 - One idea for a card where you tap the traceback line that points at the problem. It would be nice but isn't needed: `predict`/`quiz` cards with a `traceback` cover most of it.
 
 ### Which is better? The new `pick` card (wave 10)

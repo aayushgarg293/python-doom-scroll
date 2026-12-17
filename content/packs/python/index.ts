@@ -37,6 +37,8 @@ import reverseguess from './cards/25-projects2-2-reverseguess.json';
 import quizgame from './cards/25-projects2-3-quizgame.json';
 import foldersize from './cards/25-projects2-4-foldersize.json';
 import contacts from './cards/25-projects2-5-contacts.json';
+import tracebacks from './cards/26-tracebacks.json';
+import debugging from './cards/27-debugging.json';
 import history from './cards/history.json';
 import stories from './cards/stories.json';
 import world from './cards/world.json';
@@ -77,6 +79,8 @@ const pythonPack: Pack = {
     ...quizgame,
     ...foldersize,
     ...contacts,
+    ...tracebacks,
+    ...debugging,
     ...history,
     ...world,
     ...stories,

@@ -51,6 +51,7 @@ Cards are JSON files in `content/packs/python/cards/`. A "what does this print?"
 | `options`, `answer` | The choices, and the right one written out exactly |
 | `output` | What a `syntax` or `order` card's code prints (or what a bug card wrongly prints) |
 | `error` | The code is meant to crash with this error, e.g. `NameError` |
+| `traceback` | The full message Python prints as it crashes (code saved as `main.py`), shown like a terminal; verified exactly |
 | `stdin` | Pretend typing, for code that uses `input()` |
 | `files` | Pretend files the code reads or imports (file name → text), shown above the code; a `.py` file is a module the code can `import` |
 | `fix` | Bug cards: the code with its one broken line corrected |
