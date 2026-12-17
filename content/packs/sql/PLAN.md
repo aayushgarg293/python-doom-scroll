@@ -5,8 +5,10 @@ SQL on the pack picker; each pack keeps its own progress. The writers work from
 this file, so change it here first.
 
 **Status:** plan approved by Aayush (answers to the open questions: defaults kept).
-Wave 1 (topics 1–4 and 17 facts) is being written. The 8 format samples are
-gone; their ideas went to the topic writers.
+Wave 1 is written: topics 1–4 (Meet SQL, SELECT, WHERE, ORDER BY & LIMIT) and
+18 facts. Convention from wave 1: a try-it card's code is self-contained (it
+creates and fills a tiny table of its own), since a learner's database doesn't
+have our dataset.
 
 ## Who it's for
 
