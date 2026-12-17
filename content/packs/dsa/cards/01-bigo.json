@@ -1,1 +1,401 @@
-[]
+[
+  {
+    "id": "dsa-bigo-001",
+    "type": "syntax",
+    "topic": "bigo",
+    "level": 1,
+    "doodle": "rocket",
+    "hook": "Same answer twice. One program works a thousand times harder.",
+    "code": "n = 1000\ntotal, steps = 0, 0\nfor k in range(1, n + 1):\n    total += k\n    steps += 1\nprint(total, steps)\nprint(n * (n + 1) // 2, 1)",
+    "output": "500500 1000\n500500 1",
+    "body": "Both add up 1 to 1,000. The loop takes 1,000 steps; the formula takes one. Coding interviews are full of this: any working answer is a start, but they want the faster one, and they want you to say *why* it's faster. That skill is what **DSA** (data structures and algorithms) trains."
+  },
+  {
+    "id": "dsa-bigo-002",
+    "type": "syntax",
+    "topic": "bigo",
+    "level": 1,
+    "hook": "Every program is two things: where data lives, and the steps.",
+    "code": "marks = [72, 91, 58, 66]\nbest = marks[0]\nfor m in marks:\n    if m > best:\n        best = m\nprint(best)",
+    "output": "91",
+    "body": "A **data structure** is how you keep your data: here, a list. An **algorithm** is the steps you run on it: here, walk the list and remember the biggest mark so far. Pick a better structure and the steps often get shorter. This pack teaches both, side by side."
+  },
+  {
+    "id": "dsa-bigo-003",
+    "type": "quiz",
+    "topic": "bigo",
+    "level": 1,
+    "hook": "A phone book, and finding Riya's number in it. Which is which?",
+    "options": [
+      "Book: data structure. Finding: algorithm",
+      "Book: algorithm. Finding: data structure",
+      "Both are data structures",
+      "Both are algorithms"
+    ],
+    "answer": "Book: data structure. Finding: algorithm",
+    "explanation": "The book is how the numbers are kept, so it's the data structure. Finding Riya is the steps you run on it: the algorithm."
+  },
+  {
+    "id": "dsa-bigo-004",
+    "type": "syntax",
+    "topic": "bigo",
+    "level": 1,
+    "note": "n = how much data",
+    "hook": "Double the input. Then watch how the step count grows.",
+    "code": "def steps(n):\n    count = 0\n    for i in range(n):\n        count += 1\n    return count\nprint(steps(100), steps(200))",
+    "output": "100 200",
+    "body": "**n** is the **input size**: how many items go in. Run your counter for n, then 2n. The growth names the speed, written in **Big O**: 2× is **O(n)**, 4× is **O(n²)**, just +1 is **O(log n)**, no change is **O(1)**. This loop doubled: O(n). It's the doubling test."
+  },
+  {
+    "id": "dsa-bigo-005",
+    "type": "predict",
+    "topic": "bigo",
+    "level": 2,
+    "hook": "A loop inside a loop. Double n, and then what?",
+    "code": "def steps(n):\n    count = 0\n    for i in range(n):\n        for j in range(n):\n            count += 1\n    return count\nprint(steps(10), steps(20))",
+    "options": [
+      "100 400",
+      "100 200",
+      "20 40",
+      "100 10000"
+    ],
+    "answer": "100 400",
+    "explanation": "The inner loop runs n times for each of n outer turns: n × n. Double n and the work grows 4×, so it's O(n²)."
+  },
+  {
+    "id": "dsa-bigo-006",
+    "type": "predict",
+    "topic": "bigo",
+    "level": 2,
+    "note": "constant = never changes",
+    "hook": "This one does the sum with a formula. Double n?",
+    "code": "def steps(n):\n    count = 0\n    total = n * (n + 1) // 2\n    count += 1\n    return count\nprint(steps(100), steps(200))",
+    "options": [
+      "1 1",
+      "100 200",
+      "1 2",
+      "5050 20100"
+    ],
+    "answer": "1 1",
+    "explanation": "There's no loop: one sum, whatever n is. Work that stays the same as n grows is O(1), called constant time.",
+    "body": "**Constant** means *never changes*. O(1) doesn't mean exactly one step; it means the count doesn't grow with n. Ten fixed steps is still O(1)."
+  },
+  {
+    "id": "dsa-bigo-007",
+    "type": "predict",
+    "topic": "bigo",
+    "level": 2,
+    "hook": "Three jobs per pass, plus five to set up. Double n?",
+    "code": "def steps(n):\n    count = 5\n    for i in range(n):\n        count += 3\n    return count\nprint(steps(100), steps(200))",
+    "options": [
+      "305 605",
+      "305 610",
+      "305 1220",
+      "300 600"
+    ],
+    "answer": "305 605",
+    "explanation": "That's 3n + 5 steps: 305, then 605, about 2×. Big O drops the fixed numbers 3 and 5 and keeps the growth: O(n)."
+  },
+  {
+    "id": "dsa-bigo-008",
+    "type": "quiz",
+    "topic": "bigo",
+    "level": 2,
+    "hook": "Two passes over the list: 2n steps. Which label fits?",
+    "options": [
+      "O(n)",
+      "O(2n)",
+      "O(n²)",
+      "O(n + 2)"
+    ],
+    "answer": "O(n)",
+    "explanation": "Big O drops constants: 2n still just doubles when n doubles, so it's O(n). O(2n) isn't faster or slower, it's the same label."
+  },
+  {
+    "id": "dsa-bigo-009",
+    "type": "syntax",
+    "topic": "bigo",
+    "level": 2,
+    "hook": "On big inputs, the small parts of the work disappear.",
+    "code": "for n in [10, 1000]:\n    print(n * n + n, n * n)",
+    "output": "110 100\n1001000 1000000",
+    "body": "Say your code does a loop inside a loop (n² steps) and then one more loop (n steps): n² + n. At n = 10, the extra n is a tenth of the work. At 1,000 it's a thousandth. So Big O keeps only the **biggest term**, the part that grows fastest: O(n²)."
+  },
+  {
+    "id": "dsa-bigo-010",
+    "type": "order",
+    "topic": "bigo",
+    "level": 2,
+    "hook": "Count four coaches, then 72 seats. Build the count in order.",
+    "code": "steps = 0\nfor coach in range(4):\n    steps += 1\nprint(\"coaches:\", steps)\nfor seat in range(72):\n    steps += 1\nprint(\"total:\", steps)",
+    "output": "coaches: 4\ntotal: 76",
+    "explanation": "steps starts at 0 before any loop. The second loop starts only when the first is done, so the counts add: 4 + 72. Loops one after another add up."
+  },
+  {
+    "id": "dsa-bigo-011",
+    "type": "predict",
+    "topic": "bigo",
+    "level": 2,
+    "doodle": "train",
+    "hook": "Now the seat loop sits inside the coach loop. How many steps?",
+    "code": "steps = 0\nfor coach in range(4):\n    for seat in range(72):\n        steps += 1\nprint(steps)",
+    "options": [
+      "288",
+      "76",
+      "72",
+      "4"
+    ],
+    "answer": "288",
+    "explanation": "For each of the 4 coaches, all 72 seats run: 4 × 72. Loops one inside another multiply. With n of each, that's n × n: O(n²)."
+  },
+  {
+    "id": "dsa-bigo-012",
+    "type": "truefalse",
+    "topic": "bigo",
+    "level": 2,
+    "hook": "Two loops, one after the other, make the work O(n²).",
+    "answer": "False",
+    "explanation": "One after another, they add: n + n = 2n, which is still O(n). Only a loop inside a loop multiplies to n².",
+    "proof": "def steps(n):\n    count = 0\n    for i in range(n):\n        count += 1\n    for i in range(n):\n        count += 1\n    return count\nprint(steps(200) == 4 * steps(100))"
+  },
+  {
+    "id": "dsa-bigo-013",
+    "type": "order",
+    "topic": "bigo",
+    "level": 2,
+    "hook": "Build the doubling test: how much more work at 2n?",
+    "code": "def steps(n):\n    count = 0\n    for i in range(n):\n        for j in range(n):\n            count += 1\n    return count\nprint(steps(20) // steps(10))",
+    "output": "4",
+    "explanation": "count starts at 0, the inner loop sits inside the outer one, and +1 sits inside both. return waits for both loops. 4× the work for 2× the input: O(n²)."
+  },
+  {
+    "id": "dsa-bigo-014",
+    "type": "predict",
+    "topic": "bigo",
+    "level": 2,
+    "hook": "Start at 1, keep doubling. How soon do you pass a million?",
+    "code": "size, steps = 1, 0\nwhile size < 1000000:\n    size = size * 2\n    steps += 1\nprint(steps)",
+    "options": [
+      "20",
+      "1000",
+      "500000",
+      "6"
+    ],
+    "answer": "20",
+    "explanation": "1 doubled 20 times is 1,048,576, just past a million. Run backwards, a million halves down to 1 in about 20 steps: that's O(log n).",
+    "body": "**O(log n)** is work that grows by one step each time n doubles. **log** (short for logarithm) counts how many times you can halve n before 1 is left. A loop that halves its input, like binary search, is O(log n): a million items, about 20 steps."
+  },
+  {
+    "id": "dsa-bigo-015",
+    "type": "trace",
+    "topic": "bigo",
+    "level": 2,
+    "hook": "40 people, halved again and again. Fill in the table.",
+    "code": "people = 40\nsteps = 0\nwhile people > 1:\n    people = people // 2\n    steps += 1",
+    "watch": [
+      "people",
+      "steps"
+    ],
+    "rows": [
+      [
+        "40",
+        "0"
+      ],
+      [
+        "20",
+        "1"
+      ],
+      [
+        "10",
+        "2"
+      ],
+      [
+        "5",
+        "3"
+      ],
+      [
+        "2",
+        "4"
+      ],
+      [
+        "1",
+        "5"
+      ]
+    ],
+    "blank": [
+      4,
+      0
+    ],
+    "options": [
+      "2",
+      "2.5",
+      "3",
+      "1"
+    ],
+    "answer": "2",
+    "explanation": "// drops the leftover half, so 5 // 2 is 2, not 2.5. Each pass halves people, so 40 takes only 5 passes: O(log n)."
+  },
+  {
+    "id": "dsa-bigo-016",
+    "type": "truefalse",
+    "topic": "bigo",
+    "level": 2,
+    "hook": "Double the input of a halving loop: it takes one more step.",
+    "answer": "True",
+    "explanation": "The first halving cuts 2n back to n, and from there it's the same work as before. +1 per doubling is O(log n).",
+    "proof": "def halvings(n):\n    count = 0\n    while n > 1:\n        n = n // 2\n        count += 1\n    return count\nprint(halvings(2048) == halvings(1024) + 1)"
+  },
+  {
+    "id": "dsa-bigo-017",
+    "type": "syntax",
+    "topic": "bigo",
+    "level": 2,
+    "note": "the speed of good sorts",
+    "hook": "Only a few rounds, but every round touches every item.",
+    "code": "def steps(n):\n    count, size = 0, 1\n    while size < n:\n        size = size * 2\n        count += n\n    return count\nprint(steps(1024), steps(2048))",
+    "output": "10240 22528",
+    "body": "`size` doubles until it reaches n: that's log n rounds. Each round adds n, as if it touched every item. Rounds × items is **O(n log n)**: double n and the work grows a bit more than 2×. Merge sort works like this (log n levels, all n items at each), and good sorting is O(n log n)."
+  },
+  {
+    "id": "dsa-bigo-018",
+    "type": "quiz",
+    "topic": "bigo",
+    "level": 2,
+    "hook": "A million items and a good sort. Roughly how many steps?",
+    "options": [
+      "About 20 million",
+      "About a million",
+      "About 20",
+      "About a million million"
+    ],
+    "answer": "About 20 million",
+    "explanation": "A million halves to 1 in about 20 steps, so log n is about 20. n log n is a million × 20. Still far less than n², a million million."
+  },
+  {
+    "id": "dsa-bigo-019",
+    "type": "syntax",
+    "topic": "bigo",
+    "level": 2,
+    "hook": "Same search, same list. One step, or every step?",
+    "code": "marks = [91, 58, 66, 72]\nfor target in [91, 72]:\n    steps = 0\n    for m in marks:\n        steps += 1\n        if m == target: break\n    print(target, steps)",
+    "output": "91 1\n72 4",
+    "body": "The **best case** is the luckiest input: 91 is first, 1 step. The **worst case** is the unluckiest: last or missing, all n steps. The **average case** sits between, about n/2. Unless told otherwise, Big O means the worst case, so linear search is O(n)."
+  },
+  {
+    "id": "dsa-bigo-020",
+    "type": "predict",
+    "topic": "bigo",
+    "level": 2,
+    "hook": "Search for every mark in turn. Average steps per search?",
+    "code": "marks = [91, 58, 66, 72]\ntotal = 0\nfor target in marks:\n    for m in marks:\n        total += 1\n        if m == target: break\nprint(total / len(marks))",
+    "options": [
+      "2.5",
+      "4.0",
+      "1.0",
+      "10"
+    ],
+    "answer": "2.5",
+    "explanation": "The searches take 1, 2, 3 and 4 steps: 10 in all, 2.5 each. About n/2 on average, and n/2 is still O(n)."
+  },
+  {
+    "id": "dsa-bigo-021",
+    "type": "syntax",
+    "topic": "bigo",
+    "level": 2,
+    "note": "time AND space",
+    "hook": "Speed isn't the only cost. Memory counts too.",
+    "code": "marks = [72, 91, 58, 66]\ndoubled = [m * 2 for m in marks]\nbest = max(marks)\nprint(len(doubled), best)",
+    "output": "4 91",
+    "body": "**Space** is the extra memory your code needs, also written in Big O. `doubled` is a new list of n items: **O(n) space**. `best` is one number however long the list is: **O(1) space**. Interviewers often ask for both: \"What's the time and space?\""
+  },
+  {
+    "id": "dsa-bigo-022",
+    "type": "truefalse",
+    "topic": "bigo",
+    "level": 2,
+    "hook": "Flipping a list with marks[::-1] needs no extra memory.",
+    "answer": "False",
+    "explanation": "[::-1] builds a whole new list of n items: O(n) extra space. marks.reverse() flips the list in place, with O(1) extra space.",
+    "proof": "marks = [72, 91, 58]\nflipped = marks[::-1]\nprint(flipped is marks)"
+  },
+  {
+    "id": "dsa-bigo-023",
+    "type": "syntax",
+    "topic": "bigo",
+    "level": 2,
+    "hook": "Each of these lines has a price. Two are expensive.",
+    "code": "marks = [72, 91, 58]\nprint(marks[1])\nmarks.append(66)\nprint(66 in marks)\nmarks.insert(0, 40)\nprint(marks)",
+    "output": "91\nTrue\n[40, 72, 91, 58, 66]",
+    "body": "`marks[i]` jumps straight to a spot: O(1). `append` adds at the end: O(1). `x in marks` checks item after item: O(n). `insert(0, x)` shifts every item one spot right to make room: O(n). Learn these four by heart; interviews lean on them."
+  },
+  {
+    "id": "dsa-bigo-024",
+    "type": "truefalse",
+    "topic": "bigo",
+    "level": 2,
+    "hook": "The in check on a list may look at every item.",
+    "answer": "True",
+    "explanation": "in on a list is a linear search: it compares item after item. A missing value means all n checks, so it's O(n).",
+    "proof": "looks = 0\nclass Mark(int):\n    def __eq__(self, other):\n        global looks\n        looks += 1\n        return int(self) == other\n    __hash__ = int.__hash__\nmarks = [Mark(m) for m in range(100)]\nfound = 500 in marks\nprint(looks == 100)"
+  },
+  {
+    "id": "dsa-bigo-025",
+    "type": "quiz",
+    "topic": "bigo",
+    "level": 2,
+    "hook": "A list of a million marks. Which line is slow?",
+    "options": [
+      "marks.insert(0, 40)",
+      "marks.append(40)",
+      "marks[500000]",
+      "marks[-1]"
+    ],
+    "answer": "marks.insert(0, 40)",
+    "explanation": "Inserting at the front shifts all million items one spot right: O(n). The other three go straight to one spot: O(1)."
+  },
+  {
+    "id": "dsa-bigo-026",
+    "type": "quiz",
+    "topic": "bigo",
+    "level": 2,
+    "hook": "Your loop took 0.3 seconds once. What does that tell you?",
+    "options": [
+      "Little: timings change by run and phone",
+      "It's O(1)",
+      "It's O(n)",
+      "It will always take 0.3 seconds"
+    ],
+    "answer": "Little: timings change by run and phone",
+    "explanation": "The same code runs faster or slower on another phone, or when other apps are busy. Counting steps as n doubles gives the same answer every time."
+  },
+  {
+    "id": "dsa-bigo-027",
+    "type": "predict",
+    "topic": "bigo",
+    "level": 3,
+    "mood": "arcade",
+    "hook": "Boss level: the inner loop stops early. Does the work still quadruple?",
+    "code": "def steps(n):\n    count = 0\n    for i in range(n):\n        for j in range(i):\n            count += 1\n    return count\nprint(steps(200) // steps(100))",
+    "options": [
+      "4",
+      "2",
+      "1",
+      "8"
+    ],
+    "answer": "4",
+    "explanation": "The inner loop runs 0 + 1 + … + (n − 1) times, about n²/2. Halving is a constant, so it's still O(n²): double n, 4× the work."
+  },
+  {
+    "id": "dsa-bigo-028",
+    "type": "syntax",
+    "topic": "bigo",
+    "level": 2,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: run the doubling test on your own loop.",
+    "code": "def steps(n):\n    count = 0\n    for i in range(n):\n        for j in range(n):\n            count += 1\n    return count\nsmall = steps(100)\nbig = steps(200)\nprint(small, big)\nprint(big / small, \"times more\")",
+    "output": "10000 40000\n4.0 times more",
+    "body": "Type this into a real file and run it. Then swap in a loop of your own: a single loop, a halving `while`, two loops in a row. Read the growth: 2× is O(n), 4× is O(n²), +1 step is O(log n), no change is O(1)."
+  }
+]
