@@ -1,1 +1,374 @@
-[]
+[
+  {
+    "id": "sql-changing-001",
+    "type": "syntax",
+    "topic": "changing",
+    "level": 1,
+    "doodle": "sparkle",
+    "note": "ids 1 to 6 are taken",
+    "hook": "The canteen has a new sweet. Add it to the menu.",
+    "code": "INSERT INTO menu\n  (id, item, category, price)\nVALUES (7, 'Jalebi', 'Sweet', 35);\nSELECT item, price\nFROM menu\nWHERE id = 7;",
+    "output": "item | price\nJalebi | 35",
+    "body": "So far you've only asked questions. `INSERT INTO` changes the data: it adds a new row. First list the columns, then `VALUES` gives one value for each, in the same order. Text goes in quotes, numbers don't. The `;` ends the INSERT, and the SELECT after it shows the new row."
+  },
+  {
+    "id": "sql-changing-002",
+    "type": "truefalse",
+    "topic": "changing",
+    "level": 1,
+    "note": "fresh tables every card",
+    "hook": "A row you add on one card stays for the next.",
+    "answer": "False",
+    "explanation": "Every card starts from a fresh copy of the four tables. Change all you like: the next card gets the original six dishes back.",
+    "body": "A real database is different: changes stay saved; that's the whole point. INSERT, UPDATE and DELETE change the stored data for good. That's why this topic ends with a safety habit."
+  },
+  {
+    "id": "sql-changing-003",
+    "type": "syntax",
+    "topic": "changing",
+    "level": 1,
+    "doodle": "samosa",
+    "hook": "Two new dishes, one INSERT. Commas keep them apart.",
+    "code": "INSERT INTO menu\n  (id, item, category, price)\nVALUES (7, 'Kulfi', 'Sweet', 35),\n       (8, 'Poha', 'Meal', 45);\nSELECT COUNT(*) AS dishes\nFROM menu;",
+    "output": "dishes\n8",
+    "body": "One `VALUES` can carry many rows: wrap each row in brackets and put a comma between them. Each new row needs an id nobody has yet, so Kulfi gets 7 and Poha gets 8. Six dishes plus two makes eight."
+  },
+  {
+    "id": "sql-changing-004",
+    "type": "predict",
+    "topic": "changing",
+    "level": 1,
+    "hook": "A new student who hasn't picked a club. What fills the gap?",
+    "code": "INSERT INTO students\n  (id, name, city, marks)\nVALUES (7, 'Isha', 'Goa', 79);\nSELECT name, club\nFROM students\nWHERE id = 7;",
+    "options": [
+      "name | club\nIsha | NULL",
+      "name | club",
+      "Error"
+    ],
+    "answer": "name | club\nIsha | NULL",
+    "explanation": "club wasn't in the column list, so Isha's club cell gets NULL: no value yet. Only club is allowed to be empty; leave out city and the INSERT is refused."
+  },
+  {
+    "id": "sql-changing-005",
+    "type": "predict",
+    "topic": "changing",
+    "level": 1,
+    "hook": "Nobody has priced the Jalebi yet. Will it go in?",
+    "code": "INSERT INTO menu\n  (id, item, category)\nVALUES (7, 'Jalebi', 'Sweet');\nSELECT item, price\nFROM menu\nWHERE id = 7;",
+    "options": [
+      "item | price\nJalebi | NULL",
+      "item | price\nJalebi | 0",
+      "item | price",
+      "Error"
+    ],
+    "answer": "Error",
+    "error": "NOT NULL constraint",
+    "explanation": "price is marked NOT NULL: every dish must have a price. Leaving it out would make it NULL, so the database refuses the whole INSERT.",
+    "body": "A column can carry rules. **NOT NULL** means \"this cell can never be empty\". In our tables every column has it except `students.club`, which is why Arjun and Zoya can have no club. You'll write rules like this yourself with CREATE TABLE, next topic."
+  },
+  {
+    "id": "sql-changing-006",
+    "type": "bug",
+    "topic": "changing",
+    "level": 1,
+    "doodle": "bug",
+    "hook": "One new sweet, and the database flatly refuses. Why?",
+    "code": "INSERT INTO menu\n  (id, item, category, price)\nVALUES (6, 'Jalebi', 'Sweet', 35);\nSELECT item, price\nFROM menu\nWHERE category = 'Sweet'\nORDER BY price;",
+    "fix": "INSERT INTO menu\n  (id, item, category, price)\nVALUES (7, 'Jalebi', 'Sweet', 35);\nSELECT item, price\nFROM menu\nWHERE category = 'Sweet'\nORDER BY price;",
+    "error": "UNIQUE constraint",
+    "explanation": "id 6 already belongs to Gulab Jamun. The id is the primary key: each row's own number, never shared. Give Jalebi a free one, 7."
+  },
+  {
+    "id": "sql-changing-007",
+    "type": "truefalse",
+    "topic": "changing",
+    "level": 1,
+    "hook": "Skip a value in VALUES and that column just gets NULL.",
+    "answer": "False",
+    "explanation": "List four columns and you must give four values. Give three and the database refuses: it can't guess which one you skipped. To skip a column, leave it out of the list too."
+  },
+  {
+    "id": "sql-changing-008",
+    "type": "quiz",
+    "topic": "changing",
+    "level": 1,
+    "doodle": "question",
+    "hook": "Kabir's marks went from 74 to 79. Which command fixes that?",
+    "options": [
+      "UPDATE: change a row that's already there",
+      "INSERT: add a new row for Kabir",
+      "DELETE: remove Kabir's row"
+    ],
+    "answer": "UPDATE: change a row that's already there",
+    "explanation": "Kabir's row already exists; just one cell is out of date. INSERT would make a second Kabir row, and DELETE would lose him altogether."
+  },
+  {
+    "id": "sql-changing-009",
+    "type": "syntax",
+    "topic": "changing",
+    "level": 1,
+    "doodle": "chai",
+    "hook": "Chai now costs 18. Change one price, leave the rest.",
+    "code": "UPDATE menu\nSET price = 18\nWHERE item = 'Chai';\nSELECT item, price\nFROM menu\nWHERE category = 'Drink'\nORDER BY price;",
+    "output": "item | price\nChai | 18\nLassi | 40",
+    "body": "`UPDATE` changes cells in rows that already exist. `SET` says which column gets which new value. `WHERE` picks the rows to change, just as in a SELECT: here, only Chai's row. Lassi, the other drink, keeps its 40."
+  },
+  {
+    "id": "sql-changing-010",
+    "type": "predict",
+    "topic": "changing",
+    "level": 1,
+    "hook": "Arjun moves to Mumbai and joins Drama. Who's in Mumbai now?",
+    "code": "UPDATE students\nSET city = 'Mumbai',\n    club = 'Drama'\nWHERE name = 'Arjun';\nSELECT name, club\nFROM students\nWHERE city = 'Mumbai';",
+    "options": [
+      "name | club\nArjun | Drama\nZoya | NULL",
+      "name | club\nZoya | NULL",
+      "name | club\nArjun | Drama",
+      "Error"
+    ],
+    "answer": "name | club\nArjun | Drama\nZoya | NULL",
+    "explanation": "One SET can change several columns, separated by commas. Arjun's row now says Mumbai and Drama, so he joins Zoya, whose club is still NULL."
+  },
+  {
+    "id": "sql-changing-011",
+    "type": "bug",
+    "topic": "changing",
+    "level": 1,
+    "doodle": "bug",
+    "note": "no WHERE, no mercy",
+    "hook": "Chai costs 18 now. Somehow, so does everything else.",
+    "code": "UPDATE menu\nSET price = 18;\nSELECT item, price\nFROM menu\nORDER BY id;",
+    "fix": "UPDATE menu\nSET price = 18 WHERE id = 1;\nSELECT item, price\nFROM menu\nORDER BY id;",
+    "output": "item | price\nChai | 18\nSamosa | 18\nVada Pav | 18\nMasala Dosa | 18\nLassi | 18\nGulab Jamun | 18",
+    "explanation": "An UPDATE without WHERE changes every row: the whole menu now costs 18. WHERE id = 1 limits it to Chai's row. A classic slip: always check the WHERE is there."
+  },
+  {
+    "id": "sql-changing-012",
+    "type": "truefalse",
+    "topic": "changing",
+    "level": 1,
+    "doodle": "question",
+    "hook": "Forget the WHERE and the database asks, \"Are you sure?\"",
+    "answer": "False",
+    "explanation": "No question, no warning: it changes every row at once. Some tools add a safety switch, but never count on one. Check your WHERE before you run."
+  },
+  {
+    "id": "sql-changing-013",
+    "type": "syntax",
+    "topic": "changing",
+    "level": 1,
+    "doodle": "chai",
+    "hook": "Every drink goes up by 5 rupees. No old prices needed.",
+    "code": "UPDATE menu\nSET price = price + 5\nWHERE category = 'Drink';\nSELECT item, price\nFROM menu\nWHERE category = 'Drink'\nORDER BY price;",
+    "output": "item | price\nChai | 20\nLassi | 45",
+    "body": "`SET price = price + 5` reads each row's old price, adds 5, and stores the answer back in the same cell. Chai's 15 becomes 20, Lassi's 40 becomes 45. One line raises every drink, however many there are, and you never type an old price."
+  },
+  {
+    "id": "sql-changing-014",
+    "type": "predict",
+    "topic": "changing",
+    "level": 1,
+    "hook": "Cheap dishes jump 30 rupees. Which cost over 40 now?",
+    "code": "UPDATE menu\nSET price = price + 30\nWHERE price < 25;\nSELECT item\nFROM menu\nWHERE price > 40\nORDER BY price;",
+    "options": [
+      "item\nChai\nSamosa\nMasala Dosa",
+      "item\nMasala Dosa",
+      "item\nChai\nSamosa\nVada Pav\nMasala Dosa",
+      "item\nLassi\nChai\nSamosa\nMasala Dosa"
+    ],
+    "answer": "item\nChai\nSamosa\nMasala Dosa",
+    "explanation": "Only Chai (15) and Samosa (20) are under 25, so they become 45 and 50. Vada Pav's 25 isn't under 25, and Lassi's 40 isn't over 40."
+  },
+  {
+    "id": "sql-changing-015",
+    "type": "predict",
+    "topic": "changing",
+    "level": 1,
+    "note": "no error, just 0 rows",
+    "hook": "Change the price of Tea. The menu has no Tea.",
+    "code": "UPDATE menu\nSET price = 10\nWHERE item = 'Tea';\nSELECT item, price\nFROM menu\nWHERE id = 1;",
+    "options": [
+      "item | price\nChai | 15",
+      "item | price\nChai | 10",
+      "item | price",
+      "Error"
+    ],
+    "answer": "item | price\nChai | 15",
+    "explanation": "No row is called Tea, so WHERE picks nothing and nothing changes. That isn't an error: the UPDATE quietly changes 0 rows. Chai stays 15."
+  },
+  {
+    "id": "sql-changing-016",
+    "type": "bug",
+    "topic": "changing",
+    "level": 1,
+    "hook": "Zoya moves to Goa. Why is the database hunting for a column?",
+    "code": "UPDATE students\nSET city = Goa\nWHERE name = 'Zoya';\nSELECT name, city\nFROM students\nWHERE id = 5;",
+    "fix": "UPDATE students\nSET city = 'Goa'\nWHERE name = 'Zoya';\nSELECT name, city\nFROM students\nWHERE id = 5;",
+    "error": "unknown column",
+    "explanation": "Without quotes, Goa looks like a column name, and students has no column called Goa. Text values always go in 'single quotes'."
+  },
+  {
+    "id": "sql-changing-017",
+    "type": "order",
+    "topic": "changing",
+    "level": 1,
+    "doodle": "arrow",
+    "hook": "Pune students get 5 bonus marks. Then who's above 80?",
+    "code": "UPDATE students\nSET marks = marks + 5\nWHERE city = 'Pune';\nSELECT name, marks\nFROM students\nWHERE marks > 80\nORDER BY marks DESC",
+    "output": "name | marks\nMeera | 91\nDev | 88\nRiya | 87",
+    "explanation": "UPDATE, SET, WHERE make one statement, and its ; ends it. The SELECT runs next and sees the bonus: Riya's 82 is now 87. Kabir's 79 still misses."
+  },
+  {
+    "id": "sql-changing-018",
+    "type": "syntax",
+    "topic": "changing",
+    "level": 1,
+    "hook": "Zoya has left the college. Remove her row.",
+    "code": "DELETE FROM students\nWHERE name = 'Zoya';\nSELECT COUNT(*) AS students\nFROM students;",
+    "output": "students\n5",
+    "body": "`DELETE FROM` removes whole rows. There's no column list, since the entire row goes. `WHERE` picks which rows, exactly as in a SELECT: only Zoya's matches, so six students become five. Once it runs, there's no recycle bin to fish her back out of."
+  },
+  {
+    "id": "sql-changing-019",
+    "type": "predict",
+    "topic": "changing",
+    "level": 1,
+    "doodle": "samosa",
+    "hook": "Every order of more than one plate gets cancelled. What's left?",
+    "code": "DELETE FROM orders\nWHERE qty > 1;\nSELECT id, qty\nFROM orders\nORDER BY id;",
+    "options": [
+      "id | qty\n2 | 1\n3 | 1\n4 | 1",
+      "id | qty\n1 | 2\n5 | 2\n6 | 2\n7 | 3",
+      "id | qty\n2 | 1\n3 | 1\n4 | 1\n7 | 3",
+      "Error"
+    ],
+    "answer": "id | qty\n2 | 1\n3 | 1\n4 | 1",
+    "explanation": "WHERE qty > 1 picks orders 1, 5 and 6 (2 plates each) and 7 (3 plates), and DELETE removes them. Only single-plate orders 2, 3 and 4 stay."
+  },
+  {
+    "id": "sql-changing-020",
+    "type": "quiz",
+    "topic": "changing",
+    "level": 1,
+    "hook": "Riya quits the Music club. How do you blank just that cell?",
+    "options": [
+      "UPDATE students SET club = NULL WHERE name = 'Riya'",
+      "DELETE club FROM students WHERE name = 'Riya'",
+      "DELETE FROM students WHERE name = 'Riya'"
+    ],
+    "answer": "UPDATE students SET club = NULL WHERE name = 'Riya'",
+    "explanation": "DELETE removes whole rows, never single cells: the last option tries to remove Riya herself. To empty one cell, UPDATE it to NULL."
+  },
+  {
+    "id": "sql-changing-021",
+    "type": "predict",
+    "topic": "changing",
+    "level": 1,
+    "note": "the table stays, empty",
+    "hook": "A DELETE with no WHERE at all. How many orders survive?",
+    "code": "DELETE FROM orders;\nSELECT COUNT(*) AS orders_left\nFROM orders;",
+    "options": [
+      "orders_left\n0",
+      "orders_left\n7",
+      "orders_left\n1",
+      "Error"
+    ],
+    "answer": "orders_left\n0",
+    "explanation": "With no WHERE, every row matches, so all 7 orders go. The table itself stays, just empty, so the SELECT still works and counts 0."
+  },
+  {
+    "id": "sql-changing-022",
+    "type": "predict",
+    "topic": "changing",
+    "level": 1,
+    "hook": "Delete Riya, who still has two canteen orders on file.",
+    "code": "DELETE FROM students\nWHERE name = 'Riya';\nSELECT COUNT(*) AS students\nFROM students;",
+    "tables": {
+      "students": "id | name\n1 | Riya\n2 | Arjun\n3 | Meera\n4 | Kabir\n5 | Zoya\n6 | Dev",
+      "orders": "id | student_id\n1 | 1\n2 | 1\n3 | 3\n4 | 4\n5 | 6\n6 | 3\n7 | 4"
+    },
+    "options": [
+      "students\n5",
+      "students\n6",
+      "students\n4",
+      "Error"
+    ],
+    "answer": "Error",
+    "error": "FOREIGN KEY constraint",
+    "explanation": "Orders 1 and 2 point at Riya's id, 1. Deleting her would leave orders from nobody, so the database refuses. Zoya, with no orders, left without trouble.",
+    "body": "Remember: `orders.student_id` is a **foreign key**. It must match a real student's id, and the database guards that link both ways. You can't delete a student that orders still point to, and you can't add an order for a student who doesn't exist."
+  },
+  {
+    "id": "sql-changing-023",
+    "type": "bug",
+    "topic": "changing",
+    "level": 1,
+    "hook": "Arjun's first canteen order ever. Why does it bounce?",
+    "code": "INSERT INTO orders\n  (id, student_id, item_id, qty)\nVALUES (8, 9, 1, 1);\nSELECT student_id, qty\nFROM orders\nWHERE id = 8;",
+    "fix": "INSERT INTO orders\n  (id, student_id, item_id, qty)\nVALUES (8, 2, 1, 1);\nSELECT student_id, qty\nFROM orders\nWHERE id = 8;",
+    "tables": {
+      "students": "id | name\n1 | Riya\n2 | Arjun\n3 | Meera\n4 | Kabir\n5 | Zoya\n6 | Dev",
+      "orders": "id | student_id | item_id | qty\n1 | 1 | 1 | 2\n2 | 1 | 2 | 1\n3 | 3 | 4 | 1\n4 | 4 | 1 | 1\n5 | 6 | 5 | 2\n6 | 3 | 2 | 2\n7 | 4 | 3 | 3"
+    },
+    "error": "FOREIGN KEY constraint",
+    "explanation": "student_id must match a real student: that's the foreign key. There's no student 9, so the order is refused. Arjun's id is 2."
+  },
+  {
+    "id": "sql-changing-024",
+    "type": "order",
+    "topic": "changing",
+    "level": 1,
+    "hook": "Kabir is leaving. Clear out his orders first, then him.",
+    "code": "DELETE FROM orders\nWHERE student_id = 4;\nDELETE FROM students\nWHERE id = 4;\nSELECT COUNT(*) AS students\nFROM students",
+    "tables": {
+      "students": "id | name\n1 | Riya\n2 | Arjun\n3 | Meera\n4 | Kabir\n5 | Zoya\n6 | Dev",
+      "orders": "id | student_id\n1 | 1\n2 | 1\n3 | 3\n4 | 4\n5 | 6\n6 | 3\n7 | 4"
+    },
+    "output": "students\n5",
+    "explanation": "Orders 4 and 7 point at Kabir's id, 4. Delete them first; then nothing points at Kabir, and his row can go. The other way round, the foreign key refuses."
+  },
+  {
+    "id": "sql-changing-025",
+    "type": "syntax",
+    "topic": "changing",
+    "level": 1,
+    "doodle": "idea",
+    "note": "look before you change",
+    "hook": "Before you change any rows, SELECT them with the same WHERE.",
+    "code": "SELECT id, item, price\nFROM menu\nWHERE category = 'Snack';",
+    "output": "id | item | price\n2 | Samosa | 20\n3 | Vada Pav | 25",
+    "body": "The safety habit: put your WHERE in a SELECT first, and run it. These two rows are exactly what an UPDATE or DELETE with the same WHERE would touch. Right rows? Swap the top two lines for `UPDATE menu SET ...` or `DELETE FROM menu`, and keep the WHERE line as it is."
+  },
+  {
+    "id": "sql-changing-026",
+    "type": "predict",
+    "topic": "changing",
+    "level": 2,
+    "mood": "arcade",
+    "doodle": "game",
+    "hook": "Boss round: an UPDATE, then a DELETE. Count the survivors.",
+    "code": "UPDATE matches\nSET runs = runs + 10\nWHERE team = 'Kings';\nDELETE FROM matches\nWHERE runs < 150;\nSELECT COUNT(*) AS innings\nFROM matches;",
+    "options": [
+      "innings\n5",
+      "innings\n4",
+      "innings\n7",
+      "innings\n3"
+    ],
+    "answer": "innings\n5",
+    "explanation": "The bonus lifts the Kings' 145 to 155 before the DELETE runs, so it survives. Only 133 and 149 are under 150: 7 innings minus 2 leaves 5."
+  },
+  {
+    "id": "sql-changing-027",
+    "type": "syntax",
+    "topic": "changing",
+    "level": 1,
+    "tags": [
+      "try-it"
+    ],
+    "doodle": "rocket",
+    "hook": "Your turn: add, change and delete rows in your own table.",
+    "code": "CREATE TABLE tiffin (\n  dish VARCHAR(30),\n  price INTEGER\n);\nINSERT INTO tiffin (dish, price)\nVALUES ('Idli', 30), ('Poha', 25),\n       ('Upma', 35);\nUPDATE tiffin SET price = 28\nWHERE dish = 'Poha';\nDELETE FROM tiffin\nWHERE price > 32;\nSELECT * FROM tiffin;",
+    "output": "dish | price\nIdli | 30\nPoha | 28",
+    "body": "Paste this into the free `sqlite3` program on a computer, or any online SQL playground. The first lines make a tiny table of your own (CREATE TABLE is the next topic). Then play: drop the WHERE from the UPDATE, add a row, or delete Idli. Guess each result first, then run."
+  }
+]
