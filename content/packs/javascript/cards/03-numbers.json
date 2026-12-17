@@ -1,1 +1,382 @@
-[]
+[
+  {
+    "id": "js-numbers-001",
+    "type": "syntax",
+    "topic": "numbers",
+    "level": 1,
+    "doodle": "chai",
+    "hook": "No × key on your keyboard? JavaScript multiplies with a star.",
+    "code": "const chai = 12;\nconsole.log(chai + 3);\nconsole.log(chai - 3);\nconsole.log(chai * 3);\nconsole.log(chai / 3);",
+    "output": "15\n9\n36\n4",
+    "body": "`+` adds and `-` takes away, just like at school. `*` multiplies and `/` divides. Numbers are written without quotes, so JavaScript works the maths out instead of showing it as text."
+  },
+  {
+    "id": "js-numbers-002",
+    "type": "predict",
+    "topic": "numbers",
+    "level": 1,
+    "hook": "Plus first, or times first? JavaScript has a rule.",
+    "code": "console.log(2 + 3 * 4);",
+    "options": [
+      "14",
+      "20",
+      "24",
+      "Error"
+    ],
+    "answer": "14",
+    "explanation": "Times comes before plus, as in school maths. 3 * 4 is 12, then 2 + 12 is 14.",
+    "body": "Remember BODMAS? JavaScript follows the same order: **brackets** first, then `*` and `/`, then `+` and `-`. Want the plus done first? Put brackets round it: `(2 + 3) * 4` is 20."
+  },
+  {
+    "id": "js-numbers-003",
+    "type": "quiz",
+    "topic": "numbers",
+    "level": 1,
+    "hook": "Only one of these works out to 20. Which?",
+    "options": [
+      "(2 + 3) * 4",
+      "2 + 3 * 4",
+      "2 + (3 * 4)",
+      "2 * 3 + 4"
+    ],
+    "answer": "(2 + 3) * 4",
+    "explanation": "Brackets go first, so 2 + 3 makes 5, and 5 * 4 is 20. Without them, * goes first and you get 14."
+  },
+  {
+    "id": "js-numbers-004",
+    "type": "predict",
+    "topic": "numbers",
+    "level": 1,
+    "doodle": "samosa",
+    "hook": "Seven samosas, two friends. How much does each get?",
+    "note": "half a samosa!",
+    "code": "const samosas = 7;\nconsole.log(samosas / 2);",
+    "options": [
+      "3.5",
+      "3",
+      "4",
+      "Error"
+    ],
+    "answer": "3.5",
+    "explanation": "/ gives the exact answer, decimals and all. 7 / 2 is 3.5: JavaScript never throws the half away.",
+    "body": "When the numbers divide evenly, like `10 / 2`, you get a plain `5`. When they don't, the decimals stay. To chop them off, there's `Math.floor`, coming up soon."
+  },
+  {
+    "id": "js-numbers-005",
+    "type": "syntax",
+    "topic": "numbers",
+    "level": 1,
+    "hook": "In JavaScript, % has nothing to do with percent.",
+    "code": "const mangoes = 17;\nconsole.log(mangoes % 5);",
+    "output": "2",
+    "body": "`%` gives the **remainder**: what's left over after dividing. Pack 17 mangoes into boxes of 5 and you fill 3 boxes, with 2 mangoes left over. So `17 % 5` is 2."
+  },
+  {
+    "id": "js-numbers-006",
+    "type": "predict",
+    "topic": "numbers",
+    "level": 1,
+    "hook": "Ten jalebis, three friends. How many are left over?",
+    "code": "const jalebis = 10;\nconst friends = 3;\nconsole.log(jalebis % friends);",
+    "options": [
+      "1",
+      "3",
+      "3.3333333333333335",
+      "Error"
+    ],
+    "answer": "1",
+    "explanation": "Each friend gets 3, which uses up 9. % gives only what's left over: 10 % 3 is 1."
+  },
+  {
+    "id": "js-numbers-007",
+    "type": "truefalse",
+    "topic": "numbers",
+    "level": 1,
+    "hook": "Any number where % 2 gives 0 is an even number.",
+    "answer": "True",
+    "explanation": "Even numbers split into pairs with nothing left over. Odd numbers always leave 1, so 7 % 2 is 1.",
+    "proof": "const evens = 2 % 2 + 8 % 2 + 40 % 2;\nconst odds = 3 % 2 + 7 % 2 + 41 % 2;\nconsole.log(evens === 0 && odds === 3);"
+  },
+  {
+    "id": "js-numbers-008",
+    "type": "syntax",
+    "topic": "numbers",
+    "level": 1,
+    "doodle": "star",
+    "hook": "One star multiplies. Two stars do something much bigger.",
+    "code": "console.log(2 ** 3);\nconsole.log(10 ** 6);",
+    "output": "8\n1000000",
+    "body": "`**` means *to the power of*: `2 ** 3` is 2 × 2 × 2, which is 8. Powers grow fast: `10 ** 6` is a million. Mixing up `*` and `**` is an easy slip, so look twice."
+  },
+  {
+    "id": "js-numbers-009",
+    "type": "bug",
+    "topic": "numbers",
+    "level": 1,
+    "hook": "A square room, 5 metres a side. The area looks wrong.",
+    "note": "not a power!",
+    "code": "const side = 5;\nconst area = side ^ 2;\nconsole.log(area);",
+    "fix": "const side = 5;\nconst area = side ** 2;\nconsole.log(area);",
+    "output": "7",
+    "explanation": "In JavaScript, ^ isn't a power. It does an unrelated trick with the number's ones and zeros, which makes 7. For powers, use **: 5 ** 2 is 25."
+  },
+  {
+    "id": "js-numbers-010",
+    "type": "syntax",
+    "topic": "numbers",
+    "level": 1,
+    "doodle": "cricket",
+    "hook": "A shortcut for adding to a variable you already have.",
+    "code": "let viratRuns = 50;\nviratRuns += 4;\nconsole.log(viratRuns);\nviratRuns += 6;\nconsole.log(viratRuns);",
+    "output": "54\n60",
+    "body": "`viratRuns += 4` is short for `viratRuns = viratRuns + 4`: add 4, then store the result back in the same name. There's `-=` for taking away, and `*=` and `/=` too. The value changes, so it needs `let`."
+  },
+  {
+    "id": "js-numbers-011",
+    "type": "predict",
+    "topic": "numbers",
+    "level": 1,
+    "doodle": "train",
+    "hook": "Two metro rides later, what's left on the card?",
+    "code": "let metroCard = 150;\nmetroCard -= 40;\nmetroCard -= 40;\nconsole.log(metroCard);",
+    "options": [
+      "70",
+      "110",
+      "150",
+      "Error"
+    ],
+    "answer": "70",
+    "explanation": "-= takes away and stores the result. 150 - 40 is 110, then 110 - 40 is 70."
+  },
+  {
+    "id": "js-numbers-012",
+    "type": "syntax",
+    "topic": "numbers",
+    "level": 1,
+    "hook": "Adding exactly one? Two plus signs do it.",
+    "code": "let wickets = 2;\nwickets++;\nconsole.log(wickets);\nwickets--;\nwickets--;\nconsole.log(wickets);",
+    "output": "3\n1",
+    "body": "`wickets++` adds 1, the same as `wickets += 1`. `wickets--` takes 1 away. Counting up by one happens all the time in code, so you'll see `++` everywhere once loops arrive."
+  },
+  {
+    "id": "js-numbers-013",
+    "type": "bug",
+    "topic": "numbers",
+    "level": 1,
+    "hook": "Two tests, 80 and 90. An average of 125?",
+    "note": "what goes first?",
+    "code": "const test1 = 80;\nconst test2 = 90;\nconst avg = test1 + test2 / 2;\nconsole.log(avg);",
+    "fix": "const test1 = 80;\nconst test2 = 90;\nconst avg = (test1 + test2) / 2;\nconsole.log(avg);",
+    "output": "125",
+    "explanation": "Division goes before adding, so line 3 halves only test2: 80 + 45 is 125. Brackets make the adding happen first: 170 / 2 is 85."
+  },
+  {
+    "id": "js-numbers-014",
+    "type": "truefalse",
+    "topic": "numbers",
+    "level": 1,
+    "hook": "To JavaScript, 7 and 7.0 are different kinds of number.",
+    "answer": "False",
+    "explanation": "JavaScript has just one kind of number for whole numbers and decimals alike. 7.0 is simply 7, and console.log(7.0) prints 7.",
+    "proof": "console.log(typeof 7 !== typeof 7.0);"
+  },
+  {
+    "id": "js-numbers-015",
+    "type": "predict",
+    "topic": "numbers",
+    "level": 2,
+    "hook": "Add 0.1 and 0.2. Surely a computer can't get this wrong?",
+    "note": "not a typo",
+    "code": "console.log(0.1 + 0.2);",
+    "options": [
+      "0.3",
+      "0.30000000000000004",
+      "0.30",
+      "Error"
+    ],
+    "answer": "0.30000000000000004",
+    "explanation": "Computers store decimals as ones and zeros, and 0.1 can't be stored exactly. The tiny error shows up when you add.",
+    "body": "This isn't a JavaScript bug: almost every programming language does it. When you need a tidy answer, like money, round it off. `.toFixed(2)` does that, a few cards from now."
+  },
+  {
+    "id": "js-numbers-016",
+    "type": "syntax",
+    "topic": "numbers",
+    "level": 1,
+    "hook": "Round, floor, ceiling: three ways to lose the decimals.",
+    "code": "const petrol = 104.3;\nconsole.log(Math.round(petrol));\nconsole.log(Math.floor(petrol));\nconsole.log(Math.ceil(petrol));",
+    "output": "104\n104\n105",
+    "body": "`Math` is a toolbox that comes with JavaScript. `Math.round` goes to the nearest whole number. `Math.floor` always goes down, like stepping onto the floor. `Math.ceil` (short for ceiling) always goes up."
+  },
+  {
+    "id": "js-numbers-017",
+    "type": "quiz",
+    "topic": "numbers",
+    "level": 1,
+    "doodle": "train",
+    "hook": "90 fans, buses seat 40. Which line counts the buses needed?",
+    "options": [
+      "Math.ceil(90 / 40)",
+      "Math.floor(90 / 40)",
+      "Math.round(90 / 40)",
+      "90 % 40"
+    ],
+    "answer": "Math.ceil(90 / 40)",
+    "explanation": "90 / 40 is 2.25. Two buses leave 10 fans behind, so you need 3. Only Math.ceil always rounds up."
+  },
+  {
+    "id": "js-numbers-018",
+    "type": "truefalse",
+    "topic": "numbers",
+    "level": 1,
+    "hook": "Math.round(2.5) gives 3, the way school taught you.",
+    "answer": "True",
+    "explanation": "When a number is exactly half way, Math.round goes up. So Math.round(2.5) is 3, and Math.round(3.5) is 4.",
+    "proof": "console.log(Math.round(2.5) === 3);",
+    "body": "One twist with minus numbers: halves always go *up*, towards the bigger number. So `Math.round(-2.5)` is `-2`, not `-3`."
+  },
+  {
+    "id": "js-numbers-019",
+    "type": "bug",
+    "topic": "numbers",
+    "level": 1,
+    "hook": "Rounding a petrol bill, and JavaScript crashes.",
+    "note": "check the capitals",
+    "code": "const bill = 104.7;\nconst rounded = Math.Round(bill);\nconsole.log(rounded);",
+    "fix": "const bill = 104.7;\nconst rounded = Math.round(bill);\nconsole.log(rounded);",
+    "error": "TypeError",
+    "explanation": "JavaScript cares about capitals. Math.round has a small r. Math.Round doesn't exist, and trying to run something that doesn't exist is a TypeError."
+  },
+  {
+    "id": "js-numbers-020",
+    "type": "syntax",
+    "topic": "numbers",
+    "level": 2,
+    "hook": "Money needs two decimals. One command shows exactly two.",
+    "code": "const chai = 12.5;\nconsole.log(chai.toFixed(2));\nconst sum = 0.1 + 0.2;\nconsole.log(sum.toFixed(2));",
+    "output": "12.50\n0.30",
+    "body": "`.toFixed(2)` shows a number with exactly 2 digits after the point: it adds zeros or rounds as needed. The dot means *ask this number to do something*. Careful: what you get back is **text**, not a number."
+  },
+  {
+    "id": "js-numbers-021",
+    "type": "predict",
+    "topic": "numbers",
+    "level": 2,
+    "hook": "Add 1 to a price from toFixed. What could go wrong?",
+    "code": "const price = 12.5;\nconst shown = price.toFixed(2);\nconsole.log(shown + 1);",
+    "options": [
+      "13.5",
+      "13.50",
+      "12.501",
+      "Error"
+    ],
+    "answer": "12.501",
+    "explanation": "toFixed gives text, '12.50'. Adding a number to text sticks it on the end, so you get 12.501.",
+    "body": "Do the maths first, and use `.toFixed(2)` only at the very end, when you show the answer. Why `+` sticks text together is a big story of its own, coming up in Strings."
+  },
+  {
+    "id": "js-numbers-022",
+    "type": "syntax",
+    "topic": "numbers",
+    "level": 1,
+    "doodle": "cricket",
+    "hook": "Who scored the most? Math answers in one line.",
+    "code": "// runs: Virat, Rohit, Gill\nconsole.log(Math.max(82, 64, 91));\nconsole.log(Math.min(82, 64, 91));",
+    "output": "91\n64",
+    "body": "`Math.max` gives back the biggest of the numbers you give it, and `Math.min` the smallest. Give them as many numbers as you like, with commas between."
+  },
+  {
+    "id": "js-numbers-023",
+    "type": "predict",
+    "topic": "numbers",
+    "level": 1,
+    "hook": "Multiply a word by two. What does JavaScript say?",
+    "code": "const drink = 'chai';\nconsole.log(drink * 2);",
+    "options": [
+      "NaN",
+      "chaichai",
+      "0",
+      "Error"
+    ],
+    "answer": "NaN",
+    "explanation": "You can't do maths on the word chai, but JavaScript doesn't crash. It gives NaN, short for Not a Number.",
+    "body": "`NaN` is JavaScript's way of saying *that maths made no sense*. And once it gets into a sum, it spreads: `NaN + 5` is still `NaN`. If one shows up in your output, look for text where a number should be."
+  },
+  {
+    "id": "js-numbers-024",
+    "type": "predict",
+    "topic": "numbers",
+    "level": 1,
+    "hook": "Twelve laddoos shared among zero kids. Crash, or not?",
+    "code": "const laddoos = 12;\nconst kids = 0;\nconsole.log(laddoos / kids);",
+    "options": [
+      "Infinity",
+      "0",
+      "NaN",
+      "Error"
+    ],
+    "answer": "Infinity",
+    "explanation": "Dividing by zero doesn't crash JavaScript. It gives Infinity, a special number bigger than any other.",
+    "body": "Many languages stop with an error here. JavaScript carries on, so a stray `Infinity` in your output usually means something was divided by zero. And `0 / 0` has no sensible answer at all, so it's `NaN`."
+  },
+  {
+    "id": "js-numbers-025",
+    "type": "predict",
+    "topic": "numbers",
+    "level": 1,
+    "hook": "Ask JavaScript what kind of thing 3.5 is.",
+    "code": "console.log(typeof 3.5);",
+    "options": [
+      "number",
+      "decimal",
+      "float",
+      "3.5"
+    ],
+    "answer": "number",
+    "explanation": "Whole or decimal, every number in JavaScript has the same type: number.",
+    "body": "`typeof` tells you a value's **type**: what kind of value it is. Write it just before the value. `typeof 42` is `number` too, and `typeof 'chai'` is `string`, JavaScript's word for text."
+  },
+  {
+    "id": "js-numbers-026",
+    "type": "truefalse",
+    "topic": "numbers",
+    "level": 2,
+    "doodle": "question",
+    "hook": "NaN means Not a Number, yet typeof NaN says number.",
+    "answer": "True",
+    "explanation": "NaN is the special number JavaScript gives when maths goes wrong, so its type is still number. Odd name, honest type.",
+    "proof": "console.log(typeof NaN === 'number');"
+  },
+  {
+    "id": "js-numbers-027",
+    "type": "predict",
+    "topic": "numbers",
+    "level": 2,
+    "mood": "arcade",
+    "doodle": "game",
+    "hook": "Boss level: powers, order, leftovers and rounding up.",
+    "code": "let gems = 4 + 2 ** 3 * 2;\ngems--;\nconsole.log(gems % 4);\nconsole.log(Math.ceil(gems / 4));",
+    "options": [
+      "3\n5",
+      "3\n4",
+      "0\n5",
+      "3\n4.75"
+    ],
+    "answer": "3\n5",
+    "explanation": "Power first: 2 ** 3 is 8, times 2 is 16, plus 4 is 20. gems-- makes 19. 19 % 4 leaves 3, and 19 / 4 is 4.75, which Math.ceil lifts to 5."
+  },
+  {
+    "id": "js-numbers-028",
+    "type": "syntax",
+    "topic": "numbers",
+    "level": 1,
+    "doodle": "chai",
+    "hook": "Your turn: build a tiny bill splitter.",
+    "code": "const chai = 3 * 12;\nconst samosas = 2 * 15;\nconst total = chai + samosas;\nconst each = total / 4;\nconst fair = Math.ceil(each);\nconsole.log('Total:', total);\nconsole.log('Each:', each);\nconsole.log('Round up:', fair);",
+    "output": "Total: 66\nEach: 16.5\nRound up: 17",
+    "body": "Make a file called `bill.js`, type this in and run `node bill.js`. Then change the prices, or split between three friends. Try `%` too: who pays what, and what's left over?",
+    "tags": [
+      "try-it"
+    ]
+  }
+]
