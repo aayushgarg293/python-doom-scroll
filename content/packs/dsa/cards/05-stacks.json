@@ -1,1 +1,331 @@
-[]
+[
+  {
+    "id": "dsa-stacks-001",
+    "type": "syntax",
+    "topic": "stacks",
+    "level": 1,
+    "doodle": "book",
+    "hook": "A pile of books: you can only take the top one.",
+    "code": "books = []\nbooks.append(\"Godaan\")\nbooks.append(\"Gitanjali\")\nbooks.append(\"Malgudi Days\")\nprint(books.pop())\nprint(books)",
+    "output": "Malgudi Days\n['Godaan', 'Gitanjali']",
+    "body": "A **stack** is a pile: you add to the top and take from the top. Adding is a **push** (`append`), taking is a **pop** (`pop`). The last book in is the first one out: **LIFO**, last in, first out. A Python list makes a fine stack, with its end as the top."
+  },
+  {
+    "id": "dsa-stacks-002",
+    "type": "predict",
+    "topic": "stacks",
+    "level": 1,
+    "hook": "Open three tabs, close one, open another. What's left?",
+    "code": "tabs = []\ntabs.append(\"mail\")\ntabs.append(\"maps\")\ntabs.append(\"news\")\ntabs.pop()\ntabs.append(\"cricket\")\nprint(tabs)",
+    "options": [
+      "['mail', 'maps', 'cricket']",
+      "['maps', 'news', 'cricket']",
+      "['mail', 'maps', 'news', 'cricket']",
+      "['cricket', 'mail', 'maps']"
+    ],
+    "answer": "['mail', 'maps', 'cricket']",
+    "explanation": "pop takes the newest tab, news, off the top. cricket is then pushed where news was. The bottom of the pile never moved."
+  },
+  {
+    "id": "dsa-stacks-003",
+    "type": "quiz",
+    "topic": "stacks",
+    "level": 1,
+    "hook": "Your stack's top could be the list's front or its end. Which?",
+    "options": [
+      "The end: append and pop are O(1)",
+      "The front: insert(0) and pop(0) are O(1)",
+      "Either: both ends cost the same",
+      "The middle: it's nearest to everything"
+    ],
+    "answer": "The end: append and pop are O(1)",
+    "explanation": "At the front, every push and pop shifts all the other items along: O(n). At the end nothing else moves: O(1)."
+  },
+  {
+    "id": "dsa-stacks-004",
+    "type": "predict",
+    "topic": "stacks",
+    "level": 1,
+    "note": "nothing left to take",
+    "hook": "Two orders on the pile, three pops. What happens?",
+    "code": "orders = [\"dosa\", \"idli\"]\norders.pop()\norders.pop()\norders.pop()\nprint(orders)",
+    "options": [
+      "[]",
+      "None",
+      "['dosa']",
+      "Error"
+    ],
+    "answer": "Error",
+    "error": "IndexError",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 4, in <module>\n    orders.pop()\nIndexError: pop from empty list",
+    "explanation": "The third pop finds an empty list, so Python stops with IndexError. Popping an empty stack is called underflow, and it's a classic interview slip."
+  },
+  {
+    "id": "dsa-stacks-005",
+    "type": "syntax",
+    "topic": "stacks",
+    "level": 1,
+    "hook": "Read the top of the pile without lifting it off.",
+    "code": "cups = [\"chai\", \"lassi\"]\nprint(cups[-1], len(cups))\ncups = []\nif cups:\n    print(cups[-1])\nelse:\n    print(\"empty\")",
+    "output": "lassi 2\nempty",
+    "body": "Looking at the top without removing it is a **peek**: `stack[-1]`. The stack doesn't change, so its length is still 2. On an empty list, `[-1]` crashes with IndexError just like `pop`. An empty list counts as False, so `if stack:` asks \"is anything there?\" before you peek."
+  },
+  {
+    "id": "dsa-stacks-006",
+    "type": "bug",
+    "topic": "stacks",
+    "level": 2,
+    "note": "look before you peek",
+    "hook": "Twin letters side by side should vanish. It crashes on letter one.",
+    "code": "stack = []\nfor ch in \"abbaca\":\n    if stack[-1] == ch:\n        stack.pop()\n    else:\n        stack.append(ch)\nprint(\"\".join(stack))",
+    "fix": "stack = []\nfor ch in \"abbaca\":\n    if stack and stack[-1] == ch:\n        stack.pop()\n    else:\n        stack.append(ch)\nprint(\"\".join(stack))",
+    "error": "IndexError",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 3, in <module>\n    if stack[-1] == ch:\nIndexError: list index out of range",
+    "explanation": "On the first letter the stack is empty, so stack[-1] has nothing to read. With `stack and` first, Python skips the peek on an empty stack. The fix prints ca.",
+    "body": "Each letter peeks at the top. If it's the same letter, the twins cancel: pop. If not, push. In abbaca the two b's cancel, which lets the two a's meet and cancel too, leaving ca. One pass, O(n)."
+  },
+  {
+    "id": "dsa-stacks-007",
+    "type": "predict",
+    "topic": "stacks",
+    "level": 2,
+    "hook": "Push every letter of doom, then pop them all. What spells out?",
+    "code": "stack = []\nfor ch in \"doom\":\n    stack.append(ch)\nout = []\nwhile stack:\n    out.append(stack.pop())\nprint(\"\".join(out))",
+    "options": [
+      "mood",
+      "doom",
+      "dmoo",
+      "Error"
+    ],
+    "answer": "mood",
+    "explanation": "Last in, first out: m went on last, so it comes off first. Pushing everything and then popping everything reverses it, in O(n)."
+  },
+  {
+    "id": "dsa-stacks-008",
+    "type": "order",
+    "topic": "stacks",
+    "level": 2,
+    "hook": "Every edit saves the old text first. Build the undo button.",
+    "code": "text, undo = \"chai\", []\nfor word in [\" with\", \" vada\"]:\n    undo.append(text)\n    text += word\ntext = undo.pop()\nprint(text)",
+    "output": "chai with",
+    "explanation": "Save the old text before each change, so the newest save sits on top. One pop undoes the last edit only, back to chai with.",
+    "body": "An **undo** button is a stack of old versions. Each edit pushes the text as it was; Ctrl+Z pops the latest one back. Undo twice and you pop twice, newest first. A redo button is a second stack, holding what you undid."
+  },
+  {
+    "id": "dsa-stacks-009",
+    "type": "predict",
+    "topic": "stacks",
+    "level": 2,
+    "hook": "Back, back, then forward. Which page are you on?",
+    "code": "back = [\"home\", \"news\", \"cricket\"]\nforward = []\nforward.append(back.pop())\nforward.append(back.pop())\nback.append(forward.pop())\nprint(back[-1], forward)",
+    "options": [
+      "news ['cricket']",
+      "home ['cricket', 'news']",
+      "cricket ['news']",
+      "news ['news']"
+    ],
+    "answer": "news ['cricket']",
+    "explanation": "The page you're on is the top of back. Two backs move cricket, then news, to forward. Forward pops news back. cricket waits.",
+    "body": "A browser keeps two stacks. **back** holds the pages you've visited, the current one on top. The back button pops it and pushes it onto **forward**; the forward button does the reverse. Open a new page and the forward stack is emptied."
+  },
+  {
+    "id": "dsa-stacks-010",
+    "type": "syntax",
+    "topic": "stacks",
+    "level": 2,
+    "hook": "Every closing bracket must match the newest open one.",
+    "code": "stack = []\nfor ch in \"[()]\":\n    if ch in \"([\":\n        stack.append(ch)\n    else:\n        print(stack.pop() + ch)",
+    "output": "()\n[]",
+    "body": "A favourite interview question, **valid brackets**: is every bracket closed, in the right order? A closer must pair with the newest opener still waiting, which is the top of a stack. So push each opener, and on a closer, pop one and pair them. Pairs come out innermost first. One pass: O(n)."
+  },
+  {
+    "id": "dsa-stacks-011",
+    "type": "predict",
+    "topic": "stacks",
+    "level": 2,
+    "note": "same code, new string",
+    "hook": "Two brackets swap places. Which pairs does the stack make now?",
+    "code": "stack = []\nfor ch in \"([)]\":\n    if ch in \"([\":\n        stack.append(ch)\n    else:\n        print(stack.pop() + ch)",
+    "options": [
+      "[)\n(]",
+      "()\n[]",
+      "(]\n[)",
+      "([\n)]"
+    ],
+    "answer": "[)\n(]",
+    "explanation": "When ) arrives, [ is on top, so they pair: [). Then ] meets (. Mismatched pairs mean ([)] is not valid, though every bracket has a partner."
+  },
+  {
+    "id": "dsa-stacks-012",
+    "type": "truefalse",
+    "topic": "stacks",
+    "level": 2,
+    "hook": "Same number of ( and ) means the brackets are fine.",
+    "answer": "False",
+    "explanation": ")( has one of each, but ) comes first with nothing open to close. A count can't see order; a stack can.",
+    "proof": "def valid(s):\n    stack = []\n    for ch in s:\n        if ch == \"(\":\n            stack.append(ch)\n        elif not stack:\n            return False\n        else:\n            stack.pop()\n    return not stack\ns = \")(\"\nsame = s.count(\"(\") == s.count(\")\")\nprint(same and valid(s))"
+  },
+  {
+    "id": "dsa-stacks-013",
+    "type": "bug",
+    "topic": "stacks",
+    "level": 2,
+    "note": "leftovers count!",
+    "hook": "(() is missing a bracket. Why does the checker say True?",
+    "code": "stack, ok = [], True\nfor ch in \"(()\":\n    if ch == \"(\":\n        stack.append(ch)\n    elif stack: stack.pop()\n    else: ok = False\nprint(ok)",
+    "fix": "stack, ok = [], True\nfor ch in \"(()\":\n    if ch == \"(\":\n        stack.append(ch)\n    elif stack: stack.pop()\n    else: ok = False\nprint(ok and not stack)",
+    "output": "True",
+    "explanation": "The one ) found a partner, so ok stays True. But a ( is still on the stack, never closed. Valid also needs an empty stack at the end."
+  },
+  {
+    "id": "dsa-stacks-014",
+    "type": "quiz",
+    "topic": "stacks",
+    "level": 2,
+    "hook": "Any recursive function can become a loop. What does it need?",
+    "options": [
+      "A stack of its own",
+      "A queue of its own",
+      "A set of seen values",
+      "Nothing: loops just work"
+    ],
+    "answer": "A stack of its own",
+    "explanation": "Recursion parks each waiting call on Python's call stack, last in first out. A loop with your own list as the stack does the same job, with no 1000-call limit."
+  },
+  {
+    "id": "dsa-stacks-015",
+    "type": "syntax",
+    "topic": "stacks",
+    "level": 3,
+    "hook": "For each match, find the next one with a bigger score.",
+    "code": "scores = [40, 25, 60]\nstack = []\nfor s in scores:\n    while stack and stack[-1] < s:\n        print(stack.pop(), \"<\", s)\n    stack.append(s)",
+    "output": "25 < 60\n40 < 60",
+    "body": "Scores waiting for a bigger one sit on a stack. A new score pops every smaller one off the top (it's their answer), then waits itself. So the stack always runs from big at the bottom to small at the top: a **monotonic stack**, one that stays in order. Each score is pushed once and popped at most once: O(n)."
+  },
+  {
+    "id": "dsa-stacks-016",
+    "type": "predict",
+    "topic": "stacks",
+    "level": 3,
+    "mood": "arcade",
+    "hook": "After the last score, what's still waiting on the stack?",
+    "code": "stack = []\nfor s in [50, 30, 70, 20, 40]:\n    while stack and stack[-1] < s:\n        stack.pop()\n    stack.append(s)\nprint(stack)",
+    "options": [
+      "[70, 40]",
+      "[70]",
+      "[20, 40]",
+      "[50, 30, 70]"
+    ],
+    "answer": "[70, 40]",
+    "explanation": "70 pops 30 and 50; 40 pops 20. What's left never met a bigger score later on. Read from the top down, it only gets bigger."
+  },
+  {
+    "id": "dsa-stacks-017",
+    "type": "truefalse",
+    "topic": "stacks",
+    "level": 3,
+    "hook": "A while inside a for makes this stack trick O(n²).",
+    "answer": "False",
+    "explanation": "Each score is pushed once and popped at most once, so the while runs at most n times in all. Double the scores and the pops only double: O(n).",
+    "proof": "def steps(n):\n    runs = list(range(n, 0, -1)) + [n + 1]\n    stack, count = [], 0\n    for r in runs:\n        count += 1\n        while stack and stack[-1] < r:\n            stack.pop()\n            count += 1\n        stack.append(r)\n    return count\nprint(steps(200) == 4 * steps(100))"
+  },
+  {
+    "id": "dsa-stacks-018",
+    "type": "syntax",
+    "topic": "stacks",
+    "level": 2,
+    "hook": "A calculator with no brackets key, and no need for one.",
+    "code": "stack = []\nfor t in \"2 3 4 + +\".split():\n    if t == \"+\":\n        b = stack.pop()\n        t = stack.pop() + b\n    stack.append(int(t))\nprint(stack)",
+    "output": "[9]",
+    "body": "In **reverse Polish notation** (RPN), each sign comes after its two numbers: `3 4 +` means 3 + 4. Numbers wait on a stack. A sign pops the top two and pushes the answer. `2 3 4 + +` is 2 + (3 + 4). No brackets, no \"times before plus\" rules, one pass."
+  },
+  {
+    "id": "dsa-stacks-019",
+    "type": "order",
+    "topic": "stacks",
+    "level": 2,
+    "hook": "Minus cares which number comes first. Rebuild the calculator.",
+    "code": "stack = []\nfor t in \"9 4 - 2 -\".split():\n    if t == \"-\":\n        b = stack.pop()\n        t = stack.pop() - b\n    stack.append(int(t))\nprint(stack[0])",
+    "output": "3",
+    "explanation": "On a minus, pop the top first: that's b, the number to take away. The one under it is a, so push a - b. 9 4 - is 5, then 5 2 - is 3."
+  },
+  {
+    "id": "dsa-stacks-020",
+    "type": "quiz",
+    "topic": "stacks",
+    "level": 2,
+    "hook": "Four interview questions. Which one is secretly a stack problem?",
+    "options": [
+      "Simplify a path like home/docs/../pics",
+      "Find two prices that add up to 500",
+      "Best total of any 3 days in a row",
+      "Are listen and silent anagrams?"
+    ],
+    "answer": "Simplify a path like home/docs/../pics",
+    "explanation": "Each .. cancels the newest folder still open: last in, first out. \"Undo the latest\" is a stack's signal. The others are hashing, a sliding window and counting."
+  },
+  {
+    "id": "dsa-stacks-021",
+    "type": "trace",
+    "topic": "stacks",
+    "level": 3,
+    "mood": "arcade",
+    "hook": "Boss level: { is already pushed. Follow the pile through [()]}.",
+    "code": "stack = [\"{\"]\nfor ch in \"[()]}\":\n    if ch in \"([{\":\n        stack.append(ch)\n    else:\n        stack.pop()",
+    "watch": [
+      "ch",
+      "stack"
+    ],
+    "rows": [
+      [
+        "–",
+        "['{']"
+      ],
+      [
+        "'['",
+        "['{', '[']"
+      ],
+      [
+        "'('",
+        "['{', '[', '(']"
+      ],
+      [
+        "')'",
+        "['{', '[']"
+      ],
+      [
+        "']'",
+        "['{']"
+      ],
+      [
+        "'}'",
+        "[]"
+      ]
+    ],
+    "blank": [
+      2,
+      1
+    ],
+    "options": [
+      "['{', '[', '(']",
+      "['(', '[', '{']",
+      "['{', '(']",
+      "['{', '[', '(', ')']"
+    ],
+    "answer": "['{', '[', '(']",
+    "explanation": "Openers go on the end of the list, its top, so ( lands after [. Closers never go on: ) pops the ( straight back off."
+  },
+  {
+    "id": "dsa-stacks-022",
+    "type": "syntax",
+    "topic": "stacks",
+    "level": 2,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: build an undo button for a tiny text editor.",
+    "code": "moves = [\"Hi\", \" Riya\", \"!\",\n         \"UNDO\", \"UNDO\", \" Ravi\"]\ntext, history = \"\", []\nfor move in moves:\n    if move != \"UNDO\":\n        history.append(text)\n        text += move\n    elif history:\n        text = history.pop()\n    print(text)",
+    "output": "Hi\nHi Riya\nHi Riya!\nHi Riya\nHi\nHi Ravi",
+    "body": "Now write this in a real file. Each typed move pushes the old text; UNDO pops it back. The `elif history` guard means an UNDO with nothing to undo does nothing instead of crashing. Then add REDO: UNDO pushes the text it threw away onto a second stack, and REDO pops it."
+  }
+]
