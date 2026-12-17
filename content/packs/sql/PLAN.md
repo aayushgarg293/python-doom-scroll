@@ -393,13 +393,11 @@ own pack quickly with `python3 scripts/verify_cards.py --pack sql`.
 - SQL is one of the most used languages in Stack Overflow's developer surveys, year after year.
 - Who writes SQL every day: data analysts, backend developers, product managers.
 
-## Later: stage 2 (a separate plan when we get there)
+## Stage 2
 
-- Indexes and speed: what an index is, CREATE INDEX, what it costs.
-- Window functions: ROW_NUMBER, RANK vs DENSE_RANK, running totals, PARTITION BY.
-- Transactions: BEGIN, COMMIT, ROLLBACK, all-or-nothing.
-- Views and `WITH` (common table expressions).
-- Mini projects as series: a canteen bill report, a league table, an exam result sheet.
+Planned in `STAGE2.md` beside this file: topics 13–21 (combining results,
+more joins, WITH and views, window functions, text and numbers, table
+design, transactions and indexes, projects), in waves 5–9.
 
 ## Open questions for Aayush
 
