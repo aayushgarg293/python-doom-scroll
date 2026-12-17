@@ -460,5 +460,33 @@
     "doodle": "squiggle",
     "hook": "Search Google for recursion and it asks: did you mean recursion?",
     "body": "For years Google has answered a search for \"recursion\" with a suggestion to search for recursion. Click it, and you land on the same page again. A programmer joke hidden in plain sight."
+  },
+  {
+    "id": "py-stories-052",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "squiggle",
+    "hook": "Removing 11 lines of code once broke thousands of projects.",
+    "body": "In 2016 a programmer took down his tiny package `left-pad` from npm, JavaScript's version of PyPI. Huge projects depended on it without knowing, and their builds failed worldwide until it was put back."
+  },
+  {
+    "id": "py-stories-053",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "The term \"open source\" was coined in 1998.",
+    "body": "Christine Peterson suggested it at a meeting in California, as a clearer name for software whose code anyone can read, change and share. Python, and most of the add-ons on PyPI, are open source."
+  },
+  {
+    "id": "py-stories-054",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "book",
+    "hook": "Reusable code libraries are older than most programming languages.",
+    "body": "In 1951 Maurice Wilkes, David Wheeler and Stanley Gill published the first book on programming. It described a library of ready-made subroutines for the EDSAC computer in Cambridge, so nobody had to rewrite the same steps.",
+    "mood": "zine"
   }
 ]

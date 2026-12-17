@@ -76,15 +76,45 @@ export function CodeBlock({ code, skin, language, stdin, added, compact }: Props
 interface FilesProps {
   files: Record<string, string>;
   skin: Skin;
+  language?: string;
   compact?: boolean;
 }
 
+/** True when a card brings its own module: a .py file its code imports. */
+export function hasModule(files: Record<string, string> | undefined): boolean {
+  return files !== undefined && Object.keys(files).some((name) => name.endsWith('.py'));
+}
+
+/** A file's name tag, as on the pinned notes; also names the program you run beside a module. */
+export function FileLabel({ name, skin, extra }: { name: string; skin: Skin; extra?: string }) {
+  const arcade = skin.name === 'arcade';
+  return (
+    <Text
+      style={[styles.moduleLabel, { color: arcade ? '#4FD8FF' : 'rgba(28,20,16,0.7)' }]}
+      accessibilityLabel={`File ${name}`}
+    >
+      FILE: {name}
+      {extra ? <Text style={styles.moduleExtra}>{`  ${extra}`}</Text> : null}
+    </Text>
+  );
+}
+
 /** The text files a card's code works with, pinned above the code like little notes. */
-export function FilesBlock({ files, skin, compact }: FilesProps) {
+export function FilesBlock({ files, skin, language, compact }: FilesProps) {
   const arcade = skin.name === 'arcade';
   return (
     <View style={[styles.files, compact && styles.filesCompact]}>
       {Object.entries(files).map(([name, text], i) => {
+        if (name.endsWith('.py')) {
+          // A module is code, so it looks like code: a labelled code block across the card.
+          const code = text.endsWith('\n') ? text.slice(0, -1) : text;
+          return (
+            <View key={name} style={styles.module}>
+              <FileLabel name={name} skin={skin} />
+              <CodeBlock code={code} skin={skin} language={language} compact />
+            </View>
+          );
+        }
         // A file's last line usually ends in a new line; showing it would only add a blank row.
         const shown = text.endsWith('\n') ? text.slice(0, -1) : text;
         return (
@@ -199,4 +229,7 @@ const styles = StyleSheet.create({
   fileText: { fontFamily: fonts.mono, fontSize: 15, lineHeight: 22 },
   fileTextCompact: { fontSize: 13, lineHeight: 19 },
   nothing: { fontFamily: fonts.hand, opacity: 0.75 },
+  module: { width: '100%' },
+  moduleLabel: { fontFamily: fonts.display, fontSize: 11, letterSpacing: 1.2, marginBottom: 6 },
+  moduleExtra: { fontFamily: fonts.hand, fontSize: 13, letterSpacing: 0 },
 });
