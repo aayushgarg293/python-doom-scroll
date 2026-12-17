@@ -1,1 +1,502 @@
-[]
+[
+  {
+    "id": "dsa-arrays-001",
+    "type": "syntax",
+    "topic": "arrays",
+    "level": 1,
+    "hook": "Item 999,999 in a list of a million? One step.",
+    "code": "seats = [\"Asha\", \"Ravi\", \"Meera\"]\nprint(seats[0], seats[2])\nbig = list(range(1000000))\nprint(big[999999])",
+    "output": "Asha Meera\n999999",
+    "body": "An **array** keeps its items side by side in memory, in one unbroken row. Each item's **index** is its position, counted from 0. A Python list is an array, so Python works out where `big[999999]` sits with one sum and jumps straight there. That's O(1): one step for 3 items or a million."
+  },
+  {
+    "id": "dsa-arrays-002",
+    "type": "quiz",
+    "topic": "arrays",
+    "level": 1,
+    "hook": "Why does the first seat get number 0, not 1?",
+    "options": [
+      "The index is how far it is from the start",
+      "Programmers think 0 is a lucky number",
+      "Seat 1 is kept for the list's length",
+      "It saves a little memory"
+    ],
+    "answer": "The index is how far it is from the start",
+    "explanation": "The first item is 0 steps from the start. Item i sits i steps along, so its spot is start + i × size: one sum, whatever i is."
+  },
+  {
+    "id": "dsa-arrays-003",
+    "type": "syntax",
+    "topic": "arrays",
+    "level": 1,
+    "hook": "Kabir joins the front of the queue. Everyone steps back.",
+    "note": "start at the back",
+    "code": "queue = [\"Om\", \"Ria\", \"Dev\", None]\nmoves = 0\nfor i in range(3, 0, -1):\n    queue[i] = queue[i - 1]\n    moves += 1\nqueue[0] = \"Kabir\"\nprint(queue, moves)",
+    "output": "['Kabir', 'Om', 'Ria', 'Dev'] 3",
+    "body": "An array has no empty seat at the front. To fit Kabir into seat 0, every item first moves one seat right, starting from the back. 3 items, 3 moves; a million items, a million moves. That's what `insert(0, x)` does for you: O(n). `pop(0)` is the same walk the other way."
+  },
+  {
+    "id": "dsa-arrays-004",
+    "type": "truefalse",
+    "topic": "arrays",
+    "level": 2,
+    "hook": "Adding at the front costs the same as adding at the end.",
+    "answer": "False",
+    "explanation": "append drops the item into the next free seat: no moves, O(1). Adding at the front shifts every item first: O(n). The proof counts the moves for 1,000 items: 1,000 against 0.",
+    "proof": "def moves(seats, at):\n    seats.append(None)\n    count = 0\n    for i in range(len(seats) - 1, at, -1):\n        seats[i] = seats[i - 1]\n        count += 1\n    return count\nfront = moves(list(range(1000)), 0)\nend = moves(list(range(1000)), 1000)\nprint(front == end)"
+  },
+  {
+    "id": "dsa-arrays-005",
+    "type": "quiz",
+    "topic": "arrays",
+    "level": 2,
+    "hook": "One of these lines is slow on a million runs. Which?",
+    "options": [
+      "runs.pop(0)",
+      "runs.pop()",
+      "runs[500000]",
+      "runs.append(4)"
+    ],
+    "answer": "runs.pop(0)",
+    "explanation": "Taking seat 0 leaves a hole, so the other 999,999 items each shift left: O(n). The rest touch one seat at the end, or jump straight to it: O(1)."
+  },
+  {
+    "id": "dsa-arrays-006",
+    "type": "syntax",
+    "topic": "arrays",
+    "level": 2,
+    "hook": "Total of any stretch of overs, with a single subtraction.",
+    "code": "runs = [4, 6, 1, 0, 6, 2]\nprefix = [0]\nfor r in runs:\n    prefix.append(prefix[-1] + r)\nprint(prefix)\nprint(prefix[5] - prefix[2])",
+    "output": "[0, 4, 10, 11, 11, 17, 19]\n7",
+    "body": "A **prefix sum** is a running total: `prefix[k]` holds the sum of the first k items. Build it once, in one pass: O(n). Then the total of items i to j − 1 is `prefix[j] - prefix[i]`: one subtraction, O(1). Here that's overs 2 to 4, counted from 0: 1 + 0 + 6 = 7."
+  },
+  {
+    "id": "dsa-arrays-007",
+    "type": "predict",
+    "topic": "arrays",
+    "level": 2,
+    "hook": "prefix[4] - prefix[1]. Which marks does it add up?",
+    "code": "marks = [10, 20, 30, 40, 50]\nprefix = [0]\nfor m in marks:\n    prefix.append(prefix[-1] + m)\nprint(prefix[4] - prefix[1])",
+    "options": [
+      "90",
+      "100",
+      "70",
+      "120"
+    ],
+    "answer": "90",
+    "explanation": "prefix[4] is the first four marks, 100; prefix[1] is just the first, 10. What's left is marks 1 to 3: 20 + 30 + 40 = 90."
+  },
+  {
+    "id": "dsa-arrays-008",
+    "type": "syntax",
+    "topic": "arrays",
+    "level": 2,
+    "hook": "Two numbers that add up to 9? Walk in from both ends.",
+    "code": "arr = [2, 3, 4, 6, 8]\ni, j = 0, len(arr) - 1\nwhile arr[i] + arr[j] != 9:\n    if arr[i] + arr[j] < 9: i += 1\n    else: j -= 1\nprint(arr[i], arr[j])",
+    "output": "3 6",
+    "body": "A **pointer** here is just a variable holding an index. The list is sorted, so i starts at the smallest and j at the biggest. Sum too small? Only a bigger left item helps, so i steps right. Too big? j steps left. Each step rules one item out: at most n steps, O(n), not O(n²) for every pair."
+  },
+  {
+    "id": "dsa-arrays-009",
+    "type": "trace",
+    "topic": "arrays",
+    "level": 2,
+    "hook": "Walk the pointers by hand. Where does j stand now?",
+    "code": "arr = [5, 10, 20, 35, 50, 70, 95]\ni, j = 0, len(arr) - 1\ns = arr[i] + arr[j]\nwhile s != 85:\n    if s < 85: i += 1\n    else: j -= 1\n    s = arr[i] + arr[j]",
+    "watch": [
+      "i",
+      "j",
+      "s"
+    ],
+    "rows": [
+      [
+        "0",
+        "6",
+        "100"
+      ],
+      [
+        "0",
+        "5",
+        "75"
+      ],
+      [
+        "1",
+        "5",
+        "80"
+      ],
+      [
+        "2",
+        "5",
+        "90"
+      ],
+      [
+        "2",
+        "4",
+        "70"
+      ],
+      [
+        "3",
+        "4",
+        "85"
+      ]
+    ],
+    "blank": [
+      4,
+      1
+    ],
+    "options": [
+      "4",
+      "5",
+      "3",
+      "6"
+    ],
+    "answer": "4",
+    "explanation": "On the row before, s is 20 + 70 = 90, too big for 85, so j steps left to 4 and s drops to 20 + 50 = 70. Too small next, so i moves.",
+    "body": "Interviewers often ask for a **dry run**: run the code by hand and write down each variable after every pass of the loop. The first row is before the loop starts."
+  },
+  {
+    "id": "dsa-arrays-010",
+    "type": "predict",
+    "topic": "arrays",
+    "level": 2,
+    "hook": "No two numbers here make 9. How many steps to give up?",
+    "code": "arr = [1, 2, 3, 4, 9, 10, 11, 12]\ni, j, steps = 0, 7, 0\nwhile i < j:\n    if arr[i] + arr[j] < 9: i += 1\n    else: j -= 1\n    steps += 1\nprint(steps)",
+    "options": [
+      "7",
+      "8",
+      "28",
+      "64"
+    ],
+    "answer": "7",
+    "explanation": "Each step moves one pointer one seat inward: j four times, then i three times. They meet after 7 steps and while i < j stops. Every pair would be 28 checks: O(n) against O(n²)."
+  },
+  {
+    "id": "dsa-arrays-011",
+    "type": "bug",
+    "topic": "arrays",
+    "level": 2,
+    "hook": "No two prices here make 100, yet it reports a pair.",
+    "note": "they met!",
+    "code": "prices = [20, 50, 90]\ni, j = 0, 2\nwhile i <= j:\n    s = prices[i] + prices[j]\n    if s == 100: print(i, j)\n    if s < 100: i += 1\n    else: j -= 1",
+    "fix": "prices = [20, 50, 90]\ni, j = 0, 2\nwhile i < j:\n    s = prices[i] + prices[j]\n    if s == 100: print(i, j)\n    if s < 100: i += 1\n    else: j -= 1",
+    "output": "1 1",
+    "explanation": "When i and j meet, both point at the same 50, and 50 + 50 counts as a pair. A pair needs two different seats, so loop only while i < j."
+  },
+  {
+    "id": "dsa-arrays-012",
+    "type": "bug",
+    "topic": "arrays",
+    "level": 2,
+    "hook": "Looking for two numbers that make 9. It crashes instead.",
+    "code": "arr = [1, 2, 4, 6, 7]\ni, j = 0, len(arr) - 1\nwhile arr[i] + arr[j] != 9:\n    if arr[i] + arr[j] < 9: j -= 1\n    else: i += 1\nprint(arr[i], arr[j])",
+    "fix": "arr = [1, 2, 4, 6, 7]\ni, j = 0, len(arr) - 1\nwhile arr[i] + arr[j] != 9:\n    if arr[i] + arr[j] > 9: j -= 1\n    else: i += 1\nprint(arr[i], arr[j])",
+    "error": "IndexError",
+    "explanation": "1 + 7 is too small, but moving j left only finds smaller numbers. j slides past 0, wraps round through negative indexes, then falls off the list. Too small means i steps right."
+  },
+  {
+    "id": "dsa-arrays-013",
+    "type": "truefalse",
+    "topic": "arrays",
+    "level": 2,
+    "hook": "Two pointers from both ends work on an unsorted list too.",
+    "answer": "False",
+    "explanation": "Moving i right only helps if the items grow. In [50, 20, 90, 30, 70] the walk never finds 30 + 70. Sort first, then walk.",
+    "proof": "def has_pair(nums, target):\n    i, j = 0, len(nums) - 1\n    while i < j:\n        s = nums[i] + nums[j]\n        if s == target: return True\n        if s < target: i += 1\n        else: j -= 1\n    return False\nnums = [50, 20, 90, 30, 70]\nprint(has_pair(nums, 100) == has_pair(sorted(nums), 100))"
+  },
+  {
+    "id": "dsa-arrays-014",
+    "type": "syntax",
+    "topic": "arrays",
+    "level": 2,
+    "hook": "Flip stressed in place, and something sweet comes out.",
+    "code": "ch = list(\"stressed\")\ni, j = 0, len(ch) - 1\nwhile i < j:\n    ch[i], ch[j] = ch[j], ch[i]\n    i += 1\n    j -= 1\nprint(\"\".join(ch))",
+    "output": "desserts",
+    "body": "**In place** means changing the list itself instead of building a copy, so the extra memory is O(1). Two pointers start at both ends, swap, then step inward until they meet: n/2 swaps, O(n) time. `ch[::-1]` gives the same letters but builds a second list: O(n) extra memory."
+  },
+  {
+    "id": "dsa-arrays-015",
+    "type": "order",
+    "topic": "arrays",
+    "level": 2,
+    "hook": "Rebuild the flip so drawer comes out as reward.",
+    "code": "ch = list(\"drawer\")\ni, j = 0, len(ch) - 1\nwhile i < j:\n    ch[i], ch[j] = ch[j], ch[i]\n    i, j = i + 1, j - 1\nprint(\"\".join(ch))",
+    "output": "reward",
+    "explanation": "The pointers need the letters, and the loop needs the pointers. Inside, swap first, then step inward. The join prints once the loop is done."
+  },
+  {
+    "id": "dsa-arrays-016",
+    "type": "predict",
+    "topic": "arrays",
+    "level": 2,
+    "hook": "Swap every letter with its mirror twin. What comes out?",
+    "code": "ch = list(\"chai\")\nfor i in range(len(ch)):\n    j = len(ch) - 1 - i\n    ch[i], ch[j] = ch[j], ch[i]\nprint(\"\".join(ch))",
+    "options": [
+      "iahc",
+      "chai",
+      "ihac",
+      "Error"
+    ],
+    "answer": "chai",
+    "explanation": "The loop visits every index, so the second half swaps each pair straight back. Stop at the middle, while i < j, and it flips once."
+  },
+  {
+    "id": "dsa-arrays-017",
+    "type": "syntax",
+    "topic": "arrays",
+    "level": 2,
+    "hook": "Drop the repeats from a sorted list, without a second list.",
+    "code": "runs = [0, 0, 1, 4, 4, 4, 6]\nslow = 0\nfor fast in range(1, len(runs)):\n    if runs[fast] != runs[slow]:\n        slow += 1\n        runs[slow] = runs[fast]\nprint(runs[:slow + 1])",
+    "output": "[0, 1, 4, 6]",
+    "body": "Two pointers can also walk the same way. `fast` scouts every item; `slow` marks the last value kept. When fast finds something new, slow steps forward and copies it there. The list is sorted, so repeats sit together. One pass: O(n) time, O(1) extra memory."
+  },
+  {
+    "id": "dsa-arrays-018",
+    "type": "trace",
+    "topic": "arrays",
+    "level": 2,
+    "hook": "Fast scouts ahead, slow keeps watch. Where is slow now?",
+    "code": "marks = [35, 35, 60, 72, 72, 90]\nslow = 0\nfor fast in range(1, len(marks)):\n    if marks[fast] != marks[slow]:\n        slow += 1\n        marks[slow] = marks[fast]",
+    "watch": [
+      "fast",
+      "slow"
+    ],
+    "rows": [
+      [
+        "–",
+        "0"
+      ],
+      [
+        "1",
+        "0"
+      ],
+      [
+        "2",
+        "1"
+      ],
+      [
+        "3",
+        "2"
+      ],
+      [
+        "4",
+        "2"
+      ],
+      [
+        "5",
+        "3"
+      ]
+    ],
+    "blank": [
+      4,
+      1
+    ],
+    "options": [
+      "2",
+      "3",
+      "4",
+      "1"
+    ],
+    "answer": "2",
+    "explanation": "At fast = 4 the mark is 72, the same as the 72 slow already kept at seat 2. Nothing new, so slow stays put."
+  },
+  {
+    "id": "dsa-arrays-019",
+    "type": "predict",
+    "topic": "arrays",
+    "level": 2,
+    "hook": "Repeats dropped in place. What does the whole list hold now?",
+    "code": "runs = [1, 1, 2, 3, 3]\nslow = 0\nfor fast in range(1, len(runs)):\n    if runs[fast] != runs[slow]:\n        slow += 1\n        runs[slow] = runs[fast]\nprint(runs)",
+    "options": [
+      "[1, 2, 3, 3, 3]",
+      "[1, 2, 3]",
+      "[1, 1, 2, 3, 3]",
+      "[1, 2, 3, 0, 0]"
+    ],
+    "answer": "[1, 2, 3, 3, 3]",
+    "explanation": "In place, nothing gets deleted: slow only overwrites seats. The first slow + 1 seats are the answer and the rest is leftover, which is why you slice runs[:slow + 1]."
+  },
+  {
+    "id": "dsa-arrays-020",
+    "type": "syntax",
+    "topic": "arrays",
+    "level": 2,
+    "hook": "Best three overs in a row, without re-adding every stretch.",
+    "code": "runs = [6, 2, 9, 4, 1, 12, 8]\nwindow = sum(runs[:3])\nbest = window\nfor i in range(3, len(runs)):\n    window += runs[i] - runs[i-3]\n    best = max(best, window)\nprint(best)",
+    "output": "21",
+    "body": "A **subarray** is a stretch of items side by side, with no gaps. A **sliding window** is a subarray of fixed size k that slides along one step at a time. Each slide adds the item coming in and subtracts the one dropping out: O(1). So every window together costs O(n), not O(n × k)."
+  },
+  {
+    "id": "dsa-arrays-021",
+    "type": "predict",
+    "topic": "arrays",
+    "level": 2,
+    "hook": "A two-over window slides along. What does each slide print?",
+    "code": "runs = [3, 8, 1, 7, 2]\nwindow = runs[0] + runs[1]\nfor i in range(2, len(runs)):\n    window += runs[i] - runs[i-2]\n    print(window)",
+    "options": [
+      "9\n8\n9",
+      "12\n19\n21",
+      "11\n9\n8\n9",
+      "4\n10\n5"
+    ],
+    "answer": "9\n8\n9",
+    "explanation": "Start: 3 + 8 = 11, not printed. Each slide adds the new over and drops the oldest: 11 + 1 − 3 = 9, 9 + 7 − 8 = 8, 8 + 2 − 1 = 9."
+  },
+  {
+    "id": "dsa-arrays-022",
+    "type": "order",
+    "topic": "arrays",
+    "level": 2,
+    "hook": "Put the window back together: find the best two overs.",
+    "code": "runs = [5, 1, 4, 2, 6]\nwindow = runs[0] + runs[1]\nbest = window\nfor i in range(2, len(runs)):\n    window += runs[i] - runs[i-2]\n    best = max(best, window)\nprint(best)",
+    "output": "8",
+    "explanation": "The first window and best must exist before the loop. Inside, slide first, then compare with best; the other way round, the last window, 2 + 6, is never checked."
+  },
+  {
+    "id": "dsa-arrays-023",
+    "type": "quiz",
+    "topic": "arrays",
+    "level": 2,
+    "hook": "Most runs in any 5 overs in a row. Which idea fits?",
+    "options": [
+      "A sliding window of size 5",
+      "Two pointers from both ends",
+      "Sort the runs and take the top 5",
+      "insert(0, x) for each new over"
+    ],
+    "answer": "A sliding window of size 5",
+    "explanation": "\"In a row\" means a stretch of fixed size, so slide a window: add the new over, drop the oldest, O(n). Sorting would mix the overs up."
+  },
+  {
+    "id": "dsa-arrays-024",
+    "type": "syntax",
+    "topic": "arrays",
+    "level": 2,
+    "hook": "A window that grows and shrinks, never above 8 runs.",
+    "code": "runs = [4, 2, 1, 6, 1, 3]\ni = 0\nfor j in range(len(runs)):\n    while sum(runs[i:j+1]) > 8:\n        i += 1\n    print(runs[i:j+1])",
+    "output": "[4]\n[4, 2]\n[4, 2, 1]\n[1, 6]\n[1, 6, 1]\n[1, 3]",
+    "body": "Some windows change size. `j`, the front end, grows the window one over at a time; whenever the total passes 8, `i`, the back end, shrinks it. Both pointers only ever move forward. Here `sum()` re-adds the window to keep things readable; real code keeps a running total instead, so the whole walk is O(n)."
+  },
+  {
+    "id": "dsa-arrays-025",
+    "type": "predict",
+    "topic": "arrays",
+    "level": 3,
+    "hook": "A chai stall's daily profit, losses too. Best stretch of days?",
+    "note": "start fresh when it hurts",
+    "code": "profit = [3, -5, 4, -1, 6, -8, 2]\nbest = cur = profit[0]\nfor p in profit[1:]:\n    cur = max(p, cur + p)\n    best = max(best, cur)\nprint(best)",
+    "options": [
+      "9",
+      "15",
+      "1",
+      "6"
+    ],
+    "answer": "9",
+    "explanation": "The stretch 4, −1, 6 gives 9. Carrying the 3 and −5 before it would drag it down, so cur starts fresh at 4.",
+    "body": "This is **Kadane's idea** for the best subarray. `cur` is the best total of a stretch that ends today. If the stretch so far drags today down (cur + p < p), drop it and start fresh. `best` remembers the top `cur` seen. One pass: O(n), against O(n²) for trying every stretch."
+  },
+  {
+    "id": "dsa-arrays-026",
+    "type": "predict",
+    "topic": "arrays",
+    "level": 2,
+    "hook": "A cinema hall as a list of rows. Which seat is this?",
+    "code": "hall = [[\"A1\", \"A2\", \"A3\"],\n        [\"B1\", \"B2\", \"B3\"]]\nprint(hall[1][2])",
+    "options": [
+      "B3",
+      "B2",
+      "A2",
+      "Error"
+    ],
+    "answer": "B3",
+    "explanation": "hall[1] is the second row, the B row. Then [2] takes the third seat in that row: B3.",
+    "body": "A **2D list** (a grid) is a list of rows, and each row is a list too. `hall[1]` picks a whole row; `hall[1][2]` then picks a seat in it. Read it as `grid[row][col]`: row first, then column, both counted from 0."
+  },
+  {
+    "id": "dsa-arrays-027",
+    "type": "bug",
+    "topic": "arrays",
+    "level": 2,
+    "hook": "One 1 in the top corner. Why did three appear?",
+    "note": "one row, three names",
+    "code": "grid = [[0] * 3] * 3\ngrid[0][0] = 1\nfor row in grid:\n    print(row)",
+    "fix": "grid = [[0] * 3 for r in range(3)]\ngrid[0][0] = 1\nfor row in grid:\n    print(row)",
+    "output": "[1, 0, 0]\n[1, 0, 0]\n[1, 0, 0]",
+    "explanation": "* 3 repeats the same row, so all three rows are one list under three names. The comprehension builds a fresh row each time."
+  },
+  {
+    "id": "dsa-arrays-028",
+    "type": "trace",
+    "topic": "arrays",
+    "level": 3,
+    "mood": "arcade",
+    "hook": "Boss level: six overs, one window, a cap of 8 runs.",
+    "code": "runs = [3, 5, 2, 6, 1, 4]\nleft = total = 0\nfor right in range(len(runs)):\n    total += runs[right]\n    while total > 8:\n        total -= runs[left]\n        left += 1",
+    "watch": [
+      "right",
+      "left",
+      "total"
+    ],
+    "rows": [
+      [
+        "–",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "3"
+      ],
+      [
+        "1",
+        "0",
+        "8"
+      ],
+      [
+        "2",
+        "1",
+        "7"
+      ],
+      [
+        "3",
+        "2",
+        "8"
+      ],
+      [
+        "4",
+        "3",
+        "7"
+      ],
+      [
+        "5",
+        "4",
+        "5"
+      ]
+    ],
+    "blank": [
+      5,
+      2
+    ],
+    "options": [
+      "7",
+      "9",
+      "8",
+      "1"
+    ],
+    "answer": "7",
+    "explanation": "Over 4 adds 1, making 9, which passes 8. The while drops runs[2], the 2 at the back: 9 − 2 = 7, and left moves to 3."
+  },
+  {
+    "id": "dsa-arrays-029",
+    "type": "syntax",
+    "topic": "arrays",
+    "level": 2,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: push every dot ball to the end, in place.",
+    "code": "runs = [0, 1, 0, 4, 6, 0, 2]\nslow = 0\nfor fast in range(len(runs)):\n    if runs[fast] != 0:\n        keep = runs[slow]\n        runs[slow] = runs[fast]\n        runs[fast] = keep\n        slow += 1\nprint(runs)",
+    "output": "[1, 4, 6, 2, 0, 0, 0]",
+    "body": "Now write this in a real file. `slow` marks where the next scoring ball goes; `fast` checks every ball. Each scoring ball swaps forward into slow's seat, so the 0s drift to the back. One pass, O(n), no second list. Then try it on `[0, 0, 0]` and on `[5]`."
+  }
+]
