@@ -362,7 +362,7 @@
     "level": 3,
     "mood": "arcade",
     "doodle": "game",
-    "hook": "Boss level: it crashes in tip. Where's the real mistake?",
+    "hook": "Boss: find the real mistake.",
     "code": "def tip(price):\n    return price // 10\ndef bill(cups):\n    price = str(cups * 20)\n    return price + tip(price)\nprint(bill(3))",
     "error": "TypeError",
     "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 6, in <module>\n    print(bill(3))\n  File \"main.py\", line 5, in bill\n    return price + tip(price)\n  File \"main.py\", line 2, in tip\n    return price // 10\nTypeError: unsupported operand type(s) for //: 'str' and 'int'",
