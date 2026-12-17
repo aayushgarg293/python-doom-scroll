@@ -3,12 +3,13 @@
   "name": "Git & the terminal",
   "tagline": "Learn the terminal and Git, one command at a time",
   "colors": [
-    "ink",
-    "mint",
-    "haldi"
+    "haldi",
+    "peacock",
+    "ink"
   ],
   "runner": "shell",
   "prompt": "$ ",
+  "maskNote": "●●●●●●● stands for a commit's code. Git makes a new one for every commit, so yours will be different.",
   "labels": {
     "predict": "What does the terminal show?"
   },

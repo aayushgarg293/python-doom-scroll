@@ -7,8 +7,9 @@ command per card. Writers work from this file, so change it here first.
 **Status:** plan approved. Hashes are masked (open question 1: Aayush chose
 masking). Wave 0 is done: the shell runner (`scripts/termcheck.py`), its tests,
 the pack skeleton and the shared setups. Wave 1 is written: topics 1–6
-(67 cards) and 12 facts. The pack isn't in `content/packs/index.ts` yet, so the
-app doesn't show it (question 2).
+(67 cards) and 12 facts. The pack is in the app: the picker shows it, cards draw the `$ `
+prompt, the starting point ("STARTING POINT" above the code) and, where a
+card shows ●●●●●●●, the pack's `maskNote`.
 
 Lessons from wave 1, for the next writers:
 - Check with the Git CI uses (2.56.1 in December 2026). Messages and date
@@ -641,7 +642,7 @@ clean; push only when CI's checks would pass.
    **Alternative:** the checker swaps each real object id it finds for
    `●●●●●●●` (`[main ●●●●●●●] Add menu`). The app draws that as a chip:
    "a code unique to your commit". Any other hex run is still refused.
-2. **The app side.** Outside my lane, but the pack needs it: register the pack
+2. **The app side.** *Decided: done.* Outside my lane, but the pack needs it: register the pack
    in `content/packs/index.ts`, draw the `$ ` prompt, show the starting-point
    line (`start`/`scene`), add `start`/`scene` to `src/engine/types.ts`, and
    colour shell code (optional). All small and pack-agnostic. Shall I make
