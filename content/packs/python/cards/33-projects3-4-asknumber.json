@@ -1,0 +1,123 @@
+[
+  {
+    "id": "py-projects3-asknumber-01",
+    "type": "syntax",
+    "topic": "projects3",
+    "series": "asknumber",
+    "level": 2,
+    "doodle": "bug",
+    "hook": "New project: one typo, and the whole program falls over.",
+    "code": "cups = int(input(\"Cups? \"))\nprint(\"Bill:\", cups * 15)",
+    "stdin": "abc\n",
+    "output": "Cups? abc",
+    "error": "ValueError",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 1, in <module>\n    cups = int(input(\"Cups? \"))\nValueError: invalid literal for int() with base 10: 'abc'",
+    "body": "Type `abc` where a number belongs and `int()` raises a ValueError. Nothing catches it, so the program stops and the bill never prints. Over the next parts you'll build `ask_number`, a helper that turns bad typing away politely and asks again. Any program that asks for a number can use it."
+  },
+  {
+    "id": "py-projects3-asknumber-02",
+    "type": "predict",
+    "topic": "projects3",
+    "series": "asknumber",
+    "level": 2,
+    "doodle": "question",
+    "hook": "Someone types a 4 with spaces around it. Does int() mind?",
+    "code": "typed = \" 4 \"\nprint(int(typed) + 1)",
+    "options": [
+      "5",
+      "Error",
+      "41",
+      " 4 1"
+    ],
+    "answer": "5",
+    "explanation": "int() ignores spaces at the ends of the text, so \" 4 \" becomes 4, and 4 + 1 is 5. Letters, a dot as in \"4.5\", or a space in the middle still raise ValueError."
+  },
+  {
+    "id": "py-projects3-asknumber-03",
+    "type": "syntax",
+    "topic": "projects3",
+    "series": "asknumber",
+    "level": 2,
+    "hook": "parse_cups: turn typed text into cups, or refuse politely.",
+    "code": "def parse_cups(text):\n    if text.isdigit():\n        return int(text)\n    raise ValueError(\"Use digits\")\nprint(parse_cups(\"3\"))\nparse_cups(\"-2\")",
+    "output": "3",
+    "error": "ValueError",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 6, in <module>\n    parse_cups(\"-2\")\n  File \"main.py\", line 4, in parse_cups\n    raise ValueError(\"Use digits\")\nValueError: Use digits",
+    "body": "To **parse** is to read text and pull out what it means. `.isdigit()` is True only when every character is 0 to 9, so it refuses \"-2\" too: a minus sign isn't a digit. For cups that's right: nobody orders -2 cups. Anything else raises a ValueError saying what to type. No `input()` inside, so tests can reach it."
+  },
+  {
+    "id": "py-projects3-asknumber-04",
+    "type": "bug",
+    "topic": "projects3",
+    "series": "asknumber",
+    "level": 2,
+    "note": "int() forgave, isdigit() didn't",
+    "hook": "int() forgives spaces. Does parse_cups? The tests say no.",
+    "code": "def parse_cups(text):\n    if text.isdigit():\n        return int(text)\n    raise ValueError(\"Use digits\")",
+    "fix": "def parse_cups(text):\n    if text.strip().isdigit():\n        return int(text)\n    raise ValueError(\"Use digits\")",
+    "files": {
+      "test_cups.py": "from pytest import raises\nfrom main import parse_cups\ndef test_spaces():\n    assert parse_cups(\" 4 \") == 4\ndef test_minus():\n    with raises(ValueError):\n        parse_cups(\"-2\")\n"
+    },
+    "pytest": "FAILED test_cups.py::test_spaces - ValueError: Use digits\n1 failed, 1 passed",
+    "explanation": "Spaces aren't 0 to 9, so isdigit() refuses \" 4 \" before int() ever sees it. text.strip().isdigit() checks the trimmed text, and int() copes with the spaces itself."
+  },
+  {
+    "id": "py-projects3-asknumber-05",
+    "type": "predict",
+    "topic": "projects3",
+    "series": "asknumber",
+    "level": 2,
+    "hook": "Type abc, then -2, then 3. What shows up?",
+    "files": {
+      "checks.py": "def parse_cups(text):\n    if text.strip().isdigit():\n        return int(text)\n    raise ValueError(\"Use digits\")\n"
+    },
+    "code": "from checks import parse_cups\nwhile True:\n    try:\n        cups = parse_cups(input())\n        break\n    except ValueError as e:\n        print(e)",
+    "stdin": "abc\n-2\n3\n",
+    "options": [
+      "Use digits\nUse digits",
+      "Use digits",
+      "Use digits\nUse digits\n3",
+      "Error"
+    ],
+    "answer": "Use digits\nUse digits",
+    "explanation": "abc and -2 each make parse_cups raise; except prints the message and the loop asks again. 3 gets through, so break ends the loop. A good number prints nothing.",
+    "body": "`parse_cups` moved into its own file, `checks.py`, so any program can import it. `while True` keeps asking, and only `break` gets out. `input()` has no prompt here, to keep the lines short."
+  },
+  {
+    "id": "py-projects3-asknumber-06",
+    "type": "bug",
+    "topic": "projects3",
+    "series": "asknumber",
+    "level": 2,
+    "hook": "A good 3 got through, and it still wanted more.",
+    "files": {
+      "checks.py": "def parse_cups(text):\n    if text.strip().isdigit():\n        return int(text)\n    raise ValueError(\"Use digits\")\n"
+    },
+    "code": "from checks import parse_cups\nwhile True:\n    try:\n        cups = parse_cups(input())\n        continue\n    except ValueError as e:\n        print(e)",
+    "fix": "from checks import parse_cups\nwhile True:\n    try:\n        cups = parse_cups(input())\n        break\n    except ValueError as e:\n        print(e)",
+    "stdin": "abc\n-2\n3\n",
+    "error": "EOFError",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 4, in <module>\n    cups = parse_cups(input())\nEOFError: EOF when reading a line",
+    "explanation": "continue jumps back to the top of the loop, so even a good number gets asked again. break leaves the loop. At a keyboard it would ask forever; here the typing ran out.",
+    "body": "**EOFError** means end of file: `input()` went to read more typing and found nothing left. The three answers on this card were all there was."
+  },
+  {
+    "id": "py-projects3-asknumber-07",
+    "type": "syntax",
+    "topic": "projects3",
+    "series": "asknumber",
+    "level": 2,
+    "doodle": "rocket",
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your safe number asker, ready for any program that needs one.",
+    "files": {
+      "checks.py": "def parse_cups(text):\n    if text.strip().isdigit():\n        return int(text)\n    raise ValueError(\"Use digits\")\n"
+    },
+    "code": "from checks import parse_cups\ndef ask_number(prompt):\n    while True:\n        raw = input(prompt)\n        try:\n            return parse_cups(raw)\n        except ValueError as e:\n            print(e)\ncups = ask_number(\"Chai cups? \")\nsamosas = ask_number(\"Samosas? \")\nbill = cups * 15 + samosas * 20\nprint(\"Bill:\", bill)",
+    "stdin": "abc\n3\n-2\n2\n",
+    "output": "Chai cups? abc\nUse digits\nChai cups? 3\nSamosas? -2\nUse digits\nSamosas? 2\nBill: 85",
+    "body": "Save `parse_cups` as `checks.py` and this as `main.py` beside it. Run it and type something silly. In `ask_number`, `return` hands back a good number and ends the loop. Add part 4's tests as `test_checks.py`, importing from `checks`. Then a refactor: `parse_cups` counts samosas too now, so rename it `parse_count`."
+  }
+]
