@@ -203,5 +203,62 @@
     "doodle": "speech",
     "hook": "The first \"NoSQL\" database was still made of tables.",
     "body": "In 1998 Carlo Strozzi named his small table database NoSQL, because you asked it questions without SQL. In 2009 the name came back for a San Francisco meetup about new databases that skip tables altogether. Strozzi said those should have been called NoREL instead: not relational."
+  },
+  {
+    "id": "sql-history-024",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "heart",
+    "hook": "SQLite's code carries a blessing where a legal notice should be.",
+    "body": "Most code opens with a legal notice: who owns it and what you may do. SQLite's makers gave theirs away, so there's nothing to own. Instead, its source code opens with a blessing: \"May you do good and not evil. May you find forgiveness for yourself and forgive others. May you share freely, never taking more than you give.\""
+  },
+  {
+    "id": "sql-history-025",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "note": "same code, new home",
+    "hook": "MySQL was bought, then its buyer was bought by a rival.",
+    "body": "In 2008 Sun Microsystems bought the company behind MySQL, for about a billion US dollars. In 2010 Oracle bought Sun, so MySQL now belonged to the maker of a rival database. Monty Widenius, MySQL's co-creator, feared Oracle wouldn't look after it well. So he started MariaDB: a **fork**, meaning a copy of the code that grows on its own."
+  },
+  {
+    "id": "sql-history-026",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "tick",
+    "note": "one bundle, four promises",
+    "hook": "Four letters SQL databases live by: ACID.",
+    "body": "In 1983, Theo Härder and Andreas Reuter named four promises a **transaction** (a bundle of changes) should keep. **Atomic**: all of it happens, or none. **Consistent**: the table's rules, like NOT NULL or CHECK, always hold. **Isolated**: nobody else sees it half-done. **Durable**: once it's saved, it survives a crash."
+  },
+  {
+    "id": "sql-history-027",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "rocket",
+    "note": "space rocks, in tables",
+    "hook": "The database that became PostgreSQL once tracked asteroids.",
+    "body": "Work on Berkeley's POSTGRES, the project PostgreSQL grew from, began in 1986. PostgreSQL's manual lists what people built with it back then: a system checking how jet engines ran, a medical database, map systems, and a database for tracking asteroids. One company even turned its code into a product to sell, called Illustra."
+  },
+  {
+    "id": "sql-history-028",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "book",
+    "note": "COALESCE is a CASE!",
+    "hook": "The CASE you're learning joined SQL's rulebook in 1992.",
+    "body": "The 1992 edition of the SQL standard brought in CASE, and COALESCE with it. The rulebook even describes COALESCE as a shortcut for a CASE that picks the first value that isn't NULL. Not every database rushed to catch up: Oracle added CASE only in its version 8.1.6, years later."
+  },
+  {
+    "id": "sql-history-029",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "star",
+    "hook": "In 1988, IBM's database and its Berkeley rival shared one prize.",
+    "body": "In the 1970s, two teams built Codd's tables for real, side by side: IBM's System R, and Ingres at the University of California, Berkeley, led by Michael Stonebraker and Eugene Wong. In 1988 the ACM, a big computing society, gave its Software System Award to both. Together they'd shown a table database could be practical and fast."
   }
 ]

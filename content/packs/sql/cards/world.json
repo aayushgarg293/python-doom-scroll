@@ -186,5 +186,74 @@
     "level": 1,
     "hook": "Uber once swapped PostgreSQL for MySQL, and wrote down why.",
     "body": "Uber's early server code was written in Python and kept its data in PostgreSQL. In 2016 its engineers explained their move to MySQL. One big reason: PostgreSQL handles an UPDATE by adding a new version of the row, not changing it in place. At Uber's size, that meant lots of extra work."
+  },
+  {
+    "id": "sql-world-022",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "question",
+    "note": "papers in a safe!",
+    "hook": "Anyone may copy SQLite. Hardly anyone may add code to it.",
+    "body": "SQLite is **open source**: you can copy it and change your copy however you like. But its makers say it's \"not open-contribution\". To keep it owned by nobody, they only take code from people who've signed papers giving their work to the public domain. Those signed papers are kept in a fireproof safe."
+  },
+  {
+    "id": "sql-world-023",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "speech",
+    "note": "Postgres for short",
+    "hook": "Even PostgreSQL's makers admit its name is a mouthful.",
+    "body": "Its official FAQ says to say it \"Post-Gres-Q-L\". But its manual admits people find **Postgres** easier to say, and calls that a widely accepted nickname. It's the name of Berkeley's original project, from before SQL joined. So whichever you hear, it's the same database."
+  },
+  {
+    "id": "sql-world-024",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "tick",
+    "hook": "A database named after a pet duck double-checks this pack.",
+    "body": "DuckDB was built at CWI, a research institute in Amsterdam, by Mark Raasveldt and Hannes Mühleisen, and first shown in 2019. It's made for analysis: crunching big tables into totals and averages, fast. Its name comes from Hannes's pet duck, Wilbur. Before most cards reach you, their SQL runs in SQLite, then again in DuckDB, to check the two agree."
+  },
+  {
+    "id": "sql-world-025",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "idea",
+    "note": "try it in a sheet",
+    "hook": "Google Sheets hides a little SQL inside one formula.",
+    "body": "Type `=QUERY(A1:C20, \"select A, C where C > 50\")` into a cell, and Sheets answers like a tiny database. It uses Google's own query language, a smaller cousin of SQL with select, where, group by and order by. One twist: columns go by their letters, like A and C, not their names."
+  },
+  {
+    "id": "sql-world-026",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "sparkle",
+    "note": "the 3 is SQLite 3",
+    "hook": "Every SQLite database file opens with the same hidden greeting.",
+    "body": "SQLite's file format says every database file begins with the same 16 bytes: the words `SQLite format 3`, then one zero byte. A **byte** is one tiny slot of computer storage, enough for one letter. Open a database file in a plain text editor, and that's the first thing you'll see."
+  },
+  {
+    "id": "sql-world-027",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "bug",
+    "note": "add NOT NULL anyway",
+    "hook": "SQLite kept an old bug on purpose, so old apps keep working.",
+    "body": "The SQL rulebook says a PRIMARY KEY column, the one that tells rows apart, can never hold NULL. In SQLite it often can, because of a bug in early versions. Fixing it now could break apps built on the old behaviour, so SQLite's manual explains the bug and keeps it. The cure: write NOT NULL too."
+  },
+  {
+    "id": "sql-world-028",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "book",
+    "note": "a post is a row",
+    "hook": "Behind every WordPress post sits a row in a table.",
+    "body": "WordPress, the free tool behind millions of websites, keeps its content in a MySQL or MariaDB database. Each post and each page is a row in a table called `wp_posts`. Every reader's comment is a row in `wp_comments`. So writing a new post adds a row."
   }
 ]
