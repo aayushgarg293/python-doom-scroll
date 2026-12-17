@@ -1,0 +1,392 @@
+[
+  {
+    "id": "py-tracebacks-001",
+    "type": "syntax",
+    "topic": "tracebacks",
+    "level": 2,
+    "doodle": "speech",
+    "note": "it's trying to help",
+    "hook": "That red wall of text is Python trying to help you.",
+    "code": "virat_runs = [45, 82, 12]\nprint(virat_runs[3])",
+    "error": "IndexError",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 2, in <module>\n    print(virat_runs[3])\nIndexError: list index out of range",
+    "body": "When code crashes, Python prints a **traceback**: a report of what went wrong and where. It isn't a telling-off. Don't close it in a hurry! It says *where* (`line 2`, with a copy of that line) and *what* (the last line: there's no position 3 in a list of three)."
+  },
+  {
+    "id": "py-tracebacks-002",
+    "type": "truefalse",
+    "topic": "tracebacks",
+    "level": 2,
+    "hook": "Python's error message tells you which line it stopped on.",
+    "answer": "True",
+    "explanation": "Every traceback has a line like File \"main.py\", line 3. That number is where Python was when it gave up, so you know where to look first.",
+    "proof": "import traceback\ntry:\n    cups = 2\n    print(int(\"five\"))\nexcept ValueError as e:\n    where = traceback.extract_tb(e.__traceback__)[-1]\nprint(where.lineno == 4)"
+  },
+  {
+    "id": "py-tracebacks-003",
+    "type": "syntax",
+    "topic": "tracebacks",
+    "level": 2,
+    "doodle": "arrow",
+    "note": "start at the bottom",
+    "hook": "Read a traceback from the bottom line up, not the top.",
+    "code": "menu = {\"chai\": 20, \"vada\": 30}\ndef price_of(item):\n    return menu[item]\nprint(price_of(\"dosa\"))",
+    "error": "KeyError",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 4, in <module>\n    print(price_of(\"dosa\"))\n  File \"main.py\", line 3, in price_of\n    return menu[item]\nKeyError: 'dosa'",
+    "body": "The **last line** is the answer: a KeyError, and the missing key, `'dosa'`. The lines above it say how Python got there. The top is where it all started (line 4), and each step down goes deeper, until the crash at line 3. Start at the bottom, then climb up only as far as you need."
+  },
+  {
+    "id": "py-tracebacks-004",
+    "type": "quiz",
+    "topic": "tracebacks",
+    "level": 2,
+    "doodle": "question",
+    "hook": "Two steps deep this time. What went wrong?",
+    "code": "def to_cups(text):\n    return int(text)\nprint(to_cups(\"five\"))",
+    "error": "ValueError",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 3, in <module>\n    print(to_cups(\"five\"))\n  File \"main.py\", line 2, in to_cups\n    return int(text)\nValueError: invalid literal for int() with base 10: 'five'",
+    "options": [
+      "int() got text that isn't a number",
+      "The name to_cups is misspelled",
+      "The function was called too many times",
+      "print() can't show a number"
+    ],
+    "answer": "int() got text that isn't a number",
+    "explanation": "The last line says it: ValueError, invalid literal for int(), and the culprit 'five'. int() can turn \"5\" into 5, but not the word five."
+  },
+  {
+    "id": "py-tracebacks-005",
+    "type": "syntax",
+    "topic": "tracebacks",
+    "level": 2,
+    "hook": "No counting lines: Python copies the guilty one for you.",
+    "code": "samosa_price = 15\nplates = \"4\"\nprint(\"Ordering...\")\ntotal = samosa_price + plates\nprint(total)",
+    "output": "Ordering...",
+    "error": "TypeError",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 4, in <module>\n    total = samosa_price + plates\nTypeError: unsupported operand type(s) for +: 'int' and 'str'",
+    "body": "`line 4` is where Python stopped. The indented line under it is a copy of line 4, so you can spot it at a glance. Lines 1 to 3 ran fine, which is why Ordering... printed. The last line explains: you can't add a number (`int`) and text (`str`), because plates is `\"4\"` in quotes."
+  },
+  {
+    "id": "py-tracebacks-006",
+    "type": "quiz",
+    "topic": "tracebacks",
+    "level": 2,
+    "hook": "This crashes. Which line number will the message name?",
+    "code": "chai = 20\nvada = 30\nprint(\"Chai:\", chai)\nprint(\"Total:\", chai + vda)\nprint(\"Done\")",
+    "error": "NameError",
+    "options": [
+      "line 1",
+      "line 2",
+      "line 4",
+      "line 5"
+    ],
+    "answer": "line 4",
+    "explanation": "Lines 1 to 3 run fine. Line 4 uses vda, a name that was never made (a typo for vada), so Python stops there and names line 4. Line 5 never runs."
+  },
+  {
+    "id": "py-tracebacks-007",
+    "type": "predict",
+    "topic": "tracebacks",
+    "level": 2,
+    "hook": "Text \"5\" plus the number 3. What happens?",
+    "code": "cups = \"5\"\nprint(cups + 3)",
+    "options": [
+      "8",
+      "53",
+      "5 3",
+      "Error"
+    ],
+    "answer": "Error",
+    "error": "TypeError",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 2, in <module>\n    print(cups + 3)\nTypeError: can only concatenate str (not \"int\") to str",
+    "explanation": "+ can add two numbers or join two texts, but not mix them. A TypeError means the wrong kind of value. int(cups) + 3 would give 8."
+  },
+  {
+    "id": "py-tracebacks-008",
+    "type": "predict",
+    "topic": "tracebacks",
+    "level": 2,
+    "hook": "int() turns text into a number. Does it like 12.5?",
+    "code": "print(int(\"12.5\"))",
+    "options": [
+      "12",
+      "13",
+      "12.5",
+      "Error"
+    ],
+    "answer": "Error",
+    "error": "ValueError",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 1, in <module>\n    print(int(\"12.5\"))\nValueError: invalid literal for int() with base 10: '12.5'",
+    "explanation": "int() only reads whole numbers from text, so \"12.5\" is a ValueError: right kind of thing (text), wrong value. float(\"12.5\") would work."
+  },
+  {
+    "id": "py-tracebacks-009",
+    "type": "predict",
+    "topic": "tracebacks",
+    "level": 2,
+    "doodle": "cricket",
+    "hook": "Dhoni has five letters. Ask for position 5.",
+    "code": "name = \"Dhoni\"\nprint(name[5])",
+    "options": [
+      "i",
+      "D",
+      "Nothing",
+      "Error"
+    ],
+    "answer": "Error",
+    "error": "IndexError",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 2, in <module>\n    print(name[5])\nIndexError: string index out of range",
+    "explanation": "Positions start at 0, so Dhoni's letters sit at 0 to 4. Position 5 doesn't exist: IndexError, string index out of range."
+  },
+  {
+    "id": "py-tracebacks-010",
+    "type": "predict",
+    "topic": "tracebacks",
+    "level": 2,
+    "doodle": "chai",
+    "hook": "Twelve cups made, twelve sold. Now divide by what's left.",
+    "code": "made = 12\nleft = made - 12\nprint(made / left)",
+    "options": [
+      "0",
+      "12",
+      "1",
+      "Error"
+    ],
+    "answer": "Error",
+    "error": "ZeroDivisionError",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 3, in <module>\n    print(made / left)\nZeroDivisionError: division by zero",
+    "explanation": "left is 12 - 12 = 0, and nothing can be divided by zero. The last line says just that: ZeroDivisionError: division by zero."
+  },
+  {
+    "id": "py-tracebacks-011",
+    "type": "quiz",
+    "topic": "tracebacks",
+    "level": 2,
+    "doodle": "samosa",
+    "hook": "The last line ends with 'dosa'. What is that?",
+    "code": "menu = {\"chai\": 20, \"vada\": 30}\nprint(menu[\"dosa\"])",
+    "error": "KeyError",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 2, in <module>\n    print(menu[\"dosa\"])\nKeyError: 'dosa'",
+    "options": [
+      "The key Python couldn't find",
+      "A name with a typo in it",
+      "The value that was wrong",
+      "The file where it crashed"
+    ],
+    "answer": "The key Python couldn't find",
+    "explanation": "A KeyError's message is the missing key itself. The menu only has chai and vada, so 'dosa' is what you asked for that isn't there."
+  },
+  {
+    "id": "py-tracebacks-012",
+    "type": "bug",
+    "topic": "tracebacks",
+    "level": 2,
+    "doodle": "bug",
+    "hook": "Adding a player to the team. Python says lists can't push.",
+    "code": "team = [\"Virat\", \"Rohit\"]\nteam.push(\"Gill\")\nprint(team)",
+    "fix": "team = [\"Virat\", \"Rohit\"]\nteam.append(\"Gill\")\nprint(team)",
+    "error": "AttributeError",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 2, in <module>\n    team.push(\"Gill\")\nAttributeError: 'list' object has no attribute 'push'",
+    "explanation": "An AttributeError means the value has no method by that name. Lists add items with append, not push (that's JavaScript's word)."
+  },
+  {
+    "id": "py-tracebacks-013",
+    "type": "order",
+    "topic": "tracebacks",
+    "level": 2,
+    "hook": "Make the menu, look up chai, work out the bill.",
+    "code": "menu = {\"chai\": 20, \"vada\": 30}\nprice = menu[\"chai\"]\nbill = price * 3\nprint(bill)",
+    "output": "60",
+    "explanation": "Each line uses a name the line above made: price needs menu, bill needs price, print needs bill. Use a name before it exists and you get a NameError."
+  },
+  {
+    "id": "py-tracebacks-014",
+    "type": "syntax",
+    "topic": "tracebacks",
+    "level": 2,
+    "note": "not even Start prints",
+    "hook": "One missing bracket, and not a single line runs.",
+    "code": "print(\"Start\")\ntotal = (20 + 30\nprint(total)",
+    "error": "SyntaxError",
+    "traceback": "  File \"main.py\", line 2\n    total = (20 + 30\n            ^\nSyntaxError: '(' was never closed",
+    "body": "A **SyntaxError** is different: Python reads the whole file before running anything, and here it can't make sense of it. So nothing prints, not even Start. Python 3.10 and later point at the exact spot with `^` and say what's wrong: this `(` was opened and never closed."
+  },
+  {
+    "id": "py-tracebacks-015",
+    "type": "predict",
+    "topic": "tracebacks",
+    "level": 2,
+    "hook": "The colon is missing on line 2. Does Menu still print?",
+    "code": "print(\"Menu\")\nfor item in [\"chai\", \"vada\"]\n    print(item)",
+    "options": [
+      "Menu",
+      "Menu\nchai\nvada",
+      "chai\nvada",
+      "Error"
+    ],
+    "answer": "Error",
+    "error": "SyntaxError",
+    "traceback": "  File \"main.py\", line 2\n    for item in [\"chai\", \"vada\"]\n                                ^\nSyntaxError: expected ':'",
+    "explanation": "A SyntaxError stops Python before it runs a single line, so even Menu never prints. The message says what's missing: expected ':'."
+  },
+  {
+    "id": "py-tracebacks-016",
+    "type": "truefalse",
+    "topic": "tracebacks",
+    "level": 2,
+    "hook": "With a SyntaxError on line 3, lines 1 and 2 still run.",
+    "code": "print(\"Chai ready\")\nprint(\"Vada ready\")\nprint(\"Bill ready\"",
+    "error": "SyntaxError",
+    "answer": "False",
+    "explanation": "Python checks the whole file before running anything. A SyntaxError anywhere means nothing runs at all, so neither message prints.",
+    "proof": "code = 'print(1)\\nprint(2)\\nprint(3'\ntry:\n    compile(code, \"main.py\", \"exec\")\n    runs = True\nexcept SyntaxError:\n    runs = False\nprint(runs)"
+  },
+  {
+    "id": "py-tracebacks-017",
+    "type": "bug",
+    "topic": "tracebacks",
+    "level": 2,
+    "hook": "Python expected spaces somewhere. Which line forgot them?",
+    "code": "def greet(name):\nprint(\"Hi\", name)\ngreet(\"Riya\")",
+    "fix": "def greet(name):\n    print(\"Hi\", name)\ngreet(\"Riya\")",
+    "error": "IndentationError",
+    "traceback": "  File \"main.py\", line 2\n    print(\"Hi\", name)\n    ^^^^^\nIndentationError: expected an indented block after function definition on line 1",
+    "explanation": "An IndentationError is about the spaces at the start of a line. After def ...: the body must be pushed in. Line 2 sits flush left, so Python finds no body."
+  },
+  {
+    "id": "py-tracebacks-018",
+    "type": "quiz",
+    "topic": "tracebacks",
+    "level": 2,
+    "hook": "\"Unexpected indent.\" What is Python asking you to do?",
+    "code": "chai = 20\n  vada = 30\nprint(chai + vada)",
+    "error": "IndentationError",
+    "traceback": "  File \"main.py\", line 2\n    vada = 30\nIndentationError: unexpected indent",
+    "options": [
+      "Remove the spaces before vada",
+      "Add spaces before print",
+      "Put a colon after chai = 20",
+      "Rename vada to something else"
+    ],
+    "answer": "Remove the spaces before vada",
+    "explanation": "Lines only move in after a line ending in a colon, like if or def. Line 2 is pushed in for no reason, so Python didn't expect it."
+  },
+  {
+    "id": "py-tracebacks-019",
+    "type": "syntax",
+    "topic": "tracebacks",
+    "level": 3,
+    "doodle": "arrow",
+    "note": "top: oldest. bottom: crash",
+    "hook": "A crash inside a function leaves a trail of every call.",
+    "code": "def left(made, sold):\n    return made - sold\ndef report(made, sold):\n    print(left(made, sold))\nreport(20, \"5\")",
+    "error": "TypeError",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 5, in <module>\n    report(20, \"5\")\n  File \"main.py\", line 4, in report\n    print(left(made, sold))\n  File \"main.py\", line 2, in left\n    return made - sold\nTypeError: unsupported operand type(s) for -: 'int' and 'str'",
+    "body": "Each call adds a pair of lines: where it happened and a copy of it. The oldest call is at the top (line 5 called report), report called left, and the crash is at the bottom. The word after `in` names each step's function. Read the bottom, then climb up to see who passed the bad value."
+  },
+  {
+    "id": "py-tracebacks-020",
+    "type": "quiz",
+    "topic": "tracebacks",
+    "level": 3,
+    "hook": "Read the trail. Which function was running when it crashed?",
+    "code": "def first(name):\n    return name[0]\ndef initials(team):\n    return list(map(first, team))\nprint(initials([\"Virat\", \"\"]))",
+    "error": "IndexError",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 5, in <module>\n    print(initials([\"Virat\", \"\"]))\n  File \"main.py\", line 4, in initials\n    return list(map(first, team))\n  File \"main.py\", line 2, in first\n    return name[0]\nIndexError: string index out of range",
+    "options": [
+      "first",
+      "initials",
+      "print",
+      "The main code at the bottom"
+    ],
+    "answer": "first",
+    "explanation": "The bottom pair of lines is the newest: in first, line 2. That's where it crashed. The empty name \"\" in the list has no letter at position 0."
+  },
+  {
+    "id": "py-tracebacks-021",
+    "type": "bug",
+    "topic": "tracebacks",
+    "level": 3,
+    "note": "look one step up",
+    "hook": "It crashes in average, but average isn't the broken one.",
+    "code": "def average(marks):\n    return sum(marks) / len(marks)\ndef report(name, marks):\n    print(name, average(name))\nreport(\"Riya\", [80, 90])",
+    "fix": "def average(marks):\n    return sum(marks) / len(marks)\ndef report(name, marks):\n    print(name, average(marks))\nreport(\"Riya\", [80, 90])",
+    "error": "TypeError",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 5, in <module>\n    report(\"Riya\", [80, 90])\n  File \"main.py\", line 4, in report\n    print(name, average(name))\n  File \"main.py\", line 2, in average\n    return sum(marks) / len(marks)\nTypeError: unsupported operand type(s) for +: 'int' and 'str'",
+    "explanation": "sum() got the text \"Riya\" and couldn't add it. average is fine; one step up, report handed it the name instead of the marks. The crash and the mistake can live in different places."
+  },
+  {
+    "id": "py-tracebacks-022",
+    "type": "bug",
+    "topic": "tracebacks",
+    "level": 2,
+    "doodle": "idea",
+    "hook": "Python even guesses what you meant. Take the hint.",
+    "code": "team = \"india\"\nprint(team.uper())",
+    "fix": "team = \"india\"\nprint(team.upper())",
+    "error": "AttributeError",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 2, in <module>\n    print(team.uper())\nAttributeError: 'str' object has no attribute 'uper'. Did you mean: 'upper'?",
+    "explanation": "Text has no uper method, but it has upper. Newer Pythons (3.10 and later) spot names that are one slip away and add Did you mean: 'upper'?"
+  },
+  {
+    "id": "py-tracebacks-023",
+    "type": "truefalse",
+    "topic": "tracebacks",
+    "level": 2,
+    "hook": "A \"Did you mean\" hint fixes your code for you.",
+    "answer": "False",
+    "explanation": "It's only a suggestion in the message. The code still crashes, and you make the change yourself, after checking the guess is what you meant.",
+    "proof": "chai_count = 3\ntry:\n    print(chai_cont)\n    fixed = True\nexcept NameError:\n    fixed = False\nprint(fixed)"
+  },
+  {
+    "id": "py-tracebacks-024",
+    "type": "quiz",
+    "topic": "tracebacks",
+    "level": 2,
+    "doodle": "book",
+    "hook": "Stuck on an error you've never seen. What do you search?",
+    "options": [
+      "The last line, minus your own names",
+      "Your whole program",
+      "The first line: Traceback (most recent...)",
+      "Just the word error"
+    ],
+    "answer": "The last line, minus your own names",
+    "explanation": "The last line names the error and the problem. Thousands have hit it before, so a search finds answers. Drop your own names like chai_cont, which nobody else uses.",
+    "body": "Searching an error message is what working programmers do every day. It isn't cheating. Paste something like `TypeError: can only concatenate str (not \"int\") to str` and read a couple of answers until you understand *why*, not just what to type."
+  },
+  {
+    "id": "py-tracebacks-025",
+    "type": "quiz",
+    "topic": "tracebacks",
+    "level": 3,
+    "mood": "arcade",
+    "doodle": "game",
+    "hook": "Boss level: it crashes in tip. Where's the real mistake?",
+    "code": "def tip(price):\n    return price // 10\ndef bill(cups):\n    price = str(cups * 20)\n    return price + tip(price)\nprint(bill(3))",
+    "error": "TypeError",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 6, in <module>\n    print(bill(3))\n  File \"main.py\", line 5, in bill\n    return price + tip(price)\n  File \"main.py\", line 2, in tip\n    return price // 10\nTypeError: unsupported operand type(s) for //: 'str' and 'int'",
+    "options": [
+      "line 2",
+      "line 4",
+      "line 5",
+      "line 6"
+    ],
+    "answer": "line 4",
+    "explanation": "tip crashed on line 2 because price was the text '60', but tip only uses what it's given. bill made that text on line 4 with str(). Climb up to where the bad value was made."
+  },
+  {
+    "id": "py-tracebacks-026",
+    "type": "syntax",
+    "topic": "tracebacks",
+    "level": 2,
+    "doodle": "rocket",
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: write a bill, then break it three ways.",
+    "code": "menu = {\"chai\": 20, \"vada\": 30}\norder = [\"chai\", \"vada\", \"chai\"]\ntotal = 0\nfor item in order:\n    total = total + menu[item]\nprint(\"Items:\", len(order))\nprint(\"Total:\", total)",
+    "output": "Items: 3\nTotal: 70",
+    "body": "Type this into a real file and run it. Then break it on purpose, one way at a time: misspell `total` in the last line, delete a print's closing `)`, and add a line `print(\"5\" + 3)`. Each time, read the message from the bottom up, find the line it names, and fix it."
+  }
+]

@@ -253,6 +253,26 @@
         "gulabi",
         "mint"
       ]
+    },
+    {
+      "id": "tracebacks",
+      "title": "Reading error messages",
+      "order": 26,
+      "colors": [
+        "sindoor",
+        "neel",
+        "haldi"
+      ]
+    },
+    {
+      "id": "debugging",
+      "title": "Debugging",
+      "order": 27,
+      "colors": [
+        "mint",
+        "cobalt",
+        "gulabi"
+      ]
     }
   ],
   "sprinkleTopics": [
@@ -360,6 +380,8 @@
     "cards/25-projects2-3-quizgame.json",
     "cards/25-projects2-4-foldersize.json",
     "cards/25-projects2-5-contacts.json",
+    "cards/26-tracebacks.json",
+    "cards/27-debugging.json",
     "cards/history.json",
     "cards/world.json",
     "cards/stories.json"
