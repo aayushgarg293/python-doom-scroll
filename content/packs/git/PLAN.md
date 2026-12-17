@@ -1,0 +1,621 @@
+# Git & the terminal pack: content plan
+
+Pack #3 in the same app, beside Python and SQL. Beginners are scared of the
+command line and of Git. This pack makes them comfortable with both, one
+command per card. Writers work from this file, so change it here first.
+
+**Status:** draft, waiting for Aayush's answers to the open questions at the
+end. No cards written yet.
+
+## Who it's for
+
+Someone who has never opened a terminal. They may know a little Python or SQL
+from the other packs, but this pack never assumes it. Every idea is explained
+from zero, one command per card, plain words, jargon explained the first time.
+
+The goal: by the end, they can move around folders and handle files in a
+terminal without fear, keep a project in Git, work on a branch, fix a merge
+conflict, push to and pull from a shared repo, and know what a pull request is.
+
+## The world of the pack
+
+- The learner's computer belongs to **Riya**: home folder `/home/riya` (`~`).
+  The project is `~/chai-shop`, a small shop's files: `menu.txt`,
+  `prices.txt`, `notes.txt`. Later, a teammate, **Arjun**, works on the same
+  project from his own copy.
+- File and folder names: lower case, no spaces (`chai-shop`, `menu.txt`), so
+  `ls` sorts the same everywhere. One card teaches why spaces are a pain.
+- Indian names stay in code, file contents and commit messages (as CLAUDE.md
+  allows). Hooks, bodies and explanations are plain English; no Hindi or
+  Hinglish words in the UI. The pack's labels ("What does the terminal
+  show?") are English too.
+- The commands are **bash**: Linux's terminal, Git Bash on Windows, and the
+  Mac's zsh (the same for everything in this pack). Where they differ, a card
+  says so in a `quirk` line ("On a Mac, `pwd` shows /Users/riya").
+
+## How a card works
+
+- A card's `code` is a short list of shell commands, one per line, exactly
+  what you'd type. The stored code has **no `$`**; the app draws a `$ ` prompt
+  in front of each line (from `"prompt": "$ "` in pack.json).
+- Its output is what the terminal shows after those commands: normal output
+  and error messages together, in the order they appear. Cards are written so
+  it's obvious which command printed what: usually only the last command
+  prints anything.
+- **Starting point.** A card can start from a prepared state, e.g. "a repo with
+  two commits on main and a branch called menu". The commands that build it
+  are hidden; the card shows one line saying where you are instead:
+  - `start`: the id of a shared setup in `setups/` (see below). pack.json
+    lists each setup with the sentence the card shows (`says`).
+  - `setup`: extra hidden commands for this card only, run after `start`.
+    A card with a `setup` also has a `scene`: the one line it shows ("You're
+    in chai-shop; menu.txt has two lines").
+  - `files`: the same as in the Python pack: little text files that are there
+    before the code runs, shown above the code as notes. For terminal cards
+    that don't need a repo.
+- Without any of these, a card starts in `~`, an empty home folder.
+- `quirk`: one line on the card when Mac, Windows (Git Bash or PowerShell)
+  or older Git versions behave differently. Already a field for SQL; the
+  checker allows it for shell packs too.
+
+## How every card is checked ("never wrong", even here)
+
+The checker gets a new runner, `"runner": "shell"` (`scripts/termcheck.py`,
+called from `verify_cards.py`, tested by `scripts/test_termcheck.py`).
+
+**Where it runs.** Each card gets a fresh temporary folder holding a home
+folder for Riya. `HOME` points there, so `~`, `cd` and `git config --global`
+all stay inside it. The setup runs first, in a separate strict bash
+(`bash -euo pipefail`: if any setup line fails, the card fails), and the
+card's commands then start in the folder the setup ended in.
+
+**How it runs.** The card's commands run in an interactive bash
+(`bash --norc --noprofile -i -c`) inside a pseudo-terminal, as if typed into a
+real terminal 80 characters wide. Without a terminal, `ls` prints one file per
+line and bash words its errors differently ("bash: line 1: cd: …"), so a
+plain pipe would show things a learner never sees. Fixed environment:
+`LC_ALL=C.UTF-8`, `TZ=UTC`, `TERM=dumb` (no colours), `PAGER=cat` (no pager),
+`GIT_EDITOR=true` (Git never waits in an editor: like saving and closing it
+straight away).
+
+**Git is pinned down.** A `.gitconfig` in the fresh home sets the name
+(`Riya Sharma`), email (`riya@example.com`) and `init.defaultBranch main`. No
+system config is read. Dates come from `GIT_AUTHOR_DATE` and
+`GIT_COMMITTER_DATE`, starting 5 January 2026, 10:00 UTC, and each git command
+runs one minute after the one before. Real commits happen one after another,
+so `git log` order after a merge matches a learner's.
+
+**What's compared.** The terminal's text, cleaned in four ways, must equal
+`output` (syntax, order and bug cards) or `answer` (predict cards):
+
+1. The temporary folder's path is swapped for nothing, so paths read
+   `/home/riya/chai-shop`.
+2. Git's progress lines ("Counting objects: 100% (3/3)", "Writing objects: …
+   213.00 KiB/s") are removed: their speeds change every run and their wording
+   changes between Git versions. Push, pull and clone cards say in their body
+   that Git also shows a few progress lines.
+3. Spaces at line ends go (Git pads `remote:` lines).
+4. Commit hashes: see the first open question.
+
+**Refusals.**
+
+- **Hashes**: any 7–40 character run of hex digits (with at least one digit and
+  one letter a–f) in output, options, answers or text. On top of that, the
+  checker lists every object id in every repo the card made, and refuses any
+  output containing a piece of one. That even catches a hash that happens to
+  be all digits.
+- Output that differs between two runs of the same card.
+- Code with a `$` at the start of a line, blank lines, `\` line breaks or
+  heredocs (each line is one command you type), or an editor (`nano`, `vim`).
+- Anything that would reach outside the card's folder: `sudo`, absolute paths
+  other than `/home/riya/…`, `rm` on `/`, `~` or `..`, URLs, `ssh`, `curl`,
+  `wget`. Remotes are always local folders.
+- Commands whose output depends on the machine: `whoami`, `date`, `ls -l`,
+  `git --version`, `hostname`. Cards about these are quizzes.
+- Colour codes or a leftover temporary path in output.
+
+**Push and pull are real.** A shared setup makes a bare repo,
+`~/server.git` (`git init --bare`), as the stand-in for GitHub. `git push`,
+`git pull` and `git clone` run against it with no network. Cards call it
+"a folder playing GitHub's part". Arjun is a second clone (`~/arjun/chai-shop`)
+with his own name in its local config.
+
+**Per type**, the same rules as the other packs:
+- *predict*: the output must equal `answer`.
+- *order*: no two neighbouring lines may swap and still print the same.
+- *bug*: `fix` changes one line. The broken version prints `output`, often an
+  error message, since a shell doesn't crash. The fix must print something
+  different.
+- *truefalse*: a hidden `proof` prints `True` or `False`
+  (`[ -d .git ] && echo True || echo False`).
+
+**Git versions.** CI checks with the newer Git on GitHub's runner; the checker
+prints the version it used. If CI's Git words a message differently from what
+a card says, the card follows the newer wording, since that's what a learner
+installs today. A `quirk` covers wording that changed recently.
+
+## Shared setups (`setups/`)
+
+Each is a small bash script ending inside the project folder. pack.json lists
+them as `{"id", "says"}`; the checker makes sure every listed setup exists and
+runs. They're never shown to the reader.
+
+| id | says (shown on the card) |
+|---|---|
+| `shop-folder` | A chai-shop folder with menu.txt and prices.txt (not a repo yet) |
+| `shop-new-repo` | A brand-new repo; menu.txt isn't added yet |
+| `shop-one-commit` | A repo with one commit: "Add menu" |
+| `shop-two-commits` | A repo with two commits on main |
+| `shop-menu-branch` | Two commits on main, and a branch called menu with one more |
+| `shop-conflict` | main and menu both changed the first line of menu.txt |
+| `shop-with-server` | Your repo, pushed to a server; you're up to date |
+| `shop-team` | You and Arjun each have a copy of the shop, shared through a server |
+
+New setups are added when a topic needs one, never per card. A card that
+needs a small twist uses `start` plus a short `setup`.
+
+## Card-type mix per topic
+
+| Type | Share | Notes |
+|---|---|---|
+| predict (What does the terminal show?) | ~35% | 3–4 options, usually real output vs. near-misses and an error message |
+| syntax (learn) | ~25% | One command, what it shows |
+| quiz / true-false | ~15% | Concepts, what a message means, Mac/Windows differences |
+| bug (spot the broken command) | ~12% | Wrong folder, missing quotes, `>` instead of `>>`, `commit` before `add` |
+| order (put the commands in order) | ~10% | mkdir → cd → touch → ls; add → commit → push |
+| try-it | 1 per topic | Last card: "open your terminal and type these" |
+
+One arcade "boss" card near the end of each topic (level 2). Facts every 5
+cards. Writing limits as in CLAUDE.md: code lines ≤ 34 characters, 1–5
+commands (at most 7; try-it up to 12). Output of a predict card: at most ~8
+lines, so the options stay small.
+
+## Part 1: The terminal (topics 1–11)
+
+| # | Topic (id) | Colours | Cards |
+|---|---|---|---|
+| 1 | Meet the terminal: `pwd` (`pwd`) | ink, mint, haldi | ~12 |
+| 2 | `ls` (`ls`) | mint, cobalt, gulabi | ~10 |
+| 3 | `cd` (`cd`) | haldi, neel, sindoor | ~10 |
+| 4 | `mkdir` (`mkdir`) | peacock, gulabi, haldi | ~8 |
+| 5 | `touch` (`touch`) | cobalt, mint, sindoor | ~7 |
+| 6 | `cat` (`cat`) | gulabi, peacock, neel | ~8 |
+| 7 | `echo` and `>` (`echo`) | sindoor, haldi, cobalt | ~11 |
+| 8 | `cp` (`cp`) | neel, mint, gulabi | ~8 |
+| 9 | `mv` (`mv`) | haldi, peacock, cobalt | ~8 |
+| 10 | `rm`, safely (`rm`) | sindoor, ink, mint | ~10 |
+| 11 | Paths, `..` and `~` (`paths`) | cobalt, gulabi, haldi | ~12 |
+
+About **104 cards**.
+
+### 1. Meet the terminal: `pwd` (~12)
+
+| # | Idea | Fear or mistake it targets |
+|---|---|---|
+| 1 | A terminal is a window where you type commands instead of clicking | "It's for hackers" |
+| 2 | The shell reads your command and runs it; bash is the usual one | |
+| 3 | The `$` is the prompt: the terminal is ready. You don't type it | Typing `$ pwd` |
+| 4 | Opening one: Terminal on a Mac, Git Bash on Windows, Terminal on Linux (quiz) | |
+| 5 | `pwd`: where am I? `/home/riya` | |
+| 6 | Your home folder (quirk: `/Users/riya` on a Mac) | |
+| 7 | Commands are case-sensitive: `PWD` isn't `pwd` (bash: PWD: command not found) | |
+| 8 | A typo gives "command not found", and nothing breaks | Fear of breaking the computer |
+| 9 | ↑ brings back your last command; Ctrl+C stops one (quiz) | |
+| 10 | A folder in the terminal is the same folder you see in Finder or Explorer | |
+
+### 2. `ls` (~10)
+
+| # | Idea | Mistake it targets |
+|---|---|---|
+| 1 | `ls` lists what's in the folder you're in | |
+| 2 | An empty folder: `ls` prints nothing, and that's fine | Thinking it failed |
+| 3 | `ls chai-shop` looks inside another folder without going there | |
+| 4 | Options start with a dash: `ls -a` shows hidden files | |
+| 5 | Hidden files start with a dot (`.gitconfig`; later `.git` and `.gitignore`) | |
+| 6 | `ls -F` marks folders with a `/` | Mixing files and folders up |
+| 7 | `ls missing` → "No such file or directory" | |
+| 8 | Sorted A to Z | |
+
+### 3. `cd` (~10)
+
+| # | Idea | Mistake it targets |
+|---|---|---|
+| 1 | `cd chai-shop` moves you into a folder; `pwd` proves it | |
+| 2 | `cd` prints nothing when it works | Expecting a message |
+| 3 | `cd ..` goes up one folder (paths come back in topic 11) | |
+| 4 | `cd` on its own takes you home | |
+| 5 | `cd menu.txt` → "Not a directory" | Trying to cd into a file |
+| 6 | Case matters: `cd Chai-shop` fails (quirk: a Mac's disk ignores case) | |
+| 7 | Tab completes names (quiz) | Typing long names by hand |
+| 8 | Order card: cd, pwd, ls in the right order | |
+
+### 4. `mkdir` (~8)
+
+| # | Idea | Mistake it targets |
+|---|---|---|
+| 1 | `mkdir chai-shop` makes a folder, then `ls` shows it | |
+| 2 | Making one that exists → "File exists" | |
+| 3 | Several at once: `mkdir menu bills` | |
+| 4 | `mkdir -p shop/menu` makes the folders in between | "No such file or directory" without `-p` |
+| 5 | A space makes two folders: `mkdir chai shop` | Spaces in names |
+| 6 | mkdir doesn't move you in (order card: mkdir, cd, pwd) | |
+
+### 5. `touch` (~7)
+
+| # | Idea | Mistake it targets |
+|---|---|---|
+| 1 | `touch menu.txt` makes an empty file | |
+| 2 | Touching an existing file doesn't empty it (`cat` proves it) | Fear of wiping it |
+| 3 | `.txt` is just part of the name | |
+| 4 | Several files in one go | |
+| 5 | `touch` into a folder that isn't there fails | |
+
+### 6. `cat` (~8)
+
+| # | Idea | Mistake it targets |
+|---|---|---|
+| 1 | `cat menu.txt` shows what's in a file | |
+| 2 | An empty file shows nothing | |
+| 3 | A missing file → "No such file or directory" | |
+| 4 | `cat` on a folder → "Is a directory" | |
+| 5 | Two files at once are glued together (cat = concatenate) | |
+| 6 | cat only reads; it never changes the file (true/false) | |
+
+### 7. `echo` and `>` (~11)
+
+| # | Idea | Mistake it targets |
+|---|---|---|
+| 1 | `echo hello` prints its words back | |
+| 2 | Quotes keep the spaces you typed: `echo "chai   samosa"` | |
+| 3 | `>` sends the output into a file instead of the screen | |
+| 4 | `>` makes the file if it isn't there | |
+| 5 | **`>` replaces everything in the file** | The classic wipe-out (bug cards) |
+| 6 | `>>` adds a line to the end | |
+| 7 | echo → cat round trips (predict cards) | |
+| 8 | Order card: build a 3-line menu with `>` then `>>` | |
+
+### 8. `cp` (~8)
+
+| # | Idea | Mistake it targets |
+|---|---|---|
+| 1 | `cp menu.txt backup.txt` makes a copy | |
+| 2 | Copy into a folder: `cp menu.txt old/` | |
+| 3 | Copying over a file replaces it, with no question asked | |
+| 4 | A folder needs `-r` ("-r not specified; omitting directory") | |
+| 5 | The copy is separate: change one, the other stays | |
+
+### 9. `mv` (~8)
+
+| # | Idea | Mistake it targets |
+|---|---|---|
+| 1 | `mv menu.txt old/` moves a file | |
+| 2 | Renaming is moving to a new name | Looking for a "rename" command |
+| 3 | mv replaces a file with the same name, silently | |
+| 4 | Folders move without `-r` | |
+| 5 | After a move, the old name is gone (`ls` both places) | |
+
+### 10. `rm`, safely (~10)
+
+| # | Idea | Mistake it targets |
+|---|---|---|
+| 1 | `rm notes.txt` deletes a file | |
+| 2 | **No recycle bin: rm is for ever** (safety card) | |
+| 3 | A folder needs `-r` ("Is a directory") | |
+| 4 | `rmdir` only removes empty folders | |
+| 5 | `rm -i` asks first (with typed `y`) | |
+| 6 | **Read the command twice before `rm -r`; run `ls` first** (safety card, quiz on what `rm -rf` means) | |
+| 7 | A space in `rm old notes.txt` deletes two things | |
+| 8 | `rm` on a missing file → "No such file or directory", and nothing else happens | |
+
+The checker refuses `rm` on `/`, `~` or `..`, so no card ever shows one, even as a "don't do this".
+
+### 11. Paths, `..` and `~` (~12)
+
+| # | Idea | Mistake it targets |
+|---|---|---|
+| 1 | A path is the address of a file: folders joined with `/` | |
+| 2 | Absolute paths start at `/` (`/home/riya/chai-shop`); relative ones start where you are | |
+| 3 | `..` is the folder above; `../..` two above | |
+| 4 | `.` is the folder you're in (`cp ../menu.txt .`) | |
+| 5 | `~` is your home: `cd ~/chai-shop` from anywhere | |
+| 6 | `ls ..`, `cat ../notes.txt`: paths work in every command | |
+| 7 | Quotes for names with spaces: `cd "my shop"` | |
+| 8 | Windows paths (`C:\Users\riya`) vs Git Bash's `/c/Users/riya` (quiz) | |
+| 9 | Boss card: where are you after five `cd`s? (arcade) | |
+
+## Part 2: Git (topics 12–26)
+
+| # | Topic (id) | Colours | Cards |
+|---|---|---|---|
+| 12 | Why Git (`why`) | ink, haldi, gulabi | ~10 |
+| 13 | `git init` (`init`) | mint, sindoor, cobalt | ~12 |
+| 14 | `git status` (`status`) | haldi, peacock, gulabi | ~14 |
+| 15 | `git add` (`add`) | cobalt, gulabi, mint | ~14 |
+| 16 | `git commit` (`commit`) | sindoor, neel, haldi | ~16 |
+| 17 | `git log` (`log`) | peacock, haldi, cobalt | ~12 |
+| 18 | `git diff` (`diff`) | gulabi, mint, neel | ~12 |
+| 19 | `.gitignore` (`ignore`) | neel, haldi, sindoor | ~12 |
+| 20 | Branches (`branches`) | mint, gulabi, cobalt | ~16 |
+| 21 | `git merge` (`merge`) | cobalt, sindoor, mint | ~14 |
+| 22 | Merge conflicts (`conflicts`) | sindoor, haldi, neel | ~16 |
+| 23 | `restore` and undoing (`undo`) | peacock, gulabi, haldi | ~16 |
+| 24 | Remotes: `push`, `pull`, `clone` (`remotes`) | neel, mint, gulabi | ~22 |
+| 25 | Pull requests (`prs`) | haldi, cobalt, peacock | ~10 |
+| 26 | A team day (`teamday`, a series) | gulabi, ink, mint | 8 |
+
+About **214 cards**.
+
+### 12. Why Git (~10)
+
+| # | Idea | Mistake it targets |
+|---|---|---|
+| 1 | `menu_final_v2_REAL_final.txt`: the problem Git solves | |
+| 2 | Git takes snapshots of your project, called commits, each with a message | |
+| 3 | You can go back to any snapshot | |
+| 4 | Teams use it to work on the same files without overwriting each other | |
+| 5 | **Git isn't GitHub**: Git is the program on your computer, GitHub a website that keeps copies | The #1 confusion |
+| 6 | Git works offline (true/false) | |
+| 7 | Is it installed? Type `git --version` (quiz: the number varies) | |
+
+### 13. `git init` (~12)
+
+| # | Idea | Mistake it targets |
+|---|---|---|
+| 1 | First time only: `git config --global user.name` and `user.email` | Commits with no name |
+| 2 | `git config user.name` reads it back | |
+| 3 | `git init` turns a folder into a repo ("Initialized empty Git repository in …") | |
+| 4 | A repo is a folder Git watches; the history lives in a hidden `.git` (`ls -a`) | |
+| 5 | Delete `.git` and the history is gone (true/false) | |
+| 6 | `git status` outside a repo → "not a git repository" | Running git in the wrong folder |
+| 7 | Don't `git init` your whole home folder (quiz) | |
+| 8 | `init.defaultBranch main` (quirk: older setups say master) | |
+| 9 | Order card: mkdir, cd, git init | |
+
+### 14. `git status` (~14)
+
+| # | Idea | Mistake it targets |
+|---|---|---|
+| 1 | `git status` is the question you'll ask most: what's going on? | |
+| 2 | A new repo: "No commits yet", "nothing to commit" | |
+| 3 | Untracked files: Git sees them but isn't keeping them | |
+| 4 | After `add`: "Changes to be committed" | |
+| 5 | After an edit: "Changes not staged for commit", "modified:" | |
+| 6 | "nothing to commit, working tree clean" | |
+| 7 | Git's hints in brackets tell you the next command | Ignoring the hints |
+| 8 | `git status --short`: `??`, `A `, ` M` (level 2) | |
+
+### 15. `git add` (~14)
+
+| # | Idea | Mistake it targets |
+|---|---|---|
+| 1 | The staging area: packing a box before you post it | |
+| 2 | `git add menu.txt`, then status | |
+| 3 | add prints nothing when it works | |
+| 4 | `git add .` adds everything here | Adding files you didn't mean to |
+| 5 | A typo → "pathspec 'menu.tx' did not match any files" | |
+| 6 | Edit after add: the file is both staged and modified | |
+| 7 | Git doesn't keep empty folders (true/false with proof) | |
+| 8 | `git add` doesn't save anything for ever yet; commit does | |
+
+### 16. `git commit` (~16)
+
+| # | Idea | Mistake it targets |
+|---|---|---|
+| 1 | `git commit -m "Add menu"` saves a snapshot | |
+| 2 | Reading its output: branch, message, "1 file changed, 1 insertion(+)" | |
+| 3 | Commit without add → "no changes added to commit" | |
+| 4 | Nothing changed → "nothing to commit, working tree clean" | |
+| 5 | Good messages: short, say what changed ("Add samosa price") | "fixed stuff" |
+| 6 | Forgot `-m`? An editor opens: how to get out (quiz: `:wq` in vim) | Panic in vim |
+| 7 | Missing quotes: `git commit -m Add menu` (bug) | |
+| 8 | `git commit -am` takes tracked files only; a new file is left out (bug) | |
+| 9 | Order card: edit, add, commit, status | |
+
+### 17. `git log` (~12)
+
+| # | Idea | Mistake it targets |
+|---|---|---|
+| 1 | `git log --format=%s`: one line per commit message | |
+| 2 | Newest first | Reading it upside down |
+| 3 | `-2`: only the last two | |
+| 4 | `--format="%an: %s"`: who did what | |
+| 5 | The full `git log` tour: commit id, Author, Date, message (if hashes may be shown; see open question 1) | |
+| 6 | Every commit has a unique id; yours will differ from anyone's (quiz) | |
+| 7 | `git log -- menu.txt`: only commits that touched a file | |
+
+### 18. `git diff` (~12)
+
+| # | Idea | Mistake it targets |
+|---|---|---|
+| 1 | `git diff` shows what changed since the last add/commit | |
+| 2 | `+` lines added, `-` lines removed | |
+| 3 | A changed line shows as one `-` and one `+` | Expecting "changed" |
+| 4 | After `git add`, plain `git diff` is empty | "My changes vanished!" |
+| 5 | `git diff --staged` shows what's about to be committed | |
+| 6 | Diff before every commit (habit card) | |
+
+### 19. `.gitignore` (~12)
+
+| # | Idea | Mistake it targets |
+|---|---|---|
+| 1 | A `.gitignore` file lists names Git should pretend not to see | |
+| 2 | **Secrets never go in a repo**: ignore `.env`, passwords, keys | Leaking keys on GitHub |
+| 3 | Patterns: `*.log`, a folder `bills/` | |
+| 4 | `#` lines are comments | |
+| 5 | Already-committed files aren't ignored; `git rm --cached` (level 2) | |
+| 6 | `.gitignore` itself is committed | |
+
+### 20. Branches (~16)
+
+| # | Idea | Mistake it targets |
+|---|---|---|
+| 1 | A branch is a separate line of work; `main` is the first | |
+| 2 | `git branch` lists them; `*` marks yours | |
+| 3 | `git branch menu` makes one but doesn't move you | |
+| 4 | `git switch menu` moves you; `git switch -c` makes and moves | |
+| 5 | Commits on menu don't touch main (cat the file on each) | |
+| 6 | Uncommitted changes come along when you switch | |
+| 7 | `git branch -d`, and the "not fully merged" refusal | |
+| 8 | `git checkout` is the older command you'll see in tutorials (quiz) | |
+| 9 | `git log --oneline --graph --all` to see the branches | |
+
+### 21. `git merge` (~14)
+
+| # | Idea | Mistake it targets |
+|---|---|---|
+| 1 | Merging brings a branch's commits into yours | |
+| 2 | Switch to the branch that receives first | Merging the wrong way round |
+| 3 | Fast-forward: main just moves ahead | |
+| 4 | A real merge makes a merge commit (Git opens an editor for its message; saving accepts it) | |
+| 5 | "Already up to date." | |
+| 6 | After merging, delete the branch | |
+| 7 | Order card: switch, merge, branch -d | |
+
+### 22. Merge conflicts (~16)
+
+| # | Idea | Mistake it targets |
+|---|---|---|
+| 1 | Two branches changed the same line: Git asks you to choose | "Git is broken" |
+| 2 | The message: "CONFLICT (content): Merge conflict in menu.txt" | |
+| 3 | **The markers**: `<<<<<<< HEAD`, `=======`, `>>>>>>> menu` (cat the file) | |
+| 4 | Top half is yours (HEAD), bottom half theirs | |
+| 5 | `git status`: "both modified" | |
+| 6 | Fix: write the file you want, remove the markers, add, commit | |
+| 7 | Keep both, keep one, or write something new (predict cards) | |
+| 8 | `git merge --abort` goes back to before | |
+| 9 | Committing with the markers still in (bug) | |
+| 10 | Different lines in the same file merge cleanly (true/false with proof) | |
+
+### 23. `restore` and undoing (~16)
+
+| # | Idea | Mistake it targets |
+|---|---|---|
+| 1 | `git restore menu.txt` throws away your edits (they're gone) | |
+| 2 | Bring back a deleted file with `git restore` | |
+| 3 | `git restore --staged` un-adds a file | |
+| 4 | `git commit --amend -m` fixes the last message | |
+| 5 | `git revert HEAD`: a new commit that undoes the last one, safe to share | |
+| 6 | `git reset --soft HEAD~1`: take back an unshared commit (level 2) | |
+| 7 | Which undo for which mistake (quiz) | |
+| 8 | Git almost never loses a commit; uncommitted work it can (true/false) | |
+
+### 24. Remotes: `push`, `pull`, `clone` (~22)
+
+| # | Idea | Mistake it targets |
+|---|---|---|
+| 1 | A remote is another copy of the repo, usually on GitHub | |
+| 2 | Our stand-in: a folder playing GitHub (`git init --bare ~/server.git`) | |
+| 3 | `git remote add origin ../server.git`; `git remote -v` | |
+| 4 | `git push -u origin main` (and what `-u` remembers) | |
+| 5 | "Your branch is ahead of 'origin/main' by 1 commit" | |
+| 6 | `git clone` makes your own copy ("Cloning into 'chai-shop'...") | |
+| 7 | `git pull` brings in a teammate's commits | |
+| 8 | Push refused: someone pushed first ("rejected … fetch first") | |
+| 9 | Pull, then push again | |
+| 10 | "Need to specify how to reconcile divergent branches" and `pull.rebase false` | Long scary hint |
+| 11 | Push a branch: `git push -u origin menu` | |
+| 12 | Commit is local, push is shared (true/false) | |
+
+### 25. Pull requests (~10, concept cards)
+
+| # | Idea | Mistake it targets |
+|---|---|---|
+| 1 | A pull request asks your team to merge your branch, on GitHub | |
+| 2 | Pull requests are a GitHub feature, not a Git command (GitLab calls them merge requests) | |
+| 3 | The Git half you do yourself: branch, commit, push the branch | |
+| 4 | Reviews: teammates comment on lines before merging | |
+| 5 | Checks (CI) run tests on every pull request | |
+| 6 | Small pull requests get reviewed faster | |
+| 7 | Forks: your own copy of someone else's repo (light) | |
+
+### 26. A team day (series, 8 parts)
+
+**"A day on the chai-shop team"**, starting from `shop-team`: Riya and Arjun
+share a repo through the server.
+
+1. Morning: `git pull` to start fresh
+2. `git switch -c lassi` for today's job
+3. Add a line, `git add`, `git commit`
+4. `git push -u origin lassi`, then a pull request (concept)
+5. Meanwhile Arjun changed the same line on main and pushed
+6. Bring main into the branch: the conflict, the markers
+7. Fix, add, commit, push: the pull request is ready to merge
+8. Try-it: the whole day as one list of commands (up to 12 lines)
+
+## Facts (sprinkled every 5 cards)
+
+Only well-documented facts. Writers check each against a solid source before
+writing it; anything that can't be confirmed is dropped.
+
+**The story** (`history`, zine mood):
+
+- April 2005: Linus Torvalds starts writing Git after the Linux kernel loses
+  free use of BitKeeper. It's managing its own code within days.
+- Git's first commit message: "Initial revision of 'git', the information
+  manager from hell".
+- The name: British slang for an unpleasant person; Linus joked he names
+  projects after himself. The README calls it "the stupid content tracker".
+- July 2005: Junio Hamano takes over as Git's maintainer, and still is.
+- Mercurial started the same month, for the same reason.
+- 2008: GitHub launches; Microsoft buys it in 2018 for $7.5 billion.
+- 2020: Git 2.28 adds `init.defaultBranch`; GitHub's new repos start on `main`.
+- 1969–71: Ken Thompson and Dennis Ritchie build Unix at Bell Labs; `ls`,
+  `cat`, `cp`, `mv` and `rm` date from its first edition.
+- 1989: Brian Fox writes bash, the "Bourne-Again SHell", a pun on Stephen
+  Bourne's `sh`.
+- `~` means home because of the ADM-3A terminal, whose `~` key also said HOME.
+- "tty", a terminal's old name, comes from teletypewriter.
+
+**Git in the wild** (`world`):
+
+- Most developers use Git (more than 9 in 10 in Stack Overflow's surveys).
+- 2017: Microsoft moves Windows into Git, then the biggest Git repo there was
+  (about 300 GB).
+- GitHub passed 100 million developers in 2023.
+- 2020: GitHub's Arctic Code Vault stores public repos on film in a mine in
+  Svalbard, Norway.
+- Since 2019 a Mac's default shell has been zsh, not bash.
+- `git help` and `man ls` open the manual for any command.
+
+About **40 facts**.
+
+## Totals
+
+~104 terminal + ~214 Git + ~40 facts ≈ **360 cards**.
+
+## Waves
+
+| Wave | What | Cards (approx.) |
+|---|---|---|
+| 0 | Shell runner in the checker (`termcheck.py` + tests), pack skeleton (pack.json, index.ts, setups) | 0 |
+| 1 | Terminal 1–6: pwd, ls, cd, mkdir, touch, cat | 55 + 10 facts |
+| 2 | Terminal 7–11: echo, cp, mv, rm, paths | 49 + 10 facts |
+| 3 | Git 12–17: why, init, status, add, commit, log | 78 + 8 facts |
+| 4 | Git 18–22: diff, .gitignore, branches, merge, conflicts | 70 + 6 facts |
+| 5 | Git 23–26: undo, remotes, pull requests, the team day | 56 + 6 facts |
+
+Each wave, as in the other packs: one writer per topic, each editing only its
+own card file (`cards/NN-topic.json`, ids `git-<topic>-NNN`); every card
+reviewed; one commit per topic; `python3 scripts/verify_cards.py --pack git`
+clean; push only when CI's checks would pass.
+
+## Open questions for Aayush
+
+1. **Hashes.** They show up in more than `git log`. `git commit` prints
+   `[main 7e89b22] Add menu`; push and pull print `7e89b22..b3319a9  main ->
+   main`; a fast-forward merge prints `Updating ac49bde..3495923`; `git diff`
+   prints `index d25ef14..6e5ebcd`. Under your rule (refuse every hash), those
+   cards add `-q`, use `--format=%s`, or show the next command's output, so a
+   learner never sees what a commit or push prints until they try it.
+   **Alternative:** the checker swaps each real object id it finds for
+   `●●●●●●●` (`[main ●●●●●●●] Add menu`). The app draws that as a chip:
+   "a code unique to your commit". Any other hex run is still refused.
+2. **The app side.** Outside my lane, but the pack needs it: register the pack
+   in `content/packs/index.ts`, draw the `$ ` prompt, show the starting-point
+   line (`start`/`scene`), add `start`/`scene` to `src/engine/types.ts`, and
+   colour shell code (optional). All small and pack-agnostic. Shall I make
+   them, in separate commits, or leave them to the engine owner?
+3. **Name and tagline**: "Git & the terminal", "Learn the terminal and Git,
+   one command at a time". Keep?
+4. **Covers**: one cover card each for Part 1 and Part 2 needs two
+   illustrations in the BRIEF.md style. Add later, or skip?
