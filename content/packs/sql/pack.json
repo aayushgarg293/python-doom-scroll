@@ -161,6 +161,26 @@
         "sindoor",
         "mint"
       ]
+    },
+    {
+      "id": "with",
+      "title": "WITH & views",
+      "order": 15,
+      "colors": [
+        "neel",
+        "haldi",
+        "gulabi"
+      ]
+    },
+    {
+      "id": "ranking",
+      "title": "Ranking",
+      "order": 16,
+      "colors": [
+        "sindoor",
+        "peacock",
+        "cobalt"
+      ]
     }
   ],
   "sprinkleTopics": [
@@ -198,6 +218,8 @@
     "cards/12-case.json",
     "cards/13-combining.json",
     "cards/14-morejoins.json",
+    "cards/15-with.json",
+    "cards/16-ranking.json",
     "cards/history.json",
     "cards/world.json"
   ]

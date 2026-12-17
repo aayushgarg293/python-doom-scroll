@@ -65,6 +65,7 @@ ERROR_KINDS: dict[str, str] = {
     "table already exists": r"table \S+ already exists",
     "wrong number of values": r"values for \d+ columns|has \d+ columns but \d+ values were supplied|same number of terms",
     "aggregate misuse": r"misuse of aggregate",
+    "window misuse": r"misuse of window function",  # e.g. ROW_NUMBER() in WHERE
 }
 
 # Things that work in SQLite but not the same way in PostgreSQL and MySQL.

@@ -90,7 +90,7 @@ ties on purpose, for ranking): see `STAGE2.md`.
   `unknown column`, `unknown table`, `syntax error`, `ambiguous column`,
   `NOT NULL constraint`, `UNIQUE constraint`, `FOREIGN KEY constraint`,
   `CHECK constraint`, `table already exists`, `wrong number of values`,
-  `aggregate misuse`. The card says "The database refuses: unknown column."
+  `aggregate misuse`, `window misuse` (stage 2). The card says "The database refuses: unknown column."
 - **`setup`** (rare): hidden SQL that changes the data first, e.g. one extra
   row. Such a card lists the tables it shows in `tables` (checked against the
   real data).

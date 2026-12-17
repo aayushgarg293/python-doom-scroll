@@ -141,6 +141,11 @@ class Rules(unittest.TestCase):
         errors = check(type="predict", code="SELECT name\nFROM student;", options=["Error", "name"], answer="Error", error="unknown column", explanation="e")
         self.assertTrue(has(errors, "not 'unknown column'"), errors)
 
+    def test_window_function_in_where_is_window_misuse(self):
+        code = "SELECT name FROM students\nWHERE ROW_NUMBER() OVER (ORDER BY marks) = 1;"
+        errors = check(type="predict", code=code, options=["Error", "name"], answer="Error", error="window misuse", explanation="e")
+        self.assertEqual(errors, [])
+
     def test_foreign_keys_are_enforced(self):
         errors = check(type="syntax", body="b", code="DELETE FROM students\nWHERE id = 1;", error="FOREIGN KEY constraint")
         self.assertEqual(errors, [])
