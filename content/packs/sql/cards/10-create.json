@@ -211,8 +211,8 @@
     "type": "predict",
     "topic": "create",
     "level": 1,
-    "hook": "Arjun has no orders, so he's free to leave. Or is he?",
-    "code": "CREATE TABLE lockers (\n  student_id INTEGER\n    REFERENCES students (id));\nINSERT INTO lockers VALUES (2);\nDELETE FROM students WHERE id = 2;\nSELECT COUNT(*) AS students\nFROM students;",
+    "hook": "Zoya has no orders, so she's free to leave. Or is she?",
+    "code": "CREATE TABLE lockers (\n  student_id INTEGER\n    REFERENCES students (id));\nINSERT INTO lockers VALUES (5);\nDELETE FROM students WHERE id = 5;\nSELECT COUNT(*) AS students\nFROM students;",
     "options": [
       "students\n5",
       "students\n6",
@@ -220,7 +220,7 @@
     ],
     "answer": "Error",
     "error": "FOREIGN KEY constraint",
-    "explanation": "Your new lockers row points at id 2: Arjun. Deleting him would leave a locker pointing at nobody, so the database refuses. Every table that points at students guards it."
+    "explanation": "Your new lockers row points at id 5: Zoya. Deleting her would leave a locker pointing at nobody, so the database refuses. Every table that points at students guards it."
   },
   {
     "id": "sql-create-017",

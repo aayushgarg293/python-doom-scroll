@@ -23,3 +23,12 @@ describe('python highlighting', () => {
     expect(tokenizeLine('SELECT 1', undefined)).toEqual([{ text: 'SELECT 1', kind: 'plain' }]);
   });
 });
+
+describe('tabs', () => {
+  it('draws a tab as a visible arrow, 4 columns wide', () => {
+    const text = tokenizeLine('\treturn total', 'python')
+      .map((t) => t.text)
+      .join('');
+    expect(text).toBe('→   return total');
+  });
+});

@@ -5,7 +5,7 @@ SQL on the pack picker; each pack keeps its own progress. The writers work from
 this file, so change it here first.
 
 **Status:** plan approved by Aayush (answers to the open questions: defaults kept).
-All four waves are written: the whole beginner path, topics 1–12, and 57 facts.
+All four waves are written: the whole beginner path, topics 1–12, and 57 facts. Stage 2 (STAGE2.md) has begun: wave 5, topics 13–14, is written.
 Convention from wave 1: a try-it card's code is self-contained (it
 creates and fills a tiny table of its own), since a learner's database doesn't
 have our dataset.
@@ -76,6 +76,9 @@ Built-in shapes: marks, prices and runs are all different, so ORDER BY has no
 ties; cities and categories repeat, so GROUP BY has groups; Tigers play 3
 innings and the others 2, so HAVING has something to filter. Whole numbers and
 text only: decimals and dates print differently in each database.
+
+Stage 2 adds a fifth table, **exams** (two test scores for four students, with
+ties on purpose, for ranking): see `STAGE2.md`.
 
 ## How a SQL card works
 

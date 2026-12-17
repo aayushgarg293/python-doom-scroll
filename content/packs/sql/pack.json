@@ -18,7 +18,8 @@
     "data/students.sql",
     "data/menu.sql",
     "data/orders.sql",
-    "data/matches.sql"
+    "data/matches.sql",
+    "data/exams.sql"
   ],
   "topics": [
     {
@@ -140,6 +141,26 @@
         "haldi",
         "sindoor"
       ]
+    },
+    {
+      "id": "combining",
+      "title": "Combining results",
+      "order": 13,
+      "colors": [
+        "peacock",
+        "gulabi",
+        "haldi"
+      ]
+    },
+    {
+      "id": "morejoins",
+      "title": "More joins",
+      "order": 14,
+      "colors": [
+        "cobalt",
+        "sindoor",
+        "mint"
+      ]
     }
   ],
   "sprinkleTopics": [
@@ -175,6 +196,8 @@
     "cards/10-create.json",
     "cards/11-subqueries.json",
     "cards/12-case.json",
+    "cards/13-combining.json",
+    "cards/14-morejoins.json",
     "cards/history.json",
     "cards/world.json"
   ]

@@ -4,7 +4,7 @@
  * card against these rules before it ships.
  */
 
-export type CardType = 'fact' | 'syntax' | 'predict' | 'quiz' | 'truefalse' | 'bug' | 'order' | 'cover' | 'trace';
+export type CardType = 'fact' | 'syntax' | 'predict' | 'quiz' | 'truefalse' | 'bug' | 'order' | 'pick' | 'cover' | 'trace';
 
 /**
  * A card's costume. Most cards wear the app's home look; a mood dresses a card
@@ -39,6 +39,12 @@ export interface Card {
   error?: string;
   /** What Python prints when the code crashes (needs `error`), exactly as the checker sees it with the code saved as main.py. */
   traceback?: string;
+  /** Pick cards: snippet B (`code` is snippet A). Both do the same thing; `answer` ("A" or "B") reads better. */
+  alt?: string;
+  /** Pick cards: the ruff rule the worse snippet breaks (checked at build time), e.g. "N802". */
+  rule?: string;
+  /** Pick cards: a judgement call no linter checks (a clearer name, say). */
+  judgement?: boolean;
   /** Bug cards: `code` with exactly one line corrected. The changed line is the bug the reader taps. */
   fix?: string;
   /** Pretend typing for code that asks the user for input. */

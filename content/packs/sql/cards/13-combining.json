@@ -1,0 +1,262 @@
+[
+  {
+    "id": "sql-combining-001",
+    "type": "syntax",
+    "topic": "combining",
+    "level": 2,
+    "doodle": "arrow",
+    "hook": "Two lists, one result: stack them with UNION.",
+    "code": "SELECT name FROM students\nWHERE city = 'Pune'\nUNION\nSELECT name FROM students\nWHERE marks > 85\nORDER BY name;",
+    "output": "name\nDev\nKabir\nMeera\nRiya",
+    "body": "`UNION` runs two queries and stacks the second result under the first, as one list. Each half is a whole SELECT: Pune gives Riya and Kabir, marks over 85 give Meera and Dev. Here an OR would do the same job. UNION shines when the two lists come from different tables."
+  },
+  {
+    "id": "sql-combining-002",
+    "type": "predict",
+    "topic": "combining",
+    "level": 2,
+    "hook": "Chennai and Pune turn up in both halves. What comes back?",
+    "code": "SELECT city FROM students\nWHERE marks > 80\nUNION\nSELECT city FROM students\nWHERE club = 'Coding'\nORDER BY city;",
+    "options": [
+      "city\nChennai\nDelhi\nPune",
+      "city\nChennai\nChennai\nDelhi\nPune\nPune",
+      "city\nChennai\nPune",
+      "Error"
+    ],
+    "answer": "city\nChennai\nDelhi\nPune",
+    "explanation": "Marks over 80 give Pune, Chennai and Delhi. Coding gives Chennai and Pune. UNION drops every repeat, so each city shows up once."
+  },
+  {
+    "id": "sql-combining-003",
+    "type": "syntax",
+    "topic": "combining",
+    "level": 2,
+    "note": "ALL means keep everything",
+    "hook": "Want the repeats back? Add one word: ALL.",
+    "code": "SELECT city FROM students\nWHERE marks > 80\nUNION ALL\nSELECT city FROM students\nWHERE club = 'Coding'\nORDER BY city;",
+    "output": "city\nChennai\nChennai\nDelhi\nPune\nPune",
+    "body": "`UNION ALL` stacks the two results and stops there: every row stays, repeats and all. Plain `UNION` does extra work, hunting down repeats and removing them, so `UNION ALL` is also faster. Use it when every row counts, or when you already know there are no repeats."
+  },
+  {
+    "id": "sql-combining-004",
+    "type": "bug",
+    "topic": "combining",
+    "level": 2,
+    "doodle": "bug",
+    "hook": "Four exam scores went in. Only three came out.",
+    "code": "SELECT score FROM exams\nWHERE student_id = 2\nUNION\nSELECT score FROM exams\nWHERE student_id = 3\nORDER BY score;",
+    "fix": "SELECT score FROM exams\nWHERE student_id = 2\nUNION ALL\nSELECT score FROM exams\nWHERE student_id = 3\nORDER BY score;",
+    "output": "score\n70\n81\n92",
+    "explanation": "Arjun (2) and Meera (3) both scored 81 in Science. UNION saw two equal rows and kept one. UNION ALL keeps all four scores: 70, 81, 81, 92."
+  },
+  {
+    "id": "sql-combining-005",
+    "type": "truefalse",
+    "topic": "combining",
+    "level": 3,
+    "hook": "UNION even removes repeats sitting inside just one half.",
+    "answer": "True",
+    "explanation": "UNION hands back a list with no repeats anywhere. The team column alone holds Tigers three times, yet team UNION anything gives Kings, Riders and Tigers once each.",
+    "proof": "SELECT COUNT(*) = 3 FROM (\n  SELECT team FROM matches\n  UNION\n  SELECT opponent FROM matches\n  WHERE id = 0\n) AS t;"
+  },
+  {
+    "id": "sql-combining-006",
+    "type": "quiz",
+    "topic": "combining",
+    "level": 2,
+    "doodle": "question",
+    "hook": "Two columns on top, one below. Can UNION stack them?",
+    "options": [
+      "No: the database refuses",
+      "Yes: the gap is filled with NULL",
+      "Yes: the extra column is dropped"
+    ],
+    "answer": "No: the database refuses",
+    "explanation": "Every row of the result has the same columns, so both halves need the same number of them. Two columns can't line up over one, so every database refuses.",
+    "body": "The kinds should match too: text under text, numbers under numbers. Stack cities on top of marks and PostgreSQL refuses, while SQLite and MySQL quietly mix them. Keep each column one kind and it works everywhere."
+  },
+  {
+    "id": "sql-combining-007",
+    "type": "predict",
+    "topic": "combining",
+    "level": 2,
+    "note": "the first half names it",
+    "hook": "The second half says AS dish. What's the column called?",
+    "code": "SELECT name FROM students\nWHERE marks > 90\nUNION\nSELECT item AS dish FROM menu\nWHERE price > 50\nORDER BY name;",
+    "options": [
+      "name\nMasala Dosa\nMeera",
+      "dish\nMasala Dosa\nMeera",
+      "name | dish\nMeera | Masala Dosa",
+      "Error"
+    ],
+    "answer": "name\nMasala Dosa\nMeera",
+    "explanation": "A UNION's columns take their names from the first half only. AS dish in the second half is quietly ignored, so Masala Dosa lands under name, along with Meera."
+  },
+  {
+    "id": "sql-combining-008",
+    "type": "syntax",
+    "topic": "combining",
+    "level": 2,
+    "hook": "One ORDER BY, at the very end, sorts the lot.",
+    "code": "SELECT name FROM students\nWHERE club = 'Music'\nUNION\nSELECT name FROM students\nWHERE city = 'Chennai'\nORDER BY name DESC;",
+    "output": "name\nRiya\nMeera\nDev",
+    "body": "A UNION gets just one `ORDER BY`, and it goes last. It doesn't belong to the second half: it sorts the whole stacked list. That's why Meera, from the Chennai half, lands between Riya and Dev from the Music half. It sorts by the first half's column names."
+  },
+  {
+    "id": "sql-combining-009",
+    "type": "truefalse",
+    "topic": "combining",
+    "level": 2,
+    "hook": "An ORDER BY can sit inside the first half of a UNION.",
+    "answer": "False",
+    "explanation": "A UNION gets one ORDER BY, at the very end, and it sorts the whole result. Put one before the UNION and the database refuses the query."
+  },
+  {
+    "id": "sql-combining-010",
+    "type": "order",
+    "topic": "combining",
+    "level": 2,
+    "hook": "Batting sides, then bowling sides, in one sorted list.",
+    "code": "SELECT team\nFROM matches\nUNION\nSELECT opponent\nFROM matches\nORDER BY team",
+    "output": "team\nKings\nRiders\nTigers",
+    "explanation": "Two whole SELECTs with UNION between them, and one ORDER BY at the very end. Fourteen names go in, but UNION leaves just the three teams."
+  },
+  {
+    "id": "sql-combining-011",
+    "type": "syntax",
+    "topic": "combining",
+    "level": 2,
+    "doodle": "circle",
+    "hook": "Keep only the rows that turn up in both lists.",
+    "code": "SELECT student_id FROM orders\nINTERSECT\nSELECT id FROM students\nWHERE city = 'Pune'\nORDER BY student_id;",
+    "output": "student_id\n1\n4",
+    "body": "`INTERSECT` keeps only the rows found in both results. The top half lists everyone who ordered: 1, 3, 4 and 6, some twice. The bottom half lists Pune's students: 1 and 4. In both: Riya (1) and Kabir (4). Like UNION, it drops repeats."
+  },
+  {
+    "id": "sql-combining-012",
+    "type": "predict",
+    "topic": "combining",
+    "level": 2,
+    "doodle": "cricket",
+    "hook": "Which side batted against both the Kings and the Tigers?",
+    "code": "SELECT team FROM matches\nWHERE opponent = 'Kings'\nINTERSECT\nSELECT team FROM matches\nWHERE opponent = 'Tigers';",
+    "options": [
+      "team\nRiders",
+      "team\nTigers",
+      "team\nKings\nRiders\nTigers",
+      "Error"
+    ],
+    "answer": "team\nRiders",
+    "explanation": "Against the Kings: Tigers (twice) and Riders. Against the Tigers: Riders and Kings. Only the Riders are in both lists."
+  },
+  {
+    "id": "sql-combining-013",
+    "type": "syntax",
+    "topic": "combining",
+    "level": 2,
+    "hook": "Who never ordered? A third way, with EXCEPT.",
+    "code": "SELECT id FROM students\nEXCEPT\nSELECT student_id FROM orders\nORDER BY id;",
+    "output": "id\n2\n5",
+    "body": "`EXCEPT` keeps the rows of the first result that are missing from the second. All six student ids, minus the ones in orders, leaves 2 and 5: Arjun and Zoya. You found them before with LEFT JOIN and IS NULL, and with NOT IN. EXCEPT reads closest to plain English."
+  },
+  {
+    "id": "sql-combining-014",
+    "type": "predict",
+    "topic": "combining",
+    "level": 2,
+    "hook": "Sat an exam, never ordered a thing. Who is it?",
+    "code": "SELECT student_id FROM exams\nEXCEPT\nSELECT student_id FROM orders;",
+    "options": [
+      "student_id\n2",
+      "student_id\n2\n2",
+      "student_id\n2\n5",
+      "student_id\n4"
+    ],
+    "answer": "student_id\n2",
+    "explanation": "Exams list students 1, 2, 3 and 6, twice each. Orders list 1, 3, 4 and 6. Only 2, Arjun, is left, and just once: EXCEPT drops repeats too."
+  },
+  {
+    "id": "sql-combining-015",
+    "type": "truefalse",
+    "topic": "combining",
+    "level": 2,
+    "note": "EXCEPT is a one-way street",
+    "hook": "Swap the two halves of an EXCEPT: same rows come back.",
+    "answer": "False",
+    "explanation": "Order matters. Menu ids EXCEPT ordered ids leaves 6, Gulab Jamun, that nobody chose. Flip it, and every ordered id is on the menu, so nothing is left.",
+    "proof": "SELECT (\n  SELECT COUNT(*) FROM (\n    SELECT id FROM menu\n    EXCEPT\n    SELECT item_id FROM orders\n  ) AS a\n) = (\n  SELECT COUNT(*) FROM (\n    SELECT item_id FROM orders\n    EXCEPT\n    SELECT id FROM menu\n  ) AS b\n);"
+  },
+  {
+    "id": "sql-combining-016",
+    "type": "quiz",
+    "topic": "combining",
+    "level": 2,
+    "hook": "Each name beside its order: UNION or JOIN?",
+    "options": [
+      "JOIN",
+      "UNION",
+      "Either one works"
+    ],
+    "answer": "JOIN",
+    "explanation": "JOIN glues columns side by side, so a name and its order share one row. UNION stacks rows one under another: the list gets longer, never wider."
+  },
+  {
+    "id": "sql-combining-017",
+    "type": "syntax",
+    "topic": "combining",
+    "level": 2,
+    "doodle": "star",
+    "hook": "Students and dishes in one list? Label every row.",
+    "code": "SELECT 'student' AS kind, name\nFROM students WHERE marks > 90\nUNION ALL\nSELECT 'dish', item\nFROM menu WHERE price > 50\nORDER BY kind;",
+    "output": "kind | name\ndish | Masala Dosa\nstudent | Meera",
+    "body": "Stacked lists can blur together. Add a **label column**: fixed text like `'student'` on every row of the first half, and `'dish'` on every row of the second. Now each row says where it came from. Only the first half needs `AS kind`, since names come from there."
+  },
+  {
+    "id": "sql-combining-018",
+    "type": "predict",
+    "topic": "combining",
+    "level": 3,
+    "hook": "Chai is in both halves. Does UNION keep it twice?",
+    "code": "SELECT 'drink' AS kind, item\nFROM menu WHERE category = 'Drink'\nUNION\nSELECT 'cheap', item\nFROM menu WHERE price < 20\nORDER BY kind, item;",
+    "options": [
+      "kind | item\ncheap | Chai\ndrink | Chai\ndrink | Lassi",
+      "kind | item\ndrink | Chai\ndrink | Lassi",
+      "kind | item\ncheap | Chai\ndrink | Lassi",
+      "Error"
+    ],
+    "answer": "kind | item\ncheap | Chai\ndrink | Chai\ndrink | Lassi",
+    "explanation": "UNION only drops rows that match in every column. cheap | Chai and drink | Chai differ in kind, so both stay. The label changed what counts as a repeat."
+  },
+  {
+    "id": "sql-combining-019",
+    "type": "predict",
+    "topic": "combining",
+    "level": 3,
+    "mood": "arcade",
+    "doodle": "game",
+    "hook": "Boss round: the teacher's call list. How many calls?",
+    "code": "SELECT COUNT(*) AS calls FROM (\n  SELECT id FROM students\n  EXCEPT\n  SELECT student_id FROM exams\n  UNION ALL\n  SELECT id FROM students\n  WHERE club IS NULL) AS t;",
+    "options": [
+      "calls\n4",
+      "calls\n3",
+      "calls\n2",
+      "calls\n6"
+    ],
+    "answer": "calls\n4",
+    "explanation": "EXCEPT leaves Kabir (4) and Zoya (5), who missed the exams. UNION ALL adds Arjun (2) and Zoya again: no club. Repeats stay, so 4 calls, and Zoya's phone rings twice."
+  },
+  {
+    "id": "sql-combining-020",
+    "type": "syntax",
+    "topic": "combining",
+    "level": 2,
+    "tags": [
+      "try-it"
+    ],
+    "doodle": "rocket",
+    "hook": "Two classes, one register. Try UNION in a real database.",
+    "code": "CREATE TABLE class_a (\n  name VARCHAR(30));\nCREATE TABLE class_b (\n  name VARCHAR(30));\nINSERT INTO class_a (name)\nVALUES ('Asha'), ('Ravi');\nINSERT INTO class_b (name)\nVALUES ('Ravi'), ('Neha');\nSELECT name FROM class_a\nUNION\nSELECT name FROM class_b\nORDER BY name;",
+    "output": "name\nAsha\nNeha\nRavi",
+    "body": "Paste this into the free `sqlite3` program on a computer, or any online SQL playground. It makes two tiny class lists and stacks them. Ravi is in both, yet shows up once. Then play: switch to `UNION ALL`, use `INTERSECT` to find who's in both classes, or `EXCEPT` for who's only in class A."
+  }
+]

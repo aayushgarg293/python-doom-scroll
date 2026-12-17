@@ -2,5 +2,6 @@
   "students": "id | name | city | marks | club\n1 | Riya | Pune | 82 | Music\n2 | Arjun | Delhi | 67 | NULL\n3 | Meera | Chennai | 91 | Coding\n4 | Kabir | Pune | 74 | Coding\n5 | Zoya | Mumbai | 58 | NULL\n6 | Dev | Delhi | 88 | Music",
   "menu": "id | item | category | price\n1 | Chai | Drink | 15\n2 | Samosa | Snack | 20\n3 | Vada Pav | Snack | 25\n4 | Masala Dosa | Meal | 60\n5 | Lassi | Drink | 40\n6 | Gulab Jamun | Sweet | 30",
   "orders": "id | student_id | item_id | qty\n1 | 1 | 1 | 2\n2 | 1 | 2 | 1\n3 | 3 | 4 | 1\n4 | 4 | 1 | 1\n5 | 6 | 5 | 2\n6 | 3 | 2 | 2\n7 | 4 | 3 | 3",
-  "matches": "id | team | opponent | runs\n1 | Tigers | Kings | 172\n2 | Kings | Riders | 145\n3 | Riders | Tigers | 188\n4 | Tigers | Riders | 160\n5 | Kings | Tigers | 201\n6 | Riders | Kings | 133\n7 | Tigers | Kings | 149"
+  "matches": "id | team | opponent | runs\n1 | Tigers | Kings | 172\n2 | Kings | Riders | 145\n3 | Riders | Tigers | 188\n4 | Tigers | Riders | 160\n5 | Kings | Tigers | 201\n6 | Riders | Kings | 133\n7 | Tigers | Kings | 149",
+  "exams": "id | student_id | subject | score\n1 | 1 | Maths | 78\n2 | 2 | Maths | 70\n3 | 3 | Maths | 92\n4 | 6 | Maths | 92\n5 | 1 | Science | 88\n6 | 2 | Science | 81\n7 | 3 | Science | 81\n8 | 6 | Science | 75"
 }

@@ -9,7 +9,7 @@ step**, and building databases that stay **correct** (good design,
 transactions) and **fast** (indexes). It ends with mini projects. The
 writers work from this file, so change it here first.
 
-**Status:** a plan, waiting for Aayush's OK (see "Open questions" at the end).
+**Status:** approved (open questions answered with the defaults below). Wave 5 is written: topics 13–14 (44 cards) and 8 facts, 407 cards in all. Wave 6 (topics 15–16) is next.
 
 ## What stays the same
 
@@ -32,26 +32,29 @@ writers work from this file, so change it here first.
   rows per student, which the first four tables avoid on purpose. Adding a
   table changes no earlier card (none names it).
 
-  **exams** (two tests; Arjun and Zoya missed both, so LEFT JOIN still has
+  **exams** (two tests; Kabir and Zoya missed both, so LEFT JOIN still has
   someone to find)
 
   | id | student_id | subject | score |
   |---|---|---|---|
   | 1 | 1 | Maths | 78 |
-  | 2 | 3 | Maths | 92 |
-  | 3 | 4 | Maths | 70 |
+  | 2 | 2 | Maths | 70 |
+  | 3 | 3 | Maths | 92 |
   | 4 | 6 | Maths | 92 |
   | 5 | 1 | Science | 88 |
-  | 6 | 3 | Science | 81 |
-  | 7 | 4 | Science | 81 |
+  | 6 | 2 | Science | 81 |
+  | 7 | 3 | Science | 81 |
   | 8 | 6 | Science | 75 |
 
   Built-in shapes: a tie at the top of Maths (Meera and Dev, 92) and in the
-  middle of Science (Meera and Kabir, 81), so RANK, DENSE_RANK and
-  ROW_NUMBER all differ. Totals are all different (Riya 166, Meera 173,
-  Kabir 151, Dev 167), so a "top student" has one answer. The column is
+  middle of Science (Arjun and Meera, 81), so RANK, DENSE_RANK and
+  ROW_NUMBER all differ. Totals are all different (Riya 166, Arjun 151,
+  Meera 173, Dev 167), so a "top student" has one answer. The column is
   `score`, not `marks`, so it's never mixed up with `students.marks`.
-  8 rows: the most a card shows.
+  8 rows: the most a card shows. `student_id` points at students, so a
+  student with exam rows can't be deleted; Kabir and Zoya were left out so
+  the stage 1 cards that delete them still work (one card that deleted
+  Arjun now deletes Zoya).
 - **A stage cover** (wave 5, if Aayush wants one): a `cover` card opening
   topic 13, drawn with Codex from a brief in `art/BRIEF.md`, as in the Python
   pack.
@@ -149,7 +152,7 @@ steps and a JOIN.
 | 7 | A window function can't go in WHERE (refused) | `WHERE ROW_NUMBER() ... = 1` |
 | 8 | **Top one per group**: ROW_NUMBER in a WITH, then `WHERE rn = 1` (level 3) | |
 | 9 | `COUNT(*) OVER (PARTITION BY city)`: how many share my city | |
-| 10 | Window functions came in SQL:2003; MySQL got them in 8.0 (fact tie-in) | |
+| 10 | Window functions came in SQL:2003; MySQL got them in 8.0 (already told as fact sql-history-032: link to it, don't repeat it) | |
 
 Try it: rank a small scoreboard. Boss: RANK vs DENSE_RANK vs ROW_NUMBER on
 the Maths scores, side by side.
@@ -245,17 +248,22 @@ most indexes; recursive queries in SQL:1999; famous outages from a missing
 WHERE or a dropped table, where the company wrote it up; spreadsheets'
 VLOOKUP as a one-column JOIN; how real apps send parameters.
 
+Told in wave 5 (don't repeat): window functions' arrival (history-032), the
+B-tree (030), set maths behind UNION (031), the ER diagram (033), SQLite's
+bundled transactions (world-029), GitLab's 2017 deleted database (030),
+VLOOKUP (031), `sqlite_schema` (032).
+
 ## Not in stage 2
 
 Stored procedures, triggers, user accounts and permissions (GRANT), JSON
 columns, full-text search, and anything only one database has. They may come
 in a later stage, or in a separate pack.
 
-## Open questions for Aayush
+## Decided
 
-1. **The `exams` table** (above): OK as designed?
-2. **Stage cover:** want one, like Python's? If yes, I'll write the Codex
-   prompt in `art/BRIEF.md` and you make the picture.
-3. **Scope:** anything to add or drop? (For example, more on dates, or less
-   on table design.)
-4. **Timing:** start wave 5 now, or use the beginner path for a few days first?
+- **The `exams` table:** yes, with Riya, Arjun, Meera and Dev as the
+  exam-takers (see above).
+- **Stage cover:** the Codex prompt is in `art/BRIEF.md`. The cover card
+  goes in once the picture exists (the checker needs the file).
+- **Scope:** as planned.
+- **Timing:** wave 5 started straight away.

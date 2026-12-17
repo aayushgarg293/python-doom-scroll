@@ -1,0 +1,337 @@
+[
+  {
+    "id": "sql-morejoins-001",
+    "type": "syntax",
+    "topic": "morejoins",
+    "level": 2,
+    "doodle": "book",
+    "hook": "Exam day! A new table, and a name for every score.",
+    "code": "SELECT s.name, e.score\nFROM exams AS e\nJOIN students AS s\nON s.id = e.student_id\nWHERE e.subject = 'Science'\nORDER BY e.score DESC, s.name;",
+    "output": "name | score\nRiya | 88\nArjun | 81\nMeera | 81\nDev | 75",
+    "body": "Meet `exams`: one row per test, Maths or Science. Like `orders`, it stores `student_id`, a number pointing at a student. A JOIN swaps that number for a name. Kabir and Zoya missed both tests, so they aren't here. Arjun and Meera tie on 81, so `s.name` breaks the tie."
+  },
+  {
+    "id": "sql-morejoins-002",
+    "type": "predict",
+    "topic": "morejoins",
+    "level": 2,
+    "hook": "Maths plus Science: who has the best total?",
+    "code": "SELECT s.name, SUM(score) AS total\nFROM students AS s\nJOIN exams AS e\nON e.student_id = s.id\nGROUP BY s.name\nORDER BY total DESC\nLIMIT 1;",
+    "options": [
+      "name | total\nMeera | 173",
+      "name | total\nDev | 167",
+      "name | total\nRiya | 166",
+      "name | total\nMeera | 92"
+    ],
+    "answer": "name | total\nMeera | 173",
+    "explanation": "Each student's two exam rows are added up: Meera 92 + 81 = 173 just beats Dev's 92 + 75 = 167 and Riya's 78 + 88 = 166."
+  },
+  {
+    "id": "sql-morejoins-003",
+    "type": "truefalse",
+    "topic": "morejoins",
+    "level": 2,
+    "hook": "Kabir missed both exams, but students JOIN exams still lists him.",
+    "answer": "False",
+    "explanation": "A plain JOIN keeps only rows that find a partner. No exam row has student_id 4, so Kabir drops out, and so does Zoya.",
+    "proof": "SELECT COUNT(*) > 0 FROM students AS s JOIN exams AS e ON e.student_id = s.id WHERE s.name = 'Kabir';"
+  },
+  {
+    "id": "sql-morejoins-004",
+    "type": "syntax",
+    "topic": "morejoins",
+    "level": 2,
+    "note": "one table, two nicknames",
+    "doodle": "squiggle",
+    "hook": "A table can join itself. Meet the self join.",
+    "code": "SELECT a.name, b.name AS buddy\nFROM students AS a\nJOIN students AS b\nON a.city = b.city\nWHERE a.city = 'Pune'\nORDER BY a.name, b.name;",
+    "output": "name | buddy\nKabir | Kabir\nKabir | Riya\nRiya | Kabir\nRiya | Riya",
+    "body": "A **self join** uses one table twice, under two nicknames, `a` and `b`: like two copies of the class list side by side. `ON` pairs students from the same city. But look closely: Kabir is paired with himself, and Kabir with Riya shows up twice, once each way."
+  },
+  {
+    "id": "sql-morejoins-005",
+    "type": "bug",
+    "topic": "morejoins",
+    "level": 2,
+    "note": "< not <>",
+    "hook": "No more self-pairs, but every pair still shows up twice.",
+    "code": "SELECT a.name, b.name AS buddy\nFROM students AS a\nJOIN students AS b\nON a.city = b.city\nWHERE a.id <> b.id\nORDER BY a.name;",
+    "fix": "SELECT a.name, b.name AS buddy\nFROM students AS a\nJOIN students AS b\nON a.city = b.city\nWHERE a.id < b.id\nORDER BY a.name;",
+    "output": "name | buddy\nArjun | Dev\nDev | Arjun\nKabir | Riya\nRiya | Kabir",
+    "explanation": "<> keeps both Arjun–Dev and Dev–Arjun. a.id < b.id keeps only the way round where the first id is smaller: Arjun (2) with Dev (6), Riya (1) with Kabir (4)."
+  },
+  {
+    "id": "sql-morejoins-006",
+    "type": "predict",
+    "topic": "morejoins",
+    "level": 3,
+    "note": "NULL never equals NULL",
+    "hook": "Club buddies now. Do the two students without a club pair up?",
+    "code": "SELECT a.name, b.name AS buddy\nFROM students AS a\nJOIN students AS b\nON a.club = b.club\nWHERE a.id < b.id\nORDER BY a.name;",
+    "options": [
+      "name | buddy\nMeera | Kabir\nRiya | Dev",
+      "name | buddy\nArjun | Zoya\nMeera | Kabir\nRiya | Dev",
+      "name | buddy\nDev | Riya\nKabir | Meera",
+      "Error"
+    ],
+    "answer": "name | buddy\nMeera | Kabir\nRiya | Dev",
+    "explanation": "Riya and Dev share Music, Meera and Kabir share Coding. Arjun and Zoya both have NULL, but NULL = NULL isn't true (unknown isn't equal to unknown), so ON never pairs them."
+  },
+  {
+    "id": "sql-morejoins-007",
+    "type": "order",
+    "topic": "morejoins",
+    "level": 2,
+    "hook": "Who outscored a classmate from their own city? Build it.",
+    "code": "SELECT a.name, b.name AS beats\nFROM students AS a\nJOIN students AS b\nON a.city = b.city\nAND a.marks > b.marks\nORDER BY a.name",
+    "output": "name | beats\nDev | Arjun\nRiya | Kabir",
+    "explanation": "Both copies are named before ON pairs them. The > also does the a.id < b.id job: nobody beats themselves, and each pair passes only one way round."
+  },
+  {
+    "id": "sql-morejoins-008",
+    "type": "syntax",
+    "topic": "morejoins",
+    "level": 2,
+    "doodle": "tick",
+    "hook": "ON can check two things at once.",
+    "code": "SELECT s.name, e.subject\nFROM students AS s\nJOIN exams AS e\nON e.student_id = s.id\nAND e.score >= 85\nORDER BY s.name, e.subject;",
+    "output": "name | subject\nDev | Maths\nMeera | Maths\nRiya | Science",
+    "body": "Join `ON` one condition `AND` another, and a pair of rows must pass both to be glued together. Here a student meets only their exams scoring 85 or more. With a plain JOIN, putting `e.score >= 85` in WHERE instead gives the same rows. With a LEFT JOIN it doesn't, as you'll soon see."
+  },
+  {
+    "id": "sql-morejoins-009",
+    "type": "predict",
+    "topic": "morejoins",
+    "level": 3,
+    "doodle": "question",
+    "hook": "Each student's better subject, found by comparing two rows.",
+    "code": "SELECT b.student_id AS id,\n  b.subject AS best\nFROM exams AS a\nJOIN exams AS b\nON b.student_id = a.student_id\nAND b.score > a.score\nORDER BY b.student_id;",
+    "options": [
+      "id | best\n1 | Science\n2 | Science\n3 | Maths\n6 | Maths",
+      "id | best\n1 | Maths\n2 | Maths\n3 | Science\n6 | Science",
+      "id | best\n3 | Maths\n6 | Maths",
+      "Error"
+    ],
+    "answer": "id | best\n1 | Science\n2 | Science\n3 | Maths\n6 | Maths",
+    "explanation": "ON pairs two exams of the same student where b scored higher. Riya's Science 88 beats her Maths 78, while Meera's Maths 92 beats her Science 81."
+  },
+  {
+    "id": "sql-morejoins-010",
+    "type": "predict",
+    "topic": "morejoins",
+    "level": 3,
+    "hook": "Every student, LEFT JOINed to their Maths exam. How many rows?",
+    "code": "SELECT COUNT(*) AS total\nFROM students AS s\nLEFT JOIN exams AS e\nON e.student_id = s.id\nWHERE e.subject = 'Maths';",
+    "options": [
+      "total\n4",
+      "total\n6",
+      "total\n8",
+      "total\n10"
+    ],
+    "answer": "total\n4",
+    "explanation": "The LEFT JOIN did keep Kabir and Zoya, with NULLs. Then WHERE asked if NULL = 'Maths', which isn't true, so it threw them out. Only the 4 Maths exams remain."
+  },
+  {
+    "id": "sql-morejoins-011",
+    "type": "syntax",
+    "topic": "morejoins",
+    "level": 3,
+    "note": "ON keeps, WHERE drops",
+    "doodle": "arrow",
+    "hook": "Keep everyone: move the Maths filter into ON.",
+    "code": "SELECT s.name, e.score\nFROM students AS s\nLEFT JOIN exams AS e\nON e.student_id = s.id\nAND e.subject = 'Maths'\nORDER BY s.name;",
+    "output": "name | score\nArjun | 70\nDev | 92\nKabir | NULL\nMeera | 92\nRiya | 78\nZoya | NULL",
+    "body": "`ON` decides which exam rows count as a match: only Maths ones. A student with no match still stays, with NULL, because that's what LEFT JOIN promises. `WHERE` runs later, on the joined rows, and throws out any that fail, NULL rows included. So for a LEFT JOIN, a filter on the right table belongs in ON."
+  },
+  {
+    "id": "sql-morejoins-012",
+    "type": "quiz",
+    "topic": "morejoins",
+    "level": 3,
+    "hook": "With WHERE e.subject = 'Maths', why did Kabir disappear?",
+    "options": [
+      "His exam columns were NULL, and NULL = 'Maths' isn't true",
+      "A LEFT JOIN never keeps students without exams",
+      "WHERE runs before the join happens",
+      "Kabir sat Science instead"
+    ],
+    "answer": "His exam columns were NULL, and NULL = 'Maths' isn't true",
+    "explanation": "The join kept Kabir, with NULL in every exam column. WHERE then tested each row, and his NULL subject failed the test, so the LEFT JOIN ended up acting like a plain JOIN."
+  },
+  {
+    "id": "sql-morejoins-013",
+    "type": "bug",
+    "topic": "morejoins",
+    "level": 3,
+    "hook": "Everyone listed, with any score over 85. Half the class vanished.",
+    "code": "SELECT s.name, e.score\nFROM students AS s\nLEFT JOIN exams AS e\nON e.student_id = s.id\nWHERE e.score > 85\nORDER BY s.name;",
+    "fix": "SELECT s.name, e.score\nFROM students AS s\nLEFT JOIN exams AS e\nON e.student_id = s.id\nAND e.score > 85\nORDER BY s.name;",
+    "output": "name | score\nDev | 92\nMeera | 92\nRiya | 88",
+    "explanation": "In WHERE, the score test throws out Arjun (no score over 85) and Kabir and Zoya (NULL). Moved into ON, it only picks which exams match, so all six students stay."
+  },
+  {
+    "id": "sql-morejoins-014",
+    "type": "truefalse",
+    "topic": "morejoins",
+    "level": 3,
+    "hook": "A LEFT JOIN keeps every left-side row, whatever WHERE says.",
+    "answer": "False",
+    "explanation": "LEFT JOIN keeps them, then WHERE can still throw them out. Filter on e.subject = 'Maths' in WHERE and only 4 of the 6 students are left.",
+    "proof": "SELECT COUNT(DISTINCT s.id) = 6 FROM students AS s LEFT JOIN exams AS e ON e.student_id = s.id WHERE e.subject = 'Maths';"
+  },
+  {
+    "id": "sql-morejoins-015",
+    "type": "syntax",
+    "topic": "morejoins",
+    "level": 2,
+    "doodle": "samosa",
+    "hook": "Many students, many dishes, one table in the middle.",
+    "code": "SELECT m.item, s.name\nFROM orders AS o\nJOIN students AS s\nON s.id = o.student_id\nJOIN menu AS m\nON m.id = o.item_id\nORDER BY m.item, s.name;",
+    "output": "item | name\nChai | Kabir\nChai | Riya\nLassi | Dev\nMasala Dosa | Meera\nSamosa | Meera\nSamosa | Riya\nVada Pav | Kabir",
+    "body": "One student can order many dishes, and one dish can have many buyers. That's called **many-to-many**. Neither table can hold the links alone, so a third table, `orders`, keeps one row per student-dish pair. It's a **link table**. To go from students to dishes, you always pass through it: two JOINs."
+  },
+  {
+    "id": "sql-morejoins-016",
+    "type": "quiz",
+    "topic": "morejoins",
+    "level": 2,
+    "hook": "Why not give students a dish_id column instead of an orders table?",
+    "options": [
+      "One column holds one dish, but Riya ordered two",
+      "Columns can't hold ids",
+      "students would get too many rows",
+      "It would work just as well"
+    ],
+    "answer": "One column holds one dish, but Riya ordered two",
+    "explanation": "A student's row has room for one value per column. Riya had Chai and Samosa, and Samosa has two buyers, so the pairs need a table of their own."
+  },
+  {
+    "id": "sql-morejoins-017",
+    "type": "predict",
+    "topic": "morejoins",
+    "level": 3,
+    "hook": "Riya is student 1, Meera student 3. Which dish did both order?",
+    "code": "SELECT m.item\nFROM orders AS a\nJOIN orders AS b\nON b.item_id = a.item_id\nJOIN menu AS m ON m.id = a.item_id\nWHERE a.student_id = 1\nAND b.student_id = 3;",
+    "options": [
+      "item\nSamosa",
+      "item\nChai",
+      "item\nChai\nSamosa",
+      "item\nMasala Dosa"
+    ],
+    "answer": "item\nSamosa",
+    "explanation": "The link table joins itself: a holds Riya's orders (Chai, Samosa), b holds Meera's (Masala Dosa, Samosa). ON pairs orders of the same dish, and only Samosa is on both lists."
+  },
+  {
+    "id": "sql-morejoins-018",
+    "type": "syntax",
+    "topic": "morejoins",
+    "level": 2,
+    "note": "no ON needed",
+    "doodle": "chai",
+    "hook": "Every drink in every cup size, on purpose this time.",
+    "setup": "CREATE TABLE sizes (size VARCHAR(10), extra INTEGER);\nINSERT INTO sizes (size, extra) VALUES ('Small', 0), ('Medium', 5), ('Large', 10);",
+    "tables": {
+      "sizes": "size | extra\nSmall | 0\nMedium | 5\nLarge | 10",
+      "menu": "item | category | price\nChai | Drink | 15\nSamosa | Snack | 20\nVada Pav | Snack | 25\nMasala Dosa | Meal | 60\nLassi | Drink | 40\nGulab Jamun | Sweet | 30"
+    },
+    "code": "SELECT m.item, z.size,\n  m.price + z.extra AS cost\nFROM menu AS m\nCROSS JOIN sizes AS z\nWHERE m.category = 'Drink'\nORDER BY m.item, z.extra;",
+    "output": "item | size | cost\nChai | Small | 15\nChai | Medium | 20\nChai | Large | 25\nLassi | Small | 40\nLassi | Medium | 45\nLassi | Large | 50",
+    "body": "`CROSS JOIN` pairs every row of one table with every row of the other, with no `ON`. Back in the JOIN topic, a forgotten ON made 42 nonsense pairs. Here the pairs are exactly what we want: a price list with each drink in each size. 2 drinks × 3 sizes = 6 rows."
+  },
+  {
+    "id": "sql-morejoins-019",
+    "type": "predict",
+    "topic": "morejoins",
+    "level": 2,
+    "hook": "The whole menu in every cup size. How many combos?",
+    "setup": "CREATE TABLE sizes (size VARCHAR(10), extra INTEGER);\nINSERT INTO sizes (size, extra) VALUES ('Small', 0), ('Medium', 5), ('Large', 10);",
+    "tables": {
+      "sizes": "size | extra\nSmall | 0\nMedium | 5\nLarge | 10",
+      "menu": "item\nChai\nSamosa\nVada Pav\nMasala Dosa\nLassi\nGulab Jamun"
+    },
+    "code": "SELECT COUNT(*) AS combos\nFROM menu\nCROSS JOIN sizes;",
+    "options": [
+      "combos\n9",
+      "combos\n18",
+      "combos\n6",
+      "Error"
+    ],
+    "answer": "combos\n18",
+    "explanation": "Each of the 6 dishes meets each of the 3 sizes: 6 × 3 = 18. A CROSS JOIN multiplies row counts, so keep at least one side small."
+  },
+  {
+    "id": "sql-morejoins-020",
+    "type": "syntax",
+    "topic": "morejoins",
+    "level": 3,
+    "doodle": "sparkle",
+    "hook": "Every score, right beside its subject's average.",
+    "code": "SELECT student_id, score, average\nFROM exams AS e\nJOIN (SELECT subject, AVG(score)\n  AS average FROM exams\n  GROUP BY subject) AS a\nON a.subject = e.subject\nORDER BY e.id;",
+    "output": "student_id | score | average\n1 | 78 | 83\n2 | 70 | 83\n3 | 92 | 83\n6 | 92 | 83\n1 | 88 | 81.25\n2 | 81 | 81.25\n3 | 81 | 81.25\n6 | 75 | 81.25",
+    "body": "The little query in brackets builds a two-row table: each subject and its average. Name it `a`, and it joins like any table. Each exam row finds its subject's row, so every score sits beside the average it should be compared with. The first four are Maths, the rest Science."
+  },
+  {
+    "id": "sql-morejoins-021",
+    "type": "predict",
+    "topic": "morejoins",
+    "level": 3,
+    "hook": "How many exam scores beat their own subject's average?",
+    "code": "SELECT COUNT(*) AS above\nFROM exams AS e\nJOIN (SELECT subject, AVG(score)\n  AS average FROM exams\n  GROUP BY subject) AS a\nON a.subject = e.subject\nWHERE e.score > a.average;",
+    "options": [
+      "above\n2",
+      "above\n3",
+      "above\n5",
+      "Error"
+    ],
+    "answer": "above\n3",
+    "explanation": "Maths averages 83: Meera's and Dev's 92s beat it. Science averages 81.25: Riya's 88 does, but the two 81s fall just short."
+  },
+  {
+    "id": "sql-morejoins-022",
+    "type": "predict",
+    "topic": "morejoins",
+    "level": 3,
+    "hook": "Four tables in one query. How many rows come out?",
+    "code": "SELECT COUNT(*) AS total\nFROM orders AS o\nJOIN menu AS m ON m.id = o.item_id\nJOIN students AS s\nON s.id = o.student_id\nJOIN exams AS e\nON e.student_id = s.id;",
+    "options": [
+      "total\n7",
+      "total\n5",
+      "total\n10",
+      "total\n14"
+    ],
+    "answer": "total\n10",
+    "explanation": "Three JOINs, three ONs. Kabir's two orders find no exams, so they drop: 5 orders left. Each meets its student's two exams: 5 × 2 = 10."
+  },
+  {
+    "id": "sql-morejoins-023",
+    "type": "predict",
+    "topic": "morejoins",
+    "level": 3,
+    "mood": "arcade",
+    "doodle": "game",
+    "hook": "Boss round: Pune's Science scores, missed exams included?",
+    "code": "SELECT s.name, e.score\nFROM students AS s\nLEFT JOIN exams AS e\nON e.student_id = s.id\nWHERE s.city = 'Pune'\nAND e.subject = 'Science'\nORDER BY s.name;",
+    "options": [
+      "name | score\nRiya | 88",
+      "name | score\nKabir | NULL\nRiya | 88",
+      "name | score\nKabir | NULL\nRiya | 78\nRiya | 88",
+      "Error"
+    ],
+    "answer": "name | score\nRiya | 88",
+    "explanation": "The city test is fine in WHERE: it's about the left table. But e.subject is NULL for Kabir, so WHERE throws him out too. Move that line into ON to keep him."
+  },
+  {
+    "id": "sql-morejoins-024",
+    "type": "syntax",
+    "topic": "morejoins",
+    "level": 2,
+    "tags": [
+      "try-it"
+    ],
+    "doodle": "rocket",
+    "hook": "Catch the LEFT JOIN trap in your own database.",
+    "code": "CREATE TABLE kids\n(id INTEGER, name VARCHAR(30));\nCREATE TABLE plays\n(kid_id INTEGER, toy VARCHAR(30));\nINSERT INTO kids VALUES\n(1, 'Asha'), (2, 'Ravi');\nINSERT INTO plays VALUES\n(1, 'Kite'), (2, 'Ball');\nSELECT name, toy FROM kids\nLEFT JOIN plays\nON kid_id = id AND toy = 'Kite'\nORDER BY name;",
+    "output": "name | toy\nAsha | Kite\nRavi | NULL",
+    "body": "Paste this into the free `sqlite3` program on a computer, or any online SQL playground. Ravi has no kite, yet he stays, with NULL. Now move `AND toy = 'Kite'` out of ON into its own `WHERE toy = 'Kite'` line, and guess first: where did Ravi go?"
+  }
+]

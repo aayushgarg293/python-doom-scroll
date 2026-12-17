@@ -36,6 +36,11 @@ For each pack in content/packs/<id>/ this script:
         markers under runtime errors are trimmed first);
       - any printed `object at 0x…` fails: memory addresses change between
         runs, so a card can't promise one;
+      - pick cards ("which is better?"): snippets A (`code`) and B (`alt`)
+        must both run and print the same. The better one must pass ruff
+        (pinned in requirements-dev.txt; E, W, F, N and A rules, blank-line
+        rules aside), and a card naming a `rule` must have ruff flag the
+        worse one with it; one without a rule says `"judgement": true`;
       - bug cards: `fix` is `code` with exactly one line changed. The broken
         code must crash with `error`, or print `output` (its wrong result);
         the fix must run without crashing and behave differently;
@@ -86,7 +91,7 @@ PALETTE = set(json.loads((ROOT / "src" / "palette.json").read_text(encoding="utf
 DOODLES = set(json.loads((ROOT / "src" / "doodles" / "doodles.json").read_text(encoding="utf-8")))
 MOODS = {"arcade", "zine"}
 
-CARD_TYPES = {"fact", "syntax", "predict", "quiz", "truefalse", "bug", "order", "cover", "trace"}
+CARD_TYPES = {"fact", "syntax", "predict", "quiz", "truefalse", "bug", "order", "pick", "cover", "trace"}
 COMMON_REQUIRED = {"id", "type", "topic", "level", "hook"}
 REQUIRED_BY_TYPE = {
     "fact": {"body"},
@@ -96,12 +101,14 @@ REQUIRED_BY_TYPE = {
     "truefalse": {"answer", "explanation"},
     "bug": {"code", "fix", "explanation"},
     "order": {"code", "output", "explanation"},
+    "pick": {"code", "alt", "answer", "explanation"},
     "cover": {"image"},
     "trace": {"code", "watch", "rows", "blank", "options", "answer", "explanation"},
 }
 OPTIONAL_FIELDS = {
     "body", "code", "output", "options", "answer", "explanation", "error", "stdin", "tags",
     "mood", "note", "doodle", "proof", "fix", "files", "series", "added", "seed", "image", "traceback",
+    "alt", "rule", "judgement",
     "setup", "tables", "quirk",  # SQL packs only
     "watch", "rows", "blank",  # trace cards only
 }
@@ -109,6 +116,7 @@ TRACE_ONLY_FIELDS = {"watch", "rows", "blank"}
 # Timings change from run to run (and phone to phone), so no card may rest on one.
 TIMING = re.compile(r"^\s*(?:import\s+(?:time|timeit)\b|from\s+(?:time|timeit)\s+import\b)", re.M)
 SQL_ONLY_FIELDS = {"setup", "tables", "quirk"}
+PYTHON_ONLY_FIELDS = {"traceback", "alt", "rule", "judgement"}
 QUIRK_MAX_WORDS = 25
 OUTPUT_FORMATS = {"text", "table"}
 ALLOWED_TAGS = {"try-it"}
@@ -122,6 +130,13 @@ TRY_IT_MAX_LINES = 12  # a try-it card (and so a series finale) shows a whole pr
 SERIES_MIN_PARTS = 3
 SERIES_MAX_PARTS = 8
 CODE_WARN_LINE_CHARS = 34  # wider lines need sideways scrolling on a phone
+PICK_WARN_LINES = 4  # a pick card shows two snippets, so each one stays short
+# Pick cards: the better snippet must pass these ruff rules (the pycodestyle, pyflakes, pep8-naming and
+# builtins sets). Blank-line rules (E3) and E226 (spaces around * and /, which PEP 8 leaves to taste)
+# only count when a card names them as its rule: cards are too short for two blank lines between parts.
+RUFF_SELECT = ["E", "W", "F", "N", "A"]
+RUFF_IGNORE = ["E3", "E226"]
+RULE_CODE = re.compile(r"^[A-Z]{1,3}[0-9]{3,4}$")
 MAX_OPTION_CHARS = 60
 NOTE_MAX_WORDS = 6
 RUN_TIMEOUT_SECONDS = 5
@@ -436,6 +451,39 @@ def check_fields(card: dict, where: str, topic_ids: set[str], report: Report) ->
     for name, contents in (card.get("files") or {}).items() if isinstance(card.get("files"), dict) else []:
         if isinstance(contents, str) and str(name).endswith(".py") and TIMING.search(contents):
             report.error(where, f"{name} imports time or timeit: timings change from run to run, so count steps instead")
+    if ctype == "pick":
+        if "options" in card:
+            report.error(where, "pick cards have no 'options': the choices are the two snippets, A (`code`) and B (`alt`)")
+        if card.get("answer") not in ("A", "B"):
+            report.error(where, f"a pick card's answer is \"A\" (`code`) or \"B\" (`alt`), got {card.get('answer')!r}")
+        alt, code = card.get("alt"), card.get("code")
+        if not isinstance(alt, str) or not alt.strip():
+            report.error(where, "'alt' (snippet B) must be code, as text")
+        else:
+            if alt == code:
+                report.error(where, "snippets A and B are the same")
+            alt_lines = alt.split("\n")
+            if len(alt_lines) > CODE_MAX_LINES:
+                report.error(where, f"alt has {len(alt_lines)} lines (max {CODE_MAX_LINES})")
+            for n, line in enumerate(alt_lines, 1):
+                if len(line) > CODE_WARN_LINE_CHARS:
+                    report.warn(where, f"alt line {n} is {len(line)} characters; it may scroll sideways on a phone")
+            if isinstance(code, str) and max(len(code.split("\n")), len(alt_lines)) > PICK_WARN_LINES:
+                report.warn(where, f"a pick card shows two snippets: keep each to {PICK_WARN_LINES} lines so both fit")
+        rule, judgement = card.get("rule"), card.get("judgement")
+        if ("rule" in card) == ("judgement" in card):
+            report.error(where, "a pick card names the style 'rule' ruff checks (e.g. \"N802\"), or says \"judgement\": true, not both")
+        if "rule" in card and (not isinstance(rule, str) or not RULE_CODE.match(rule)):
+            report.error(where, f"'rule' must be a ruff rule code like \"E225\" or \"N802\", got {rule!r}")
+        if "judgement" in card and judgement is not True:
+            report.error(where, "'judgement' can only be true (leave it out otherwise)")
+        for field in ("error", "traceback", "fix"):
+            if field in card:
+                report.error(where, f"pick cards have no '{field}': both snippets must run and print the same")
+    else:
+        for field in ("alt", "rule", "judgement"):
+            if field in card:
+                report.error(where, f"'{field}' is only for pick cards")
 
     if ctype == "cover":
         for field in ("code", "options", "answer", "explanation", "series"):
@@ -543,6 +591,72 @@ def check_proof(card: dict, where: str, runner: list[str], report: Report) -> No
         report.error(where, f"proof printed {printed(stdout)!r}, but the card's answer is {card.get('answer')!r}")
 
 
+_RUFF: list[str] | None = None
+
+
+def ruff_command() -> list[str] | None:
+    """How to run ruff (pinned in requirements-dev.txt), or None if it isn't installed."""
+    global _RUFF
+    if _RUFF is None:
+        found = subprocess.run([sys.executable, "-m", "ruff", "--version"], capture_output=True, text=True)
+        _RUFF = [sys.executable, "-m", "ruff"] if found.returncode == 0 else []
+    return _RUFF or None
+
+
+def ruff_findings(code: str, select: list[str], ignore: list[str]) -> list[tuple[str, str]]:
+    """(rule code, message) for each problem ruff finds in the code, saved as main.py."""
+    ruff = ruff_command()
+    assert ruff is not None
+    with tempfile.TemporaryDirectory(prefix="lint-") as folder:
+        path = Path(folder) / "main.py"
+        path.write_text(code + "\n", encoding="utf-8")
+        cmd = [*ruff, "check", "--isolated", "--preview", "--no-cache", "--output-format", "json",
+               "--select", ",".join(select)]
+        if ignore:
+            cmd += ["--ignore", ",".join(ignore)]
+        done = subprocess.run([*cmd, str(path)], capture_output=True, text=True, cwd=folder)
+    if done.returncode not in (0, 1):
+        raise RuntimeError(done.stderr.strip() or f"ruff exited with {done.returncode}")
+    return [(f.get("code") or "", f.get("message", "")) for f in json.loads(done.stdout or "[]")]
+
+
+def check_pick(card: dict, where: str, runner: list[str], report: Report, show: bool) -> None:
+    """Both snippets must run and print the same; the better one must be clean, and a named rule
+    must really catch the worse one."""
+    code, alt, answer = card.get("code"), card.get("alt"), card.get("answer")
+    if not (isinstance(code, str) and isinstance(alt, str) and answer in ("A", "B")):
+        return
+    status, stdout, stderr = run_code(runner, alt, card.get("stdin"), card.get("files"), f"{where} (B)", report)
+    if show:
+        print(f"--- {where} (B)\n{printed(stdout)}")
+    if status != 0:
+        last = stderr.strip().splitlines()[-1] if stderr.strip() else "exit " + str(status)
+        report.error(where, f"snippet B (alt) crashed: {last}")
+    a_status, a_out, _ = run_code(runner, code, card.get("stdin"), card.get("files"))
+    if status == 0 and a_status == 0 and printed(a_out) != printed(stdout):
+        report.error(where, f"A prints {printed(a_out)!r} but B prints {printed(stdout)!r}: a pick is about reading, so both must print the same")
+
+    ruff = ruff_command()
+    if ruff is None:
+        report.error(where, "ruff isn't installed, so this pick card can't be checked: pip install -r requirements-dev.txt")
+        return
+    better, worse = (code, alt) if answer == "A" else (alt, code)
+    rule = card.get("rule") if isinstance(card.get("rule"), str) else None
+    select = RUFF_SELECT + ([rule] if rule else [])
+    ignore = [i for i in RUFF_IGNORE if not (rule and rule.startswith(i))]
+    try:
+        problems = ruff_findings(better, select, ignore)
+        if problems:
+            listed = "; ".join(f"{c} {m}" for c, m in problems)
+            report.error(where, f"ruff finds problems in the better snippet ({answer}): {listed}")
+        if rule:
+            caught = ruff_findings(worse, [rule], [])
+            if not any(c == rule for c, _ in caught):
+                report.error(where, f"ruff's {rule} doesn't flag the worse snippet, so the card can't claim that rule")
+    except (RuntimeError, json.JSONDecodeError) as exc:
+        report.error(where, f"ruff failed: {exc}")
+
+
 def check_code(card: dict, where: str, runner: list[str], report: Report, show: bool) -> None:
     code = card.get("code")
     if not isinstance(code, str):
@@ -589,7 +703,7 @@ def check_code(card: dict, where: str, runner: list[str], report: Report, show: 
     if "output" in card:
         if shown != card["output"]:
             report.error(where, f"Python printed {shown!r}, but the card says {card['output']!r}")
-    elif ctype == "syntax" and not expected_error and shown:
+    elif ctype in ("syntax", "pick") and not expected_error and shown:
         report.error(where, f"Python printed {shown!r}; add it as the card's 'output'")
 
     if ctype == "trace" and status == 0:
@@ -786,11 +900,18 @@ def check_pack(pack_dir: Path, seen_ids: dict[str, str], report: Report, show: b
             if not is_sql:
                 for field in sorted(SQL_ONLY_FIELDS & card.keys()):
                     report.error(where, f"'{field}' is only for SQL packs")
+            else:
+                for field in sorted(PYTHON_ONLY_FIELDS & card.keys()):
+                    report.error(where, f"'{field}' is only for Python packs")
+                if card.get("type") == "pick":
+                    report.error(where, "pick cards are checked with ruff, so they're only for Python packs")
             if is_sql and card.get("type") in CARD_TYPES:
                 if dataset is not None:
                     sqlcheck.check_card(card, where, dataset, report, show)
             elif runner and card.get("type") in CARD_TYPES:
                 check_code(card, where, runner, report, show)
+                if card.get("type") == "pick":
+                    check_pick(card, where, runner, report, show)
                 check_proof(card, where, runner, report)
             elif "code" in card and not runner and not is_sql:
                 report.warn(where, "pack has no runner, so this code wasn't run")
