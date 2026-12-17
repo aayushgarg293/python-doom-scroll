@@ -1,1 +1,412 @@
-[]
+[
+  {
+    "id": "dsa-strings-001",
+    "type": "predict",
+    "topic": "strings",
+    "level": 1,
+    "hook": "Change one letter of a word. What could go wrong?",
+    "code": "word = \"tea\"\nword[0] = \"s\"\nprint(word)",
+    "options": [
+      "sea",
+      "tea",
+      "stea",
+      "Error"
+    ],
+    "answer": "Error",
+    "error": "TypeError",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 2, in <module>\n    word[0] = \"s\"\nTypeError: 'str' object does not support item assignment",
+    "explanation": "Strings are immutable: once made, they can't change. Python stops with a TypeError instead of swapping the t.",
+    "body": "**Immutable** means \"can't be changed\". To get sea, build a new string: `word = \"s\" + word[1:]`. The old \"tea\" stays as it was, and the name `word` now points at the new one. Lists are mutable, which is why `runs[0] = 50` works."
+  },
+  {
+    "id": "dsa-strings-002",
+    "type": "syntax",
+    "topic": "strings",
+    "level": 2,
+    "hook": "Adding one letter at a time secretly copies everything.",
+    "code": "def copies(n):\n    s, copied = \"\", 0\n    for i in range(n):\n        s += \"a\"\n        copied += len(s)\n    return copied\nprint(copies(100), copies(200))",
+    "output": "5050 20100",
+    "body": "A string can't grow, so `s += \"a\"` builds a brand-new string and copies every letter so far. The counter adds up those copies: 1 + 2 + … + n. Double n and the work grows about 4×, so this loop is O(n²). (Python sometimes cheats and grows it in place, but don't count on it.)"
+  },
+  {
+    "id": "dsa-strings-003",
+    "type": "truefalse",
+    "topic": "strings",
+    "level": 2,
+    "hook": "Twice the letters means twice the copying with +=.",
+    "answer": "False",
+    "explanation": "Each += copies the whole string so far, so the copies add up to about n²/2. Double n and they grow about 4×: O(n²), not O(n).",
+    "proof": "def copies(n):\n    s, copied = \"\", 0\n    for i in range(n):\n        s += \"a\"\n        copied += len(s)\n    return copied\nprint(copies(200) == 2 * copies(100))"
+  },
+  {
+    "id": "dsa-strings-004",
+    "type": "syntax",
+    "topic": "strings",
+    "level": 2,
+    "hook": "Collect the pieces first, then glue them once.",
+    "code": "parts = []\nfor ch in \"chai\":\n    parts.append(ch.upper())\nprint(\"\".join(parts))\nprint(\"-\".join(parts))",
+    "output": "CHAI\nC-H-A-I",
+    "body": "`append` adds to a list in O(1). At the end, `\"\".join(parts)` works out the total size once, then copies each piece one time: O(n) in all. The string before `.join` goes between the pieces: `\"\"` for nothing, `\"-\"` for a dash. This is the interview-ready way to build text."
+  },
+  {
+    "id": "dsa-strings-005",
+    "type": "predict",
+    "topic": "strings",
+    "level": 1,
+    "hook": "Madam reads the same both ways. Does Python agree?",
+    "code": "s = \"Madam\"\nprint(s[::-1])\nprint(s == s[::-1])",
+    "options": [
+      "madaM\nFalse",
+      "Madam\nTrue",
+      "madam\nTrue",
+      "madaM\nTrue"
+    ],
+    "answer": "madaM\nFalse",
+    "explanation": "s[::-1] walks backwards, giving madaM. Capital M and small m are different characters, so the two strings aren't equal.",
+    "body": "A **palindrome** reads the same forwards and backwards: level, malayalam, 12321. `s[::-1]` is a slice with a step of -1: it starts at the end and walks back to the front. To ignore case, compare `s.lower()` with its reverse.",
+    "note": "M is not m!"
+  },
+  {
+    "id": "dsa-strings-006",
+    "type": "syntax",
+    "topic": "strings",
+    "level": 2,
+    "hook": "Check a palindrome without making a reversed copy.",
+    "code": "s = \"racecar\"\ni, j = 0, len(s) - 1\nwhile i < j and s[i] == s[j]:\n    i, j = i + 1, j - 1\nprint(i >= j)",
+    "output": "True",
+    "body": "Two pointers start at the ends and walk inwards while the letters match. If they meet or cross, every pair matched. It stops at the first mismatch and makes no copy: O(n) time, O(1) extra memory. `s[::-1]` builds a whole reversed string, which is O(n) extra memory."
+  },
+  {
+    "id": "dsa-strings-007",
+    "type": "bug",
+    "topic": "strings",
+    "level": 2,
+    "hook": "This palindrome check crashes on madam. Which line?",
+    "code": "s = \"madam\"\ni, j = 0, len(s)\nwhile i < j and s[i] == s[j]:\n    i, j = i + 1, j - 1\nprint(i >= j)",
+    "fix": "s = \"madam\"\ni, j = 0, len(s) - 1\nwhile i < j and s[i] == s[j]:\n    i, j = i + 1, j - 1\nprint(i >= j)",
+    "error": "IndexError",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 3, in <module>\n    while i < j and s[i] == s[j]:\nIndexError: string index out of range",
+    "explanation": "madam has 5 letters, at positions 0 to 4. len(s) is 5, one past the end, so s[5] crashes. The last letter lives at len(s) - 1."
+  },
+  {
+    "id": "dsa-strings-008",
+    "type": "order",
+    "topic": "strings",
+    "level": 2,
+    "hook": "Count every letter, then name the most common one.",
+    "code": "freq = {}\nfor ch in \"banana\":\n    freq[ch] = freq.get(ch, 0) + 1\ntop = max(freq, key=freq.get)\nprint(top, freq[top])",
+    "output": "a 3",
+    "explanation": "Make the empty dict, fill it in one pass (get gives 0 for a new letter), then pick the letter with the biggest count. One pass over the word: O(n).",
+    "body": "`freq` is short for frequency: how often each letter shows up. `max(freq, key=freq.get)` walks over the letters but compares them by their counts, so it hands back the letter with the biggest one."
+  },
+  {
+    "id": "dsa-strings-009",
+    "type": "syntax",
+    "topic": "strings",
+    "level": 2,
+    "hook": "One import counts every letter for you.",
+    "code": "from collections import Counter\ncounts = Counter(\"mississippi\")\nprint(counts[\"s\"], counts[\"z\"])\nprint(counts.most_common(2))",
+    "output": "4 0\n[('i', 4), ('s', 4)]",
+    "body": "`Counter` is a dict that counts. Hand it a string and it counts each letter in one pass: O(n). A letter that isn't there gives 0, not a KeyError. `most_common(2)` lists the top two as (letter, count) pairs, biggest first."
+  },
+  {
+    "id": "dsa-strings-010",
+    "type": "predict",
+    "topic": "strings",
+    "level": 2,
+    "hook": "How many k's does Python find in Kolkata?",
+    "code": "from collections import Counter\ncounts = Counter(\"Kolkata\")\nprint(counts[\"k\"], counts[\"a\"])",
+    "options": [
+      "1 2",
+      "2 2",
+      "1 3",
+      "2 3"
+    ],
+    "answer": "1 2",
+    "explanation": "Counter counts characters exactly as written. Capital K and small k are different, so there's one small k. Counter(city.lower()) would count both."
+  },
+  {
+    "id": "dsa-strings-011",
+    "type": "quiz",
+    "topic": "strings",
+    "level": 2,
+    "hook": "Same letters, new order. Which line spots that?",
+    "options": [
+      "sorted(a) == sorted(b)",
+      "set(a) == set(b)",
+      "a == b[::-1]",
+      "len(a) == len(b)"
+    ],
+    "answer": "sorted(a) == sorted(b)",
+    "explanation": "Sorting lines up both words' letters: listen and silent both become eilnst. A set forgets how often a letter appears, and reversing only finds palindromes.",
+    "body": "An **anagram** uses exactly the same letters, the same number of times, in any order: listen and silent, earth and heart. Sorting costs O(n log n). `Counter(a) == Counter(b)` counts instead, which is O(n): the faster answer for long text."
+  },
+  {
+    "id": "dsa-strings-012",
+    "type": "bug",
+    "topic": "strings",
+    "level": 2,
+    "hook": "Listen and Silent are anagrams. This check says no.",
+    "code": "def key(word):\n    return sorted(word)\na, b = \"Listen\", \"Silent\"\nprint(key(a) == key(b))",
+    "fix": "def key(word):\n    return sorted(word.lower())\na, b = \"Listen\", \"Silent\"\nprint(key(a) == key(b))",
+    "output": "False",
+    "explanation": "Capital L and S aren't the same characters as small l and s, so the sorted lists differ. Lowering each word first makes case not matter."
+  },
+  {
+    "id": "dsa-strings-013",
+    "type": "syntax",
+    "topic": "strings",
+    "level": 1,
+    "hook": "Every letter is secretly a number. Here's how to see it.",
+    "code": "print(ord(\"a\"), ord(\"z\"))\nprint(ord(\"A\"))\nprint(chr(97 + 2))",
+    "output": "97 122\n65\nc",
+    "body": "Computers store characters as numbers. `ord` gives a character's number, called its **code point**; `chr` turns a number back into a character. Small letters run from 97 to 122 in a row, capitals from 65 to 90. So `ord(ch) - ord(\"a\")` is a letter's place in the alphabet, 0 to 25."
+  },
+  {
+    "id": "dsa-strings-014",
+    "type": "predict",
+    "topic": "strings",
+    "level": 2,
+    "hook": "Move every letter one step on. A famous name appears.",
+    "code": "word = \"hal\"\nout = []\nfor ch in word:\n    out.append(chr(ord(ch) + 1))\nprint(\"\".join(out))",
+    "options": [
+      "ibm",
+      "gzk",
+      "ham",
+      "hbm"
+    ],
+    "answer": "ibm",
+    "explanation": "ord gives each letter's number, + 1 moves it on, and chr turns it back: h→i, a→b, l→m. Shifting every letter by a fixed amount is a Caesar cipher.",
+    "body": "HAL is the computer in the 1968 film *2001: A Space Odyssey*. Fans spotted the shift to IBM; Arthur C. Clarke, who co-wrote it, said it was pure chance. The **Caesar cipher** is named after Julius Caesar, who shifted his letters by 3.",
+    "note": "a famous film joke"
+  },
+  {
+    "id": "dsa-strings-015",
+    "type": "truefalse",
+    "topic": "strings",
+    "level": 2,
+    "hook": "Capital Z sorts before small a in Python.",
+    "answer": "True",
+    "explanation": "Python compares characters by their code points. ord(\"Z\") is 90 and ord(\"a\") is 97, so every capital sorts before every small letter.",
+    "proof": "print(sorted([\"arjun\", \"Zara\"]) == [\"Zara\", \"arjun\"])"
+  },
+  {
+    "id": "dsa-strings-016",
+    "type": "trace",
+    "topic": "strings",
+    "level": 2,
+    "hook": "Hunt for the longest run of one letter. Fill the gap.",
+    "code": "s = \"aabbbc\"\nrun, best = 1, 1\nfor i in range(1, len(s)):\n    if s[i] != s[i - 1]:\n        run = 0\n    run += 1\n    best = max(best, run)",
+    "watch": [
+      "i",
+      "run",
+      "best"
+    ],
+    "rows": [
+      [
+        "–",
+        "1",
+        "1"
+      ],
+      [
+        "1",
+        "2",
+        "2"
+      ],
+      [
+        "2",
+        "1",
+        "2"
+      ],
+      [
+        "3",
+        "2",
+        "2"
+      ],
+      [
+        "4",
+        "3",
+        "3"
+      ],
+      [
+        "5",
+        "1",
+        "3"
+      ]
+    ],
+    "blank": [
+      2,
+      1
+    ],
+    "options": [
+      "1",
+      "2",
+      "3",
+      "0"
+    ],
+    "answer": "1",
+    "explanation": "At i = 2, s[2] is b but s[1] is a: the run breaks, so run drops to 0 and the += 1 makes it 1. best keeps the 2 it already saw. One pass: O(n).",
+    "body": "A **run** is one letter repeated side by side, like bbb. Compare each letter with the one before it: different, and run drops to 0; either way it then grows by 1. `best` remembers the longest run so far."
+  },
+  {
+    "id": "dsa-strings-017",
+    "type": "predict",
+    "topic": "strings",
+    "level": 2,
+    "hook": "Asking for letter 10 crashes. What about a slice to 10?",
+    "code": "city = \"Goa\"\nprint(city[1:10])\nprint(len(city[5:]))",
+    "options": [
+      "oa\n0",
+      "Error",
+      "Goa\n0",
+      "oa\n3"
+    ],
+    "answer": "oa\n0",
+    "explanation": "A slice stops quietly at the end instead of crashing: city[1:10] gives what exists, oa. A slice that starts past the end is just an empty string.",
+    "note": "no crash here!"
+  },
+  {
+    "id": "dsa-strings-018",
+    "type": "quiz",
+    "topic": "strings",
+    "level": 1,
+    "hook": "Which of these sits inside chennai, all in one piece?",
+    "options": [
+      "henn",
+      "cnai",
+      "ianne",
+      "chenai"
+    ],
+    "answer": "henn",
+    "explanation": "henn is an unbroken run of letters at positions 1 to 4. cnai and chenai skip letters, and ianne runs backwards.",
+    "body": "Interview questions call an unbroken piece of text a **substring**: anything you could cut out with one slice, like `city[1:5]`. A word of n letters has about n²/2 substrings, so checking them all is slow. The next cards find the best one in a single pass."
+  },
+  {
+    "id": "dsa-strings-019",
+    "type": "syntax",
+    "topic": "strings",
+    "level": 3,
+    "hook": "The longest stretch with no repeated letter, in one pass.",
+    "code": "s = \"abcabcbb\"\nwin, best = \"\", 0\nfor ch in s:\n    cut = win.find(ch) + 1\n    win = win[cut:] + ch\n    best = max(best, len(win))\nprint(best)",
+    "output": "3",
+    "body": "`win` is a **sliding window**: the current stretch with no repeats. Each new letter joins on the right. If it was already inside, `find` gives its spot and we cut up to it, so no letter is ever there twice (`find` gives -1 when it's missing, so `cut` is 0). `best` keeps the longest window seen."
+  },
+  {
+    "id": "dsa-strings-020",
+    "type": "predict",
+    "topic": "strings",
+    "level": 2,
+    "hook": "Reverse a sentence word by word. What comes out?",
+    "code": "line = \"chai is ready\"\nwords = line.split()\nprint(\" \".join(words[::-1]))",
+    "options": [
+      "ready is chai",
+      "ydaer si iahc",
+      "chai is ready",
+      "iahc si ydaer"
+    ],
+    "answer": "ready is chai",
+    "explanation": "split() cuts the line at the spaces into a list of words. [::-1] reverses that list, not the letters, and join puts the spaces back."
+  },
+  {
+    "id": "dsa-strings-021",
+    "type": "quiz",
+    "topic": "strings",
+    "level": 2,
+    "hook": "Spin chennai round and you get naichen. Which test spots it?",
+    "options": [
+      "len(a) == len(b) and b in a + a",
+      "b in a + a",
+      "sorted(a) == sorted(b)",
+      "b == a[::-1]"
+    ],
+    "answer": "len(a) == len(b) and b in a + a",
+    "explanation": "Every rotation of chennai sits inside chennaichennai. The length check stops short pieces like nai from passing. sorted only compares letters, and [::-1] just reverses.",
+    "body": "A **rotation** moves letters from the front to the back, keeping their order: chennai, hennaic, ennaich, and so on to naichen. Glue a word to itself and every one of its rotations shows up inside."
+  },
+  {
+    "id": "dsa-strings-022",
+    "type": "truefalse",
+    "topic": "strings",
+    "level": 2,
+    "hook": "Spin a word round and you always get an anagram.",
+    "answer": "True",
+    "explanation": "A rotation only moves letters from the front to the back. Nothing is added or lost, so the sorted letters match. The reverse isn't true: listen is no rotation of silent.",
+    "proof": "a = \"chennai\"\nok = True\nfor k in range(len(a)):\n    spin = a[k:] + a[:k]\n    ok = ok and sorted(spin) == sorted(a)\nprint(ok)"
+  },
+  {
+    "id": "dsa-strings-023",
+    "type": "trace",
+    "topic": "strings",
+    "level": 3,
+    "hook": "Boss level: slide the window over pwwkew. Fill the gap.",
+    "mood": "arcade",
+    "code": "s = \"pwwkew\"\nwin, best = \"\", 0\nfor ch in s:\n    cut = win.find(ch) + 1\n    win = win[cut:] + ch\n    best = max(best, len(win))",
+    "watch": [
+      "ch",
+      "win",
+      "best"
+    ],
+    "rows": [
+      [
+        "–",
+        "''",
+        "0"
+      ],
+      [
+        "'p'",
+        "'p'",
+        "1"
+      ],
+      [
+        "'w'",
+        "'pw'",
+        "2"
+      ],
+      [
+        "'w'",
+        "'w'",
+        "2"
+      ],
+      [
+        "'k'",
+        "'wk'",
+        "2"
+      ],
+      [
+        "'e'",
+        "'wke'",
+        "3"
+      ],
+      [
+        "'w'",
+        "'kew'",
+        "3"
+      ]
+    ],
+    "blank": [
+      3,
+      1
+    ],
+    "options": [
+      "'w'",
+      "'ww'",
+      "'pw'",
+      "'pww'"
+    ],
+    "answer": "'w'",
+    "explanation": "The second w is already in 'pw', at spot 1, so cut is 2 and everything up to the old w goes: '' + 'w' is 'w'. best stays 2."
+  },
+  {
+    "id": "dsa-strings-024",
+    "type": "syntax",
+    "topic": "strings",
+    "level": 2,
+    "hook": "Your turn: a sentence palindrome checker, spaces and all.",
+    "tags": [
+      "try-it"
+    ],
+    "code": "def palindrome(line):\n    chars = []\n    for ch in line.lower():\n        if ch != \" \":\n            chars.append(ch)\n    i, j = 0, len(chars) - 1\n    while i < j:\n        if chars[i] != chars[j]:\n            return False\n        i, j = i + 1, j - 1\n    return True\nprint(palindrome(\"Nurses run\"))",
+    "output": "True",
+    "body": "Now write it in a real file. Lower the case, keep everything but spaces, then walk two pointers inwards. Try \"Was it a car or a cat I saw\" and your own name. Bonus: skip commas too with `ch.isalpha()`."
+  }
+]
