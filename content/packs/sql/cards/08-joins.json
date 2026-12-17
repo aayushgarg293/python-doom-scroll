@@ -1,1 +1,431 @@
-[]
+[
+  {
+    "id": "sql-joins-001",
+    "type": "quiz",
+    "topic": "joins",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "Riya changes her name. How many rows need fixing?",
+    "options": [
+      "Just one: her row in students",
+      "One for each order she placed",
+      "All seven orders",
+      "Every table in the database"
+    ],
+    "answer": "Just one: her row in students",
+    "explanation": "Her orders store her id, 1, not her name. The name lives in one place only, so one fix updates it everywhere.",
+    "body": "That's why `orders` says `student_id` 1 instead of \"Riya\". Copying her name into every order would mean many copies to keep in step, and one missed copy makes the data disagree with itself. Keep each fact in one place, and point to it with an id."
+  },
+  {
+    "id": "sql-joins-002",
+    "type": "syntax",
+    "topic": "joins",
+    "level": 1,
+    "hook": "Meet the two keys that link one table to another.",
+    "code": "SELECT id, student_id, item_id\nFROM orders\nWHERE student_id = 3;",
+    "output": "id | student_id | item_id\n3 | 3 | 4\n6 | 3 | 2",
+    "body": "A **primary key** is a column whose value never repeats, so it names exactly one row: `id`, in every table here. A **foreign key** holds another table's primary key, to point at that row. `student_id` 3 points at student 3, Meera. `item_id` 4 points at dish 4, Masala Dosa."
+  },
+  {
+    "id": "sql-joins-003",
+    "type": "truefalse",
+    "topic": "joins",
+    "level": 1,
+    "hook": "Two orders can carry the same student_id.",
+    "answer": "True",
+    "explanation": "A foreign key may repeat: Riya (student 1) placed orders 1 and 2. It's the primary key, each order's own id, that never repeats.",
+    "proof": "SELECT COUNT(*) = 2 FROM orders WHERE student_id = 1;"
+  },
+  {
+    "id": "sql-joins-004",
+    "type": "truefalse",
+    "topic": "joins",
+    "level": 1,
+    "hook": "An order may point at student 9, though there's no student 9.",
+    "answer": "False",
+    "explanation": "student_id is a foreign key to students, so the database refuses an order whose student_id isn't a real student's id. Every order points somewhere real."
+  },
+  {
+    "id": "sql-joins-005",
+    "type": "syntax",
+    "topic": "joins",
+    "level": 1,
+    "note": "ON says who matches",
+    "doodle": "arrow",
+    "hook": "JOIN sets each order beside the student who placed it.",
+    "code": "SELECT students.name, orders.qty\nFROM orders\nJOIN students\nON orders.student_id = students.id\nORDER BY orders.id;",
+    "output": "name | qty\nRiya | 2\nRiya | 1\nMeera | 1\nKabir | 1\nDev | 2\nMeera | 2\nKabir | 3",
+    "body": "`JOIN` brings in a second table. `ON` says which rows belong together: an order's `student_id` must equal a student's `id`. Each order gets its student's row glued alongside, so names finally appear. `INNER JOIN` means exactly the same thing; most people just write `JOIN`."
+  },
+  {
+    "id": "sql-joins-006",
+    "type": "quiz",
+    "topic": "joins",
+    "level": 1,
+    "hook": "In orders.student_id, what does the part before the dot say?",
+    "options": [
+      "Which table the column lives in",
+      "Which row to look at",
+      "That the value is a number",
+      "Nothing: the dot is just decoration"
+    ],
+    "answer": "Which table the column lives in",
+    "explanation": "Table name, dot, column name. With two tables in one query, orders.qty and students.name say exactly where each column comes from."
+  },
+  {
+    "id": "sql-joins-007",
+    "type": "predict",
+    "topic": "joins",
+    "level": 1,
+    "hook": "Kabir is student 4. Which dishes did he order?",
+    "code": "SELECT menu.item, orders.qty\nFROM orders\nJOIN menu\nON orders.item_id = menu.id\nWHERE orders.student_id = 4\nORDER BY orders.id;",
+    "options": [
+      "item | qty\nChai | 1\nVada Pav | 3",
+      "item | qty\nMasala Dosa | 1",
+      "item | qty\nChai | 1",
+      "Error"
+    ],
+    "answer": "item | qty\nChai | 1\nVada Pav | 3",
+    "explanation": "Orders 4 and 7 have student_id 4. Their item_ids, 1 and 3, match Chai and Vada Pav on the menu. Dish 4, Masala Dosa, was Meera's."
+  },
+  {
+    "id": "sql-joins-008",
+    "type": "predict",
+    "topic": "joins",
+    "level": 1,
+    "doodle": "samosa",
+    "hook": "Only the snack orders. How many rows come back?",
+    "code": "SELECT menu.item, orders.qty\nFROM orders\nJOIN menu\nON orders.item_id = menu.id\nWHERE menu.category = 'Snack'\nORDER BY orders.id;",
+    "options": [
+      "item | qty\nSamosa | 1\nSamosa | 2\nVada Pav | 3",
+      "item | qty\nSamosa | 3\nVada Pav | 3",
+      "item | qty\nSamosa | 1\nVada Pav | 3",
+      "Error"
+    ],
+    "answer": "item | qty\nSamosa | 1\nSamosa | 2\nVada Pav | 3",
+    "explanation": "A JOIN makes one row per order, not per dish. Samosa was ordered twice (orders 2 and 6), so it shows up twice. WHERE then keeps just the snacks."
+  },
+  {
+    "id": "sql-joins-009",
+    "type": "syntax",
+    "topic": "joins",
+    "level": 1,
+    "hook": "Tired of typing students. every time? Give it a nickname.",
+    "code": "SELECT s.name, o.qty\nFROM orders AS o\nJOIN students AS s\nON o.student_id = s.id\nWHERE o.qty >= 2\nORDER BY s.name;",
+    "output": "name | qty\nDev | 2\nKabir | 3\nMeera | 2\nRiya | 2",
+    "body": "`FROM orders AS o` gives the table a short name, just for this query. From then on, `o.qty` means `orders.qty`. Pick something easy to remember, usually the table's first letter. Nothing gets renamed in the database itself."
+  },
+  {
+    "id": "sql-joins-010",
+    "type": "predict",
+    "topic": "joins",
+    "level": 1,
+    "note": "which id?",
+    "hook": "Both tables have an id column. Which one does SELECT show?",
+    "code": "SELECT id, item\nFROM orders AS o\nJOIN menu AS m\nON o.item_id = m.id\nWHERE o.qty = 3;",
+    "error": "ambiguous column",
+    "options": [
+      "id | item\n7 | Vada Pav",
+      "id | item\n3 | Vada Pav",
+      "Error"
+    ],
+    "answer": "Error",
+    "explanation": "The order has an id (7) and so does its dish (3). Plain id could mean either, so the database refuses: ambiguous column. Write o.id or m.id. Plain item is fine: only menu has one."
+  },
+  {
+    "id": "sql-joins-011",
+    "type": "bug",
+    "topic": "joins",
+    "level": 1,
+    "hook": "The ON line looks sensible, but the database won't run it.",
+    "code": "SELECT name, qty\nFROM orders\nJOIN students\nON student_id = id\nWHERE qty = 3;",
+    "fix": "SELECT name, qty\nFROM orders\nJOIN students\nON student_id = students.id\nWHERE qty = 3;",
+    "error": "ambiguous column",
+    "explanation": "orders has an id and students has one too, so plain id is ambiguous. students.id says which: the student's id, to match the order's student_id."
+  },
+  {
+    "id": "sql-joins-012",
+    "type": "order",
+    "topic": "joins",
+    "level": 1,
+    "doodle": "chai",
+    "hook": "Who ordered Chai, biggest order first? Put the lines in order.",
+    "code": "SELECT s.name, o.qty\nFROM students AS s\nJOIN orders AS o\nON o.student_id = s.id\nWHERE o.item_id = 1\nORDER BY o.qty DESC",
+    "output": "name | qty\nRiya | 2\nKabir | 1",
+    "explanation": "FROM and JOIN name the tables, and ON pairs them up. Then WHERE keeps Chai (item 1), and ORDER BY puts Riya's 2 cups above Kabir's 1."
+  },
+  {
+    "id": "sql-joins-013",
+    "type": "syntax",
+    "topic": "joins",
+    "level": 1,
+    "hook": "Three tables, one answer: who ordered what.",
+    "code": "SELECT s.name, m.item, o.qty\nFROM orders AS o\nJOIN students AS s\nON o.student_id = s.id\nJOIN menu AS m\nON o.item_id = m.id\nORDER BY o.id;",
+    "output": "name | item | qty\nRiya | Chai | 2\nRiya | Samosa | 1\nMeera | Masala Dosa | 1\nKabir | Chai | 1\nDev | Lassi | 2\nMeera | Samosa | 2\nKabir | Vada Pav | 3",
+    "body": "Each `JOIN` adds one more table, with its own `ON`. Every order picks up its student's name and its dish's name. Start `FROM orders`, the table in the middle, since it holds both links. The numbers finally read like sentences: Riya had 2 Chai."
+  },
+  {
+    "id": "sql-joins-014",
+    "type": "predict",
+    "topic": "joins",
+    "level": 2,
+    "hook": "Somebody ordered three plates at once. Who, and of what?",
+    "code": "SELECT s.name, m.item\nFROM orders AS o\nJOIN students AS s\nON o.student_id = s.id\nJOIN menu AS m\nON o.item_id = m.id\nWHERE o.qty = 3;",
+    "options": [
+      "name | item\nKabir | Vada Pav",
+      "name | item\nKabir | Chai",
+      "name | item\nMeera | Vada Pav",
+      "name | item\nKabir | Masala Dosa"
+    ],
+    "answer": "name | item\nKabir | Vada Pav",
+    "explanation": "Only order 7 has qty 3. Its student_id, 4, is Kabir, and its item_id, 3, is Vada Pav. Each JOIN looks up one of the numbers."
+  },
+  {
+    "id": "sql-joins-015",
+    "type": "syntax",
+    "topic": "joins",
+    "level": 1,
+    "hook": "What does each student owe? Multiply, then add up.",
+    "code": "SELECT o.student_id,\n  SUM(o.qty * m.price) AS bill\nFROM orders AS o\nJOIN menu AS m\nON o.item_id = m.id\nGROUP BY o.student_id\nORDER BY o.student_id;",
+    "output": "student_id | bill\n1 | 50\n3 | 100\n4 | 90\n6 | 80",
+    "body": "The join puts each order's `qty` beside its dish's `price`, so `o.qty * m.price` is what that order cost: Riya's 2 Chai at 15 is 30. `GROUP BY` then piles up each student's orders, and `SUM` adds them. Riya's bill: 30 + 20 = 50."
+  },
+  {
+    "id": "sql-joins-016",
+    "type": "predict",
+    "topic": "joins",
+    "level": 1,
+    "hook": "Count each student's plates, with names this time.",
+    "code": "SELECT s.name,\n  SUM(o.qty) AS plates\nFROM students AS s\nJOIN orders AS o\nON o.student_id = s.id\nGROUP BY s.name\nORDER BY s.name;",
+    "options": [
+      "name | plates\nDev | 2\nKabir | 4\nMeera | 3\nRiya | 3",
+      "name | plates\nDev | 1\nKabir | 2\nMeera | 2\nRiya | 2",
+      "name | plates\nDev | 2\nKabir | 3\nMeera | 2\nRiya | 2",
+      "Error"
+    ],
+    "answer": "name | plates\nDev | 2\nKabir | 4\nMeera | 3\nRiya | 3",
+    "explanation": "SUM adds the qty of each student's orders: Kabir has 1 + 3 = 4, Meera 1 + 2 = 3. Counting orders instead, with COUNT(*), would give 2 for Kabir."
+  },
+  {
+    "id": "sql-joins-017",
+    "type": "bug",
+    "topic": "joins",
+    "level": 1,
+    "note": "match the right ids!",
+    "hook": "Dev ordered Lassi. So why does it say Gulab Jamun?",
+    "code": "SELECT m.item, o.qty\nFROM orders AS o\nJOIN menu AS m\nON o.student_id = m.id\nWHERE o.student_id = 6;",
+    "fix": "SELECT m.item, o.qty\nFROM orders AS o\nJOIN menu AS m\nON o.item_id = m.id\nWHERE o.student_id = 6;",
+    "output": "item | qty\nGulab Jamun | 2",
+    "explanation": "ON matched Dev's student id, 6, with dish 6. The order's dish is in item_id: 5, Lassi. Each foreign key must meet the id it points to."
+  },
+  {
+    "id": "sql-joins-018",
+    "type": "predict",
+    "topic": "joins",
+    "level": 1,
+    "note": "no match, no row",
+    "hook": "Six students meet the orders table. How many names come out?",
+    "code": "SELECT DISTINCT s.name\nFROM students AS s\nJOIN orders AS o\nON o.student_id = s.id\nORDER BY s.name;",
+    "options": [
+      "name\nDev\nKabir\nMeera\nRiya",
+      "name\nArjun\nDev\nKabir\nMeera\nRiya\nZoya",
+      "name\nArjun\nZoya"
+    ],
+    "answer": "name\nDev\nKabir\nMeera\nRiya",
+    "explanation": "A JOIN keeps only rows that find a match. Arjun (2) and Zoya (5) appear in no order, so they quietly vanish. DISTINCT shows each other name once."
+  },
+  {
+    "id": "sql-joins-019",
+    "type": "truefalse",
+    "topic": "joins",
+    "level": 1,
+    "hook": "A plain JOIN keeps every row of the first table.",
+    "answer": "False",
+    "explanation": "A JOIN keeps only rows with a match on both sides. Arjun and Zoya, who never ordered, drop out of students JOIN orders.",
+    "proof": "SELECT COUNT(DISTINCT s.id) = 6 FROM students AS s JOIN orders AS o ON o.student_id = s.id;"
+  },
+  {
+    "id": "sql-joins-020",
+    "type": "syntax",
+    "topic": "joins",
+    "level": 1,
+    "doodle": "heart",
+    "hook": "LEFT JOIN: keep every student, orders or not.",
+    "code": "SELECT s.name, o.qty\nFROM students AS s\nLEFT JOIN orders AS o\nON o.student_id = s.id\nWHERE s.marks < 80\nORDER BY s.name, o.id;",
+    "output": "name | qty\nArjun | NULL\nKabir | 1\nKabir | 3\nZoya | NULL",
+    "body": "`LEFT JOIN` keeps every row of the table written first, the left one, even with no match. Of the three students under 80, Arjun and Zoya have no orders, yet they stay, with NULL in the order columns. Kabir matches two orders, so he gets two rows."
+  },
+  {
+    "id": "sql-joins-021",
+    "type": "predict",
+    "topic": "joins",
+    "level": 1,
+    "hook": "Students LEFT JOIN orders. How many rows in all?",
+    "code": "SELECT COUNT(*) AS total\nFROM students AS s\nLEFT JOIN orders AS o\nON o.student_id = s.id;",
+    "options": [
+      "total\n6",
+      "total\n7",
+      "total\n9",
+      "total\n42"
+    ],
+    "answer": "total\n9",
+    "explanation": "The 7 orders each make a row with their student. Arjun and Zoya have no orders, but LEFT JOIN keeps one row each for them, with NULLs: 7 + 2 = 9."
+  },
+  {
+    "id": "sql-joins-022",
+    "type": "predict",
+    "topic": "joins",
+    "level": 1,
+    "hook": "Dishes from 30 rupees up, ordered or not. What comes back?",
+    "code": "SELECT m.item, o.qty\nFROM menu AS m\nLEFT JOIN orders AS o\nON o.item_id = m.id\nWHERE m.price >= 30\nORDER BY m.price;",
+    "options": [
+      "item | qty\nGulab Jamun | NULL\nLassi | 2\nMasala Dosa | 1",
+      "item | qty\nLassi | 2\nMasala Dosa | 1",
+      "item | qty\nGulab Jamun | 0\nLassi | 2\nMasala Dosa | 1",
+      "Error"
+    ],
+    "answer": "item | qty\nGulab Jamun | NULL\nLassi | 2\nMasala Dosa | 1",
+    "explanation": "Three dishes cost 30 or more. Nobody ordered Gulab Jamun, but LEFT JOIN keeps every menu row, so it stays with NULL: not 0, just nothing there."
+  },
+  {
+    "id": "sql-joins-023",
+    "type": "syntax",
+    "topic": "joins",
+    "level": 1,
+    "note": "no order = NULL",
+    "doodle": "circle",
+    "hook": "Who never ordered a thing? Go looking for the NULLs.",
+    "code": "SELECT s.name\nFROM students AS s\nLEFT JOIN orders AS o\nON o.student_id = s.id\nWHERE o.id IS NULL\nORDER BY s.name;",
+    "output": "name\nArjun\nZoya",
+    "body": "LEFT JOIN keeps everyone, and a student with no orders gets NULL in every order column. So `WHERE o.id IS NULL` keeps exactly the students no order matched. Test a column a real order always fills, like its `id`. The same trick finds anything without a partner."
+  },
+  {
+    "id": "sql-joins-024",
+    "type": "predict",
+    "topic": "joins",
+    "level": 1,
+    "hook": "Which dish on the menu has never been ordered?",
+    "code": "SELECT m.item\nFROM menu AS m\nLEFT JOIN orders AS o\nON o.item_id = m.id\nWHERE o.id IS NULL;",
+    "options": [
+      "item\nGulab Jamun",
+      "item",
+      "item\nMasala Dosa",
+      "Error"
+    ],
+    "answer": "item\nGulab Jamun",
+    "explanation": "Gulab Jamun (dish 6) matches no order, so LEFT JOIN fills its order columns with NULL, and IS NULL keeps it. Every other dish found at least one order."
+  },
+  {
+    "id": "sql-joins-025",
+    "type": "bug",
+    "topic": "joins",
+    "level": 1,
+    "hook": "Hunting students with no orders. Why does nobody turn up?",
+    "code": "SELECT s.name\nFROM students AS s\nJOIN orders AS o\nON o.student_id = s.id\nWHERE o.id IS NULL\nORDER BY s.name;",
+    "fix": "SELECT s.name\nFROM students AS s\nLEFT JOIN orders AS o\nON o.student_id = s.id\nWHERE o.id IS NULL\nORDER BY s.name;",
+    "output": "name",
+    "explanation": "A plain JOIN had already dropped Arjun and Zoya, since no order matched them, so no row has a NULL o.id. LEFT JOIN keeps them, NULLs and all."
+  },
+  {
+    "id": "sql-joins-026",
+    "type": "truefalse",
+    "topic": "joins",
+    "level": 1,
+    "hook": "Swap the two tables around a LEFT JOIN: same rows come back.",
+    "answer": "False",
+    "explanation": "LEFT JOIN keeps every row of the first table. students LEFT JOIN orders keeps Arjun and Zoya (9 rows); orders LEFT JOIN students keeps just the 7 orders.",
+    "proof": "SELECT (SELECT COUNT(*) FROM students AS s LEFT JOIN orders AS o ON o.student_id = s.id) = (SELECT COUNT(*) FROM orders AS o LEFT JOIN students AS s ON o.student_id = s.id);"
+  },
+  {
+    "id": "sql-joins-027",
+    "type": "syntax",
+    "topic": "joins",
+    "level": 2,
+    "doodle": "sparkle",
+    "hook": "Forget the ON, and six students meet seven orders 42 times.",
+    "code": "SELECT COUNT(*) AS total\nFROM students\nJOIN orders;",
+    "output": "total\n42",
+    "body": "With no `ON`, nothing says which rows belong together, so every student is paired with every order: 6 × 7 = 42 rows. Most pairs are nonsense, like Arjun beside Riya's Chai. On big tables this makes millions of rows. Always give a JOIN its ON.",
+    "quirk": "SQLite and MySQL run a JOIN with no ON like this. PostgreSQL refuses it: there, every JOIN needs an ON."
+  },
+  {
+    "id": "sql-joins-028",
+    "type": "bug",
+    "topic": "joins",
+    "level": 2,
+    "note": "o or s? one letter",
+    "hook": "Seven orders went in, yet this count says 42.",
+    "code": "SELECT COUNT(*) AS total\nFROM orders AS o\nJOIN students AS s\nON o.student_id = o.student_id;",
+    "fix": "SELECT COUNT(*) AS total\nFROM orders AS o\nJOIN students AS s\nON o.student_id = s.id;",
+    "output": "total\n42",
+    "explanation": "o.student_id always equals itself, so ON is true for every pair: 7 orders × 6 students = 42. Matching it with s.id pairs each order with one student: 7."
+  },
+  {
+    "id": "sql-joins-029",
+    "type": "order",
+    "topic": "joins",
+    "level": 1,
+    "hook": "Who ordered more than once? Put the clauses in order.",
+    "code": "SELECT s.name, COUNT(*) AS times\nFROM students AS s\nJOIN orders AS o\nON o.student_id = s.id\nGROUP BY s.name\nHAVING COUNT(*) > 1\nORDER BY s.name",
+    "output": "name | times\nKabir | 2\nMeera | 2\nRiya | 2",
+    "explanation": "JOIN and its ON come right after FROM, before anything else. Then the usual order: GROUP BY, HAVING, ORDER BY. Dev, with one order, is filtered out."
+  },
+  {
+    "id": "sql-joins-030",
+    "type": "truefalse",
+    "topic": "joins",
+    "level": 1,
+    "hook": "orders RIGHT JOIN menu keeps every dish, even unordered ones.",
+    "answer": "True",
+    "explanation": "RIGHT JOIN keeps every row of the table written second: all 6 dishes, Gulab Jamun with NULLs. It's menu LEFT JOIN orders backwards, and most people just write that.",
+    "proof": "SELECT COUNT(DISTINCT m.id) = 6 FROM orders AS o RIGHT JOIN menu AS m ON o.item_id = m.id;"
+  },
+  {
+    "id": "sql-joins-031",
+    "type": "quiz",
+    "topic": "joins",
+    "level": 1,
+    "hook": "FULL JOIN is the greediest join. Which rows does it keep?",
+    "options": [
+      "Every row from both tables, matched or not",
+      "Only rows that match on both sides",
+      "Every row of the first table only",
+      "Every possible pair of rows"
+    ],
+    "answer": "Every row from both tables, matched or not",
+    "explanation": "FULL JOIN is LEFT and RIGHT at once. Unmatched rows from either table stay, with NULLs where the other side has nothing.",
+    "quirk": "MySQL has no FULL JOIN. PostgreSQL has it, and SQLite does from version 3.39."
+  },
+  {
+    "id": "sql-joins-032",
+    "type": "predict",
+    "topic": "joins",
+    "level": 2,
+    "mood": "arcade",
+    "doodle": "game",
+    "hook": "Boss round: orders per category, unordered dishes included.",
+    "code": "SELECT m.category,\n  COUNT(o.id) AS times\nFROM menu AS m\nLEFT JOIN orders AS o\nON o.item_id = m.id\nGROUP BY m.category\nORDER BY m.category;",
+    "options": [
+      "category | times\nDrink | 3\nMeal | 1\nSnack | 3\nSweet | 0",
+      "category | times\nDrink | 3\nMeal | 1\nSnack | 3\nSweet | 1",
+      "category | times\nDrink | 3\nMeal | 1\nSnack | 3",
+      "category | times\nDrink | 2\nMeal | 1\nSnack | 2\nSweet | 1"
+    ],
+    "answer": "category | times\nDrink | 3\nMeal | 1\nSnack | 3\nSweet | 0",
+    "explanation": "LEFT JOIN keeps Gulab Jamun with a NULL order id, and COUNT(o.id) skips NULLs, so Sweet gets 0. Drink: Chai twice, Lassi once. COUNT(*) would count Sweet's NULL row as 1."
+  },
+  {
+    "id": "sql-joins-033",
+    "type": "syntax",
+    "topic": "joins",
+    "level": 1,
+    "tags": [
+      "try-it"
+    ],
+    "doodle": "rocket",
+    "hook": "Build two tiny tables and join them yourself.",
+    "code": "CREATE TABLE kids\n(id INTEGER, name VARCHAR(30));\nCREATE TABLE toys\n(kid_id INTEGER, toy VARCHAR(30));\nINSERT INTO kids VALUES\n(1, 'Asha'), (2, 'Ravi');\nINSERT INTO toys VALUES\n(1, 'Kite'), (1, 'Top');\nSELECT name, toy\nFROM kids\nLEFT JOIN toys ON kid_id = id\nORDER BY name, toy;",
+    "output": "name | toy\nAsha | Kite\nAsha | Top\nRavi | NULL",
+    "body": "Paste this into the free `sqlite3` program on a computer, or any online SQL playground. Ravi has no toy, so LEFT JOIN gives him NULL. Then play: change `LEFT JOIN` to `JOIN` and watch Ravi vanish, or add `WHERE toy IS NULL`. Guess each result before you run it."
+  }
+]
