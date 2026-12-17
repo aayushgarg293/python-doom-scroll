@@ -1,1 +1,246 @@
-[]
+[
+  {
+    "id": "js-basics-001",
+    "type": "syntax",
+    "topic": "basics",
+    "level": 1,
+    "doodle": "sparkle",
+    "hook": "Your very first line of JavaScript says hello.",
+    "code": "console.log('Hello, world!');",
+    "output": "Hello, world!",
+    "body": "`console.log()` shows whatever is inside its brackets. The words sit inside quotes so JavaScript knows they're text to show, not instructions to follow. Almost every programmer's first program is some version of this line."
+  },
+  {
+    "id": "js-basics-002",
+    "type": "quiz",
+    "topic": "basics",
+    "level": 1,
+    "hook": "JavaScript and Java. Same thing, right?",
+    "options": [
+      "No, they're two different languages",
+      "Yes, JavaScript is the new Java",
+      "Yes, JavaScript is a small part of Java",
+      "No, JavaScript is a coffee brand"
+    ],
+    "answer": "No, they're two different languages",
+    "explanation": "JavaScript is its own programming language. It borrowed Java's name in 1995 to ride its fame, but the two work very differently.",
+    "body": "A **programming language** is a way to write instructions a computer can follow. JavaScript began as the language of web pages: menus, buttons, games. Today it also runs servers and phone apps."
+  },
+  {
+    "id": "js-basics-003",
+    "type": "syntax",
+    "topic": "basics",
+    "level": 1,
+    "doodle": "chai",
+    "hook": "Words need quotes. Numbers don't.",
+    "code": "console.log('Chai is ready');\nconsole.log(42);",
+    "output": "Chai is ready\n42",
+    "body": "Text in quotes is called a **string**: JavaScript shows it letter for letter. A number needs no quotes. `console.log` happily shows either one."
+  },
+  {
+    "id": "js-basics-004",
+    "type": "predict",
+    "topic": "basics",
+    "level": 1,
+    "hook": "Will JavaScript do the maths here?",
+    "note": "look at the quotes",
+    "code": "console.log('2 + 3');",
+    "options": [
+      "5",
+      "2 + 3",
+      "23",
+      "Error"
+    ],
+    "answer": "2 + 3",
+    "explanation": "Anything inside quotes is plain text. JavaScript shows it exactly as written and doesn't do the maths."
+  },
+  {
+    "id": "js-basics-005",
+    "type": "predict",
+    "topic": "basics",
+    "level": 1,
+    "hook": "Same maths, but the quotes are gone.",
+    "code": "console.log(2 + 3);",
+    "options": [
+      "5",
+      "2 + 3",
+      "23",
+      "Error"
+    ],
+    "answer": "5",
+    "explanation": "Without quotes, 2 + 3 is maths. JavaScript works out the answer first, then shows it."
+  },
+  {
+    "id": "js-basics-006",
+    "type": "syntax",
+    "topic": "basics",
+    "level": 1,
+    "doodle": "samosa",
+    "hook": "Two console.log lines means two lines on screen.",
+    "code": "console.log('Chai');\nconsole.log('Samosa');",
+    "output": "Chai\nSamosa",
+    "body": "JavaScript runs your code from top to bottom, one line at a time. Each `console.log` starts its text on a fresh line."
+  },
+  {
+    "id": "js-basics-007",
+    "type": "predict",
+    "topic": "basics",
+    "level": 1,
+    "doodle": "cricket",
+    "hook": "Text and a number in one go. What shows up?",
+    "code": "console.log('Virat scored', 82);",
+    "options": [
+      "Virat scored 82",
+      "Virat scored, 82",
+      "Virat scored82",
+      "Error"
+    ],
+    "answer": "Virat scored 82",
+    "explanation": "A comma lets console.log show several things at once. It drops the comma and puts one space between them."
+  },
+  {
+    "id": "js-basics-008",
+    "type": "truefalse",
+    "topic": "basics",
+    "level": 1,
+    "hook": "console.log(2 + 3) and console.log('2 + 3') show the same thing.",
+    "answer": "False",
+    "explanation": "Without quotes, JavaScript does the maths and shows 5. With quotes, it's text, so it shows 2 + 3 exactly.",
+    "proof": "console.log(String(2 + 3) === '2 + 3');"
+  },
+  {
+    "id": "js-basics-009",
+    "type": "syntax",
+    "topic": "basics",
+    "level": 1,
+    "doodle": "speech",
+    "hook": "Two slashes, and JavaScript ignores the rest of the line.",
+    "code": "// A note for humans\n/* This kind of note\n   can cover many lines */\nconsole.log('Chai time');",
+    "output": "Chai time",
+    "body": "`//` starts a **comment**: a note for people reading your code. JavaScript skips everything after it on that line. For a longer note, wrap it in `/*` and `*/`. Use comments to explain *why* your code does something."
+  },
+  {
+    "id": "js-basics-010",
+    "type": "predict",
+    "topic": "basics",
+    "level": 1,
+    "hook": "One of these lines is secretly switched off.",
+    "note": "see the // ?",
+    "code": "// console.log('Hi');\nconsole.log('Bye');",
+    "options": [
+      "Hi\nBye",
+      "Bye",
+      "Hi",
+      "Error"
+    ],
+    "answer": "Bye",
+    "explanation": "The first line starts with //, so it's a comment. JavaScript skips it and only runs the second line."
+  },
+  {
+    "id": "js-basics-011",
+    "type": "predict",
+    "topic": "basics",
+    "level": 1,
+    "hook": "console or Console? JavaScript can tell the difference.",
+    "note": "look at the C!",
+    "code": "Console.log('Hello');",
+    "error": "ReferenceError",
+    "options": [
+      "Hello",
+      "Console.log",
+      "Error",
+      "Nothing"
+    ],
+    "answer": "Error",
+    "explanation": "JavaScript is case-sensitive: Console and console are different words. Only lowercase console exists, so JavaScript stops.",
+    "body": "The error is a `ReferenceError`, JavaScript's way of saying \"I don't know that name.\" Node adds a hint: `Console is not defined`. A capital letter in the wrong place is one of the most common beginner bugs."
+  },
+  {
+    "id": "js-basics-012",
+    "type": "predict",
+    "topic": "basics",
+    "level": 2,
+    "hook": "Line 1 is perfect. Does it still get to print?",
+    "note": "count the quotes",
+    "code": "console.log('Chai');\nconsole.log('Samosa);",
+    "error": "SyntaxError",
+    "options": [
+      "Chai",
+      "Chai\nSamosa",
+      "Samosa",
+      "Error"
+    ],
+    "answer": "Error",
+    "explanation": "Line 2 has no closing quote. JavaScript checks the whole file before running any of it, so even line 1 never prints.",
+    "body": "This is a `SyntaxError`: the code breaks JavaScript's grammar rules. A missing quote or bracket anywhere in the file stops all of it, so not a single line runs."
+  },
+  {
+    "id": "js-basics-013",
+    "type": "truefalse",
+    "topic": "basics",
+    "level": 1,
+    "hook": "Forget the ; at the end, and the line usually still runs.",
+    "note": "we still write it",
+    "answer": "True",
+    "explanation": "JavaScript fills in most missing semicolons by itself. We write them anyway: they mark where each instruction ends, and they avoid a few rare surprises.",
+    "body": "The `;` ends a **statement**, one complete instruction, like a full stop ends a sentence. Every card in this pack puts one at the end, and so will your code.",
+    "proof": "const sum = 2 + 3\nconsole.log(sum === 5)"
+  },
+  {
+    "id": "js-basics-014",
+    "type": "truefalse",
+    "topic": "basics",
+    "level": 1,
+    "hook": "JavaScript reads your file from the top line down.",
+    "answer": "True",
+    "explanation": "JavaScript runs one line at a time, starting at the top. That's why the order of your lines matters.",
+    "proof": "let order = '';\norder = order + 'a';\norder = order + 'b';\nconsole.log(order === 'ab');"
+  },
+  {
+    "id": "js-basics-015",
+    "type": "quiz",
+    "topic": "basics",
+    "level": 1,
+    "doodle": "rocket",
+    "hook": "JavaScript grew up in browsers. Where else does it run?",
+    "options": [
+      "On your own computer, with Node",
+      "Nowhere else, only in browsers",
+      "Only inside Java apps",
+      "Only on Google's computers"
+    ],
+    "answer": "On your own computer, with Node",
+    "explanation": "Every web browser runs JavaScript, and a free program called Node runs it straight on your computer, no browser needed.",
+    "body": "Save your code in a file ending in `.js`, like `hello.js`. Then open a **terminal** (the window where you type commands to your computer) and type `node hello.js`. Node runs the file top to bottom."
+  },
+  {
+    "id": "js-basics-016",
+    "type": "predict",
+    "topic": "basics",
+    "level": 2,
+    "mood": "arcade",
+    "hook": "Boss level: quotes, maths and a comment in one file.",
+    "code": "console.log('Chai', 10 + 5);\n// console.log('Closed');\nconsole.log('10 + 5');",
+    "options": [
+      "Chai 15\n10 + 5",
+      "Chai 10 + 5\n15",
+      "Chai 15\nClosed\n10 + 5",
+      "Chai15\n15"
+    ],
+    "answer": "Chai 15\n10 + 5",
+    "explanation": "Line 1 does the maths and adds a space after Chai. Line 2 is a comment, so it's skipped. Line 3 is in quotes, so it's shown as text."
+  },
+  {
+    "id": "js-basics-017",
+    "type": "syntax",
+    "topic": "basics",
+    "level": 1,
+    "hook": "Your turn: make JavaScript say your name.",
+    "code": "// My first file\nconsole.log('My name is Riya');\nconsole.log('I like', 'chai');",
+    "output": "My name is Riya\nI like chai",
+    "body": "Install Node from nodejs.org. Make a file called `hello.js`, type these lines with your own name, then run `node hello.js`. Change the text and run it again. Typing it yourself teaches more than reading it ten times.",
+    "tags": [
+      "try-it"
+    ]
+  }
+]
