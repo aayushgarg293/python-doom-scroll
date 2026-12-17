@@ -192,5 +192,114 @@
     "doodle": "rocket",
     "hook": "Python 3.11 made simple recursive functions about 1.7 times faster.",
     "body": "Before 3.11, each call from one Python function to another also started a fresh call in CPython's C code, the program that runs Python. Python 3.11 (2022) skips that: it sets up the new call and jumps straight in. On simple recursive functions like factorial, the Python team measured about 1.7× faster."
+  },
+  {
+    "id": "dsa-world-021",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "speech",
+    "hook": "A future US president was asked a sorting question at Google.",
+    "body": "In November 2007, Google's CEO Eric Schmidt asked presidential candidate Barack Obama the most efficient way to sort a million 32-bit integers. Obama: \"I think the bubble sort would be the wrong way to go.\" Right! For a million items, bubble sort makes about half a trillion comparisons; merge sort, about 20 million.",
+    "code": "import math\nn = 1_000_000\nprint(n * n // 2)\nprint(round(n * math.log2(n)))",
+    "output": "500000000000\n19931569"
+  },
+  {
+    "id": "dsa-world-022",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "bug",
+    "hook": "Git can find the commit that broke your code by halving.",
+    "body": "Your app worked 1,000 **commits** (saved snapshots) ago and is broken now. `git bisect` checks out the commit in the middle and asks you: good or bad? Each answer throws away half the suspects, so about 10 tests find the culprit, not 1,000. That's binary search, run over your project's history.",
+    "code": "import math\nsteps = math.log2(1000)\nprint(math.ceil(steps))",
+    "output": "10"
+  },
+  {
+    "id": "dsa-world-023",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "speech",
+    "note": "you'll write it this topic",
+    "hook": "Homebrew's creator said a tree question cost him a Google job.",
+    "body": "In June 2015 Max Howell, who wrote Homebrew, a popular tool for installing software on Macs, tweeted his take on a Google rejection: 90% of their engineers used his software, yet he couldn't invert a binary tree on a whiteboard. Inverting means swapping every node's left and right children. It's a few lines of recursion."
+  },
+  {
+    "id": "dsa-world-024",
+    "type": "fact",
+    "topic": "world",
+    "level": 2,
+    "doodle": "rocket",
+    "note": "B-tree: not a binary tree!",
+    "hook": "A database finds one row in a billion in about four hops.",
+    "body": "Reading from disk is slow, so databases keep indexes in **B-trees** (Bayer and McCreight, around 1970), trees with fat nodes: each holds hundreds of keys and points to hundreds of children. A binary tree needs about 30 levels for a billion rows; with 500 children per node, 4 are enough. PostgreSQL, MySQL and SQLite all use B-trees.",
+    "code": "import math\nrows = 1_000_000_000\nprint(math.ceil(math.log2(rows)))\nfat = math.log(rows, 500)\nprint(math.ceil(fat))",
+    "output": "30\n4"
+  },
+  {
+    "id": "dsa-world-025",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "arrow",
+    "hook": "Your laptop's folders are a tree, growing upside down.",
+    "body": "The top folder (`/` on Mac and Linux, a drive like `C:\\` on Windows) is the **root**. Each folder's contents are its children, and files, which hold nothing inside, are **leaves**. There's exactly one path from the root to any file: that's what makes it a tree. Searching every folder for a file is a tree walk."
+  },
+  {
+    "id": "dsa-world-026",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "squiggle",
+    "hook": "Every web page you open becomes a tree in your browser.",
+    "body": "Your browser reads a page's HTML and builds the **DOM** (Document Object Model): a tree. `<html>` is the root, with children `<head>` and `<body>`. Inside the body sit headings, paragraphs and links, each a node with children of its own. When JavaScript changes a page, it adds, removes or edits nodes in that tree."
+  },
+  {
+    "id": "dsa-world-027",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "heart",
+    "hook": "LinkedIn's 2nd and 3rd badges are a famous search in disguise.",
+    "body": "On LinkedIn, people you're connected to are 1st, their connections are 2nd, and theirs are 3rd. That number is how many steps away someone is, exactly what BFS finds as it spreads out from you level by level. Friends of friends, the 2nd ring, are the classic place to look for people you may know."
+  },
+  {
+    "id": "dsa-world-028",
+    "type": "fact",
+    "topic": "world",
+    "level": 2,
+    "doodle": "circle",
+    "hook": "Many languages clean up memory by walking a graph.",
+    "body": "A program's objects point at each other: a list holds strings, a node holds the next node. Many memory cleaners, called **garbage collectors**, start from the variables still in use and follow every pointer, marking each object they reach, like DFS or BFS with a visited set. Anything never reached can't be used again, so its memory is freed."
+  },
+  {
+    "id": "dsa-world-029",
+    "type": "fact",
+    "topic": "world",
+    "level": 2,
+    "doodle": "train",
+    "hook": "A web crawler explores the whole web like a maze.",
+    "body": "A **web crawler** starts from a few pages, queues every link it finds, visits them in turn, and keeps a visited set so no page is fetched twice. That's BFS. In 2001 Marc Najork and Janet Wiener crawled 328 million pages breadth-first and found that important, much-linked pages tend to turn up early."
+  },
+  {
+    "id": "dsa-world-030",
+    "type": "fact",
+    "topic": "world",
+    "level": 2,
+    "doodle": "sparkle",
+    "hook": "Sort a list of 50 items, and Python uses insertion sort.",
+    "body": "Insertion sort is O(n²), yet on a handful of items it's quick, with little bookkeeping. So Timsort, inside `sorted()` and `.sort()`, sorts any list under 64 items with a version of insertion sort. On longer lists, short stretches get topped up to 32–64 items the same way, then merged, merge-sort style. Real sorts mix algorithms."
+  },
+  {
+    "id": "dsa-world-031",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "snake",
+    "hook": "Before Python runs your code, it turns it into a tree.",
+    "body": "Python first reads your code into an **abstract syntax tree**. `total = price * 2` becomes an Assign node at the root, with two children: the name `total`, and a BinOp (binary operation) node whose own children are `price` and `2`. The `ast` module lets you peek. Then Python turns the tree into instructions and runs them.",
+    "code": "import ast\nsrc = \"total = price * 2\"\nline = ast.parse(src).body[0]\nprint(type(line).__name__)\nprint(type(line.value).__name__)",
+    "output": "Assign\nBinOp"
   }
 ]

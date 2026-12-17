@@ -206,5 +206,125 @@
     "body": "Wilhelm Ackermann's function calls itself inside its own call. In the version taught today, A(2, 3) is 9 and A(3, 3) is 61, but A(4, 2) is 2⁶⁵⁵³⁶ − 3, with 19,729 digits. It shows some functions can't be written with simple counted loops alone, but recursion handles them.",
     "code": "def A(m, n):\n    if m == 0:\n        return n + 1\n    if n == 0:\n        return A(m - 1, 1)\n    return A(m - 1, A(m, n - 1))\nprint(A(2, 3), A(3, 3))",
     "output": "9 61"
+  },
+  {
+    "id": "dsa-history-023",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "book",
+    "hook": "One of the first programs for a computer was a sort.",
+    "body": "In 1945 John von Neumann wrote a merging program for the EDVAC, a computer still being designed. It's the heart of merge sort: take two sorted piles, compare their top items, keep the smaller, repeat. Donald Knuth later studied the manuscript in a 1970 paper, \"Von Neumann's First Computer Program\"."
+  },
+  {
+    "id": "dsa-history-024",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "bug",
+    "note": "None is Python's null",
+    "hook": "Quicksort's inventor called another of his ideas a billion-dollar mistake.",
+    "body": "In 1965 Tony Hoare added the **null reference** to a language called ALGOL W: a pointer to nothing at all. Python's version is `None`, which ends every linked list and tree branch. In a 2009 talk he called it his \"billion-dollar mistake\", for the crashes it has caused since. So check first: `if node is None`."
+  },
+  {
+    "id": "dsa-history-025",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "speech",
+    "hook": "Timsort's inventor named it after himself, with a wink.",
+    "body": "In 2002 Tim Peters wrote a new sort for Python and explained it in a text file, `listsort.txt`, still inside Python's source code. It opens by calling it \"an adaptive, stable, natural mergesort, modestly called timsort (hey, I earned it <wink>)\". **Stable** means ties keep their order; **natural** means it uses stretches already in order."
+  },
+  {
+    "id": "dsa-history-026",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "bug",
+    "hook": "Trying to prove Python's sort correct uncovered a bug in 2015.",
+    "body": "A team of European researchers set out to prove Timsort correct, using a tool that checks every step of a proof. The proof wouldn't go through: the code broke a rule it relied on. On rare, giant lists, a small internal stack could overflow, and Java's copy of Timsort could crash. Python and Java were both patched."
+  },
+  {
+    "id": "dsa-history-027",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "idea",
+    "hook": "In 2022, Python's sort learned a better order for merging.",
+    "body": "Timsort finds **runs**, stretches already in order, then merges neighbouring runs until one sorted list is left. Which pair to merge first changes the total work. In 2018 J. Ian Munro and Sebastian Wild published **powersort**, a merge order proven close to the best. Tim Peters switched Python to it, and it shipped in Python 3.11 (2022)."
+  },
+  {
+    "id": "dsa-history-028",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "book",
+    "hook": "Binary search was first described in a 1946 summer course.",
+    "body": "In the summer of 1946, the Moore School in Philadelphia ran a course on building electronic computers. John Mauchly, co-designer of the ENIAC, lectured there and described finding an item in a sorted list by halving. Donald Knuth names it the first published mention of binary search."
+  },
+  {
+    "id": "dsa-history-029",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "speech",
+    "hook": "A famous book says bubble sort's best feature is its name.",
+    "body": "In *The Art of Computer Programming*, his giant series on algorithms, Donald Knuth wrote that \"the bubble sort seems to have nothing to recommend it, except a catchy name and the fact that it leads to some interesting theoretical problems.\" Its O(n²) comparisons lose badly to merge sort's O(n log n) on big lists."
+  },
+  {
+    "id": "dsa-history-030",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "game",
+    "hook": "The first tree that balances itself came from Moscow in 1962.",
+    "body": "A BST fed sorted numbers grows lopsided, like a linked list. In 1962 Georgy Adelson-Velsky and Evgenii Landis fixed that: if one side of a node gets 2 levels taller than the other, shuffle a few nodes to even it out. **AVL** is their initials. Adelson-Velsky also led the work behind Kaissa, the first world computer chess champion (1974)."
+  },
+  {
+    "id": "dsa-history-031",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "Around 1960, several people invented the same tree separately.",
+    "body": "P. F. Windley, Andrew Booth with Andrew Colin, and Thomas Hibbard each came up with it: smaller values go left, bigger go right, so every step down skips a whole branch. Hibbard's 1962 paper also showed how to delete a node, still taught as **Hibbard deletion**. Good ideas often arrive in several places at once."
+  },
+  {
+    "id": "dsa-history-032",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "question",
+    "note": "level by level",
+    "hook": "The shortest way out of a maze, found in 1959.",
+    "body": "In 1959 Edward F. Moore, at Bell Labs, published \"The Shortest Path Through a Maze\". Spread out from the start one step at a time: first every square 1 step away, then every square 2 steps away, and so on. The first time you touch the exit, you've found a shortest way out. That's BFS."
+  },
+  {
+    "id": "dsa-history-033",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "book",
+    "hook": "A 1945 search idea waited 27 years to be published.",
+    "body": "Konrad Zuse, builder of the Z3, one of the first working programmable computers, described breadth-first search in 1945, in a thesis on his programming language Plankalkül. He used it to find the connected parts of a **graph**: dots joined by lines. The thesis was rejected, and the work was only published in 1972."
+  },
+  {
+    "id": "dsa-history-034",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "squiggle",
+    "note": "the chalk is a visited set",
+    "hook": "A 19th-century rule escapes any maze. Coders still use it.",
+    "body": "Charles Pierre Trémaux's rule, written up in 1882 by Édouard Lucas (the Tower of Hanoi man): mark each passage you walk. At a new junction, take an unmarked path. Hit a dead end, or a junction you've seen before by a new path? Go back the way you came. Go deep, then back up: that's DFS."
+  },
+  {
+    "id": "dsa-history-035",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "star",
+    "hook": "A way of exploring mazes helped win computing's top prize.",
+    "body": "In the early 1970s John Hopcroft and Robert Tarjan showed how one DFS walk answers tricky questions about a graph, dots joined by lines, in linear time, O(n). One: can this circuit be drawn flat with no wires crossing? In 1986 they shared the Turing Award for their work on algorithms and data structures."
   }
 ]
