@@ -60,7 +60,6 @@
     "options": [
       "The code: chai_bill is broken",
       "The test on line 5: 3 cups cost 45",
-      "The test on line 3",
       "Nobody: AssertionError is normal"
     ],
     "answer": "The test on line 5: 3 cups cost 45",
@@ -414,20 +413,20 @@
     "level": 3,
     "mood": "arcade",
     "doodle": "game",
-    "hook": "Boss: pass mark is 40, and 2 passed. What's missing?",
+    "hook": "Boss: pass mark is 40. Which mark still needs a test?",
     "code": "def has_passed(mark):\n    return mark > 40",
     "files": {
       "test_marks.py": "from main import has_passed\ndef test_pass():\n    assert has_passed(75)\ndef test_fail():\n    assert not has_passed(12)\n"
     },
     "pytest": "2 passed",
     "options": [
-      "assert has_passed(100)",
-      "assert has_passed(40)",
-      "assert not has_passed(0)",
-      "assert not has_passed(-5)"
+      "100",
+      "40",
+      "0",
+      "-5"
     ],
-    "answer": "assert has_passed(40)",
-    "explanation": "A mark of exactly 40 should pass, but 40 > 40 is False. Both tests stayed far from the line. The new test fails, which is good news: change > to >= and it passes."
+    "answer": "40",
+    "explanation": "A mark of exactly 40 should pass, but 40 > 40 is False. Both tests stayed far from the line. assert has_passed(40) fails, which is good news: change > to >= and it passes."
   },
   {
     "id": "py-testing-030",

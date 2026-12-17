@@ -6,7 +6,7 @@ By now the reader can write real programs: classes, recursion, searching, their 
 
 These are the habits that separate "it works on my laptop" from code other people can use. The writers work from this file, so make changes here first.
 
-**Status:** waves 9 and 10 done: topics 26–29, the `traceback` field, `pick` cards checked with ruff, and 20 facts bring the pack to 977 cards. The stage 3 cover waits for its Codex image. Next: wave 11.
+**Status:** waves 9–11 done: topics 26–31, the `traceback` field, `pick` cards checked with ruff, refactor cards (`before`), real pytest runs (`pytest`) and 30 facts bring the pack to 1,044 cards. The stage 3 cover waits for its Codex image. Next: wave 12 (type hints, then the stage 3 projects).
 
 ## What stays the same
 
