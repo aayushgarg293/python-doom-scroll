@@ -87,7 +87,7 @@ function revealSpace(card: Card, answered: boolean, expanded: boolean, width: nu
     if (answered) return 0;
     // The verdict and what both snippets print replace the "tap one" hint.
     const verdict = 18 + 40 + 8 + lines(card.explanation) * lineHeight + (card.body ? 36 : 0);
-    return Math.max(0, verdict + (card.output !== undefined ? 80 + 26 * card.output.split('\n').length : 0) - 34);
+    return Math.max(0, verdict + (card.output !== undefined ? 8 + 23 * card.output.split('\n').length : 0) - 34);
   }
   const answerable = card.type === 'predict' || card.type === 'quiz' || card.type === 'truefalse';
   if (answerable) {

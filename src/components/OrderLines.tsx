@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { shuffledLines } from '../engine/answer';
-import { tokenizeLine } from '../engine/highlight';
+import { showTabs, tokenizeLine } from '../engine/highlight';
 import type { Card } from '../engine/types';
 import { fonts, ink, type Skin } from '../theme';
 import { OutputBlock } from './CodeBlock';
@@ -118,7 +118,7 @@ export function OrderLines({ card, skin, language, chosen, onAnswer, compact, no
               pressed && styles.pressed,
             ]}
           >
-            <Text style={[styles.tileText, { color: pixel ? '#C9FFE0' : ink }, compact && styles.tileTextCompact]}>{line}</Text>
+            <Text style={[styles.tileText, { color: pixel ? '#C9FFE0' : ink }, compact && styles.tileTextCompact]}>{showTabs(line)}</Text>
           </Pressable>
         ))}
       </View>

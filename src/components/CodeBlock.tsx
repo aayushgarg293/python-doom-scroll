@@ -1,6 +1,6 @@
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
-import { tokenizeLine } from '../engine/highlight';
+import { showTabs, tokenizeLine } from '../engine/highlight';
 import { typedLines } from '../engine/typed';
 import { cream, fonts, ink, type Skin } from '../theme';
 
@@ -224,7 +224,7 @@ export function TracebackBlock({ traceback, skin, compact }: TracebackProps) {
               last && styles.tracebackLast,
             ]}
           >
-            {line === '' ? ' ' : line}
+            {line === '' ? ' ' : showTabs(line)}
           </Text>
         );
       })}

@@ -2,7 +2,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import type { Card } from '../engine/types';
 import { fonts, ink, type Skin } from '../theme';
-import { CodeBlock, OutputBlock } from './CodeBlock';
+import { CodeBlock } from './CodeBlock';
 
 interface Props {
   card: Card;
@@ -76,7 +76,11 @@ export function PickCode({ card, skin, language, chosen, onAnswer, compact, note
       })}
       {note}
       {answered && card.output !== undefined ? (
-        <OutputBlock output={card.output} skin={skin} compact={compact} label="BOTH PRINT" />
+        // A slim line, not a sticker: two snippets already make this a tall card.
+        <View style={styles.both}>
+          <Text style={[styles.bothLabel, { color: skin.inkSoft }, arcade && styles.bothLabelPixel]}>{arcade ? 'BOTH PRINT' : 'both print'}</Text>
+          <Text style={[styles.bothText, { color: skin.ink }]}>{card.output === '' ? '(nothing)' : card.output}</Text>
+        </View>
       ) : !answered ? (
         <Text style={[styles.hint, { color: skin.inkSoft }, arcade && styles.hintPixel]}>
           {arcade ? 'PICK THE CLEANER CODE ↑' : 'tap the one that reads better ↑'}
@@ -96,6 +100,10 @@ const styles = StyleSheet.create({
   letter: { fontFamily: fonts.display, fontSize: 15, width: 30, height: 30, lineHeight: 26, textAlign: 'center', borderRadius: 15, overflow: 'hidden' },
   tag: { fontFamily: fonts.hand, fontSize: 15, paddingHorizontal: 8, borderRadius: 8, overflow: 'hidden' },
   tagPixel: { fontFamily: fonts.pixel, fontSize: 10, lineHeight: 14, paddingVertical: 4 },
+  both: { flexDirection: 'row', alignItems: 'baseline', gap: 10, marginTop: 8 },
+  bothLabel: { fontFamily: fonts.hand, fontSize: 16 },
+  bothLabelPixel: { fontFamily: fonts.pixel, fontSize: 10 },
+  bothText: { fontFamily: fonts.monoBold, fontSize: 16, lineHeight: 23, flexShrink: 1 },
   hint: { fontFamily: fonts.hand, fontSize: 17, marginTop: 10 },
   hintPixel: { fontFamily: fonts.pixel, fontSize: 12 },
 });
