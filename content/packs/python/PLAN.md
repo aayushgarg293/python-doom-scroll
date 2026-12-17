@@ -5,7 +5,7 @@ never coded and has just finished topics 1–7 (print, variables, numbers,
 strings, input, comparisons, if/else). Each idea builds only on what came
 before it. The writers work from this file, so change it here first.
 
-**Status:** the beginner path (topics 1–17) is done: waves 1–4 shipped, 564 cards including facts. Stage 2, thinking like a programmer, is under way (see [STAGE2.md](STAGE2.md)): waves 5–7 (topics 18–23) bring the pack to 787 cards. Next: wave 8, packages and the stage 2 projects.
+**Status:** the beginner path (topics 1–17) is done: waves 1–4 shipped, 564 cards including facts. Stage 2, thinking like a programmer, is done too (see [STAGE2.md](STAGE2.md)): waves 5–8 (topics 18–25) bring the pack to 848 cards. Next: stage 3, good habits, which gets its own detailed map first.
 
 ## How each topic is built
 
