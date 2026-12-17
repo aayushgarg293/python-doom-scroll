@@ -172,6 +172,9 @@
     "cards/07-null.json",
     "cards/08-joins.json",
     "cards/09-changing.json",
+    "cards/10-create.json",
+    "cards/11-subqueries.json",
+    "cards/12-case.json",
     "cards/history.json",
     "cards/world.json"
   ]
