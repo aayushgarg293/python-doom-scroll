@@ -7,7 +7,7 @@ Stage 2 gives them the tools that make programs **shorter** (comprehensions,
 functions as values), **organised** (classes) and **smarter** (recursion,
 algorithms). The writers work from this file, so change it here first.
 
-**Status:** waves 5–6 done (topics 18–21: 127 cards with 12 put-in-order cards, plus 24 facts and the stage cover), 716 cards in the pack. Next: wave 7, recursion and algorithms.
+**Status:** waves 5–7 done (topics 18–23: 187 cards with 18 put-in-order cards, plus 35 facts and the stage cover), 787 cards in the pack. Next: wave 8, packages and the stage 2 projects.
 
 ## What stays the same
 
@@ -210,9 +210,9 @@ this stage's ideas:
   Hoare's quicksort.
 - Used in wave 6: Alan Kay naming "object-oriented", Smalltalk at Xerox PARC,
   C with Classes, Java's first name (Oak), Barbara Liskov.
-- Still to use: in 2006, a bug was found in the binary search Java had
-  shipped for years, in a line that worked out the middle (wave 7, with
-  binary search).
+- Used in wave 7: the 2006 Java binary search bug, Dijkstra's café, the
+  Tower of Hanoi, Fibonacci numbers in Indian poetry, Knuth's reward
+  cheques, binary search's 16 years to a correct version.
 
 ## Decided
 
