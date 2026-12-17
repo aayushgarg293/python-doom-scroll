@@ -1,0 +1,592 @@
+# DSA pack: content plan
+
+The map for the DSA pack (data structures and algorithms, in Python), pack #3
+in the same app, beside Python and SQL. The writers work from this file, so
+change it here first.
+
+**Status:** draft, waiting for Aayush's OK. No cards written yet.
+
+## Who it's for
+
+Students getting ready for placements and coding interviews who have finished
+the Python pack. They can write loops, functions, dictionaries, classes and a
+little recursion, and they've met Big O, linear and binary search and bubble
+sort once (Python topics 22–23). They have not met stacks, linked lists,
+trees, graphs, heaps or dynamic programming.
+
+The goal: by the end they can look at a problem, name the pattern (two
+pointers, hashing, BFS, a heap, DP), say how fast their answer is in Big O,
+and write the classic interview problems from memory.
+
+Plain words still rule. Every DSA word (array, pointer, node, edge, O(n log n),
+memo) is explained the first time it shows up. One idea per card.
+
+## The pack
+
+- `pack.json`: id `dsa`, name **DSA**, `language`: **Python** (so errors read
+  "Python stops with an IndexError" and tracebacks are labelled "PYTHON
+  SAYS"; the field is new, added when merging the Python branch), `runner`:
+  `python`, `idPrefix`: `dsa-`.
+- Tagline: "Crack coding interviews, one card at a time" (≤ 10 words).
+- Picker colours: **neel, mint, haldi**.
+- Sprinkle topics: `history` ("Algorithm stories", zine mood) and `world`
+  ("Algorithms in the wild"), one fact every 5 path cards.
+- Levels: 1 for the first ideas of a topic, 2 for most cards, 3 for
+  interview-hard cards and each boss.
+- Moods: each topic's boss card is arcade. History facts are zine. About 1
+  card in 8 wears a mood, as in the other packs.
+
+## How a DSA card is checked
+
+Cards are Python, so `scripts/verify_cards.py` already runs them all: printed
+output, crashes, tracebacks, bug fixes, put-in-order swaps, true/false
+proofs. On top of that:
+
+- **Speed claims are proved by counting, never by timing.** A card that says
+  "O(n²)" either is a quiz (no code to run), or shows a step counter: add 1
+  inside the loop, run it for n and 2n, and print both counts, so the reader
+  sees the work grow 4× when the input doubles (2× for O(n), +1 for O(log n)).
+  True/false cards about speed get a `proof` that prints `True` from such a
+  comparison (`print(steps(200) == 4 * steps(100))`).
+- **New checker rule:** code that imports `time` or `timeit` is refused in
+  every pack (the Python pack has none today), because a timing changes from
+  run to run and from phone to phone.
+- **Sets and dictionaries:** print `sorted(...)` or a length, never a raw set
+  (the checker already re-runs code with sets 12 times).
+- **Long algorithms.** Code stays at 7 lines of about 34 characters (try-it
+  cards 12). Merge sort or Dijkstra don't fit, so a card can (a) keep a helper
+  in a little module, `files: {"sorts.py": ...}`, which the app shows as a
+  labelled code block and the checker imports (already built); (b) show one
+  piece of the algorithm per card, as a series does; or (c) end the topic
+  with a 12-line try-it card holding the whole thing.
+- **Put-in-order cards suit algorithms**: where the base case goes, the
+  two-pointer loop, BFS's pop-then-push, swap-then-recurse. The checker's
+  neighbour-swap rule makes sure only one order works, so each order card
+  must print something that changes when two lines swap (a step counter or
+  the visit order usually does it).
+
+## A new card type: `trace` (proposal, needs your OK before I build it)
+
+Interviewers ask you to "dry-run" your code: write a table of the variables
+after each pass of the loop. A trace card is that table with one cell
+missing.
+
+```json
+{
+  "id": "dsa-arrays-014",
+  "type": "trace",
+  "topic": "arrays",
+  "level": 2,
+  "hook": "Two pointers walk inwards. What is right on the third row?",
+  "code": "nums = [1, 3, 4, 6, 9]\nleft, right = 0, 4\nwhile nums[left] + nums[right] != 10:\n    if nums[left] + nums[right] < 10:\n        left += 1\n    else:\n        right -= 1",
+  "watch": ["left", "right"],
+  "rows": [["0", "4"], ["0", "3"], ["1", "3"]],
+  "blank": [2, 1],
+  "options": ["2", "3", "4", "1"],
+  "answer": "3",
+  "explanation": "1 + 6 is 7, too small, so left steps right; right stays at 3."
+}
+```
+
+- **What it shows:** the code, then a small table: one column per `watch`
+  variable, one row per pass of the first loop (the first row is the values
+  just before the loop starts). One cell shows a "?" sticker; you pick its
+  value from the options, and the cell fills in. Up to 6 rows and 4 columns,
+  so it fits a phone.
+- **How it's checked:** the checker runs the code with Python's tracing hook
+  (`sys.settrace`) and records the watched variables (as Python would print
+  them) just before the first loop starts and at the end of each pass. That
+  recording must equal `rows` exactly, `rows[blank]` must equal `answer`,
+  and the answer must be one of the options. The rows are never typed by hand
+  without being checked.
+- **App work:** a `TraceTable` component in the card's skin (home, arcade and
+  zine), a "FILL THE TABLE" label, and the same answer flow as predict cards.
+  Engine, checker, types and tests in the usual places; no Python on the
+  phone.
+- **Why a new type:** a predict card can only ask about the end result. Most
+  interview mistakes happen mid-loop (a pointer moved one step too far, a
+  queue popped in the wrong order), and a trace card puts the finger exactly
+  there. It also works for BFS (the queue after each step), insertion sort
+  (the list after each pass) and DP (the table filling up).
+
+About 2 trace cards per topic, so about 35 in the pack. If you'd rather not,
+those slots become predict cards and the plan doesn't change otherwise.
+
+## Mix per topic
+
+About 2/3 active cards (predict, quiz, true/false, spot the bug, put in order,
+trace) and 1/3 syntax cards that teach. One arcade boss near the end and a
+try-it card last ("now write it yourself in a real file"). Each topic reuses
+earlier ones on purpose: hashing inside two-sum, a deque inside BFS, recursion
+inside trees.
+
+Type mix legend: S syntax, P predict, Q quiz, TF true/false, B bug, O order,
+T trace.
+
+## The waves
+
+One writer subagent per topic, each editing only its own card file; I review
+every card, then commit per topic and push.
+
+| Wave | Topics | Path cards | Engine work |
+|---|---|---|---|
+| 1 | 1 Big O, 2 Arrays & two pointers, 3 Strings, 4 Hashing | 108 | The pack itself, the timing rule, the trace type (if approved) |
+| 2 | 5 Stacks, 6 Queues, 7 Linked lists, 8 Recursion review | 88 | |
+| 3 | 9 Sorting, 10 Binary search, 11 Trees & BST, 12 BFS / DFS | 118 | |
+| 4 | 13 Heaps, 14 Greedy, 15 DP basics, 16 Graphs | 100 | |
+| 5 | 17 Classic interview problems (8 series) | 48 | |
+
+That's about **462 path cards and 92 facts, about 554 cards**. After each wave:
+a new build, a few days of use, then adjust the next wave.
+
+---
+
+## 1. Why DSA, and Big O by counting steps (28 cards)
+
+Colours: **neel, mint, haldi**. Mix: S 9, P 7, Q 5, TF 4, O 2, T 1.
+
+- Why interviews ask DSA: the same problem, a slow way and a fast way
+- A data structure is how you keep data; an algorithm is the steps you run on it
+- Counting steps with a counter (review of Python topic 23)
+- The doubling test: run for n and 2n, compare the counts (2× → O(n), 4× → O(n²), +1 → O(log n), same → O(1))
+- Drop the constants: 3n + 5 steps is still O(n)
+- Keep the biggest term: n² + n is O(n²)
+- Two loops one after another add (O(n)); one inside the other multiply (O(n²))
+- A loop that halves is O(log n); 1,000,000 items → about 20 halvings
+- O(n log n), the speed of good sorting
+- Best, worst and average case (linear search finds it first, or last)
+- Space: how much extra memory; a new list of n items is O(n) space
+- What Python's own operations cost: `list[i]` O(1), `x in list` O(n), `append` O(1), `insert(0, x)` O(n)
+
+Mistakes it targets: thinking O(2n) is faster than O(n) in Big O terms;
+adding nested loops instead of multiplying; trusting one timing.
+Boss: four snippets with step counters, which one is O(n²)?
+Try it: write a step counter for your own loop and double its input.
+
+Fact ideas: Paul Bachmann introduced the O notation in 1894, for maths, long
+before computers; Donald Knuth's 1976 paper "Big Omicron and Big Omega and Big
+Theta" brought Ω and Θ to computing; the travelling salesman problem and why
+nobody knows a fast answer (P vs NP is one of the Clay Institute's $1 million
+Millennium Prize problems).
+
+## 2. Arrays and two pointers (28 cards)
+
+Colours: **cobalt, haldi, gulabi**. Mix: S 8, P 7, Q 3, TF 2, B 3, O 2, T 3.
+
+- An array is items side by side in memory; a Python list is one, so `list[i]` is instant
+- Why `insert(0, x)` and `pop(0)` are slow: everything shifts
+- Prefix sums: add as you go, then any range total is one subtraction
+- Two pointers from both ends on a sorted list (pair that sums to a target)
+- Reverse a list in place with two pointers
+- Two pointers moving the same way: slow and fast (remove duplicates from a sorted list)
+- Sliding window: a fixed-size window slides along (best 3-over total in cricket)
+- Sliding window that grows and shrinks (shortest stretch with sum ≥ target)
+- Kadane's idea: the best run of consecutive overs (max subarray), level 3
+- 2D lists: a grid, `grid[row][col]`, and the `[[0] * 3] * 3` trap
+
+Mistakes: `while left <= right` vs `<` (off by one); moving the wrong
+pointer; the shared-row grid.
+Boss: trace a sliding window over 6 overs.
+Try it: move all zeros to the end of a list, in place.
+
+Fact ideas: Python lists over-allocate so `append` is usually instant
+(amortised O(1)); arrays start at 0 because the index is an offset from the
+start (Dijkstra's 1982 note "Why numbering should start at zero"); Kadane
+found his O(n) max-subarray answer in about a minute at a 1977 seminar, as
+told by Jon Bentley in *Programming Pearls*.
+
+## 3. Strings (24 cards)
+
+Colours: **gulabi, peacock, mint**. Mix: S 7, P 6, Q 3, TF 3, B 2, O 1, T 2.
+
+- Strings can't change, so `s += c` in a loop builds a new string each time; `"".join(parts)` is the fast way
+- Palindrome check with two pointers (and with `s[::-1]`)
+- Counting letters: a dictionary of counts, then `collections.Counter`
+- Anagram check: sorted letters, or equal counts
+- `ord()` and `chr()`: letters are numbers underneath (Caesar shift)
+- Longest run of the same letter (one pass)
+- Longest substring without repeats: a sliding window on text, level 3
+- Reverse the words of a sentence
+- Is one string a rotation of another (`b in a + a`)
+
+Mistakes: forgetting that case and spaces matter (`"Listen"` vs
+`"silent"`); slicing past the end (no error, just shorter).
+Boss: longest substring without repeats, trace the window.
+Try it: check whether a sentence is a palindrome, ignoring spaces.
+
+Fact ideas: Unicode and why `len("नमस्ते")` is 6, not 3 (letters vs code
+points); the Rabin–Karp string search (1987) uses hashing to find text fast;
+Python strings cache small ones, so the same short text can be one object.
+
+## 4. Hashing: dicts and sets (28 cards)
+
+Colours: **mint, sindoor, neel**. Mix: S 8, P 7, Q 4, TF 3, B 2, O 1, T 3.
+
+- A hash turns a key into a number that says where to look, so lookup is O(1) on average
+- `hash("chai")` changes between runs (print `hash(5)` only: small ints are steady); why keys must not change (lists can't be keys)
+- Sets for "have I seen this?" (first repeated roll number)
+- Dicts for counting (most common score)
+- Dicts for "where did I see it?" (value → index): the heart of two-sum
+- Grouping: anagrams grouped under their sorted letters
+- `defaultdict` and `Counter` (light)
+- Set maths for interview questions: common friends `&`, all students `|`
+- Collisions in plain words, and why the worst case is O(n)
+- When a sorted list beats a set (you need order)
+
+Mistakes: `x in list` inside a loop (accidental O(n²)); printing a raw
+set; mutating a dict while looping over it (RuntimeError).
+Boss: two-sum with a dict, count how many lookups it makes.
+Try it: find the first non-repeating letter in a word.
+
+Fact ideas: Hans Peter Luhn described hashing in an IBM memo in 1953;
+Python dicts keep insertion order (CPython 3.6, guaranteed from 3.7), thanks
+to Raymond Hettinger's compact dict; Python randomises string hashes (since
+3.3) to stop "hash flooding" attacks shown in 2011.
+
+## 5. Stacks (22 cards)
+
+Colours: **haldi, neel, sindoor**. Mix: S 6, P 6, Q 3, TF 2, B 2, O 2, T 1.
+
+- A stack: last in, first out, like a pile of plates; a list's `append` and `pop`
+- `pop()` from an empty list → IndexError; peek with `stack[-1]`
+- Undo and the browser's back button
+- Valid brackets: push openers, pop on closers
+- Reverse with a stack
+- The call stack: recursion is a stack in disguise (review)
+- Monotonic stack: next greater score for each match, level 3
+- Evaluate reverse Polish notation (`3 4 + 2 *`)
+
+Mistakes: checking `stack[-1]` without checking it's empty; leftover
+openers mean not balanced.
+Boss: trace the stack through `{[()]}`.
+Try it: an undo button for a text editor (a list of moves).
+
+Fact ideas: Friedrich Bauer and Klaus Samelson patented the stack idea in
+1957 (the "Kellerprinzip", cellar principle); reverse Polish notation and the
+HP calculators that used it; Alan Turing's 1945 ACE design already kept
+return addresses in a pile ("bury" and "unbury").
+
+## 6. Queues: deque (18 cards)
+
+Colours: **peacock, gulabi, haldi**. Mix: S 6, P 4, Q 3, TF 2, O 1, T 2.
+
+- A queue: first in, first out, like the chai counter line
+- Why `list.pop(0)` is slow (everything shifts; counter proof)
+- `collections.deque`: `append`, `popleft`, both O(1)
+- `appendleft`, and a deque as a stack and a queue at once
+- `deque(maxlen=3)`: the last three overs
+- A printer queue / ticket counter simulation
+- The queue that BFS will use (set-up for topic 12)
+
+Mistakes: `deque.pop()` takes from the right, not the left;
+`deque[0]` peeks the front.
+Boss: trace a ticket queue with arrivals and serves.
+Try it: a hot potato game with `rotate`.
+
+Fact ideas: Agner Krarup Erlang founded queueing theory in 1909 studying
+Copenhagen's telephone exchange; "deque" is said "deck"; Python's `queue`
+module is for threads, `collections.deque` is the everyday one.
+
+## 7. Linked lists, with classes (28 cards)
+
+Colours: **sindoor, cobalt, mint**. Mix: S 9, P 7, Q 3, TF 2, B 3, O 2, T 2.
+
+- A node: a value and a `next`; `class Node` with `__init__` (review of classes)
+- Linking three nodes by hand, walking with `while node:`
+- Printing a list as `1 -> 2 -> 3`
+- Add at the front: O(1); add at the end: O(n) without a tail
+- Delete a node by skipping it
+- Length, search and sum by walking
+- Reverse a linked list: `prev`, `curr`, `nxt` (order card and trace card)
+- Fast and slow pointers: the middle node
+- Cycle detection (Floyd's tortoise and hare), level 3
+- Merge two sorted linked lists (set-up for topic 17)
+- Linked list vs Python list: when each wins
+
+Mistakes: losing the rest of the list by overwriting `next` too early;
+`node.next.next` on the last node (AttributeError on None); walking with
+`head` and losing the start.
+Boss: reverse a 4-node list, trace prev/curr each step.
+Try it: a linked list class with `push` and `__str__`.
+
+Fact ideas: Allen Newell, Cliff Shaw and Herbert Simon invented linked lists
+for their 1956 IPL language; Lisp (1958) is built on them, and `car`/`cdr`
+are named after IBM 704 hardware; Floyd's cycle-finding algorithm is named
+after Robert Floyd, though Knuth credits it to him without a paper.
+
+## 8. Recursion review (20 cards)
+
+Colours: **gulabi, haldi, cobalt**. Mix: S 5, P 6, Q 2, TF 2, B 2, O 2, T 1.
+
+Shorter, because Python topic 22 taught recursion; this topic is the interview
+version.
+
+- The recipe: base case, smaller problem, trust the call
+- Recursion on lists with indexes instead of slices (slices copy: O(n) each)
+- Power of a number by halving (`x ** n` in O(log n))
+- All subsets of a list: include it or not (2ⁿ results, count them)
+- All orders of three letters (permutations), level 3
+- Why naive Fibonacci is slow: count the calls for n = 10, 20 (set-up for DP)
+- Recursion depth: `sys.getrecursionlimit()` is 1000
+
+Mistakes: a base case that's never reached; forgetting to return the
+recursive result.
+Boss: how many subsets does a 4-item list have, and how many calls?
+Try it: flatten a list of lists of any depth.
+
+Fact ideas: Python has no tail-call optimisation, and Guido explained why in
+2009 blog posts; search Google for "recursion" and it asks "Did you mean:
+recursion"; the Tower of Hanoi puzzle (Édouard Lucas, 1883) needs 2ⁿ − 1 moves.
+
+## 9. Sorting (34 cards)
+
+Colours: **cobalt, mint, sindoor**. Mix: S 10, P 8, Q 5, TF 3, B 3, O 3, T 2.
+
+- Why sort: binary search, duplicates side by side, the top 3
+- Bubble sort review, and stopping early when nothing swapped
+- Selection sort: find the smallest, swap it to the front
+- Insertion sort: like sorting cards in your hand (trace: the list after each pass)
+- Counting the comparisons: all three are O(n²) (counter proof)
+- Merge sort: split, sort halves, merge (the merge step on its own first, as an order card)
+- Merge sort is O(n log n): count the work level by level
+- Quick sort: pick a pivot, smaller left, bigger right (a list-comprehension version)
+- Quick sort's bad day: already sorted input with the first item as pivot (count steps)
+- Stable sorting: ties keep their order (sort students by marks, names stay in order)
+- Python's own: `sorted`, `.sort()`, `key=`, `reverse=True`, sorting by two keys with a tuple
+- Which sort when: interviews want you to say "I'd use the built-in, O(n log n)"
+
+Mistakes: merge forgetting the leftovers of one half; quick sort dropping
+items equal to the pivot; `key=len()`.
+Boss: count comparisons of insertion sort on sorted vs reversed input.
+Try it: merge sort in 12 lines.
+
+Fact ideas: John von Neumann wrote merge sort in 1945 for the EDVAC; Tony
+Hoare invented quick sort in 1959 (the Python pack tells this, so here the
+angle is his later "billion-dollar mistake", null references); Tim Peters
+wrote Timsort for Python in 2002, and in 2015 researchers found a bug in it
+by formally proving it; Python 3.11 switched Timsort's merge rule to
+"powersort"; Barack Obama, asked how to sort a million integers at Google in
+2007, said "the bubble sort would be the wrong way to go".
+
+## 10. Binary search (26 cards)
+
+Colours: **haldi, peacock, gulabi**. Mix: S 7, P 6, Q 3, TF 2, B 4, O 2, T 2.
+
+- Review: halve a sorted list; O(log n) by counting guesses
+- The loop: `lo`, `hi`, `mid`, and `while lo <= hi` (trace card)
+- Off-by-one bugs: `hi = mid` vs `hi = mid - 1` (the endless loop, taught by quiz)
+- First position of a repeated value (keep searching left)
+- Insert position: where would it go?
+- `bisect.bisect_left` and `bisect_right`
+- Binary search on the answer: smallest daily speed to finish reading in time, level 3
+- Square root by binary search (whole numbers)
+- Search in a rotated sorted list (light, level 3)
+
+Mistakes: running it on an unsorted list; `mid = (lo + hi) / 2` gives a
+float → TypeError as an index.
+Boss: count the guesses to find the first 7 in a list of 1,000 sevens and eights.
+Try it: a binary search that returns the insert position.
+
+Fact ideas: the Python pack already tells the 2006 Java bug (Joshua Bloch,
+`(low + high) / 2` overflowing) and the 16 years to a correct version, so
+here the angle is why Python can't overflow (its whole numbers grow as big as
+needed) as a true/false card with proof; `git bisect` finds the commit that
+broke your code by binary search; John Mauchly described binary search in
+1946.
+
+## 11. Trees and BST (32 cards)
+
+Colours: **mint, neel, gulabi**. Mix: S 10, P 8, Q 4, TF 3, B 2, O 2, T 3.
+
+- A tree: a root, children, leaves; folders on your laptop are one
+- A binary tree node: `value`, `left`, `right`
+- Building a small tree by hand (the app shows the code; a drawing comes in a doodle)
+- Height and size by recursion
+- Preorder, inorder, postorder: where the print goes decides the order
+- A binary search tree: smaller left, bigger right
+- Insert and search in a BST, O(height)
+- Inorder on a BST gives sorted order
+- A lopsided BST is a linked list: O(n) (count steps for sorted inserts)
+- Validate a BST (the trap: checking only children), level 3
+- Lowest common ancestor in a BST, level 3
+- Invert a tree (swap left and right)
+
+Mistakes: forgetting `if node is None: return`; validating with only
+the parent; mixing up height (edges vs nodes).
+Boss: three traversals of one tree, which printed which?
+Try it: a BST class with `insert` and `inorder`.
+
+Fact ideas: Max Howell, who made Homebrew, tweeted in 2015 that Google
+turned him down because he couldn't invert a binary tree on a whiteboard;
+AVL trees (1962) by Georgy Adelson-Velsky and Evgenii Landis were the first
+self-balancing trees; B-trees (Bayer and McCreight, 1970) keep most databases
+fast.
+
+## 12. BFS / DFS (26 cards)
+
+Colours: **sindoor, haldi, peacock**. Mix: S 7, P 6, Q 3, TF 2, B 2, O 3, T 3.
+
+- Breadth-first: level by level, with a deque (pop left, push children)
+- BFS on a tree: level order (trace: the queue after each step)
+- Depth-first: go deep first, with recursion or a stack
+- DFS on a tree is preorder (review)
+- Grids as graphs: up, down, left, right neighbours
+- The visited set: why BFS on a grid loops forever without it (quiz)
+- Shortest path in steps on a grid: BFS, counting levels
+- Flood fill / counting islands, level 3
+- BFS vs DFS: which for shortest path, which for "is there any path?"
+
+Mistakes: marking visited too late (the same cell queued twice);
+`pop()` instead of `popleft()` turns BFS into DFS.
+Boss: BFS on a 3 × 3 grid, in what order are cells visited?
+Try it: count the islands in a small grid.
+
+Fact ideas: Edward F. Moore published BFS in 1959 to find the shortest
+path through a maze; Konrad Zuse described it in 1945, in a thesis rejected
+and published only in 1972; Charles Pierre Trémaux's 19th-century rule for
+walking out of any maze is depth-first search.
+
+## 13. Heaps: heapq (22 cards)
+
+Colours: **neel, gulabi, mint**. Mix: S 7, P 6, Q 3, TF 2, B 1, O 1, T 2.
+
+- A heap keeps the smallest on top; `heapq.heappush`, `heappop`, both O(log n)
+- `heapify` turns a list into a heap in O(n)
+- A heap list isn't sorted (`print(heap)` shows heap order)
+- Python's heapq is a min-heap; a max-heap with negative numbers
+- Top k: `heapq.nlargest(3, runs)`, and a size-k heap by hand, level 3
+- Tuples in a heap: `(priority, task)`
+- Merge sorted lists with a heap (light)
+- Heapsort in three lines, O(n log n)
+
+Mistakes: expecting `heap[1]` to be the second smallest; forgetting the
+minus sign when popping a max-heap.
+Boss: kth largest score with a size-k heap, trace the heap.
+Try it: a hospital queue where the most urgent patient goes first.
+
+Fact ideas: J. W. J. Williams invented the binary heap in 1964 for heapsort;
+the "heap" of memory has nothing to do with this heap; operating systems pick
+the next job from a priority queue.
+
+## 14. Greedy (20 cards)
+
+Colours: **peacock, cobalt, haldi**. Mix: S 6, P 5, Q 3, TF 3, B 1, O 1, T 1.
+
+- Greedy: take the best-looking choice now and never look back
+- Coins with Indian notes (500, 200, 100, 50, 20, 10): fewest notes, greedy works
+- Greedy fails for coins 1, 3, 4 and amount 6 (code shows 3 coins vs 2), true/false with proof
+- Activity selection: most talks in a day, sort by end time
+- Meeting rooms: do any two overlap? (sort by start)
+- Jump game: can you reach the end? level 3
+- Proving greedy is hard; when it's wrong, DP takes over (set-up for 15)
+
+Mistakes: sorting by start instead of end for activity selection;
+trusting greedy without a counter-example check.
+Boss: greedy vs the right answer on a tricky coin set.
+Try it: fewest notes for any amount.
+
+Fact ideas: David Huffman invented Huffman coding (1952) for a term paper so
+he could skip his MIT final exam, beating his professor's method; Joseph
+Kruskal (1956) and Robert Prim (1957) built cheapest networks greedily, and
+Vojtěch Jarník had found Prim's method in 1930.
+
+## 15. Dynamic programming basics (30 cards)
+
+Colours: **gulabi, sindoor, neel**. Mix: S 9, P 7, Q 4, TF 2, B 2, O 2, T 4.
+
+- The repeat problem: naive Fibonacci recomputes the same calls (counter, review of topic 8)
+- Memoisation: remember answers in a dict (count calls again: 177 → 19 for fib(10))
+- `functools.cache` does it for you
+- Bottom-up: fill a list from the start (trace: the table filling)
+- Only keep the last two: O(1) space
+- Climbing stairs (1 or 2 steps): how many ways?
+- Fewest coins for an amount (fixing topic 14's greedy failure)
+- House robber: best total without taking neighbours, level 3
+- Grid paths: ways to walk from top-left to bottom-right
+- Longest common subsequence (light, level 3)
+- How to spot DP: "how many ways", "the best", overlapping smaller problems
+
+Mistakes: a memo dict defined inside the function (forgets every call);
+off-by-one table size; wrong base cases (`ways[0] = 1`).
+Boss: count the calls of fib(20) with and without a memo.
+Try it: climbing stairs with 1, 2 or 3 steps at a time.
+
+Fact ideas: Richard Bellman named "dynamic programming" in the 1950s partly
+to hide maths research from a Secretary of Defense who hated the word, by his
+own account; Fibonacci-style counting appears in the work of Indian prosodists
+(Virahāṅka, Hemachandra) on poetic metres (the Python pack tells the Pingala
+angle, so this is the "count the ways" angle); diff tools and spell-checkers
+run DP (edit distance, Levenshtein 1965).
+
+## 16. Graphs (28 cards)
+
+Colours: **cobalt, haldi, sindoor**. Mix: S 9, P 6, Q 4, TF 2, B 2, O 2, T 3.
+
+- A graph: nodes and edges; friends, flights, roads
+- Directed vs undirected, weighted vs not
+- Adjacency list as a dict of lists (the everyday one) vs a matrix
+- Degree: count neighbours
+- BFS and DFS on a graph (review of 12, with a visited set)
+- Connected components: how many friend groups?
+- Cycle in an undirected graph (light)
+- Topological sort: course order from prerequisites (Kahn's algorithm with in-degrees), level 3
+- Dijkstra's shortest path with heapq, in two cards and a try-it, level 3
+- Which algorithm when: BFS for unweighted, Dijkstra for weights, topo sort for order
+
+Mistakes: adding an undirected edge only one way; a missing visited set;
+Dijkstra on negative weights (quiz).
+Boss: Dijkstra on a 4-city map, trace the distances.
+Try it: course schedule: can you finish every course?
+
+Fact ideas: Leonhard Euler's 1736 Königsberg bridges problem started graph
+theory; Edsger Dijkstra designed his shortest-path algorithm in about 20
+minutes at a café in Amsterdam in 1956, without pencil and paper (the Python
+pack tells this, so here it sits beside the Dijkstra cards, retold from his
+2001 interview); Google's PageRank (1998) ranks pages as a graph; the four
+colour theorem (1976) was the first major proof done with a computer.
+
+## 17. Classic interview problems, as series (48 cards, 8 series)
+
+Colours: **mint, cobalt, gulabi**. Each part is an active card where it can
+be; the last part is the whole solution as a try-it card (up to 12 lines).
+Each series ends with the Big O of the final answer.
+
+| # | Series | Parts, roughly |
+|---|---|---|
+| 1 | Two sum | the slow double loop (count pairs) → the dict idea → one pass → what if no answer → the whole program |
+| 2 | Valid brackets | one kind of bracket with a counter → three kinds need a stack → the matching dict → leftovers → whole program |
+| 3 | Reverse a linked list | the nodes → prev/curr/next (trace) → the loop → return the new head → whole program |
+| 4 | Best time to buy and sell a stock | double loop → track the lowest price so far → one pass → whole program |
+| 5 | Merge two sorted lists | two pointers on Python lists → leftovers → linked-list version → whole program |
+| 6 | Maximum subarray (Kadane) | all subarrays (count them) → running sum → reset when negative → whole program |
+| 7 | Number of islands | the grid → neighbours → DFS sink → count → whole program |
+| 8 | Climbing stairs | the recursion → memo → bottom-up → two variables → whole program |
+
+Fact ideas: FizzBuzz became an interview filter after Imran Ghory's and Jeff
+Atwood's 2007 posts; LeetCode-style "patterns" lists; a reminder card that
+interviewers grade talking through your idea, not just the code (as a quiz).
+
+---
+
+## Writing style for this pack
+
+- Hooks ≤ 12 words, curiosity first, no jargon in the hook.
+- Bodies ≤ 60 words; explanations one line of *why*, and for speed cards, the
+  Big O in it ("one pass, so O(n)").
+- Code ≤ 7 lines (aim for 5), lines ≤ 34 characters, try-it ≤ 12. Everyday
+  names with a light Indian flavour: `runs`, `train_seats`, `chai_queue`,
+  `marks`, `cities`; `i`, `j`, `lo`, `hi`, `mid`, `left`, `right`, `node` are
+  fine, since interviews use them and the cards teach them.
+- No Hindi or Hinglish words in the UI; Indian names in examples are fine.
+
+## Not in this plan (later, if the pack works)
+
+Tries, union-find, segment trees, bit manipulation, backtracking beyond
+subsets, advanced DP (knapsack, intervals), and a "mock interview" mode.
+
+## Open questions for Aayush
+
+1. Build the `trace` card type? (Recommended: yes.)
+2. 554 cards in 5 waves, or a smaller first wave to try the formats on your
+   phone first?
+3. Pack name on the picker: "DSA" or "DSA in Python"?
