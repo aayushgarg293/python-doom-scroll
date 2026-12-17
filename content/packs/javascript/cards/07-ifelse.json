@@ -1,1 +1,388 @@
-[]
+[
+  {
+    "id": "js-ifelse-001",
+    "type": "syntax",
+    "topic": "ifelse",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "JavaScript can make decisions. It starts with one tiny word.",
+    "code": "const age = 19;\nif (age >= 18) {\n  console.log('You can vote!');\n}",
+    "output": "You can vote!",
+    "body": "`if` checks a **condition**: a question with a true or false answer. The condition goes in round brackets `( )`, and the lines to run go in curly braces `{ }`, called a **block**. Here 19 >= 18 is true, so the block runs. If it were false, JavaScript would skip it."
+  },
+  {
+    "id": "js-ifelse-002",
+    "type": "predict",
+    "topic": "ifelse",
+    "level": 1,
+    "doodle": "chai",
+    "hook": "No chai left. Does the first line still print?",
+    "code": "const chaiLeft = 0;\nif (chaiLeft > 0) {\n  console.log('Pour a cup');\n}\nconsole.log('Kitchen closed');",
+    "options": [
+      "Pour a cup\nKitchen closed",
+      "Kitchen closed",
+      "Pour a cup",
+      "Error"
+    ],
+    "answer": "Kitchen closed",
+    "explanation": "0 > 0 is false, so JavaScript skips the block. The last line sits after the closing }, outside the if, so it always runs."
+  },
+  {
+    "id": "js-ifelse-003",
+    "type": "truefalse",
+    "topic": "ifelse",
+    "level": 1,
+    "hook": "Indenting a line is what puts it inside the if.",
+    "answer": "False",
+    "explanation": "The braces { } decide what's inside. JavaScript ignores the spaces at the start of a line; we indent by two spaces only so humans can see the block at a glance.",
+    "proof": "let hits = 0;\nif (false) {\nhits++;\n}\nconsole.log(hits === 1);"
+  },
+  {
+    "id": "js-ifelse-004",
+    "type": "predict",
+    "topic": "ifelse",
+    "level": 1,
+    "note": "spot what's missing",
+    "hook": "This pass checker has one tiny typo. What happens?",
+    "code": "const marks = 55;\nif marks > 40 {\n  console.log('Pass');\n}",
+    "error": "SyntaxError",
+    "options": [
+      "Pass",
+      "Nothing",
+      "Error"
+    ],
+    "answer": "Error",
+    "explanation": "The condition must sit inside round brackets: if (marks > 40). Without them JavaScript can't read the line, so it stops with a SyntaxError before anything runs."
+  },
+  {
+    "id": "js-ifelse-005",
+    "type": "quiz",
+    "topic": "ifelse",
+    "level": 1,
+    "doodle": "question",
+    "hook": "Only one of these if lines will actually work.",
+    "options": [
+      "if (marks >= 40) {",
+      "if marks >= 40 {",
+      "If (marks >= 40) {",
+      "if (marks >= 40):"
+    ],
+    "answer": "if (marks >= 40) {",
+    "explanation": "It needs a lowercase if, the condition in round brackets, then { to open the block. If with a capital I is a different word to JavaScript."
+  },
+  {
+    "id": "js-ifelse-006",
+    "type": "syntax",
+    "topic": "ifelse",
+    "level": 1,
+    "hook": "Want a plan B? That's exactly what else is for.",
+    "code": "const balance = 30;\nif (balance >= 50) {\n  console.log('Buy the ticket');\n} else {\n  console.log('Top up first');\n}",
+    "output": "Top up first",
+    "body": "`else` means *otherwise*. When the condition is false, JavaScript runs the else block instead. It has no condition of its own, and it sits right after the if's closing brace: `} else {`. One of the two blocks always runs."
+  },
+  {
+    "id": "js-ifelse-007",
+    "type": "predict",
+    "topic": "ifelse",
+    "level": 1,
+    "note": "> or >= ?",
+    "hook": "Exactly 35 marks. Pass or fail?",
+    "code": "const marks = 35;\nif (marks > 35) {\n  console.log('Pass');\n} else {\n  console.log('Fail');\n}",
+    "options": [
+      "Pass",
+      "Fail",
+      "Pass\nFail",
+      "Error"
+    ],
+    "answer": "Fail",
+    "explanation": "35 > 35 is false, because 35 isn't bigger than itself. So the else block runs. To let 35 pass, you'd need >=."
+  },
+  {
+    "id": "js-ifelse-008",
+    "type": "truefalse",
+    "topic": "ifelse",
+    "level": 1,
+    "hook": "An if and its else can both run at once.",
+    "answer": "False",
+    "explanation": "It's one or the other, never both. A true condition runs the if block, a false one runs the else block.",
+    "proof": "let runs = 0;\nconst rain = true;\nif (rain) {\n  runs++;\n} else {\n  runs++;\n}\nconsole.log(runs === 2);"
+  },
+  {
+    "id": "js-ifelse-009",
+    "type": "bug",
+    "topic": "ifelse",
+    "level": 1,
+    "hook": "30 marks should print Fail. Instead, nothing runs at all.",
+    "code": "const marks = 30;\nif (marks >= 40) {\n  console.log('Pass');\n} else (marks < 40) {\n  console.log('Fail');\n}",
+    "fix": "const marks = 30;\nif (marks >= 40) {\n  console.log('Pass');\n} else {\n  console.log('Fail');\n}",
+    "error": "SyntaxError",
+    "explanation": "else never takes a condition: it simply catches everything the if didn't. With (marks < 40) after it, JavaScript can't read the line, so it's a SyntaxError and not one line runs."
+  },
+  {
+    "id": "js-ifelse-010",
+    "type": "order",
+    "topic": "ifelse",
+    "level": 1,
+    "doodle": "chai",
+    "hook": "Running low on chai? Put the brewing plan in order.",
+    "code": "let cups = 1;\nif (cups < 2) {\n  cups += 4;\n  console.log(`Now ${cups} cups`);\n} else {\n  console.log('Plenty left');\n}",
+    "output": "Now 5 cups",
+    "explanation": "The box comes first, then the if checks it. Inside, cups grows to 5 before it's printed. The else block sits after the if's block and is skipped, since 1 < 2 is true."
+  },
+  {
+    "id": "js-ifelse-011",
+    "type": "syntax",
+    "topic": "ifelse",
+    "level": 1,
+    "hook": "More than two choices? Chain on an else if.",
+    "code": "const temp = 28;\nif (temp > 35) {\n  console.log('Too hot');\n} else if (temp > 20) {\n  console.log('Just right');\n}",
+    "output": "Just right",
+    "body": "`else if` adds another check. JavaScript tries them from the top: 28 > 35 is false, so it moves on, and 28 > 20 is true. Stack as many `else if`s as you like, and end with an `else` to catch anything left over."
+  },
+  {
+    "id": "js-ifelse-012",
+    "type": "predict",
+    "topic": "ifelse",
+    "level": 2,
+    "note": "check the order!",
+    "hook": "92 marks. Which message does the topper get?",
+    "code": "const marks = 92;\nif (marks >= 40) {\n  console.log('Pass');\n} else if (marks >= 90) {\n  console.log('Top scorer');\n}",
+    "options": [
+      "Pass",
+      "Top scorer",
+      "Pass\nTop scorer",
+      "Error"
+    ],
+    "answer": "Pass",
+    "explanation": "JavaScript checks from the top and stops at the first true condition. 92 >= 40 is true, so the else if is never even checked.",
+    "body": "When the checks overlap, put the strictest one first. Swap them (90 first, then 40) and the topper finally gets the right message."
+  },
+  {
+    "id": "js-ifelse-013",
+    "type": "truefalse",
+    "topic": "ifelse",
+    "level": 1,
+    "hook": "In an else if chain, every true check gets its block run.",
+    "answer": "False",
+    "explanation": "Only the first true check runs its block. After that, JavaScript skips the rest of the chain, even the checks that would be true too.",
+    "proof": "let said = 0;\nconst marks = 92;\nif (marks >= 40) {\n  said++;\n} else if (marks >= 90) {\n  said++;\n}\nconsole.log(said > 1);"
+  },
+  {
+    "id": "js-ifelse-014",
+    "type": "quiz",
+    "topic": "ifelse",
+    "level": 1,
+    "hook": "An if, an else if and an else. How many blocks run?",
+    "options": [
+      "Exactly one",
+      "Every block that's true",
+      "All three",
+      "It depends on the order"
+    ],
+    "answer": "Exactly one",
+    "explanation": "JavaScript runs the first block whose condition is true. If none is, the else runs. Either way, exactly one block runs."
+  },
+  {
+    "id": "js-ifelse-015",
+    "type": "order",
+    "topic": "ifelse",
+    "level": 2,
+    "doodle": "game",
+    "hook": "Last life lost. Put the game's check in order.",
+    "code": "let lives = 1;\nif (lives === 1) {\n  lives -= 1;\n  console.log(`Lives: ${lives}`);\n} else if (lives === 0) {\n  console.log('Game over');\n}",
+    "output": "Lives: 0",
+    "explanation": "lives is 1, so the first block runs: it drops to 0 and prints. lives === 0 is now true, but the else if is never checked. Only the first true block in a chain runs."
+  },
+  {
+    "id": "js-ifelse-016",
+    "type": "bug",
+    "topic": "ifelse",
+    "level": 1,
+    "doodle": "cricket",
+    "hook": "Riya scored 40. Why does the app cheer for a century?",
+    "code": "let score = 40;\nif (score = 100) {\n  console.log('Century!');\n}",
+    "fix": "let score = 40;\nif (score === 100) {\n  console.log('Century!');\n}",
+    "output": "Century!",
+    "explanation": "A single = puts 100 into score instead of comparing. 100 is truthy, so the block runs every time. To compare, write ===.",
+    "body": "This one is famous because JavaScript doesn't complain: `score = 100` is allowed even inside an `if`. It quietly changes your variable too, so score is now 100."
+  },
+  {
+    "id": "js-ifelse-017",
+    "type": "syntax",
+    "topic": "ifelse",
+    "level": 1,
+    "hook": "An if doesn't always need a comparison.",
+    "code": "const name = 'Zoya';\nif (name) {\n  console.log(`Hi, ${name}!`);\n}",
+    "output": "Hi, Zoya!",
+    "body": "Any value can be a condition: JavaScript checks whether it's truthy. A string with something in it is, so `if (name)` reads as *if there's a name*. An empty string `''` is falsy, so it would skip the block."
+  },
+  {
+    "id": "js-ifelse-018",
+    "type": "predict",
+    "topic": "ifelse",
+    "level": 2,
+    "hook": "Someone typed a zero. Does the if think it's empty?",
+    "code": "const typed = '0';\nif (typed) {\n  console.log('Got it');\n} else {\n  console.log('Nothing typed');\n}",
+    "options": [
+      "Got it",
+      "Nothing typed",
+      "Got it\nNothing typed",
+      "Error"
+    ],
+    "answer": "Got it",
+    "explanation": "'0' is a string with one character in it, so it's truthy. Only the empty string '' is falsy. The number 0 would have gone to the else."
+  },
+  {
+    "id": "js-ifelse-019",
+    "type": "predict",
+    "topic": "ifelse",
+    "level": 1,
+    "doodle": "train",
+    "hook": "Old enough, but no ticket. Do they get in?",
+    "code": "const age = 20;\nconst hasTicket = false;\nif (age >= 18 && hasTicket) {\n  console.log('Come in!');\n}\nconsole.log('Next, please');",
+    "options": [
+      "Come in!\nNext, please",
+      "Next, please",
+      "Come in!",
+      "Error"
+    ],
+    "answer": "Next, please",
+    "explanation": "&& needs both sides true. age >= 18 is true, but hasTicket is false, so the whole condition is false and the block is skipped."
+  },
+  {
+    "id": "js-ifelse-020",
+    "type": "truefalse",
+    "topic": "ifelse",
+    "level": 1,
+    "hook": "With ||, both sides must be true for the if to run.",
+    "answer": "False",
+    "explanation": "|| needs just one true side. Only && needs both. So if (day === 'sat' || day === 'sun') runs on either day.",
+    "proof": "let ran = false;\nconst day = 'sun';\nif (day === 'sat' || day === 'sun') {\n  ran = true;\n}\nconsole.log(!ran);"
+  },
+  {
+    "id": "js-ifelse-021",
+    "type": "bug",
+    "topic": "ifelse",
+    "level": 2,
+    "hook": "It's Tuesday. So why does the app say weekend?",
+    "note": "6 is Sat, 7 is Sun",
+    "code": "const day = 2;\nif (day === 6 || 7) {\n  console.log('Weekend!');\n}",
+    "fix": "const day = 2;\nif (day === 6 || day === 7) {\n  console.log('Weekend!');\n}",
+    "output": "Weekend!",
+    "explanation": "|| doesn't share the day === part. It checks day === 6, which is false, then just 7 on its own. 7 is truthy, so the block runs every day. Spell out both comparisons."
+  },
+  {
+    "id": "js-ifelse-022",
+    "type": "syntax",
+    "topic": "ifelse",
+    "level": 1,
+    "hook": "An if inside an if? Yes, decisions can nest.",
+    "code": "const age = 20;\nconst hasId = true;\nif (age >= 18) {\n  if (hasId) {\n    console.log('Come in!');\n  }\n}",
+    "output": "Come in!",
+    "body": "An `if` can sit inside another `if`'s braces. The inner one is only checked when the outer one is true. Indent each level two more spaces so you can see who's inside whom. Often `&&` does the same job on one line: `if (age >= 18 && hasId)`."
+  },
+  {
+    "id": "js-ifelse-023",
+    "type": "predict",
+    "topic": "ifelse",
+    "level": 2,
+    "hook": "The result is made inside the if. Can we print it after?",
+    "code": "const marks = 75;\nif (marks >= 40) {\n  let result = 'Pass';\n}\nconsole.log(result);",
+    "error": "ReferenceError",
+    "options": [
+      "Pass",
+      "undefined",
+      "Nothing",
+      "Error"
+    ],
+    "answer": "Error",
+    "explanation": "result was made inside the if's braces, so it only exists until the closing }. The last line asks for a name that doesn't exist there.",
+    "body": "A `let` or `const` made inside `{ }` lives only inside those braces. Outside, JavaScript stops with a **ReferenceError**: no such name. The fix: make the box before the `if` (`let result = 'Fail';`) and only change it inside."
+  },
+  {
+    "id": "js-ifelse-024",
+    "type": "syntax",
+    "topic": "ifelse",
+    "level": 1,
+    "hook": "A whole if/else squeezed into a question mark.",
+    "code": "const marks = 72;\nconst result = marks >= 40\n  ? 'pass'\n  : 'fail';\nconsole.log(result);",
+    "output": "pass",
+    "body": "This is the **ternary**: a tiny if/else that gives back a value. Before the `?` is the question. If it's truthy you get the value after `?`, otherwise the one after `:`. Short ones fit on one line; longer ones are split like this."
+  },
+  {
+    "id": "js-ifelse-025",
+    "type": "predict",
+    "topic": "ifelse",
+    "level": 1,
+    "doodle": "chai",
+    "hook": "Zero cups of chai. Does the word come out right?",
+    "code": "const cups = 0;\nconst word = cups === 1\n  ? 'cup'\n  : 'cups';\nconsole.log(`${cups} ${word}`);",
+    "options": [
+      "0 cups",
+      "0 cup",
+      "cups",
+      "Error"
+    ],
+    "answer": "0 cups",
+    "explanation": "cups === 1 is false, so the ternary gives the value after the colon: 'cups'. Only exactly 1 gets the word cup."
+  },
+  {
+    "id": "js-ifelse-026",
+    "type": "syntax",
+    "topic": "ifelse",
+    "level": 1,
+    "hook": "One value, many possible matches. Meet switch.",
+    "code": "const day = 'sat';\nswitch (day) {\n  case 'sat':\n    console.log('Cricket!');\n    break;\n}",
+    "output": "Cricket!",
+    "body": "`switch` checks one value against each `case`, using `===`. When one matches, its lines run until `break`, which jumps out of the switch. A last `default:` case works like `else`: it runs when nothing matched."
+  },
+  {
+    "id": "js-ifelse-027",
+    "type": "predict",
+    "topic": "ifelse",
+    "level": 2,
+    "note": "where's the break?",
+    "hook": "Ordered a small chai. How many cups show up?",
+    "code": "const size = 'small';\nswitch (size) {\n  case 'small':\n    console.log('Small cup');\n  case 'large':\n    console.log('Large cup');\n}",
+    "options": [
+      "Small cup",
+      "Small cup\nLarge cup",
+      "Large cup",
+      "Error"
+    ],
+    "answer": "Small cup\nLarge cup",
+    "explanation": "With no break, nothing stops JavaScript after 'small' matches. It falls through and runs every line below, even under case 'large'.",
+    "body": "This is called **fall-through**, and forgetting `break` is the classic switch bug. End every case with `break;`, or use an `else if` chain instead."
+  },
+  {
+    "id": "js-ifelse-028",
+    "type": "predict",
+    "topic": "ifelse",
+    "level": 2,
+    "mood": "arcade",
+    "doodle": "game",
+    "hook": "Boss level: 30 coins, no key. Which door opens?",
+    "code": "const coins = 30;\nconst key = '';\nif (coins >= 50 || key) {\n  console.log('Gold door');\n} else if (coins >= 20 && !key) {\n  console.log('Side door');\n}",
+    "options": [
+      "Gold door",
+      "Side door",
+      "Gold door\nSide door",
+      "Error"
+    ],
+    "answer": "Side door",
+    "explanation": "30 >= 50 is false and '' is falsy, so the first check fails. Next, 30 >= 20 is true and !'' is true, so && passes: Side door."
+  },
+  {
+    "id": "js-ifelse-029",
+    "type": "syntax",
+    "topic": "ifelse",
+    "level": 1,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: build a marks checker that decides for you.",
+    "code": "const marks = 72;\nif (marks >= 90) {\n  console.log('Top scorer!');\n} else if (marks >= 40) {\n  console.log('Pass');\n} else {\n  console.log('Try again');\n}",
+    "output": "Pass",
+    "body": "Make a file called `marks.js`, type this in and run `node marks.js`. Then change marks to 95, 12 and exactly 40, and run it each time. Bonus: add a check that prints Perfect! for exactly 100. Think about where it has to go!"
+  }
+]
