@@ -1,0 +1,474 @@
+{
+  "id": "python",
+  "name": "Python",
+  "runner": "python",
+  "idPrefix": "py-",
+  "topics": [
+    {
+      "id": "basics",
+      "title": "Meet Python",
+      "order": 1,
+      "colors": [
+        "mint",
+        "neel",
+        "sindoor"
+      ]
+    },
+    {
+      "id": "variables",
+      "title": "Variables",
+      "order": 2,
+      "colors": [
+        "haldi",
+        "gulabi",
+        "peacock"
+      ]
+    },
+    {
+      "id": "numbers",
+      "title": "Numbers",
+      "order": 3,
+      "colors": [
+        "cobalt",
+        "haldi",
+        "mint"
+      ]
+    },
+    {
+      "id": "strings",
+      "title": "Strings",
+      "order": 4,
+      "colors": [
+        "gulabi",
+        "neel",
+        "haldi"
+      ]
+    },
+    {
+      "id": "input",
+      "title": "Input",
+      "order": 5,
+      "colors": [
+        "peacock",
+        "haldi",
+        "cobalt"
+      ]
+    },
+    {
+      "id": "comparisons",
+      "title": "Comparisons",
+      "order": 6,
+      "colors": [
+        "mint",
+        "gulabi",
+        "neel"
+      ]
+    },
+    {
+      "id": "ifelse",
+      "title": "if / else",
+      "order": 7,
+      "colors": [
+        "sindoor",
+        "haldi",
+        "peacock"
+      ]
+    },
+    {
+      "id": "lists",
+      "title": "Lists",
+      "order": 8,
+      "colors": [
+        "peacock",
+        "gulabi",
+        "haldi"
+      ]
+    },
+    {
+      "id": "forloops",
+      "title": "for loops",
+      "order": 9,
+      "colors": [
+        "cobalt",
+        "sindoor",
+        "mint"
+      ]
+    },
+    {
+      "id": "whileloops",
+      "title": "while loops",
+      "order": 10,
+      "colors": [
+        "neel",
+        "haldi",
+        "gulabi"
+      ]
+    },
+    {
+      "id": "functions",
+      "title": "Functions",
+      "order": 11,
+      "colors": [
+        "gulabi",
+        "peacock",
+        "cobalt"
+      ]
+    },
+    {
+      "id": "dictionaries",
+      "title": "Dictionaries",
+      "order": 12,
+      "colors": [
+        "mint",
+        "sindoor",
+        "haldi"
+      ]
+    },
+    {
+      "id": "tuplessets",
+      "title": "Tuples & sets",
+      "order": 13,
+      "colors": [
+        "neel",
+        "gulabi",
+        "mint"
+      ]
+    },
+    {
+      "id": "errors",
+      "title": "Errors",
+      "order": 14,
+      "colors": [
+        "sindoor",
+        "cobalt",
+        "haldi"
+      ]
+    },
+    {
+      "id": "files",
+      "title": "Files",
+      "order": 15,
+      "colors": [
+        "peacock",
+        "mint",
+        "gulabi"
+      ]
+    },
+    {
+      "id": "modules",
+      "title": "Modules",
+      "order": 16,
+      "colors": [
+        "haldi",
+        "neel",
+        "sindoor"
+      ]
+    },
+    {
+      "id": "projects",
+      "title": "Mini projects",
+      "order": 17,
+      "colors": [
+        "sindoor",
+        "cobalt",
+        "mint"
+      ]
+    },
+    {
+      "id": "comprehensions",
+      "title": "Comprehensions & loop helpers",
+      "order": 18,
+      "colors": [
+        "neel",
+        "haldi",
+        "gulabi"
+      ]
+    },
+    {
+      "id": "functions2",
+      "title": "Functions, the next level",
+      "order": 19,
+      "colors": [
+        "peacock",
+        "sindoor",
+        "cobalt"
+      ]
+    },
+    {
+      "id": "classes",
+      "title": "Classes & objects",
+      "order": 20,
+      "colors": [
+        "mint",
+        "gulabi",
+        "haldi"
+      ]
+    },
+    {
+      "id": "classes2",
+      "title": "More about classes",
+      "order": 21,
+      "colors": [
+        "neel",
+        "sindoor",
+        "peacock"
+      ]
+    },
+    {
+      "id": "recursion",
+      "title": "Recursion",
+      "order": 22,
+      "colors": [
+        "haldi",
+        "cobalt",
+        "gulabi"
+      ]
+    },
+    {
+      "id": "algorithms",
+      "title": "Algorithm basics",
+      "order": 23,
+      "colors": [
+        "mint",
+        "sindoor",
+        "neel"
+      ]
+    },
+    {
+      "id": "packages",
+      "title": "Packages & virtual environments",
+      "order": 24,
+      "colors": [
+        "peacock",
+        "haldi",
+        "gulabi"
+      ]
+    },
+    {
+      "id": "projects2",
+      "title": "Stage 2 projects",
+      "order": 25,
+      "colors": [
+        "cobalt",
+        "gulabi",
+        "mint"
+      ]
+    },
+    {
+      "id": "tracebacks",
+      "title": "Reading error messages",
+      "order": 26,
+      "colors": [
+        "sindoor",
+        "neel",
+        "haldi"
+      ]
+    },
+    {
+      "id": "debugging",
+      "title": "Debugging",
+      "order": 27,
+      "colors": [
+        "mint",
+        "cobalt",
+        "gulabi"
+      ]
+    },
+    {
+      "id": "handling",
+      "title": "Errors, handled properly",
+      "order": 28,
+      "colors": [
+        "peacock",
+        "haldi",
+        "sindoor"
+      ]
+    },
+    {
+      "id": "style",
+      "title": "Style & naming",
+      "order": 29,
+      "colors": [
+        "neel",
+        "gulabi",
+        "mint"
+      ]
+    },
+    {
+      "id": "cleancode",
+      "title": "Clean code & refactoring",
+      "order": 30,
+      "colors": [
+        "haldi",
+        "cobalt",
+        "sindoor"
+      ]
+    },
+    {
+      "id": "testing",
+      "title": "Testing",
+      "order": 31,
+      "colors": [
+        "mint",
+        "peacock",
+        "gulabi"
+      ]
+    },
+    {
+      "id": "typehints",
+      "title": "Type hints",
+      "order": 32,
+      "colors": [
+        "gulabi",
+        "cobalt",
+        "haldi"
+      ]
+    },
+    {
+      "id": "projects3",
+      "title": "Stage 3 projects",
+      "order": 33,
+      "colors": [
+        "peacock",
+        "sindoor",
+        "mint"
+      ]
+    }
+  ],
+  "sprinkleTopics": [
+    {
+      "id": "history",
+      "title": "Python's story",
+      "colors": [
+        "cobalt"
+      ],
+      "mood": "zine"
+    },
+    {
+      "id": "world",
+      "title": "Python in the wild",
+      "colors": [
+        "cobalt",
+        "neel",
+        "sindoor"
+      ]
+    },
+    {
+      "id": "stories",
+      "title": "Computing stories",
+      "colors": [
+        "sindoor",
+        "peacock",
+        "neel"
+      ]
+    }
+  ],
+  "sprinkleEvery": 5,
+  "series": [
+    {
+      "id": "password",
+      "title": "Password checker"
+    },
+    {
+      "id": "chaibill",
+      "title": "Chai stall bill"
+    },
+    {
+      "id": "scorecard",
+      "title": "Cricket scorecard"
+    },
+    {
+      "id": "guess",
+      "title": "Guess the number"
+    },
+    {
+      "id": "todo",
+      "title": "To-do list that remembers"
+    },
+    {
+      "id": "bank",
+      "title": "Bank account"
+    },
+    {
+      "id": "reverseguess",
+      "title": "The computer guesses"
+    },
+    {
+      "id": "quizgame",
+      "title": "Quiz game"
+    },
+    {
+      "id": "foldersize",
+      "title": "How big is this folder?"
+    },
+    {
+      "id": "contacts",
+      "title": "Contact book"
+    },
+    {
+      "id": "fixbill",
+      "title": "Fix the broken bill"
+    },
+    {
+      "id": "tidyscore",
+      "title": "Tidy the scorecard"
+    },
+    {
+      "id": "tipcalc",
+      "title": "Tested tip calculator"
+    },
+    {
+      "id": "asknumber",
+      "title": "A safe number asker"
+    }
+  ],
+  "cardFiles": [
+    "cards/01-basics.json",
+    "cards/02-variables.json",
+    "cards/03-numbers.json",
+    "cards/04-strings.json",
+    "cards/05-input.json",
+    "cards/06-comparisons.json",
+    "cards/07-ifelse.json",
+    "cards/08-lists.json",
+    "cards/09-forloops.json",
+    "cards/10-whileloops.json",
+    "cards/11-functions.json",
+    "cards/12-dictionaries.json",
+    "cards/13-tuplessets.json",
+    "cards/14-errors.json",
+    "cards/15-files.json",
+    "cards/16-modules.json",
+    "cards/17-projects-1-password.json",
+    "cards/17-projects-2-chaibill.json",
+    "cards/17-projects-3-scorecard.json",
+    "cards/17-projects-4-guess.json",
+    "cards/17-projects-5-todo.json",
+    "cards/18-comprehensions.json",
+    "cards/19-functions2.json",
+    "cards/20-classes.json",
+    "cards/21-classes2.json",
+    "cards/22-recursion.json",
+    "cards/23-algorithms.json",
+    "cards/24-packages.json",
+    "cards/25-projects2-1-bank.json",
+    "cards/25-projects2-2-reverseguess.json",
+    "cards/25-projects2-3-quizgame.json",
+    "cards/25-projects2-4-foldersize.json",
+    "cards/25-projects2-5-contacts.json",
+    "cards/26-tracebacks.json",
+    "cards/27-debugging.json",
+    "cards/28-handling.json",
+    "cards/29-style.json",
+    "cards/30-cleancode.json",
+    "cards/31-testing.json",
+    "cards/32-typehints.json",
+    "cards/33-projects3-1-fixbill.json",
+    "cards/33-projects3-2-tidyscore.json",
+    "cards/33-projects3-3-tipcalc.json",
+    "cards/33-projects3-4-asknumber.json",
+    "cards/history.json",
+    "cards/world.json",
+    "cards/stories.json"
+  ]
+}

@@ -1,0 +1,367 @@
+[
+  {
+    "id": "py-cleancode-001",
+    "type": "syntax",
+    "topic": "cleancode",
+    "level": 2,
+    "doodle": "sparkle",
+    "note": "same output, always",
+    "hook": "Same output, cleaner code. That's called a refactor.",
+    "before": "bill = 0\nbill = bill + 20\nbill = bill + 20\nbill = bill + 20\nprint(\"Bill:\", bill)",
+    "code": "chai_price = 20\ncups = 3\nprint(\"Bill:\", cups * chai_price)",
+    "output": "Bill: 60",
+    "body": "To **refactor** is to rewrite code so it reads better, without changing what it does. Same input, same output, just tidier inside. The golden rule: run it before, run it after, and compare. This app ran both versions for you: they print exactly the same. If the output changes, it wasn't a refactor. It was a new bug."
+  },
+  {
+    "id": "py-cleancode-002",
+    "type": "quiz",
+    "topic": "cleancode",
+    "level": 2,
+    "doodle": "question",
+    "hook": "Four changes to a chai bill program. Which isn't a refactor?",
+    "options": [
+      "Renaming t to total",
+      "Swapping a loop for sum()",
+      "Changing GST from 5% to 12%",
+      "Moving repeated lines into a function"
+    ],
+    "answer": "Changing GST from 5% to 12%",
+    "explanation": "A new GST rate changes the bill, so the program now does something different. That's a feature change. The other three only change how the code reads; the bill stays the same."
+  },
+  {
+    "id": "py-cleancode-003",
+    "type": "syntax",
+    "topic": "cleancode",
+    "level": 2,
+    "doodle": "idea",
+    "hook": "Wrote the same lines twice? Make them a function.",
+    "before": "print(\"Chai:\", 3 * 20)\nprint(\"-\" * 10)\nprint(\"Vada:\", 2 * 30)\nprint(\"-\" * 10)",
+    "code": "def print_line(item, cost):\n    print(item + \":\", cost)\n    print(\"-\" * 10)\nprint_line(\"Chai\", 3 * 20)\nprint_line(\"Vada\", 2 * 30)",
+    "output": "Chai: 60\n----------\nVada: 60\n----------",
+    "body": "**DRY** means *Don't Repeat Yourself*. Copied lines are a trap: want a longer divider? In the old version you'd change it twice and maybe miss one. With a function, there's one place to change, and every bill line follows. A good rule: the third time you copy something, make it a function."
+  },
+  {
+    "id": "py-cleancode-004",
+    "type": "bug",
+    "topic": "cleancode",
+    "level": 2,
+    "doodle": "bug",
+    "hook": "Two bills became one function. Now the samosa bill is wrong.",
+    "code": "def bill(count, price):\n    return count * 20\nprint(\"Chai:\", bill(3, 20))\nprint(\"Samosa:\", bill(2, 15))",
+    "fix": "def bill(count, price):\n    return count * price\nprint(\"Chai:\", bill(3, 20))\nprint(\"Samosa:\", bill(2, 15))",
+    "output": "Chai: 60\nSamosa: 40",
+    "explanation": "The chai line was copied into the function with its 20 still in it. The price parameter is never used, so every item costs 20. Chai looked right, which hid the bug."
+  },
+  {
+    "id": "py-cleancode-005",
+    "type": "syntax",
+    "topic": "cleancode",
+    "level": 2,
+    "doodle": "circle",
+    "hook": "What is 0.18 doing here? Give the number a name.",
+    "before": "bill = 500\nprint(bill + bill * 0.18)",
+    "code": "GST_RATE = 0.18\nbill = 500\nprint(bill + bill * GST_RATE)",
+    "output": "590.0",
+    "body": "A **magic number** is a bare number in the code whose meaning you must guess. Is 0.18 a tip? A discount? Tax? A **named constant** (UPPER_CASE, set once at the top) answers that, and if the rate changes, you edit one line instead of hunting for every 0.18."
+  },
+  {
+    "id": "py-cleancode-006",
+    "type": "predict",
+    "topic": "cleancode",
+    "level": 2,
+    "doodle": "chai",
+    "hook": "Chai went up to 25. One line missed the memo.",
+    "code": "CHAI_PRICE = 25\nriya = 2 * CHAI_PRICE\naman = 3 * 20\nprint(riya + aman)",
+    "options": [
+      "125",
+      "110",
+      "100",
+      "Error"
+    ],
+    "answer": "110",
+    "explanation": "Riya's bill uses the name, so it's 50. Aman's line still has a bare 20, so it's 60. Every price should come from CHAI_PRICE."
+  },
+  {
+    "id": "py-cleancode-007",
+    "type": "pick",
+    "topic": "cleancode",
+    "level": 2,
+    "judgement": true,
+    "hook": "Chai goes up to 25 tomorrow. Which would you rather edit?",
+    "code": "CHAI_PRICE = 20\nfor cups in [3, 2, 5]:\n    print(cups * CHAI_PRICE)",
+    "alt": "print(3 * 20)\nprint(2 * 20)\nprint(5 * 20)",
+    "output": "60\n40\n100",
+    "answer": "A",
+    "explanation": "In A the price lives in one named place: change one line and every bill follows. B repeats 20 three times, and it's easy to update two and miss one."
+  },
+  {
+    "id": "py-cleancode-008",
+    "type": "pick",
+    "topic": "cleancode",
+    "level": 2,
+    "rule": "PLR2004",
+    "hook": "Both spot a bulk order. Which says what 10 means?",
+    "code": "cups = 12\nif cups > 10:\n    print(\"Bulk order!\")",
+    "alt": "BULK_CUPS = 10\ncups = 12\nif cups > BULK_CUPS:\n    print(\"Bulk order!\")",
+    "output": "Bulk order!",
+    "answer": "B",
+    "explanation": "In A, 10 is a magic number: 10 what, and why? BULK_CUPS says it, and can be reused. ruff's PLR2004 flags a bare number in a comparison."
+  },
+  {
+    "id": "py-cleancode-009",
+    "type": "syntax",
+    "topic": "cleancode",
+    "level": 2,
+    "doodle": "tick",
+    "hook": "One function, three jobs. Split it into small ones.",
+    "before": "def bill(text):\n    cups = len(text.split(\",\"))\n    print(\"Bill:\", cups * 20)\nbill(\"chai,chai\")",
+    "code": "def count_cups(text):\n    return len(text.split(\",\"))\ndef get_bill(cups):\n    return cups * 20\ncups = count_cups(\"chai,chai\")\nprint(\"Bill:\", get_bill(cups))",
+    "output": "Bill: 40",
+    "body": "The old `bill()` reads the order, works out the cost *and* prints. Small functions each do **one** thing: `count_cups` counts, `get_bill` does the sum. Each one is short, easy to name, and easy to check on its own. Need the cup count somewhere else? It's ready to reuse."
+  },
+  {
+    "id": "py-cleancode-010",
+    "type": "quiz",
+    "topic": "cleancode",
+    "level": 2,
+    "doodle": "question",
+    "hook": "A function is called read_and_bill_and_print. What's that a sign of?",
+    "options": [
+      "It does three jobs: split it up",
+      "A great name: it says everything",
+      "It will run three times slower",
+      "Python will refuse to run it"
+    ],
+    "answer": "It does three jobs: split it up",
+    "explanation": "If a name needs \"and\", the function does more than one thing. Split it into read_order, get_bill and print_bill, and each name gets short and honest."
+  },
+  {
+    "id": "py-cleancode-011",
+    "type": "syntax",
+    "topic": "cleancode",
+    "level": 2,
+    "doodle": "arrow",
+    "note": "odd cases first, then leave",
+    "hook": "An if inside an if inside an if? Leave early instead.",
+    "code": "def serve(cups, paid):\n    if not paid:\n        return \"Pay first\"\n    if cups <= 0:\n        return \"How many?\"\n    return f\"{cups} chai coming!\"\nprint(serve(2, True))",
+    "output": "2 chai coming!",
+    "body": "The nested way: `if paid:`, then inside it `if cups > 0:`, then the real work, pushed far to the right, with each `else` far below its `if`. An **early return** deals with the odd cases first and leaves the function right away. What's left at the bottom is the main job, at the left edge, easy to find."
+  },
+  {
+    "id": "py-cleancode-012",
+    "type": "predict",
+    "topic": "cleancode",
+    "level": 2,
+    "hook": "No cups and not paid. Which message comes back?",
+    "code": "def serve(cups, paid):\n    if not paid:\n        return \"Pay first\"\n    if cups <= 0:\n        return \"How many?\"\n    return \"Coming up!\"\nprint(serve(0, False))",
+    "options": [
+      "Pay first",
+      "How many?",
+      "Coming up!",
+      "Pay first How many?"
+    ],
+    "answer": "Pay first",
+    "explanation": "return leaves the function at once. The paid check comes first and returns, so the cups check never even runs."
+  },
+  {
+    "id": "py-cleancode-013",
+    "type": "pick",
+    "topic": "cleancode",
+    "level": 2,
+    "rule": "SIM102",
+    "hook": "Two ifs stacked, or one if with and. Which is easier?",
+    "code": "cups, is_open = 2, True\nif is_open and cups > 0:\n    print(\"Coming up!\")",
+    "alt": "cups, is_open = 2, True\nif is_open:\n    if cups > 0:\n        print(\"Coming up!\")",
+    "output": "Coming up!",
+    "answer": "A",
+    "explanation": "When an inner if is the only thing inside the outer one, join the two tests with and. One level of indent instead of two. ruff's SIM102 flags the nested pair."
+  },
+  {
+    "id": "py-cleancode-014",
+    "type": "syntax",
+    "topic": "cleancode",
+    "level": 2,
+    "doodle": "arrow",
+    "hook": "Let the function hand back the answer. The caller can print it.",
+    "before": "def average(marks):\n    print(sum(marks) / len(marks))\naverage([80, 90, 70])",
+    "code": "def average(marks):\n    return sum(marks) / len(marks)\nprint(average([80, 90, 70]))",
+    "output": "80.0",
+    "body": "A function that prints can only show its answer on screen. One that **returns** hands the answer back, so the caller can print it, round it, compare it or add it to something else. Same output today, far more useful tomorrow. Keep printing at the edges of your program, and calculating inside."
+  },
+  {
+    "id": "py-cleancode-015",
+    "type": "predict",
+    "topic": "cleancode",
+    "level": 2,
+    "hook": "The function prints the sum. So what is bill?",
+    "code": "def total(prices):\n    print(sum(prices))\nbill = total([20, 30])\nprint(\"Bill:\", bill)",
+    "options": [
+      "50\nBill: 50",
+      "50\nBill: None",
+      "Bill: 50",
+      "Error"
+    ],
+    "answer": "50\nBill: None",
+    "explanation": "total() prints 50, then ends without a return, so it hands back None. bill gets None. Return the sum and let the caller print."
+  },
+  {
+    "id": "py-cleancode-016",
+    "type": "order",
+    "topic": "cleancode",
+    "level": 2,
+    "hook": "Average in a function, then let the caller print it.",
+    "code": "def average(marks):\n    return sum(marks) / len(marks)\navg = average([80, 95, 70])\nprint(\"Average:\", round(avg, 1))",
+    "output": "Average: 81.7",
+    "explanation": "The def line opens the function and its return goes inside it. The function must exist before avg can call it, and avg must exist before print can round it."
+  },
+  {
+    "id": "py-cleancode-017",
+    "type": "syntax",
+    "topic": "cleancode",
+    "level": 2,
+    "doodle": "speech",
+    "note": "clear beats clever",
+    "hook": "A clever one-liner is a puzzle for whoever reads it next.",
+    "before": "marks = [35, 80, 52]\nprint(sum(m >= 40 for m in marks))",
+    "code": "marks = [35, 80, 52]\npassed = 0\nfor mark in marks:\n    if mark >= 40:\n        passed += 1\nprint(passed)",
+    "output": "2",
+    "body": "The one-liner adds up True and False values: it works because True counts as 1. That's a trick the reader has to know. The plain loop says it out loud: count the marks of 40 or more. Short code isn't the goal. Code someone can read at 2 a.m. without a puzzle is."
+  },
+  {
+    "id": "py-cleancode-018",
+    "type": "syntax",
+    "topic": "cleancode",
+    "level": 2,
+    "doodle": "star",
+    "hook": "Writing a loop to find the biggest? Python already has one.",
+    "before": "marks = [72, 95, 64]\ntop = marks[0]\nfor mark in marks:\n    if mark > top:\n        top = mark\nprint(\"Top:\", top)",
+    "code": "marks = [72, 95, 64]\nprint(\"Top:\", max(marks))",
+    "output": "Top: 95",
+    "body": "**Built-ins** like `sum`, `max`, `min`, `len`, `sorted`, `any` and `all` are ready-made and tested by millions of people. Your hand-made loop is five lines where a bug can hide; `max(marks)` is one, and says exactly what it means. Before writing a loop, ask: is there a built-in for this?"
+  },
+  {
+    "id": "py-cleancode-019",
+    "type": "predict",
+    "topic": "cleancode",
+    "level": 2,
+    "doodle": "squiggle",
+    "hook": "Hand-made max vs the built-in. Do they agree?",
+    "code": "leh_temps = [-5, -2, -9]\ntop = 0\nfor t in leh_temps:\n    if t > top:\n        top = t\nprint(top, max(leh_temps))",
+    "options": [
+      "-2 -2",
+      "0 -2",
+      "0 0",
+      "-9 -2"
+    ],
+    "answer": "0 -2",
+    "explanation": "top started at 0, warmer than every Leh winter reading, so the if never fired. max() has no starting guess to get wrong. A quiet bug the built-in avoids."
+  },
+  {
+    "id": "py-cleancode-020",
+    "type": "truefalse",
+    "topic": "cleancode",
+    "level": 2,
+    "hook": "sum() of an empty list crashes, so keep the hand-made loop.",
+    "answer": "False",
+    "explanation": "sum([]) is 0, just like a loop that starts at total = 0 and adds nothing. No crash, so the built-in is safe. (max([]) does crash: nothing to pick.)",
+    "proof": "print(sum([]) != 0)"
+  },
+  {
+    "id": "py-cleancode-021",
+    "type": "pick",
+    "topic": "cleancode",
+    "level": 2,
+    "judgement": true,
+    "hook": "You only need the players, not their positions. Which loop?",
+    "code": "team = [\"Virat\", \"Rohit\"]\nfor i in range(len(team)):\n    print(team[i])",
+    "alt": "team = [\"Virat\", \"Rohit\"]\nfor player in team:\n    print(player)",
+    "output": "Virat\nRohit",
+    "answer": "B",
+    "explanation": "B hands you each player directly. A counts positions, then looks each one up with team[i]: more to read and one more place to slip."
+  },
+  {
+    "id": "py-cleancode-022",
+    "type": "bug",
+    "topic": "cleancode",
+    "level": 2,
+    "doodle": "cricket",
+    "note": "first player is number 1",
+    "hook": "Tidied up with enumerate. Now the batting order starts at 0.",
+    "code": "team = [\"Virat\", \"Rohit\", \"Gill\"]\nfor n, name in enumerate(team):\n    print(n, name)",
+    "fix": "team = [\"Virat\", \"Rohit\", \"Gill\"]\nfor n, name in enumerate(team, 1):\n    print(n, name)",
+    "output": "0 Virat\n1 Rohit\n2 Gill",
+    "explanation": "The old loop printed i + 1, so the list started at 1. enumerate counts from 0 unless you say otherwise: enumerate(team, 1) starts at 1 and keeps the old output.",
+    "body": "`enumerate()` is a clean-code tool: it hands you the position *and* the item, no `range(len(...))` and no `team[i]`. But a refactor must keep the output the same, and here a small detail slipped. Run it before and after, and compare."
+  },
+  {
+    "id": "py-cleancode-023",
+    "type": "predict",
+    "topic": "cleancode",
+    "level": 2,
+    "doodle": "cricket",
+    "hook": "Two lists, one short. What does zip do with Gill?",
+    "code": "names = [\"Virat\", \"Rohit\", \"Gill\"]\nruns = [82, 45]\nfor name, r in zip(names, runs):\n    print(name, r)",
+    "options": [
+      "Virat 82\nRohit 45",
+      "Virat 82\nRohit 45\nGill None",
+      "Virat 82\nRohit 45\nGill 0",
+      "Error"
+    ],
+    "answer": "Virat 82\nRohit 45",
+    "explanation": "zip stops at the shorter list, quietly. Gill has no runs to pair with, so he's dropped. No error, no warning.",
+    "body": "`zip()` is a great refactor for `for i in range(len(names)):` with `names[i]` and `runs[i]`. But the old loop would have *crashed* here with an IndexError, and the zip version quietly skips Gill. Behaviour changed! When you refactor to `zip`, make sure the lists really are the same length."
+  },
+  {
+    "id": "py-cleancode-024",
+    "type": "syntax",
+    "topic": "cleancode",
+    "level": 2,
+    "doodle": "squiggle",
+    "hook": "Old code in comments, just in case? Delete it.",
+    "before": "price = 20\n# price = 15\n# print(\"old price\", price)\ncups = 3\nprint(cups * price)",
+    "code": "price = 20\ncups = 3\nprint(cups * price)",
+    "output": "60",
+    "body": "**Dead code** is code that never runs: commented-out lines, or a function nobody calls. It piles up, and every reader wonders if it matters. Delete it. **Version control** (a tool like **Git**, which saves every version of your files) remembers the old lines if you ever need them back."
+  },
+  {
+    "id": "py-cleancode-025",
+    "type": "pick",
+    "topic": "cleancode",
+    "level": 2,
+    "rule": "ERA001",
+    "hook": "One keeps an old GST rate in a comment. Which is cleaner?",
+    "code": "GST_RATE = 0.05\n# GST_RATE = 0.12\nprint(200 * GST_RATE)",
+    "alt": "GST_RATE = 0.05\nprint(200 * GST_RATE)",
+    "output": "10.0",
+    "answer": "B",
+    "explanation": "The commented-out rate does nothing but make readers wonder which one is real. If you need it back, version control has it. ruff's ERA001 flags commented-out code."
+  },
+  {
+    "id": "py-cleancode-026",
+    "type": "bug",
+    "topic": "cleancode",
+    "level": 3,
+    "mood": "arcade",
+    "doodle": "game",
+    "hook": "Boss: four tidy-ups, and a chai-and-vada bill of just 20.",
+    "code": "MENU = {\"chai\": 20, \"vada\": 30}\ndef get_bill(order):\n    total = 0\n    for item in order:\n        total += MENU[item]\n        return total\nprint(get_bill([\"chai\", \"vada\"]))",
+    "fix": "MENU = {\"chai\": 20, \"vada\": 30}\ndef get_bill(order):\n    total = 0\n    for item in order:\n        total += MENU[item]\n    return total\nprint(get_bill([\"chai\", \"vada\"]))",
+    "output": "20",
+    "explanation": "The return slid inside the loop, so the function leaves after the first item. Indented one level less, it waits for the loop to finish: 20 + 30 = 50.",
+    "body": "The four tidy-ups: prices in a named `MENU`, the work moved into `get_bill()`, a loop over the items instead of `range(len(...))`, and `return` instead of `print`. Three were fine. One extra indent changed everything, and only running before and after shows it."
+  },
+  {
+    "id": "py-cleancode-027",
+    "type": "syntax",
+    "topic": "cleancode",
+    "level": 2,
+    "doodle": "rocket",
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: tidy up the chai stall bill, same output.",
+    "code": "MENU = {\"chai\": 15, \"vada\": 20}\nTIP_RATE = 0.1\ndef food_total(order):\n    total = 0\n    for item in order:\n        total += MENU[item]\n    return total\norder = [\"chai\", \"vada\", \"chai\"]\nfood = food_total(order)\ntip = round(food * TIP_RATE, 2)\nprint(\"Food:\", food)\nprint(\"With tip:\", food + tip)",
+    "output": "Food: 50\nWith tip: 55.0",
+    "body": "First type it messy: no function, prices typed straight into the sums, a bare `0.1` for the tip. Run it and note the output. Then refactor one step at a time: name the tip rate, move the adding into a function, return instead of print. Run after every step. The output must never change. That's refactoring."
+  }
+]

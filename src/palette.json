@@ -1,0 +1,10 @@
+{
+  "haldi": { "hex": "#F2B630", "text": "dark" },
+  "sindoor": { "hex": "#D63A2F", "text": "light" },
+  "peacock": { "hex": "#0E7C7B", "text": "light" },
+  "neel": { "hex": "#2B3A8F", "text": "light" },
+  "gulabi": { "hex": "#FF6FB1", "text": "dark" },
+  "cobalt": { "hex": "#2E56F5", "text": "light" },
+  "mint": { "hex": "#34D399", "text": "dark" },
+  "ink": { "hex": "#1C1410", "text": "light" }
+}

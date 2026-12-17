@@ -1,0 +1,315 @@
+[
+  {
+    "id": "py-modules-001",
+    "type": "syntax",
+    "topic": "modules",
+    "level": 1,
+    "doodle": "book",
+    "hook": "Python has a toolbox of extras. One line opens it.",
+    "code": "import math\nprint(math.sqrt(16))",
+    "output": "4.0",
+    "body": "A **module** is a file of ready-made code that someone already wrote. `import math` loads the maths module, so you can use its tools. Each tool goes after `math.`: `math.sqrt(16)` gives the square root of 16, the number that times itself makes 16."
+  },
+  {
+    "id": "py-modules-002",
+    "type": "predict",
+    "topic": "modules",
+    "level": 1,
+    "hook": "The square root of 25 is 5. So this prints 5?",
+    "note": "look at the .0!",
+    "code": "import math\nprint(math.sqrt(25))",
+    "options": [
+      "5",
+      "5.0",
+      "25",
+      "Error"
+    ],
+    "answer": "5.0",
+    "explanation": "math.sqrt always hands back a float, a number with a decimal point. Even a perfect 5 comes out as 5.0."
+  },
+  {
+    "id": "py-modules-003",
+    "type": "predict",
+    "topic": "modules",
+    "level": 1,
+    "hook": "The import is right there. So why might this break?",
+    "code": "import math\nprint(sqrt(9))",
+    "options": [
+      "3",
+      "3.0",
+      "Error"
+    ],
+    "answer": "Error",
+    "error": "NameError",
+    "explanation": "sqrt lives inside math, so on its own Python doesn't know the name. Write math.sqrt(9) to reach into the module.",
+    "body": "`import math` brings in the module as one name, `math`. Its tools stay inside it, so you always say whose tool you mean: `math.sqrt`, never just `sqrt`. Forget the `math.` and you get a **NameError**: a name Python doesn't know."
+  },
+  {
+    "id": "py-modules-004",
+    "type": "truefalse",
+    "topic": "modules",
+    "level": 1,
+    "hook": "After import math, plain sqrt() works on its own too.",
+    "answer": "False",
+    "explanation": "import math only adds the name math. Its tools stay inside, so you write math.sqrt(), or you get a NameError.",
+    "proof": "import math\ntry:\n    sqrt(4)\n    print(True)\nexcept NameError:\n    print(False)"
+  },
+  {
+    "id": "py-modules-005",
+    "type": "bug",
+    "topic": "modules",
+    "level": 1,
+    "hook": "One letter too many, and Python can't find the toolbox.",
+    "code": "import maths\nside = math.sqrt(81)\nprint(side)",
+    "fix": "import math\nside = math.sqrt(81)\nprint(side)",
+    "error": "ModuleNotFoundError",
+    "explanation": "The module is called math, with no s. Python looked for a module named maths, found none, and stopped with ModuleNotFoundError."
+  },
+  {
+    "id": "py-modules-006",
+    "type": "syntax",
+    "topic": "modules",
+    "level": 1,
+    "doodle": "circle",
+    "hook": "Pi comes built in. No need to type 3.14.",
+    "code": "import math\nradius = 2\narea = math.pi * radius ** 2\nprint(round(area, 1))",
+    "output": "12.6",
+    "body": "`math.pi` is pi stored to 15 decimal places. No brackets, because it's a value, not a tool you call. Here it finds the area of a round rangoli: pi times the radius squared. `round` keeps the answer tidy."
+  },
+  {
+    "id": "py-modules-007",
+    "type": "syntax",
+    "topic": "modules",
+    "level": 1,
+    "doodle": "arrow",
+    "hook": "One always rounds up. The other always rounds down.",
+    "code": "import math\nprint(math.ceil(4.2))\nprint(math.floor(4.8))",
+    "output": "5\n4",
+    "body": "`math.ceil` (short for *ceiling*) always goes up to the next whole number. `math.floor` always goes down. Neither cares which whole number is closer. That's the difference from `round`, which goes to the nearest one."
+  },
+  {
+    "id": "py-modules-008",
+    "type": "predict",
+    "topic": "modules",
+    "level": 1,
+    "hook": "50 kids, 12 seats per bus. How many buses?",
+    "code": "import math\nkids = 50\nper_bus = 12\nprint(math.ceil(kids / per_bus))",
+    "options": [
+      "4",
+      "5",
+      "4.17",
+      "4.0"
+    ],
+    "answer": "5",
+    "explanation": "50 / 12 is about 4.17. Four buses leave two kids behind, so ceil rounds up to 5. A bus is a bus, even half full."
+  },
+  {
+    "id": "py-modules-009",
+    "type": "bug",
+    "topic": "modules",
+    "level": 1,
+    "hook": "Booking buses for the school trip. Two kids get left behind.",
+    "code": "import math\nkids = 50\nper_bus = 12\nbuses = math.floor(kids / per_bus)\nprint(buses, \"buses\")",
+    "fix": "import math\nkids = 50\nper_bus = 12\nbuses = math.ceil(kids / per_bus)\nprint(buses, \"buses\")",
+    "output": "4 buses",
+    "explanation": "floor rounds 4.17 down to 4, and 4 buses only seat 48 kids. ceil rounds up to 5, so everyone gets a seat."
+  },
+  {
+    "id": "py-modules-010",
+    "type": "truefalse",
+    "topic": "modules",
+    "level": 2,
+    "hook": "math.ceil(7.0) gives 8, because ceil always goes up.",
+    "answer": "False",
+    "explanation": "7.0 is already a whole number, so there's nothing to round up. ceil gives 7. It only moves numbers with a bit after the point.",
+    "proof": "import math\nprint(math.ceil(7.0) == 8)"
+  },
+  {
+    "id": "py-modules-011",
+    "type": "syntax",
+    "topic": "modules",
+    "level": 1,
+    "doodle": "sparkle",
+    "hook": "Tired of typing math. every time? Bring in one name.",
+    "code": "from math import pi\nprint(round(pi, 2))",
+    "output": "3.14",
+    "body": "`from math import pi` copies just the name `pi` into your code, so you use it with no `math.` in front. Need more? List them: `from math import pi, sqrt`."
+  },
+  {
+    "id": "py-modules-012",
+    "type": "predict",
+    "topic": "modules",
+    "level": 1,
+    "hook": "Only pi came in. Is math still around?",
+    "note": "where did math go?",
+    "code": "from math import pi\nprint(math.pi)",
+    "options": [
+      "3.141592653589793",
+      "3.14",
+      "Error"
+    ],
+    "answer": "Error",
+    "error": "NameError",
+    "explanation": "from math import pi brings in the name pi, not math. So math is unknown here: NameError. Plain pi would work."
+  },
+  {
+    "id": "py-modules-013",
+    "type": "syntax",
+    "topic": "modules",
+    "level": 1,
+    "doodle": "game",
+    "hook": "Roll a ludo dice with one line of Python.",
+    "code": "import random\nroll = random.randint(1, 6)\nprint(1 <= roll <= 6)",
+    "output": "True",
+    "body": "The `random` module picks things by chance. `random.randint(1, 6)` gives a random whole number from 1 to 6, **both ends included**, like a real dice. The roll changes every run, but it's always between 1 and 6, so this line always prints `True`."
+  },
+  {
+    "id": "py-modules-014",
+    "type": "quiz",
+    "topic": "modules",
+    "level": 1,
+    "doodle": "question",
+    "hook": "Which numbers can random.randint(1, 6) give you?",
+    "options": [
+      "1, 2, 3, 4, 5, 6",
+      "1, 2, 3, 4, 5",
+      "0, 1, 2, 3, 4, 5, 6",
+      "2, 3, 4, 5"
+    ],
+    "answer": "1, 2, 3, 4, 5, 6",
+    "explanation": "randint includes both ends, so 1 and 6 are both possible. That's a full dice."
+  },
+  {
+    "id": "py-modules-015",
+    "type": "truefalse",
+    "topic": "modules",
+    "level": 1,
+    "hook": "Like range(1, 6), random.randint(1, 6) never gives a 6.",
+    "answer": "False",
+    "explanation": "range stops before its end number, but randint includes it. randint(1, 6) can land on any of 1 to 6.",
+    "proof": "import random\nrolls = []\nfor turn in range(2000):\n    rolls.append(random.randint(1, 6))\nprint(6 not in rolls)"
+  },
+  {
+    "id": "py-modules-016",
+    "type": "bug",
+    "topic": "modules",
+    "level": 2,
+    "hook": "Rolled 500 times, and this dice never shows a 6.",
+    "code": "import random\nrolls = []\nfor turn in range(500):\n    roll = random.randint(1, 5)\n    rolls.append(roll)\nprint(6 in rolls)",
+    "fix": "import random\nrolls = []\nfor turn in range(500):\n    roll = random.randint(1, 6)\n    rolls.append(roll)\nprint(6 in rolls)",
+    "output": "False",
+    "explanation": "randint includes both ends, so (1, 5) only gives 1 to 5. Thinking like range, someone wrote 5. A real dice needs randint(1, 6)."
+  },
+  {
+    "id": "py-modules-017",
+    "type": "predict",
+    "topic": "modules",
+    "level": 1,
+    "doodle": "samosa",
+    "hook": "Python picks a random snack. What does this print?",
+    "code": "import random\nsnacks = [\"poha\", \"idli\", \"vada\"]\npick = random.choice(snacks)\nprint(pick in snacks)",
+    "options": [
+      "True",
+      "False",
+      "poha",
+      "Different every run"
+    ],
+    "answer": "True",
+    "explanation": "random.choice picks one item from the list. Whichever it picks, it's in the list, so this is always True.",
+    "body": "`random.choice(list)` grabs one item by chance. Its cousin `random.shuffle(list)` mixes the whole list into a random order, like shuffling a pack of cards. Handy for quizzes and team picks."
+  },
+  {
+    "id": "py-modules-018",
+    "type": "quiz",
+    "topic": "modules",
+    "level": 1,
+    "hook": "You save your own file as random.py. What goes wrong?",
+    "options": [
+      "import random loads your file, not the real one",
+      "Python renames your file for you",
+      "Nothing: Python always finds its own",
+      "Python deletes your file"
+    ],
+    "answer": "import random loads your file, not the real one",
+    "explanation": "Python looks in your folder first. Your random.py hides the real module, so random.randint isn't there.",
+    "body": "Python searches your own folder before its own modules. So `import random` grabs *your* random.py, which has no `randint`, and you get an **AttributeError**: that name doesn't exist on the module. Name your files something else, like `dice.py`."
+  },
+  {
+    "id": "py-modules-019",
+    "type": "predict",
+    "topic": "modules",
+    "level": 1,
+    "hook": "m is a nickname for math here. What prints?",
+    "code": "import math as m\nprint(m.sqrt(36))",
+    "options": [
+      "6.0",
+      "6",
+      "m.sqrt(36)",
+      "Error"
+    ],
+    "answer": "6.0",
+    "explanation": "as m gives the math module a short nickname. m.sqrt is exactly math.sqrt, so you get 6.0.",
+    "body": "`import ... as ...` lets you pick a shorter name for a module. Famous add-ons do this all the time: people write `import pandas as pd` and then `pd.` everywhere."
+  },
+  {
+    "id": "py-modules-020",
+    "type": "truefalse",
+    "topic": "modules",
+    "level": 1,
+    "doodle": "snake",
+    "hook": "The random module is just a Python file someone wrote.",
+    "answer": "True",
+    "explanation": "Most modules are ordinary .py files full of functions, written by people like you. You could open random.py and read it.",
+    "proof": "import random\nprint(random.__file__.endswith(\".py\"))",
+    "body": "Python ships with hundreds of these, called the **standard library**. That's the \"batteries included\" idea: maths, random numbers, dates and files work with nothing extra to download."
+  },
+  {
+    "id": "py-modules-021",
+    "type": "quiz",
+    "topic": "modules",
+    "level": 1,
+    "doodle": "rocket",
+    "hook": "Someone made a great add-on for Python. How do you get it?",
+    "options": [
+      "Type pip install and its name",
+      "It's already in every Python",
+      "Copy it out line by line",
+      "You can't use other people's code"
+    ],
+    "answer": "Type pip install and its name",
+    "explanation": "pip is Python's add-on installer. It downloads packages from PyPI, a huge free library of code others share.",
+    "body": "A **package** is a bundle of modules. Over half a million live on **PyPI**, the Python Package Index. In a terminal, `pip install requests` fetches one, and then `import requests` works like any module."
+  },
+  {
+    "id": "py-modules-022",
+    "type": "predict",
+    "topic": "modules",
+    "level": 2,
+    "mood": "arcade",
+    "hook": "Boss round: floor, ceil and round on the same number.",
+    "note": "round loves even numbers",
+    "code": "import math\nscore = 6.5\nprint(math.floor(score))\nprint(math.ceil(score))\nprint(round(score))",
+    "options": [
+      "6\n7\n7",
+      "6\n7\n6",
+      "7\n7\n7",
+      "6\n6\n6"
+    ],
+    "answer": "6\n7\n6",
+    "explanation": "floor goes down to 6, ceil goes up to 7. round on an exact half picks the even neighbour, so 6.5 becomes 6."
+  },
+  {
+    "id": "py-modules-023",
+    "type": "syntax",
+    "topic": "modules",
+    "level": 1,
+    "doodle": "game",
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Ludo rule: no six, no start. Make Python roll for it.",
+    "code": "import random\nroll = 0\nwhile roll != 6:\n    roll = random.randint(1, 6)\nprint(\"Six! You can start.\")",
+    "output": "Six! You can start.",
+    "body": "The loop keeps rolling until a 6 shows up. Save this in a file called `ludo.py` (never `random.py`!). Add `print(roll)` inside the loop, under the randint line, and run it a few times. The rolls change every run, but it always ends on a 6."
+  }
+]

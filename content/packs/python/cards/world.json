@@ -1,0 +1,435 @@
+[
+  {
+    "id": "py-world-001",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "mood": "arcade",
+    "doodle": "game",
+    "hook": "You can make real games with Python.",
+    "body": "`pygame` is a free add-on for Python that draws pictures, plays sounds and reads your keys. People have been making games with it since 2000. A small guessing game is waiting on your path too."
+  },
+  {
+    "id": "py-world-002",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "heart",
+    "hook": "Instagram's servers speak Python.",
+    "body": "A large part of the code behind Instagram runs on Python, using a free toolkit called **Django**. Big companies pick Python because it's quick to write and easy for a whole team to read."
+  },
+  {
+    "id": "py-world-003",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "sparkle",
+    "hook": "Python helped make the first photo of a black hole.",
+    "body": "In 2019, astronomers shared the first image of a black hole. Turning mountains of telescope data into that picture took lots of software, and much of it was Python, using free libraries like **NumPy** and **Matplotlib**."
+  },
+  {
+    "id": "py-world-004",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "The \"Pi\" in Raspberry Pi is a nod to Python.",
+    "body": "Raspberry Pi is a tiny, cheap computer made for learning to code. Its makers have said the *Pi* comes from Python, the language they wanted beginners to start with."
+  },
+  {
+    "id": "py-world-005",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "Many of today's AI tools are built with Python.",
+    "body": "Popular toolkits for training AI, like **PyTorch** and **TensorFlow**, are used from Python. So when people build chatbots, photo filters or translation apps, Python is often the language holding it all together."
+  },
+  {
+    "id": "py-world-006",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "speech",
+    "hook": "Reddit was rewritten in Python months after it launched.",
+    "body": "Reddit's founders first built the site in a language called Lisp. In late 2005 they rewrote the whole thing in Python, which they found quicker to work with."
+  },
+  {
+    "id": "py-world-007",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "star",
+    "hook": "3D artists use Python to add superpowers to Blender.",
+    "body": "Blender is a free app for 3D models and animation. You can write small Python scripts inside it to automate boring jobs or build brand-new tools."
+  },
+  {
+    "id": "py-world-008",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "heart",
+    "hook": "Netflix uses Python behind the scenes.",
+    "body": "Netflix engineers use Python for lots of jobs you never see: moving huge amounts of data, security tools, and working out what's popular."
+  },
+  {
+    "id": "py-world-009",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "book",
+    "hook": "Dropbox's desktop app was built with Python.",
+    "body": "Dropbox used Python to build its app for computers, the part that quietly keeps your files in sync. It even hired Guido van Rossum, who joined in 2013."
+  },
+  {
+    "id": "py-world-010",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "rocket",
+    "hook": "There's a Python small enough to run on a coin-sized chip.",
+    "body": "**MicroPython** is a tiny version of Python made to run on small computer chips, the kind inside robots, sensors and smart lights. It started as a crowdfunded project in 2013."
+  },
+  {
+    "id": "py-world-011",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "star",
+    "hook": "Python topped a famous language-popularity chart in 2021.",
+    "body": "The TIOBE index ranks programming languages every month by how much people search for them. In October 2021, Python reached number one for the first time."
+  },
+  {
+    "id": "py-world-012",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "star",
+    "hook": "Python became the most-used language on GitHub in 2024.",
+    "body": "GitHub is where millions of people share their code. Its yearly report in 2024 found Python had overtaken JavaScript as the language used most there, boosted by AI and data science."
+  },
+  {
+    "id": "py-world-013",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "book",
+    "hook": "Jupyter, a favourite tool of scientists, hides three languages in its name.",
+    "body": "Jupyter notebooks mix code, notes and charts on one page. The name is built from **Ju**lia, **Py**thon and **R**, three languages people use for science and data."
+  },
+  {
+    "id": "py-world-014",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "heart",
+    "hook": "Python's data toolkit pandas isn't named after the animal.",
+    "body": "**pandas** is the go-to Python tool for working with tables of data, like a supercharged spreadsheet. Its name comes from *panel data*, a term for tables of numbers measured over time."
+  },
+  {
+    "id": "py-world-015",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "rocket",
+    "hook": "Python has a free library of over 500,000 add-ons.",
+    "body": "It's called **PyPI**, the Python Package Index. People share ready-made code there for games, websites, AI and more. One command, `pip install`, downloads any of them."
+  },
+  {
+    "id": "py-world-016",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "star",
+    "hook": "Django, a Python toolkit for websites, is named after a guitarist.",
+    "body": "Its creators were fans of Django Reinhardt, a famous jazz guitarist. Instagram and many other sites were built with Django."
+  },
+  {
+    "id": "py-world-017",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "sparkle",
+    "hook": "A popular Python web toolkit started as an April Fools' joke.",
+    "body": "In April 2010, programmer Armin Ronacher posted a joke tiny web toolkit. People liked the idea so much that he built it for real. It became **Flask**, now used by companies worldwide."
+  },
+  {
+    "id": "py-world-018",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "A student summer project became a top machine learning toolkit.",
+    "body": "**scikit-learn** began in 2007 as a Google Summer of Code project. Today it's one of the most used Python tools for teaching computers to find patterns in data."
+  },
+  {
+    "id": "py-world-019",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "heart",
+    "hook": "Python belongs to a non-profit, not a company.",
+    "body": "The **Python Software Foundation**, set up in 2001, holds the rights to Python. That's one reason Python stays free for anyone to download and use."
+  },
+  {
+    "id": "py-world-020",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "rocket",
+    "hook": "A huge online space game runs on Python.",
+    "body": "**EVE Online**, a space game launched in 2003, runs much of its game logic on a version of Python called Stackless Python. Thousands of players share one giant universe at the same time."
+  },
+  {
+    "id": "py-world-021",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "game",
+    "hook": "Civilization IV let players rewrite its rules with Python.",
+    "body": "The 2005 strategy game kept much of its game logic in Python scripts. That made it easy for fans to write *mods*: changes that add new units, maps or whole new ways to play."
+  },
+  {
+    "id": "py-world-022",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "book",
+    "hook": "India's school computer science course teaches Python.",
+    "body": "CBSE's Computer Science subject for Classes 11 and 12 uses Python as its programming language. Every year, a huge number of Indian students write their first real programs in Python."
+  },
+  {
+    "id": "py-world-023",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "heart",
+    "hook": "Python's favourite charting tool began with brain signals.",
+    "body": "**Matplotlib** was started around 2003 by John Hunter, a neuroscientist. He needed to plot brain recordings of patients with epilepsy. Today it's the best-known way to draw charts in Python."
+  },
+  {
+    "id": "py-world-024",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "sparkle",
+    "hook": "The studio behind Star Wars effects runs on Python.",
+    "body": "Industrial Light & Magic, the visual effects studio George Lucas founded, has used Python since the 1990s to glue its tools together and handle the huge number of images a film needs."
+  },
+  {
+    "id": "py-world-025",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "star",
+    "hook": "Early YouTube was built mostly with Python.",
+    "body": "In its early years, much of YouTube's website was written in Python. Its engineers said Python was fast enough for the site and let them build new features very quickly."
+  },
+  {
+    "id": "py-world-026",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "star",
+    "hook": "Python helped hear two black holes collide.",
+    "body": "In 2015, the LIGO observatories detected gravitational waves for the first time: ripples in space from two black holes merging. Scientists used Python to analyse the signals, and the discovery won a Nobel Prize in 2017."
+  },
+  {
+    "id": "py-world-027",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "game",
+    "hook": "Raspberry Pi owners could control Minecraft with Python.",
+    "body": "Minecraft: Pi Edition, released in 2013, came with a Python interface. Kids could write a few lines to build towers, teleport or place blocks, which made it a favourite first coding project."
+  },
+  {
+    "id": "py-world-028",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "Google has used Python since its early days.",
+    "body": "Peter Norvig, a director of research at Google, once said Python had been an important part of Google since the beginning. Many of its internal tools and scripts were written in it."
+  },
+  {
+    "id": "py-world-029",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "speech",
+    "hook": "Spotify uses Python for much of its behind-the-scenes work.",
+    "body": "In 2013 Spotify's engineers wrote that much of their back-end and data crunching ran on Python. They built Luigi, a Python tool that chains data jobs like pipes, named after a famous video game plumber, and shared it for free."
+  },
+  {
+    "id": "py-world-030",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "book",
+    "hook": "Many robots that tidy Wikipedia are written in Python.",
+    "body": "Wikipedia lets volunteers run bots that fix broken links, spelling and formatting. A free Python toolkit called Pywikibot, around since 2003, makes writing such a bot easier, and many of them use it."
+  },
+  {
+    "id": "py-world-031",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "rocket",
+    "hook": "The first BitTorrent program was written in Python.",
+    "body": "In 2001 Bram Cohen released BitTorrent, a way to share big files by grabbing small pieces from many people at once. His original program was written in Python."
+  },
+  {
+    "id": "py-world-032",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "game",
+    "hook": "The Sims 4 runs much of its game logic in Python.",
+    "body": "The rules behind what Sims do, from moods to careers, are written as Python scripts. That's why modders who know a little Python can add new jobs, traits and interactions to the game."
+  },
+  {
+    "id": "py-world-033",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "speech",
+    "hook": "Quora, the question-and-answer site, was built with Python.",
+    "body": "Its founders picked Python in 2009. Co-founder Adam D'Angelo later wrote that they chose it for how quickly a small team could build with it and how readable the code stayed."
+  },
+  {
+    "id": "py-world-034",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "heart",
+    "hook": "Pinterest's first version was built with a Python web toolkit.",
+    "body": "Pinterest started in 2010 on Django, the Python toolkit for websites. It kept growing on Python as millions of people pinned recipes, outfits and room ideas."
+  },
+  {
+    "id": "py-world-035",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "snake",
+    "hook": "There's a Python that is written in Python.",
+    "body": "PyPy is a version of Python built mostly in a cut-down Python. It watches your program run and turns busy loops into fast machine code, so many programs run several times faster than in the usual Python."
+  },
+  {
+    "id": "py-world-036",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "heart",
+    "hook": "One of Python's most downloaded add-ons calls itself \"HTTP for Humans\".",
+    "body": "Kenneth Reitz released requests in 2011 to make talking to websites simple: `requests.get(url)` and you have the page. Millions of projects depend on it, and it's downloaded hundreds of millions of times a month."
+  },
+  {
+    "id": "py-world-037",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "bug",
+    "hook": "Fake add-ons with misspelt names have sneaked onto PyPI.",
+    "body": "In 2017 Slovakia's national security office found ten harmful packages named like popular ones, such as `urlib3` instead of `urllib3`. One typo in `pip install` could pull one in. Always check the spelling."
+  },
+  {
+    "id": "py-world-038",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "tick",
+    "hook": "PyPI made two-step logins compulsory for its most important projects.",
+    "body": "In 2022 the Python Package Index began requiring two-factor authentication for the top 1% of projects, so a stolen password alone couldn't publish a poisoned update. From 2024, it was required for everyone who publishes."
+  },
+  {
+    "id": "py-world-039",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "bug",
+    "hook": "A popular crash-catching service began as a small Python add-on.",
+    "body": "Sentry collects the tracebacks from apps crashing on people's phones and servers, so developers can see and fix them. It began in 2008 as a small add-on for Django, a Python web framework, written by David Cramer. Much of it is still Python."
+  },
+  {
+    "id": "py-world-040",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "question",
+    "hook": "Some bugs vanish the moment you look for them.",
+    "body": "Programmers call them heisenbugs, a pun on the physicist Werner Heisenberg. Adding a `print` or running a debugger changes the timing just enough that the bug hides. They usually come from things happening at the same time, which is why they're so slippery."
+  },
+  {
+    "id": "py-world-041",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "star",
+    "hook": "Black, the code formatter, lets you have any style you like.",
+    "body": "As long as it's Black's. The name nods to Henry Ford's joke about the Model T: any colour, so long as it's black. Released in 2018 by Łukasz Langa, it rewrites your spacing one fixed way, so teams stop arguing about it."
+  },
+  {
+    "id": "py-world-042",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "rocket",
+    "hook": "ruff checks Python code, but it isn't written in Python.",
+    "body": "Charlie Marsh released ruff in 2022, written in Rust, a language built for speed. It does the work of many older Python linters, often 10 to 100 times faster, so big projects can check every line in about a second."
+  },
+  {
+    "id": "py-world-043",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "book",
+    "hook": "Google publishes the Python rules its own engineers follow.",
+    "body": "The Google Python Style Guide is free to read online. It builds on PEP 8 and adds house rules, like how to write docstrings and when not to use clever tricks. Many companies have a guide like this, so code reads the same whoever wrote it."
+  },
+  {
+    "id": "py-world-044",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "question",
+    "hook": "Some Python tests invent their own examples.",
+    "body": "A library called Hypothesis, started by David MacIver in 2013, does property-based testing. You state a rule, like reversing a list twice gives it back, and Hypothesis tries hundreds of inputs, then shrinks any failure to the smallest example that breaks it."
+  },
+  {
+    "id": "py-world-045",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "tick",
+    "hook": "Python itself is tested on every proposed change.",
+    "body": "Before a change to Python is merged, robots run its huge test suite on Linux, Windows and macOS. The suite usually ships with Python as the `test` package (some Linux systems leave it out), so `python -m test` can start it on your own machine. It takes a while."
+  },
+  {
+    "id": "py-world-046",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "rocket",
+    "hook": "One company type-checked 4 million lines of Python.",
+    "body": "In 2019 Dropbox wrote about checking 4 million lines of its Python code with mypy, a tool that reads type hints and flags values that don't match. Python's creator, Guido van Rossum, worked at Dropbox from 2013 to 2019."
+  },
+  {
+    "id": "py-world-047",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "tick",
+    "hook": "Your editor can spot a wrong type before you run anything.",
+    "body": "Microsoft's Pyright, from 2019, is another type checker. It powers Pylance, the Python support in VS Code, a popular code editor. That's why VS Code can warn you as you type: it reads your hints and underlines a value that doesn't match, like text where a number was expected."
+  },
+  {
+    "id": "py-world-048",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "speech",
+    "hook": "One web framework reads your type hints to check incoming data.",
+    "body": "FastAPI, a popular framework (a toolkit for building web apps), was created by Sebastián Ramírez and first released in 2018. Write `def order(cups: int)` and FastAPI reads that hint: when a web request arrives, it checks that `cups` really is a whole number. Here the hints do real work."
+  }
+]

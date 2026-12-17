@@ -1,0 +1,224 @@
+[
+  {
+    "id": "py-basics-001",
+    "type": "syntax",
+    "topic": "basics",
+    "level": 1,
+    "hook": "Your very first line of Python is one word long.",
+    "code": "print(\"Namaste, world!\")",
+    "output": "Namaste, world!",
+    "body": "`print()` shows whatever is inside its brackets on the screen. The words sit inside quotes so Python knows they're text to show, not instructions to follow. Almost every programmer's first program is some version of this line."
+  },
+  {
+    "id": "py-basics-002",
+    "type": "quiz",
+    "topic": "basics",
+    "level": 1,
+    "hook": "Everyone talks about Python. What actually is it?",
+    "options": [
+      "A language for giving computers instructions",
+      "A snake-themed video game",
+      "An app that only makes websites",
+      "A brand of computer"
+    ],
+    "answer": "A language for giving computers instructions",
+    "explanation": "Python is a programming language: a way to write instructions a computer can follow.",
+    "body": "People use Python for websites, data, AI, automation, games and much more. It's popular with beginners because it reads almost like English."
+  },
+  {
+    "id": "py-basics-003",
+    "type": "predict",
+    "topic": "basics",
+    "level": 1,
+    "hook": "Will Python do the maths here?",
+    "code": "print(\"2 + 3\")",
+    "options": [
+      "5",
+      "2 + 3",
+      "23",
+      "Error"
+    ],
+    "answer": "2 + 3",
+    "explanation": "Anything inside quotes is plain text. Python prints it exactly as written and doesn't do the maths."
+  },
+  {
+    "id": "py-basics-004",
+    "type": "predict",
+    "topic": "basics",
+    "level": 1,
+    "hook": "Same maths, but the quotes are gone.",
+    "code": "print(2 + 3)",
+    "options": [
+      "5",
+      "2 + 3",
+      "23",
+      "Error"
+    ],
+    "answer": "5",
+    "explanation": "Without quotes, Python treats 2 + 3 as maths. It works out the answer first, then prints it."
+  },
+  {
+    "id": "py-basics-014",
+    "type": "truefalse",
+    "topic": "basics",
+    "level": 1,
+    "hook": "Python reads your code from the top line down.",
+    "answer": "True",
+    "explanation": "Python runs one line at a time, starting at the top. That's why the order of your lines matters."
+  },
+  {
+    "id": "py-basics-005",
+    "type": "syntax",
+    "topic": "basics",
+    "level": 1,
+    "doodle": "samosa",
+    "hook": "Two print lines means two lines on screen.",
+    "code": "print(\"Chai\")\nprint(\"Samosa\")",
+    "output": "Chai\nSamosa",
+    "body": "Python runs your code from top to bottom, one line at a time. Each `print()` starts its text on a fresh line."
+  },
+  {
+    "id": "py-basics-006",
+    "type": "predict",
+    "topic": "basics",
+    "level": 1,
+    "doodle": "cricket",
+    "hook": "Text and a number in one print. What shows up?",
+    "code": "print(\"Virat scored\", 82)",
+    "options": [
+      "Virat scored 82",
+      "Virat scored,82",
+      "Virat scored82",
+      "Error"
+    ],
+    "answer": "Virat scored 82",
+    "explanation": "A comma lets print() show several things at once, and it puts a space between them."
+  },
+  {
+    "id": "py-basics-007",
+    "type": "predict",
+    "topic": "basics",
+    "level": 1,
+    "hook": "One missing quote. How bad can it be?",
+    "note": "count the quotes",
+    "code": "print(\"Hello)",
+    "error": "SyntaxError",
+    "options": [
+      "Hello",
+      "Hello)",
+      "Error",
+      "Nothing"
+    ],
+    "answer": "Error",
+    "explanation": "Text needs a quote at the start and the end. Without the closing quote, Python can't tell where the text stops, so it refuses to run.",
+    "body": "This kind of mistake is a `SyntaxError`: the code breaks Python's grammar rules. Python checks the grammar before running anything, so not a single line runs."
+  },
+  {
+    "id": "py-basics-008",
+    "type": "syntax",
+    "topic": "basics",
+    "level": 1,
+    "doodle": "speech",
+    "hook": "Python completely ignores anything after this one symbol.",
+    "code": "# This note is for humans\nprint(\"Jai Hind\")",
+    "output": "Jai Hind",
+    "body": "A `#` starts a comment: a note for people reading your code. Python skips everything after it on that line. Use comments to explain *why* your code does something."
+  },
+  {
+    "id": "py-basics-015",
+    "type": "truefalse",
+    "topic": "basics",
+    "level": 1,
+    "hook": "print(2 + 3) and print(\"2 + 3\") show the same thing.",
+    "answer": "False",
+    "explanation": "Without quotes, Python does the maths and shows 5. With quotes, it's text, so it shows 2 + 3 exactly.",
+    "proof": "import io, contextlib\ndef shown(f):\n    buf = io.StringIO()\n    with contextlib.redirect_stdout(buf):\n        f()\n    return buf.getvalue()\nprint(shown(lambda: print(2 + 3)) == shown(lambda: print(\"2 + 3\")))"
+  },
+  {
+    "id": "py-basics-009",
+    "type": "predict",
+    "topic": "basics",
+    "level": 1,
+    "hook": "One of these lines is secretly switched off.",
+    "note": "see the # ?",
+    "code": "# print(\"Hi\")\nprint(\"Bye\")",
+    "options": [
+      "Hi\nBye",
+      "Bye",
+      "Hi",
+      "Error"
+    ],
+    "answer": "Bye",
+    "explanation": "The first line starts with #, so it's a comment. Python skips it and only runs the second line."
+  },
+  {
+    "id": "py-basics-010",
+    "type": "predict",
+    "topic": "basics",
+    "level": 1,
+    "hook": "Print or print? Python can tell the difference.",
+    "note": "look at the P!",
+    "code": "Print(\"Hello\")",
+    "error": "NameError",
+    "options": [
+      "Hello",
+      "Print",
+      "Error",
+      "Nothing"
+    ],
+    "answer": "Error",
+    "explanation": "Python is case-sensitive: Print and print are different words. Only lowercase print exists, so Python stops with an error.",
+    "body": "The error is a `NameError`, Python's way of saying \"I don't know that name.\" A capital letter in the wrong place is one of the most common beginner bugs."
+  },
+  {
+    "id": "py-basics-016",
+    "type": "truefalse",
+    "topic": "basics",
+    "level": 1,
+    "hook": "Extra spaces inside quotes get printed too.",
+    "note": "spaces count!",
+    "answer": "True",
+    "explanation": "Inside quotes, everything is copied exactly, spaces included. print(\"chai   time\") keeps all three spaces.",
+    "proof": "import io, contextlib\nbuf = io.StringIO()\nwith contextlib.redirect_stdout(buf):\n    print(\"chai   time\")\nprint(buf.getvalue() == \"chai   time\\n\")"
+  },
+  {
+    "id": "py-basics-011",
+    "type": "syntax",
+    "topic": "basics",
+    "level": 1,
+    "doodle": "chai",
+    "hook": "Single or double quotes? Python is happy with both.",
+    "code": "print('Chai')\nprint(\"Chai\")",
+    "output": "Chai\nChai",
+    "body": "Text in Python is called a **string**. You can wrap a string in 'single' or \"double\" quotes. Just use the same kind at both ends."
+  },
+  {
+    "id": "py-basics-012",
+    "type": "quiz",
+    "topic": "basics",
+    "level": 1,
+    "hook": "Python code lives in a file. How does its name end?",
+    "options": [
+      ".py",
+      ".python",
+      ".txt",
+      ".exe"
+    ],
+    "answer": ".py",
+    "explanation": "Python files end in .py, like hello.py.",
+    "body": "To run one, open a **terminal** (the window where you type commands to your computer) and type `python hello.py`. Python reads the file top to bottom and runs each line."
+  },
+  {
+    "id": "py-basics-013",
+    "type": "syntax",
+    "topic": "basics",
+    "level": 1,
+    "hook": "Your turn: make Python say your name.",
+    "code": "print(\"My name is Riya\")",
+    "output": "My name is Riya",
+    "body": "Install Python from python.org, make a file called `hello.py`, and type this line with your own name. Then run it. Typing it once yourself teaches more than reading it ten times.",
+    "tags": [
+      "try-it"
+    ]
+  }
+]

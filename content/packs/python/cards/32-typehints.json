@@ -1,0 +1,278 @@
+[
+  {
+    "id": "py-typehints-001",
+    "type": "syntax",
+    "topic": "typehints",
+    "level": 2,
+    "doodle": "chai",
+    "note": "read it like a label",
+    "hook": "Put a label on your function: what goes in, what comes out.",
+    "code": "def bill(cups: int) -> int:\n    return cups * 15\nprint(bill(3))",
+    "output": "45",
+    "body": "A value's **type** is the kind of value it is: `int` (a whole number), `float` (a decimal), `str` (text), `bool` (True or False), `list`. A **type hint** labels a function with types. `cups: int` says: put a whole number in. `-> int` says: you get a whole number back."
+  },
+  {
+    "id": "py-typehints-002",
+    "type": "quiz",
+    "topic": "typehints",
+    "level": 2,
+    "hook": "The label says an int goes in. Which call fits it?",
+    "code": "def seats_left(sold: int) -> int:\n    return 72 - sold",
+    "options": [
+      "seats_left(40)",
+      "seats_left(\"40\")",
+      "seats_left([40])",
+      "seats_left(40.5)"
+    ],
+    "answer": "seats_left(40)",
+    "explanation": "sold: int asks for a whole number. \"40\" in quotes is text (a str), [40] is a list and 40.5 is a float. Only 40 matches the label."
+  },
+  {
+    "id": "py-typehints-003",
+    "type": "predict",
+    "topic": "typehints",
+    "level": 2,
+    "note": "no error?!",
+    "hook": "The label says int. Someone passes text anyway. What prints?",
+    "code": "def bill(cups: int) -> int:\n    return cups * 15\nprint(bill(\"3\"))",
+    "options": [
+      "45",
+      "333333333333333",
+      "Error"
+    ],
+    "answer": "333333333333333",
+    "explanation": "Python ignores hints when it runs. \"3\" is text, and text times 15 repeats it: fifteen 3s. No error, just a very wrong bill."
+  },
+  {
+    "id": "py-typehints-004",
+    "type": "truefalse",
+    "topic": "typehints",
+    "level": 2,
+    "hook": "A type hint stops the wrong kind of value getting in.",
+    "answer": "False",
+    "proof": "def bill(cups: int) -> int:\n    return cups * 15\nresult = bill(2.5)\nprint(type(result) == int)",
+    "explanation": "A hint is a label, not a lock. bill(2.5) runs and returns 37.5, a float, though the label promised an int. Python never checks hints while it runs."
+  },
+  {
+    "id": "py-typehints-005",
+    "type": "syntax",
+    "topic": "typehints",
+    "level": 2,
+    "doodle": "tick",
+    "hook": "mypy reads your labels and spots the mistake without running.",
+    "code": "def bill(cups: int) -> int:\n    return cups * 15\nprint(bill(\"3\"))",
+    "output": "333333333333333",
+    "mypy": "main.py:3: error: Argument 1 to \"bill\" has incompatible type \"str\"; expected \"int\"  [arg-type]\nFound 1 error in 1 file (checked 1 source file)",
+    "body": "**mypy** is a free tool that checks hints. It reads your code *without running it*, compares each value with its label, and reports every clash: the file and line (`main.py:3`), what's wrong, and a short code in brackets (`arg-type`: a wrong argument). Install it with `pip install mypy`, then run `mypy main.py`."
+  },
+  {
+    "id": "py-typehints-006",
+    "type": "quiz",
+    "topic": "typehints",
+    "level": 2,
+    "hook": "mypy flags line 4. What's the right fix?",
+    "code": "def bill(cups: int) -> int:\n    return cups * 15\ncups = input(\"Cups? \")\nprint(bill(cups))",
+    "stdin": "3\n",
+    "mypy": "main.py:4: error: Argument 1 to \"bill\" has incompatible type \"str\"; expected \"int\"  [arg-type]\nFound 1 error in 1 file (checked 1 source file)",
+    "options": [
+      "cups = int(input(\"Cups? \"))",
+      "def bill(cups: str) -> int:",
+      "print(bill(\"cups\"))",
+      "Nothing: the code runs fine"
+    ],
+    "answer": "cups = int(input(\"Cups? \"))",
+    "explanation": "input() always hands back text, so cups is a str. int() turns it into a number that fits the label. Relabelling cups as str only moves the clash: text times 15 isn't an int."
+  },
+  {
+    "id": "py-typehints-007",
+    "type": "predict",
+    "topic": "typehints",
+    "level": 2,
+    "hook": "The label promises an int back. Does Python keep that promise?",
+    "code": "def half(bill: int) -> int:\n    return bill / 2\nprint(half(90))",
+    "options": [
+      "45",
+      "45.0",
+      "Error"
+    ],
+    "answer": "45.0",
+    "mypy": "main.py:2: error: Incompatible return value type (got \"float\", expected \"int\")  [return-value]\nFound 1 error in 1 file (checked 1 source file)",
+    "explanation": "/ always gives a float, so you get 45.0. Python doesn't check the -> int promise. mypy does, and flags line 2."
+  },
+  {
+    "id": "py-typehints-008",
+    "type": "bug",
+    "topic": "typehints",
+    "level": 2,
+    "note": "the label was wrong",
+    "hook": "This function answers yes or no. Its label says otherwise.",
+    "code": "def can_vote(age: int) -> str:\n    return age >= 18\nprint(can_vote(20))",
+    "fix": "def can_vote(age: int) -> bool:\n    return age >= 18\nprint(can_vote(20))",
+    "mypy": "main.py:2: error: Incompatible return value type (got \"bool\", expected \"str\")  [return-value]\nFound 1 error in 1 file (checked 1 source file)",
+    "explanation": "age >= 18 gives True or False, a bool. The label promised a str, so mypy objects. The code was right and the label was wrong: -> bool fixes it."
+  },
+  {
+    "id": "py-typehints-009",
+    "type": "syntax",
+    "topic": "typehints",
+    "level": 2,
+    "hook": "Variables can wear labels too.",
+    "code": "cups: int = 3\ncups = \"four\"\nprint(cups)",
+    "output": "four",
+    "mypy": "main.py:2: error: Incompatible types in assignment (expression has type \"str\", variable has type \"int\")  [assignment]\nFound 1 error in 1 file (checked 1 source file)",
+    "body": "Put `: int` after a variable's name to label it. Python still lets you swap in text (it printed `four`), but mypy holds you to the label: once `cups` is an int, it stays an int. One variable, one kind of value, is much easier to follow."
+  },
+  {
+    "id": "py-typehints-010",
+    "type": "syntax",
+    "topic": "typehints",
+    "level": 2,
+    "hook": "Label what's inside a list or a dict, too.",
+    "code": "marks: list[int] = [72, 85, 64]\nmenu: dict[str, int] = {}\nmenu[\"chai\"] = 15\nprint(sum(marks), menu[\"chai\"])",
+    "output": "221 15",
+    "mypy": "Success: no issues found in 1 source file",
+    "body": "`list[int]` reads \"a list of ints\": every item a whole number. `dict[str, int]` reads \"a dict with str keys and int values\": item names in, prices out. The square brackets say what lives inside."
+  },
+  {
+    "id": "py-typehints-011",
+    "type": "predict",
+    "topic": "typehints",
+    "level": 2,
+    "hook": "The list is labelled ints only. A string sneaks in. What prints?",
+    "code": "marks: list[int] = [72, 85]\nmarks.append(\"64\")\nprint(len(marks))",
+    "options": [
+      "2",
+      "3",
+      "Error"
+    ],
+    "answer": "3",
+    "mypy": "main.py:2: error: Argument 1 to \"append\" of \"list\" has incompatible type \"str\"; expected \"int\"  [arg-type]\nFound 1 error in 1 file (checked 1 source file)",
+    "explanation": "Python doesn't police the label, so \"64\" joins the list: 3 items. It bites later, when sum(marks) crashes on the text. mypy flags line 2 before anything runs."
+  },
+  {
+    "id": "py-typehints-012",
+    "type": "bug",
+    "topic": "typehints",
+    "level": 2,
+    "hook": "The menu promises int prices. One entry breaks the promise.",
+    "code": "menu: dict[str, int] = {\n    \"chai\": 15,\n    \"samosa\": \"20\",\n}\nprint(menu[\"samosa\"] * 2)",
+    "fix": "menu: dict[str, int] = {\n    \"chai\": 15,\n    \"samosa\": 20,\n}\nprint(menu[\"samosa\"] * 2)",
+    "mypy": "main.py:3: error: Dict entry 1 has incompatible type \"str\": \"str\"; expected \"str\": \"int\"  [dict-item]\nFound 1 error in 1 file (checked 1 source file)",
+    "body": "mypy counts dict entries from 0, like list positions, so \"entry 1\" is the second one: samosa. `\"str\": \"str\"` is what it found (a str key, a str value), and `\"str\": \"int\"` is what the label asked for.",
+    "explanation": "Quotes make \"20\" text, and text times 2 repeats it: 2020. Without quotes, 20 is a real int and doubles to 40. mypy read the label and caught it before anyone paid."
+  },
+  {
+    "id": "py-typehints-013",
+    "type": "syntax",
+    "topic": "typehints",
+    "level": 2,
+    "note": "read | as \"or\"",
+    "hook": "Sometimes there's no answer. Say so on the label.",
+    "code": "menu = {\"chai\": 15, \"vada\": 25}\ndef cost(item: str) -> int | None:\n    return menu.get(item)\nprint(cost(\"chai\"))\nprint(cost(\"dosa\"))",
+    "output": "15\nNone",
+    "mypy": "Success: no issues found in 1 source file",
+    "body": "`menu.get(item)` gives the price, or **None** when the item isn't on the menu. So the label says `int | None`: read the `|` as \"or\", an int or nothing. `str | None` means a str or nothing. Anyone calling `cost` now knows a None may come back."
+  },
+  {
+    "id": "py-typehints-014",
+    "type": "predict",
+    "topic": "typehints",
+    "level": 2,
+    "hook": "It might get a name, or nothing at all. What prints?",
+    "code": "def shout(who: str | None) -> str:\n    return who.upper()\nprint(shout(\"riya\"))",
+    "options": [
+      "RIYA",
+      "riya",
+      "None",
+      "Error"
+    ],
+    "answer": "RIYA",
+    "mypy": "main.py:2: error: Item \"None\" of \"str | None\" has no attribute \"upper\"  [union-attr]\nFound 1 error in 1 file (checked 1 source file)",
+    "explanation": "\"riya\" is a str, so .upper() works. But the label allows None too, and None has no .upper(): shout(None) would crash. mypy spots that and flags line 2."
+  },
+  {
+    "id": "py-typehints-015",
+    "type": "syntax",
+    "topic": "typehints",
+    "level": 2,
+    "hook": "Check for None first, and mypy stops worrying.",
+    "code": "def shout(who: str | None) -> str:\n    if who is None:\n        return \"HELLO, GUEST\"\n    return who.upper()\nprint(shout(None))\nprint(shout(\"riya\"))",
+    "output": "HELLO, GUEST\nRIYA",
+    "mypy": "Success: no issues found in 1 source file",
+    "body": "After `if who is None:` returns early, the rest of the function only runs when `who` is a real str. mypy follows that logic, so `who.upper()` is safe now. That's the deal with `| None`: the label warns you, and the check handles it."
+  },
+  {
+    "id": "py-typehints-016",
+    "type": "syntax",
+    "topic": "typehints",
+    "level": 2,
+    "doodle": "idea",
+    "hook": "Your editor reads hints too, and helps while you type.",
+    "code": "def welcome(name: str) -> None:\n    print(\"Welcome,\", name)\nwelcome(\"Riya\")",
+    "output": "Welcome, Riya",
+    "body": "`-> None` labels a function that does a job but hands nothing back. Hints also feed your **editor** (the app you write code in, like VS Code): type `name.` and it lists text tools like `upper`. Pass a number instead, and a red squiggle appears before you run anything."
+  },
+  {
+    "id": "py-typehints-017",
+    "type": "pick",
+    "topic": "typehints",
+    "level": 2,
+    "judgement": true,
+    "hook": "Your teammate will call this function. Which version helps them?",
+    "code": "def gst(price):\n    return price * 0.18\nprint(gst(200))",
+    "alt": "def gst(price: float) -> float:\n    return price * 0.18\nprint(gst(200))",
+    "answer": "B",
+    "output": "36.0",
+    "explanation": "B's label tells a caller what to pass and what comes back, without reading the body. And mypy skips functions with no hints at all, so A gets no checking."
+  },
+  {
+    "id": "py-typehints-018",
+    "type": "quiz",
+    "topic": "typehints",
+    "level": 2,
+    "hook": "No hints anywhere, yet mypy complains. How does it know?",
+    "code": "cups = 3\ncups = \"three\"\nprint(cups)",
+    "mypy": "main.py:2: error: Incompatible types in assignment (expression has type \"str\", variable has type \"int\")  [assignment]\nFound 1 error in 1 file (checked 1 source file)",
+    "options": [
+      "It worked out from line 1 that cups is an int",
+      "Every variable must have a hint",
+      "Python crashed on line 2",
+      "\"three\" is spelled wrong"
+    ],
+    "answer": "It worked out from line 1 that cups is an int",
+    "explanation": "mypy works out simple types by itself: cups = 3 makes cups an int. So skip hints on little variables. Save them for functions, above all ones other people call."
+  },
+  {
+    "id": "py-typehints-019",
+    "type": "quiz",
+    "topic": "typehints",
+    "level": 3,
+    "mood": "arcade",
+    "doodle": "game",
+    "hook": "Boss: mypy refuses line 3. What's the real problem?",
+    "code": "menu = {\"chai\": 15, \"vada\": 25}\ndef price(item: str) -> int:\n    return menu.get(item)\nprint(price(\"chai\"))",
+    "mypy": "main.py:3: error: Incompatible return value type (got \"int | None\", expected \"int\")  [return-value]\nFound 1 error in 1 file (checked 1 source file)",
+    "options": [
+      "The item may be missing, so .get can give None",
+      "The menu's prices aren't ints",
+      "item should be an int, not a str"
+    ],
+    "answer": "The item may be missing, so .get can give None",
+    "explanation": "price(\"dosa\") would return None, since dosa isn't on the menu. The label promises an int every time, a promise .get can't keep. Fix the label: -> int | None."
+  },
+  {
+    "id": "py-typehints-020",
+    "type": "syntax",
+    "topic": "typehints",
+    "level": 2,
+    "doodle": "rocket",
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: label three functions, then let mypy check them.",
+    "code": "def chai_bill(cups: int) -> int:\n    return cups * 15\n\ndef greet(name: str) -> str:\n    return \"Hi, \" + name\n\ndef is_open(hour: int) -> bool:\n    return 8 <= hour < 22\n\nprint(chai_bill(3))\nprint(greet(\"Riya\"))\nprint(is_open(23))",
+    "output": "45\nHi, Riya\nFalse",
+    "mypy": "Success: no issues found in 1 source file",
+    "body": "Save this as `main.py`. Run `pip install mypy`, then `mypy main.py`: Success. Now break a label on purpose: call `chai_bill(\"3\")`, or change `-> bool` to `-> str`. Run mypy again and read the line it prints. Then fix it, and get your Success back."
+  }
+]

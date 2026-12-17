@@ -1,0 +1,344 @@
+[
+  {
+    "id": "py-handling-001",
+    "type": "syntax",
+    "topic": "handling",
+    "level": 2,
+    "doodle": "speech",
+    "note": "your words, last line",
+    "hook": "Your code can raise its own error, in your own words.",
+    "code": "price = -5\nif price < 0:\n    msg = \"price can't be below 0\"\n    raise ValueError(msg)\nprint(\"Price:\", price)",
+    "error": "ValueError",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 4, in <module>\n    raise ValueError(msg)\nValueError: price can't be below 0",
+    "body": "`raise` stops the code on purpose and reports an error. You pick its name (`ValueError` means a bad value) and give it a message in brackets. Look at the last line: your own words, where Python's usually go. A price below 0 makes no sense, so stopping loudly beats carrying on."
+  },
+  {
+    "id": "py-handling-002",
+    "type": "predict",
+    "topic": "handling",
+    "level": 2,
+    "hook": "A negative order quietly returns -1. What does this print?",
+    "code": "def chai_bill(cups):\n    if cups < 0:\n        return -1\n    return cups * 15\nprint(chai_bill(-2) * 2)",
+    "options": [
+      "-60",
+      "-2",
+      "0",
+      "Error"
+    ],
+    "answer": "-2",
+    "explanation": "-1 isn't an error, just a number, so it slipped into the maths. Nothing crashed and nothing warned you. raise would have stopped right there, with a message."
+  },
+  {
+    "id": "py-handling-003",
+    "type": "truefalse",
+    "topic": "handling",
+    "level": 2,
+    "hook": "raise stops a function on the spot, just like return does.",
+    "answer": "True",
+    "explanation": "Nothing after raise runs in that function. The error flies back to the line that called it, and keeps going up until an except catches it or the program stops.",
+    "proof": "ran = []\ndef check(cups):\n    raise ValueError(\"bad\")\n    ran.append(cups)\ntry:\n    check(1)\nexcept ValueError:\n    pass\nprint(ran == [])"
+  },
+  {
+    "id": "py-handling-004",
+    "type": "syntax",
+    "topic": "handling",
+    "level": 2,
+    "hook": "Catch the error and keep its message, with one tiny word: as.",
+    "code": "try:\n    cups = int(\"two\")\nexcept ValueError as e:\n    print(\"Problem:\", e)",
+    "output": "Problem: invalid literal for int() with base 10: 'two'",
+    "body": "`as e` gives the caught error a name, `e`, like a variable. Printing `e` shows just its message: no traceback, no error name. Handy for telling someone what went wrong while your program keeps going. Any name works, but `e` is what most Python code uses."
+  },
+  {
+    "id": "py-handling-005",
+    "type": "predict",
+    "topic": "handling",
+    "level": 2,
+    "note": "just the message",
+    "hook": "You raise it, you catch it. What does print show?",
+    "code": "marks = 120\ntry:\n    if marks > 100:\n        msg = \"max is 100\"\n        raise ValueError(msg)\nexcept ValueError as e:\n    print(\"Oops:\", e)",
+    "options": [
+      "Oops: ValueError: max is 100",
+      "Oops: 120",
+      "Oops: max is 100",
+      "Oops: e"
+    ],
+    "answer": "Oops: max is 100",
+    "explanation": "Printing a caught error shows only its message, the text you gave raise. No error name, no traceback. So write messages that make sense on their own."
+  },
+  {
+    "id": "py-handling-006",
+    "type": "predict",
+    "topic": "handling",
+    "level": 3,
+    "note": "a typo in disguise",
+    "hook": "Chai is on this menu for 15. What gets printed?",
+    "code": "menu = {\"chai\": 15}\ndef price(item):\n    return mneu[item]\ntry:\n    print(price(\"chai\"))\nexcept:\n    print(\"Not on the menu\")",
+    "options": [
+      "15",
+      "Not on the menu",
+      "Error",
+      "None"
+    ],
+    "answer": "Not on the menu",
+    "explanation": "mneu is a typo, so Python raised a NameError. A bare except catches every error, so it blamed the menu and hid the typo. except KeyError: would have let the NameError show."
+  },
+  {
+    "id": "py-handling-007",
+    "type": "pick",
+    "topic": "handling",
+    "level": 2,
+    "hook": "Both catch the bad number. Which one would you rather keep?",
+    "code": "try:\n    print(int(\"two\"))\nexcept ValueError:\n    print(\"Digits only\")",
+    "alt": "try:\n    print(int(\"two\"))\nexcept:\n    print(\"Digits only\")",
+    "answer": "A",
+    "output": "Digits only",
+    "rule": "E722",
+    "explanation": "A bare except: also catches typos and every other bug, then hides them behind Digits only. Naming ValueError catches just the problem you planned for."
+  },
+  {
+    "id": "py-handling-008",
+    "type": "bug",
+    "topic": "handling",
+    "level": 2,
+    "hook": "Raise a message, catch it. Python complains about the raise instead.",
+    "code": "price = -5\ntry:\n    if price < 0:\n        msg = \"price is below 0\"\n        raise msg\nexcept ValueError as e:\n    print(\"Oops:\", e)",
+    "fix": "price = -5\ntry:\n    if price < 0:\n        msg = \"price is below 0\"\n        raise ValueError(msg)\nexcept ValueError as e:\n    print(\"Oops:\", e)",
+    "error": "TypeError",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 5, in <module>\n    raise msg\nTypeError: exceptions must derive from BaseException",
+    "explanation": "raise needs an error, not plain text. ValueError(msg) wraps the message in a real error, which except ValueError can catch and print(e) can show."
+  },
+  {
+    "id": "py-handling-009",
+    "type": "predict",
+    "topic": "handling",
+    "level": 2,
+    "hook": "They typed 4, a fine number. What does the program say?",
+    "code": "typed = \"4\"\ntry:\n    cups = int(typed)\n    price = int(\"15 rs\")\n    print(\"Bill:\", cups * price)\nexcept ValueError:\n    print(\"Type digits only\")",
+    "options": [
+      "Bill: 60",
+      "Type digits only",
+      "Bill: 4",
+      "Error"
+    ],
+    "answer": "Type digits only",
+    "explanation": "int(\"15 rs\") failed too, inside the same try. So except blamed the person's typing for the program's own mistake. Keep try to the one risky line, and put the rest in else."
+  },
+  {
+    "id": "py-handling-010",
+    "type": "order",
+    "topic": "handling",
+    "level": 2,
+    "hook": "Turn text into cups, complain if that fails, else show them.",
+    "code": "try:\n    cups = int(\"4\")\nexcept ValueError:\n    print(\"Digits only\")\nelse:\n    print(\"Cups:\", cups)\nprint(\"Next order\")",
+    "output": "Cups: 4\nNext order",
+    "explanation": "try comes first, holding the risky line. except must follow try, and else comes after except. The last print sits outside them all, so it runs either way."
+  },
+  {
+    "id": "py-handling-011",
+    "type": "truefalse",
+    "topic": "handling",
+    "level": 2,
+    "hook": "A finally block stops a crash, the way except does.",
+    "answer": "False",
+    "explanation": "finally only runs clean-up code. It catches nothing, so the error carries on and the program still crashes, right after finally finishes.",
+    "proof": "escaped = False\ntry:\n    try:\n        print(1 / 0)\n    finally:\n        pass\nexcept ZeroDivisionError:\n    escaped = True\nprint(not escaped)"
+  },
+  {
+    "id": "py-handling-012",
+    "type": "truefalse",
+    "topic": "handling",
+    "level": 2,
+    "hook": "Even after a return inside try, finally still runs.",
+    "answer": "True",
+    "explanation": "return gets the value ready, but before the function really leaves, finally runs. That's why finally is the place for clean-up that must always happen.",
+    "proof": "log = []\ndef serve():\n    try:\n        return 30\n    finally:\n        log.append(\"wiped\")\nserve()\nprint(log == [\"wiped\"])"
+  },
+  {
+    "id": "py-handling-013",
+    "type": "predict",
+    "topic": "handling",
+    "level": 3,
+    "hook": "Two orders, one good and one bad. Trace every print.",
+    "code": "for text in [\"2\", \"x\"]:\n    try:\n        print(int(text) * 15)\n    except ValueError:\n        print(\"bad\")\n    finally:\n        print(\"next\")",
+    "options": [
+      "30\nbad\nnext",
+      "30\nnext\nbad\nnext",
+      "30\nnext\nbad",
+      "30\nbad\nnext\nnext"
+    ],
+    "answer": "30\nnext\nbad\nnext",
+    "explanation": "Each time round the loop, finally runs last. \"2\" works: 30, then next. \"x\" fails: bad, then next again. finally ran for both orders."
+  },
+  {
+    "id": "py-handling-014",
+    "type": "bug",
+    "topic": "handling",
+    "level": 2,
+    "hook": "Typing two should just say Digits only. Then it crashes.",
+    "code": "typed = \"two\"\ntry:\n    cups = int(typed)\nexcept ValueError:\n    print(\"Digits only\")\nfinally:\n    print(\"Bill:\", cups * 15)",
+    "fix": "typed = \"two\"\ntry:\n    cups = int(typed)\nexcept ValueError:\n    print(\"Digits only\")\nelse:\n    print(\"Bill:\", cups * 15)",
+    "error": "NameError",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 7, in <module>\n    print(\"Bill:\", cups * 15)\nNameError: name 'cups' is not defined",
+    "explanation": "finally runs no matter what, even after int() failed and cups was never made. The bill belongs in else, which runs only when try worked."
+  },
+  {
+    "id": "py-handling-015",
+    "type": "syntax",
+    "topic": "handling",
+    "level": 2,
+    "note": "closed, even after a crash",
+    "hook": "with open closes the file, even when something inside crashes.",
+    "files": {
+      "orders.txt": "two\n"
+    },
+    "code": "try:\n    with open(\"orders.txt\") as f:\n        cups = int(f.read())\nexcept ValueError:\n    print(\"Bad number in file\")\nprint(\"Closed?\", f.closed)",
+    "output": "Bad number in file\nClosed? True",
+    "body": "Inside the `with` block, `int()` crashed on the word two. Python jumped to `except`, but on its way out of `with` it closed the file first, so `f.closed` is True. A file left open can lose what you wrote to it, so `with` is the safe habit."
+  },
+  {
+    "id": "py-handling-016",
+    "type": "pick",
+    "topic": "handling",
+    "level": 2,
+    "hook": "Both read the menu. Which would you trust?",
+    "files": {
+      "menu.txt": "chai 15, vada 20"
+    },
+    "code": "f = open(\"menu.txt\")\nprint(f.read())\nf.close()",
+    "alt": "with open(\"menu.txt\") as f:\n    print(f.read())",
+    "answer": "B",
+    "output": "chai 15, vada 20",
+    "rule": "SIM115",
+    "explanation": "If anything crashes between open and close, A never reaches f.close(). with closes the file however the block ends, and it's shorter too."
+  },
+  {
+    "id": "py-handling-017",
+    "type": "predict",
+    "topic": "handling",
+    "level": 2,
+    "hook": "Check that the text is a number first. Is -5 one?",
+    "code": "typed = \"-5\"\nif typed.isdigit():\n    print(\"Number:\", int(typed))\nelse:\n    print(\"Not a number\")",
+    "options": [
+      "Number: -5",
+      "Number: 5",
+      "Not a number",
+      "Error"
+    ],
+    "answer": "Not a number",
+    "explanation": ".isdigit() is True only if every character is 0 to 9, and the minus sign isn't. So the check turns away a real number. Trying int() and catching ValueError gets it right.",
+    "body": "Two styles: *check first* (`if`), or *try it* and catch the error. Python coders lean to trying, a style called EAFP: easier to ask forgiveness than permission. One reason: a check is easy to get subtly wrong, while `int()` itself knows exactly what counts as a number."
+  },
+  {
+    "id": "py-handling-018",
+    "type": "syntax",
+    "topic": "handling",
+    "level": 2,
+    "note": "rule here, reaction there",
+    "hook": "The function spots the problem. The caller decides what to do.",
+    "code": "def check(cups):\n    if cups > 10:\n        raise ValueError(\"max 10\")\ntry:\n    check(12)\nexcept ValueError as e:\n    print(\"Order not taken:\", e)",
+    "output": "Order not taken: max 10",
+    "body": "`check` knows the rule (at most 10 cups) but not what the program should do about it. So it raises, and the error travels back to the line that called it. There, `try`/`except` catches it and picks the reaction: a message here, maybe asking again somewhere else."
+  },
+  {
+    "id": "py-handling-019",
+    "type": "quiz",
+    "topic": "handling",
+    "level": 2,
+    "doodle": "question",
+    "hook": "The function caught the error. So why does the caller crash?",
+    "code": "def to_cups(text):\n    try:\n        return int(text)\n    except ValueError:\n        print(\"Bad number\")\ncups = to_cups(\"two\")\nprint(\"Bill:\", cups * 15)",
+    "error": "TypeError",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 7, in <module>\n    print(\"Bill:\", cups * 15)\nTypeError: unsupported operand type(s) for *: 'NoneType' and 'int'",
+    "options": [
+      "int() can't read the word two",
+      "to_cups printed, then quietly returned None",
+      "except ValueError is spelled wrong",
+      "print() can't show a bill"
+    ],
+    "answer": "to_cups printed, then quietly returned None",
+    "explanation": "Catching inside to_cups hid the problem: it printed a message, then returned None, so the caller did None * 15. Raising, and catching in the caller, keeps the caller informed."
+  },
+  {
+    "id": "py-handling-020",
+    "type": "bug",
+    "topic": "handling",
+    "level": 2,
+    "hook": "Booking 8 seats should say Too many seats. It crashes instead.",
+    "code": "def book(seats):\n    if seats > 6:\n        raise ValueError(\"max 6\")\ntry:\n    book(8)\nexcept TypeError:\n    print(\"Too many seats!\")",
+    "fix": "def book(seats):\n    if seats > 6:\n        raise ValueError(\"max 6\")\ntry:\n    book(8)\nexcept ValueError:\n    print(\"Too many seats!\")",
+    "error": "ValueError",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 5, in <module>\n    book(8)\n  File \"main.py\", line 3, in book\n    raise ValueError(\"max 6\")\nValueError: max 6",
+    "explanation": "book raises a ValueError, but the caller only catches TypeError, so the error sails right past. Catch the name the function actually raises."
+  },
+  {
+    "id": "py-handling-021",
+    "type": "syntax",
+    "topic": "handling",
+    "level": 2,
+    "hook": "Make your own error, named after exactly what went wrong.",
+    "code": "class OutOfStock(Exception):\n    pass\nstock = {\"samosa\": 0}\nitem = \"samosa\"\nif stock[item] == 0:\n    raise OutOfStock(item)",
+    "error": "OutOfStock",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 6, in <module>\n    raise OutOfStock(item)\nOutOfStock: samosa",
+    "body": "An **exception** is Python's word for an error, and `Exception` is the family they all belong to. `class OutOfStock(Exception): pass` adds a new member, no methods needed. Now the last line reads `OutOfStock: samosa`: the name says what's wrong, the message says which item."
+  },
+  {
+    "id": "py-handling-022",
+    "type": "quiz",
+    "topic": "handling",
+    "level": 2,
+    "hook": "Why make OutOfStock instead of raising a plain ValueError?",
+    "options": [
+      "Your own errors run faster",
+      "Callers can catch exactly this problem by name",
+      "A ValueError can't hold a message",
+      "Python needs a class for every error"
+    ],
+    "answer": "Callers can catch exactly this problem by name",
+    "explanation": "except OutOfStock: catches only the sold-out case, and the name explains itself in any traceback. A ValueError could mean a dozen different things."
+  },
+  {
+    "id": "py-handling-023",
+    "type": "quiz",
+    "topic": "handling",
+    "level": 2,
+    "hook": "Someone typed three for cups. Which message helps them most?",
+    "options": [
+      "Error 42",
+      "Invalid input",
+      "Something went wrong",
+      "Cups must be a whole number, like 3"
+    ],
+    "answer": "Cups must be a whole number, like 3",
+    "explanation": "It says what's wrong (not a whole number) and what to do (type something like 3). The others leave the person guessing."
+  },
+  {
+    "id": "py-handling-024",
+    "type": "predict",
+    "topic": "handling",
+    "level": 3,
+    "mood": "arcade",
+    "hook": "Boss level: a return, a finally and a print. Trace the order.",
+    "code": "def serve(cups):\n    try:\n        print(\"pouring\")\n        return cups * 15\n    finally:\n        print(\"wiping\")\nprint(\"bill:\", serve(2))",
+    "options": [
+      "pouring\nbill: 30\nwiping",
+      "pouring\nwiping\nbill: 30",
+      "bill: pouring\nwiping\n30",
+      "pouring\nbill: 30"
+    ],
+    "answer": "pouring\nwiping\nbill: 30",
+    "explanation": "print needs serve(2)'s value before it shows anything. Inside, pouring prints, return gets 30 ready, finally prints wiping, then 30 goes back and bill: 30 appears."
+  },
+  {
+    "id": "py-handling-025",
+    "type": "syntax",
+    "topic": "handling",
+    "level": 2,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: build a cash machine that says no politely.",
+    "code": "def withdraw(bank, amount):\n    if amount > bank:\n        short = amount - bank\n        msg = f\"short by {short}\"\n        raise ValueError(msg)\n    return bank - amount\ntry:\n    left = withdraw(500, 800)\n    print(\"Left:\", left)\nexcept ValueError as e:\n    print(\"Not enough money,\", e)\n    print(\"Try a smaller amount.\")",
+    "output": "Not enough money, short by 300\nTry a smaller amount.",
+    "body": "Type this into a file called `bank.py` and run it. `withdraw` raises when you ask for more than you have; the caller catches it and tells the person what to do. Then change 800 to 300 and run it again: no error, so it prints what's left."
+  }
+]
