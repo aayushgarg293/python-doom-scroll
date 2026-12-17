@@ -1,1 +1,323 @@
-[]
+[
+  {
+    "id": "sql-orderby-001",
+    "type": "syntax",
+    "topic": "orderby",
+    "level": 1,
+    "doodle": "arrow",
+    "hook": "Two words line up the whole class by marks.",
+    "code": "SELECT name, marks\nFROM students\nORDER BY marks;",
+    "output": "name | marks\nZoya | 58\nArjun | 67\nKabir | 74\nRiya | 82\nDev | 88\nMeera | 91",
+    "body": "`ORDER BY` sorts the result by the column you name. Numbers go small to big: Zoya's 58 comes first, Meera's 91 last. It goes at the end of the query, after `FROM` (and after `WHERE`, if there is one)."
+  },
+  {
+    "id": "sql-orderby-002",
+    "type": "predict",
+    "topic": "orderby",
+    "level": 1,
+    "doodle": "samosa",
+    "hook": "Mid-priced dishes, lined up by price. Which way round?",
+    "code": "SELECT item, price\nFROM menu\nWHERE price BETWEEN 25 AND 40\nORDER BY price;",
+    "options": [
+      "item | price\nVada Pav | 25\nGulab Jamun | 30\nLassi | 40",
+      "item | price\nLassi | 40\nGulab Jamun | 30\nVada Pav | 25",
+      "item | price\nVada Pav | 25\nLassi | 40\nGulab Jamun | 30",
+      "Error"
+    ],
+    "answer": "item | price\nVada Pav | 25\nGulab Jamun | 30\nLassi | 40",
+    "explanation": "WHERE keeps the three dishes from 25 to 40, then ORDER BY lines them up small to big: Vada Pav (25), Gulab Jamun (30), Lassi (40)."
+  },
+  {
+    "id": "sql-orderby-003",
+    "type": "syntax",
+    "topic": "orderby",
+    "level": 1,
+    "doodle": "cricket",
+    "hook": "Biggest score first? Add one short word.",
+    "code": "SELECT team, runs\nFROM matches\nWHERE runs > 150\nORDER BY runs DESC;",
+    "output": "team | runs\nKings | 201\nRiders | 188\nTigers | 172\nTigers | 160",
+    "body": "`DESC` (short for *descending*, going down) flips the sort: big to small. The Kings' 201 tops the list. It belongs to the column just before it, so `ORDER BY runs DESC` means \"by runs, biggest first\"."
+  },
+  {
+    "id": "sql-orderby-004",
+    "type": "predict",
+    "topic": "orderby",
+    "level": 1,
+    "hook": "Biggest marks first, Pune left out. Who's on top?",
+    "code": "SELECT name, marks\nFROM students\nWHERE city <> 'Pune'\nORDER BY marks DESC;",
+    "options": [
+      "name | marks\nMeera | 91\nDev | 88\nArjun | 67\nZoya | 58",
+      "name | marks\nZoya | 58\nArjun | 67\nDev | 88\nMeera | 91",
+      "name | marks\nMeera | 91\nDev | 88\nRiya | 82\nArjun | 67",
+      "name | marks\nArjun | 67\nMeera | 91\nZoya | 58\nDev | 88"
+    ],
+    "answer": "name | marks\nMeera | 91\nDev | 88\nArjun | 67\nZoya | 58",
+    "explanation": "Riya and Kabir live in Pune, so WHERE drops them. DESC puts the rest biggest first: Meera (91), Dev (88), Arjun (67), Zoya (58)."
+  },
+  {
+    "id": "sql-orderby-005",
+    "type": "quiz",
+    "topic": "orderby",
+    "level": 1,
+    "note": "ASC is the default",
+    "hook": "ORDER BY price ASC. What does the ASC add?",
+    "options": [
+      "Nothing: small to big is the default",
+      "It sorts big to small",
+      "It sorts text only",
+      "It removes repeated rows"
+    ],
+    "answer": "Nothing: small to big is the default",
+    "explanation": "ASC means ascending, going up: small to big. ORDER BY already does that when you say nothing, so ASC just makes it plain to read."
+  },
+  {
+    "id": "sql-orderby-006",
+    "type": "predict",
+    "topic": "orderby",
+    "level": 1,
+    "hook": "Names sorted backwards, Z to A. Who comes first?",
+    "code": "SELECT name\nFROM students\nWHERE marks > 70\nORDER BY name DESC;",
+    "options": [
+      "name\nRiya\nMeera\nKabir\nDev",
+      "name\nDev\nKabir\nMeera\nRiya",
+      "name\nMeera\nDev\nRiya\nKabir",
+      "Error"
+    ],
+    "answer": "name\nRiya\nMeera\nKabir\nDev",
+    "explanation": "Four students beat 70. Text sorts like a dictionary, A to Z, and DESC flips it to Z to A: Riya, Meera, Kabir, Dev.",
+    "body": "Sorting text works letter by letter, the way a dictionary does. Without `DESC`, these four would come out Dev, Kabir, Meera, Riya."
+  },
+  {
+    "id": "sql-orderby-007",
+    "type": "truefalse",
+    "topic": "orderby",
+    "level": 1,
+    "hook": "ORDER BY rearranges the rows stored in the table.",
+    "answer": "False",
+    "explanation": "ORDER BY only sorts the result you get back. The students table stays exactly as it was, ready for the next query."
+  },
+  {
+    "id": "sql-orderby-008",
+    "type": "syntax",
+    "topic": "orderby",
+    "level": 1,
+    "hook": "Sort by city, then by marks inside each city.",
+    "code": "SELECT city, name, marks\nFROM students\nORDER BY city, marks DESC;",
+    "output": "city | name | marks\nChennai | Meera | 91\nDelhi | Dev | 88\nDelhi | Arjun | 67\nMumbai | Zoya | 58\nPune | Riya | 82\nPune | Kabir | 74",
+    "body": "Name two columns and the first one wins. Cities go A to Z. Only when two rows share a city does `marks DESC` decide: Dev (88) before Arjun (67) in Delhi. Each column gets its own `DESC` or not."
+  },
+  {
+    "id": "sql-orderby-009",
+    "type": "predict",
+    "topic": "orderby",
+    "level": 1,
+    "doodle": "cricket",
+    "note": "first column wins",
+    "hook": "Games against the Kings, sorted by team, then runs.",
+    "code": "SELECT team, runs\nFROM matches\nWHERE opponent = 'Kings'\nORDER BY team, runs DESC;",
+    "options": [
+      "team | runs\nRiders | 133\nTigers | 172\nTigers | 149",
+      "team | runs\nTigers | 172\nTigers | 149\nRiders | 133",
+      "team | runs\nRiders | 133\nTigers | 149\nTigers | 172",
+      "Error"
+    ],
+    "answer": "team | runs\nRiders | 133\nTigers | 172\nTigers | 149",
+    "explanation": "Team decides first: Riders before Tigers. Runs DESC only sorts the two Tigers innings against each other: 172, then 149."
+  },
+  {
+    "id": "sql-orderby-010",
+    "type": "bug",
+    "topic": "orderby",
+    "level": 1,
+    "hook": "Each city's students should sit together. They're scattered.",
+    "code": "SELECT city, name, marks\nFROM students\nWHERE city IN ('Pune', 'Delhi')\nORDER BY marks DESC, city;",
+    "fix": "SELECT city, name, marks\nFROM students\nWHERE city IN ('Pune', 'Delhi')\nORDER BY city, marks DESC;",
+    "output": "city | name | marks\nDelhi | Dev | 88\nPune | Riya | 82\nPune | Kabir | 74\nDelhi | Arjun | 67",
+    "explanation": "The first column in ORDER BY wins. Sorting by marks first scatters the cities. Put city first, and marks only sorts inside each city."
+  },
+  {
+    "id": "sql-orderby-011",
+    "type": "predict",
+    "topic": "orderby",
+    "level": 1,
+    "doodle": "cricket",
+    "hook": "Sort by runs, but only show the team. Allowed?",
+    "code": "SELECT team\nFROM matches\nWHERE runs > 150\nORDER BY runs DESC;",
+    "options": [
+      "team\nKings\nRiders\nTigers\nTigers",
+      "team\nTigers\nTigers\nRiders\nKings",
+      "team\nTigers\nRiders\nTigers\nKings",
+      "Error"
+    ],
+    "answer": "team\nKings\nRiders\nTigers\nTigers",
+    "explanation": "You can sort by a column you don't show. Runs of 201, 188, 172 and 160 set the order, so the teams come out Kings, Riders, Tigers, Tigers.",
+    "body": "`ORDER BY` can use any column of the table, shown or not. Handy for a list of names in rank order, without the numbers."
+  },
+  {
+    "id": "sql-orderby-012",
+    "type": "bug",
+    "topic": "orderby",
+    "level": 1,
+    "note": "BY always tags along",
+    "hook": "Sort the menu by price. The database won't even start.",
+    "code": "SELECT item, price\nFROM menu\nORDER price;",
+    "fix": "SELECT item, price\nFROM menu\nORDER BY price;",
+    "error": "syntax error",
+    "explanation": "ORDER on its own isn't a clause the database knows. The sort always comes as two words: ORDER BY."
+  },
+  {
+    "id": "sql-orderby-013",
+    "type": "syntax",
+    "topic": "orderby",
+    "level": 1,
+    "doodle": "star",
+    "hook": "Only want the top three? Cut the list short.",
+    "code": "SELECT name, marks\nFROM students\nORDER BY marks DESC\nLIMIT 3;",
+    "output": "name | marks\nMeera | 91\nDev | 88\nRiya | 82",
+    "body": "`LIMIT 3` keeps only the first 3 rows of the result. Sort first, then cut: `ORDER BY marks DESC` puts the best on top, and `LIMIT` keeps the top three. `LIMIT` goes at the very end."
+  },
+  {
+    "id": "sql-orderby-014",
+    "type": "predict",
+    "topic": "orderby",
+    "level": 1,
+    "doodle": "cricket",
+    "hook": "The league's two lowest scores. Which innings make it?",
+    "code": "SELECT team, runs\nFROM matches\nORDER BY runs\nLIMIT 2;",
+    "options": [
+      "team | runs\nRiders | 133\nKings | 145",
+      "team | runs\nKings | 201\nRiders | 188",
+      "team | runs\nTigers | 172\nKings | 145",
+      "Error"
+    ],
+    "answer": "team | runs\nRiders | 133\nKings | 145",
+    "explanation": "ORDER BY runs puts the smallest first, and LIMIT 2 keeps two rows: the Riders' 133 and the Kings' 145."
+  },
+  {
+    "id": "sql-orderby-015",
+    "type": "bug",
+    "topic": "orderby",
+    "level": 1,
+    "hook": "The teacher asked for the top three. These are the bottom three.",
+    "code": "SELECT name, marks\nFROM students\nORDER BY marks\nLIMIT 3;",
+    "fix": "SELECT name, marks\nFROM students\nORDER BY marks DESC\nLIMIT 3;",
+    "output": "name | marks\nZoya | 58\nArjun | 67\nKabir | 74",
+    "explanation": "Without DESC, the sort goes small to big, so LIMIT 3 keeps the three lowest. Add DESC and Meera, Dev and Riya rise to the top."
+  },
+  {
+    "id": "sql-orderby-016",
+    "type": "quiz",
+    "topic": "orderby",
+    "level": 1,
+    "doodle": "question",
+    "note": "no ORDER BY, no promise",
+    "hook": "No ORDER BY, just LIMIT 3. Which three come back?",
+    "options": [
+      "Any three: no order is promised",
+      "The three highest marks",
+      "The three lowest marks",
+      "Always the first three added"
+    ],
+    "answer": "Any three: no order is promised",
+    "explanation": "Without ORDER BY, a database hands rows back in whatever order is quickest for it. For a real top three, sort first.",
+    "body": "Often the rows *seem* to come in the order they were added, so the bug hides. Then the table grows, or the database finds a quicker way to fetch them, and a different three show up. If the order matters, write `ORDER BY`."
+  },
+  {
+    "id": "sql-orderby-017",
+    "type": "order",
+    "topic": "orderby",
+    "level": 1,
+    "doodle": "samosa",
+    "hook": "The two priciest dishes. Tap the clauses in order.",
+    "code": "SELECT item, price\nFROM menu\nORDER BY price DESC\nLIMIT 2",
+    "output": "item | price\nMasala Dosa | 60\nLassi | 40",
+    "explanation": "SELECT names the columns, FROM the table. Then sort with ORDER BY, and LIMIT cuts the sorted list last."
+  },
+  {
+    "id": "sql-orderby-018",
+    "type": "predict",
+    "topic": "orderby",
+    "level": 1,
+    "doodle": "chai",
+    "hook": "Not the cheapest dish. The second cheapest.",
+    "code": "SELECT item\nFROM menu\nORDER BY price\nLIMIT 1 OFFSET 1;",
+    "options": [
+      "item\nChai",
+      "item\nSamosa",
+      "item\nVada Pav",
+      "Error"
+    ],
+    "answer": "item\nSamosa",
+    "explanation": "Sorted by price: Chai (15), Samosa (20), Vada Pav (25)... OFFSET 1 skips Chai, then LIMIT 1 takes the next one: Samosa.",
+    "body": "`OFFSET` skips rows before `LIMIT` starts counting. Apps use it for pages: `LIMIT 10` is page 1, `LIMIT 10 OFFSET 10` is page 2."
+  },
+  {
+    "id": "sql-orderby-019",
+    "type": "syntax",
+    "topic": "orderby",
+    "level": 1,
+    "hook": "Pune shows up twice. Want each city just once?",
+    "code": "SELECT DISTINCT city\nFROM students\nORDER BY city;",
+    "output": "city\nChennai\nDelhi\nMumbai\nPune",
+    "body": "`DISTINCT` drops repeated rows from the result. Six students live in four cities, so you get four rows. Pair it with `ORDER BY`: without it, the cities can come back in any order."
+  },
+  {
+    "id": "sql-orderby-020",
+    "type": "predict",
+    "topic": "orderby",
+    "level": 1,
+    "doodle": "cricket",
+    "hook": "Which teams ever scored over 150? Each team once.",
+    "code": "SELECT DISTINCT team\nFROM matches\nWHERE runs > 150\nORDER BY team;",
+    "options": [
+      "team\nKings\nRiders\nTigers",
+      "team\nKings\nRiders\nTigers\nTigers",
+      "team\nTigers",
+      "Error"
+    ],
+    "answer": "team\nKings\nRiders\nTigers",
+    "explanation": "Four innings beat 150, and two of them are the Tigers' (172 and 160). DISTINCT keeps one Tigers row, so three teams remain."
+  },
+  {
+    "id": "sql-orderby-021",
+    "type": "order",
+    "topic": "orderby",
+    "level": 1,
+    "hook": "Top two scorers from Pune and Delhi. Put the clauses in order.",
+    "code": "SELECT name, marks\nFROM students\nWHERE city IN ('Pune', 'Delhi')\nORDER BY marks DESC\nLIMIT 2",
+    "output": "name | marks\nDev | 88\nRiya | 82",
+    "explanation": "SQL clauses always come in this order: SELECT, FROM, WHERE, ORDER BY, LIMIT. Filter, then sort, then cut."
+  },
+  {
+    "id": "sql-orderby-022",
+    "type": "predict",
+    "topic": "orderby",
+    "level": 2,
+    "mood": "arcade",
+    "doodle": "game",
+    "hook": "Boss round: filter, sort, skip one, take two.",
+    "code": "SELECT team, runs\nFROM matches\nWHERE opponent <> 'Tigers'\nORDER BY runs DESC\nLIMIT 2 OFFSET 1;",
+    "options": [
+      "team | runs\nTigers | 160\nTigers | 149",
+      "team | runs\nTigers | 172\nTigers | 160",
+      "team | runs\nRiders | 188\nTigers | 172",
+      "team | runs\nKings | 145\nTigers | 149"
+    ],
+    "answer": "team | runs\nTigers | 160\nTigers | 149",
+    "explanation": "WHERE drops games against the Tigers (188, 201). Biggest first: 172, 160, 149, 145, 133. OFFSET 1 skips 172, LIMIT 2 takes 160 and 149."
+  },
+  {
+    "id": "sql-orderby-023",
+    "type": "syntax",
+    "topic": "orderby",
+    "level": 1,
+    "doodle": "rocket",
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: sort a scoreboard of your own.",
+    "code": "CREATE TABLE scores (\n  player VARCHAR(30),\n  runs INTEGER\n);\nINSERT INTO scores\nVALUES ('Kiran', 45),\n       ('Tanvi', 78),\n       ('Rohan', 62);\nSELECT player, runs\nFROM scores\nORDER BY runs DESC\nLIMIT 2;",
+    "output": "player | runs\nTanvi | 78\nRohan | 62",
+    "body": "Paste this into the free `sqlite3` program on a computer, or any online SQL playground. The first lines make a tiny scores table (CREATE TABLE comes later in the pack). Then play: swap `DESC` for `ASC`, try `LIMIT 1 OFFSET 1`, sort by `player`. Guess each result before you run it."
+  }
+]
