@@ -110,5 +110,101 @@
     "doodle": "question",
     "hook": "This children's counting game became a famous interview filter.",
     "body": "FizzBuzz: count from 1 to 100, but say \"Fizz\" for multiples of 3, \"Buzz\" for multiples of 5 and \"FizzBuzz\" for both. In 2007 Imran Ghory blogged that many job applicants couldn't write it, and Jeff Atwood's blog spread the story. Try writing it yourself now."
+  },
+  {
+    "id": "dsa-history-013",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "book",
+    "hook": "Before stacks had a name, Alan Turing called it burying.",
+    "body": "In his design for the ACE computer, presented in 1946, Alan Turing planned **subroutines**: reusable chunks of code, like functions. To jump into one and still find the way back, the address to return to was \"buried\" in a pile, then \"unburied\" at the end. Today we call that pile the **call stack**."
+  },
+  {
+    "id": "dsa-history-014",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "The stack was patented in 1957 as the cellar principle.",
+    "body": "Friedrich Bauer and Klaus Samelson wanted a machine to read a formula one symbol at a time. Their trick: park each unfinished part in a *Keller*, German for cellar, where the last thing stored is the first taken out. They filed a German patent in 1957. In 1988 Bauer won an IEEE Computer Pioneer Award for the stack."
+  },
+  {
+    "id": "dsa-history-015",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "speech",
+    "hook": "Waiting in line became maths thanks to a telephone engineer.",
+    "body": "Agner Krarup Erlang worked for the Copenhagen Telephone Company. Calls arrive at random, so how many lines keep callers from waiting too long? His 1909 paper on chance and phone calls began **queueing theory**, the maths of waiting lines. Phone and call-centre traffic is still measured in a unit named after him: the erlang."
+  },
+  {
+    "id": "dsa-history-016",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "game",
+    "hook": "Python's double-ended queue is said like a deck of cards.",
+    "body": "`deque` is short for **double-ended queue**: you can add or remove at either end, fast. Python's own docs say it's pronounced \"deck\". It arrived in Python 2.4, in 2004, as part of a new module called `collections`.",
+    "code": "from collections import deque\nline = deque([\"Asha\", \"Ravi\"])\nline.appendleft(\"Meera\")\nline.append(\"Kabir\")\nprint(list(line))",
+    "output": "['Meera', 'Asha', 'Ravi', 'Kabir']"
+  },
+  {
+    "id": "dsa-history-017",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "Linked lists were invented to help a computer prove theorems.",
+    "body": "In 1955 and 1956, Allen Newell, Cliff Shaw and Herbert Simon built a language called IPL. Its memory cells were chained: each held a value and the address of the next, so lists could grow and shrink as the program ran. They used it for the Logic Theorist, an early AI program that proved theorems from *Principia Mathematica*."
+  },
+  {
+    "id": "dsa-history-018",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "book",
+    "hook": "Lisp still names list parts after a 1950s IBM machine.",
+    "body": "John McCarthy's Lisp (1958), short for LISt Processor, is built on linked lists. `car` gives a list's first item and `cdr` (say \"could-er\") the rest. The names come from the IBM 704 computer: *Contents of the Address part of Register* and *Contents of the Decrement part of Register*."
+  },
+  {
+    "id": "dsa-history-019",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "question",
+    "hook": "Floyd's famous tortoise and hare may not be Floyd's.",
+    "body": "To check whether a linked list loops back on itself, send two pointers along it: a tortoise moving one node at a time, a hare moving two. If there's a loop, the hare laps the tortoise and they meet. Donald Knuth credited the trick to Robert Floyd, but it appears in none of Floyd's papers."
+  },
+  {
+    "id": "dsa-history-020",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "book",
+    "hook": "A 1960 paper showed how a pile makes recursion possible.",
+    "body": "In \"Recursive Programming\" (1960), Edsger Dijkstra explained how to run functions that call themselves: keep a stack. Each call gets a fresh layer on top for its own variables, thrown away when the call returns. The compiler he wrote with Jaap Zonneveld, one of the first for the language ALGOL 60, worked this way."
+  },
+  {
+    "id": "dsa-history-021",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "sparkle",
+    "hook": "Move 64 discs one per second. Done in 585 billion years.",
+    "body": "Édouard Lucas sold his Tower of Hanoi under a joke name, N. Claus de Siam, an anagram of Lucas d'Amiens. A legend came with it: priests moving 64 golden discs, and the world ends when they finish. The fewest moves for n discs is 2ⁿ − 1. No need to panic.",
+    "code": "moves = 2 ** 64 - 1\nprint(moves)\nyear = 365 * 24 * 60 * 60\nbillions = moves / year / 1e9\nprint(round(billions))",
+    "output": "18446744073709551615\n585"
+  },
+  {
+    "id": "dsa-history-022",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "rocket",
+    "hook": "This tiny 1928 function makes a number with 19,729 digits.",
+    "body": "Wilhelm Ackermann's function calls itself inside its own call. In the version taught today, A(2, 3) is 9 and A(3, 3) is 61, but A(4, 2) is 2⁶⁵⁵³⁶ − 3, with 19,729 digits. It shows some functions can't be written with simple counted loops alone, but recursion handles them.",
+    "code": "def A(m, n):\n    if m == 0:\n        return n + 1\n    if n == 0:\n        return A(m - 1, 1)\n    return A(m - 1, A(m, n - 1))\nprint(A(2, 3), A(3, 3))",
+    "output": "9 61"
   }
 ]

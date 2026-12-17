@@ -109,5 +109,88 @@
     "doodle": "speech",
     "hook": "Google's head of people called brainteasers a complete waste of time.",
     "body": "In a 2013 interview with The New York Times, Laszlo Bock, who ran people operations (hiring included) at Google, took on questions like \"How many golf balls can you fit into an airplane?\" They don't predict anything, he said, and mostly make the interviewer feel smart."
+  },
+  {
+    "id": "dsa-world-012",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "star",
+    "hook": "The first pocket scientific calculator had no equals key.",
+    "body": "HP's HP-35 (1972) used **reverse Polish notation**: numbers first, then the sign. Type 3, Enter, 4, then +. Inside, a stack holds the numbers; each sign pops two and pushes the answer, so brackets are never needed. \"Polish\" honours Jan Łukasiewicz, a Polish logician who put signs first in the 1920s."
+  },
+  {
+    "id": "dsa-world-013",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "bug",
+    "hook": "Python's error messages list your calls with the newest last.",
+    "body": "A **traceback** starts with \"Traceback (most recent call last)\". It's a picture of the call stack, the pile of functions still waiting for an answer, at the moment of the crash. The first call sits at the top; the one that crashed is at the bottom, right above the error. So read tracebacks from the bottom up."
+  },
+  {
+    "id": "dsa-world-014",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "speech",
+    "hook": "The coders' favourite website is named after a crash.",
+    "body": "A **stack overflow** happens when the call stack, the pile of unfinished calls, runs out of room, often from recursion that never stops. Python steps in first with a RecursionError. When Jeff Atwood and Joel Spolsky started their question-and-answer site in 2008, readers of Atwood's blog voted for its name: Stack Overflow."
+  },
+  {
+    "id": "dsa-world-015",
+    "type": "fact",
+    "topic": "world",
+    "level": 2,
+    "doodle": "chai",
+    "hook": "One simple formula tells you how long a queue will be.",
+    "body": "In 1961 John Little proved a rule for any steady queue: the average number of people in it equals how many arrive per minute times how long each one stays. A chai stall where 2 people arrive a minute and each stays 5 minutes has about 10 around it. Shops, servers and factories plan with **Little's law**.",
+    "code": "per_minute = 2\nstay = 5\nprint(per_minute * stay)",
+    "output": "10"
+  },
+  {
+    "id": "dsa-world-016",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "circle",
+    "hook": "Your laptop runs hundreds of programs by making them queue.",
+    "body": "A computer has only a few cores, and each runs one thing at a time. So programs take turns. In the classic scheme, **round robin**, ready programs wait in a queue: the one at the front runs for a few milliseconds, then goes to the back. The turns are so quick it all looks simultaneous."
+  },
+  {
+    "id": "dsa-world-017",
+    "type": "fact",
+    "topic": "world",
+    "level": 2,
+    "doodle": "squiggle",
+    "hook": "Python's deque is secretly a linked list of 64-item blocks.",
+    "body": "Inside CPython, a `deque` keeps its items in blocks of 64 slots, and each block links to the blocks before and after it: a **doubly linked list**. Adding at either end touches only an end block, so it's O(1). The catch: reaching an item in the middle means walking in from an end."
+  },
+  {
+    "id": "dsa-world-018",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "arrow",
+    "hook": "Bitcoin's record of payments is a linked list of blocks.",
+    "body": "Each block of Bitcoin payments stores the **hash**, a fingerprint number, of the block before it. That's its link, pointing backwards. Follow the links and you reach the very first block, made in January 2009. Change an old block and its fingerprint changes, breaking every link after it."
+  },
+  {
+    "id": "dsa-world-019",
+    "type": "fact",
+    "topic": "world",
+    "level": 2,
+    "doodle": "cricket",
+    "hook": "C++'s creator showed arrays beating linked lists at their own game.",
+    "body": "Textbooks say linked lists win at inserting in the middle. In a 2012 talk, Bjarne Stroustrup tested it: insert numbers into a sorted sequence, held in an array and in a linked list. The array won. Finding the spot means walking a list node by node, and computers read neighbouring memory far faster."
+  },
+  {
+    "id": "dsa-world-020",
+    "type": "fact",
+    "topic": "world",
+    "level": 2,
+    "doodle": "rocket",
+    "hook": "Python 3.11 made simple recursive functions about 1.7 times faster.",
+    "body": "Before 3.11, each call from one Python function to another also started a fresh call in CPython's C code, the program that runs Python. Python 3.11 (2022) skips that: it sets up the new call and jumps straight in. On simple recursive functions like factorial, the Python team measured about 1.7× faster."
   }
 ]
