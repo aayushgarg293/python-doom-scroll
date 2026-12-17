@@ -1,1 +1,536 @@
-[]
+[
+  {
+    "id": "js-functions-001",
+    "type": "syntax",
+    "topic": "functions",
+    "level": 1,
+    "doodle": "chai",
+    "hook": "Give a few lines a name, then run them anytime.",
+    "code": "function makeChai() {\n  console.log('Boil water');\n  console.log('Add tea leaves');\n}\nmakeChai();",
+    "output": "Boil water\nAdd tea leaves",
+    "body": "A **function** is a block of code with a name. Write `function`, the name, `()`, then the steps inside `{ }`. That only saves the recipe. The last line **calls** the function: its name plus `()` tells JavaScript to run those steps right now."
+  },
+  {
+    "id": "js-functions-002",
+    "type": "predict",
+    "topic": "functions",
+    "level": 1,
+    "doodle": "cricket",
+    "hook": "One recipe, two calls. How many sixes?",
+    "code": "function cheer() {\n  console.log('Six!');\n}\ncheer();\ncheer();",
+    "options": [
+      "Six!",
+      "Six!\nSix!",
+      "Six!\nSix!\nSix!",
+      "Nothing"
+    ],
+    "answer": "Six!\nSix!",
+    "explanation": "The function block only saves the steps. Each cheer(); runs them once, so two calls print two lines."
+  },
+  {
+    "id": "js-functions-003",
+    "type": "quiz",
+    "topic": "functions",
+    "level": 1,
+    "doodle": "question",
+    "hook": "The function is written. Which line actually runs it?",
+    "options": [
+      "makeChai();",
+      "makeChai;",
+      "function makeChai();",
+      "run makeChai;"
+    ],
+    "answer": "makeChai();",
+    "explanation": "The round brackets do the calling. makeChai on its own only names the function, and the word function is for writing a new one."
+  },
+  {
+    "id": "js-functions-004",
+    "type": "predict",
+    "topic": "functions",
+    "level": 1,
+    "hook": "A hello sits in the middle. Does it get said?",
+    "note": "written, but never called",
+    "code": "console.log('Start');\nfunction greet() {\n  console.log('Hello!');\n}\nconsole.log('End');",
+    "options": [
+      "Start\nEnd",
+      "Start\nHello!\nEnd",
+      "Hello!\nStart\nEnd",
+      "Error"
+    ],
+    "answer": "Start\nEnd",
+    "explanation": "The function block only stores the steps under the name greet. No line says greet(), so Hello! never prints."
+  },
+  {
+    "id": "js-functions-005",
+    "type": "truefalse",
+    "topic": "functions",
+    "level": 1,
+    "hook": "Writing a function runs the code inside it straight away.",
+    "answer": "False",
+    "explanation": "Writing it only saves the steps under a name. Nothing inside runs until a line calls it with its name and ().",
+    "proof": "let ran = 0;\nfunction makeChai() {\n  ran++;\n}\nconsole.log(ran === 1);"
+  },
+  {
+    "id": "js-functions-006",
+    "type": "bug",
+    "topic": "functions",
+    "level": 1,
+    "hook": "The menu function is right there. Why is the screen blank?",
+    "code": "function showMenu() {\n  console.log('Chai 10');\n  console.log('Samosa 15');\n}\nshowMenu;",
+    "fix": "function showMenu() {\n  console.log('Chai 10');\n  console.log('Samosa 15');\n}\nshowMenu();",
+    "output": "",
+    "explanation": "showMenu on its own just names the function. The brackets are what call it: showMenu(); runs the steps.",
+    "body": "JavaScript doesn't complain about a bare name on its own line. It's allowed; it simply does nothing. That's why this bug is easy to miss: no error, just silence."
+  },
+  {
+    "id": "js-functions-007",
+    "type": "syntax",
+    "topic": "functions",
+    "level": 1,
+    "doodle": "speech",
+    "hook": "One function, a different name each time. Meet parameters.",
+    "code": "function greet(name) {\n  console.log(`Hi, ${name}!`);\n}\ngreet('Riya');\ngreet('Arjun');",
+    "output": "Hi, Riya!\nHi, Arjun!",
+    "body": "`name` in the round brackets is a **parameter**: a slot the function fills each time it's called. The value in the call, like `'Riya'`, is the **argument**. Inside, `name` works like a variable holding that value. Same steps, a different value in the slot."
+  },
+  {
+    "id": "js-functions-008",
+    "type": "quiz",
+    "topic": "functions",
+    "level": 1,
+    "doodle": "question",
+    "hook": "makeChai(3): what do we call that 3?",
+    "options": [
+      "The argument: the value passed in",
+      "The parameter's name",
+      "The function's name",
+      "The value it returns"
+    ],
+    "answer": "The argument: the value passed in",
+    "explanation": "3 is the value handed over in the call, so it's the argument. It lands in the parameter, the slot named in the function's brackets."
+  },
+  {
+    "id": "js-functions-009",
+    "type": "syntax",
+    "topic": "functions",
+    "level": 1,
+    "doodle": "samosa",
+    "hook": "Need two values? Give the function two slots.",
+    "code": "function bill(plates, price) {\n  console.log(plates * price);\n}\nbill(3, 15);",
+    "output": "45",
+    "body": "Separate parameters with commas. Arguments fill them **in order**: the first value goes into the first slot, the second into the second. So `plates` is 3 and `price` is 15. Swap them in the call and the slots swap too."
+  },
+  {
+    "id": "js-functions-010",
+    "type": "syntax",
+    "topic": "functions",
+    "level": 1,
+    "hook": "Meet return: how a function hands an answer back.",
+    "note": "comes back to this line",
+    "code": "function addTip(bill) {\n  return bill + 20;\n}\nconst total = addTip(100);\nconsole.log(total);",
+    "output": "120",
+    "body": "`return` hands a value **back** to the line that called the function. Here `addTip(100)` turns into 120, as if you'd typed 120 there. Now you can store it, log it or do more maths with it. `console.log` only shows a value; `return` gives it back."
+  },
+  {
+    "id": "js-functions-011",
+    "type": "predict",
+    "topic": "functions",
+    "level": 1,
+    "hook": "It shows 5 on screen. So what's inside total?",
+    "note": "logging is not returning!",
+    "code": "function addRuns(first, second) {\n  console.log(first + second);\n}\nconst total = addRuns(2, 3);\nconsole.log(total);",
+    "options": [
+      "5\nundefined",
+      "5\n5",
+      "5",
+      "undefined"
+    ],
+    "answer": "5\nundefined",
+    "explanation": "Line 2 shows 5, but nothing hands it back. With no return, a function gives back undefined, so total holds undefined.",
+    "body": "This is the most common function mistake. `console.log` puts a value **on the screen** for you to see; the program can't use it again. `return` hands it **back to the code**. Swap line 2 for `return first + second;` and total would be 5."
+  },
+  {
+    "id": "js-functions-012",
+    "type": "bug",
+    "topic": "functions",
+    "level": 1,
+    "hook": "Double 40, then add 1. Why does it say NaN?",
+    "code": "function doubleRuns(runs) {\n  console.log(runs * 2);\n}\nconst total = doubleRuns(40) + 1;\nconsole.log(total);",
+    "fix": "function doubleRuns(runs) {\n  return runs * 2;\n}\nconst total = doubleRuns(40) + 1;\nconsole.log(total);",
+    "output": "80\nNaN",
+    "explanation": "Line 2 only shows 80 on screen. doubleRuns hands back undefined, and undefined + 1 is NaN. return runs * 2; sends 80 back."
+  },
+  {
+    "id": "js-functions-013",
+    "type": "truefalse",
+    "topic": "functions",
+    "level": 1,
+    "hook": "A function without return hands back undefined.",
+    "answer": "True",
+    "explanation": "Every call gives something back. With no return, that something is undefined, the same value as a let you never filled.",
+    "proof": "function makeTea() {\n  const cups = 2;\n}\nconsole.log(makeTea() === undefined);"
+  },
+  {
+    "id": "js-functions-014",
+    "type": "predict",
+    "topic": "functions",
+    "level": 1,
+    "hook": "Two returns in one function. Which one answers for 15?",
+    "code": "function entry(age) {\n  if (age < 18) {\n    return 'No entry';\n  }\n  return 'Come in';\n}\nconsole.log(entry(15));",
+    "options": [
+      "No entry",
+      "Come in",
+      "No entry\nCome in",
+      "undefined"
+    ],
+    "answer": "No entry",
+    "explanation": "15 < 18, so the first return runs, and return ends the function on the spot. The second return never gets its turn."
+  },
+  {
+    "id": "js-functions-015",
+    "type": "truefalse",
+    "topic": "functions",
+    "level": 1,
+    "hook": "Lines written after a return still run before the function ends.",
+    "answer": "False",
+    "explanation": "return leaves the function at once, carrying its value. Any lines below it inside the function are skipped.",
+    "proof": "let steps = 0;\nfunction check() {\n  return 'done';\n  steps++;\n}\ncheck();\nconsole.log(steps === 1);"
+  },
+  {
+    "id": "js-functions-016",
+    "type": "predict",
+    "topic": "functions",
+    "level": 1,
+    "hook": "The function wants a name. The call forgets to give one.",
+    "code": "function greet(name) {\n  console.log(`Hi, ${name}!`);\n}\ngreet();",
+    "options": [
+      "Hi, !",
+      "Hi, undefined!",
+      "Hi, name!",
+      "Error"
+    ],
+    "answer": "Hi, undefined!",
+    "explanation": "A missing argument doesn't crash anything. The slot just holds undefined, and the template literal prints that word.",
+    "body": "Many languages stop with an error when a call leaves out a value. JavaScript carries on: any parameter that gets nothing is `undefined`. Handy sometimes, sneaky often: in maths, `3 * undefined` is `NaN`."
+  },
+  {
+    "id": "js-functions-017",
+    "type": "truefalse",
+    "topic": "functions",
+    "level": 1,
+    "hook": "Pass more values than the function has slots, and it crashes.",
+    "answer": "False",
+    "explanation": "The extra values are simply ignored. greet('Riya', 'Arjun') fills name with 'Riya' and drops 'Arjun' without a word.",
+    "proof": "let crashed = false;\nfunction greet(name) {\n  return name;\n}\ntry {\n  greet('Riya', 'Arjun');\n} catch {\n  crashed = true;\n}\nconsole.log(crashed);"
+  },
+  {
+    "id": "js-functions-018",
+    "type": "syntax",
+    "topic": "functions",
+    "level": 1,
+    "doodle": "heart",
+    "hook": "No value passed? A default fills the gap.",
+    "code": "function greet(name = 'friend') {\n  console.log(`Hello, ${name}!`);\n}\ngreet('Zoya');\ngreet();",
+    "output": "Hello, Zoya!\nHello, friend!",
+    "body": "`name = 'friend'` gives the parameter a **default value**: a backup used when the call leaves it out. Pass a value and it wins. Leave the brackets empty and the default steps in, instead of undefined."
+  },
+  {
+    "id": "js-functions-019",
+    "type": "predict",
+    "topic": "functions",
+    "level": 2,
+    "doodle": "chai",
+    "hook": "No sugar, please. Does the default sneak back in?",
+    "code": "function chai(sugar = 2) {\n  console.log(`Sugar: ${sugar}`);\n}\nchai(0);\nchai();",
+    "options": [
+      "Sugar: 0\nSugar: 2",
+      "Sugar: 2\nSugar: 2",
+      "Sugar: 0\nSugar: undefined",
+      "Sugar: 2\nSugar: 0"
+    ],
+    "answer": "Sugar: 0\nSugar: 2",
+    "explanation": "A default fills in only when the value is missing (undefined). 0 is a real value, even though it's falsy, so chai(0) keeps it. Unlike ||, a default leaves 0 alone."
+  },
+  {
+    "id": "js-functions-020",
+    "type": "predict",
+    "topic": "functions",
+    "level": 1,
+    "doodle": "train",
+    "hook": "Calling a function on line 1, above where it's written.",
+    "code": "startTrain();\nfunction startTrain() {\n  console.log('All aboard!');\n}",
+    "options": [
+      "All aboard!",
+      "Nothing",
+      "Error"
+    ],
+    "answer": "All aboard!",
+    "explanation": "Before running line 1, JavaScript gathers every function written with the word function. So startTrain already exists when line 1 calls it.",
+    "body": "This is called **hoisting**: functions written with the word `function` are lifted to the top before anything runs. Variables aren't: use a `let` too early and it still crashes. Even so, most people write the function first and the calls after, so the file reads top to bottom."
+  },
+  {
+    "id": "js-functions-021",
+    "type": "syntax",
+    "topic": "functions",
+    "level": 1,
+    "hook": "A box made inside a function can't be seen outside.",
+    "code": "function makeChai() {\n  const cups = 3;\n  console.log(cups, 'cups');\n}\nmakeChai();\nconsole.log(cups);",
+    "output": "3 cups",
+    "error": "ReferenceError",
+    "body": "Same rule as an `if`'s braces: a `let` or `const` made inside `{ }` lives only inside them. `cups` is a **local** variable of `makeChai`, gone once the function ends. So the last line stops with a ReferenceError: *cups is not defined*. Need the value outside? `return` it."
+  },
+  {
+    "id": "js-functions-022",
+    "type": "predict",
+    "topic": "functions",
+    "level": 2,
+    "hook": "Two boxes called cups, one inside, one out. What prints?",
+    "code": "let cups = 1;\nfunction makeChai() {\n  let cups = 5;\n  console.log('Inside:', cups);\n}\nmakeChai();\nconsole.log('Outside:', cups);",
+    "options": [
+      "Inside: 5\nOutside: 1",
+      "Inside: 5\nOutside: 5",
+      "Inside: 1\nOutside: 1",
+      "Error"
+    ],
+    "answer": "Inside: 5\nOutside: 1",
+    "explanation": "The let inside the function makes a brand-new local box, so it's not a let twice (that's an error only within the same braces). The outside cups is never touched: still 1."
+  },
+  {
+    "id": "js-functions-023",
+    "type": "bug",
+    "topic": "functions",
+    "level": 1,
+    "hook": "The bill is worked out and returned. So why the ReferenceError?",
+    "code": "function samosaBill(plates) {\n  const bill = plates * 15;\n  return bill;\n}\nconst total = samosaBill(4);\nconsole.log(bill);",
+    "fix": "function samosaBill(plates) {\n  const bill = plates * 15;\n  return bill;\n}\nconst total = samosaBill(4);\nconsole.log(total);",
+    "error": "ReferenceError",
+    "explanation": "bill lives only inside samosaBill and vanishes when it ends. The returned 60 was caught in total, so log total."
+  },
+  {
+    "id": "js-functions-024",
+    "type": "syntax",
+    "topic": "functions",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "A function is a value. Keep one in a const.",
+    "code": "const greet = function (name) {\n  return `Hi, ${name}!`;\n};\nconsole.log(greet('Dev'));",
+    "output": "Hi, Dev!",
+    "body": "Functions are values, like numbers and strings, so a variable can hold one. This function has no name of its own; `greet` is the box it lives in. You call it the same way: `greet('Dev')`. Note the `;` after the `}`: the whole thing is one `const` line."
+  },
+  {
+    "id": "js-functions-025",
+    "type": "predict",
+    "topic": "functions",
+    "level": 1,
+    "hook": "Logging the function itself, without brackets. What shows up?",
+    "code": "const brew = function () {\n  return 'Masala chai';\n};\nconsole.log(brew);",
+    "options": [
+      "Masala chai",
+      "[Function: brew]",
+      "undefined",
+      "Error"
+    ],
+    "answer": "[Function: brew]",
+    "explanation": "No brackets means no call. You're logging what's in the box, a function, so Node describes it as [Function: brew] instead of running it."
+  },
+  {
+    "id": "js-functions-026",
+    "type": "syntax",
+    "topic": "functions",
+    "level": 1,
+    "doodle": "arrow",
+    "hook": "A shorter way to write a function: the arrow.",
+    "code": "const double = (runs) => runs * 2;\nconsole.log(double(4));\nconsole.log(double(50));",
+    "output": "8\n100",
+    "body": "This is an **arrow function**: the parameters in `( )`, then `=>`, then what it works out. It does the same as a `function` with `return runs * 2;`, just shorter, and modern JavaScript uses arrows everywhere. Careful: `=>` is not `>=`, the greater-or-equal sign."
+  },
+  {
+    "id": "js-functions-027",
+    "type": "predict",
+    "topic": "functions",
+    "level": 1,
+    "hook": "No return anywhere in this arrow. What comes back?",
+    "code": "const tip = (bill) => bill + 20;\nconst total = tip(100);\nconsole.log(total);",
+    "options": [
+      "120",
+      "undefined",
+      "bill + 20",
+      "Error"
+    ],
+    "answer": "120",
+    "explanation": "A one-line arrow with no braces hands back its value by itself. tip(100) works out 100 + 20 and returns 120, no return needed."
+  },
+  {
+    "id": "js-functions-028",
+    "type": "quiz",
+    "topic": "functions",
+    "level": 1,
+    "hook": "Same job, shorter. Which arrow matches this function?",
+    "code": "function half(cost) {\n  return cost / 2;\n}",
+    "options": [
+      "const half = (cost) => cost / 2;",
+      "const half = (cost) => return cost / 2;",
+      "const half = (cost) = cost / 2;",
+      "const half => (cost) cost / 2;"
+    ],
+    "answer": "const half = (cost) => cost / 2;",
+    "explanation": "Parameters, then =>, then the value: that's an arrow. It returns by itself, so writing return there is a SyntaxError, and a lone = or a moved => isn't an arrow at all."
+  },
+  {
+    "id": "js-functions-029",
+    "type": "bug",
+    "topic": "functions",
+    "level": 2,
+    "doodle": "bug",
+    "hook": "Braces made room for a second line. Now it answers undefined.",
+    "note": "braces mean write return",
+    "code": "const addTip = (bill) => {\n  const tip = bill / 10;\n  bill + tip;\n};\nconsole.log(addTip(200));",
+    "fix": "const addTip = (bill) => {\n  const tip = bill / 10;\n  return bill + tip;\n};\nconsole.log(addTip(200));",
+    "output": "undefined",
+    "explanation": "With { }, an arrow is an ordinary block: nothing comes back unless you write return. Line 3 works out 220, then throws it away.",
+    "body": "The return-by-itself shortcut only works **without** braces. The moment you add `{ }` to fit more lines, you're back to the normal rule: write `return`. It's one of the most common arrow bugs, so take a second look whenever you see `=> {`."
+  },
+  {
+    "id": "js-functions-030",
+    "type": "truefalse",
+    "topic": "functions",
+    "level": 2,
+    "hook": "An arrow with braces returns its last line by itself.",
+    "answer": "False",
+    "explanation": "Only a one-line arrow without braces returns by itself. Once you add { }, nothing comes back unless you write return.",
+    "proof": "const braced = (cups) => {\n  cups * 10;\n};\nconsole.log(braced(2) === 20);"
+  },
+  {
+    "id": "js-functions-031",
+    "type": "order",
+    "topic": "functions",
+    "level": 2,
+    "doodle": "chai",
+    "hook": "Brew, then bill. Put the chai stall's code in order.",
+    "code": "const brew = (cups) => {\n  console.log(`Brewing ${cups}`);\n  return cups * 10;\n};\nconst bill = brew(3);\nconsole.log(`Pay ${bill}`);",
+    "output": "Brewing 3\nPay 30",
+    "explanation": "The arrow must exist before brew(3) calls it. Inside, the log comes before return, since return ends the function. Then bill holds 30 for the last line."
+  },
+  {
+    "id": "js-functions-032",
+    "type": "predict",
+    "topic": "functions",
+    "level": 2,
+    "hook": "An arrow called one line too early. Does hoisting save it?",
+    "code": "console.log(half(10));\nconst half = (cost) => cost / 2;",
+    "options": [
+      "5",
+      "undefined",
+      "NaN",
+      "Error"
+    ],
+    "answer": "Error",
+    "error": "ReferenceError",
+    "explanation": "Hoisting only lifts functions written with the word function. This arrow lives in a const, and a const isn't ready until its line runs.",
+    "body": "Node says **ReferenceError: Cannot access 'half' before initialization**. The name is known, but its line hasn't run yet, so the box is still empty. Same rule as any `let` or `const`. Keep arrow functions above the lines that call them."
+  },
+  {
+    "id": "js-functions-033",
+    "type": "quiz",
+    "topic": "functions",
+    "level": 1,
+    "doodle": "question",
+    "hook": "Which of these can you call on a line above it?",
+    "options": [
+      "function brew() { ... }",
+      "const brew = () => { ... };",
+      "Both of them",
+      "Neither of them"
+    ],
+    "answer": "function brew() { ... }",
+    "explanation": "Functions written with the word function are hoisted, ready before line 1 runs. An arrow sits in a const, which only exists once its line has run."
+  },
+  {
+    "id": "js-functions-034",
+    "type": "syntax",
+    "topic": "functions",
+    "level": 1,
+    "doodle": "cricket",
+    "hook": "Hand a whole function to another function. Yes, really.",
+    "note": "no () after cheer!",
+    "code": "const cheer = () =>\n  console.log('Six!');\nfunction twice(task) {\n  task();\n  task();\n}\ntwice(cheer);",
+    "output": "Six!\nSix!",
+    "body": "`() =>` is an arrow with no parameters. Functions are values, so you can pass one in like a number. `twice(cheer)` hands over the function **itself**: no brackets, so it doesn't run yet. Inside, `task` holds it, and each `task()` runs it. Arrays use this trick a lot, as you'll see soon."
+  },
+  {
+    "id": "js-functions-035",
+    "type": "predict",
+    "topic": "functions",
+    "level": 1,
+    "hook": "Two functions, one handed over. Which one does the work?",
+    "code": "const tip = (bill) => bill + 20;\nconst half = (bill) => bill / 2;\nfunction useOn(task) {\n  return task(100);\n}\nconsole.log(useOn(half));",
+    "options": [
+      "50",
+      "120",
+      "100",
+      "Error"
+    ],
+    "answer": "50",
+    "explanation": "useOn runs whatever function it's handed, with 100. It got half, so task(100) is half(100): 50. tip just sits there, never called."
+  },
+  {
+    "id": "js-functions-036",
+    "type": "order",
+    "topic": "functions",
+    "level": 1,
+    "hook": "Split the bill, split it again, add a tip. Order it!",
+    "code": "const half = (cost) => cost / 2;\nlet bill = half(200);\nbill = half(bill);\nbill += 5;\nconsole.log(`Pay ${bill}`);",
+    "output": "Pay 55",
+    "explanation": "The arrow must exist before it's called, and bill must be made with let before it changes. 200 halves to 100, then 50, and the 5 tip makes 55."
+  },
+  {
+    "id": "js-functions-037",
+    "type": "predict",
+    "topic": "functions",
+    "level": 2,
+    "hook": "Brackets after the total. What does JavaScript make of that?",
+    "code": "const bill = (cups) => cups * 10;\nconst total = bill(3);\nconsole.log(total());",
+    "options": [
+      "30",
+      "undefined",
+      "[Function: total]",
+      "Error"
+    ],
+    "answer": "Error",
+    "error": "TypeError",
+    "explanation": "total holds the number 30, not a function. Only functions can be called with (), so JavaScript stops with a TypeError.",
+    "body": "Node says **TypeError: total is not a function**. You'll see this one a lot. It means brackets went after something that isn't a function: a number, a string or `undefined`. Check what the name really holds. Here, `console.log(total)` was all we needed."
+  },
+  {
+    "id": "js-functions-038",
+    "type": "predict",
+    "topic": "functions",
+    "level": 2,
+    "mood": "arcade",
+    "doodle": "game",
+    "hook": "Boss level: arrows, a default and a zero bonus. Trace it!",
+    "code": "const double = (gems) => gems * 2;\nfunction level(gems, bonus = 5) {\n  console.log('Start:', gems);\n  return double(gems) + bonus;\n}\nconsole.log(level(double(2), 0));",
+    "options": [
+      "Start: 4\n8",
+      "Start: 4\n13",
+      "Start: 2\n9",
+      "8\nStart: 4"
+    ],
+    "answer": "Start: 4\n8",
+    "explanation": "Inside out: double(2) is 4. level(4, 0) logs Start: 4. The 0 is a real value, so the default 5 stays out: double(4) + 0 is 8."
+  },
+  {
+    "id": "js-functions-039",
+    "type": "syntax",
+    "topic": "functions",
+    "level": 1,
+    "doodle": "rocket",
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: build a tip calculator you can reuse.",
+    "code": "function addTip(bill, tip = 10) {\n  const extra = bill * tip / 100;\n  return bill + extra;\n}\nconst split = (amount, people) =>\n  amount / people;\nconst total = addTip(500);\nconsole.log(`Total: ${total}`);\nconsole.log(addTip(500, 20));\nconst each = split(total, 2);\nconsole.log(`Each: ${each}`);",
+    "output": "Total: 550\n600\nEach: 275",
+    "body": "Make a file called `tip.js`, type this in and run `node tip.js`. Then change the bill and the tip, and split it between 3 friends. Bonus: write an arrow `round` that uses `Math.round`, and round each share. And try `addTip()` with no bill: can you guess what comes back?"
+  }
+]
