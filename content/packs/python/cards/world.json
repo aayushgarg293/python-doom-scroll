@@ -314,5 +314,32 @@
     "doodle": "snake",
     "hook": "There's a Python that is written in Python.",
     "body": "PyPy is a version of Python built mostly in a cut-down Python. It watches your program run and turns busy loops into fast machine code, so many programs run several times faster than in the usual Python."
+  },
+  {
+    "id": "py-world-036",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "heart",
+    "hook": "One of Python's most downloaded add-ons calls itself \"HTTP for Humans\".",
+    "body": "Kenneth Reitz released requests in 2011 to make talking to websites simple: `requests.get(url)` and you have the page. Millions of projects depend on it, and it's downloaded hundreds of millions of times a month."
+  },
+  {
+    "id": "py-world-037",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "bug",
+    "hook": "Fake add-ons with misspelt names have sneaked onto PyPI.",
+    "body": "In 2017 Slovakia's national security office found ten harmful packages named like popular ones, such as `urlib3` instead of `urllib3`. One typo in `pip install` could pull one in. Always check the spelling."
+  },
+  {
+    "id": "py-world-038",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "tick",
+    "hook": "PyPI made two-step logins compulsory for its most important projects.",
+    "body": "In 2022 the Python Package Index began requiring two-factor authentication for the top 1% of projects, so a stolen password alone couldn't publish a poisoned update. From 2024, it was required for everyone who publishes."
   }
 ]

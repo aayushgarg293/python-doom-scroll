@@ -381,5 +381,23 @@
     "doodle": "rocket",
     "hook": "One line above a function can make recursion thousands of times faster.",
     "body": "`@lru_cache`, from the `functools` module since Python 3.2 (2011), remembers every answer a function has already worked out. A recursive Fibonacci that repeats the same work millions of times then does each step just once."
+  },
+  {
+    "id": "py-history-044",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "rocket",
+    "hook": "pip, the tool that installs add-ons, began in 2008.",
+    "body": "Ian Bicking wrote it to replace an older, clumsier installer. Since Python 3.4 (2014), pip comes with Python itself, so `pip install` works right after you install Python."
+  },
+  {
+    "id": "py-history-045",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "book",
+    "hook": "Virtual environments joined Python itself in 2012.",
+    "body": "A tool called virtualenv had given each project its own box of add-ons since 2007. Python 3.3 built the idea in as `venv`, so `python -m venv .venv` works with nothing extra to install."
   }
 ]
