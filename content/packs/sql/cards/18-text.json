@@ -1,1 +1,365 @@
-[]
+[
+  {
+    "id": "sql-text-001",
+    "type": "syntax",
+    "topic": "text",
+    "level": 2,
+    "doodle": "sparkle",
+    "hook": "Cut any name down to its first three letters.",
+    "code": "SELECT name,\n  SUBSTRING(name, 1, 3) AS short\nFROM students\nWHERE marks > 80;",
+    "output": "name | short\nRiya | Riy\nMeera | Mee\nDev | Dev",
+    "body": "`SUBSTRING(name, 1, 3)` cuts a piece out of text: start at letter 1, take 3 letters. SQL counts letters from 1, not 0. Dev's name is only three letters long, so he keeps all of it. The table itself doesn't change: only the result does."
+  },
+  {
+    "id": "sql-text-002",
+    "type": "predict",
+    "topic": "text",
+    "level": 2,
+    "hook": "Start at letter 8 and take four. What's left of Masala Dosa?",
+    "code": "SELECT SUBSTRING(item, 8, 4)\n  AS part\nFROM menu\nWHERE id = 4;",
+    "options": [
+      "part\nDosa",
+      "part\nosa",
+      "part\nMasa",
+      "Error"
+    ],
+    "answer": "part\nDosa",
+    "explanation": "Counting from 1, Masala fills letters 1 to 6 and the space is 7. So letter 8 is the D, and four letters from there spell Dosa."
+  },
+  {
+    "id": "sql-text-003",
+    "type": "syntax",
+    "topic": "text",
+    "level": 2,
+    "note": "spaces count too",
+    "hook": "Invisible spaces sneak into typed text. TRIM sweeps them off.",
+    "code": "SELECT LENGTH('  chai  ')\n    AS messy,\n  LENGTH(TRIM('  chai  '))\n    AS tidy;",
+    "output": "messy | tidy\n8 | 4",
+    "body": "Spaces typed by accident at the start or end of text are invisible, but they're there: `'  chai  '` is 8 characters long. `TRIM` cuts them off both ends, leaving the 4 letters of chai. Spaces in the middle stay, so `TRIM(' vada pav ')` keeps the one between the words."
+  },
+  {
+    "id": "sql-text-004",
+    "type": "predict",
+    "topic": "text",
+    "level": 2,
+    "doodle": "samosa",
+    "hook": "Swap one word inside the snack names. What comes back?",
+    "code": "SELECT REPLACE(item, 'Pav', 'Bun')\n  AS renamed\nFROM menu\nWHERE category = 'Snack';",
+    "options": [
+      "renamed\nSamosa\nVada Bun",
+      "renamed\nVada Bun",
+      "renamed\nSamosa\nVada Pav",
+      "Error"
+    ],
+    "answer": "renamed\nSamosa\nVada Bun",
+    "explanation": "REPLACE swaps every Pav it finds for Bun. Samosa has no Pav in it, so it comes back unchanged, and the menu table itself stays as it was."
+  },
+  {
+    "id": "sql-text-005",
+    "type": "order",
+    "topic": "text",
+    "level": 2,
+    "hook": "Three-letter city codes for the top scorers. Build it.",
+    "code": "SELECT name,\n  UPPER(SUBSTRING(city, 1, 3))\n  AS city_code\nFROM students\nWHERE marks > 80\nORDER BY name",
+    "output": "name | city_code\nDev | DEL\nMeera | CHE\nRiya | PUN",
+    "explanation": "SUBSTRING takes the first three letters of each city, and UPPER wraps around it to make them capitals. Then the usual order: FROM, WHERE, ORDER BY."
+  },
+  {
+    "id": "sql-text-006",
+    "type": "syntax",
+    "topic": "text",
+    "level": 2,
+    "note": "two quotes make one",
+    "hook": "Neil D'Souza joins the class. How do you type his name?",
+    "code": "INSERT INTO students\n  (id, name, city, marks)\nVALUES (7, 'Neil D''Souza',\n  'Goa', 79);\nSELECT name\nFROM students\nWHERE id = 7;",
+    "output": "name\nNeil D'Souza",
+    "body": "Text sits between single quotes, so a quote inside it looks like the end. Type it twice, `''`, and SQL stores one apostrophe. That's two single quotes side by side, not one double quote. The table gets Neil D'Souza, spelt just as he spells it."
+  },
+  {
+    "id": "sql-text-007",
+    "type": "predict",
+    "topic": "text",
+    "level": 2,
+    "hook": "Typed with two quotes. How many characters get stored?",
+    "code": "SELECT LENGTH('D''Souza')\n  AS chars;",
+    "options": [
+      "chars\n7",
+      "chars\n8",
+      "chars\n10",
+      "Error"
+    ],
+    "answer": "chars\n7",
+    "explanation": "The doubled quote is only how you type one apostrophe. SQL stores D'Souza: D, one apostrophe and five letters make 7."
+  },
+  {
+    "id": "sql-text-008",
+    "type": "bug",
+    "topic": "text",
+    "level": 2,
+    "hook": "Arjun and Zoya have no club. This query won't even start.",
+    "code": "SELECT CONCAT(name,\n  ' hasn't joined') AS note\nFROM students\nWHERE club IS NULL\nORDER BY name;",
+    "fix": "SELECT CONCAT(name,\n  ' hasn''t joined') AS note\nFROM students\nWHERE club IS NULL\nORDER BY name;",
+    "error": "syntax error",
+    "explanation": "The apostrophe in hasn't ends the text early, so t joined') looks like broken SQL. Doubled, hasn''t stores one apostrophe: Arjun hasn't joined."
+  },
+  {
+    "id": "sql-text-009",
+    "type": "syntax",
+    "topic": "text",
+    "level": 2,
+    "doodle": "speech",
+    "hook": "A search box pastes your typing straight into the query.",
+    "code": "SELECT marks\nFROM students\nWHERE name = 'Meera';",
+    "output": "marks\n91",
+    "body": "Picture an app: type your name, see your marks. Behind it, the app pastes whatever you type between the quotes after `name =`. Type Meera and it runs this query. Fine, until someone types a quote of their own. Remember Little Bobby Tables? That trick, **SQL injection**, slips in right here."
+  },
+  {
+    "id": "sql-text-010",
+    "type": "predict",
+    "topic": "text",
+    "level": 2,
+    "note": "the quote closed early!",
+    "doodle": "bug",
+    "hook": "Someone types ' OR '1'='1 into that box. What comes back?",
+    "code": "SELECT marks\nFROM students\nWHERE name = '' OR '1'='1';",
+    "options": [
+      "marks\n82\n67\n91\n74\n58\n88",
+      "marks",
+      "Error"
+    ],
+    "answer": "marks\n82\n67\n91\n74\n58\n88",
+    "explanation": "The typed quote closed the app's text early, and OR '1'='1' is true for every row. So all six students' marks leak out, not just one."
+  },
+  {
+    "id": "sql-text-011",
+    "type": "quiz",
+    "topic": "text",
+    "level": 2,
+    "doodle": "question",
+    "hook": "Which name breaks a pasted-together query, with no tricks intended?",
+    "options": [
+      "Neil D'Souza",
+      "Meera",
+      "Riya 2",
+      "ARJUN"
+    ],
+    "answer": "Neil D'Souza",
+    "explanation": "His apostrophe closes the app's quote early, leaving Souza' as stray text: a syntax error. Injection uses that very same gap, on purpose."
+  },
+  {
+    "id": "sql-text-012",
+    "type": "quiz",
+    "topic": "text",
+    "level": 2,
+    "hook": "The name box can be tricked. What's the real fix?",
+    "options": [
+      "Parameters: WHERE name = ?, with the text sent separately",
+      "Ask users politely not to type quotes",
+      "Wrap the typed text in double quotes",
+      "Hide the search box from the home screen"
+    ],
+    "answer": "Parameters: WHERE name = ?, with the text sent separately",
+    "explanation": "The ? is a slot. The app sends the query and the typed text apart, so the database only ever treats the text as data, never as SQL.",
+    "body": "A **parameter** (also called a placeholder) is a gap in the query that the database fills with a value afterwards. Gluing text in lets a quote rewrite the query; a parameter can't, whatever is typed. PostgreSQL, MySQL and SQLite all support them, so there's never a reason to glue."
+  },
+  {
+    "id": "sql-text-013",
+    "type": "truefalse",
+    "topic": "text",
+    "level": 2,
+    "hook": "With WHERE name = ?, typing ' OR '1'='1 still shows everyone.",
+    "answer": "False",
+    "explanation": "With a parameter, the database looks for a student literally named ' OR '1'='1. Nobody has that name, so nothing comes back.",
+    "proof": "SELECT COUNT(*) > 0\nFROM students\nWHERE name = ''' OR ''1''=''1';"
+  },
+  {
+    "id": "sql-text-014",
+    "type": "predict",
+    "topic": "text",
+    "level": 2,
+    "doodle": "samosa",
+    "hook": "Seven samosas shared by two friends. What does SQL say?",
+    "code": "SELECT 7 / 2 AS each_gets;",
+    "options": [
+      "each_gets\n3",
+      "each_gets\n3.5",
+      "each_gets\n4",
+      "Error"
+    ],
+    "answer": "each_gets\n3",
+    "explanation": "Both numbers are whole, so SQLite (and PostgreSQL) keeps the answer whole and drops the .5. It doesn't round up to 4: it just cuts.",
+    "quirk": "SQLite and PostgreSQL give 3 here, but MySQL gives 3.5000. Make one side a decimal to get 3.5 everywhere."
+  },
+  {
+    "id": "sql-text-015",
+    "type": "syntax",
+    "topic": "text",
+    "level": 2,
+    "note": "one decimal is enough",
+    "doodle": "chai",
+    "hook": "Split a drink's price in two, without losing the half rupee.",
+    "code": "SELECT item,\n  price * 1.0 / 2 AS half\nFROM menu\nWHERE category = 'Drink';",
+    "output": "item | half\nChai | 7.5\nLassi | 20",
+    "body": "Make one side a decimal and every database keeps the .5. `price * 1.0` is still 15, but now as 15.0, and 15.0 / 2 is 7.5 in PostgreSQL, MySQL and SQLite alike. Dividing by `2.0` works too. Lassi's 40 splits evenly into 20."
+  },
+  {
+    "id": "sql-text-016",
+    "type": "syntax",
+    "topic": "text",
+    "level": 2,
+    "hook": "Turn passes into a percentage, kept to one decimal place.",
+    "setup": "CREATE TABLE results (class_name VARCHAR(10), passed INTEGER, total INTEGER);\nINSERT INTO results (class_name, passed, total) VALUES ('A', 18, 24), ('B', 7, 9), ('C', 25, 30);",
+    "tables": {
+      "results": "class_name | passed | total\nA | 18 | 24\nB | 7 | 9\nC | 25 | 30"
+    },
+    "code": "SELECT class_name,\n  ROUND(100.0 * passed\n    / total, 1) AS pct\nFROM results\nORDER BY class_name;",
+    "output": "class_name | pct\nA | 75\nB | 77.8\nC | 83.3",
+    "body": "A percentage is passed out of total, times 100. Writing `100.0 *` first makes the number a decimal before the division, so 18 / 24 can't shrink to a whole 0. `ROUND(..., 1)` keeps one decimal: 7 out of 9 is 77.777..., shown as 77.8."
+  },
+  {
+    "id": "sql-text-017",
+    "type": "predict",
+    "topic": "text",
+    "level": 3,
+    "hook": "The same pass rates, worked out the other way round.",
+    "setup": "CREATE TABLE results (class_name VARCHAR(10), passed INTEGER, total INTEGER);\nINSERT INTO results (class_name, passed, total) VALUES ('A', 18, 24), ('B', 7, 9), ('C', 25, 30);",
+    "tables": {
+      "results": "class_name | passed | total\nA | 18 | 24\nB | 7 | 9\nC | 25 | 30"
+    },
+    "code": "SELECT class_name,\n  passed / total * 100 AS pct\nFROM results\nORDER BY class_name;",
+    "options": [
+      "class_name | pct\nA | 75\nB | 77.8\nC | 83.3",
+      "class_name | pct\nA | 75\nB | 77\nC | 83",
+      "class_name | pct\nA | 0\nB | 0\nC | 0",
+      "Error"
+    ],
+    "answer": "class_name | pct\nA | 0\nB | 0\nC | 0",
+    "explanation": "The division runs first, with two whole numbers: 18 / 24 is 0.75, cut down to 0. Then 0 times 100 is still 0. Put 100.0 first.",
+    "quirk": "SQLite and PostgreSQL give 0 for every class; MySQL divides with decimals: 75.0000 for A. Write 100.0 * passed / total for all three."
+  },
+  {
+    "id": "sql-text-018",
+    "type": "quiz",
+    "topic": "text",
+    "level": 2,
+    "hook": "Marks arrived as text, '42'. Which turns them into a number?",
+    "options": [
+      "CAST('42' AS INTEGER)",
+      "NUMBER('42')",
+      "'42' AS INTEGER",
+      "UNQUOTE('42')"
+    ],
+    "answer": "CAST('42' AS INTEGER)",
+    "explanation": "CAST(value AS type) changes a value's type: the text '42' becomes the number 42, ready for maths. MySQL spells this type SIGNED: CAST('42' AS SIGNED)."
+  },
+  {
+    "id": "sql-text-019",
+    "type": "syntax",
+    "topic": "text",
+    "level": 2,
+    "doodle": "tick",
+    "hook": "Write dates year first, and they sort themselves.",
+    "setup": "CREATE TABLE fests (fest VARCHAR(20), held_on VARCHAR(10));\nINSERT INTO fests (fest, held_on) VALUES ('Music night', '2025-10-18'), ('Sports day', '2026-03-03'), ('Book fair', '2025-12-12'), ('Science fair', '2026-01-05');",
+    "tables": {
+      "fests": "fest | held_on\nMusic night | 2025-10-18\nSports day | 2026-03-03\nBook fair | 2025-12-12\nScience fair | 2026-01-05"
+    },
+    "code": "SELECT fest, held_on\nFROM fests\nORDER BY held_on;",
+    "output": "fest | held_on\nMusic night | 2025-10-18\nBook fair | 2025-12-12\nScience fair | 2026-01-05\nSports day | 2026-03-03",
+    "body": "These dates are plain text, written `YYYY-MM-DD`: year, month, day. Text is sorted letter by letter from the left, and here the biggest part comes first, so sorting the text puts the days in time order. Comparisons work too: `held_on < '2026-01-01'` finds the 2025 fests."
+  },
+  {
+    "id": "sql-text-020",
+    "type": "predict",
+    "topic": "text",
+    "level": 2,
+    "note": "day first: trouble",
+    "hook": "Same fests, dates written day first. Which comes first now?",
+    "setup": "CREATE TABLE fests (fest VARCHAR(20), held_on VARCHAR(10));\nINSERT INTO fests (fest, held_on) VALUES ('Music night', '18-10-2025'), ('Sports day', '03-03-2026'), ('Book fair', '12-12-2025'), ('Science fair', '05-01-2026');",
+    "tables": {
+      "fests": "fest | held_on\nMusic night | 18-10-2025\nSports day | 03-03-2026\nBook fair | 12-12-2025\nScience fair | 05-01-2026"
+    },
+    "code": "SELECT fest\nFROM fests\nORDER BY held_on\nLIMIT 1;",
+    "options": [
+      "fest\nMusic night",
+      "fest\nSports day",
+      "fest\nBook fair",
+      "fest\nScience fair"
+    ],
+    "answer": "fest\nSports day",
+    "explanation": "Text is compared from the left, and '03-03-2026' starts lowest. So Sports day, in March 2026, jumps ahead of Music night in October 2025. The year, at the end, barely counts."
+  },
+  {
+    "id": "sql-text-021",
+    "type": "bug",
+    "topic": "text",
+    "level": 3,
+    "hook": "Only the 2026 fests, please. So why are all four here?",
+    "setup": "CREATE TABLE fests (fest VARCHAR(20), held_on VARCHAR(10));\nINSERT INTO fests (fest, held_on) VALUES ('Music night', '2025-10-18'), ('Sports day', '2026-03-03'), ('Book fair', '2025-12-12'), ('Science fair', '2026-01-05');",
+    "tables": {
+      "fests": "fest | held_on\nMusic night | 2025-10-18\nSports day | 2026-03-03\nBook fair | 2025-12-12\nScience fair | 2026-01-05"
+    },
+    "code": "SELECT fest, held_on\nFROM fests\nWHERE held_on >= '01-01-2026'\nORDER BY held_on;",
+    "fix": "SELECT fest, held_on\nFROM fests\nWHERE held_on >= '2026-01-01'\nORDER BY held_on;",
+    "output": "fest | held_on\nMusic night | 2025-10-18\nBook fair | 2025-12-12\nScience fair | 2026-01-05\nSports day | 2026-03-03",
+    "explanation": "The dates are stored year first, but '01-01-2026' is day first. Every stored date starts with 2, which beats 0, so all four pass. Write it year first too."
+  },
+  {
+    "id": "sql-text-022",
+    "type": "truefalse",
+    "topic": "text",
+    "level": 2,
+    "hook": "As text, '2025-9-1' sorts before '2025-10-01'.",
+    "answer": "False",
+    "explanation": "Text compares letter by letter. After '2025-', the 9 beats the 1, so September lands after October. Always write two digits: '2025-09-01'.",
+    "proof": "SELECT '2025-9-1' < '2025-10-01';"
+  },
+  {
+    "id": "sql-text-023",
+    "type": "quiz",
+    "topic": "text",
+    "level": 2,
+    "doodle": "question",
+    "hook": "Add 7 days to a date. Which spelling works everywhere?",
+    "options": [
+      "None: each database spells it its own way",
+      "held_on + 7",
+      "DATE_ADD(held_on, 7)",
+      "PLUS_DAYS(held_on, 7)"
+    ],
+    "answer": "None: each database spells it its own way",
+    "explanation": "Dates are where databases differ most. PostgreSQL and MySQL have a DATE type, SQLite has none, and each has its own date functions. Look yours up.",
+    "quirk": "For a date d: PostgreSQL writes d + 7, MySQL DATE_ADD(d, INTERVAL 7 DAY), SQLite DATE(d, '+7 days')."
+  },
+  {
+    "id": "sql-text-024",
+    "type": "predict",
+    "topic": "text",
+    "level": 3,
+    "mood": "arcade",
+    "doodle": "game",
+    "hook": "Boss round: an apostrophe, a percentage and a ROUND, together.",
+    "code": "SELECT CONCAT(city, '''s') AS who,\n  ROUND(100.0 * COUNT(*) / 6, 1)\n    AS pct\nFROM students\nGROUP BY city\nHAVING COUNT(*) = 2\nORDER BY who;",
+    "options": [
+      "who | pct\nDelhi's | 33.3\nPune's | 33.3",
+      "who | pct\nDelhi's | 33\nPune's | 33",
+      "who | pct\nDelhi's | 0\nPune's | 0",
+      "Error"
+    ],
+    "answer": "who | pct\nDelhi's | 33.3\nPune's | 33.3",
+    "explanation": "In '''s', the first quote opens the text and the doubled one is an apostrophe. Delhi and Pune each have 2 of the 6 students: 100.0 keeps decimals, ROUND gives 33.3."
+  },
+  {
+    "id": "sql-text-025",
+    "type": "syntax",
+    "topic": "text",
+    "level": 2,
+    "tags": [
+      "try-it"
+    ],
+    "doodle": "rocket",
+    "hook": "Tidy a messy sign-up list in a real database.",
+    "code": "CREATE TABLE signups (\n  name VARCHAR(30));\nINSERT INTO signups VALUES\n('  asha '), ('RAVI  '),\n(' neha');\nSELECT UPPER(TRIM(name))\n    AS tidy,\n  LENGTH(name) AS typed\nFROM signups\nORDER BY tidy;",
+    "output": "tidy | typed\nASHA | 7\nNEHA | 5\nRAVI | 6",
+    "body": "Paste this into the free `sqlite3` program on a computer, or any online SQL playground. The `typed` column counts the stray spaces people left in. Now try `LOWER` instead of `UPPER`, or `REPLACE(name, 'a', '@')`, and guess each result before you run it."
+  }
+]
