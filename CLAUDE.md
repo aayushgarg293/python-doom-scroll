@@ -112,7 +112,7 @@ Decided with Aayush on a mockup canvas (four directions compared; D won). Keep t
 
 History & fun-fact cards are sprinkled throughout and aren't tied to the path.
 
-After topic 17, later stages continue in the same feed (outline in `content/packs/python/PLAN.md`; stage 2's and stage 3's detailed maps are `STAGE2.md` and `STAGE3.md` beside it): thinking like a programmer (OOP, comprehensions, recursion, algorithm basics), good habits (style, debugging, testing), how Python works inside (names vs objects, memory, bytecode), and famous libraries (NumPy, pandas, Matplotlib). Deep data structures and algorithms get their own pack.
+After topic 17, later stages continue in the same feed (outline in `content/packs/python/PLAN.md`; the detailed maps for stages 2–4 are `STAGE2.md`, `STAGE3.md` and `STAGE4.md` beside it): thinking like a programmer (OOP, comprehensions, recursion, algorithm basics), good habits (style, debugging, testing), how Python works inside (names vs objects, memory, bytecode), and famous libraries (NumPy, pandas, Matplotlib). Deep data structures and algorithms get their own pack.
 
 ## Writing style for cards
 
