@@ -24,6 +24,7 @@
     "type": "fact",
     "topic": "world",
     "level": 2,
+    "version": "3.13",
     "doodle": "arrow",
     "hook": "Add 100 items to a list. It grows only 11 times.",
     "body": "A Python list keeps spare room at its end. When that runs out, it grabs a bigger chunk of memory at once, not one slot. So most `append`s just drop into spare room. That's why `append` is O(1) **on average over many appends** (\"amortised\"), though now and then one is slow.",
