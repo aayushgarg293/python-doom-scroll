@@ -1,0 +1,208 @@
+[
+  {
+    "id": "git-init-001",
+    "type": "quiz",
+    "topic": "init",
+    "level": 1,
+    "hook": "Before your first commit, Git wants your name. How?",
+    "options": [
+      "git config --global user.name \"Riya Sharma\"",
+      "git init --name \"Riya Sharma\"",
+      "git user.name \"Riya Sharma\"",
+      "git name --global \"Riya Sharma\""
+    ],
+    "answer": "git config --global user.name \"Riya Sharma\"",
+    "explanation": "git config changes Git's settings. --global means for every project on this computer, user.name is the setting, and the quotes keep both words together.",
+    "body": "Git writes your name on every commit, so everyone can see who changed what. Do it once per computer, and add your email the same way: `git config --global user.email riya@example.com`. Use your own name and email, of course. Nothing prints when it works.",
+    "note": "once per computer",
+    "doodle": "speech"
+  },
+  {
+    "id": "git-init-002",
+    "type": "predict",
+    "topic": "init",
+    "level": 1,
+    "hook": "Riya forgot which email she gave Git. She asks it.",
+    "setup": "git config --global user.email riya@example.com",
+    "scene": "Last week, Riya told Git her name and her email.",
+    "code": "git config user.email",
+    "options": [
+      "riya@example.com",
+      "user.email = riya@example.com",
+      "Riya Sharma <riya@example.com>",
+      "fatal: not in a git directory"
+    ],
+    "answer": "riya@example.com",
+    "explanation": "Give git config a setting's name and no value, and it prints just that setting's value. That's how you check what Git will write on your commits.",
+    "body": "`git config user.name` works the same way and prints `Riya Sharma`. If one prints nothing at all, that setting isn't there yet: set it with the `--global` command.",
+    "doodle": "question"
+  },
+  {
+    "id": "git-init-003",
+    "type": "syntax",
+    "topic": "init",
+    "level": 1,
+    "hook": "One more first-time setting: the name of your first branch.",
+    "code": "git config init.defaultBranch",
+    "output": "main",
+    "body": "A **branch** is a line of commits, and every project starts on one (branches get their own topic later). This setting names it. Riya set it once with `git config --global init.defaultBranch main`. Set it too, and `git init` stays short and tidy.",
+    "quirk": "Without this setting, Git before 3.0 calls the first branch master and prints a long hint. Older guides say master too.",
+    "doodle": "arrow"
+  },
+  {
+    "id": "git-init-004",
+    "type": "syntax",
+    "topic": "init",
+    "level": 1,
+    "hook": "One command turns a plain folder into a Git project.",
+    "start": "shop-folder",
+    "code": "git init",
+    "output": "Initialized empty Git repository in /home/riya/chai-shop/.git/",
+    "body": "A **repository**, or **repo**, is a folder Git looks after: it can now take snapshots of everything inside. *Empty* means no commits yet. Your files are untouched; Git has simply moved in. Run it inside the project's folder, never above it.",
+    "quirk": "On a Mac the path starts with /Users/riya. Without init.defaultBranch set, a long hint about master prints first.",
+    "note": "init = start",
+    "doodle": "star"
+  },
+  {
+    "id": "git-init-005",
+    "type": "predict",
+    "topic": "init",
+    "level": 1,
+    "hook": "Git moved into chai-shop. So where is it?",
+    "setup": "mkdir chai-shop\ncd chai-shop\necho chai > menu.txt\ngit init -q",
+    "scene": "You just ran git init in chai-shop, which holds menu.txt.",
+    "code": "ls\nls -a",
+    "options": [
+      "menu.txt\n.  ..  .git  menu.txt",
+      "menu.txt\n.  ..  menu.txt",
+      ".git  menu.txt\n.  ..  .git  menu.txt",
+      "menu.txt\n.  ..  .git  .gitconfig  menu.txt"
+    ],
+    "answer": "menu.txt\n.  ..  .git  menu.txt",
+    "explanation": "Git keeps everything in a folder called .git. Its name starts with a dot, so it's hidden: plain ls skips it, and ls -a shows it.",
+    "body": "Every snapshot you'll ever make lives inside `.git`: it's the repo's memory. Peek if you like (`ls .git`), but don't edit or move things in there by hand. Git looks after it, and your own files stay right where they were.",
+    "note": "the dot hides it",
+    "doodle": "circle"
+  },
+  {
+    "id": "git-init-006",
+    "type": "truefalse",
+    "topic": "init",
+    "level": 1,
+    "hook": "Delete the .git folder and every snapshot goes with it.",
+    "start": "shop-two-commits",
+    "answer": "True",
+    "explanation": "The history lives only in .git. Without it, chai-shop is a plain folder again: menu.txt is still there, but both commits are gone for good.",
+    "proof": "rm -rf .git\n[ -f menu.txt ] && ! git log >/dev/null 2>&1 && echo True || echo False",
+    "body": "That makes `.git` precious. Deleting it, or copying a project without it, throws the history away. Git even write-protects the files inside, so a plain `rm -r` stops to ask about each one. Only remove `.git` when you truly want to start over.",
+    "note": "precious folder!",
+    "doodle": "heart"
+  },
+  {
+    "id": "git-init-007",
+    "type": "syntax",
+    "topic": "init",
+    "level": 1,
+    "hook": "Ask Git about a folder that isn't a repo.",
+    "start": "shop-folder",
+    "code": "git status",
+    "output": "fatal: not a git repository (or any of the parent directories): .git",
+    "body": "`git status` asks Git how your project is doing; it gets its own topic next. Here Git looked for a `.git` folder in chai-shop and every folder above it, and found none. *Fatal* only means it stopped. Nothing broke: run `git init` first, or `cd` into your repo.",
+    "doodle": "question"
+  },
+  {
+    "id": "git-init-008",
+    "type": "bug",
+    "topic": "init",
+    "level": 1,
+    "hook": "Riya's in her home folder, but Git can't find her repo.",
+    "setup": "mkdir chai-shop\ncd chai-shop\ngit init -q\ncd ..",
+    "scene": "You're in your home folder. chai-shop, inside it, is a repo.",
+    "code": "cd chai-shp\ngit status",
+    "fix": "cd chai-shop\ngit status",
+    "output": "bash: cd: chai-shp: No such file or directory\nfatal: not a git repository (or any of the parent directories): .git",
+    "explanation": "The cd typo failed, so Riya never left home. Git looked there for a .git folder, found none, and gave up. Spell the folder right and git status works.",
+    "body": "When Git says *not a git repository*, check where you are before anything else: `pwd` tells you. Most of the time you're one `cd` away from the right folder.",
+    "quirk": "On a Mac (zsh) the first line reads: cd: no such file or directory: chai-shp",
+    "doodle": "bug"
+  },
+  {
+    "id": "git-init-009",
+    "type": "quiz",
+    "topic": "init",
+    "level": 1,
+    "hook": "Why shouldn't you run git init in your home folder?",
+    "options": [
+      "Git would watch every file you own",
+      "It deletes the files already there",
+      "Home folders can't hold hidden folders",
+      "It only works with an internet connection"
+    ],
+    "answer": "Git would watch every file you own",
+    "explanation": "A repo covers its folder and everything inside it. Your home folder holds all your projects, photos and downloads, so Git would try to watch the lot.",
+    "body": "Keep one repo per project: `cd` into the project's folder first, then `git init`. Every folder below a repo belongs to it, so a repo at home would swallow all your other projects. Made one by mistake? Removing just that new `.git` folder undoes it.",
+    "note": "one project, one repo",
+    "doodle": "idea"
+  },
+  {
+    "id": "git-init-010",
+    "type": "truefalse",
+    "topic": "init",
+    "level": 1,
+    "hook": "Run git init twice by mistake, and your snapshots are wiped.",
+    "start": "shop-two-commits",
+    "answer": "False",
+    "explanation": "A second git init just says \"Reinitialized existing Git repository\" and leaves the history alone. Both commits are still there.",
+    "proof": "git init -q\n[ \"$(git log --format=%s | wc -l)\" = 2 ] && echo False || echo True",
+    "body": "So don't panic if you type it again. The message gives it away: *Reinitialized existing*, not *Initialized empty*. Your files and every snapshot stay exactly as they were.",
+    "doodle": "tick"
+  },
+  {
+    "id": "git-init-011",
+    "type": "order",
+    "topic": "init",
+    "level": 1,
+    "hook": "Make a folder, step in, start a repo, then spot .git.",
+    "code": "mkdir chai-shop\ncd chai-shop\ngit init\nls -a",
+    "output": "Initialized empty Git repository in /home/riya/chai-shop/.git/\n.  ..  .git",
+    "explanation": "mkdir makes the folder, cd takes you in, git init starts the repo right there, and ls -a shows the new hidden .git.",
+    "body": "Order matters: `git init` makes the repo in whichever folder you're in. Run it before the `cd` and you'd turn your whole home folder into a repo, which you never want.",
+    "doodle": "arrow"
+  },
+  {
+    "id": "git-init-012",
+    "type": "predict",
+    "topic": "init",
+    "level": 2,
+    "mood": "arcade",
+    "hook": "Boss round: Riya hunts for .git from inside a subfolder.",
+    "setup": "mkdir -p chai-shop/bills\ncd chai-shop\ngit init -q\ncd bills",
+    "scene": "chai-shop is a repo with a bills folder inside. You're in bills.",
+    "code": "ls -a\ncd ..\nls -a",
+    "options": [
+      ".  ..\n.  ..  .git  bills",
+      ".  ..  .git\n.  ..  .git  bills",
+      ".  ..\n.  ..  bills",
+      ".  ..  .git\n.  ..  bills"
+    ],
+    "answer": ".  ..\n.  ..  .git  bills",
+    "explanation": "A repo has just one .git, in its top folder. bills is part of the repo, but holds no .git of its own; Git finds the one above.",
+    "body": "That's why Git commands work from any folder inside your repo: Git climbs up until it finds `.git`. It's also why the error outside a repo mentions *any of the parent directories*: Git checked every folder above you too.",
+    "note": "only one .git"
+  },
+  {
+    "id": "git-init-013",
+    "type": "syntax",
+    "topic": "init",
+    "level": 1,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: make your very first repo in a practice folder.",
+    "code": "cd ~\nmkdir practice-repo\ncd practice-repo\ngit init\nls -a\ngit config user.name\ngit config user.email\npwd",
+    "output": "Initialized empty Git repository in /home/riya/practice-repo/.git/\n.  ..  .git\nRiya Sharma\nriya@example.com\n/home/riya/practice-repo",
+    "body": "Open a terminal (Terminal on a Mac, Git Bash on Windows) and type these. If the two `git config` lines print nothing, set your name and email first with `git config --global`. Keep `practice-repo`: it's yours to play in as the next topics teach more.",
+    "quirk": "Your own home folder's path shows instead of /home/riya. On a Mac it starts with /Users.",
+    "doodle": "rocket"
+  }
+]

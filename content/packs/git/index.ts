@@ -15,12 +15,13 @@ import mv from './cards/09-mv.json';
 import rm from './cards/10-rm.json';
 import paths from './cards/11-paths.json';
 import why from './cards/12-why.json';
+import init from './cards/13-init.json';
 import history from './cards/history.json';
 import world from './cards/world.json';
 
 const gitPack: Pack = {
   manifest: manifest as PackManifest,
-  cards: [...pwd, ...ls, ...cd, ...mkdir, ...touch, ...cat, ...echo, ...cp, ...mv, ...rm, ...paths, ...why, ...history, ...world] as Card[],
+  cards: [...pwd, ...ls, ...cd, ...mkdir, ...touch, ...cat, ...echo, ...cp, ...mv, ...rm, ...paths, ...why, ...init, ...history, ...world] as Card[],
 };
 
 export default gitPack;
