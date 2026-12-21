@@ -423,5 +423,52 @@
     "doodle": "rocket",
     "hook": "A robot named Shakey needed directions, so its makers upgraded a classic.",
     "body": "At SRI in California, Peter Hart, Nils Nilsson and Bertram Raphael wanted Shakey, a wheeled robot, to plan its own routes. Their 1968 answer, **A\\***, is Dijkstra's method plus a guess: how far is the goal in a straight line? Paths heading the right way get tried first, so far fewer places get checked."
+  },
+  {
+    "id": "dsa-history-046",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "book",
+    "note": "same numbers as the stairs!",
+    "hook": "Your stair-counting numbers reached Europe hidden in a rabbit puzzle.",
+    "body": "In 1202 Leonardo of Pisa, later nicknamed Fibonacci, wrote *Liber Abaci*, a book that helped bring Europe the digits 0 to 9. One puzzle: each grown-up pair of rabbits has a baby pair every month, and babies grow up in a month. From one pair, the counts go 1, 2, 3, 5, 8, each the last two added, to 377."
+  },
+  {
+    "id": "dsa-history-047",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "train",
+    "hook": "A railway yard gave its name to a bracket-matching trick.",
+    "body": "In 1961 Edsger Dijkstra described how a computer can work out a formula like `(3 + 4) * 2` in the right order. His method is named after a railway shunting yard, where wagons wait on side tracks. Signs and opening brackets wait on a **stack**; a closing bracket takes signs off the top until it meets its partner."
+  },
+  {
+    "id": "dsa-history-048",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "question",
+    "hook": "How would you move Mount Fuji? A real job interview asked.",
+    "body": "Microsoft was once famous for puzzle questions in interviews. In 2003 the writer William Poundstone wrote a whole book about them, named after that one. Another classic: why are manhole covers round? (A round lid can't fall through its own hole.) Puzzles like these faded. Today's interviews mostly ask you to solve problems in code, like this topic's."
+  },
+  {
+    "id": "dsa-history-049",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "book",
+    "hook": "A famous interview book started out self-published.",
+    "body": "Gayle Laakmann McDowell worked as a software engineer at Google, where she also helped decide who got hired. In 2008 she published *Cracking the Coding Interview* herself. Its sixth edition (2015) holds 189 programming questions with solutions, many about the structures in this pack: arrays, linked lists, stacks, trees and graphs."
+  },
+  {
+    "id": "dsa-history-050",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "game",
+    "note": "plan first, then type",
+    "hook": "Three students, one keyboard: a famous coding contest's rule.",
+    "body": "The ICPC, the International Collegiate Programming Contest, grew from a 1970 contest at Texas A&M University. Today each team is three university students sharing a single computer for about five hours, racing through a set of problems. With one keyboard, teammates plan on paper and talk ideas through before typing. Interviewers love that habit too."
   }
 ]

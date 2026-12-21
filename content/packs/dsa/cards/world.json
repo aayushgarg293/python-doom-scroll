@@ -398,5 +398,54 @@
     "body": "Courses that need other courses form a directed graph. A **topological order** lists each one after everything it needs. Python 3.9 added `graphlib` to find one. Build tools work the same way: `make`, written by Stuart Feldman at Bell Labs in 1976, uses file dependencies to decide what to rebuild first.",
     "code": "import graphlib as gl\nneeds = {\"graphs\": {\"BFS\"},\n         \"BFS\": {\"queues\"}}\nts = gl.TopologicalSorter(needs)\nprint(list(ts.static_order()))",
     "output": "['queues', 'BFS', 'graphs']"
+  },
+  {
+    "id": "dsa-world-042",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "star",
+    "hook": "This classic interview problem is officially number one.",
+    "body": "LeetCode, a popular practice website, numbers its thousands of problems. Number 1 is **Two Sum**: find two numbers in a list that add up to a target. The slow way checks every pair, O(n²). The classic answer remembers each number it has seen in a dict, so one pass does it: O(n). You'll build it in this topic."
+  },
+  {
+    "id": "dsa-world-043",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "tick",
+    "note": "too slow, every time",
+    "hook": "Your code passed the examples. Then hidden tests caught it.",
+    "body": "Practice sites like LeetCode, and many online tests in campus placements, run on **online judges**: they test your code on inputs you never see, including huge ones. The verdict comes back as Accepted, Wrong Answer or Time Limit Exceeded. That last one usually means your idea is too slow: an O(n²) loop on 100,000 numbers is 10 billion steps.",
+    "code": "n = 100_000\nprint(n * n)",
+    "output": "10000000000"
+  },
+  {
+    "id": "dsa-world-044",
+    "type": "fact",
+    "topic": "world",
+    "level": 2,
+    "doodle": "speech",
+    "note": "say it out loud",
+    "hook": "Interviewers score your thinking, not only your final code.",
+    "body": "Coding interviewers usually watch how you get there: do you ask questions, say your idea out loud, name its Big O and test it? Try **edge cases**, the awkward inputs that break tidy code: an empty list, a single item, repeats, all negative numbers. Naming them before you're asked shows you think like a tester."
+  },
+  {
+    "id": "dsa-world-045",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "sparkle",
+    "hook": "All eight problems in this topic sit on one famous list.",
+    "body": "**Blind 75** is a list of 75 LeetCode problems made by Yangshun Tay, a software engineer, and shared on Blind, an anonymous forum for tech workers. It's grouped by topic: arrays, linked lists, graphs, DP. Many people study by **pattern** the same way: learn two pointers, hashing or BFS once, then spot it again in new questions."
+  },
+  {
+    "id": "dsa-world-046",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "squiggle",
+    "hook": "A paint app's bucket tool runs this topic's island search.",
+    "body": "Click the bucket on a white patch, and the colour spreads to every touching pixel of the same white, stopping at the edges. That's **flood fill**: the same spread-to-neighbours search that sinks one island in Number of Islands. Minesweeper does it too: click a square with no mines around it, and a whole empty patch opens at once."
   }
 ]
