@@ -379,5 +379,45 @@
     "note": "each row adds the one above",
     "hook": "The first spreadsheet app was dreamed up in a business class.",
     "body": "At Harvard Business School, Dan Bricklin watched a professor fix one number in a table on the blackboard, then redo every number that depended on it. With Bob Frankston he built VisiCalc, released in 1979 for the Apple II. Change one cell, and every total below updates. SQL's `SUM() OVER (ORDER BY ...)` builds that same running total."
+  },
+  {
+    "id": "sql-history-042",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "book",
+    "note": "diary first, table second",
+    "hook": "Write it in the diary first: how databases survive power cuts.",
+    "body": "Before a database changes a table, it notes the change in a **log**, a diary of what it's about to do. After a power cut, it reads the diary, finishes the committed changes and undoes the rest. In 1992 C. Mohan's team at IBM published ARIES, a famous recipe for this. Microsoft says SQL Server's recovery is based on it."
+  },
+  {
+    "id": "sql-history-043",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "book",
+    "note": "sorted list, then jump",
+    "hook": "Medieval friars built a word finder for the Bible, by hand.",
+    "body": "In the 13th century, friars in Paris led by Hugh of Saint-Cher made a **concordance** of the Latin Bible: its words in alphabetical order, each with every place it appears. No more reading the whole book to find a verse. A database **index** works the same way: a sorted list of values, each pointing to the rows that hold it."
+  },
+  {
+    "id": "sql-history-044",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "question",
+    "note": "make your own id",
+    "hook": "Thousands of Americans once used the same ID number.",
+    "body": "In 1938 a US wallet maker put a sample Social Security card in its wallets. It showed a real number: its own secretary's. Many buyers used it as theirs for years. A number meant to be one per person wasn't. So designers often give each row its own made-up `id`, a **surrogate key**, instead of trusting outside numbers."
+  },
+  {
+    "id": "sql-history-045",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "speech",
+    "note": "promise first, then commit",
+    "hook": "Two generals, one risky messenger, and a puzzle with no perfect fix.",
+    "body": "Two armies must attack together, but messengers can be caught. A sends \"dawn\". Did it arrive? B replies \"got it\". Did *that* arrive? Each message needs another to confirm it, forever. In 1978 Jim Gray named this the two generals problem. Databases spread over many computers face it, using careful rules like **two-phase commit**: all promise first, then all commit."
   }
 ]

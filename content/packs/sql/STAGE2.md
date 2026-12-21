@@ -264,6 +264,12 @@ index cut instead of rounded (040), VisiCalc (041), Python's sqlite3 manual
 on placeholders (world-037), OWASP's top web risk (038), money in paise
 (039), genes renamed because of Excel dates (040).
 
+Told in wave 8: the write-ahead log and ARIES (history-042), the medieval
+Bible concordance as an index (043), the shared Social Security number and
+surrogate keys (044), the two generals problem (045), the RBI's failed-ATM
+rule (world-041), Atlassian's 2022 deletion outage (042), ISBN-10 to ISBN-13
+(043), MyISAM ignoring foreign keys (044).
+
 ## Not in stage 2
 
 Stored procedures, triggers, user accounts and permissions (GRANT), JSON
