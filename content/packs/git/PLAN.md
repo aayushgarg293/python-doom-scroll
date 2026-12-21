@@ -6,14 +6,15 @@ command per card. Writers work from this file, so change it here first.
 
 **Status:** plan approved. Hashes are masked (open question 1: Aayush chose
 masking). Wave 0 is done: the shell runner (`scripts/termcheck.py`), its tests,
-the pack skeleton and the shared setups. Waves 1–3 are written: the
-whole terminal part, topics 1–11 (126 cards), the first Git topics, 12–17
-(89 cards: why, init, status, add, commit, log), and 27 facts. Next is
-wave 4: diff, .gitignore, branches, merge, conflicts. The pack is in the app: the picker shows it, cards draw the `$ `
+the pack skeleton and the shared setups. Waves 1–4 are written: the
+whole terminal part, topics 1–11 (126 cards), Git topics 12–17 (89 cards:
+why, init, status, add, commit, log) and 18–22 (77 cards: diff,
+.gitignore, branches, merge, conflicts), and 33 facts: 325 cards. Next is
+wave 5: undo, remotes, pull requests, the team day. The pack is in the app: the picker shows it, cards draw the `$ `
 prompt, the starting point ("STARTING POINT" above the code) and, where a
 card shows ●●●●●●●, the pack's `maskNote`.
 
-Lessons from waves 1–3, for the next writers:
+Lessons from waves 1–4, for the next writers:
 - Check with the Git CI uses (2.56.1 in December 2026). Messages and date
   formats change between versions: 2.43 and 2.56 already differ. The checker
   prints the version it ran with.
@@ -65,6 +66,23 @@ Lessons from waves 1–3, for the next writers:
   name given to `git add` doesn't match, it adds nothing at all;
   `git commit -m Add menu` takes `menu` as a file name.
 - `/dev/null` is fine in hidden code (proofs, setups), never in shown code.
+- The checker masks every id Git could show, including the ones `git diff`
+  prints for an edit Git hasn't stored yet, and ids from a repo the card
+  deleted afterwards. Any other hex run is still refused.
+- An empty merge message doesn't call the merge off: Git says "Not
+  committing merge" and stays mid-merge until `git commit`.
+- Switching branches carries an edit along only if the file is the same on
+  both branches; otherwise Git refuses ("would be overwritten by
+  checkout"). Mid-merge, `git switch` is refused too.
+- `git add .` skips ignored files without a word; only naming one gets the
+  refusal. An untracked folder shows as `?? bills/`, not its files.
+- `--stat` for a changed line (` menu.txt | 2 +-` plus its total) is over
+  an option's 60 characters; it fits only when lines are just added or
+  removed.
+- Several checkers running at once used to fail now and then with a false
+  "timed out" on cards ending in `rm`: the checker closed the terminal a
+  moment too soon. Fixed; a real timeout still means a card is waiting for
+  typing.
 
 ## Who it's for
 
