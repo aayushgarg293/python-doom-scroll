@@ -9,12 +9,14 @@ import processes from './cards/03-processes.json';
 import signals from './cards/04-signals.json';
 import scheduling from './cards/05-scheduling.json';
 import threads from './cards/06-threads.json';
+import memory from './cards/07-memory.json';
+import paging from './cards/07-memory-paging.json';
 import history from './cards/history.json';
 import world from './cards/world.json';
 
 const osPack: Pack = {
   manifest: manifest as PackManifest,
-  cards: [...os, ...files, ...processes, ...signals, ...scheduling, ...threads, ...history, ...world] as Card[],
+  cards: [...os, ...files, ...processes, ...signals, ...scheduling, ...threads, ...memory, ...paging, ...history, ...world] as Card[],
 };
 
 export default osPack;

@@ -1,0 +1,359 @@
+[
+  {
+    "id": "os-memory-001",
+    "type": "truefalse",
+    "topic": "memory",
+    "level": 1,
+    "hook": "One byte is just eight tiny on/off switches.",
+    "picture": " one byte\n +-+-+-+-+-+-+-+-+\n |0|1|0|0|0|0|0|1|\n +-+-+-+-+-+-+-+-+\n each box: one bit, 0 or 1",
+    "answer": "True",
+    "explanation": "A bit is one switch: off (0) or on (1). Eight bits side by side make a byte, the unit memory is counted in.",
+    "body": "Everything in memory, from your photos to this app, is stored as bits. But memory is counted and numbered in bytes, as the next cards show.",
+    "proof": "from bits import bytes_of\nprint(bytes_of(8) == 1)",
+    "doodle": "sparkle",
+    "note": "0 = off, 1 = on"
+  },
+  {
+    "id": "os-memory-002",
+    "type": "quiz",
+    "topic": "memory",
+    "level": 1,
+    "hook": "Two switches make four patterns. How many do three make?",
+    "picture": " 2 switches:\n 00  01  10  11\n add one more switch:\n 0__ and 1__ ...",
+    "options": [
+      "8",
+      "6",
+      "9",
+      "3"
+    ],
+    "answer": "8",
+    "explanation": "Each new switch doubles the count: every old pattern comes once with a 0 in front and once with a 1. Four patterns become 8.",
+    "proof": "from bits import values\nprint(values(3))",
+    "doodle": "question"
+  },
+  {
+    "id": "os-memory-003",
+    "type": "truefalse",
+    "topic": "memory",
+    "level": 1,
+    "hook": "The biggest number one byte can hold is 256.",
+    "picture": " 00000000  ->    0\n 00000001  ->    1\n    ...\n 11111111  ->  ???",
+    "answer": "False",
+    "explanation": "A byte has 256 patterns, but counting starts at 0. So the patterns stand for 0 up to 255, and 255 is the biggest.",
+    "proof": "from bits import largest\nprint(largest(8) == 256)",
+    "doodle": "circle",
+    "note": "start counting at zero"
+  },
+  {
+    "id": "os-memory-004",
+    "type": "syntax",
+    "topic": "memory",
+    "level": 1,
+    "hook": "Bash can read numbers written in ones and zeros.",
+    "code": "echo $((2#101))\necho $((2#11111111))",
+    "output": "5\n255",
+    "body": "That's **binary**: base 2. Each place is worth double the one to its right: 4, 2, 1. So `101` is 4 + 0 + 1 = 5. In `$((...))`, bash does arithmetic, and `2#` says the number is written in base 2. Eight 1s give 255, a full byte.",
+    "doodle": "arrow"
+  },
+  {
+    "id": "os-memory-005",
+    "type": "bug",
+    "topic": "memory",
+    "level": 1,
+    "hook": "Riya typed a number in binary. Bash refuses it.",
+    "code": "echo $((2#102))",
+    "fix": "echo $((2#101))",
+    "output": "bash: 2#102: value too great for base (error token is \"2#102\")",
+    "explanation": "Binary has only two digits, 0 and 1. A 2 is too big for base 2, so bash stops. With 101, it prints 5.",
+    "source": "man 1 bash (ARITHMETIC EVALUATION)",
+    "doodle": "bug",
+    "note": "only 0 and 1"
+  },
+  {
+    "id": "os-memory-006",
+    "type": "predict",
+    "topic": "memory",
+    "level": 1,
+    "hook": "Same number, shorter spelling. What does %x print?",
+    "code": "printf '%x\\n' 255",
+    "options": [
+      "ff",
+      "255",
+      "11111111",
+      "fe"
+    ],
+    "answer": "ff",
+    "explanation": "%x prints a number in hexadecimal (base 16), whose digits run 0 to 9, then a to f. f means 15, and 255 is 15 sixteens plus 15: ff.",
+    "body": "One hex digit covers exactly 4 bits, so two hex digits show one whole byte. That's why memory addresses are often printed in hex. `echo $((16#ff))` turns it back into 255.",
+    "source": "OSTEP ch. 13, The Abstraction: Address Spaces",
+    "doodle": "star"
+  },
+  {
+    "id": "os-memory-007",
+    "type": "quiz",
+    "topic": "memory",
+    "level": 1,
+    "hook": "Ten on/off switches can number how many memory boxes?",
+    "picture": " bits   boxes\n   1   ->   2\n   2   ->   4\n   3   ->   8\n  ...\n  10   ->   ?",
+    "options": [
+      "1024",
+      "1000",
+      "100",
+      "10"
+    ],
+    "answer": "1024",
+    "explanation": "Each switch doubles the count: double 1 ten times and you get 1024. Memory boxes are numbered in bits, so sizes come in powers of two.",
+    "body": "A **power of two** is 2 multiplied by itself some number of times: 2, 4, 8, 16, ... An address space of 64 bytes needs 6 bits to number every byte. That's why memory sizes are 1024 or 4096, not 1000.",
+    "proof": "from bits import values\nprint(values(10))",
+    "source": "OSTEP ch. 18, Paging: Introduction",
+    "doodle": "idea"
+  },
+  {
+    "id": "os-memory-008",
+    "type": "truefalse",
+    "topic": "memory",
+    "level": 1,
+    "hook": "A KiB and a KB are exactly the same size.",
+    "picture": " 1 KB  = 1000 bytes\n 1 KiB = 1024 bytes",
+    "answer": "False",
+    "explanation": "A KiB (kibibyte) is 1024 bytes, a power of two. A KB, strictly, is 1000 bytes. The gap grows with MiB and GiB.",
+    "body": "Tools like ls write plain K for 1024 and KB for 1000. The names kibi, mebi and gibi were set in 1999 to tell them apart. When a size matters, check which one you're reading.",
+    "proof": "from bits import convert\nprint(convert(1, 'KiB', 'B') == 1000)",
+    "source": "man 1 ls (SIZE units); Wikipedia Binary prefix",
+    "doodle": "squiggle",
+    "note": "i for binary"
+  },
+  {
+    "id": "os-memory-009",
+    "type": "predict",
+    "topic": "memory",
+    "level": 1,
+    "hook": "Two plain letters, then one accented letter. How many bytes each?",
+    "code": "printf '%s' hi | wc -c\nprintf '%s' 'é' | wc -c",
+    "options": [
+      "2\n2",
+      "2\n1",
+      "1\n1",
+      "16\n8"
+    ],
+    "answer": "2\n2",
+    "explanation": "wc -c counts bytes. Plain English letters take one byte each, so hi is 2. In UTF-8, the usual way to store text, é needs 2 bytes.",
+    "body": "Text is bytes too: each letter is stored as a number. Plain English letters fit in one byte. Letters from other alphabets, accents and emoji take more. So a file's size in bytes isn't always its number of letters.",
+    "doodle": "speech"
+  },
+  {
+    "id": "os-memory-010",
+    "type": "fact",
+    "topic": "memory",
+    "level": 1,
+    "hook": "Every byte in memory has a house number: its address.",
+    "picture": " address  0    1    2    3\n        +----+----+----+----+\n        | 74 | 65 | 61 | 21 |\n        +----+----+----+----+\n           t    e    a    !",
+    "body": "Memory is just a long row of bytes. Each one has a number for its place, starting at 0: its **address**. To read memory, the CPU names an address; to write, it names an address and the data to put there. Here \"tea!\" sits in four boxes (shown in hex).",
+    "source": "OSTEP ch. 2, Introduction to Operating Systems",
+    "doodle": "train",
+    "note": "just a number"
+  },
+  {
+    "id": "os-memory-011",
+    "type": "fact",
+    "topic": "memory",
+    "level": 1,
+    "hook": "A running program's memory has three main parts.",
+    "picture": " +--------------+ top\n | code         |\n | heap   grows v\n |   (free)     |\n | stack  grows ^\n +--------------+ bottom",
+    "body": "The **code** is the program's instructions; it never grows. The **heap** holds memory the program asks for while running. The **stack** tracks function calls and their local variables. Heap and stack sit at opposite ends, so both can grow into the free space between. This whole view is the process's **address space**.",
+    "source": "OSTEP ch. 13, The Abstraction: Address Spaces",
+    "doodle": "book"
+  },
+  {
+    "id": "os-memory-012",
+    "type": "predict",
+    "topic": "memory",
+    "level": 1,
+    "hook": "Calls pile up like plates. Which one comes off first?",
+    "files": {
+      "plates.py": "def pour(): print(\"pour\")\ndef make():\n    pour()\n    print(\"make\")\nmake()\nprint(\"main\")\n"
+    },
+    "picture": " the stack, mid-run\n +----------+\n | pour()   |  <- on top\n +----------+\n | make()   |\n +----------+\n | main     |",
+    "code": "python3 plates.py",
+    "options": [
+      "pour\nmake\nmain",
+      "main\nmake\npour",
+      "make\npour\nmain",
+      "make\nmain\npour"
+    ],
+    "answer": "pour\nmake\nmain",
+    "explanation": "make calls pour, so pour's plate goes on top. The top plate must finish first; then make carries on, then the main program.",
+    "body": "Every function call puts a new plate on the **stack**: where to come back to, plus the call's local variables. A return takes the top plate off. Last on, first off.",
+    "source": "OSTEP ch. 13, The Abstraction: Address Spaces",
+    "doodle": "chai",
+    "note": "last on, first off"
+  },
+  {
+    "id": "os-memory-013",
+    "type": "predict",
+    "topic": "memory",
+    "level": 1,
+    "hook": "The function made a variable. Is it still there afterwards?",
+    "files": {
+      "cups.py": "def make_tea():\n    cups = 2\n    return \"done\"\nprint(make_tea())\nprint(cups)\n"
+    },
+    "code": "python3 cups.py 2>/dev/null\npython3 cups.py 2>&1 | tail -1",
+    "options": [
+      "done\nNameError: name 'cups' is not defined",
+      "done\n2",
+      "2\ndone",
+      "done\nNone"
+    ],
+    "answer": "done\nNameError: name 'cups' is not defined",
+    "explanation": "cups was a local variable of make_tea. When the function returned, its plate came off the stack, and cups went with it.",
+    "body": "That's the stack's deal: room for local variables is made when a function is called and freed when it returns, all automatically. To keep a value, return it.",
+    "source": "OSTEP ch. 14, Interlude: Memory API",
+    "doodle": "tick"
+  },
+  {
+    "id": "os-memory-014",
+    "type": "truefalse",
+    "topic": "memory",
+    "level": 1,
+    "hook": "In C, heap memory gives itself back when your function ends.",
+    "picture": " p = malloc(100);  ask for room\n ...use it...\n free(p);          give it back",
+    "answer": "False",
+    "explanation": "Heap memory stays until you hand it back with free(). That's the point: it outlives the function call. Stack memory is the kind freed for you.",
+    "body": "The **heap** is memory a program asks for while it runs, with `malloc()` in C. You decide when to give it back. Python does this for you: it frees what nothing uses anymore (that's **garbage collection**).",
+    "source": "OSTEP ch. 14, Interlude: Memory API",
+    "doodle": "heart"
+  },
+  {
+    "id": "os-memory-015",
+    "type": "syntax",
+    "topic": "memory",
+    "level": 2,
+    "hook": "Too many plates and the stack tips over.",
+    "files": {
+      "dig.py": "import sys\nprint(sys.getrecursionlimit())\ndef dig():\n    dig()\ndig()\n"
+    },
+    "code": "python3 dig.py 2>&1 | head -1\npython3 dig.py 2>&1 | tail -1",
+    "output": "1000\nRecursionError: maximum recursion depth exceeded",
+    "body": "`dig` calls itself forever, so plates pile up with no end. That's a **stack overflow**. Python caps how deep calls may go (1000 here) and stops with a `RecursionError`.",
+    "doodle": "snake",
+    "note": "no way out"
+  },
+  {
+    "id": "os-memory-016",
+    "type": "quiz",
+    "topic": "memory",
+    "level": 1,
+    "hook": "Asking for memory and never giving it back is called what?",
+    "picture": " malloc  malloc  malloc  malloc\n  free?   ...     ...     ...\n memory left: shrinking",
+    "options": [
+      "A memory leak",
+      "A stack overflow",
+      "A double free",
+      "A syntax error"
+    ],
+    "answer": "A memory leak",
+    "explanation": "Forgetting to free memory is a leak. In a program that runs for days, it slowly eats memory until the program runs out and needs a restart.",
+    "body": "When a process exits, the OS takes back all its memory, leaked or not. So leaks hurt most in programs that never exit, like servers, and in the OS itself.",
+    "source": "OSTEP ch. 14, Interlude: Memory API",
+    "doodle": "bug"
+  },
+  {
+    "id": "os-memory-017",
+    "type": "fact",
+    "topic": "memory",
+    "level": 1,
+    "hook": "Every program thinks it has the whole house to itself.",
+    "picture": " program A        program B\n address 0x200000 address 0x200000\n holds 1          holds 5\n      \\                /\n   the OS keeps them apart\n   in real memory",
+    "body": "Two copies of a program can use the very same address and see different values. Each process gets its own private, pretend memory: a **virtual address space**. The OS, with help from the hardware, maps it onto the real memory underneath. Every address a program sees is virtual.",
+    "source": "OSTEP ch. 2, Introduction to Operating Systems",
+    "doodle": "idea",
+    "note": "same address, two worlds"
+  },
+  {
+    "id": "os-memory-018",
+    "type": "predict",
+    "topic": "memory",
+    "level": 2,
+    "hook": "Parent and child share one variable name. Who sees the change?",
+    "files": {
+      "twins.py": "from os import fork, wait\ntea = 1\nif fork() == 0:\n    tea = 99; print(\"child:\", tea)\nelse:\n    wait(); print(\"parent:\", tea)\n"
+    },
+    "code": "python3 twins.py",
+    "options": [
+      "child: 99\nparent: 1",
+      "child: 99\nparent: 99",
+      "child: 1\nparent: 1",
+      "parent: 1\nchild: 99"
+    ],
+    "answer": "child: 99\nparent: 1",
+    "explanation": "After fork, the child has its own copy of memory. It changed its tea; the parent's tea never moved. The parent waited, so the child printed first.",
+    "body": "`fork()` copies a process. Right after, both memories hold the same things, but they're separate: writes in one never reach the other.",
+    "source": "man 2 fork",
+    "doodle": "cricket"
+  },
+  {
+    "id": "os-memory-019",
+    "type": "quiz",
+    "topic": "memory",
+    "level": 1,
+    "hook": "Why give each program its own private memory?",
+    "picture": " +---------+   +---------+\n | browser |   |  game   |\n +---------+   +---------+\n       X  no way across  X",
+    "options": [
+      "So one program can't mess up another's",
+      "So programs run without the OS",
+      "So memory never runs out",
+      "So programs can share variables"
+    ],
+    "answer": "So one program can't mess up another's",
+    "explanation": "That's protection: a process can't read or write memory outside its own space, so a buggy or nasty program can't harm others or the OS.",
+    "body": "The other gift is ease of use: each program sees one simple memory of its own and never has to care where in real memory it sits.",
+    "source": "OSTEP ch. 13, The Abstraction: Address Spaces",
+    "doodle": "heart"
+  },
+  {
+    "id": "os-memory-020",
+    "type": "syntax",
+    "topic": "memory",
+    "level": 1,
+    "hook": "Memory is handed out in boxes. Ask how big one is.",
+    "code": "getconf PAGESIZE",
+    "output": "4096",
+    "body": "The OS doesn't hand out memory byte by byte. It deals in fixed-size boxes called **pages**. Usually a page is 4096 bytes: 4 KiB. Pages are the next big idea in this topic.",
+    "quirk": "Apple-silicon Macs use bigger pages: there, getconf PAGESIZE prints 16384.",
+    "source": "kernel.org Concepts overview; kernel.org Page Tables",
+    "doodle": "rocket"
+  },
+  {
+    "id": "os-memory-021",
+    "type": "quiz",
+    "topic": "memory",
+    "level": 2,
+    "hook": "How many bits fit in one 4 KiB page?",
+    "picture": " 4 KiB -> bytes -> bits\n  x 1024     x 8\n  ?????",
+    "options": [
+      "32768",
+      "4096",
+      "32000",
+      "512"
+    ],
+    "answer": "32768",
+    "explanation": "4 KiB is 4 x 1024 = 4096 bytes, and each byte is 8 bits: 4096 x 8 = 32768.",
+    "proof": "from bits import convert\nprint(convert(4, 'KiB', 'B') * 8)",
+    "doodle": "game"
+  },
+  {
+    "id": "os-memory-022",
+    "type": "syntax",
+    "topic": "memory",
+    "level": 1,
+    "hook": "Poke at memory from your own terminal.",
+    "files": {
+      "limit.py": "import sys\nprint(sys.getrecursionlimit())\n"
+    },
+    "code": "echo $((2#11111111))\nprintf '%x\\n' 255\necho $((2**10))\nprintf '%s' 'é' | wc -c\ngetconf PAGESIZE\npython3 limit.py",
+    "output": "255\nff\n1024\n2\n4096\n1000",
+    "body": "Run these one by one. Then change them: try `2#1010`, `printf '%x\\n' 4096`, or your own name in `wc -c`. Each line is something you have met so far.",
+    "quirk": "Apple-silicon Macs print 16384 for getconf PAGESIZE.",
+    "doodle": "rocket"
+  }
+]
