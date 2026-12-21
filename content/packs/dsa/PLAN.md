@@ -4,7 +4,7 @@ The map for the DSA pack (data structures and algorithms, in Python), pack #3
 in the same app, beside Python and SQL. The writers work from this file, so
 change it here first.
 
-**Status:** plan and the `trace` card approved by Aayush (open questions: defaults kept, 5 waves, picker name "DSA"). Waves 1 to 4 are written: topics 1–16, 415 path cards (35 of them trace cards) and 86 facts, 501 cards. Next: wave 5 (topic 17, the series).
+**Status:** plan and the `trace` card approved by Aayush (open questions: defaults kept, 5 waves, picker name "DSA"). All 5 waves are written: topics 1–17, 463 path cards (43 of them trace cards, 48 in the eight topic 17 series) and 96 facts, 559 cards.
 
 ## Who it's for
 
@@ -550,6 +550,8 @@ colour theorem (1976) was the first major proof done with a computer.
 Colours: **mint, cobalt, gulabi**. Each part is an active card where it can
 be; the last part is the whole solution as a try-it card (up to 12 lines).
 Each series ends with the Big O of the final answer.
+
+In the feed, Merge two sorted lists comes 4th, right after Reverse a linked list, so the two linked-list series sit together; Best time to buy and sell comes 5th.
 
 | # | Series | Parts, roughly |
 |---|---|---|
