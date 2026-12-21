@@ -11,11 +11,13 @@ import subnets from './cards/04-subnets.json';
 import ports from './cards/05-ports.json';
 import tcpudp from './cards/06-tcpudp.json';
 import dns from './cards/07-dns.json';
+import http from './cards/08-http.json';
+import https from './cards/09-https.json';
 import history from './cards/history.json';
 
 const networkingPack: Pack = {
   manifest: manifest as PackManifest,
-  cards: [...network, ...binary, ...ip, ...subnets, ...ports, ...tcpudp, ...dns, ...history] as Card[],
+  cards: [...network, ...binary, ...ip, ...subnets, ...ports, ...tcpudp, ...dns, ...http, ...https, ...history] as Card[],
 };
 
 export default networkingPack;

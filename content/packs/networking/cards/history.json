@@ -180,5 +180,60 @@
     "hook": "A famous DNS address launched on April Fools' Day.",
     "body": "Cloudflare opened its public DNS resolver at `1.1.1.1` on 1 April 2018, a date picked on purpose: 4/1, and the address is all 1s. It's easy to type when your provider's DNS is having a bad day.",
     "source": "Cloudflare blog, \"Announcing 1.1.1.1\" (1 April 2018)"
+  },
+  {
+    "id": "net-history-021",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "hook": "The \"room 404\" story is a myth.",
+    "body": "A popular tale says the web's first servers sat in room 404 at CERN, so \"not found\" got that number. It isn't true. Status codes are simply grouped by their first digit, and 4 means \"there's a problem with your request\".",
+    "source": "RFC 9110, section 15 (status codes grouped by first digit); Wikipedia, \"HTTP 404\" (the room 404 story, denied by CERN staff)"
+  },
+  {
+    "id": "net-history-022",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "hook": "Error 418 was an April Fools' joke that stuck.",
+    "body": "On 1 April 1998, RFC 2324 described a protocol for controlling coffee pots. A teapot asked to brew coffee must answer 418 I'm a teapot. People loved it so much that many tools, Python included, still know the code.",
+    "source": "RFC 2324 (Hyper Text Coffee Pot Control Protocol, 1 April 1998)",
+    "proof": "from http import HTTPStatus\nprint(HTTPStatus(418).phrase == \"I'm a Teapot\")"
+  },
+  {
+    "id": "net-history-023",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "hook": "In 1991, HTTP had exactly one command: GET.",
+    "body": "The first version, later called HTTP/0.9, had no headers and no status codes: you sent `GET /page` and got the page back. Headers, status codes and versions came with HTTP/1.0, written down in RFC 1945 in 1996.",
+    "source": "Tim Berners-Lee, \"The Original HTTP as defined in 1991\" (w3.org); RFC 1945 (HTTP/1.0, May 1996)"
+  },
+  {
+    "id": "net-history-024",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "hook": "The padlock started at Netscape, in the 1990s.",
+    "body": "Netscape created SSL so people could shop safely in its browser; SSL 2.0 shipped in 1995. In 1999 it was renamed TLS and became an open standard, RFC 2246. People still say \"SSL certificate\" today.",
+    "source": "RFC 2246 (TLS 1.0, January 1999); RFC 6101 (the history of SSL 3.0)"
+  },
+  {
+    "id": "net-history-025",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "hook": "HTTPS certificates used to cost money. Then they went free.",
+    "body": "In late 2015, Let's Encrypt started handing out certificates free and automatically. Within a few years, most web pages loaded in browsers used HTTPS, up from well under half.",
+    "source": "Let's Encrypt, \"Public Beta\" announcement (December 2015); RFC 8555 (ACME, how it issues certificates)"
+  },
+  {
+    "id": "net-history-026",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "hook": "Cookies were invented in 1994, for a shopping cart.",
+    "body": "Lou Montulli, an engineer at Netscape, needed a way for a website to remember what was in your basket between pages. His answer was the cookie: a small note the site leaves in your browser, which comes back with every request.",
+    "source": "RFC 2109 (the first cookie standard, 1997) and Lou Montulli's own account (1994, Netscape)"
   }
 ]

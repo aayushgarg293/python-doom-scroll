@@ -163,6 +163,8 @@
     "cards/05-ports.json",
     "cards/06-tcpudp.json",
     "cards/07-dns.json",
+    "cards/08-http.json",
+    "cards/09-https.json",
     "cards/history.json"
   ]
 }

@@ -6,9 +6,9 @@ explains how the internet actually works, from "what is an IP address" to
 looked inside. One idea per card. The writers work from this file, so change
 it here first.
 
-**Status:** plan approved by Aayush. Waves 1–3 are written: topics 1–7 and
-20 facts, 154 cards, and the pack is on the picker. Next: wave 4 (HTTP,
-HTTPS & TLS). Built with it: the checker's
+**Status:** plan approved by Aayush. Waves 1–4 are written: topics 1–9 and
+26 facts, 204 cards, and the pack is on the picker. Next: wave 5 (routing &
+NAT, Wi-Fi, tools, the URL series). Built with it: the checker's
 `proof` on any card type, `source` on concept cards, the offline guard, and
 the pack's proof helper (`proofs/netlab.py`).
 
@@ -18,7 +18,7 @@ wave 1's `source` fields are cited from memory of the RFCs and histories. The
 facts written are only well-documented ones; details that are often disputed
 (the time of the "LO" message, exact traffic shares) were left out. To confirm
 before a public launch: every `net-history-*` card, and the RFC section numbers
-in topics 1 and 3–7 (waves 2 and 3 were cited the same way). Allowing rfc-editor.org (and home.cern, wikipedia.org) for
+in topics 1 and 3–9 (waves 2–4 were cited the same way). Allowing rfc-editor.org (and home.cern, wikipedia.org) for
 this environment would let a later wave check them for real.
 
 ## Who it's for
