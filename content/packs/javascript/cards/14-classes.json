@@ -1,0 +1,344 @@
+[
+  {
+    "id": "js-classes-001",
+    "type": "syntax",
+    "topic": "classes",
+    "level": 1,
+    "doodle": "chai",
+    "note": "cusp, not cups!",
+    "hook": "Three chai orders typed out by hand. One has a sneaky typo.",
+    "code": "const masala = { cups: 2 };\nconst ginger = { cups: 1 };\nconst plain = { cusp: 3 };\nconsole.log(plain.cups);",
+    "output": "undefined",
+    "body": "Three objects with the same shape, typed out three times. Fine for three orders, but with 300 a typo like `cusp` slips in, and JavaScript quietly hands back `undefined`. A **class** fixes that: you write the shape once, as a template, and JavaScript builds every matching object from it. That's this topic."
+  },
+  {
+    "id": "js-classes-002",
+    "type": "syntax",
+    "topic": "classes",
+    "level": 1,
+    "doodle": "idea",
+    "note": "capital C, by habit",
+    "hook": "Write the shape once. Then make objects from it with new.",
+    "code": "class Chai {}\nconst masala = new Chai();\nconst ginger = new Chai();\nconsole.log(typeof masala);\nconsole.log(masala === ginger);",
+    "output": "object\nfalse",
+    "body": "`class Chai {}` makes a template called Chai, empty for now. `new Chai()` builds a fresh object from it. An object made from a class is called an **instance**: masala and ginger are two instances of Chai. Two `new`s make two separate objects, so `===` says false, just like two `{}`."
+  },
+  {
+    "id": "js-classes-003",
+    "type": "truefalse",
+    "topic": "classes",
+    "level": 1,
+    "hook": "Name a class without a capital letter, and JavaScript crashes.",
+    "answer": "False",
+    "explanation": "The capital is a habit, not a rule: class chai {} works too. But everyone writes Chai, so a capital at the start tells readers: this is a class, use new.",
+    "proof": "let crashed = false;\ntry {\n  class chai {}\n  new chai();\n} catch {\n  crashed = true;\n}\nconsole.log(crashed);"
+  },
+  {
+    "id": "js-classes-004",
+    "type": "syntax",
+    "topic": "classes",
+    "level": 1,
+    "note": "this = the new object",
+    "hook": "Give every new object its own price with a constructor.",
+    "code": "class Chai {\n  constructor(price) {\n    this.price = price;\n  }\n}\nconst masala = new Chai(15);\nconsole.log(masala.price);",
+    "output": "15",
+    "body": "A **constructor** is a special method inside a class that runs by itself whenever `new` builds an object. `new Chai(15)` hands 15 to its `price` parameter. Inside, **this** means the object being made, so `this.price = price` stores a key called price on it, holding the 15."
+  },
+  {
+    "id": "js-classes-005",
+    "type": "quiz",
+    "topic": "classes",
+    "level": 1,
+    "doodle": "question",
+    "hook": "Inside the constructor, what does this mean?",
+    "options": [
+      "The new object being built",
+      "The class Chai itself",
+      "The price that was passed in",
+      "Every Chai made so far"
+    ],
+    "answer": "The new object being built",
+    "explanation": "this is the one object new is building right now. When masala is made, this.price = price puts 15 on masala, and on no other Chai."
+  },
+  {
+    "id": "js-classes-006",
+    "type": "predict",
+    "topic": "classes",
+    "level": 1,
+    "hook": "Log a brand-new Chai. How does Node show it?",
+    "code": "class Chai {\n  constructor(price) {\n    this.price = price;\n  }\n}\nconst masala = new Chai(15);\nconsole.log(masala);",
+    "options": [
+      "Chai { price: 15 }",
+      "{ price: 15 }",
+      "15",
+      "[class Chai]"
+    ],
+    "answer": "Chai { price: 15 }",
+    "explanation": "masala is an object, so Node shows its keys in braces. In front it writes the class the object came from: Chai. A plain object has no name in front.",
+    "body": "Logging the class itself, `console.log(Chai)`, shows `[class Chai]`: that's the template, not an object built from it. The name in front is handy when hunting bugs: it tells you which template made the object."
+  },
+  {
+    "id": "js-classes-007",
+    "type": "predict",
+    "topic": "classes",
+    "level": 2,
+    "hook": "The parameter is called price. So what is the key called?",
+    "code": "class Chai {\n  constructor(price) {\n    this.cost = price;\n    this.hot = true;\n  }\n}\nconsole.log(new Chai(15));",
+    "options": [
+      "Chai { cost: 15, hot: true }",
+      "Chai { price: 15, hot: true }",
+      "Chai { cost: price, hot: true }",
+      "Chai { cost: 15 }"
+    ],
+    "answer": "Chai { cost: 15, hot: true }",
+    "explanation": "The key is the name after this., so it's cost, holding the value of price: 15. A constructor can also set keys nobody passed in, like hot.",
+    "body": "Parameter and key usually share a name, `this.price = price`, because that reads easily. They don't have to. Also new here: `new Chai(15)` sits straight inside `console.log`, with no variable. It builds the object and logs it in one go."
+  },
+  {
+    "id": "js-classes-008",
+    "type": "predict",
+    "topic": "classes",
+    "level": 1,
+    "doodle": "chai",
+    "hook": "Nobody calls the constructor. Does it run anyway?",
+    "code": "class Cup {\n  constructor(tea) {\n    console.log('Pouring', tea);\n  }\n}\nnew Cup('masala');\nnew Cup('ginger');",
+    "options": [
+      "Pouring masala\nPouring ginger",
+      "Pouring ginger",
+      "Pouring masala",
+      "Nothing prints"
+    ],
+    "answer": "Pouring masala\nPouring ginger",
+    "explanation": "new runs the constructor by itself, once for every object it builds. Two news, two runs, each with its own tea."
+  },
+  {
+    "id": "js-classes-009",
+    "type": "syntax",
+    "topic": "classes",
+    "level": 1,
+    "doodle": "sparkle",
+    "hook": "Functions inside a class: every object it makes gets them.",
+    "code": "class Chai {\n  pour() {\n    console.log('Pouring chai');\n  }\n}\nconst masala = new Chai();\nmasala.pour();",
+    "output": "Pouring chai",
+    "body": "A function written inside a class is a **method**, like `shop.open()` in a plain object. Inside a class there's no `function` word and no commas between methods. Every object `new Chai()` builds can call it with a dot and brackets: `masala.pour()`. Write it once, and a thousand chai can pour."
+  },
+  {
+    "id": "js-classes-010",
+    "type": "syntax",
+    "topic": "classes",
+    "level": 1,
+    "hook": "Same starting value for every object? Skip the constructor.",
+    "code": "class Order {\n  cups = 1;\n  hot = true;\n}\nconst riya = new Order();\nconsole.log(riya);",
+    "output": "Order { cups: 1, hot: true }",
+    "body": "`cups = 1;` inside a class, with no `let` or `const`, gives every new Order a key called cups, starting at 1. Each of these is called a **field**. It does the same job as `this.cups = 1` in a constructor. Use fields when every object starts alike, a constructor when values differ."
+  },
+  {
+    "id": "js-classes-011",
+    "type": "syntax",
+    "topic": "classes",
+    "level": 1,
+    "note": "this: whoever is before the dot",
+    "hook": "Inside a method, this means the object before the dot.",
+    "code": "class Chai {\n  price = 15;\n  bill(cups) {\n    return this.price * cups;\n  }\n}\nconsole.log(new Chai().bill(2));",
+    "output": "30",
+    "body": "`new Chai().bill(2)` builds a Chai, then calls its bill method with 2. Inside the method, **this** is the object bill was called on, so `this.price` is that Chai's price: 15. Two cups make 30. That's how one method, written once, works for every Chai and its own price."
+  },
+  {
+    "id": "js-classes-012",
+    "type": "predict",
+    "topic": "classes",
+    "level": 1,
+    "hook": "No brackets after bill. What does Node show?",
+    "code": "class Chai {\n  price = 15;\n  bill() {\n    return this.price * 2;\n  }\n}\nconsole.log(new Chai().bill);",
+    "options": [
+      "30",
+      "[Function: bill]",
+      "undefined",
+      "Error"
+    ],
+    "answer": "[Function: bill]",
+    "explanation": "Without brackets nothing runs: you've asked for the method itself, and Node describes it as [Function: bill]. Brackets call it: bill() gives 30."
+  },
+  {
+    "id": "js-classes-013",
+    "type": "predict",
+    "topic": "classes",
+    "level": 1,
+    "hook": "The pot has a fill method. How many cups are in it?",
+    "code": "class Pot {\n  fill() {\n    this.cups = 5;\n  }\n}\nconst pot = new Pot();\nconsole.log(pot.cups);",
+    "options": [
+      "5",
+      "undefined",
+      "0",
+      "Error"
+    ],
+    "answer": "undefined",
+    "explanation": "Only the constructor runs by itself. fill is a method nobody called, so cups was never set, and a missing key gives undefined. Calling pot.fill() first would make it 5."
+  },
+  {
+    "id": "js-classes-014",
+    "type": "predict",
+    "topic": "classes",
+    "level": 1,
+    "hook": "One little word is missing. Does the chai still get made?",
+    "code": "class Chai {\n  constructor(price) {\n    this.price = price;\n  }\n}\nconst masala = Chai(15);\nconsole.log(masala.price);",
+    "options": [
+      "15",
+      "undefined",
+      "Chai { price: 15 }",
+      "Error"
+    ],
+    "answer": "Error",
+    "error": "TypeError",
+    "explanation": "A class only builds objects with new in front. Called like a plain function, Chai(15), it makes JavaScript stop with a TypeError before anything prints.",
+    "body": "Node says **TypeError: Class constructor Chai cannot be invoked without 'new'**. *Invoked* means called. Ordinary functions run fine without `new`, so it's an easy word to forget. When you see that message, put `new` back in front: `new Chai(15)`."
+  },
+  {
+    "id": "js-classes-015",
+    "type": "bug",
+    "topic": "classes",
+    "level": 1,
+    "hook": "Made with a price of 15. So why is the Chai empty?",
+    "code": "class Chai {\n  constructor(price) {\n    price = price;\n  }\n}\nconst masala = new Chai(15);\nconsole.log(masala);",
+    "fix": "class Chai {\n  constructor(price) {\n    this.price = price;\n  }\n}\nconst masala = new Chai(15);\nconsole.log(masala);",
+    "output": "Chai {}",
+    "explanation": "Without this., price = price just puts the parameter back into itself, and nothing lands on the object. this.price = price stores it as a key on the new Chai."
+  },
+  {
+    "id": "js-classes-016",
+    "type": "bug",
+    "topic": "classes",
+    "level": 2,
+    "hook": "The price is right there in the class. Why the crash?",
+    "code": "class Chai {\n  price = 15;\n  show() {\n    console.log(price);\n  }\n}\nnew Chai().show();",
+    "fix": "class Chai {\n  price = 15;\n  show() {\n    console.log(this.price);\n  }\n}\nnew Chai().show();",
+    "error": "ReferenceError",
+    "explanation": "price = 15 makes a key on each object, not a variable. Inside show, a bare price is a name that was never made: ReferenceError. this.price reads the object's key.",
+    "body": "Node says `ReferenceError: price is not defined`. The same slip in a constructor, `price = price`, doesn't crash; it just loses the value. Either way the cure is the same: inside a class, reach the object's own keys with `this.` every time."
+  },
+  {
+    "id": "js-classes-017",
+    "type": "predict",
+    "topic": "classes",
+    "level": 1,
+    "doodle": "tick",
+    "hook": "Dev orders two more cups. Does Riya's order change too?",
+    "code": "class Order {\n  cups = 1;\n}\nconst riya = new Order();\nconst dev = new Order();\ndev.cups += 2;\nconsole.log(riya.cups, dev.cups);",
+    "options": [
+      "1 3",
+      "3 3",
+      "1 1",
+      "3 1"
+    ],
+    "answer": "1 3",
+    "explanation": "Every new builds a separate object with its own cups. Adding 2 to dev's leaves riya's alone: the class is only the template both were made from."
+  },
+  {
+    "id": "js-classes-018",
+    "type": "truefalse",
+    "topic": "classes",
+    "level": 2,
+    "hook": "Every Order shares one more() method. So dev.more() changes everyone's cups.",
+    "answer": "False",
+    "explanation": "The method's code is shared, but this is whoever is before the dot. dev.more() changes dev's cups only; Riya keeps her 1.",
+    "proof": "class Order {\n  cups = 1;\n  more() {\n    this.cups += 1;\n  }\n}\nconst riya = new Order();\nconst dev = new Order();\ndev.more();\nconsole.log(riya.cups === 2);"
+  },
+  {
+    "id": "js-classes-019",
+    "type": "truefalse",
+    "topic": "classes",
+    "level": 1,
+    "hook": "A class can be used on a line above where it's written.",
+    "answer": "False",
+    "explanation": "Functions written with the word function are hoisted, but classes aren't. new Chai() above class Chai is a ReferenceError: Cannot access 'Chai' before initialization.",
+    "proof": "let worked = true;\ntry {\n  new Chai();\n} catch (error) {\n  worked = false;\n}\nclass Chai {}\nconsole.log(worked);"
+  },
+  {
+    "id": "js-classes-020",
+    "type": "order",
+    "topic": "classes",
+    "level": 1,
+    "hook": "Template first, then build, then change. Put it in order.",
+    "code": "class Order {\n  cups = 1;\n}\nconst riya = new Order();\nriya.cups += 2;\nconsole.log(riya);",
+    "output": "Order { cups: 3 }",
+    "explanation": "A class must be written above its first new, or JavaScript can't use it yet. riya must exist before her cups grow, and the log comes last to show 3."
+  },
+  {
+    "id": "js-classes-021",
+    "type": "syntax",
+    "topic": "classes",
+    "level": 1,
+    "doodle": "arrow",
+    "note": "Chai gets Drink's stuff too",
+    "hook": "One class can build on another with extends.",
+    "code": "class Drink {\n  hot = true;\n}\nclass Chai extends Drink {\n  sugar = 2;\n}\nconsole.log(new Chai());",
+    "output": "Chai { hot: true, sugar: 2 }",
+    "body": "`class Chai extends Drink` makes Chai a **child** of Drink: every Chai gets everything a Drink has (fields, methods, constructor), plus its own. So this Chai is hot and has sugar. Handy when many kinds share a core: Chai, Coffee and Cocoa could all extend Drink and keep only their differences."
+  },
+  {
+    "id": "js-classes-022",
+    "type": "predict",
+    "topic": "classes",
+    "level": 2,
+    "hook": "Chai adds a constructor of its own. What does Node print?",
+    "code": "class Drink {}\nclass Chai extends Drink {\n  constructor() {\n    this.sugar = 2;\n  }\n}\nconsole.log(new Chai());",
+    "options": [
+      "Chai { sugar: 2 }",
+      "Chai {}",
+      "Drink { sugar: 2 }",
+      "Error"
+    ],
+    "answer": "Error",
+    "error": "ReferenceError",
+    "explanation": "A child class with its own constructor must call super() before touching this. super() runs the parent's constructor, and only after that is the object ready to use.",
+    "body": "Node says **ReferenceError: Must call super constructor in derived class before accessing 'this'**. A *derived* class is a child, and the *super* class is its parent. The fix is one line at the top of the constructor: `super();`. If the parent's constructor wants values, pass them in: `super(name)`."
+  },
+  {
+    "id": "js-classes-023",
+    "type": "quiz",
+    "topic": "classes",
+    "level": 1,
+    "doodle": "question",
+    "hook": "When is a plain { } object enough, with no class?",
+    "options": [
+      "For one thing, like the app's settings",
+      "For 300 orders with the same keys",
+      "For players that all need a hit() method",
+      "Never: real code always uses classes"
+    ],
+    "answer": "For one thing, like the app's settings",
+    "explanation": "A class pays off when you build many objects of the same shape, or they share methods. For one object, { } is shorter and works just as well."
+  },
+  {
+    "id": "js-classes-024",
+    "type": "predict",
+    "topic": "classes",
+    "level": 2,
+    "mood": "arcade",
+    "doodle": "game",
+    "hook": "Boss level: a boss built from a hero. Trace its health!",
+    "code": "class Hero {\n  hp = 10;\n}\nclass Boss extends Hero {}\nconst boss = new Boss();\nboss.hp *= 5;\nconsole.log(boss, new Hero().hp);",
+    "options": [
+      "Boss { hp: 50 } 10",
+      "Hero { hp: 50 } 10",
+      "Boss { hp: 50 } 50",
+      "Boss {} 10"
+    ],
+    "answer": "Boss { hp: 50 } 10",
+    "explanation": "Boss extends Hero, so it starts with hp 10, and Node names it Boss, the class that built it. Times 5 makes 50. new Hero() is a fresh object, still on 10."
+  },
+  {
+    "id": "js-classes-025",
+    "type": "syntax",
+    "topic": "classes",
+    "level": 1,
+    "doodle": "rocket",
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: build a chai stall that counts its cups.",
+    "code": "class Stall {\n  constructor(name) {\n    this.name = name;\n    this.cups = 0;\n  }\n  sell(cups) {\n    this.cups += cups;\n  }\n}\nconst riya = new Stall('Riya');\nriya.sell(3);\nconsole.log(riya);",
+    "output": "Stall { name: 'Riya', cups: 3 }",
+    "body": "Make a file called `stall.js`, type this in and run `node stall.js`. A constructor and a method, together at last. Then play: sell a few more, make a second stall for Dev and check Riya's cups don't change. Add a `report()` method that logs the name and cups. Bonus: delete one `new` and read the error."
+  }
+]
