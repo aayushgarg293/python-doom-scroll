@@ -167,5 +167,24 @@
     "doodle": "arrow",
     "hook": "Before 2019, there was no git switch at all.",
     "body": "For years, `git checkout` did two very different jobs: hop to another branch, and undo changes to a file. Mixing them up confused plenty of people. So in August 2019, Git 2.23 split the work into two new commands: `git switch` for branches and `git restore` for files. `checkout` still works, so you'll meet it in older guides."
+  },
+  {
+    "id": "git-history-020",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "speech",
+    "hook": "Pull requests are older than GitHub. They began as emails.",
+    "body": "In July 2005, Ryan Anderson added a small script to Git, `git-request-pull-script`. It wrote a short message asking someone to pull your changes, for you to send by email. Today it's the command `git request-pull`. In February 2008, GitHub turned the idea into a button, announced with a blog post titled \"Oh yeah, there's pull requests now\"."
+  },
+  {
+    "id": "git-history-021",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "note": "small and often",
+    "doodle": "arrow",
+    "hook": "Merging a little, many times a day, was once a radical idea.",
+    "body": "Joining everyone's work often, not in one scary lump, has a name: **continuous integration**, or **CI**. Grady Booch used the phrase in the early 1990s. Later that decade, Kent Beck's **Extreme Programming** made it a rule: merge small changes several times a day, and run the tests each time. The automatic checks on a pull request are CI at work."
   }
 ]

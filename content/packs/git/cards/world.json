@@ -125,5 +125,42 @@
     "doodle": "squiggle",
     "hook": "One Linux merge joined 66 branches at once.",
     "body": "Most merges join two branches. Git can join more in one go: an **octopus merge**. In January 2014, Linus Torvalds took in sound-driver updates and found a single merge commit joining 66 at once. He accepted it, but replied: \"that's not an octopus, that's a Cthulhu merge\". (Cthulhu is a tentacled monster from horror stories.) He suggested 15 at most."
+  },
+  {
+    "id": "git-world-015",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "question",
+    "hook": "Why is the remote called origin? It's where your copy came from.",
+    "body": "When you `git clone` a project, Git calls the place you copied it from `origin`: the copy your copy came from. It's only a nickname: `git remote rename origin home` changes it. Commands like `git push` and `git pull` use `origin` when you don't name a remote, which is why almost everyone keeps it."
+  },
+  {
+    "id": "git-world-016",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "note": "your safety net",
+    "doodle": "book",
+    "hook": "Lost a commit? Git quietly kept a diary of where you've been.",
+    "body": "Each time you commit, switch branch or undo, Git notes where you were in the **reflog**, short for *reference log*. `git reflog` shows that list, so a commit you thought was gone can usually be found again. It stays on your computer; Git tidies old lines away: by default after 90 days, or 30 for commits no branch leads to."
+  },
+  {
+    "id": "git-world-017",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "speech",
+    "hook": "The project Git was built for still sends changes by email.",
+    "body": "Linux mostly skips GitHub's pull requests. People email each change as a **patch** (the diff, as plain text) to a public mailing list, and others review it by replying. Maintainers then email Linus Torvalds asking him to pull their work. In 2012 he wrote \"I don't do github pull requests\": GitHub drops details he needs, like a working email address."
+  },
+  {
+    "id": "git-world-018",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "tick",
+    "hook": "Since 2019, GitHub can test your code every time you push.",
+    "body": "**GitHub Actions** runs small jobs on GitHub's computers when something happens in a project, like a push or a new pull request. In August 2019 it learned to build and test code, free for public projects, and on 13 November 2019 it opened to everyone. A green tick or a red cross beside a commit shows whether the tests passed."
   }
 ]
