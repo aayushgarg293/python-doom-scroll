@@ -1,1 +1,140 @@
-[]
+[
+  {
+    "id": "dsa-interview-stock-01",
+    "type": "predict",
+    "topic": "interview",
+    "series": "stock",
+    "level": 2,
+    "note": "sell after you buy!",
+    "hook": "Buy one day, sell on a later day. Best profit?",
+    "code": "prices = [9, 4, 7, 2, 8, 5]\nbest = 0\nfor i, buy in enumerate(prices):\n    for sell in prices[i + 1:]:\n        profit = sell - buy\n        best = max(best, profit)\nprint(best)",
+    "options": [
+      "6",
+      "7",
+      "9",
+      "3"
+    ],
+    "answer": "6",
+    "explanation": "Buy at 2, sell at 8 the next day: 6. The 9 comes before the 2, so 9 − 2 = 7 isn't allowed. You can't sell what you haven't bought yet.",
+    "body": "The interview classic: one share price per day, and you may buy once, then sell once on a later day. The obvious answer tries every buy day with every sell day after it: a loop inside a loop. Say this first in an interview. It's correct, and it gives you something to improve."
+  },
+  {
+    "id": "dsa-interview-stock-02",
+    "type": "truefalse",
+    "topic": "interview",
+    "series": "stock",
+    "level": 2,
+    "hook": "Twice as many days means twice the pairs to check.",
+    "answer": "False",
+    "proof": "def pairs(n):\n    count = 0\n    for i in range(n):\n        for j in range(i + 1, n):\n            count += 1\n    return count\nprint(pairs(200) == 2 * pairs(100))",
+    "explanation": "100 days give 4,950 buy-sell pairs, 200 give 19,900: about 4×. Each new day pairs with every day before it, so the double loop is O(n²).",
+    "body": "Count it like the doubling test: put `count += 1` inside the inner loop and run it for n and 2n days. A year of prices is about 66,000 pairs. Ten years is over 6 million. Interviewers expect you to name this cost, then ask: can one pass do it?"
+  },
+  {
+    "id": "dsa-interview-stock-03",
+    "type": "trace",
+    "topic": "interview",
+    "series": "stock",
+    "level": 3,
+    "note": "cheapest day so far",
+    "hook": "Remember only the cheapest day so far. Fill in the gap.",
+    "code": "prices = [9, 4, 7, 2, 8, 5]\nlow = prices[0]\nbest = 0\nfor p in prices[1:]:\n    low = min(low, p)\n    best = max(best, p - low)\nprint(best)",
+    "watch": [
+      "p",
+      "low",
+      "best"
+    ],
+    "rows": [
+      [
+        "–",
+        "9",
+        "0"
+      ],
+      [
+        "4",
+        "4",
+        "0"
+      ],
+      [
+        "7",
+        "4",
+        "3"
+      ],
+      [
+        "2",
+        "2",
+        "3"
+      ],
+      [
+        "8",
+        "2",
+        "6"
+      ],
+      [
+        "5",
+        "2",
+        "6"
+      ]
+    ],
+    "blank": [
+      4,
+      2
+    ],
+    "options": [
+      "6",
+      "4",
+      "3",
+      "8"
+    ],
+    "answer": "6",
+    "explanation": "On the day the price is 8, the cheapest day before it cost 2, so selling today makes 8 − 2 = 6, more than the 3 so far.",
+    "body": "The one-pass idea: if you sell today, the best buy day is simply the cheapest day before it. So walk the prices once, keep `low`, the lowest price so far, and `best`, the top profit so far. Each day costs one `min` and one `max`: O(n), and only two numbers to remember."
+  },
+  {
+    "id": "dsa-interview-stock-04",
+    "type": "bug",
+    "topic": "interview",
+    "series": "stock",
+    "level": 2,
+    "hook": "It reports a profit of 8, as if you bought for free.",
+    "code": "prices = [9, 4, 7, 2, 8, 5]\nlow = 0\nbest = 0\nfor p in prices[1:]:\n    low = min(low, p)\n    best = max(best, p - low)\nprint(best)",
+    "fix": "prices = [9, 4, 7, 2, 8, 5]\nlow = prices[0]\nbest = 0\nfor p in prices[1:]:\n    low = min(low, p)\n    best = max(best, p - low)\nprint(best)",
+    "output": "8",
+    "explanation": "No price is below 0, so a low that starts at 0 never changes and every day looks like a free buy. Start low at a real price, the first day's."
+  },
+  {
+    "id": "dsa-interview-stock-05",
+    "type": "predict",
+    "topic": "interview",
+    "series": "stock",
+    "level": 2,
+    "hook": "The price falls every single day. What does it report?",
+    "code": "prices = [9, 7, 4, 3, 1]\nlow = prices[0]\nbest = 0\nfor p in prices[1:]:\n    low = min(low, p)\n    best = max(best, p - low)\nprint(best)",
+    "added": [
+      1
+    ],
+    "options": [
+      "0",
+      "-1",
+      "-8",
+      "Error"
+    ],
+    "answer": "0",
+    "explanation": "Each new price is a new low, so p − low is 0 every day. best starts at 0 and never moves: the best plan is not to trade at all.",
+    "body": "Edge cases are where interviews are won. Ask out loud: if no trade makes money, is the answer 0? (The usual version says yes.) What about one price, or none? One price gives 0 here, but an empty list crashes on `prices[0]`, so say how you'd handle it."
+  },
+  {
+    "id": "dsa-interview-stock-06",
+    "type": "syntax",
+    "topic": "interview",
+    "series": "stock",
+    "level": 2,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "The whole buy-and-sell answer. Now write it yourself.",
+    "code": "def max_profit(prices):\n    low = prices[0]\n    best = 0\n    for p in prices[1:]:\n        low = min(low, p)\n        best = max(best, p - low)\n    return best\n\nweek = [9, 4, 7, 2, 8, 5]\nprint(max_profit(week))\nprint(max_profit([9, 7, 4, 3, 1]))\nprint(max_profit([6]))",
+    "output": "6\n0\n0",
+    "body": "Type this into a file called `stock.py` and run it. One pass with two numbers: O(n) time and O(1) space, against O(n²) for the double loop. Then make it yours: also remember the buy day and the sell day, and print them with the profit."
+  }
+]

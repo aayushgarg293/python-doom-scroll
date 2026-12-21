@@ -1,1 +1,144 @@
-[]
+[
+  {
+    "id": "dsa-interview-kadane-01",
+    "type": "quiz",
+    "topic": "interview",
+    "series": "kadane",
+    "level": 2,
+    "mood": "arcade",
+    "hook": "Rounds in a row only, no skipping. Best total?",
+    "code": "points = [4, -6, 3, -1, 5]",
+    "options": [
+      "7",
+      "12",
+      "8",
+      "5"
+    ],
+    "answer": "7",
+    "explanation": "3, −1, 5 make 7. Picking 4, 3 and 5 gives 12, and 3 and 5 give 8, but both skip rounds. The whole list only makes 5.",
+    "body": "A game's points per round, losses too. Which stretch of rounds side by side scores the most? That's a **subarray**: a run of neighbours, never a pick with gaps. This is the interview classic **maximum subarray**. A stretch must hold at least one round, and the best one can be anywhere."
+  },
+  {
+    "id": "dsa-interview-kadane-02",
+    "type": "predict",
+    "topic": "interview",
+    "series": "kadane",
+    "level": 2,
+    "hook": "Count every stretch in 100 rounds. Then in 200.",
+    "code": "for n in [100, 200]:\n    count = 0\n    for i in range(n):\n        for j in range(i, n):\n            count += 1\n    print(n, count)",
+    "options": [
+      "100 5050\n200 20100",
+      "100 5050\n200 10100",
+      "100 10000\n200 40000",
+      "100 100\n200 200"
+    ],
+    "answer": "100 5050\n200 20100",
+    "explanation": "Each start pairs with every end at or after it: 100 + 99 + … + 1 = 5,050. Double n and the stretches grow about 4×, so trying them all is O(n²).",
+    "body": "The obvious answer: try every stretch, add it up, keep the best. That's a start loop with an end loop inside it. Add with a running total as the end moves and it's O(n²). Call `sum()` on each stretch instead and it's even worse, O(n³)."
+  },
+  {
+    "id": "dsa-interview-kadane-03",
+    "type": "predict",
+    "topic": "interview",
+    "series": "kadane",
+    "level": 2,
+    "hook": "One running total, one pass. Does it find the 7?",
+    "code": "points = [4, -6, 3, -1, 5]\nbest = 0\ncur = 0\nfor p in points:\n    cur += p\n    best = max(best, cur)\nprint(best)",
+    "options": [
+      "5",
+      "7",
+      "4",
+      "12"
+    ],
+    "answer": "5",
+    "explanation": "cur always counts from the first round, so the −6 sits inside every total after it. The 7 starts at round three, and this loop never starts anywhere but round one.",
+    "body": "A running total is one pass, O(n). `cur` is the total so far and `best` keeps the top one seen. But it only ever tries stretches that begin at the very first round. The fix needs one small idea: knowing when to let go of the past."
+  },
+  {
+    "id": "dsa-interview-kadane-04",
+    "type": "trace",
+    "topic": "interview",
+    "series": "kadane",
+    "level": 3,
+    "note": "below zero? let it go",
+    "hook": "The total dipped below zero. What happens next round?",
+    "code": "points = [4, -6, 3, -1, 5]\nbest = 0\ncur = 0\nfor p in points:\n    cur = max(cur, 0) + p\n    best = max(best, cur)\nprint(best)",
+    "watch": [
+      "p",
+      "cur",
+      "best"
+    ],
+    "rows": [
+      [
+        "–",
+        "0",
+        "0"
+      ],
+      [
+        "4",
+        "4",
+        "4"
+      ],
+      [
+        "-6",
+        "-2",
+        "4"
+      ],
+      [
+        "3",
+        "3",
+        "4"
+      ],
+      [
+        "-1",
+        "2",
+        "4"
+      ],
+      [
+        "5",
+        "7",
+        "7"
+      ]
+    ],
+    "blank": [
+      3,
+      1
+    ],
+    "options": [
+      "3",
+      "1",
+      "0",
+      "-3"
+    ],
+    "answer": "3",
+    "explanation": "cur was −2. A negative total only drags the next rounds down, so max(cur, 0) drops it to 0, and the new stretch starts at 3.",
+    "body": "This is **Kadane's algorithm**. `cur` is the best total of a stretch ending at this round. If the stretch so far is below zero, throw it away: `max(cur, 0)` keeps cur, or 0 when it went negative. Then add this round. Still one pass, O(n), and now the 7 shows up."
+  },
+  {
+    "id": "dsa-interview-kadane-05",
+    "type": "bug",
+    "topic": "interview",
+    "series": "kadane",
+    "level": 2,
+    "hook": "Every round lost points, yet it says the best is 0.",
+    "code": "points = [-3, -1, -4]\nbest = 0\ncur = 0\nfor p in points:\n    cur = max(cur, 0) + p\n    best = max(best, cur)\nprint(best)",
+    "fix": "points = [-3, -1, -4]\nbest = points[0]\ncur = 0\nfor p in points:\n    cur = max(cur, 0) + p\n    best = max(best, cur)\nprint(best)",
+    "output": "0",
+    "explanation": "No stretch here scores 0. Starting best at 0 counts an empty stretch, which isn't allowed. Start at the first round's points and the best is −1, that round alone.",
+    "body": "The all-negative list is the edge case interviewers love. Ask whether an empty stretch counts: if it does, 0 is right. In the usual version it doesn't, so `best` must start at a real stretch's total."
+  },
+  {
+    "id": "dsa-interview-kadane-06",
+    "type": "syntax",
+    "topic": "interview",
+    "series": "kadane",
+    "level": 2,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "The whole maximum subarray answer. Now write it yourself.",
+    "code": "def max_subarray(points):\n    best = points[0]\n    cur = 0\n    for p in points:\n        cur = max(cur, 0) + p\n        best = max(best, cur)\n    return best\n\ngame = [4, -6, 3, -1, 5]\nprint(max_subarray(game))\nprint(max_subarray([-3, -1, -4]))\nprint(max_subarray([2, 3, -1, 4]))",
+    "output": "7\n-1\n8",
+    "body": "Type this into a file called `kadane.py` and run it. One pass with two numbers: O(n) time and O(1) space, against O(n²) for every stretch. Then make it yours: also remember where the best stretch starts and ends, and print those rounds."
+  }
+]
