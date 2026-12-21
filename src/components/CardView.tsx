@@ -13,6 +13,7 @@ import { AnswerOptions } from './AnswerOptions';
 import { BugCode } from './BugCode';
 import { OrderLines } from './OrderLines';
 import { usePackLook } from './PackContext';
+import { checkedOn } from '../engine/words';
 import { PickCode } from './PickCode';
 import { TablesBlock } from './ResultTable';
 import { CardHeader } from './CardHeader';
@@ -139,8 +140,9 @@ function hookSize(card: Card, skin: Skin, compact: boolean): number {
 
 function CardViewInner(props: CardViewProps) {
   const { card, language, progress, colorKey, mood, height, insetTop, insetBottom, active, onAnswer } = props;
-  const { pack } = usePackLook();
+  const { pack, words } = usePackLook();
   const labels = pack.manifest.labels;
+  const version = checkedOn(card, pack.manifest);
   const skin = useMemo(() => skinFor(mood, colorKey, labels), [mood, colorKey, labels]);
   // A dataset pack's tables that this card's code works on, shown above the code.
   const tables = useMemo(() => tablesFor(card, pack), [card, pack]);
@@ -257,13 +259,13 @@ function CardViewInner(props: CardViewProps) {
             <View style={styles.labelRow}>
               <View style={styles.labels}>
                 <Label skin={skin} text={isTryIt ? skin.labels['try-it'] : skin.labels[card.type]} />
-                {card.python ? (
-                  // What this card prints is true of one Python version; say which.
+                {version ? (
+                  // What this card prints is true of one version of the language; say which.
                   <Text
                     style={[styles.versionStamp, { color: skin.ink, borderColor: skin.ink }, pixel && { fontFamily: fonts.pixel, fontSize: 8, transform: [] }]}
-                    accessibilityLabel={`Checked on Python ${card.python}`}
+                    accessibilityLabel={`Checked ${words.checkedOn} ${version}`}
                   >
-                    {pixel ? `PY ${card.python}` : `on Python ${card.python}`}
+                    {pixel ? `${words.checkedOnShort} ${version}` : `${words.checkedOn} ${version}`}
                   </Text>
                 ) : null}
               </View>
