@@ -1,1 +1,108 @@
-[]
+[
+  {
+    "id": "sql-projects-bill-01",
+    "type": "syntax",
+    "topic": "projects",
+    "series": "bill",
+    "level": 2,
+    "doodle": "samosa",
+    "hook": "Project: the canteen bill report. Step one, every order's line.",
+    "code": "SELECT item, qty, price\nFROM orders AS o\nJOIN menu AS m ON m.id = o.item_id\nORDER BY o.id;",
+    "output": "item | qty | price\nChai | 2 | 15\nSamosa | 1 | 20\nMasala Dosa | 1 | 60\nChai | 1 | 15\nLassi | 2 | 40\nSamosa | 2 | 20\nVada Pav | 3 | 25",
+    "body": "orders only holds numbers: who ordered (`student_id`), which dish (`item_id`) and how many (`qty`). A JOIN to menu brings each dish's name and price. Only `id` sits in both tables, so it's the one column that needs its table's letter."
+  },
+  {
+    "id": "sql-projects-bill-02",
+    "type": "order",
+    "topic": "projects",
+    "series": "bill",
+    "level": 2,
+    "hook": "Price times plates: cost the big orders. Put it in order.",
+    "code": "SELECT item, qty * price AS cost\nFROM orders AS o\nJOIN menu AS m ON m.id = o.item_id\nWHERE qty > 1\nORDER BY o.id",
+    "output": "item | cost\nChai | 30\nLassi | 80\nSamosa | 40\nVada Pav | 75",
+    "explanation": "SELECT, FROM, JOIN, WHERE, ORDER BY: the usual order. Each row multiplies its own numbers: 2 Chai at 15 make 30, 3 Vada Pav at 25 make 75."
+  },
+  {
+    "id": "sql-projects-bill-03",
+    "type": "syntax",
+    "topic": "projects",
+    "series": "bill",
+    "level": 2,
+    "hook": "A second JOIN puts a name on every bill line.",
+    "code": "SELECT name, item,\n  qty * price AS cost\nFROM orders AS o\nJOIN menu AS m ON m.id = o.item_id\nJOIN students AS s\n  ON s.id = o.student_id\nORDER BY o.id;",
+    "added": [
+      1,
+      2,
+      5,
+      6
+    ],
+    "output": "name | item | cost\nRiya | Chai | 30\nRiya | Samosa | 20\nMeera | Masala Dosa | 60\nKabir | Chai | 15\nDev | Lassi | 80\nMeera | Samosa | 40\nKabir | Vada Pav | 75",
+    "body": "orders also holds a `student_id`, so a second JOIN can swap it for the student's name. Each JOIN brings one more table, with its own ON. The WHERE is gone: the report needs every order, so all seven lines are back."
+  },
+  {
+    "id": "sql-projects-bill-04",
+    "type": "bug",
+    "topic": "projects",
+    "series": "bill",
+    "level": 3,
+    "hook": "Zoya never ordered a thing. So why does she owe 80?",
+    "code": "SELECT name,\n  SUM(qty * price) AS bill\nFROM orders AS o\nJOIN menu AS m ON m.id = o.item_id\nJOIN students AS s\n  ON s.id = o.item_id\nGROUP BY name ORDER BY name;",
+    "fix": "SELECT name,\n  SUM(qty * price) AS bill\nFROM orders AS o\nJOIN menu AS m ON m.id = o.item_id\nJOIN students AS s\n  ON s.id = o.student_id\nGROUP BY name ORDER BY name;",
+    "output": "name | bill\nArjun | 60\nKabir | 60\nMeera | 75\nRiya | 45\nZoya | 80",
+    "explanation": "That ON matched students to dish numbers: Lassi is dish 5 and Zoya is student 5, so Dev's 80 landed on her. Matching s.id to o.student_id bills whoever really ordered."
+  },
+  {
+    "id": "sql-projects-bill-05",
+    "type": "predict",
+    "topic": "projects",
+    "series": "bill",
+    "level": 2,
+    "doodle": "star",
+    "note": "ORDER BY knows the name bill",
+    "hook": "Biggest bill first. Who's the canteen's best customer?",
+    "code": "SELECT name,\n  SUM(qty * price) AS bill\nFROM orders AS o\nJOIN menu AS m ON m.id = o.item_id\nJOIN students AS s\n  ON s.id = o.student_id\nGROUP BY name ORDER BY bill DESC;",
+    "added": [
+      7
+    ],
+    "options": [
+      "name | bill\nMeera | 100\nKabir | 90\nDev | 80\nRiya | 50",
+      "name | bill\nRiya | 50\nDev | 80\nKabir | 90\nMeera | 100",
+      "name | bill\nDev | 80\nKabir | 90\nMeera | 100\nRiya | 50",
+      "Error"
+    ],
+    "answer": "name | bill\nMeera | 100\nKabir | 90\nDev | 80\nRiya | 50",
+    "explanation": "Meera's Masala Dosa (60) and two Samosas (40) make 100. ORDER BY may use the new name bill, and DESC puts the biggest on top."
+  },
+  {
+    "id": "sql-projects-bill-06",
+    "type": "quiz",
+    "topic": "projects",
+    "series": "bill",
+    "level": 3,
+    "doodle": "question",
+    "hook": "Arjun and Zoya are missing from the report. How do they join?",
+    "options": [
+      "Start FROM students and LEFT JOIN the rest",
+      "Add WHERE bill = 0",
+      "Switch to ORDER BY bill",
+      "Swap SUM for COUNT"
+    ],
+    "answer": "Start FROM students and LEFT JOIN the rest",
+    "explanation": "A plain JOIN drops students with no orders. LEFT JOINs from students keep all six, and COALESCE(SUM(qty * price), 0) turns their missing bill into 0."
+  },
+  {
+    "id": "sql-projects-bill-07",
+    "type": "syntax",
+    "topic": "projects",
+    "series": "bill",
+    "level": 2,
+    "tags": [
+      "try-it"
+    ],
+    "doodle": "chai",
+    "hook": "Run your own canteen's bill report in a real database.",
+    "code": "CREATE TABLE bills (\n  name VARCHAR(30),\n  dish VARCHAR(30),\n  qty INTEGER, price INTEGER);\nINSERT INTO bills VALUES\n('Asha', 'Chai', 2, 15),\n('Ravi', 'Dosa', 1, 60),\n('Asha', 'Samosa', 1, 20);\nSELECT name,\n  SUM(qty * price) AS bill\nFROM bills GROUP BY name\nORDER BY bill DESC;",
+    "output": "name | bill\nRavi | 60\nAsha | 50",
+    "body": "Type it into the free `sqlite3` program on a computer, or any online SQL playground. Here names, dishes and prices share one table, so no JOIN is needed. Add your own orders, then put `LIMIT 1` before the last `;` to keep just the best customer."
+  }
+]
