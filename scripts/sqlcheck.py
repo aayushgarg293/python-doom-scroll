@@ -237,7 +237,8 @@ def left_term(masked: str, slash: int) -> str:
             break
         j -= 1
     term = masked[j + 1:slash]
-    starts = [m.end() for m in TERM_START.finditer(term)]
+    # A keyword inside brackets (the THEN of a CASE in COUNT(CASE ... THEN 1 END)) doesn't start the term.
+    starts = [m.end() for m in TERM_START.finditer(term) if term[:m.start()].count("(") == term[:m.start()].count(")")]
     return term[starts[-1]:] if starts else term
 
 

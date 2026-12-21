@@ -154,6 +154,11 @@ class Rules(unittest.TestCase):
         own = "CREATE TABLE snacks (item VARCHAR(9));\nINSERT INTO snacks (item) VALUES ('Chai');\nSELECT item FROM snacks;"
         self.assertEqual(check(type="syntax", body="b", tags=["try-it"], code=own, output="item\nChai"), [])
 
+    def test_decimal_before_a_bracket_with_a_case_counts(self):
+        code = "SELECT ROUND(100.0 * COUNT(CASE\n  WHEN club = 'Music' THEN 1 END)\n  / COUNT(*), 1) AS pct\nFROM students;"
+        self.assertFalse(has(syntax(code, "pct\n33.3"), "decimal"))
+        self.assertTrue(sqlcheck.whole_number_division(sqlcheck.mask("SELECT COUNT(CASE WHEN a THEN 1 END) / 2")))
+
     def test_date_functions_need_a_quirk(self):
         code = "SELECT EXTRACT(YEAR FROM DATE '2026-07-03') AS y;"
         errors = syntax(code, "y\n2026")
