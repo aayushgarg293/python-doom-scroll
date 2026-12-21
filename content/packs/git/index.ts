@@ -28,12 +28,13 @@ import conflicts from './cards/22-conflicts.json';
 import undo from './cards/23-undo.json';
 import remotes from './cards/24-remotes.json';
 import prs from './cards/25-prs.json';
+import teamday from './cards/26-teamday.json';
 import history from './cards/history.json';
 import world from './cards/world.json';
 
 const gitPack: Pack = {
   manifest: manifest as PackManifest,
-  cards: [...pwd, ...ls, ...cd, ...mkdir, ...touch, ...cat, ...echo, ...cp, ...mv, ...rm, ...paths, ...why, ...init, ...status, ...add, ...commit, ...log, ...diff, ...ignore, ...branches, ...merge, ...conflicts, ...undo, ...remotes, ...prs, ...history, ...world] as Card[],
+  cards: [...pwd, ...ls, ...cd, ...mkdir, ...touch, ...cat, ...echo, ...cp, ...mv, ...rm, ...paths, ...why, ...init, ...status, ...add, ...commit, ...log, ...diff, ...ignore, ...branches, ...merge, ...conflicts, ...undo, ...remotes, ...prs, ...teamday, ...history, ...world] as Card[],
 };
 
 export default gitPack;

@@ -296,6 +296,12 @@
     }
   ],
   "sprinkleEvery": 5,
+  "series": [
+    {
+      "id": "teamday",
+      "title": "A day on the chai-shop team"
+    }
+  ],
   "setups": [
     {
       "id": "shop-folder",
@@ -356,6 +362,7 @@
     "cards/23-undo.json",
     "cards/24-remotes.json",
     "cards/25-prs.json",
+    "cards/26-teamday.json",
     "cards/history.json",
     "cards/world.json"
   ]
