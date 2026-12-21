@@ -1,0 +1,431 @@
+[
+  {
+    "id": "py-memory-001",
+    "type": "syntax",
+    "topic": "memory",
+    "level": 2,
+    "python": "3.13",
+    "note": "always one extra!",
+    "hook": "Python keeps a running count of who points at what.",
+    "code": "import sys\norder = [\"chai\", \"vada\"]\nprint(sys.getrefcount(order))\nsnack = order\nprint(sys.getrefcount(order))",
+    "output": "2\n3",
+    "memory": {
+      "names": {
+        "order": 1,
+        "snack": 1
+      },
+      "objects": [
+        {
+          "type": "list",
+          "items": [
+            "'chai'",
+            "'vada'"
+          ]
+        }
+      ]
+    },
+    "body": "Every object keeps a count of how many names (and containers) point at it: its **reference count**. Here it's one name, then two. `sys.getrefcount()` always counts one extra, because while it looks, its own argument points at the list too. So 2 means one name. These counts can differ on other Python versions."
+  },
+  {
+    "id": "py-memory-002",
+    "type": "predict",
+    "topic": "memory",
+    "level": 3,
+    "python": "3.13",
+    "hook": "One name, plus a list holding it twice. What's the count?",
+    "code": "import sys\nmenu = [\"dosa\"]\nweek = [menu, menu]\nprint(sys.getrefcount(menu))",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "Error"
+    ],
+    "answer": "4",
+    "memory": {
+      "names": {
+        "menu": 1,
+        "week": 2
+      },
+      "objects": [
+        {
+          "type": "list",
+          "items": [
+            "'dosa'"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "#1",
+            "#1"
+          ]
+        }
+      ]
+    },
+    "explanation": "The name menu is one arrow, and week's two cells are two more: 3. getrefcount adds one for its own argument, so it prints 4."
+  },
+  {
+    "id": "py-memory-003",
+    "type": "truefalse",
+    "topic": "memory",
+    "level": 2,
+    "python": "3.13",
+    "hook": "Moving a name off an object lowers that object's count by one.",
+    "answer": "True",
+    "proof": "import sys\norder = [\"chai\"]\nsnack = order\nbefore = sys.getrefcount(order)\nsnack = \"vada\"\nafter = sys.getrefcount(order)\nprint(after == before - 1)",
+    "explanation": "snack = \"vada\" moved the snack tag onto a string. The list lost one arrow, so its count dropped by one. Containers work the same: removing an item drops one arrow."
+  },
+  {
+    "id": "py-memory-004",
+    "type": "syntax",
+    "topic": "memory",
+    "level": 2,
+    "hook": "Teach an object to say goodbye when it's freed.",
+    "code": "class Plate:\n    def __del__(self):\n        print(\"plate gone\")\nlunch = Plate()\nprint(\"eating\")\ndel lunch\nprint(\"done\")",
+    "output": "eating\nplate gone\ndone",
+    "body": "`__del__` is a method Python calls just before it frees an object. `del lunch` removed the only name on the plate, its count hit zero, and Python freed it on the spot. Here `__del__` is a window for watching memory. In a real program, never trust it with important work."
+  },
+  {
+    "id": "py-memory-005",
+    "type": "quiz",
+    "topic": "memory",
+    "level": 2,
+    "note": "del unties one tag",
+    "hook": "Two names on one plate. Delete one. When does it go?",
+    "files": {
+      "plate.py": "class Plate:\n    def __del__(self):\n        print(\"plate gone\")\n"
+    },
+    "code": "from plate import Plate\nlunch = Plate()\ndinner = lunch\ndel lunch\nprint(\"after del\")",
+    "options": [
+      "At del",
+      "At the end",
+      "Never"
+    ],
+    "answer": "At the end",
+    "explanation": "del removed the lunch tag only. dinner still holds the plate, so it lives on until the program ends and Python clears every name. It prints after \"after del\".",
+    "output": "after del\nplate gone"
+  },
+  {
+    "id": "py-memory-006",
+    "type": "quiz",
+    "topic": "memory",
+    "level": 2,
+    "hook": "So what does del lunch really remove?",
+    "options": [
+      "The name lunch, nothing more",
+      "The object lunch points at",
+      "Every name on that object",
+      "The Plate class"
+    ],
+    "answer": "The name lunch, nothing more",
+    "explanation": "del unties one tag. The object is freed only when its count hits zero, so it goes too only if lunch was the last name pointing at it."
+  },
+  {
+    "id": "py-memory-007",
+    "type": "bug",
+    "topic": "memory",
+    "level": 2,
+    "hook": "We wanted the order freed before \"cleared\". It wasn't.",
+    "files": {
+      "plate.py": "class Plate:\n    def __del__(self):\n        print(\"plate gone\")\n"
+    },
+    "code": "from plate import Plate\norder = Plate()\nbackup = order\ndel order\nprint(\"cleared\")",
+    "fix": "from plate import Plate\norder = Plate()\nbackup = order\ndel order, backup\nprint(\"cleared\")",
+    "output": "cleared\nplate gone",
+    "explanation": "backup was a second tag on the same plate, so del order left it alive until the program ended. del order, backup removes both tags: the count hits zero and it goes at once."
+  },
+  {
+    "id": "py-memory-008",
+    "type": "syntax",
+    "topic": "memory",
+    "level": 2,
+    "hook": "When a function ends, its names vanish. Their objects can too.",
+    "files": {
+      "plate.py": "class Plate:\n    def __del__(self):\n        print(\"plate gone\")\n"
+    },
+    "code": "from plate import Plate\ndef lunch():\n    meal = Plate()\n    print(\"eating\")\nlunch()\nprint(\"back outside\")",
+    "output": "eating\nplate gone\nback outside",
+    "body": "`meal` is a local name: it lives only while `lunch()` runs. When the function returns, Python drops its names, the plate's count hits zero, and it's freed before the next line runs. So the big work you do inside a function cleans up after itself."
+  },
+  {
+    "id": "py-memory-009",
+    "type": "quiz",
+    "topic": "memory",
+    "level": 2,
+    "hook": "The function ends, but hands its plate out. When does it go?",
+    "files": {
+      "plate.py": "class Plate:\n    def __del__(self):\n        print(\"plate gone\")\n"
+    },
+    "code": "from plate import Plate\ndef cook():\n    meal = Plate()\n    return meal\ndinner = cook()\ndinner = None",
+    "options": [
+      "When cook() ends",
+      "At dinner = None",
+      "At the very end"
+    ],
+    "explanation": "meal vanished when cook() ended, but dinner caught the plate it returned, so its count never hit zero. dinner = None moved the last tag off, and it went.",
+    "output": "plate gone",
+    "answer": "At dinner = None"
+  },
+  {
+    "id": "py-memory-010",
+    "type": "truefalse",
+    "topic": "memory",
+    "level": 2,
+    "hook": "Everything a function makes is freed when the function ends.",
+    "answer": "False",
+    "proof": "def cook():\n    meal = [\"dosa\"]\n    return meal\ndinner = cook()\nprint(dinner != [\"dosa\"])",
+    "explanation": "Only its names go. An object it returned, or put somewhere outside, still has a tag pointing at it, so it lives on, like the list dinner holds."
+  },
+  {
+    "id": "py-memory-011",
+    "type": "syntax",
+    "topic": "memory",
+    "level": 2,
+    "note": "a loop of arrows",
+    "hook": "Two friends point at each other. Who lets go first?",
+    "code": "class Friend:\n    pass\nriya = Friend()\nsam = Friend()\nriya.pal = sam\nsam.pal = riya",
+    "memory": {
+      "names": {
+        "riya": 1,
+        "sam": 2
+      },
+      "objects": [
+        {
+          "type": "Friend",
+          "items": [
+            "pal: #2"
+          ]
+        },
+        {
+          "type": "Friend",
+          "items": [
+            "pal: #1"
+          ]
+        }
+      ]
+    },
+    "body": "Each object holds an arrow to the other: a **cycle**. Even after `del riya, sam`, each still has a count of 1, from its friend, so it never hits zero. Python's **garbage collector**, a cleaner that now and then hunts for groups of objects that only point at each other, finds them and frees them."
+  },
+  {
+    "id": "py-memory-012",
+    "type": "quiz",
+    "topic": "memory",
+    "level": 3,
+    "python": "3.13",
+    "hook": "A loop of arrows, no names left. When is it freed?",
+    "files": {
+      "friend.py": "class Friend:\n    def __del__(self):\n        print(\"friend freed\")\n"
+    },
+    "code": "import gc\nfrom friend import Friend\nriya = Friend()\nriya.pals = [riya]\ndel riya\nprint(\"name gone\")\ngc.collect()",
+    "options": [
+      "At del",
+      "At collect",
+      "Never"
+    ],
+    "answer": "At collect",
+    "explanation": "Riya's list points back at Riya, so del left a count of 1 and freed nothing. gc.collect() runs the garbage collector now: it finds the loop no name can reach and frees it.",
+    "body": "Python runs its collector by itself every so often; `gc` is the module that controls it, and `gc.collect()` just says \"now\". Its exact timing and what it reports can differ between Python versions, so only the order here is the lesson.",
+    "output": "name gone\nfriend freed"
+  },
+  {
+    "id": "py-memory-013",
+    "type": "quiz",
+    "topic": "memory",
+    "level": 2,
+    "hook": "A list that holds itself. What frees it after del?",
+    "code": "orders = [\"chai\"]\norders.append(orders)\nprint(orders)",
+    "output": "['chai', [...]]",
+    "memory": {
+      "names": {
+        "orders": 1
+      },
+      "objects": [
+        {
+          "type": "list",
+          "items": [
+            "'chai'",
+            "#1"
+          ]
+        }
+      ]
+    },
+    "options": [
+      "The garbage collector, a bit later",
+      "del orders, right away",
+      "Nothing: it stays until the end",
+      "Python refuses to build it"
+    ],
+    "answer": "The garbage collector, a bit later",
+    "explanation": "The list's own cell points at it, so after del orders its count is still 1. Counting alone never frees a loop; that's what the garbage collector is for."
+  },
+  {
+    "id": "py-memory-014",
+    "type": "order",
+    "topic": "memory",
+    "level": 2,
+    "hook": "Make a loop, cut it, then drop the last name.",
+    "files": {
+      "friend.py": "class Friend:\n    def __del__(self):\n        print(\"friend freed\")\n"
+    },
+    "code": "from friend import Friend\nriya = Friend()\nriya.pal = riya\ndel riya.pal\ndel riya\nprint(\"bye\")",
+    "output": "friend freed\nbye",
+    "explanation": "Riya must exist before she can point at herself, and the loop must exist before you can cut it. With the loop cut first, del riya drops the last arrow, so she's freed before \"bye\"."
+  },
+  {
+    "id": "py-memory-015",
+    "type": "syntax",
+    "topic": "memory",
+    "level": 2,
+    "python": "3.13",
+    "hook": "How many bytes does a list take? Python can tell you.",
+    "code": "import sys\nempty = []\none = [\"chai\"]\ntwo = [\"chai\", \"vada\"]\nprint(sys.getsizeof(empty))\nprint(sys.getsizeof(one))\nprint(sys.getsizeof(two))",
+    "output": "56\n64\n72",
+    "body": "A **byte** is a tiny unit of memory, about enough for one letter. `sys.getsizeof()` weighs an object in bytes. An empty list takes 56 here, and each item adds 8: room for one arrow to that item. These are Python 3.13's numbers; another version or computer may print others, but the pattern holds."
+  },
+  {
+    "id": "py-memory-016",
+    "type": "predict",
+    "topic": "memory",
+    "level": 2,
+    "python": "3.13",
+    "hook": "One short word, one huge sentence. Which list is bigger?",
+    "code": "import sys\ntiny = [\"chai\"]\nhuge = [\"chai \" * 1000]\nprint(sys.getsizeof(tiny))\nprint(sys.getsizeof(huge))",
+    "options": [
+      "64\n64",
+      "64\n5064",
+      "64\n64000",
+      "Error"
+    ],
+    "answer": "64\n64",
+    "explanation": "A list holds arrows, not the things they point at. Each list holds one arrow, 8 bytes, whatever sits at the other end. getsizeof weighs only the list itself."
+  },
+  {
+    "id": "py-memory-017",
+    "type": "truefalse",
+    "topic": "memory",
+    "level": 2,
+    "python": "3.13",
+    "hook": "A list holding three huge lists outweighs a list of three numbers.",
+    "answer": "False",
+    "proof": "import sys\nrow = [0] * 1000\ngrid = [row, row[:], row[:]]\nmarks = [90, 80, 70]\nheavy = sys.getsizeof(grid)\nprint(heavy > sys.getsizeof(marks))",
+    "explanation": "getsizeof weighs the outer list only, and both outer lists hold three arrows. The huge lists live elsewhere in memory, each with a size of its own."
+  },
+  {
+    "id": "py-memory-018",
+    "type": "predict",
+    "topic": "memory",
+    "level": 2,
+    "python": "3.13",
+    "hook": "Ten numbers or a billion. Which range takes more memory?",
+    "code": "import sys\nsmall = sys.getsizeof(range(10))\nhuge = sys.getsizeof(range(10**9))\nprint(small == huge)",
+    "options": [
+      "True",
+      "False",
+      "Error"
+    ],
+    "answer": "True",
+    "explanation": "A range doesn't hold its numbers. It keeps only start, stop and step, and works out each number when asked. Ten or a billion, it's the same three facts."
+  },
+  {
+    "id": "py-memory-019",
+    "type": "syntax",
+    "topic": "memory",
+    "level": 2,
+    "python": "3.13",
+    "note": "round brackets, no list",
+    "hook": "Swap the square brackets for round ones. No list gets built.",
+    "code": "import sys\nnums = range(10**6)\nbig = [n * 2 for n in nums]\nlazy = (n * 2 for n in nums)\nprint(sys.getsizeof(big))\nprint(sys.getsizeof(lazy))\nprint(sum(big) == sum(lazy))",
+    "output": "8448728\n200\nTrue",
+    "body": "`big` is a real list: a million arrows to a million numbers. `lazy` is a **generator expression**: it makes each number only when `sum()` asks for it, then forgets it. Same total, almost no memory. The next topic opens it up. For now: if you loop over something only once, you rarely need the list."
+  },
+  {
+    "id": "py-memory-020",
+    "type": "quiz",
+    "topic": "memory",
+    "level": 2,
+    "hook": "Add up 1 to a million. Which way uses least memory?",
+    "options": [
+      "sum(list(range(1, 1000001)))",
+      "sum(range(1, 1000001))",
+      "sum([n for n in range(1, 1000001)])",
+      "All three use the same"
+    ],
+    "answer": "sum(range(1, 1000001))",
+    "explanation": "A range makes each number as sum() asks for it, so no list is ever built. The other two first build a million-item list, millions of bytes, only to throw it away."
+  },
+  {
+    "id": "py-memory-021",
+    "type": "pick",
+    "topic": "memory",
+    "level": 2,
+    "hook": "Same total, two ways. Which would you keep?",
+    "code": "nums = range(10**6)\nprint(sum([n * n for n in nums]))",
+    "alt": "nums = range(10**6)\nprint(sum(n * n for n in nums))",
+    "answer": "B",
+    "judgement": true,
+    "output": "333332833333500000",
+    "explanation": "A builds a million-item list just so sum() can read it once. B hands sum() each square as it's made: same total, no list."
+  },
+  {
+    "id": "py-memory-022",
+    "type": "syntax",
+    "topic": "memory",
+    "level": 2,
+    "python": "3.13",
+    "hook": "Watch a list's size as it grows. It jumps, then waits.",
+    "code": "from sys import getsizeof\nmenu, sizes = [], []\nfor n in range(6):\n    sizes.append(getsizeof(menu))\n    menu.append(\"dosa\")\nprint(sizes)",
+    "output": "[56, 88, 88, 88, 88, 120]",
+    "body": "Each number is the list's size just before an append. When a list runs out of room, Python grabs space for a few more arrows at once. The next appends just fill that spare room, with no new memory needed. That's why `.append()` is cheap most of the time. The exact steps can differ on other Python versions."
+  },
+  {
+    "id": "py-memory-023",
+    "type": "predict",
+    "topic": "memory",
+    "level": 3,
+    "python": "3.13",
+    "hook": "Ten appends in a row. How many different sizes did it have?",
+    "code": "from sys import getsizeof\nmenu, sizes = [], []\nfor n in range(10):\n    sizes.append(getsizeof(menu))\n    menu.append(\"dosa\")\nprint(len(set(sizes)))",
+    "options": [
+      "10",
+      "4",
+      "2",
+      "1"
+    ],
+    "answer": "4",
+    "explanation": "It grows in steps: 56 bytes empty, then 88, 120 and 184, each step leaving spare room for the next few appends. Only 3 of the 10 appends needed new memory."
+  },
+  {
+    "id": "py-memory-024",
+    "type": "quiz",
+    "topic": "memory",
+    "level": 3,
+    "mood": "arcade",
+    "hook": "Boss: a del, then a rebind. When does the plate go?",
+    "files": {
+      "plate.py": "class Plate:\n    def __del__(self):\n        print(\"plate gone\")\n"
+    },
+    "code": "from plate import Plate\norder = Plate()\nkeep = order\ndel order\nprint(\"deleted\")\nkeep = \"tiny\"\nprint(\"rebound\")",
+    "options": [
+      "At del",
+      "At rebind",
+      "At the end"
+    ],
+    "answer": "At rebind",
+    "explanation": "del order removed one tag, but keep still held the plate. keep = \"tiny\" moved the last tag away, so the count hit zero and it went right there, between the two prints.",
+    "output": "deleted\nplate gone\nrebound"
+  },
+  {
+    "id": "py-memory-025",
+    "type": "syntax",
+    "topic": "memory",
+    "level": 2,
+    "python": "3.13",
+    "tags": [
+      "try-it"
+    ],
+    "hook": "A million numbers, two ways. Weigh both on your computer.",
+    "code": "import sys\nlisted = list(range(1_000_000))\nranged = range(1_000_000)\nprint(sys.getsizeof(listed))\nprint(sys.getsizeof(ranged))\nprint(sum(listed) == sum(ranged))",
+    "output": "8000056\n48\nTrue",
+    "body": "Type this into `sizes.py` and run it. The list holds a million arrows, and the numbers they point at take even more room on top. The range holds three numbers. Your sizes may differ: another Python version or computer can count bytes differently. The gap won't: millions against a handful."
+  }
+]

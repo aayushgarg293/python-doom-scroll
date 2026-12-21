@@ -535,5 +535,64 @@
     "doodle": "arrow",
     "hook": "Simple type hints used to need an import first.",
     "body": "Since Python 3.9 you can write `list[int]`, a list of whole numbers, with no import (PEP 585). Since Python 3.10, `int | None` means an int or nothing (PEP 604). Before that, people imported `List` and `Optional` from the `typing` module. Older code still shows them."
+  },
+  {
+    "id": "py-history-061",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "circle",
+    "hook": "Python tidies memory by counting. Loops broke the count.",
+    "body": "Python counts how many names, lists and so on point at each object. When the count drops to zero, the object is freed at once. But two objects pointing at each other in a loop never reach zero. So Python 2.0, in 2000, added a garbage collector: a cleaner that finds those loops and frees them."
+  },
+  {
+    "id": "py-history-062",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "book",
+    "mood": "zine",
+    "hook": "Dicts started remembering their order almost by accident.",
+    "body": "In CPython 3.6 (CPython is the usual Python you download), a new, faster design for dicts happened to keep keys in the order you added them. At first that was just a side effect, not a promise. In Python 3.7 it became an official rule of the language.",
+    "note": "a happy accident"
+  },
+  {
+    "id": "py-history-063",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "rocket",
+    "hook": "One Python upgrade made the same code noticeably faster.",
+    "body": "Python 3.11, from 2022, was the first result of the Faster CPython project (CPython is the usual Python you download). Its official notes say it runs 10 to 60% faster than 3.10, depending on the task. On their set of test programs, it was about 1.25 times as fast on average."
+  },
+  {
+    "id": "py-history-064",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "idea",
+    "mood": "zine",
+    "hook": "Who first taught a computer to clean up its own memory?",
+    "body": "John McCarthy, around 1959, while creating Lisp, a programming language. He came up with garbage collection: memory that cleans up after itself. Garbage here means objects nothing uses any more. The language finds them and frees their space, so you don't have to. Python does this for you too.",
+    "note": "the first tidy-up crew"
+  },
+  {
+    "id": "py-history-065",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "book",
+    "hook": "Python still tidies memory with a trick described in 1960.",
+    "body": "It's reference counting: keeping a count of how many things point at each piece of memory. George Collins described it in 1960. In Python, every object keeps a count of the names, lists and so on that refer to it. When the count reaches zero, nothing can use the object, so Python frees it."
+  },
+  {
+    "id": "py-history-066",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "star",
+    "hook": "Since Python 3.12, some objects can never be thrown away.",
+    "body": "Python usually frees an object once nothing points at it. But PEP 683, a proposal that arrived in Python 3.12, made some objects immortal: `None`, `True`, `False` and small numbers. Python never changes their count and never frees them. On Python 3.13, `sys.getrefcount(None)` gives 4294967295.",
+    "note": "they live forever"
   }
 ]

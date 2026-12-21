@@ -1,0 +1,553 @@
+[
+  {
+    "id": "py-copies-001",
+    "type": "syntax",
+    "topic": "copies",
+    "level": 2,
+    "note": "two boxes now",
+    "hook": "Want a list of your own? Ask for a copy.",
+    "code": "lunch = [\"dal\", \"rice\"]\ndinner = lunch.copy()\ndinner.append(\"roti\")\nprint(lunch)\nprint(dinner)",
+    "output": "['dal', 'rice']\n['dal', 'rice', 'roti']",
+    "memory": {
+      "names": {
+        "lunch": 1,
+        "dinner": 2
+      },
+      "objects": [
+        {
+          "type": "list",
+          "items": [
+            "'dal'",
+            "'rice'"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "'dal'",
+            "'rice'",
+            "'roti'"
+          ]
+        }
+      ]
+    },
+    "body": "`dinner = lunch` would only tie a second tag to the same list. `.copy()` builds a **new** list holding the same items, so the picture shows two boxes. Adding roti to `dinner` leaves `lunch` alone. `list(lunch)` and `lunch[:]` (a slice from start to end) make the same kind of copy."
+  },
+  {
+    "id": "py-copies-002",
+    "type": "quiz",
+    "topic": "copies",
+    "level": 2,
+    "hook": "Three of these give dinner its own list. Which one doesn't?",
+    "code": "lunch = [\"dal\", \"rice\"]",
+    "options": [
+      "dinner = lunch.copy()",
+      "dinner = list(lunch)",
+      "dinner = lunch[:]",
+      "dinner = lunch"
+    ],
+    "answer": "dinner = lunch",
+    "explanation": "= never copies: it ties a second tag to the same list. .copy(), list() and the full slice [:] each build a new list holding the same items."
+  },
+  {
+    "id": "py-copies-003",
+    "type": "predict",
+    "topic": "copies",
+    "level": 2,
+    "hook": "A slice copy, then a new player. How many in each?",
+    "code": "team = [\"Gill\", \"Pant\"]\nsquad = team[:]\nsquad.append(\"Rahul\")\nprint(len(team), len(squad))",
+    "options": [
+      "2 3",
+      "3 3",
+      "2 2"
+    ],
+    "answer": "2 3",
+    "explanation": "team[:] slices from start to end, building a new list with the same items. squad is that new list, so Rahul joins only squad."
+  },
+  {
+    "id": "py-copies-004",
+    "type": "syntax",
+    "topic": "copies",
+    "level": 2,
+    "hook": "Copy a list of lists, and the inner lists stay shared.",
+    "code": "orders = [[\"chai\"], [\"vada\"]]\nbackup = orders.copy()\norders[0].append(\"bun\")\nprint(backup)",
+    "output": "[['chai', 'bun'], ['vada']]",
+    "memory": {
+      "names": {
+        "orders": 1,
+        "backup": 2
+      },
+      "objects": [
+        {
+          "type": "list",
+          "items": [
+            "#3",
+            "#4"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "#3",
+            "#4"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "'chai'",
+            "'bun'"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "'vada'"
+          ]
+        }
+      ]
+    },
+    "body": "`.copy()` makes a **shallow** copy: it copies only the top layer. `backup` is a new outer list, but its cells hold the same arrows, pointing at the very same inner lists. Change an inner list through `orders`, and `backup` sees it. Two outer boxes, one set of inner ones."
+  },
+  {
+    "id": "py-copies-005",
+    "type": "predict",
+    "topic": "copies",
+    "level": 3,
+    "hook": "The copy gets a chutney and a new row. What's in plates?",
+    "code": "plates = [[\"idli\"], [\"dosa\"]]\nmine = plates.copy()\nmine[0].append(\"chutney\")\nmine.append([\"vada\"])\nprint(plates)",
+    "options": [
+      "[['idli'], ['dosa']]",
+      "[['idli', 'chutney'], ['dosa']]",
+      "[['idli', 'chutney'], ['dosa'], ['vada']]"
+    ],
+    "answer": "[['idli', 'chutney'], ['dosa']]",
+    "explanation": "mine[0] is the same inner list as plates[0], so the chutney shows in both. But mine.append changed only mine's outer list, which really is new."
+  },
+  {
+    "id": "py-copies-006",
+    "type": "truefalse",
+    "topic": "copies",
+    "level": 2,
+    "hook": ".copy() copies a list and every list inside it.",
+    "answer": "False",
+    "proof": "rows = [[\"Gill\"], [\"Pant\"]]\ntwin = rows.copy()\ntwin[0].append(\"Rahul\")\nprint(rows[0] == [\"Gill\"])",
+    "explanation": "A list's .copy() is shallow: a new outer list whose cells point at the same inner lists. Adding Rahul through twin changes rows[0] too."
+  },
+  {
+    "id": "py-copies-007",
+    "type": "syntax",
+    "topic": "copies",
+    "level": 2,
+    "note": "one row, three arrows",
+    "hook": "Build a grid with a star, change one cell, three change.",
+    "code": "grid = [[0] * 3] * 3\ngrid[0][0] = 1\nprint(grid)",
+    "output": "[[1, 0, 0], [1, 0, 0], [1, 0, 0]]",
+    "memory": {
+      "names": {
+        "grid": 1
+      },
+      "objects": [
+        {
+          "type": "list",
+          "items": [
+            "#2",
+            "#2",
+            "#2"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "1",
+            "0",
+            "0"
+          ]
+        }
+      ]
+    },
+    "body": "`[0] * 3` builds one row. Then `* 3` on the outer list repeats the *arrow* to that row three times; it never copies the row. So the grid is one row list, seen three times, and changing a cell changes a whole column. The picture shows it: one row box, three arrows into it."
+  },
+  {
+    "id": "py-copies-008",
+    "type": "predict",
+    "topic": "copies",
+    "level": 2,
+    "hook": "Three empty bags, made with one star. Put chai in the first.",
+    "code": "bags = [[]] * 3\nbags[0].append(\"chai\")\nprint(bags)",
+    "options": [
+      "[['chai'], [], []]",
+      "[['chai'], ['chai'], ['chai']]",
+      "[['chai']]",
+      "Error"
+    ],
+    "answer": "[['chai'], ['chai'], ['chai']]",
+    "explanation": "[[]] * 3 repeats the arrow to one empty list, so all three cells point at it. Appending through bags[0] fills the one list every cell shares."
+  },
+  {
+    "id": "py-copies-009",
+    "type": "truefalse",
+    "topic": "copies",
+    "level": 2,
+    "hook": "With [0] * 3, changing one zero changes all three.",
+    "answer": "False",
+    "proof": "row = [0] * 3\nrow[0] = 5\nprint(row == [5, 5, 5])",
+    "explanation": "The cells share one 0 at first, but a number can't change. row[0] = 5 moves just that cell's arrow to a 5, giving [5, 0, 0]. The trap needs lists inside."
+  },
+  {
+    "id": "py-copies-010",
+    "type": "syntax",
+    "topic": "copies",
+    "level": 2,
+    "hook": "One new row per turn of the loop. Nothing shared.",
+    "code": "grid = [[0] * 3 for _ in range(3)]\ngrid[0][0] = 1\nprint(grid)",
+    "output": "[[1, 0, 0], [0, 0, 0], [0, 0, 0]]",
+    "memory": {
+      "names": {
+        "grid": 1
+      },
+      "objects": [
+        {
+          "type": "list",
+          "items": [
+            "#2",
+            "#3",
+            "#4"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "1",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ]
+    },
+    "body": "A comprehension runs `[0] * 3` again on every turn of its loop, so each turn builds a brand-new row: three rows, three boxes. `_` is an ordinary name that says \"I don't need this value\", since the loop only counts to three. Now changing one cell changes one cell."
+  },
+  {
+    "id": "py-copies-011",
+    "type": "quiz",
+    "topic": "copies",
+    "level": 2,
+    "hook": "Which line builds three rows that don't share?",
+    "options": [
+      "[[0] * 3] * 3",
+      "[[0, 0, 0]] * 3",
+      "[[0] * 3 for _ in range(3)]"
+    ],
+    "answer": "[[0] * 3 for _ in range(3)]",
+    "explanation": "Only the comprehension builds a fresh row on each turn. The other two build one row, then * 3 repeats the arrow to it three times."
+  },
+  {
+    "id": "py-copies-012",
+    "type": "order",
+    "topic": "copies",
+    "level": 2,
+    "hook": "Make one row, copy it for each line, then book a seat.",
+    "code": "row = [0] * 3\ngrid = [row[:] for _ in range(2)]\ngrid[1][0] = 1\nprint(grid, row)",
+    "output": "[[0, 0, 0], [1, 0, 0]] [0, 0, 0]",
+    "explanation": "grid needs row to copy, and the booking needs grid. Print comes last to show the booked seat. Each row[:] is a fresh copy, so only one row changes, and row stays empty."
+  },
+  {
+    "id": "py-copies-013",
+    "type": "syntax",
+    "topic": "copies",
+    "level": 2,
+    "hook": "Want the inner lists copied too? Go deep.",
+    "code": "import copy\nplan = [\"Goa\", [\"towel\"]]\ntrip = copy.deepcopy(plan)\ntrip[1].append(\"cap\")\nprint(plan)",
+    "output": "['Goa', ['towel']]",
+    "memory": {
+      "names": {
+        "plan": 1,
+        "trip": 2
+      },
+      "objects": [
+        {
+          "type": "list",
+          "items": [
+            "'Goa'",
+            "#3"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "'Goa'",
+            "#4"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "'towel'"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "'towel'",
+            "'cap'"
+          ]
+        }
+      ]
+    },
+    "body": "`copy.deepcopy` (from the `copy` module) makes a **deep copy**: it copies the outer list, then every list inside it, and every list inside those, all the way down. Four boxes, no list shared, so the cap went only into `trip`. The module also has `copy.copy`, a shallow copy like `.copy()`."
+  },
+  {
+    "id": "py-copies-014",
+    "type": "predict",
+    "topic": "copies",
+    "level": 3,
+    "note": "count the boxes",
+    "hook": "A shallow copy and a deep copy. Who sees the pickle?",
+    "code": "import copy\nthali = [[\"dal\"]]\nshallow = copy.copy(thali)\ndeep = copy.deepcopy(thali)\nthali[0].append(\"pickle\")\nprint(shallow[0], deep[0])",
+    "options": [
+      "['dal', 'pickle'] ['dal']",
+      "['dal', 'pickle'] ['dal', 'pickle']",
+      "['dal'] ['dal']"
+    ],
+    "answer": "['dal', 'pickle'] ['dal']",
+    "memory": {
+      "names": {
+        "thali": 1,
+        "shallow": 2,
+        "deep": 3
+      },
+      "objects": [
+        {
+          "type": "list",
+          "items": [
+            "#4"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "#4"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "#5"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "'dal'",
+            "'pickle'"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "'dal'"
+          ]
+        }
+      ]
+    },
+    "explanation": "shallow is a new outer list holding the same inner list, so it sees the pickle. deep got its own copy of the inner list, made before the pickle arrived."
+  },
+  {
+    "id": "py-copies-015",
+    "type": "bug",
+    "topic": "copies",
+    "level": 2,
+    "hook": "The backup was made first. So why did it change?",
+    "code": "import copy\nteams = [[\"Gill\", \"Pant\"]]\nbackup = copy.copy(teams)\nteams[0].append(\"Rahul\")\nprint(backup)",
+    "fix": "import copy\nteams = [[\"Gill\", \"Pant\"]]\nbackup = copy.deepcopy(teams)\nteams[0].append(\"Rahul\")\nprint(backup)",
+    "output": "[['Gill', 'Pant', 'Rahul']]",
+    "explanation": "copy.copy is shallow: backup's one cell points at the same inner list as teams, and line 4 changed that shared list. copy.deepcopy gives backup an inner list of its own."
+  },
+  {
+    "id": "py-copies-016",
+    "type": "syntax",
+    "topic": "copies",
+    "level": 2,
+    "note": "one list, two arrows",
+    "hook": "A dict's copy is shallow too. Its lists stay shared.",
+    "code": "menu = {\"chai\": [\"masala\"]}\ntoday = menu.copy()\ntoday[\"chai\"].append(\"ginger\")\ntoday[\"lassi\"] = [\"sweet\"]\nprint(menu)",
+    "output": "{'chai': ['masala', 'ginger']}",
+    "memory": {
+      "names": {
+        "menu": 1,
+        "today": 2
+      },
+      "objects": [
+        {
+          "type": "dict",
+          "items": [
+            "'chai': #3"
+          ]
+        },
+        {
+          "type": "dict",
+          "items": [
+            "'chai': #3",
+            "'lassi': #4"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "'masala'",
+            "'ginger'"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "'sweet'"
+          ]
+        }
+      ]
+    },
+    "body": "A dict's `.copy()` works like a list's: a new dict whose keys point at the same values. So changing the shared list through `today` shows up in `menu`. Adding a key, or putting a new value under one, changes only `today`'s own dict. The picture shows both dicts pointing at one list."
+  },
+  {
+    "id": "py-copies-017",
+    "type": "predict",
+    "topic": "copies",
+    "level": 3,
+    "hook": "Copy the marks, then change them two ways. What's in old?",
+    "code": "marks = {\"Riya\": [80]}\nold = marks.copy()\nmarks[\"Riya\"] += [95]\nmarks[\"Arjun\"] = [70]\nprint(old)",
+    "options": [
+      "{'Riya': [80]}",
+      "{'Riya': [80, 95]}",
+      "{'Riya': [80, 95], 'Arjun': [70]}"
+    ],
+    "answer": "{'Riya': [80, 95]}",
+    "explanation": "old is a new dict, so Arjun went only into marks. But both dicts share Riya's list, and += on a list changes it in place, so old sees the 95."
+  },
+  {
+    "id": "py-copies-018",
+    "type": "predict",
+    "topic": "copies",
+    "level": 2,
+    "hook": "This function copies first. Does lunch get the tip?",
+    "code": "def with_tip(bill):\n    bill = bill.copy()\n    bill.append(20)\n    return bill\nlunch = [100, 50]\nprint(with_tip(lunch), lunch)",
+    "options": [
+      "[100, 50, 20] [100, 50]",
+      "[100, 50, 20] [100, 50, 20]",
+      "[100, 50] [100, 50]"
+    ],
+    "answer": "[100, 50, 20] [100, 50]",
+    "explanation": "bill.copy() builds a new list and moves the function's name onto it, so the append changes only the copy. lunch stays as the caller left it.",
+    "body": "A good habit: if a function is about to *change* a list it was handed, and the caller never asked for that, copy it first. Building a new list with `+` works too. A function that only reads the list needs no copy at all."
+  },
+  {
+    "id": "py-copies-019",
+    "type": "quiz",
+    "topic": "copies",
+    "level": 2,
+    "hook": "Which of these functions should copy its list first?",
+    "options": [
+      "One that adds up the prices",
+      "One that prints each name",
+      "One that sorts the list in place, then uses it",
+      "One that counts the items"
+    ],
+    "answer": "One that sorts the list in place, then uses it",
+    "explanation": "Only sorting in place changes the list, and it's the caller's list. Adding up, printing or counting only read it, so a copy there is wasted work.",
+    "body": "Copying \"just in case\" isn't free: every copy builds a whole new list, which costs time and memory, and a reader wonders what it protects. Copy when you're about to change something you didn't make."
+  },
+  {
+    "id": "py-copies-020",
+    "type": "pick",
+    "topic": "copies",
+    "level": 2,
+    "hook": "Both add up the bill. Which one wastes no effort?",
+    "code": "def total(prices):\n    return sum(prices)\nprint(total([40, 25]))",
+    "alt": "def total(prices):\n    safe = prices.copy()\n    return sum(safe)\nprint(total([40, 25]))",
+    "answer": "A",
+    "output": "65",
+    "judgement": true,
+    "explanation": "sum() only reads the list, so it can't hurt the caller's. B builds a whole copy for nothing, and makes a reader wonder what it's protecting."
+  },
+  {
+    "id": "py-copies-021",
+    "type": "bug",
+    "topic": "copies",
+    "level": 3,
+    "mood": "arcade",
+    "hook": "Boss: book one train seat, and a whole column fills.",
+    "code": "rows = [[0] * 3] * 3\nrows[0][2] = 1\nfor row in rows:\n    print(row)",
+    "fix": "rows = [[0] * 3 for _ in range(3)]\nrows[0][2] = 1\nfor row in rows:\n    print(row)",
+    "output": "[0, 0, 1]\n[0, 0, 1]\n[0, 0, 1]",
+    "memory": {
+      "names": {
+        "rows": 1
+      },
+      "objects": [
+        {
+          "type": "list",
+          "items": [
+            "#2",
+            "#3",
+            "#4"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "0",
+            "0",
+            "1"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ]
+    },
+    "body": "A seat chart for one coach: 0 is free, 1 is booked. One passenger booked one seat.",
+    "explanation": "Line 1 built one row and repeated the arrow to it three times, so every row is the same list. The comprehension builds a fresh row each turn: one booking, one seat."
+  },
+  {
+    "id": "py-copies-022",
+    "type": "syntax",
+    "topic": "copies",
+    "level": 2,
+    "tags": [
+      "try-it"
+    ],
+    "doodle": "rocket",
+    "hook": "Build the grid both ways, book one seat, compare.",
+    "code": "trap = [[0] * 3] * 3\nsafe = [[0] * 3 for _ in range(3)]\ntrap[0][0] = 1\nsafe[0][0] = 1\nprint(\"trap:\")\nfor row in trap:\n    print(row)\nprint(\"safe:\")\nfor row in safe:\n    print(row)",
+    "output": "trap:\n[1, 0, 0]\n[1, 0, 0]\n[1, 0, 0]\nsafe:\n[1, 0, 0]\n[0, 0, 0]\n[0, 0, 0]",
+    "body": "Type it into a file called `grid.py` and run it. Then add `print(trap[0] is trap[1])` and `print(safe[0] is safe[1])`, but guess first: which one says True? Bonus: `import copy`, make `copy.deepcopy(safe)`, book a seat in it, and check that `safe` didn't change."
+  }
+]
