@@ -97,5 +97,33 @@
     "doodle": "rocket",
     "hook": "One project's history passed a million commits in 2020.",
     "body": "Linux, the system inside Android phones and many of the internet's servers, is built by thousands of people at once, and each change is a commit. In August 2020, the Linux Foundation counted every change since 1991: over **one million commits**, from more than 20,000 people. Your `chai-shop` has one or two. Everyone starts somewhere."
+  },
+  {
+    "id": "git-world-012",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "tick",
+    "hook": "Someone has probably already written your .gitignore for you.",
+    "body": "GitHub keeps a free, public collection of ready-made `.gitignore` files, called `github/gitignore`, with templates for many programming languages, tools and operating systems. The Python one already lists the clutter Python leaves behind. When you make a new project on GitHub's website, a menu offers these templates, so you can start with a good list and add your own lines."
+  },
+  {
+    "id": "git-world-013",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "note": "change it, don't just delete",
+    "doodle": "bug",
+    "hook": "Millions of passwords and keys leak into public code every year.",
+    "body": "GitGuardian, a security company, checks public GitHub commits yearly. Its 2025 report found more than 20 million new **secrets** (passwords and keys that unlock accounts) added during 2024, and most keys leaked in 2022 still worked. That's why files like `.env` belong in `.gitignore`. If a secret ever goes online, change it: deleting the file doesn't erase old commits."
+  },
+  {
+    "id": "git-world-014",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "squiggle",
+    "hook": "One Linux merge joined 66 branches at once.",
+    "body": "Most merges join two branches. Git can join more in one go: an **octopus merge**. In January 2014, Linus Torvalds took in sound-driver updates and found a single merge commit joining 66 at once. He accepted it, but replied: \"that's not an octopus, that's a Cthulhu merge\". (Cthulhu is a tentacled monster from horror stories.) He suggested 15 at most."
   }
 ]

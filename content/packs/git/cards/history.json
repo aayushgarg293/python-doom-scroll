@@ -140,5 +140,32 @@
     "doodle": "arrow",
     "hook": "Your project starts on main. Until 2020, it was master.",
     "body": "Every Git project starts with one line of work, called a **branch**. For fifteen years Git named the first one `master`. In July 2020, Git 2.28 added a setting, `init.defaultBranch`, so you can choose the name yourself. From 1 October 2020, new projects made on GitHub start on `main`, and many people now use `main` everywhere."
+  },
+  {
+    "id": "git-history-017",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "book",
+    "hook": "The word diff is older than Git by about 30 years.",
+    "body": "Douglas McIlroy and James Hunt built **diff** at Bell Labs, and it came with Unix in 1974. It compares two files and lists only the lines that changed. In 1990, Wayne Davison designed the style with `+` and `-` lines, called **unified diff**. That's the style `git diff` shows you today: the same idea, fifty years on."
+  },
+  {
+    "id": "git-history-018",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "note": "o-r-t, not a typo",
+    "hook": "The word ort on every merge is a programmer's joke.",
+    "body": "A merge prints `Merge made by the 'ort' strategy.` A **strategy** is Git's recipe for joining work. Elijah Newren wrote ort to replace the old one, `recursive`, and it became the default in Git 2.34, in November 2021. The name is short for \"Ostensibly Recursive's Twin\": a faster look-alike. He also liked that `git merge -s ort` reads like \"sort\"."
+  },
+  {
+    "id": "git-history-019",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "arrow",
+    "hook": "Before 2019, there was no git switch at all.",
+    "body": "For years, `git checkout` did two very different jobs: hop to another branch, and undo changes to a file. Mixing them up confused plenty of people. So in August 2019, Git 2.23 split the work into two new commands: `git switch` for branches and `git restore` for files. `checkout` still works, so you'll meet it in older guides."
   }
 ]
