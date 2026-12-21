@@ -1,1 +1,551 @@
-[]
+[
+  {
+    "id": "dsa-graphs-001",
+    "type": "syntax",
+    "topic": "graphs",
+    "level": 1,
+    "note": "arrows go one way",
+    "doodle": "arrow",
+    "hook": "Delhi flies to Goa, but Goa doesn't fly back.",
+    "code": "flights = {\n    \"Delhi\": [\"Goa\", \"Pune\"],\n    \"Goa\": [\"Pune\"],\n    \"Pune\": [],\n}\nprint(\"Goa\" in flights[\"Delhi\"])\nprint(\"Delhi\" in flights[\"Goa\"])",
+    "output": "True\nFalse",
+    "body": "In a **directed** graph every edge is a one-way arrow, like a flight route: Delhi → Goa says nothing about Goa → Delhi. So each edge is listed once, under the node it leaves. The roads in BFS and DFS went both ways: that's an **undirected** graph, where every edge is stored at both ends."
+  },
+  {
+    "id": "dsa-graphs-002",
+    "type": "quiz",
+    "topic": "graphs",
+    "level": 1,
+    "hook": "Which of these needs one-way arrows to draw?",
+    "options": [
+      "Who follows whom on Instagram",
+      "Which cities share a highway",
+      "Who sat next to whom in class",
+      "Which metro stations are side by side"
+    ],
+    "answer": "Who follows whom on Instagram",
+    "explanation": "You can follow a cricketer who never follows you back, so each follow is a one-way edge: a directed graph. Sharing a road, a bench or a track always works both ways."
+  },
+  {
+    "id": "dsa-graphs-003",
+    "type": "predict",
+    "topic": "graphs",
+    "level": 2,
+    "hook": "One-way flights only. Starting in Goa, where can you end up?",
+    "files": {
+      "flights.py": "fly = {\n    \"Delhi\": [\"Goa\", \"Pune\"],\n    \"Goa\": [\"Kochi\"],\n    \"Pune\": [\"Delhi\"],\n    \"Kochi\": [\"Pune\"],\n    \"Leh\": [\"Delhi\"],\n}\n"
+    },
+    "code": "from flights import fly\nring, seen = [\"Goa\"], {\"Goa\"}\nwhile ring:\n    ring = sorted({v for u in ring\n        for v in fly[u]} - seen)\n    seen.update(ring)\nprint(sorted(seen))",
+    "options": [
+      "['Delhi', 'Goa', 'Kochi', 'Pune']",
+      "['Delhi', 'Goa', 'Kochi', 'Leh', 'Pune']",
+      "['Goa', 'Kochi']",
+      "['Delhi', 'Goa', 'Pune']"
+    ],
+    "answer": "['Delhi', 'Goa', 'Kochi', 'Pune']",
+    "explanation": "Goa → Kochi → Pune → Delhi, so four cities. Leh flies to Delhi, but nothing flies to Leh, and BFS only follows arrows forwards.",
+    "body": "The same ring-by-ring BFS from the BFS topic, with its `seen` set, works on a directed graph unchanged: it follows each arrow only the way it points. So \"can I get from A to B?\" and \"from B to A?\" can have different answers. Each city and flight is handled once: O(V + E)."
+  },
+  {
+    "id": "dsa-graphs-004",
+    "type": "syntax",
+    "topic": "graphs",
+    "level": 1,
+    "hook": "Two roads leave Mumbai. One is nearly twice as long.",
+    "code": "km = {\"Mumbai\": {\"Pune\": 150,\n                 \"Surat\": 280},\n      \"Pune\": {\"Mumbai\": 150},\n      \"Surat\": {\"Mumbai\": 280}}\nprint(km[\"Mumbai\"][\"Surat\"])\nprint(km[\"Pune\"])",
+    "output": "280\n{'Mumbai': 150}",
+    "body": "A **weighted** graph puts a number on each edge, its **weight**: kilometres, minutes, a fare. Swap each neighbour list for a dict of neighbour → weight, so `km[u][v]` is the weight of the edge from u to v. These roads go both ways, so each weight is stored twice. A graph with no numbers on its edges is **unweighted**."
+  },
+  {
+    "id": "dsa-graphs-005",
+    "type": "syntax",
+    "topic": "graphs",
+    "level": 2,
+    "note": "the grid mirrors itself",
+    "hook": "The same friendships, drawn as a grid of 0s and 1s.",
+    "code": "names = [\"Asha\", \"Ravi\", \"Meera\"]\nm = [[0, 1, 1],\n     [1, 0, 0],\n     [1, 0, 0]]\nprint(m[0][1], m[1][2])\nprint(sum(m[0]))",
+    "output": "1 0\n2",
+    "body": "An **adjacency matrix** is a V × V grid for V nodes: `m[i][j]` is 1 when nodes i and j share an edge, so `m[0][1]` asks \"Asha and Ravi?\" and `sum(m[0])` counts Asha's friends. A pair check is O(1), but the grid takes V² cells. A dict of lists, an **adjacency list**, keeps only the E edges: O(V + E)."
+  },
+  {
+    "id": "dsa-graphs-006",
+    "type": "quiz",
+    "topic": "graphs",
+    "level": 2,
+    "hook": "A million users, about 100 friends each. Grid or lists?",
+    "options": [
+      "Lists: about 100 million names, not a trillion cells",
+      "Grid: a cell per pair always takes less room",
+      "Grid: checking two people is instant, so it wins",
+      "Either: both store exactly the same thing"
+    ],
+    "answer": "Lists: about 100 million names, not a trillion cells",
+    "explanation": "A grid needs a cell for every pair, 10¹² cells, nearly all 0. Lists hold only real friendships, each twice: about 10⁸ names. O(V + E) beats O(V²) when few pairs are linked."
+  },
+  {
+    "id": "dsa-graphs-007",
+    "type": "predict",
+    "topic": "graphs",
+    "level": 1,
+    "hook": "Four guests at a party. Who knows the most people?",
+    "files": {
+      "party.py": "knows = {\n    \"Ria\": [\"Jai\", \"Dev\", \"Om\"],\n    \"Jai\": [\"Ria\", \"Dev\"],\n    \"Dev\": [\"Ria\", \"Jai\"],\n    \"Om\": [\"Ria\"],\n}\n"
+    },
+    "code": "from party import knows\ndegree = {}\nfor p in knows:\n    degree[p] = len(knows[p])\nbest = max(degree, key=degree.get)\nprint(best, degree[best])",
+    "options": [
+      "Ria 3",
+      "Jai 2",
+      "Om 1",
+      "Ria 4"
+    ],
+    "answer": "Ria 3",
+    "explanation": "Ria's list holds three names, the longest, so her degree is 3. key=degree.get makes max compare the counts, not the names.",
+    "body": "A node's **degree** is how many edges touch it: here, how many people each guest knows. In an adjacency list it's just `len(knows[p])`, an O(1) lookup. The node with the highest degree is the best connected one, the hub, like the friend who introduces everyone."
+  },
+  {
+    "id": "dsa-graphs-008",
+    "type": "truefalse",
+    "topic": "graphs",
+    "level": 2,
+    "hook": "Add up everyone's friend count, and you always get an even number.",
+    "answer": "True",
+    "explanation": "Each friendship adds 1 to both friends' counts, so the total is exactly twice the number of friendships, and twice anything is even.",
+    "body": "This is the **handshake rule**: in any undirected graph, the degrees add up to 2 × E. It doubles as a quick check that your adjacency list stored every edge at both ends.",
+    "proof": "import random\nok = True\nfor trial in range(200):\n    pairs = set()\n    for _ in range(10):\n        a, b = random.sample(range(8), 2)\n        pairs.add((min(a, b), max(a, b)))\n    g = {n: [] for n in range(8)}\n    for a, b in pairs:\n        g[a].append(b)\n        g[b].append(a)\n    total = sum(len(g[n]) for n in g)\n    ok = ok and total == 2 * len(pairs) and total % 2 == 0\nprint(ok)"
+  },
+  {
+    "id": "dsa-graphs-009",
+    "type": "bug",
+    "topic": "graphs",
+    "level": 2,
+    "hook": "Pune lists Nashik as a neighbour, but Nashik doesn't list Pune.",
+    "code": "roads = {\"Pune\": [], \"Nashik\": [],\n         \"Surat\": []}\nfor a, b in [(\"Pune\", \"Nashik\"),\n             (\"Nashik\", \"Surat\")]:\n    roads[a].append(b)\n    roads[a].append(b)\nprint(roads[\"Nashik\"])",
+    "fix": "roads = {\"Pune\": [], \"Nashik\": [],\n         \"Surat\": []}\nfor a, b in [(\"Pune\", \"Nashik\"),\n             (\"Nashik\", \"Surat\")]:\n    roads[a].append(b)\n    roads[b].append(a)\nprint(roads[\"Nashik\"])",
+    "output": "['Surat', 'Surat']",
+    "explanation": "Line 6 copies line 5 instead of flipping it. A road goes both ways, so b must list a too. Now Nashik lists Pune and Surat."
+  },
+  {
+    "id": "dsa-graphs-010",
+    "type": "syntax",
+    "topic": "graphs",
+    "level": 2,
+    "hook": "Virat follows nobody here, yet three people follow him.",
+    "files": {
+      "follows.py": "follows = {\n    \"Asha\": [\"Virat\", \"Ravi\"],\n    \"Ravi\": [\"Virat\"],\n    \"Meera\": [\"Virat\", \"Asha\"],\n    \"Virat\": [],\n}\n"
+    },
+    "code": "from follows import follows\nfans = {p: 0 for p in follows}\nfor p in follows:\n    for q in follows[p]:\n        fans[q] += 1\nprint(fans)\nprint(len(follows[\"Virat\"]))",
+    "output": "{'Asha': 1, 'Ravi': 1, 'Meera': 0, 'Virat': 3}\n0",
+    "body": "In a directed graph a node has two degrees. Its **out-degree** counts arrows leaving it: `len(follows[p])`. Its **in-degree** counts arrows arriving, so walk every list once and add 1 to each name you meet: O(V + E). Virat's out-degree is 0, and the in-degree is 3. In-degrees come back soon, to order courses."
+  },
+  {
+    "id": "dsa-graphs-011",
+    "type": "syntax",
+    "topic": "graphs",
+    "level": 2,
+    "note": "unseen face, new group",
+    "hook": "Two friend circles that have never met. Count them.",
+    "files": {
+      "friends.py": "friends = {\n    \"Asha\": [\"Ravi\"],\n    \"Ravi\": [\"Asha\", \"Isha\"],\n    \"Isha\": [\"Ravi\"],\n    \"Dev\": [\"Om\"], \"Om\": [\"Dev\"],\n}\n",
+      "walk.py": "from friends import friends\ndef visit(p, seen):\n    seen.add(p)\n    for q in friends[p]:\n        if q not in seen:\n            visit(q, seen)\n"
+    },
+    "code": "from walk import friends, visit\nseen, groups = set(), 0\nfor p in friends:\n    if p not in seen:\n        visit(p, seen)\n        groups += 1\nprint(groups)",
+    "output": "2",
+    "body": "A **connected component** is a group where everyone can reach everyone, through friends of friends. Go through the people in order: anyone not seen yet starts a new group, and a DFS from them (`visit`, in walk.py) marks their whole group seen. Every person and friendship is handled once: O(V + E)."
+  },
+  {
+    "id": "dsa-graphs-012",
+    "type": "trace",
+    "topic": "graphs",
+    "level": 2,
+    "hook": "Ria is up next. Does the group count go up?",
+    "files": {
+      "pals.py": "pals = {\"Jai\": [\"Ria\"], \"Om\": [],\n        \"Ria\": [\"Jai\", \"Isha\"],\n        \"Dev\": [],\n        \"Isha\": [\"Ria\"]}\n",
+      "walk.py": "from pals import pals\ndef visit(p, seen):\n    seen.add(p)\n    for q in pals[p]:\n        if q not in seen:\n            visit(q, seen)\n"
+    },
+    "code": "from walk import pals, visit\nseen, groups = set(), 0\nfor p in pals:\n    if p not in seen:\n        visit(p, seen)\n        groups += 1",
+    "watch": [
+      "p",
+      "groups"
+    ],
+    "rows": [
+      [
+        "–",
+        "0"
+      ],
+      [
+        "'Jai'",
+        "1"
+      ],
+      [
+        "'Om'",
+        "2"
+      ],
+      [
+        "'Ria'",
+        "2"
+      ],
+      [
+        "'Dev'",
+        "3"
+      ],
+      [
+        "'Isha'",
+        "3"
+      ]
+    ],
+    "blank": [
+      3,
+      1
+    ],
+    "options": [
+      "2",
+      "3",
+      "1",
+      "4"
+    ],
+    "answer": "2",
+    "explanation": "Jai's walk already reached Ria and Isha, so Ria is in seen and starts nothing new. Om and Dev know nobody here, so each is a group of one."
+  },
+  {
+    "id": "dsa-graphs-013",
+    "type": "bug",
+    "topic": "graphs",
+    "level": 2,
+    "hook": "Two friend groups, but the count says five. Why?",
+    "files": {
+      "friends.py": "friends = {\n    \"Asha\": [\"Ravi\"],\n    \"Ravi\": [\"Asha\", \"Isha\"],\n    \"Isha\": [\"Ravi\"],\n    \"Dev\": [\"Om\"], \"Om\": [\"Dev\"],\n}\n",
+      "walk.py": "from friends import friends\ndef visit(p, seen):\n    seen.add(p)\n    for q in friends[p]:\n        if q not in seen:\n            visit(q, seen)\n"
+    },
+    "code": "from walk import friends, visit\nseen, groups = set(), 0\nfor p in friends:\n    if p not in seen:\n        visit(p, set())\n        groups += 1\nprint(groups)",
+    "fix": "from walk import friends, visit\nseen, groups = set(), 0\nfor p in friends:\n    if p not in seen:\n        visit(p, seen)\n        groups += 1\nprint(groups)",
+    "output": "5",
+    "explanation": "visit marks a brand-new set() that is thrown away, so seen stays empty and every person looks unvisited. Pass seen, and the walk marks the set the loop checks."
+  },
+  {
+    "id": "dsa-graphs-014",
+    "type": "predict",
+    "topic": "graphs",
+    "level": 2,
+    "hook": "Four towns, four roads, all joined up. Is there a loop?",
+    "files": {
+      "roads.py": "roads = {\n    \"Agra\": [\"Kota\", \"Pune\"],\n    \"Kota\": [\"Agra\", \"Bhuj\"],\n    \"Bhuj\": [\"Kota\", \"Pune\"],\n    \"Pune\": [\"Bhuj\", \"Agra\"],\n}\n"
+    },
+    "code": "from roads import roads\nV, E = len(roads), 0\nfor town in roads:\n    E += len(roads[town])\nE = E // 2\nprint(V, E)\nprint(E > V - 1)",
+    "options": [
+      "4 4\nTrue",
+      "4 8\nTrue",
+      "4 4\nFalse",
+      "4 3\nFalse"
+    ],
+    "answer": "4 4\nTrue",
+    "explanation": "The lists hold 8 names, but each road sits in two lists, so E is 4. Four joined-up towns need only 3 roads; the 4th closes a loop.",
+    "body": "A **cycle** is a path that comes back to where it started without reusing an edge: a loop. A connected graph (one component) with V nodes and no cycle is a tree, and a tree always has exactly V − 1 edges. One more edge always closes a loop. So for a connected graph, counting edges is enough."
+  },
+  {
+    "id": "dsa-graphs-015",
+    "type": "order",
+    "topic": "graphs",
+    "level": 2,
+    "hook": "How many courses must each one wait for? Rebuild the counter.",
+    "files": {
+      "courses.py": "# each course: what it unlocks\ng = {\"c\": [\"dsa\", \"os\"],\n     \"maths\": [\"dsa\", \"ml\"],\n     \"dsa\": [\"ml\"],\n     \"os\": [], \"ml\": []}\n"
+    },
+    "code": "from courses import g\nleft = {c: 0 for c in g}\nfor c in g:\n    for d in g[c]:\n        left[d] += 1\nprint(left)",
+    "output": "{'c': 0, 'maths': 0, 'dsa': 2, 'os': 1, 'ml': 2}",
+    "explanation": "Start every course at 0, then follow each arrow and add 1 to the course it points at: that's its in-degree. DSA and ML wait for two courses; C and maths for none."
+  },
+  {
+    "id": "dsa-graphs-016",
+    "type": "syntax",
+    "topic": "graphs",
+    "level": 3,
+    "hook": "Finish a course, and everything waiting on it gets closer.",
+    "files": {
+      "courses.py": "# each course: what it unlocks\ng = {\"c\": [\"dsa\", \"os\"],\n     \"maths\": [\"dsa\", \"ml\"],\n     \"dsa\": [\"ml\"],\n     \"os\": [], \"ml\": []}\n",
+      "prep.py": "from courses import g\nleft = {c: 0 for c in g}\nfor c in g:\n    for d in g[c]:\n        left[d] += 1\nready = [c for c in left\n         if left[c] == 0]\n"
+    },
+    "code": "from prep import g, left, ready\nfor c in ready:\n    for d in g[c]:\n        left[d] -= 1\n        if left[d] == 0:\n            ready.append(d)\nprint(ready)",
+    "output": "['c', 'maths', 'os', 'dsa', 'ml']",
+    "body": "A **topological sort** lines up a directed graph's nodes so every arrow points forward: each course after all it needs. **Kahn's algorithm**: prep.py counts in-degrees and starts `ready` with the courses waiting for none. Take each ready course; everything it unlocks waits for one less, and joins `ready` at 0. The `for` loop reaches late joiners too. O(V + E)."
+  },
+  {
+    "id": "dsa-graphs-017",
+    "type": "trace",
+    "topic": "graphs",
+    "level": 3,
+    "mood": "arcade",
+    "note": "ML waits for two",
+    "hook": "ML needs both DSA and OS. When does it join ready?",
+    "files": {
+      "deps.py": "# 0 c, 1 dsa, 2 os, 3 ml\ng = [[1, 2], [3], [3], []]\nleft = [0, 1, 1, 2]\n"
+    },
+    "code": "from deps import g, left\nready = [0]\nfor c in ready:\n    for d in g[c]:\n        left[d] -= 1\n        if left[d] == 0:\n            ready.append(d)",
+    "watch": [
+      "c",
+      "left",
+      "ready"
+    ],
+    "rows": [
+      [
+        "–",
+        "[0, 1, 1, 2]",
+        "[0]"
+      ],
+      [
+        "0",
+        "[0, 0, 0, 2]",
+        "[0, 1, 2]"
+      ],
+      [
+        "1",
+        "[0, 0, 0, 1]",
+        "[0, 1, 2]"
+      ],
+      [
+        "2",
+        "[0, 0, 0, 0]",
+        "[0, 1, 2, 3]"
+      ],
+      [
+        "3",
+        "[0, 0, 0, 0]",
+        "[0, 1, 2, 3]"
+      ]
+    ],
+    "blank": [
+      2,
+      2
+    ],
+    "options": [
+      "[0, 1, 2]",
+      "[0, 1, 2, 3]",
+      "[0, 1, 3]",
+      "[1, 2, 3]"
+    ],
+    "answer": "[0, 1, 2]",
+    "explanation": "Finishing DSA (1) drops ML's count from 2 to 1, not 0, so ML still waits. It joins ready only once OS (2) is done too."
+  },
+  {
+    "id": "dsa-graphs-018",
+    "type": "predict",
+    "topic": "graphs",
+    "level": 3,
+    "hook": "DSA needs OS, and OS needs DSA. What gets done?",
+    "files": {
+      "courses.py": "# each course: what it unlocks\ng = {\"c\": [\"dsa\"],\n     \"dsa\": [\"os\"],\n     \"os\": [\"dsa\", \"ml\"],\n     \"ml\": []}\n",
+      "prep.py": "from courses import g\nleft = {c: 0 for c in g}\nfor c in g:\n    for d in g[c]:\n        left[d] += 1\nready = [c for c in left\n         if left[c] == 0]\n"
+    },
+    "code": "from prep import g, left, ready\nfor c in ready:\n    for d in g[c]:\n        left[d] -= 1\n        if left[d] == 0:\n            ready.append(d)\nprint(ready)",
+    "options": [
+      "['c']",
+      "['c', 'dsa']",
+      "['c', 'dsa', 'os', 'ml']",
+      "['c', 'ml']"
+    ],
+    "answer": "['c']",
+    "explanation": "After C, DSA still waits for OS, and OS waits for DSA, so neither count reaches 0, and ML waits behind OS. Kahn's stops with only one course done.",
+    "body": "That's how Kahn's algorithm spots a cycle in a directed graph: if `ready` ends shorter than the graph, some nodes wait on each other in a loop. No topological order exists then, and no syllabus can be finished."
+  },
+  {
+    "id": "dsa-graphs-019",
+    "type": "order",
+    "topic": "graphs",
+    "level": 3,
+    "doodle": "chai",
+    "hook": "Boil before the tea, wash cups before pouring. Rebuild the planner.",
+    "files": {
+      "chai.py": "# each step: what it unlocks\ng = {\"boil\": [\"tea\"],\n     \"tea\": [\"milk\"],\n     \"milk\": [\"pour\"],\n     \"cups\": [\"pour\"],\n     \"pour\": []}\n",
+      "prep.py": "from chai import g\nleft = {c: 0 for c in g}\nfor c in g:\n    for d in g[c]:\n        left[d] += 1\nready = [c for c in left\n         if left[c] == 0]\n"
+    },
+    "code": "from prep import g, left, ready\nfor c in ready:\n    for d in g[c]:\n        left[d] -= 1\n        if left[d] == 0:\n            ready.append(d)\nprint(ready)",
+    "output": "['boil', 'cups', 'tea', 'milk', 'pour']",
+    "explanation": "Take each ready step; every step it unlocks waits for one less and joins ready at 0. Check before subtracting, and nothing new ever joins."
+  },
+  {
+    "id": "dsa-graphs-020",
+    "type": "predict",
+    "topic": "graphs",
+    "level": 2,
+    "hook": "Direct to Kochi, or change at Mumbai? Which costs less?",
+    "files": {
+      "fares.py": "fare = {\"Delhi\": {\"Kochi\": 9000,\n                  \"Mumbai\": 4000},\n        \"Mumbai\": {\"Kochi\": 3500},\n        \"Kochi\": {}}\n"
+    },
+    "code": "from fares import fare\ndirect = fare[\"Delhi\"][\"Kochi\"]\nhop1 = fare[\"Delhi\"][\"Mumbai\"]\nhop2 = fare[\"Mumbai\"][\"Kochi\"]\nprint(direct, hop1 + hop2)",
+    "options": [
+      "9000 7500",
+      "9000 3500",
+      "7500 9000",
+      "9000 16500"
+    ],
+    "answer": "9000 7500",
+    "explanation": "Direct costs 9000; via Mumbai it's 4000 + 3500 = 7500. Two flights beat one, so counting hops, as BFS does, picks the wrong route here.",
+    "body": "In a weighted graph a path's length is the sum of its edge weights, and the **shortest path** is the one with the smallest sum, even if it takes more edges. BFS counts edges, so it only works when every edge weighs the same. For real weights, the next cards build **Dijkstra's algorithm**."
+  },
+  {
+    "id": "dsa-graphs-021",
+    "type": "syntax",
+    "topic": "graphs",
+    "level": 3,
+    "note": "dist only ever goes down",
+    "hook": "A quicker way to Pune just turned up. Update the record?",
+    "code": "dist = {\"Diu\": 1, \"Pune\": 5}\ndef relax(v, new):\n    if new < dist[v]:\n        dist[v] = new\nrelax(\"Pune\", dist[\"Diu\"] + 2)\nrelax(\"Diu\", dist[\"Pune\"] + 4)\nprint(dist)",
+    "output": "{'Diu': 1, 'Pune': 3}",
+    "body": "Dijkstra keeps `dist`: the shortest trip found so far to each town. To **relax** an edge u → v of weight w: if going through u, `dist[u] + w`, beats `dist[v]`, write it down. Diu → Pune, 2 hours, gives 1 + 2 = 3, better than 5. Pune → Diu gives 3 + 4 = 7: no change."
+  },
+  {
+    "id": "dsa-graphs-022",
+    "type": "syntax",
+    "topic": "graphs",
+    "level": 3,
+    "hook": "Always explore from the closest town you know. Let a heap choose.",
+    "files": {
+      "roads.py": "from heapq import heappop\ng = {\"Goa\": {\"Pune\": 5, \"Diu\": 1},\n     \"Diu\": {\"Pune\": 2, \"Una\": 9},\n     \"Pune\": {\"Una\": 3},\n     \"Una\": {}}\ndist = {town: 99 for town in g}\ndist[\"Goa\"] = 0\n",
+      "relax.py": "from heapq import heappush\nfrom roads import dist\nheap = [(0, \"Goa\")]\ndef relax(v, new):\n    if new < dist[v]:\n        dist[v] = new\n        heappush(heap, (new, v))\n"
+    },
+    "code": "from roads import g, dist, heappop\nfrom relax import heap, relax\nwhile heap:\n    d, u = heappop(heap)\n    for v, w in g[u].items():\n        relax(v, d + w)\nprint(dist)",
+    "output": "{'Goa': 0, 'Diu': 1, 'Pune': 3, 'Una': 6}",
+    "body": "**Dijkstra's algorithm**: a heap of `(distance, town)` pairs hands out the closest town known; relax its roads, and push every improvement. 99 means \"not reached yet\". Goa → Diu → Pune → Una takes 6 hours, beating 8 and 10. It runs in O(E log V): each road is relaxed about once, and a push costs O(log V)."
+  },
+  {
+    "id": "dsa-graphs-023",
+    "type": "truefalse",
+    "topic": "graphs",
+    "level": 3,
+    "hook": "The first time a town leaves the heap, its distance is final.",
+    "answer": "True",
+    "explanation": "The heap hands out the smallest distance waiting. Any other route goes through a town at least that far, and roads only add time, so nothing found later can beat it.",
+    "body": "This is why Dijkstra works, and why it needs weights of 0 or more. A town can sit in the heap twice; its second, bigger entry is out of date and improves nothing.",
+    "proof": "import random\nfrom heapq import heappush, heappop\nok = True\nfor trial in range(300):\n    n = 6\n    g = {u: [(random.randrange(n), random.randint(0, 9))\n             for _ in range(3)] for u in range(n)}\n    dist = [0] + [float(\"inf\")] * (n - 1)\n    first, heap = {}, [(0, 0)]\n    while heap:\n        d, u = heappop(heap)\n        first.setdefault(u, d)\n        for v, w in g[u]:\n            if d + w < dist[v]:\n                dist[v] = d + w\n                heappush(heap, (d + w, v))\n    ok = ok and all(first[u] == dist[u] for u in first)\nprint(ok)"
+  },
+  {
+    "id": "dsa-graphs-024",
+    "type": "predict",
+    "topic": "graphs",
+    "level": 3,
+    "hook": "The direct road to Una takes 7 hours. What does Dijkstra find?",
+    "files": {
+      "roads.py": "from heapq import heappop\ng = {\n    \"Leh\": {\"Una\": 7, \"Kota\": 2},\n    \"Kota\": {\"Una\": 4, \"Puri\": 1},\n    \"Puri\": {\"Una\": 1}, \"Una\": {}}\ndist = {town: 99 for town in g}\ndist[\"Leh\"] = 0\n",
+      "relax.py": "from heapq import heappush\nfrom roads import dist\nheap = [(0, \"Leh\")]\ndef relax(v, new):\n    if new < dist[v]:\n        dist[v] = new\n        heappush(heap, (new, v))\n"
+    },
+    "code": "from roads import g, dist, heappop\nfrom relax import heap, relax\nwhile heap:\n    d, u = heappop(heap)\n    for v, w in g[u].items():\n        relax(v, d + w)\nprint(dist)",
+    "options": [
+      "{'Leh': 0, 'Kota': 2, 'Puri': 3, 'Una': 4}",
+      "{'Leh': 0, 'Kota': 2, 'Puri': 3, 'Una': 7}",
+      "{'Leh': 0, 'Kota': 2, 'Puri': 3, 'Una': 6}",
+      "{'Leh': 0, 'Kota': 2, 'Puri': 3, 'Una': 99}"
+    ],
+    "answer": "{'Leh': 0, 'Kota': 2, 'Puri': 3, 'Una': 4}",
+    "explanation": "Una is relaxed three times: 7 direct, then 6 via Kota, then 4 via Kota and Puri. Each better route overwrites the last, and 2 + 1 + 1 = 4 wins."
+  },
+  {
+    "id": "dsa-graphs-025",
+    "type": "quiz",
+    "topic": "graphs",
+    "level": 3,
+    "hook": "One road gives you 5 hours back. Can Dijkstra cope?",
+    "options": [
+      "No: a town it already finished could get cheaper",
+      "Yes: smaller weights only make trips shorter",
+      "Yes, as long as the heap is big enough",
+      "No: heapq refuses negative numbers"
+    ],
+    "answer": "No: a town it already finished could get cheaper",
+    "explanation": "Dijkstra trusts that more roads only add time, so a town is final once popped. A negative edge breaks that. Bellman-Ford, which relaxes every edge V − 1 times, handles negative weights."
+  },
+  {
+    "id": "dsa-graphs-026",
+    "type": "quiz",
+    "topic": "graphs",
+    "level": 2,
+    "hook": "Cheapest fare, fewest metro stops, a course order. Which tools?",
+    "options": [
+      "Dijkstra, BFS, topological sort",
+      "BFS, Dijkstra, topological sort",
+      "Dijkstra, DFS, BFS",
+      "Topological sort, BFS, Dijkstra"
+    ],
+    "answer": "Dijkstra, BFS, topological sort",
+    "explanation": "Fares are weights, so Dijkstra. Stops all count the same, so BFS is enough, O(V + E). \"This before that\" is a topological sort, which works only when there's no cycle."
+  },
+  {
+    "id": "dsa-graphs-027",
+    "type": "trace",
+    "topic": "graphs",
+    "level": 3,
+    "mood": "arcade",
+    "note": "99 means not reached yet",
+    "hook": "Boss level: four towns, one heap. What does dist hold here?",
+    "files": {
+      "roads.py": "from heapq import heappop\n# 0 Goa, 1 Pune, 2 Kota, 3 Diu\ng = [[(1, 1), (2, 4)], [(2, 2)],\n     [(3, 1)], []]\ndist = [0, 99, 99, 99]\n",
+      "relax.py": "from heapq import heappush\nfrom roads import dist\nheap = [(0, 0)]\ndef relax(v, new):\n    if new < dist[v]:\n        dist[v] = new\n        heappush(heap, (new, v))\n"
+    },
+    "code": "from roads import g, dist, heappop\nfrom relax import heap, relax\nwhile heap:\n    d, u = heappop(heap)\n    if d > dist[u]: continue\n    for v, w in g[u]:\n        relax(v, d + w)",
+    "watch": [
+      "d",
+      "u",
+      "dist"
+    ],
+    "rows": [
+      [
+        "–",
+        "–",
+        "[0, 99, 99, 99]"
+      ],
+      [
+        "0",
+        "0",
+        "[0, 1, 4, 99]"
+      ],
+      [
+        "1",
+        "1",
+        "[0, 1, 3, 99]"
+      ],
+      [
+        "3",
+        "2",
+        "[0, 1, 3, 4]"
+      ],
+      [
+        "4",
+        "2",
+        "[0, 1, 3, 4]"
+      ],
+      [
+        "4",
+        "3",
+        "[0, 1, 3, 4]"
+      ]
+    ],
+    "blank": [
+      2,
+      2
+    ],
+    "options": [
+      "[0, 1, 3, 99]",
+      "[0, 1, 4, 99]",
+      "[0, 1, 3, 4]",
+      "[0, 3, 1, 99]"
+    ],
+    "answer": "[0, 1, 3, 99]",
+    "explanation": "Pune (1) is closest, so it pops next, and its road to Kota gives 1 + 2 = 3, beating 4. Later the old (4, 2) entry pops, is out of date, and is skipped.",
+    "body": "This is the full loop: pop the closest, skip it if a better distance was already found (`d > dist[u]`), else relax its roads. Real code writes `float(\"inf\")` instead of 99."
+  },
+  {
+    "id": "dsa-graphs-028",
+    "type": "syntax",
+    "topic": "graphs",
+    "level": 3,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: can a student finish every course on this list?",
+    "files": {
+      "courses.py": "# each course: what it unlocks\ng = {\"c\": [\"dsa\", \"os\"],\n     \"maths\": [\"dsa\", \"dbms\"],\n     \"dsa\": [\"ml\"], \"os\": [\"cn\"],\n     \"dbms\": [\"ml\"], \"ml\": [],\n     \"cn\": []}\n",
+      "prep.py": "from courses import g\nleft = {c: 0 for c in g}\nfor c in g:\n    for d in g[c]:\n        left[d] += 1\nready = [c for c in left\n         if left[c] == 0]\n"
+    },
+    "code": "from prep import g, left, ready\nfor c in ready:\n    for d in g[c]:\n        left[d] -= 1\n        if left[d] == 0:\n            ready.append(d)\nif len(ready) == len(g):\n    print(\"Yes:\", ready)\nelse:\n    print(\"No: a cycle blocks it\")",
+    "output": "Yes: ['c', 'maths', 'os', 'dsa', 'dbms', 'cn', 'ml']",
+    "body": "Now write it in a real file: courses.py, prep.py and this. Kahn's algorithm takes courses as they become free; if any are left over, they wait on each other in a cycle. Then make `\"ml\"` unlock `\"c\"` and run it again. That's LeetCode's Course Schedule, in O(V + E)."
+  }
+]
