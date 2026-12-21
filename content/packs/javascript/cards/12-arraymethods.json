@@ -1,1 +1,475 @@
-[]
+[
+  {
+    "id": "js-arraymethods-001",
+    "type": "syntax",
+    "topic": "arraymethods",
+    "level": 1,
+    "doodle": "chai",
+    "hook": "That for...of loop, written as one line on the array.",
+    "code": "const snacks = ['chai', 'samosa'];\nsnacks.forEach((snack) =>\n  console.log(`One ${snack}`)\n);",
+    "output": "One chai\nOne samosa",
+    "body": "Arrays come with functions built in, called **methods**: you've met `.push()` and `.sort()`. `.forEach()` takes a function and runs it once for each item, handing the item in. Same job as `for (const snack of snacks)`, no loop to write. Every method in this topic is a short way to write a loop you already know."
+  },
+  {
+    "id": "js-arraymethods-002",
+    "type": "quiz",
+    "topic": "arraymethods",
+    "level": 1,
+    "doodle": "question",
+    "hook": "Which loop does exactly what this forEach does?",
+    "code": "const runs = [4, 6];\nruns.forEach((run) =>\n  console.log(run)\n);",
+    "options": [
+      "for (const run of runs) { console.log(run); }",
+      "for (const run in runs) { console.log(run); }",
+      "console.log(runs);"
+    ],
+    "answer": "for (const run of runs) { console.log(run); }",
+    "explanation": "forEach hands over each item, one at a time, like for...of. for...in hands over positions (0, 1), and console.log(runs) prints the whole array once."
+  },
+  {
+    "id": "js-arraymethods-003",
+    "type": "syntax",
+    "topic": "arraymethods",
+    "level": 2,
+    "doodle": "star",
+    "hook": "Need the position too? forEach hands it over as well.",
+    "note": "item first, then position",
+    "code": "const names = ['Riya', 'Dev'];\nnames.forEach((name, index) => {\n  console.log(index + 1, name);\n});",
+    "output": "1 Riya\n2 Dev",
+    "body": "forEach calls your function with the item **and** its position, so a second parameter catches the position, starting at 0. Most of the time you only need the item, and one parameter is enough: the extra values are simply ignored. map, filter and find pass it too."
+  },
+  {
+    "id": "js-arraymethods-004",
+    "type": "syntax",
+    "topic": "arraymethods",
+    "level": 1,
+    "doodle": "arrow",
+    "hook": "The push-in-a-loop trick, folded into one method.",
+    "code": "const prices = [10, 20, 30];\nconst doubled = prices.map(\n  (price) => price * 2\n);\nconsole.log(doubled);",
+    "output": "[ 20, 40, 60 ]",
+    "body": "In Loops you built this with an empty array, a `for...of` and a `.push()`. `.map()` does all three: it runs your function on each item and collects every answer, in order, into a **new** array. Whatever the function returns is what goes in."
+  },
+  {
+    "id": "js-arraymethods-005",
+    "type": "predict",
+    "topic": "arraymethods",
+    "level": 1,
+    "hook": "Five bonus marks for everyone. Did the old array change?",
+    "code": "const marks = [40, 55, 70];\nconst bonus = marks.map(\n  (mark) => mark + 5\n);\nconsole.log(marks);",
+    "options": [
+      "[ 40, 55, 70 ]",
+      "[ 45, 60, 75 ]",
+      "undefined",
+      "Error"
+    ],
+    "answer": "[ 40, 55, 70 ]",
+    "explanation": "map builds a brand-new array, here called bonus. It reads marks but never changes it, so marks still holds 40, 55 and 70."
+  },
+  {
+    "id": "js-arraymethods-006",
+    "type": "predict",
+    "topic": "arraymethods",
+    "level": 1,
+    "doodle": "chai",
+    "hook": "Numbers go in. What kind of array comes out?",
+    "code": "const cups = [2, 3];\nconst orders = cups.map(\n  (cup) => `${cup} chai`\n);\nconsole.log(orders);",
+    "options": [
+      "[ '2 chai', '3 chai' ]",
+      "[ 2, 3 ]",
+      "2 chai\n3 chai",
+      "[ 'chai', 'chai' ]"
+    ],
+    "answer": "[ '2 chai', '3 chai' ]",
+    "explanation": "Each number becomes whatever the arrow returns: a piece of text. The new array holds text, so Node shows each item in single quotes."
+  },
+  {
+    "id": "js-arraymethods-007",
+    "type": "truefalse",
+    "topic": "arraymethods",
+    "level": 1,
+    "hook": "map always gives back as many items as it was given.",
+    "answer": "True",
+    "explanation": "map runs the function once per item and keeps every answer, so 3 items in means 3 items out. It changes items; it never drops any.",
+    "proof": "const names = ['Riya', 'Dev', 'Zoya'];\nconst firsts = names.map(\n  (name) => name[0]\n);\nconsole.log(firsts.length === 3);"
+  },
+  {
+    "id": "js-arraymethods-008",
+    "type": "predict",
+    "topic": "arraymethods",
+    "level": 2,
+    "note": "forEach gives nothing back",
+    "hook": "forEach instead of map. What lands in doubled?",
+    "code": "const prices = [10, 20];\nconst doubled = prices.forEach(\n  (price) => price * 2\n);\nconsole.log(doubled);",
+    "options": [
+      "undefined",
+      "[ 20, 40 ]",
+      "[ 10, 20 ]",
+      "Error"
+    ],
+    "answer": "undefined",
+    "explanation": "forEach runs the function for each item, then throws the answers away. It returns nothing, so doubled is undefined. map is the one that collects answers."
+  },
+  {
+    "id": "js-arraymethods-009",
+    "type": "syntax",
+    "topic": "arraymethods",
+    "level": 1,
+    "doodle": "tick",
+    "hook": "Keep only the passing marks, without writing the if.",
+    "code": "const marks = [35, 72, 90];\nconst passed = marks.filter(\n  (mark) => mark >= 40\n);\nconsole.log(passed);",
+    "output": "[ 72, 90 ]",
+    "body": "`.filter()` is the push-inside-an-if pattern from Loops. Your function answers a yes-or-no question about each item: `true` keeps it, `false` leaves it out. The kept items go, unchanged, into a new array. 35 fails the test, so it's dropped."
+  },
+  {
+    "id": "js-arraymethods-010",
+    "type": "predict",
+    "topic": "arraymethods",
+    "level": 1,
+    "doodle": "samosa",
+    "hook": "Only the dishes with long names. What's kept?",
+    "code": "const menu = ['idli', 'vada pav'];\nconst long = menu.filter(\n  (dish) => dish.length > 4\n);\nconsole.log(long);",
+    "options": [
+      "[ 'vada pav' ]",
+      "vada pav",
+      "[ 8 ]",
+      "[ false, true ]"
+    ],
+    "answer": "[ 'vada pav' ]",
+    "explanation": "filter keeps the items themselves, not the test's answers. 'idli' has 4 letters, not more than 4, so only 'vada pav' stays, still inside an array."
+  },
+  {
+    "id": "js-arraymethods-011",
+    "type": "bug",
+    "topic": "arraymethods",
+    "level": 1,
+    "doodle": "bug",
+    "hook": "Should keep the passing marks. Out come trues and falses.",
+    "code": "const marks = [35, 72, 90];\nconst passed = marks.map(\n  (mark) => mark >= 40\n);\nconsole.log(passed);",
+    "fix": "const marks = [35, 72, 90];\nconst passed = marks.filter(\n  (mark) => mark >= 40\n);\nconsole.log(passed);",
+    "output": "[ false, true, true ]",
+    "explanation": "map keeps the arrow's answer for every mark, so you get true or false three times. filter uses that answer to decide which marks to keep."
+  },
+  {
+    "id": "js-arraymethods-012",
+    "type": "syntax",
+    "topic": "arraymethods",
+    "level": 1,
+    "doodle": "question",
+    "hook": "Not every match, just the first one. Meet find.",
+    "code": "const marks = [35, 72, 90];\nconst first = marks.find(\n  (mark) => mark >= 40\n);\nconsole.log(first);",
+    "output": "72",
+    "body": "`.find()` asks the same yes-or-no question as filter, but stops at the first `true` and hands back that item **itself**, not an array. 90 passes too, but find never gets that far. If no item passes, you get `undefined`."
+  },
+  {
+    "id": "js-arraymethods-013",
+    "type": "predict",
+    "topic": "arraymethods",
+    "level": 1,
+    "hook": "Two prices are over 50. What does find hand back?",
+    "code": "const prices = [30, 80, 120];\nconst pricey = prices.find(\n  (price) => price > 50\n);\nconsole.log(pricey);",
+    "options": [
+      "80",
+      "[ 80, 120 ]",
+      "[ 80 ]",
+      "120"
+    ],
+    "answer": "80",
+    "explanation": "find stops at the first item that passes, 80, and gives back just that number. No brackets: it's an item, not an array. filter would give [ 80, 120 ]."
+  },
+  {
+    "id": "js-arraymethods-014",
+    "type": "predict",
+    "topic": "arraymethods",
+    "level": 1,
+    "doodle": "question",
+    "hook": "Looking for idli on a menu that has none.",
+    "code": "const menu = ['chai', 'dosa'];\nconst found = menu.find(\n  (dish) => dish === 'idli'\n);\nconsole.log(found);",
+    "options": [
+      "undefined",
+      "-1",
+      "[]",
+      "Error"
+    ],
+    "answer": "undefined",
+    "explanation": "No dish passes the test, so find has nothing to hand back: undefined. -1 is what indexOf says for a missing item; find doesn't do that."
+  },
+  {
+    "id": "js-arraymethods-015",
+    "type": "syntax",
+    "topic": "arraymethods",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "Did anyone fail? Did everyone pass? Ask in one word.",
+    "code": "const marks = [35, 72, 90];\nconst pass = (mark) => mark >= 40;\nconsole.log(marks.some(pass));\nconsole.log(marks.every(pass));",
+    "output": "true\nfalse",
+    "body": "`.some()` says `true` if **at least one** item passes. `.every()` says `true` only if **all** of them do. Here the test is a named arrow, `pass`, handed over without brackets, like `twice(cheer)` in Functions. 72 passes, so some is true; 35 fails, so every is false."
+  },
+  {
+    "id": "js-arraymethods-016",
+    "type": "truefalse",
+    "topic": "arraymethods",
+    "level": 2,
+    "hook": "An empty array passes every test, says every().",
+    "answer": "True",
+    "explanation": "every looks for an item that fails. An empty array has none, so it answers true. some answers false: it found no item that passes.",
+    "proof": "const marks = [];\nconst pass = (mark) => mark >= 40;\nconsole.log(marks.every(pass));"
+  },
+  {
+    "id": "js-arraymethods-017",
+    "type": "syntax",
+    "topic": "arraymethods",
+    "level": 1,
+    "doodle": "samosa",
+    "hook": "The shopkeeper's running total, as one method.",
+    "note": "0 is where sum starts",
+    "code": "const bills = [120, 80, 50];\nconst total = bills.reduce(\n  (sum, bill) => sum + bill,\n  0\n);\nconsole.log(total);",
+    "output": "250",
+    "body": "`.reduce()` boils a whole array down to one value. The `0` is the **starting value**, like `let total = 0` before a loop. Each round, your function gets the total so far (`sum`) and the next item, and its answer becomes the new sum: 120, then 200, then 250."
+  },
+  {
+    "id": "js-arraymethods-018",
+    "type": "quiz",
+    "topic": "arraymethods",
+    "level": 1,
+    "hook": "In this reduce, what does the 0 do?",
+    "code": "const bills = [120, 80];\nconst total = bills.reduce(\n  (sum, bill) => sum + bill,\n  0\n);",
+    "options": [
+      "Gives sum its value for the first round",
+      "Picks item 0, the first bill",
+      "Stops reduce after 0 rounds",
+      "Is what reduce returns if it fails"
+    ],
+    "answer": "Gives sum its value for the first round",
+    "explanation": "The value after the function is where sum starts. Round one adds the first bill to 0, and each answer is passed on as the next sum."
+  },
+  {
+    "id": "js-arraymethods-019",
+    "type": "predict",
+    "topic": "arraymethods",
+    "level": 1,
+    "hook": "100 in the wallet, then two snacks. What's left?",
+    "code": "const spent = [20, 30];\nconst left = spent.reduce(\n  (money, cost) => money - cost,\n  100\n);\nconsole.log(left);",
+    "options": [
+      "50",
+      "-10",
+      "150",
+      "100"
+    ],
+    "answer": "50",
+    "explanation": "money starts at 100. Round one: 100 - 20 is 80. Round two: 80 - 30 is 50. Without the 100, money would start at 20, giving 20 - 30, which is -10."
+  },
+  {
+    "id": "js-arraymethods-020",
+    "type": "bug",
+    "topic": "arraymethods",
+    "level": 2,
+    "doodle": "chai",
+    "hook": "Counting letters on the menu. The answer is chai4.",
+    "code": "const add = (total, dish) =>\n  total + dish.length;\nconst menu = ['chai', 'dosa'];\nconst size = menu.reduce(add);\nconsole.log(size);",
+    "fix": "const add = (total, dish) =>\n  total + dish.length;\nconst menu = ['chai', 'dosa'];\nconst size = menu.reduce(add, 0);\nconsole.log(size);",
+    "output": "chai4",
+    "explanation": "With no starting value, reduce uses the first item, 'chai', as total and only adds dosa's length. 'chai' + 4 glues text into chai4. Starting at 0 gives 8.",
+    "body": "Leave out the starting value and reduce uses the **first item** as the start. With numbers to add up, that happens to work. With anything else, it quietly goes wrong. So always give reduce a starting value: it's one tiny `, 0`."
+  },
+  {
+    "id": "js-arraymethods-021",
+    "type": "bug",
+    "topic": "arraymethods",
+    "level": 2,
+    "doodle": "bug",
+    "hook": "Add a tip to every bill. Out comes undefined, twice.",
+    "note": "braces? then return!",
+    "code": "const bills = [100, 200];\nconst paid = bills.map((bill) => {\n  const tip = bill / 10;\n  bill + tip;\n});\nconsole.log(paid);",
+    "fix": "const bills = [100, 200];\nconst paid = bills.map((bill) => {\n  const tip = bill / 10;\n  return bill + tip;\n});\nconsole.log(paid);",
+    "output": "[ undefined, undefined ]",
+    "explanation": "With { }, an arrow returns nothing unless you write return. So each round hands map undefined, and map keeps exactly what it's handed.",
+    "body": "The bug from Functions, now inside map, where it's even easier to miss: you still get an array, just full of `undefined`. Seeing `[ undefined, undefined ]` from a map? Look for `=> {` with no `return`."
+  },
+  {
+    "id": "js-arraymethods-022",
+    "type": "syntax",
+    "topic": "arraymethods",
+    "level": 1,
+    "doodle": "train",
+    "hook": "Filter, then map, one after another, like train cars.",
+    "code": "const marks = [35, 72, 90];\nconst result = marks\n  .filter((mark) => mark >= 40)\n  .map((mark) => mark + 5);\nconsole.log(result);",
+    "output": "[ 77, 95 ]",
+    "body": "filter gives back an array, and an array has methods, so you can call `.map()` straight on it. That's **chaining**. Read it top to bottom: keep the passes (72, 90), then add 5 to each. One method per line keeps it easy to read."
+  },
+  {
+    "id": "js-arraymethods-023",
+    "type": "predict",
+    "topic": "arraymethods",
+    "level": 2,
+    "hook": "Bonus first, then the pass check. Who gets through?",
+    "code": "const marks = [36, 50];\nconst result = marks\n  .map((mark) => mark + 5)\n  .filter((mark) => mark >= 40);\nconsole.log(result);",
+    "options": [
+      "[ 41, 55 ]",
+      "[ 55 ]",
+      "[ 50 ]",
+      "[ 36, 50 ]"
+    ],
+    "answer": "[ 41, 55 ]",
+    "explanation": "The chain runs top to bottom. map adds 5 first, so 36 becomes 41, and then 41 passes the test. Put filter first, and 36 would be dropped."
+  },
+  {
+    "id": "js-arraymethods-024",
+    "type": "order",
+    "topic": "arraymethods",
+    "level": 1,
+    "doodle": "samosa",
+    "hook": "A new snack joins the menu, then cheap ones get picked.",
+    "code": "const prices = [20, 45, 60];\nprices.push(30);\nconst cheap = prices.filter(\n  (price) => price < 50\n);\nconsole.log(cheap);",
+    "output": "[ 20, 45, 30 ]",
+    "explanation": "The array must exist before 30 is pushed in, and 30 is in the output, so the push comes before filter. The arrow sits inside filter's brackets, and the log comes last."
+  },
+  {
+    "id": "js-arraymethods-025",
+    "type": "syntax",
+    "topic": "arraymethods",
+    "level": 1,
+    "doodle": "cricket",
+    "hook": "Remember 10 sorting before 9? Here's the fix.",
+    "note": "a - b: small to big",
+    "code": "const runs = [10, 9, 1];\nruns.sort((a, b) => a - b);\nconsole.log(runs);",
+    "output": "[ 1, 9, 10 ]",
+    "body": "Give sort a function and it stops comparing as text. It hands your function two items, `a` and `b`. If the answer is **negative**, a goes first; if it's **positive**, b goes first. `10 - 9` is 1, positive, so 9 goes before 10. Here, short names like a and b are the usual habit."
+  },
+  {
+    "id": "js-arraymethods-026",
+    "type": "quiz",
+    "topic": "arraymethods",
+    "level": 2,
+    "hook": "Sort compares 4 and 9. a - b gives -5. Now what?",
+    "code": "const runs = [9, 4];\nruns.sort((a, b) => a - b);",
+    "options": [
+      "a, the 4, goes first",
+      "b, the 9, goes first",
+      "Both stay where they are",
+      "sort stops with an error"
+    ],
+    "answer": "a, the 4, goes first",
+    "explanation": "A negative answer means a goes first. 4 - 9 is -5, so 4 goes before 9. That's why a - b always puts the smaller number first."
+  },
+  {
+    "id": "js-arraymethods-027",
+    "type": "predict",
+    "topic": "arraymethods",
+    "level": 1,
+    "hook": "Flip it to b - a. Which order comes out?",
+    "code": "const prices = [15, 4, 30];\nprices.sort((a, b) => b - a);\nconsole.log(prices);",
+    "options": [
+      "[ 30, 15, 4 ]",
+      "[ 4, 15, 30 ]",
+      "[ 15, 30, 4 ]",
+      "Error"
+    ],
+    "answer": "[ 30, 15, 4 ]",
+    "explanation": "b - a is the other way round: whenever b is bigger, the answer is positive, so b goes first. Biggest first. [ 15, 30, 4 ] is the plain text sort."
+  },
+  {
+    "id": "js-arraymethods-028",
+    "type": "predict",
+    "topic": "arraymethods",
+    "level": 2,
+    "note": "sort changes the original!",
+    "hook": "Rank the marks into a new name. What's in marks now?",
+    "code": "const marks = [72, 35, 90];\nconst ranked = marks.sort(\n  (a, b) => b - a\n);\nconsole.log(marks);",
+    "options": [
+      "[ 90, 72, 35 ]",
+      "[ 72, 35, 90 ]",
+      "[ 35, 72, 90 ]",
+      "undefined"
+    ],
+    "answer": "[ 90, 72, 35 ]",
+    "explanation": "Unlike map and filter, sort doesn't build a new array. It rearranges marks itself, so the old order is gone, whatever name you save it under.",
+    "body": "`sort` hands back the same array it sorted. So `ranked` and `marks` are one array with two names, as in Arrays. To keep the original order, sort a copy: `[...marks].sort(...)`."
+  },
+  {
+    "id": "js-arraymethods-029",
+    "type": "truefalse",
+    "topic": "arraymethods",
+    "level": 2,
+    "hook": "After ranked = marks.sort(...), ranked is a separate copy.",
+    "answer": "False",
+    "explanation": "sort returns the very array it sorted, not a copy. ranked and marks are two names for one array, so === says true.",
+    "proof": "const marks = [72, 35, 90];\nconst ranked = marks.sort(\n  (a, b) => b - a\n);\nconsole.log(ranked !== marks);"
+  },
+  {
+    "id": "js-arraymethods-030",
+    "type": "predict",
+    "topic": "arraymethods",
+    "level": 2,
+    "hook": "No bills today. Add up the empty array.",
+    "code": "const bills = [];\nconst total = bills.reduce(\n  (sum, bill) => sum + bill\n);\nconsole.log(total);",
+    "options": [
+      "0",
+      "undefined",
+      "[]",
+      "Error"
+    ],
+    "answer": "Error",
+    "error": "TypeError",
+    "explanation": "With no starting value, reduce starts from the first item. An empty array has none, so JavaScript stops with a TypeError instead of guessing.",
+    "body": "Node says **TypeError: Reduce of empty array with no initial value**. An \"initial value\" is the starting value. Give one, `bills.reduce((sum, bill) => sum + bill, 0)`, and an empty array simply gives back 0. One more reason to always write it."
+  },
+  {
+    "id": "js-arraymethods-031",
+    "type": "syntax",
+    "topic": "arraymethods",
+    "level": 1,
+    "doodle": "cricket",
+    "hook": "A team of objects in, just their names out.",
+    "code": "const team = [\n  { name: 'Riya', runs: 45 },\n  { name: 'Dev', runs: 60 },\n];\nconsole.log(team.map(\n  (player) => player.name\n));",
+    "output": "[ 'Riya', 'Dev' ]",
+    "body": "Each item here is an object, so `player` is a whole object, and `player.name` reaches inside it. map keeps just that one value per player. It's the everyday way to pull one column out of a list of records: names for a scoreboard, prices for a bill."
+  },
+  {
+    "id": "js-arraymethods-032",
+    "type": "predict",
+    "topic": "arraymethods",
+    "level": 1,
+    "hook": "Who scored over 50? find answers with a whole object.",
+    "code": "const team = [\n  { name: 'Riya', runs: 45 },\n  { name: 'Dev', runs: 60 },\n];\nconsole.log(team.find(\n  (player) => player.runs > 50\n));",
+    "options": [
+      "{ name: 'Dev', runs: 60 }",
+      "Dev",
+      "[ { name: 'Dev', runs: 60 } ]",
+      "60"
+    ],
+    "answer": "{ name: 'Dev', runs: 60 }",
+    "explanation": "find hands back the item that passed, and each item is a whole object. To get just the name, you'd add .name on the end."
+  },
+  {
+    "id": "js-arraymethods-033",
+    "type": "predict",
+    "topic": "arraymethods",
+    "level": 2,
+    "mood": "arcade",
+    "doodle": "game",
+    "hook": "Boss level: drop the duds, double the gems, total it.",
+    "code": "const loot = [5, 20, 0, 15];\nconst score = loot\n  .filter((gem) => gem > 5)\n  .map((gem) => gem * 2)\n  .reduce((sum, gem) =>\n    sum + gem, 0);\nconsole.log(score);",
+    "options": [
+      "70",
+      "80",
+      "35",
+      "[ 40, 30 ]"
+    ],
+    "answer": "70",
+    "explanation": "filter keeps 20 and 15 (5 isn't more than 5). map doubles them to 40 and 30. reduce adds them up from 0 into one number: 70."
+  },
+  {
+    "id": "js-arraymethods-034",
+    "type": "syntax",
+    "topic": "arraymethods",
+    "level": 1,
+    "doodle": "rocket",
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: a menu that adds up and sorts itself.",
+    "code": "const menu = [\n  { dish: 'chai', cost: 15 },\n  { dish: 'dosa', cost: 60 },\n  { dish: 'idli', cost: 25 },\n];\nconst costs = menu.map(\n  (item) => item.cost\n);\nconst total = costs.reduce(\n  (sum, cost) => sum + cost, 0);\ncosts.sort((a, b) => b - a);\nconsole.log(total, costs);",
+    "output": "100 [ 60, 25, 15 ]",
+    "body": "Make a file called `menu.js`, type this in and run `node menu.js`. Then add a dish of your own. Bonus: chain `.filter()` and `.map()` on `menu` to list the dishes under 50, and use `.find()` to pick out the first dish over 50."
+  }
+]
