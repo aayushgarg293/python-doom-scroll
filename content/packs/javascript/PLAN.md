@@ -4,10 +4,10 @@ The map for the JavaScript pack, pack #3 in the same app, beside Python and
 SQL on the pack picker. Each pack keeps its own progress. The writers work from
 this file, so change it here first.
 
-**Status:** plan approved by Aayush. Waves 1–4 are written: topics 1–13
-(391 cards) and 76 facts, 467 cards in all, every one run on Node 26. The pack
-is on the pack picker. Next: wave 5 (topics 14–16: classes, `async`/`await`,
-mini projects as series).
+**Status:** plan approved by Aayush. All five waves are written: topics
+1–16 (473 cards, including the five project series, 33 parts) and 93 facts,
+566 cards in all, every one run on Node 26. The pack is on the pack picker.
+Next, once it has been used for a while: the browser stage (see the end).
 
 ## Who it's for
 
