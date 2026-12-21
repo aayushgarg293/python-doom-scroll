@@ -148,7 +148,9 @@ def lint_code(code: str, *, typed: bool = True) -> list[str]:
             problems.append(f"line {n}: ls -l shows owners, sizes and dates that differ on every machine")
         if re.search(r"\bgit\s+(?:--version|version)\b", stripped):
             problems.append(f"line {n}: git --version prints a different number on every machine")
-        for path in re.findall(r"(?:^|[\s=:'\"])(/[^\s'\";|&)]*)", stripped):
+        for path in re.findall(r"(?:^|[\s=:'\"<>])(/[^\s'\";|&)<>]*)", stripped):
+            if path == "/dev/null" and not typed:
+                continue  # hidden code may throw output away; a learner never types it
             if not (path == SHOWN_HOME or path.startswith(SHOWN_HOME + "/")):
                 problems.append(f"line {n} names {path}: cards stay inside {SHOWN_HOME}")
         if re.search(r"\brm\b[^;&|]*?\s(?:/|~|~/|\.\.|\.\./?|\*|/home/riya/?)(?:\s|$)", stripped + " "):

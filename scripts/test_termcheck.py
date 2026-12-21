@@ -124,6 +124,12 @@ class Lint(unittest.TestCase):
         self.assertRefused("whoami", "machine")
         self.assertRefused("echo hi \\", "one line")
         self.assertRefused("nano menu.txt", "editor")
+        self.assertRefused("cat menu.txt >/etc/menu", "stay inside")
+        self.assertRefused("git log >/dev/null", "stay inside")  # a learner never types it
+
+    def test_hidden_code_may_drop_output(self) -> None:
+        for code in ("git log >/dev/null 2>&1", "git log 2> /dev/null"):
+            self.assertEqual(termcheck.lint_code(code, typed=False), [], code)
 
     def test_allows(self) -> None:
         for code in ("cd ~/chai-shop", "cat /home/riya/menu.txt", "rm -r old-menus", "git push -u origin main",
