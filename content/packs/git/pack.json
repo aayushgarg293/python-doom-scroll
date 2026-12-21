@@ -349,6 +349,7 @@
     "cards/16-commit.json",
     "cards/17-log.json",
     "cards/18-diff.json",
+    "cards/19-ignore.json",
     "cards/history.json",
     "cards/world.json"
   ]
