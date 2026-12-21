@@ -695,7 +695,7 @@
     "doodle": "sparkle",
     "mood": "zine",
     "hook": "The rulebook behind 0.1 + 0.2 was written in 1985.",
-    "body": "A floating-point number is a number with a decimal point, stored in binary (just 0s and 1s). IEEE 754, the standard for storing them, came out in 1985. William Kahan led the work, and in 1989 he won the Turing Award, computing's top prize, for his work on numbers in computers. It's why `0.1 + 0.2` gives `0.30000000000000004` in Python and most other languages.",
+    "body": "A floating-point number is a number with a decimal point, stored in binary (just 0s and 1s). IEEE 754, the standard for storing them, came out in 1985. William Kahan led the work, and won the 1989 Turing Award for his work on numbers in computers. It's why `0.1 + 0.2` gives `0.30000000000000004` in Python and most other languages.",
     "note": "same surprise everywhere"
   },
   {
