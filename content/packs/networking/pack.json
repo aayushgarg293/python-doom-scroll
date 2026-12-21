@@ -161,6 +161,8 @@
     "cards/03-ip.json",
     "cards/04-subnets.json",
     "cards/05-ports.json",
+    "cards/06-tcpudp.json",
+    "cards/07-dns.json",
     "cards/history.json"
   ]
 }

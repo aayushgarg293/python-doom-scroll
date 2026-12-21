@@ -126,5 +126,59 @@
     "hook": "Your call to another continent probably crossed the sea floor.",
     "body": "Almost all data between continents travels through cables on the ocean floor, not satellites. Out at sea they're about as thick as a garden hose, and thousands of kilometres long. Ships fix them when anchors or earthquakes cut them.",
     "source": "TeleGeography, Submarine Cable FAQs"
+  },
+  {
+    "id": "net-history-015",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "hook": "Before DNS, the whole network shared one text file.",
+    "body": "In the ARPANET days, every computer's name and address sat in a single file, HOSTS.TXT, kept at SRI in California. Every computer downloaded fresh copies. As the network grew, the file couldn't keep up.",
+    "source": "RFC 952 (DoD Internet Host Table Specification, 1985); RFC 1034, section 2.1 (the history of HOSTS.TXT)"
+  },
+  {
+    "id": "net-history-016",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "hook": "DNS was invented in 1983 to replace that file.",
+    "body": "Paul Mockapetris designed the Domain Name System, published as RFC 882 and 883 in November 1983. Instead of one file, names were split into a tree, with each part looked after by its own owners. It still works that way.",
+    "source": "RFC 882 and RFC 883 (P. Mockapetris, November 1983)"
+  },
+  {
+    "id": "net-history-017",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "hook": "Every web address secretly ends in a dot.",
+    "body": "The full name of chai.example is really `chai.example.`, with a final dot standing for the root of DNS. Your browser and resolver add it quietly. Type it with the dot, and it usually still works.",
+    "source": "RFC 1034, section 3.1 (absolute names end in the root's empty label)"
+  },
+  {
+    "id": "net-history-018",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "hook": "IPv6 was written down in 1998.",
+    "body": "The IPv6 standard, RFC 2460, came out in December 1998, long before IPv4 ran out. It took years to catch on; today a large share of traffic to big websites uses it. RFC 8200 replaced it in 2017.",
+    "source": "RFC 2460 (December 1998); RFC 8200 (July 2017)"
+  },
+  {
+    "id": "net-history-019",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "hook": "For decades, one man kept the internet's numbers.",
+    "body": "Jon Postel looked after the lists of addresses, port numbers and protocol numbers, a job later called IANA. He also edited the RFCs for nearly 30 years. When he died in 1998, Vint Cerf wrote RFC 2468, \"I remember IANA\".",
+    "source": "RFC 2468 (V. Cerf, \"I remember IANA\", October 1998)"
+  },
+  {
+    "id": "net-history-020",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "hook": "A famous DNS address launched on April Fools' Day.",
+    "body": "Cloudflare opened its public DNS resolver at `1.1.1.1` on 1 April 2018, a date picked on purpose: 4/1, and the address is all 1s. It's easy to type when your provider's DNS is having a bad day.",
+    "source": "Cloudflare blog, \"Announcing 1.1.1.1\" (1 April 2018)"
   }
 ]
