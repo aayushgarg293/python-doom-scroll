@@ -190,5 +190,61 @@
     "doodle": "speech",
     "hook": "Node's creator gave a talk about ten things he regretted.",
     "body": "In June 2018, at JSConf EU in Berlin, Ryan Dahl gave a talk called \"10 Things I Regret About Node.js\". He went through early design choices he wished he had made differently. At the end he showed **Deno**, a new **runtime** (a program that runs JavaScript outside a browser) built to fix them."
+  },
+  {
+    "id": "js-history-022",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "JavaScript's objects copied an idea from a little-known language.",
+    "body": "Brendan Eich has said JavaScript's main ingredients were functions like Scheme's and **prototypes** like those of **Self**, a research language from the 1980s. A prototype is an object that another object can borrow from: if an object lacks what you ask for, JavaScript checks its prototype next. That's how every array gets `push` without keeping its own copy."
+  },
+  {
+    "id": "js-history-023",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "tick",
+    "hook": "JavaScript's rulebook only learned to catch errors in 1999.",
+    "body": "The `try` and `catch` you're about to meet joined the rulebook in its third edition, **ES3**, adopted in December 1999. Code inside `try` runs, and if something goes wrong, `catch` gets the error instead of the script just stopping. The same edition added **regular expressions**, a mini language for searching text, and tighter rules for errors."
+  },
+  {
+    "id": "js-history-024",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "sparkle",
+    "hook": "map and filter started life as one browser's extras.",
+    "body": "In November 2005, Firefox 1.5 gave arrays `forEach`, `map` and `filter`, as extras only Mozilla's JavaScript had. `reduce` followed in a later version. Other browsers copied them, and **ES5**, in December 2009, wrote them into the rulebook. Internet Explorer got them in IE9, in 2011. Until then, many coders wrote their own."
+  },
+  {
+    "id": "js-history-025",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "squiggle",
+    "note": "a whole library named _",
+    "hook": "Before every browser had map, coders borrowed it from _.",
+    "body": "In October 2009, Jeremy Ashkenas released **Underscore.js**, a library whose tools all start with `_`, like `_.map` and `_.filter`. They worked even in old browsers that lacked their own. In 2012, John-David Dalton started **Lodash**, a faster copy that grew even more popular. Now that `map` and `filter` are built in, new code rarely needs either."
+  },
+  {
+    "id": "js-history-026",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "bug",
+    "note": "and JS has two!",
+    "hook": "The inventor of null called it his billion-dollar mistake.",
+    "body": "In 1965, Tony Hoare added the **null reference**, a way to say \"nothing here\", to a language called ALGOL W, because it was so easy to build. In 2009, at a conference in London, he called it his billion-dollar mistake: crashes from code using nothing as if it were something. JavaScript has two kinds of nothing: `null` and `undefined`."
+  },
+  {
+    "id": "js-history-027",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "speech",
+    "hook": "JSON files can't hold a comment, and that's on purpose.",
+    "body": "A **comment** is a note for humans that the computer skips, like `// check this`. Douglas Crockford took comments out of JSON. He later explained why: people were using them to hide instructions for the programs reading the file, so different programs could read the same file differently. The official JSON standard still has no comments."
   }
 ]

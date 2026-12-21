@@ -163,5 +163,60 @@
     "doodle": "sparkle",
     "hook": "Some Linux computers draw their desktop with JavaScript.",
     "body": "**Linux** is a free operating system, the main program that runs a computer. GNOME is a desktop for it (the windows, menus and app launcher you see), used by Ubuntu and Fedora, two well-known kinds of Linux. Its main part, GNOME Shell, is partly written in JavaScript, and the extensions that change it are written in JavaScript too."
+  },
+  {
+    "id": "js-world-019",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "circle",
+    "hook": "One popular database stores data that looks like JavaScript objects.",
+    "body": "MongoDB keeps each record as a **document**: a set of names and values that looks like a JavaScript object, such as `{ name: 'Riya', marks: 82 }`. On disk it uses **BSON**, a binary (computer-only, not readable text) form of JSON with extra types like dates. Apps read and write these documents almost as easily as objects."
+  },
+  {
+    "id": "js-world-020",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "sparkle",
+    "hook": "The design app Figma lets anyone add tools written in JavaScript.",
+    "body": "**Figma** is a design app many teams use to draw app screens and websites. Its **plugins**, add-ons anyone can build, are written in JavaScript, with HTML for their windows. A plugin can rename layers, fill a design with sample text or check colours. Figma runs each one in a **sandbox**, a walled-off space, so it only reaches what Figma allows."
+  },
+  {
+    "id": "js-world-021",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "rocket",
+    "note": "less is faster",
+    "hook": "Netflix sped up a page by sending less JavaScript.",
+    "body": "In 2018, Netflix and Google's Addy Osmani described a speed-up. On the desktop homepage for people not logged in, Netflix swapped **React**, a big JavaScript library, for plain JavaScript in the browser, cutting about 200 kilobytes of code. The time until the page loaded and could be used dropped by about half. More code isn't always better."
+  },
+  {
+    "id": "js-world-022",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "book",
+    "hook": "Every Node project carries a little JSON file about itself.",
+    "body": "It's called **package.json**. It lists the project's name, its version and the packages (shared code from npm) it needs, so one command, `npm install`, can fetch them all. A name and a version are required to share your own package on npm. The app you're using right now has a package.json too."
+  },
+  {
+    "id": "js-world-023",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "Your code editor's add-ons are written in JavaScript too.",
+    "body": "**VS Code**, a free code editor from Microsoft, lets you add **extensions**: add-ons that colour code, check spelling or support new languages. Extensions are written in JavaScript or TypeScript. They run in a separate Node.js program called the **extension host**, so a slow or buggy add-on is less likely to freeze or crash the editor itself."
+  },
+  {
+    "id": "js-world-024",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "star",
+    "hook": "NASA used Node.js to keep track of its spacesuits.",
+    "body": "In 2013, water leaked into astronaut Luca Parmitano's helmet during a spacewalk. Records about each spacesuit, from its parts to its past trips, were scattered in different places. A NASA team then built a system with Node.js that moves the data from three old databases into one, so engineers can look up a suit's history in one place."
   }
 ]

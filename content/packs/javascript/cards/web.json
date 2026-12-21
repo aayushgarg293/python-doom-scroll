@@ -165,5 +165,70 @@
     "doodle": "squiggle",
     "hook": "Mozilla's name began as a joke about beating another browser.",
     "body": "Inside Netscape, the browser's code name was **Mozilla**, a mix of \"Mosaic killer\" and Godzilla. Mosaic was the browser Netscape set out to beat. Programmer Jamie Zawinski is credited with the name. When Netscape shared its code in 1998, the new open project took the name Mozilla, and later made Firefox."
+  },
+  {
+    "id": "js-web-019",
+    "type": "fact",
+    "topic": "web",
+    "level": 1,
+    "doodle": "star",
+    "hook": "The web's most famous early banner ad dared you to click.",
+    "body": "On October 27, 1994, the site HotWired went live with ads from about a dozen brands. One, from the phone company AT&T, read: \"Have you ever clicked your mouse right HERE? YOU WILL.\" It's often called the first banner ad. One of the people behind it remembers that about 44% of those who saw it clicked."
+  },
+  {
+    "id": "js-web-020",
+    "type": "fact",
+    "topic": "web",
+    "level": 1,
+    "doodle": "speech",
+    "note": "the very first pop-up",
+    "hook": "The coder behind the pop-up ad later said sorry.",
+    "body": "In the late 1990s, Ethan Zuckerman worked at Tripod, a site where people made free home pages. To keep an advertiser's banner off a page it didn't like, he wrote code that showed the ad in a new window of its own: the **pop-up**. Others soon copied it. In 2014 he wrote: \"I'm sorry. Our intentions were good.\""
+  },
+  {
+    "id": "js-web-021",
+    "type": "fact",
+    "topic": "web",
+    "level": 1,
+    "doodle": "game",
+    "hook": "A 1996 movie website survived, almost unchanged, for 25 years.",
+    "body": "Warner Bros. made a website for the film *Space Jam* in 1996: a starry background, small pictures and plain links. For years, fans kept checking that it was still there, untouched. In 2021, when the sequel took over the address spacejam.com, the studio kept the old site as it was, at spacejam.com/1996."
+  },
+  {
+    "id": "js-web-022",
+    "type": "fact",
+    "topic": "web",
+    "level": 1,
+    "doodle": "chai",
+    "hook": "The first webcam watched a coffee pot at Cambridge.",
+    "body": "In 1991, computer scientists at the University of Cambridge pointed a camera at the coffee pot in the Trojan Room, so people elsewhere in the building could check for coffee before walking over. In November 1993 the picture went on the web, the first webcam. It was switched off in August 2001, and the pot was sold on eBay."
+  },
+  {
+    "id": "js-web-023",
+    "type": "fact",
+    "topic": "web",
+    "level": 1,
+    "doodle": "question",
+    "hook": "Those wobbly letter tests once helped turn old books into text.",
+    "body": "A **CAPTCHA** is a test meant to be easy for people and hard for programs, like reading squiggly letters. The name came from Carnegie Mellon University around 2000. Its follow-up, **reCAPTCHA**, also showed a word a scanner couldn't read, so people typing it helped turn old newspapers and books into text. Google bought reCAPTCHA in 2009."
+  },
+  {
+    "id": "js-web-024",
+    "type": "fact",
+    "topic": "web",
+    "level": 1,
+    "doodle": "bug",
+    "hook": "In 2006, a free add-on let coders peek inside any page.",
+    "body": "Joe Hewitt released **Firebug** for Firefox in January 2006. It showed a page's parts and its errors, with a **console** for messages, much like the one `console.log` writes to. Coders loved it. Firefox later folded its features into its own built-in tools, and Mozilla retired Firebug in 2017. Every major browser now has tools like it."
+  },
+  {
+    "id": "js-web-025",
+    "type": "fact",
+    "topic": "web",
+    "level": 1,
+    "doodle": "circle",
+    "note": "nobody caught it",
+    "hook": "In 2025, one unhandled error knocked big websites offline.",
+    "body": "**Cloudflare** runs computers that sit in front of a huge share of websites, passing their visitors through. On November 18, 2025, a settings file grew to twice its usual size. The code reading it had assumed it never would, ran into an error that nothing handled, and crashed. Sites like X and ChatGPT failed for hours. Cloudflare then published exactly what went wrong."
   }
 ]
