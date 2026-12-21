@@ -1,6 +1,6 @@
 import type { Card, PackManifest } from './types';
 
-/** The character a pack's checker uses to mask what differs on every computer (a commit's code). */
+/** The character a pack's checker uses to mask what differs on every computer (a commit's or a file version's code). */
 export const MASK = '●';
 
 /** Where a card's code starts, in words: its own `scene`, else the `says` of the shared setup it starts from. */
