@@ -13,12 +13,15 @@ import memory from './cards/07-memory.json';
 import paging from './cards/07-memory-paging.json';
 import concurrency from './cards/08-concurrency.json';
 import syscalls from './cards/09-syscalls.json';
+import boot from './cards/10-boot.json';
+import environment from './cards/11-environment.json';
+import run from './cards/12-run.json';
 import history from './cards/history.json';
 import world from './cards/world.json';
 
 const osPack: Pack = {
   manifest: manifest as PackManifest,
-  cards: [...os, ...files, ...processes, ...signals, ...scheduling, ...threads, ...memory, ...paging, ...concurrency, ...syscalls, ...history, ...world] as Card[],
+  cards: [...os, ...files, ...processes, ...signals, ...scheduling, ...threads, ...memory, ...paging, ...concurrency, ...syscalls, ...boot, ...environment, ...run, ...history, ...world] as Card[],
 };
 
 export default osPack;

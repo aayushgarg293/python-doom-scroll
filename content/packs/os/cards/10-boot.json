@@ -1,0 +1,265 @@
+[
+  {
+    "id": "os-boot-001",
+    "type": "fact",
+    "topic": "boot",
+    "level": 1,
+    "hook": "Press the power button, and memory holds no programs yet.",
+    "picture": " [ power button ]\n        |\n        v\n firmware: BIOS or UEFI\n (on a chip on the motherboard)\n        |\n        v  ...the rest of boot",
+    "body": "Just switched on, the CPU finds no software in memory, so something built in goes first: the **firmware**, software kept on a chip on the motherboard. Older PCs call it the **BIOS**; newer ones use its successor, **UEFI**. Starting a computer up like this is called **booting**.",
+    "source": "Wikipedia Booting; Wikipedia BIOS; Wikipedia UEFI",
+    "doodle": "idea"
+  },
+  {
+    "id": "os-boot-002",
+    "type": "quiz",
+    "topic": "boot",
+    "level": 1,
+    "hook": "The firmware is awake. What is it looking for?",
+    "picture": " firmware: test the hardware...\n           ok!\n read saved settings:\n   boot device = disk 1\n        |\n        v\n disk 1: [ ??? ]",
+    "options": [
+      "A bootloader, a small program that loads the OS",
+      "The login screen",
+      "Your saved photos",
+      "An internet connection"
+    ],
+    "answer": "A bootloader, a small program that loads the OS",
+    "explanation": "After a quick self-test, the firmware reads which device to boot from. It loads a small program from that boot device, the bootloader, and hands control to it.",
+    "source": "man 7 boot (Hardware); man 7 bootup",
+    "doodle": "question"
+  },
+  {
+    "id": "os-boot-003",
+    "type": "fact",
+    "topic": "boot",
+    "level": 1,
+    "hook": "On many Linux machines, the bootloader is called GRUB.",
+    "picture": " GNU GRUB\n +------------------------+\n | * Linux                |\n |   Linux (older kernel) |\n |   Windows              |\n +------------------------+\n wait, and it starts *",
+    "body": "**GRUB** (GRand Unified Bootloader) can show a menu: which operating system, or which version of its kernel, to start. Usually, if you press nothing, it picks the default after a short wait. Then it does its main job: find the **kernel** (the core of the OS) on the disk, load it, and run it.",
+    "source": "man 7 boot (OS loader); Wikipedia GNU GRUB; Wikipedia Booting",
+    "doodle": "speech"
+  },
+  {
+    "id": "os-boot-004",
+    "type": "fact",
+    "topic": "boot",
+    "level": 1,
+    "hook": "The bootloader carries two things into memory, not one.",
+    "picture": " memory (RAM)\n +------------+------------+\n |   kernel   |   initrd   |\n +------------+------------+\n       ^\n       | jump here\n bootloader: over to you!",
+    "body": "It loads the **kernel**, and beside it an **initial RAM disk** (initrd): a small bundle of files the kernel can use before it can read the real disk. Then the bootloader passes control to the kernel, and its work is done.",
+    "source": "kernel.org Using the initial RAM disk (initrd); man 7 bootup; Wikipedia GNU GRUB",
+    "doodle": "train",
+    "note": "two passengers"
+  },
+  {
+    "id": "os-boot-005",
+    "type": "quiz",
+    "topic": "boot",
+    "level": 1,
+    "hook": "Why does the kernel need that little RAM disk?",
+    "picture": " initrd (already in memory)\n   driver for the disk\n   driver for its files\n        |\n        v\n now the real disk can be read",
+    "options": [
+      "It's where the login screen lives",
+      "It can hold drivers for reaching the real disk",
+      "It stores your passwords",
+      "It makes the kernel run faster"
+    ],
+    "answer": "It can hold drivers for reaching the real disk",
+    "explanation": "A driver is the code that runs one kind of hardware. The kernel can start with only a few built in; others, like the one for the disk, can come from the initrd.",
+    "source": "kernel.org Using the initial RAM disk (initrd); kernel.org Explaining the \"No working init found.\" boot hang message",
+    "doodle": "question"
+  },
+  {
+    "id": "os-boot-006",
+    "type": "fact",
+    "topic": "boot",
+    "level": 1,
+    "hook": "The kernel's last big setup step: start process number 1.",
+    "picture": " kernel\n  1. start the drivers\n  2. attach a disk at /\n  3. create process 1\n        |\n        v\n PID 1: /sbin/init",
+    "body": "The kernel starts its **drivers** and attaches a file system at `/`, the root of all folders. Only then does it create the first ordinary process, which gets process id (**PID**) **1**. Traditionally that process runs the program `/sbin/init`, so it's called **init**.",
+    "source": "man 7 boot (Kernel); Wikipedia Init",
+    "doodle": "rocket"
+  },
+  {
+    "id": "os-boot-007",
+    "type": "predict",
+    "topic": "boot",
+    "level": 1,
+    "hook": "A shell starts a shell, which starts ps. What's listed?",
+    "code": "bash -c 'ps -o comm=; echo end'",
+    "options": [
+      "bash\nps\nend",
+      "bash\nbash\nps\nend",
+      "ps\nend",
+      "bash\nbash\nend"
+    ],
+    "answer": "bash\nbash\nps\nend",
+    "explanation": "Your shell started a second bash, and that bash started ps. ps lists all three: each one was started by the process above it.",
+    "body": "Every process has a parent that started it. Follow the parents back on a real machine and you reach the same process every time: PID 1, the direct or indirect **ancestor** of all the others.",
+    "source": "Wikipedia Init",
+    "doodle": "arrow",
+    "note": "family tree, top to bottom"
+  },
+  {
+    "id": "os-boot-008",
+    "type": "quiz",
+    "topic": "boot",
+    "level": 1,
+    "hook": "On many Linux machines, which program runs as PID 1?",
+    "picture": " kernel\n   |\n   v\n PID 1: ?\n   |-- a service\n   |-- a service\n   `-- the login screen",
+    "options": [
+      "bash",
+      "GRUB",
+      "systemd",
+      "kswapd"
+    ],
+    "answer": "systemd",
+    "explanation": "systemd is a system and service manager: as PID 1 it brings up the services and looks after them. GRUB finished before the kernel ran, and kswapd is a helper inside the kernel.",
+    "source": "man 1 systemd; man 7 boot (Kernel); Wikipedia Init",
+    "doodle": "star"
+  },
+  {
+    "id": "os-boot-009",
+    "type": "fact",
+    "topic": "boot",
+    "level": 1,
+    "hook": "Process 1 starts the services. One of them shows the login screen.",
+    "picture": " PID 1 (systemd)\n   |-- a service\n   |-- a service\n   |-- ...\n   `-- display manager\n         -> login screen",
+    "body": "Next, PID 1 starts the **services**: programs that run in the background, each doing a job for the system. On a desktop, one of them is the **display manager**, and it shows the login screen. Booting counts as done once the computer is ready for you.",
+    "source": "man 7 bootup; Wikipedia X display manager; Wikipedia Systemd; Wikipedia Booting",
+    "doodle": "heart"
+  },
+  {
+    "id": "os-boot-010",
+    "type": "truefalse",
+    "topic": "boot",
+    "level": 2,
+    "hook": "systemd starts services one at a time, in a fixed order.",
+    "picture": " one at a time?    all at once?\n   A               A   B   C\n   |               |   |   |\n   B               v   v   v\n   |              login screen\n   C",
+    "answer": "False",
+    "explanation": "Boot with systemd is highly parallel: many services start at once. Only a few orderings are kept, like disks attached before the services that use them, so the exact order can differ between boots.",
+    "source": "man 7 bootup",
+    "doodle": "squiggle"
+  },
+  {
+    "id": "os-boot-011",
+    "type": "truefalse",
+    "topic": "boot",
+    "level": 1,
+    "hook": "If the kernel can't find init, it boots on without one.",
+    "picture": " /sbin/init   missing\n /etc/init    missing\n /bin/init    missing\n /bin/sh      missing\n\n kernel panic!",
+    "answer": "False",
+    "explanation": "It tries /sbin/init, then /etc/init, then /bin/init, then even the shell /bin/sh. If all of them fail, the kernel panics: it stops with an error.",
+    "body": "You can name a different first program with the `init=` setting, which the bootloader passes to the kernel.",
+    "source": "man 7 bootparam ('init=...'); man 7 boot (OS loader); Wikipedia Init",
+    "doodle": "bug",
+    "note": "the kernel's last resort"
+  },
+  {
+    "id": "os-boot-012",
+    "type": "quiz",
+    "topic": "boot",
+    "level": 2,
+    "hook": "The screen says \"No working init found.\" What's a likely cause?",
+    "picture": " kernel: attach the disk at /\n         look for init...\n\n No working init found.",
+    "options": [
+      "The login password was typed wrong",
+      "Init's file isn't on the disk the kernel attached",
+      "Nobody has logged in yet",
+      "The bootloader's menu timed out"
+    ],
+    "answer": "Init's file isn't on the disk the kernel attached",
+    "explanation": "The kernel looks for init on the root file system. If the wrong disk was attached at /, or a driver for it is missing, init can't be found. Passwords only come later.",
+    "source": "kernel.org Explaining the \"No working init found.\" boot hang message",
+    "doodle": "bug"
+  },
+  {
+    "id": "os-boot-013",
+    "type": "fact",
+    "topic": "boot",
+    "level": 1,
+    "hook": "Why is it called booting? Thank a pair of old boots.",
+    "picture": "     ____\n    |    |  <- the bootstrap\n    |    |\n    |    |_____\n    |__________|\n pull yourself up by it?",
+    "body": "Tall boots can have a loop at the top, a **bootstrap**, to pull them on. \"Pull yourself up by your bootstraps\" meant doing the impossible. Starting a computer is a bit like that: software is loaded by software, so what loads the first? In the 1950s it was the \"bootstrap technique\", later shortened to boot.",
+    "source": "Wikipedia Booting; Wikipedia Bootstrapping",
+    "doodle": "sparkle",
+    "note": "boots, really"
+  },
+  {
+    "id": "os-boot-014",
+    "type": "truefalse",
+    "topic": "boot",
+    "level": 1,
+    "hook": "The OS is already running when you press the power button.",
+    "picture": " power off:  memory [        ]\n power on:   firmware runs\n             bootloader runs\n             kernel loaded\n             ...then the OS",
+    "answer": "False",
+    "explanation": "Just switched on, memory holds no software. The firmware runs first, then the bootloader, and only then is the kernel loaded and started.",
+    "body": "Waking a laptop from **sleep** is different: that isn't booting at all. Waking it from **hibernation** is.",
+    "source": "Wikipedia Booting",
+    "doodle": "circle"
+  },
+  {
+    "id": "os-boot-015",
+    "type": "fact",
+    "topic": "boot",
+    "level": 1,
+    "hook": "The whole trip, from power button to login, on one page.",
+    "picture": " power on\n firmware (BIOS/UEFI): test, pick\n bootloader (GRUB): load kernel\n kernel + initrd: drivers, /\n PID 1 (systemd): services\n display manager: login screen",
+    "body": "Each step loads the next one and hands over control. The firmware and the bootloader step aside; the kernel and PID 1 keep running until you shut down. Next time a computer starts, watch for the steps you can see, like GRUB's menu and the login screen.",
+    "source": "Wikipedia Booting; man 7 bootup; Wikipedia Init",
+    "doodle": "train"
+  },
+  {
+    "id": "os-boot-016",
+    "type": "quiz",
+    "topic": "boot",
+    "level": 1,
+    "hook": "Of these four steps, which happens first?",
+    "picture": " power on\n    |\n    v\n  ? -> ? -> ? -> ?\n    |\n    v\n you, logging in",
+    "options": [
+      "The kernel attaches the root file system",
+      "PID 1 starts the services",
+      "GRUB loads the kernel into memory",
+      "The display manager shows the login screen"
+    ],
+    "answer": "GRUB loads the kernel into memory",
+    "explanation": "The kernel must be in memory before it can do anything. Then it attaches the root file system and starts PID 1, which starts the services, the login screen among them.",
+    "source": "man 7 boot; man 7 bootup",
+    "doodle": "arrow"
+  },
+  {
+    "id": "os-boot-017",
+    "type": "quiz",
+    "topic": "boot",
+    "level": 2,
+    "mood": "arcade",
+    "hook": "Boss: who carries the initrd into memory?",
+    "picture": " BOSS LEVEL\n disk:   [kernel] [initrd]\n            |        |\n            v        v\n memory: [kernel] [initrd]\n who moved them?",
+    "options": [
+      "The kernel",
+      "The bootloader, or the firmware",
+      "PID 1",
+      "The display manager"
+    ],
+    "answer": "The bootloader, or the firmware",
+    "explanation": "The bootloader, or on some systems the firmware itself, loads both into memory. The kernel only unpacks the initrd once it's there, and PID 1 starts later still.",
+    "body": "With the **EFI boot stub**, a Linux kernel file can pass as a UEFI program, so the firmware loads it directly, with no GRUB at all.",
+    "source": "man 7 bootup; kernel.org The EFI Boot Stub",
+    "doodle": "game"
+  },
+  {
+    "id": "os-boot-018",
+    "type": "syntax",
+    "topic": "boot",
+    "level": 1,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Peek at the process family tree from your own terminal.",
+    "code": "ps -o comm=\nbash -c 'ps -o comm=; echo end'",
+    "output": "bash\nps\nbash\nbash\nps\nend",
+    "body": "Each `bash -c` adds one more generation. On your own Linux machine, also try `ps -p 1 -o comm=` to see PID 1's name (often systemd), `ls /boot` for the bootloader's files, and `systemctl list-units --type=service` to list the services systemd has loaded.",
+    "source": "man 7 hier; man 1 systemd",
+    "doodle": "rocket"
+  }
+]

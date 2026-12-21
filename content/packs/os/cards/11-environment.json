@@ -1,0 +1,394 @@
+[
+  {
+    "id": "os-environment-001",
+    "type": "fact",
+    "topic": "environment",
+    "level": 1,
+    "hook": "Every program carries a little list of settings.",
+    "picture": " a process\n +------------------------+\n | program: python3       |\n | environment:           |\n |   HOME=/home/riya      |\n |   USER=riya            |\n +------------------------+",
+    "body": "Each process has an **environment**: a list of short strings like `HOME=/home/riya`, a name, an `=` and a value. Programs read them to learn things, such as where your home folder is. These are **environment variables**. When a process starts a child, the child gets a copy of the list.",
+    "source": "man 7 environ",
+    "doodle": "book"
+  },
+  {
+    "id": "os-environment-002",
+    "type": "syntax",
+    "topic": "environment",
+    "level": 1,
+    "hook": "Ask your shell for three of its settings.",
+    "code": "echo $HOME\necho $USER\necho $SHELL",
+    "output": "/home/riya\nriya\n/bin/bash",
+    "body": "A `$` before a name asks the shell to swap in that variable's value before the command runs. **HOME** is your home folder, **USER** your login name, **SHELL** your login shell. They're set for you when you log in.",
+    "quirk": "On a Mac the shell is often zsh, so SHELL may say /bin/zsh.",
+    "source": "man 7 environ; man 1 bash (PARAMETERS)",
+    "doodle": "speech"
+  },
+  {
+    "id": "os-environment-003",
+    "type": "syntax",
+    "topic": "environment",
+    "level": 1,
+    "hook": "Make a variable of your own in one line.",
+    "code": "DRINK=tea\necho $DRINK",
+    "output": "tea",
+    "body": "`NAME=value` makes a **shell variable**: a named value the shell remembers until you close it. `$DRINK` reads it back. Settings like HOME are written in capitals, and yours can be too.",
+    "source": "man 1 bash (PARAMETERS)",
+    "doodle": "chai",
+    "note": "name, =, value"
+  },
+  {
+    "id": "os-environment-004",
+    "type": "bug",
+    "topic": "environment",
+    "level": 1,
+    "hook": "Riya's variable won't stick. Bash thinks it's a command.",
+    "code": "DRINK = tea\necho \"[$DRINK]\"",
+    "fix": "DRINK=tea\necho \"[$DRINK]\"",
+    "output": "bash: DRINK: command not found\n[]",
+    "explanation": "With spaces, bash reads DRINK as a command's name and = and tea as its arguments. No command is called DRINK. An assignment must be one word: DRINK=tea.",
+    "body": "The brackets are only there to make an empty value visible: `[]` means DRINK holds nothing.",
+    "source": "man 1 bash (PARAMETERS)",
+    "doodle": "bug",
+    "note": "no spaces around ="
+  },
+  {
+    "id": "os-environment-005",
+    "type": "truefalse",
+    "topic": "environment",
+    "level": 1,
+    "hook": "DRINK and drink are the same variable.",
+    "code": "drink=tea\necho \"[$DRINK]\"",
+    "output": "[]",
+    "answer": "False",
+    "explanation": "Names are case-sensitive, so drink and DRINK are two different variables. DRINK was never set, so it swaps in as nothing, and the brackets show the empty gap.",
+    "source": "man 7 environ",
+    "doodle": "question"
+  },
+  {
+    "id": "os-environment-006",
+    "type": "predict",
+    "topic": "environment",
+    "level": 1,
+    "hook": "Riya's shell knows DRINK. Does a child shell know it?",
+    "code": "DRINK=tea\nbash -c 'echo [$DRINK]'",
+    "options": [
+      "[]",
+      "[tea]",
+      "[$DRINK]",
+      "bash: DRINK: command not found"
+    ],
+    "answer": "[]",
+    "explanation": "bash -c starts a new bash, a child process, to run one command. A plain shell variable stays inside the shell that made it, so the child finds no DRINK.",
+    "body": "The single quotes stop the first shell from swapping in `$DRINK` itself: the text goes to the child as it is, and the child does the swapping. More on quotes later.",
+    "source": "man 1 bash (COMMAND EXECUTION ENVIRONMENT)",
+    "doodle": "circle"
+  },
+  {
+    "id": "os-environment-007",
+    "type": "syntax",
+    "topic": "environment",
+    "level": 1,
+    "hook": "One word sends a variable down to every child.",
+    "code": "DRINK=tea\nexport DRINK\nbash -c 'echo [$DRINK]'",
+    "output": "[tea]",
+    "body": "`export` marks a variable for the **environment** of every command the shell runs from then on. Now DRINK is an environment variable, and each child gets a copy. You can set and export in one go: `export DRINK=tea`.",
+    "source": "man 1 bash (export, ENVIRONMENT)",
+    "doodle": "arrow"
+  },
+  {
+    "id": "os-environment-008",
+    "type": "quiz",
+    "topic": "environment",
+    "level": 1,
+    "hook": "Two variables, one exported. Which does the child see?",
+    "picture": " Riya's shell\n   CUPS=2\n   export DRINK=tea\n        |\n        | starts\n        v\n   python3   sees: ?",
+    "options": [
+      "DRINK, but not CUPS",
+      "Both DRINK and CUPS",
+      "CUPS, but not DRINK",
+      "Neither of them"
+    ],
+    "answer": "DRINK, but not CUPS",
+    "explanation": "Only exported variables go into a child's environment. CUPS stays a shell variable, known only to the shell that set it.",
+    "source": "man 1 bash (COMMAND EXECUTION ENVIRONMENT)",
+    "doodle": "idea"
+  },
+  {
+    "id": "os-environment-009",
+    "type": "predict",
+    "topic": "environment",
+    "level": 1,
+    "hook": "A Python script reads a setting from its environment.",
+    "files": {
+      "hello.py": "from os import environ\ndrink = environ.get(\"DRINK\")\nprint(\"Drink:\", drink)\n"
+    },
+    "code": "python3 hello.py\nexport DRINK=tea\npython3 hello.py",
+    "options": [
+      "Drink: None\nDrink: tea",
+      "Drink: tea\nDrink: tea",
+      "Drink: None\nDrink: None",
+      "Error"
+    ],
+    "answer": "Drink: None\nDrink: tea",
+    "explanation": "The first python3 had no DRINK in its environment, so .get gave None. After export, the next python3 got a copy with DRINK=tea.",
+    "body": "`environ`, from Python's os module, is its process's environment, used like a dictionary. `.get(name)` hands back `None` when the name is missing.",
+    "source": "man 3 getenv",
+    "doodle": "snake"
+  },
+  {
+    "id": "os-environment-010",
+    "type": "bug",
+    "topic": "environment",
+    "level": 1,
+    "hook": "Riya set DRINK, but her script still says None.",
+    "files": {
+      "hello.py": "from os import environ\ndrink = environ.get(\"DRINK\")\nprint(\"Drink:\", drink)\n"
+    },
+    "code": "DRINK=tea\npython3 hello.py",
+    "fix": "export DRINK=tea\npython3 hello.py",
+    "output": "Drink: None",
+    "explanation": "DRINK=tea alone makes a shell variable, which stays in the shell. python3 runs as a child, so it only gets exported variables. export DRINK=tea fixes it.",
+    "doodle": "bug",
+    "note": "forgot export"
+  },
+  {
+    "id": "os-environment-011",
+    "type": "syntax",
+    "topic": "environment",
+    "level": 1,
+    "hook": "Lend a variable to just one command.",
+    "code": "DRINK=coffee bash -c 'echo $DRINK'\necho \"[$DRINK]\"",
+    "output": "coffee\n[]",
+    "body": "Put `NAME=value` in front of a command, on the same line, and only that command's environment gets it. The shell itself is left alone, so the next line finds no DRINK.",
+    "source": "man 7 environ; man 1 bash (ENVIRONMENT)",
+    "doodle": "train"
+  },
+  {
+    "id": "os-environment-012",
+    "type": "predict",
+    "topic": "environment",
+    "level": 1,
+    "hook": "The script changes DRINK. Does the shell notice?",
+    "files": {
+      "set.py": "from os import environ\nenviron[\"DRINK\"] = \"coffee\"\nprint(\"Python:\", environ[\"DRINK\"])\n"
+    },
+    "code": "export DRINK=tea\npython3 set.py\necho \"Shell: $DRINK\"",
+    "options": [
+      "Python: coffee\nShell: tea",
+      "Python: coffee\nShell: coffee",
+      "Python: tea\nShell: tea",
+      "Error"
+    ],
+    "answer": "Python: coffee\nShell: tea",
+    "explanation": "Python got its own copy of the environment. It changed the copy, and the copy vanished when Python exited. A child can't reach back into its parent's variables.",
+    "source": "man 7 environ; man 1 bash (COMMAND EXECUTION ENVIRONMENT)",
+    "doodle": "heart",
+    "note": "copies only go down"
+  },
+  {
+    "id": "os-environment-013",
+    "type": "predict",
+    "topic": "environment",
+    "level": 1,
+    "hook": "A child shell moves into shop. Where is Riya now?",
+    "code": "mkdir shop\nbash -c 'cd shop'\npwd",
+    "options": [
+      "/home/riya",
+      "/home/riya/shop",
+      "shop",
+      "Error"
+    ],
+    "answer": "/home/riya",
+    "explanation": "The child moved into shop, then ended. Each process has its own current folder, just like its own variables, so Riya's shell never moved.",
+    "source": "man 1 bash (COMMAND EXECUTION ENVIRONMENT)",
+    "doodle": "cricket"
+  },
+  {
+    "id": "os-environment-014",
+    "type": "quiz",
+    "topic": "environment",
+    "level": 2,
+    "hook": "type -t cd says builtin. Why can't cd be a program?",
+    "picture": " if cd were a program:\n bash --starts--> cd shop\n                 child moves\n                 child ends\n bash: still in /home/riya",
+    "options": [
+      "A child can't change its parent's folder",
+      "Programs aren't allowed to open folders",
+      "cd is too small to be a file",
+      "PATH has no room for cd"
+    ],
+    "answer": "A child can't change its parent's folder",
+    "explanation": "A program runs as a child, and a child's changes stay with the child. To move the shell itself, the shell must do the work, so cd is built in.",
+    "body": "Same for `export` and `unset`: they change the shell's own variables, so `type -t export` says builtin too.",
+    "source": "man 1 bash (COMMAND EXECUTION ENVIRONMENT)",
+    "doodle": "idea"
+  },
+  {
+    "id": "os-environment-015",
+    "type": "quiz",
+    "topic": "environment",
+    "level": 1,
+    "hook": "printenv shows environment variables. What about CUPS?",
+    "picture": " $ export DRINK=tea\n $ CUPS=2\n $ printenv DRINK\n tea\n $ printenv CUPS\n ?",
+    "options": [
+      "Nothing at all",
+      "2",
+      "CUPS=2",
+      "bash: CUPS: command not found"
+    ],
+    "answer": "Nothing at all",
+    "explanation": "printenv is a program, a child of the shell, so it sees only the environment it was handed. CUPS was never exported, so printenv has nothing to print.",
+    "body": "`printenv NAME` prints one environment variable's value. `env` on its own prints the whole environment, one `NAME=value` per line.",
+    "source": "man 1 printenv; man 1 env; man 1 bash (COMMAND EXECUTION ENVIRONMENT)",
+    "doodle": "speech"
+  },
+  {
+    "id": "os-environment-016",
+    "type": "predict",
+    "topic": "environment",
+    "level": 1,
+    "hook": "Riya unsets DRINK. What do the shell and a child find?",
+    "code": "export DRINK=tea\nunset DRINK\necho \"[$DRINK]\"\nbash -c 'echo [$DRINK]'",
+    "options": [
+      "[]\n[]",
+      "[]\n[tea]",
+      "[tea]\n[tea]",
+      "[tea]\n[]"
+    ],
+    "answer": "[]\n[]",
+    "explanation": "unset removes DRINK from the shell and from the environment of every later command. So the shell finds nothing, and the child gets no copy either.",
+    "source": "man 1 bash (unset)",
+    "doodle": "tick"
+  },
+  {
+    "id": "os-environment-017",
+    "type": "syntax",
+    "topic": "environment",
+    "level": 1,
+    "hook": "PATH is a list of places to look for commands.",
+    "code": "echo $PATH",
+    "output": "/usr/local/bin:/usr/bin:/bin",
+    "body": "Type a name like `ls` that isn't a builtin, and bash looks in each folder of **PATH**, split at the colons, from left to right. It runs the first file of that name it may execute. Your own machine's PATH is probably longer.",
+    "source": "man 7 environ; man 1 bash (COMMAND EXECUTION)",
+    "doodle": "train",
+    "note": "left to right"
+  },
+  {
+    "id": "os-environment-018",
+    "type": "predict",
+    "topic": "environment",
+    "level": 1,
+    "hook": "Two scripts are both called tea. Which one runs?",
+    "setup": "mkdir a b\necho \"echo the tea in a\" > a/tea\necho \"echo the tea in b\" > b/tea\nchmod u+x a/tea b/tea",
+    "scene": "Folders a and b each hold a runnable script called tea",
+    "code": "PATH=$HOME/b:$HOME/a\ntea",
+    "options": [
+      "the tea in b",
+      "the tea in a",
+      "the tea in a\nthe tea in b",
+      "bash: tea: command not found"
+    ],
+    "answer": "the tea in b",
+    "explanation": "PATH is searched from left to right, and b comes first. bash stops at the first match, so the tea in a never runs.",
+    "source": "man 7 environ",
+    "doodle": "chai"
+  },
+  {
+    "id": "os-environment-019",
+    "type": "predict",
+    "topic": "environment",
+    "level": 2,
+    "hook": "Riya's PATH now holds only her home folder. What still works?",
+    "code": "PATH=$HOME\nls\necho still here",
+    "options": [
+      "bash: ls: command not found\nstill here",
+      "bash: ls: command not found\nbash: echo: command not found",
+      "still here",
+      "Error"
+    ],
+    "answer": "bash: ls: command not found\nstill here",
+    "explanation": "ls is a program file, and its folder is gone from PATH, so bash can't find it. echo is built into bash, so it needs no search at all.",
+    "body": "Broke your PATH for real? A new terminal starts a fresh shell with the usual PATH.",
+    "source": "man 1 bash (COMMAND EXECUTION)",
+    "doodle": "question"
+  },
+  {
+    "id": "os-environment-020",
+    "type": "bug",
+    "topic": "environment",
+    "level": 1,
+    "hook": "Riya's script is runnable, yet bash can't find it.",
+    "files": {
+      "run.sh": "echo Shop is open\n"
+    },
+    "code": "chmod u+x run.sh\nrun.sh",
+    "fix": "chmod u+x run.sh\n./run.sh",
+    "output": "bash: run.sh: command not found",
+    "explanation": "A name without a slash makes bash search PATH, and Riya's home folder isn't on it. With ./ the name has a slash, so bash skips the search and runs that file.",
+    "source": "man 1 bash (COMMAND EXECUTION)",
+    "doodle": "bug"
+  },
+  {
+    "id": "os-environment-021",
+    "type": "truefalse",
+    "topic": "environment",
+    "level": 1,
+    "hook": "The shell checks the current folder before searching PATH.",
+    "picture": " you type: run.sh\n bash looks for it in:\n   1. its builtins\n   2. /usr/local/bin\n   3. /usr/bin\n   4. /bin\n the folder you're in: skipped",
+    "answer": "False",
+    "explanation": "bash checks its builtins, then each PATH folder. The current folder is searched only if PATH lists it, and normally it doesn't. Type ./ instead.",
+    "source": "man 1 bash (COMMAND EXECUTION); man 7 environ",
+    "doodle": "star"
+  },
+  {
+    "id": "os-environment-022",
+    "type": "predict",
+    "topic": "environment",
+    "level": 1,
+    "hook": "Same variable, two kinds of quotes. What gets printed?",
+    "code": "echo \"$HOME\" '$HOME'",
+    "options": [
+      "/home/riya $HOME",
+      "/home/riya /home/riya",
+      "$HOME $HOME",
+      "$HOME /home/riya"
+    ],
+    "answer": "/home/riya $HOME",
+    "explanation": "Double quotes still swap in $ variables. Single quotes keep every character exactly as typed, so '$HOME' stays plain text.",
+    "source": "man 1 bash (QUOTING)",
+    "doodle": "sparkle"
+  },
+  {
+    "id": "os-environment-023",
+    "type": "predict",
+    "topic": "environment",
+    "level": 2,
+    "mood": "arcade",
+    "hook": "Boss round: lend, forget, export. What does each child say?",
+    "code": "DRINK=tea\nDRINK=coffee bash -c 'echo $DRINK'\nbash -c 'echo [$DRINK]'\nexport DRINK\nbash -c 'echo $DRINK'",
+    "options": [
+      "coffee\n[]\ntea",
+      "coffee\n[coffee]\ncoffee",
+      "tea\n[]\ntea",
+      "coffee\n[tea]\ntea"
+    ],
+    "answer": "coffee\n[]\ntea",
+    "explanation": "The first child is lent DRINK=coffee for itself only. The second gets no DRINK, since it isn't exported yet. After export, the third gets a copy of the shell's own value: tea.",
+    "source": "man 1 bash (ENVIRONMENT)",
+    "doodle": "game"
+  },
+  {
+    "id": "os-environment-024",
+    "type": "syntax",
+    "topic": "environment",
+    "level": 1,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Now try it in your own terminal: your shell's settings.",
+    "code": "echo $HOME\nDRINK=tea\nbash -c 'echo [$DRINK]'\nexport DRINK\nbash -c 'echo [$DRINK]'\nmkdir -p bin\necho \"echo Shop open\" > bin/shop\nchmod u+x bin/shop\nPATH=$PWD/bin:$PATH\nshop\ntype -t shop",
+    "output": "/home/riya\n[]\n[tea]\nShop open\nfile",
+    "body": "Your HOME will be your own. The last lines put a folder of yours at the front of PATH, so `shop` works like any command, until you close the terminal. Then try `env | wc -l`: how many settings does your shell pass to every child?",
+    "quirk": "These lines are written for bash. If your Mac shell is zsh, type bash first.",
+    "doodle": "rocket"
+  }
+]

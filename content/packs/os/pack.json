@@ -183,6 +183,12 @@
     }
   ],
   "sprinkleEvery": 5,
+  "series": [
+    {
+      "id": "runpy",
+      "title": "What happens when you run python3 main.py"
+    }
+  ],
   "cardFiles": [
     "cards/01-os.json",
     "cards/02-files.json",
@@ -194,6 +200,9 @@
     "cards/07-memory-paging.json",
     "cards/08-concurrency.json",
     "cards/09-syscalls.json",
+    "cards/10-boot.json",
+    "cards/11-environment.json",
+    "cards/12-run.json",
     "cards/history.json",
     "cards/world.json"
   ]

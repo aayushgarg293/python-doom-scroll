@@ -1,0 +1,163 @@
+[
+  {
+    "id": "os-run-001",
+    "type": "predict",
+    "topic": "run",
+    "series": "runpy",
+    "level": 1,
+    "hook": "You type python3 main.py. What does the shell really hear?",
+    "files": {
+      "main.py": "tea = \"masala chai\"\ncups = 2\nprint(\"Order:\", cups, tea)\n"
+    },
+    "code": "printf '[%s]\\n' python3   main.py",
+    "options": [
+      "[python3]\n[main.py]",
+      "[python3   main.py]",
+      "[python3 main.py]",
+      "[python3]\n[]\n[]\n[main.py]"
+    ],
+    "answer": "[python3]\n[main.py]",
+    "explanation": "Before anything runs, the shell cuts the line into words at the spaces, however many there are. printf then prints each word it was given in brackets: just two.",
+    "body": "This trip starts in the shell. The **first word** names the program to run; the rest become its **arguments**, the words handed to it. Python will find `main.py` waiting in its list `sys.argv`. Need a space inside one word? Quote it: `\"my order.py\"` stays whole.",
+    "source": "man 1 bash (Simple Commands)",
+    "note": "spaces cut words",
+    "doodle": "speech"
+  },
+  {
+    "id": "os-run-002",
+    "type": "bug",
+    "topic": "run",
+    "series": "runpy",
+    "level": 1,
+    "hook": "Riya changed PATH. Now the shell can't find Python.",
+    "files": {
+      "main.py": "tea = \"masala chai\"\ncups = 2\nprint(\"Order:\", cups, tea)\n"
+    },
+    "code": "PATH=/home/riya/bin\npython3 main.py",
+    "fix": "PATH=/home/riya/bin:$PATH\npython3 main.py",
+    "output": "bash: python3: command not found",
+    "explanation": "PATH is the list of folders the shell searches, left to right. Line 1 replaced the whole list with one folder that has no python3 in it. Adding :$PATH keeps the old folders after it.",
+    "body": "`python3` has no slash and isn't a shell builtin, so bash looks in each PATH folder for a program file by that name. The checker's PATH is `/usr/local/bin:/usr/bin:/bin`; a real machine's is longer. Found it? `type -t python3` then says `file`: a program on disk.",
+    "source": "man 1 bash (COMMAND EXECUTION)",
+    "doodle": "bug"
+  },
+  {
+    "id": "os-run-003",
+    "type": "quiz",
+    "topic": "run",
+    "series": "runpy",
+    "level": 1,
+    "hook": "The shell forks. Right after, what is the child running?",
+    "picture": "       bash\n         |  fork()\n    +----+-----+\n    |          |\n  parent     child\n  bash       ???",
+    "options": [
+      "A copy of the shell",
+      "Python, from its first line",
+      "main.py, as its own program",
+      "Nothing, until the parent stops"
+    ],
+    "answer": "A copy of the shell",
+    "explanation": "fork makes an almost exact copy of the process that called it. The child carries on in the same shell code, from where fork returned. Python only arrives with the next step, exec.",
+    "body": "For a moment there are two shells. The parent will **wait**; the child holds its own copy of the shell's memory and open files. Why copy first? It gives the child a gap to set things up, like `> out.txt`, before the new program starts.",
+    "source": "OSTEP ch. 5, Interlude: Process API (5.1, 5.4); man 2 fork",
+    "doodle": "squiggle"
+  },
+  {
+    "id": "os-run-004",
+    "type": "predict",
+    "topic": "run",
+    "series": "runpy",
+    "level": 1,
+    "hook": "exec swaps Python into the child. Will echo back ever run?",
+    "files": {
+      "main.py": "tea = \"masala chai\"\ncups = 2\nprint(\"Order:\", cups, tea)\n"
+    },
+    "code": "(exec python3 main.py; echo back)\necho \"shell still here\"",
+    "options": [
+      "Order: 2 masala chai\nshell still here",
+      "Order: 2 masala chai\nback\nshell still here",
+      "shell still here",
+      "Order: 2 masala chai"
+    ],
+    "answer": "Order: 2 masala chai\nshell still here",
+    "explanation": "( ) forks a child shell. exec doesn't start a new process: it turns that child into Python. When Python ends, the child is gone, so nothing is left to run echo back. The parent carries on.",
+    "body": "That's how the child from the fork becomes Python: it calls **exec**. Same process, same PID, but the shell's code is replaced by a new program, so there's no \"after\" to return to.",
+    "source": "man 2 execve (NOTES); OSTEP ch. 5, Interlude: Process API (5.3)",
+    "note": "no way back",
+    "doodle": "arrow"
+  },
+  {
+    "id": "os-run-005",
+    "type": "truefalse",
+    "topic": "run",
+    "series": "runpy",
+    "level": 1,
+    "hook": "Before main.py runs, all of Python is copied into memory.",
+    "picture": " python3 on disk     memory\n [page 0] ---------> [page 0]\n [page 1]            not yet\n [page 2] ---------> [page 2]\n [page 3]            not yet\n only touched pages come in",
+    "answer": "False",
+    "explanation": "The kernel maps Python's file into the process's memory, but a page is only brought in when it's first touched. That's demand paging. Pages Python never touches may never be read.",
+    "body": "Mapping sets up the page table so Python's code *seems* to be in memory already. Touch a page that isn't there yet and you get a **page fault**: the kernel brings that page in and lets the program carry on. It may fetch a neighbour early, a guess called **prefetching**.",
+    "source": "OSTEP ch. 23, Complete Virtual Memory Systems (The Ubiquity of Memory-Mapping); OSTEP ch. 22, Beyond Physical Memory: Policies (22.10); OSTEP ch. 4, The Abstraction: The Process",
+    "doodle": "book"
+  },
+  {
+    "id": "os-run-006",
+    "type": "syntax",
+    "topic": "run",
+    "series": "runpy",
+    "level": 1,
+    "hook": "Lock main.py, and Python itself can't open it.",
+    "files": {
+      "main.py": "tea = \"masala chai\"\ncups = 2\nprint(\"Order:\", cups, tea)\n"
+    },
+    "code": "chmod 000 main.py\npython3 main.py",
+    "output": "python3: can't open file '/home/riya/main.py': [Errno 13] Permission denied",
+    "body": "bash found and started python3 fine; this complaint is Python's. Running a script means reading a file: Python calls **open** on main.py, gets a file descriptor (often 3), **read**s your code, then **close**s it. Here the kernel refused the open, since nobody may read main.py. Errno 13 is its number for that.",
+    "source": "man 2 open (EACCES); man 2 read",
+    "doodle": "question"
+  },
+  {
+    "id": "os-run-007",
+    "type": "predict",
+    "topic": "run",
+    "series": "runpy",
+    "level": 2,
+    "mood": "arcade",
+    "hook": "Boss round: print() writes to fd 1. So what does 2> catch?",
+    "files": {
+      "main.py": "tea = \"masala chai\"\ncups = 2\nprint(\"Order:\", cups, tea)\n"
+    },
+    "code": "python3 main.py 2> out.txt\necho \"--\"\ncat out.txt",
+    "options": [
+      "Order: 2 masala chai\n--",
+      "--\nOrder: 2 masala chai",
+      "Order: 2 masala chai\n--\nOrder: 2 masala chai",
+      "--"
+    ],
+    "answer": "Order: 2 masala chai\n--",
+    "explanation": "2> moves only fd 2, the error lane. print() writes to fd 1, still your terminal, so the order shows at once and out.txt stays empty. With > it would be the other way round.",
+    "body": "`print()` never looks for a screen. It builds the text and asks the kernel to **write** it to fd 1. Normally fd 1 is your terminal, so the words appear there. Python's code is the same either way; only where fd 1 points changes.",
+    "source": "man 2 write; OSTEP ch. 39, Interlude: Files and Directories",
+    "doodle": "game"
+  },
+  {
+    "id": "os-run-008",
+    "type": "syntax",
+    "topic": "run",
+    "series": "runpy",
+    "level": 1,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Now try it in your own terminal: the whole trip.",
+    "files": {
+      "main.py": "tea = \"masala chai\"\ncups = 2\nprint(\"Order:\", cups, tea)\n",
+      "late.py": "import sys\nprint(\"Sorry, out of milk\")\nsys.exit(3)\n"
+    },
+    "code": "printf '[%s]\\n' python3 main.py\ntype -t python3\n(exec python3 main.py; echo back)\npython3 main.py > out.txt\ncat out.txt\npython3 main.py\necho $?\npython3 late.py\necho $?",
+    "output": "[python3]\n[main.py]\nfile\nOrder: 2 masala chai\nOrder: 2 masala chai\nOrder: 2 masala chai\n0\nSorry, out of milk\n3",
+    "body": "After main.py's last line, Python calls **exit** with 0: all went well. The kernel closes its files and hands the 0 to the parent shell, which was **wait**ing all along; `$?` shows it. `sys.exit(3)` hands back 3 instead. On Linux, `strace python3 main.py` lists every system call on the way.",
+    "quirk": "A Mac's zsh has no type -t (try whence -w python3), and a Mac has no strace.",
+    "source": "man 2 _exit; man 2 wait; OSTEP ch. 5, Interlude: Process API (5.4)",
+    "doodle": "rocket"
+  }
+]
