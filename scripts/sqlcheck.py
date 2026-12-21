@@ -23,6 +23,8 @@ A card that shows a difference between databases on purpose says so in its
 Foreign keys with ON DELETE CASCADE (or SET NULL, SET DEFAULT) work the same
 in PostgreSQL, MySQL and SQLite, but DuckDB doesn't support them, so cards
 using them skip the two DuckDB runs (see FK_ACTION).
+Today's date (CURRENT_DATE, NOW()) is refused on every card, quirk or not:
+its answer changes every day.
 
 Results use one text form everywhere (card JSON, data/tables.json, the app):
 a header line of column names, then one line per row, cells joined by " | ".
@@ -81,6 +83,12 @@ LINTS: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"\b(IFNULL|IIF|GROUP_CONCAT|TOTAL|PRINTF|INSTR|TYPEOF|DATETIME|STRFTIME|JULIANDAY|UNIXEPOCH|RANDOM|ISNULL)\s*\(", re.I),
      "a function that isn't the same in PostgreSQL and MySQL (COALESCE, CONCAT and friends are)"),
     (re.compile(r"\b(GLOB|NOTNULL)\b", re.I), "GLOB and NOTNULL aren't in MySQL: use LIKE, IS NOT NULL"),
+    (re.compile(r"\b(EXTRACT|DATE_ADD|DATE_SUB|DATEDIFF|DATE_TRUNC|DATE_PART|TO_CHAR|TO_DATE|DATE|TIME|TIMESTAMP)\s*\(|"
+                r"\b(DATE|TIME|TIMESTAMP)\s+'|\bINTERVAL\b", re.I),
+     "date functions and date literals differ in every database (SQLite has no EXTRACT): keep dates as "
+     "'YYYY-MM-DD' text and use SUBSTRING, or explain it in a quirk"),
+    (re.compile(r"\bFILTER\s*\(\s*WHERE\b", re.I),
+     "FILTER (WHERE ...) isn't in MySQL: use SUM(CASE WHEN ... THEN 1 ELSE 0 END), or explain it in a quirk"),
     (re.compile(r"\bEXPLAIN\b", re.I), "EXPLAIN prints a different plan in every database: teach it in a quiz, not in code"),
     (re.compile(r"\bAUTOINCREMENT\b", re.I), "AUTOINCREMENT is SQLite-only (PostgreSQL and MySQL each have their own way)"),
     (re.compile(r"\bINSERT\s+OR\b|\bREPLACE\s+INTO\b", re.I), "INSERT OR / REPLACE INTO aren't standard SQL"),
@@ -247,6 +255,16 @@ def whole_number_division(masked: str) -> bool:
             continue
         return True
     return False
+
+
+# Refused even on a quirk card: what these return changes every day, so no card can say what it shows.
+TODAY = re.compile(r"\b(CURRENT_DATE|CURRENT_TIME|CURRENT_TIMESTAMP|LOCALTIME|LOCALTIMESTAMP)\b|\b(NOW|SYSDATE|CURDATE|GETDATE)\s*\(", re.I)
+TODAY_MESSAGE = ("today's date or time changes every day, so no card can say what it returns: "
+                 "write the date as text ('2026-07-03'), or teach it in a quiz")
+
+# Dividing by zero: SQLite and MySQL give NULL, DuckDB infinity, PostgreSQL an error.
+DIVIDE_BY_ZERO_HINT = ("that looks like a division by zero (SQLite and MySQL give NULL, PostgreSQL an error, DuckDB "
+                       "infinity): divide by NULLIF(x, 0), which gives NULL everywhere")
 
 
 def lint(sql: str) -> list[str]:
@@ -556,6 +574,10 @@ def run_card_sql(
         if other.rows is not None and any(isinstance(v, bool) for r in other.rows for v in r):
             report.error(w, "returns true/false, which PostgreSQL shows as t/f and MySQL as 1/0: return something else")
             continue
+        if other.rows is not None and any(isinstance(v, float) and (v != v or v in (float("inf"), float("-inf")))
+                                          for r in other.rows for v in r):
+            report.error(w, f"{name} returns infinity where SQLite returns NULL: {DIVIDE_BY_ZERO_HINT}")
+            continue
         if other.rows is None or _rows_key(other.rows, ordered) != _rows_key(ref.rows, ordered):
             shown = to_text(ref.header, other.rows or [])
             report.error(w, f"{name} returns {shown!r} instead of {text!r}: {hint}, or explain it in a quirk")
@@ -589,6 +611,10 @@ def check_card(card: dict, where: str, dataset: Dataset, report, show: bool) -> 
         if borrowed:
             report.error(where, f"a try-it card makes its own tables (a learner's database doesn't have the pack's "
                                 f"{', '.join(borrowed)}): CREATE and fill a small one in the code")
+
+    for sql_field in ("code", "fix", "setup"):
+        if isinstance(card.get(sql_field), str) and TODAY.search(mask(card[sql_field])):
+            report.error(where, f"{sql_field}: {TODAY_MESSAGE}")
 
     for sql_field in ("code", "fix"):
         if isinstance(card.get(sql_field), str) and not card.get("quirk"):

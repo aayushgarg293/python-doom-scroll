@@ -19,7 +19,9 @@
     "data/menu.sql",
     "data/orders.sql",
     "data/matches.sql",
-    "data/exams.sql"
+    "data/exams.sql",
+    "data/practice.sql",
+    "data/topups.sql"
   ],
   "topics": [
     {
@@ -231,6 +233,26 @@
         "mint",
         "cobalt"
       ]
+    },
+    {
+      "id": "pivot",
+      "title": "Reports that pivot",
+      "order": 22,
+      "colors": [
+        "peacock",
+        "haldi",
+        "gulabi"
+      ]
+    },
+    {
+      "id": "dates",
+      "title": "Dates",
+      "order": 23,
+      "colors": [
+        "neel",
+        "mint",
+        "sindoor"
+      ]
     }
   ],
   "sprinkleTopics": [
@@ -278,6 +300,8 @@
     "cards/21-projects-2-bill.json",
     "cards/21-projects-3-league.json",
     "cards/21-projects-4-health.json",
+    "cards/22-pivot.json",
+    "cards/23-dates.json",
     "cards/history.json",
     "cards/world.json"
   ],

@@ -58,6 +58,12 @@ def has(errors: list[str], words: str) -> bool:
 
 @unittest.skipIf(sqlcheck.duckdb is None, "DuckDB isn't installed")
 class CrossChecks(unittest.TestCase):
+    def test_dividing_by_zero_points_at_nullif(self):
+        errors = syntax("SELECT 1.0 * marks / (id - id) AS r\nFROM students\nWHERE id = 1;", "r\nNULL")
+        self.assertTrue(has(errors, "NULLIF"), errors)
+        safe = "SELECT 1.0 * marks / NULLIF(id - id, 0) AS r\nFROM students\nWHERE id = 1;"
+        self.assertEqual(syntax(safe, "r\nNULL"), [])
+
     def test_a_good_card_passes(self):
         self.assertEqual(syntax("SELECT item\nFROM menu\nWHERE price > 35\nORDER BY price;", "item\nLassi\nMasala Dosa"), [])
 
@@ -147,6 +153,24 @@ class Rules(unittest.TestCase):
         self.assertTrue(has(errors, "makes its own tables"), errors)
         own = "CREATE TABLE snacks (item VARCHAR(9));\nINSERT INTO snacks (item) VALUES ('Chai');\nSELECT item FROM snacks;"
         self.assertEqual(check(type="syntax", body="b", tags=["try-it"], code=own, output="item\nChai"), [])
+
+    def test_date_functions_need_a_quirk(self):
+        code = "SELECT EXTRACT(YEAR FROM DATE '2026-07-03') AS y;"
+        errors = syntax(code, "y\n2026")
+        self.assertTrue(has(errors, "date functions"), errors)
+        cut = "SELECT SUBSTRING(day, 1, 7) AS month\nFROM topups\nWHERE id = 1;"
+        self.assertEqual(syntax(cut, "month\n2026-07"), [])
+
+    def test_todays_date_is_refused_even_with_a_quirk(self):
+        errors = check(type="quiz", hook="h", options=["a", "b"], answer="a", explanation="e")
+        self.assertEqual(errors, [])
+        errors = syntax("SELECT CURRENT_DATE AS today;", "", quirk="Each database has its own.")
+        self.assertTrue(has(errors, "changes every day"), errors)
+
+    def test_filter_needs_a_quirk(self):
+        code = "SELECT COUNT(*) FILTER (\n  WHERE city = 'Pune') AS pune\nFROM students;"
+        self.assertTrue(has(syntax(code, "pune\n2"), "FILTER"), "FILTER")
+        self.assertEqual(syntax(code, "pune\n2", quirk="MySQL has no FILTER: use SUM(CASE WHEN ...)."), [])
 
     def test_grouped_rows_need_order_by(self):
         errors = syntax("SELECT city, COUNT(*) AS n\nFROM students\nGROUP BY city;", "")

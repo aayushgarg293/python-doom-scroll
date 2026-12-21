@@ -10,7 +10,7 @@ bulk**, SQL's **sharp corners**, and a look **inside** the database at how a
 query really runs. It ends with mini projects. The writers work from this
 file, so change it here first.
 
-**Status:** draft, waiting for Aayush's OK (open questions at the end).
+**Status:** approved (open questions answered with the defaults below). Wave 10 (topics 22–23) is being written.
 
 ## What stays the same
 
@@ -60,7 +60,7 @@ file, so change it here first.
   |---|---|---|---|
   | 1 | 1 | 2026-07-03 | 100 |
   | 2 | 3 | 2026-07-03 | 200 |
-  | 3 | 4 | 2026-07-15 | 50 |
+  | 3 | 6 | 2026-07-15 | 50 |
   | 4 | 1 | 2026-07-28 | 150 |
   | 5 | 6 | 2026-08-02 | 120 |
   | 6 | 3 | 2026-08-02 | 80 |
@@ -69,7 +69,8 @@ file, so change it here first.
 
   Built-in shapes: three months (July 500, August 260, September 70), two
   days with two top-ups each (so "sort by day" has ties to break), amounts all
-  different. `day` is stored as text in `YYYY-MM-DD` form, which sorts,
+  different, totals per student all different (Riya 320, Meera 280, Dev 170,
+  Arjun 60). Kabir and Zoya have none, since stage 1 cards delete them. `day` is stored as text in `YYYY-MM-DD` form, which sorts,
   compares and cuts (`SUBSTRING(day, 1, 7)` is the month) the same way
   everywhere. Real tables use a DATE column, and then every database has its
   own date functions: that gets quirk cards, not runnable ones.
@@ -313,14 +314,12 @@ has none of these), a `PIVOT` keyword (only some databases), and date
 arithmetic beyond quirk cards. They may come in a separate pack (SQL for data
 engineering).
 
-## Open questions for Aayush
+## Decided
 
-1. **Three new tables** (`practice`, `topups`, `staff`, drafted above). Keep
-   them, or change the setting? Default: keep.
-2. **Dates stored as text** in `topups`, with real DATE columns and date
-   functions shown only on quirk cards, so every card works the same in every
-   database. OK? Default: yes.
-3. **Topic 29, "How a query runs"**, is mostly quizzes, since a phone can't
-   show speed. Keep it, or swap it for more practice queries? Default: keep.
-4. **A stage 3 cover** picture, like stage 2's? Default: yes, prompt added to
-   `art/BRIEF.md` in wave 10.
+- **The three tables:** `practice`, `topups` and `staff`, as drafted above.
+- **Dates as text** in `topups`; DATE columns and date functions only on
+  quirk cards.
+- **Topic 29** stays, mostly as quizzes.
+- **Stage cover:** yes; the Codex prompt is in `art/BRIEF.md`, and the cover
+  card goes in once the picture exists.
+- **Timing:** wave 10 started straight away.
