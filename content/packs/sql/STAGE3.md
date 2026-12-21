@@ -306,6 +306,12 @@ minutes; Oracle treating empty text as NULL; Pat Selinger's 1979 paper on
 choosing query plans (System R); Postgres starting at Berkeley in 1986;
 Jim Gray's Turing Award for transactions (1998).
 
+Told in wave 10 (don't repeat): Lotus Improv and the PivotTable
+(history-050), Britain's skipped days in 1752 (051), Julian day numbers
+(052), Unix time from 1970 (053), India's one time zone (world-049), the
+year 2038 problem (050), USS Yorktown's divide by zero (051), Excel's 29
+February 1900 (052).
+
 ## Not in stage 3
 
 Stored procedures, triggers, user accounts and permissions (GRANT), JSON
