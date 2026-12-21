@@ -39,7 +39,7 @@ Stage 4's signature card. Below the code, the card draws what is in memory when 
 
 ### Version stamps: the `python` field (wave 14)
 
-Some things are true of one Python version only: how many bytes a list takes (`sys.getsizeof([])` is 56 on Python 3.13), reference counts, bytecode names (`LOAD_FAST_LOAD_FAST` is new in 3.13), the `cpython-313` in a `.pyc` file's name. Cards about these carry `"python": "3.13"`.
+Some things are true of one Python version only: how many bytes a list takes (`sys.getsizeof([])` is 56 on Python 3.13), reference counts, bytecode names (`LOAD_FAST_LOAD_FAST` is new in 3.13), the `cpython-313` in a `.pyc` file's name. Cards about these carry `"version": "3.13"`.
 
 - The app shows a small "on Python 3.13" stamp, so nobody is surprised when their own computer prints a different number.
 - The checker refuses such a card when it runs on any other version. It also refuses code using `sys.getsizeof`, `sys.getrefcount`, `dis` or `__pycache__` without the stamp, so a version-bound claim can't slip in unmarked.
