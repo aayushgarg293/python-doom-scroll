@@ -20,12 +20,13 @@ import status from './cards/14-status.json';
 import add from './cards/15-add.json';
 import commit from './cards/16-commit.json';
 import log from './cards/17-log.json';
+import diff from './cards/18-diff.json';
 import history from './cards/history.json';
 import world from './cards/world.json';
 
 const gitPack: Pack = {
   manifest: manifest as PackManifest,
-  cards: [...pwd, ...ls, ...cd, ...mkdir, ...touch, ...cat, ...echo, ...cp, ...mv, ...rm, ...paths, ...why, ...init, ...status, ...add, ...commit, ...log, ...history, ...world] as Card[],
+  cards: [...pwd, ...ls, ...cd, ...mkdir, ...touch, ...cat, ...echo, ...cp, ...mv, ...rm, ...paths, ...why, ...init, ...status, ...add, ...commit, ...log, ...diff, ...history, ...world] as Card[],
 };
 
 export default gitPack;
