@@ -10,7 +10,7 @@ bulk**, SQL's **sharp corners**, and a look **inside** the database at how a
 query really runs. It ends with mini projects. The writers work from this
 file, so change it here first.
 
-**Status:** approved (open questions answered with the defaults below). Wave 10 (topics 22–23) is being written.
+**Status:** approved (open questions answered with the defaults below). Wave 10 is written: topics 22–23 (44 cards) and 8 facts, 672 cards in the pack.
 
 ## What stays the same
 
