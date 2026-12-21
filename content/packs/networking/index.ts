@@ -13,11 +13,15 @@ import tcpudp from './cards/06-tcpudp.json';
 import dns from './cards/07-dns.json';
 import http from './cards/08-http.json';
 import https from './cards/09-https.json';
+import routing from './cards/10-routing.json';
+import wifi from './cards/11-wifi.json';
+import tools from './cards/12-tools.json';
+import url from './cards/13-url.json';
 import history from './cards/history.json';
 
 const networkingPack: Pack = {
   manifest: manifest as PackManifest,
-  cards: [...network, ...binary, ...ip, ...subnets, ...ports, ...tcpudp, ...dns, ...http, ...https, ...history] as Card[],
+  cards: [...network, ...binary, ...ip, ...subnets, ...ports, ...tcpudp, ...dns, ...http, ...https, ...routing, ...wifi, ...tools, ...url, ...history] as Card[],
 };
 
 export default networkingPack;

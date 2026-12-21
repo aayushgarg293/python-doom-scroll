@@ -155,6 +155,12 @@
       "mood": "zine"
     }
   ],
+  "series": [
+    {
+      "id": "url",
+      "title": "Type a URL, press Enter"
+    }
+  ],
   "cardFiles": [
     "cards/01-network.json",
     "cards/02-binary.json",
@@ -165,6 +171,10 @@
     "cards/07-dns.json",
     "cards/08-http.json",
     "cards/09-https.json",
+    "cards/10-routing.json",
+    "cards/11-wifi.json",
+    "cards/12-tools.json",
+    "cards/13-url.json",
     "cards/history.json"
   ]
 }

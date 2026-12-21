@@ -235,5 +235,41 @@
     "hook": "Cookies were invented in 1994, for a shopping cart.",
     "body": "Lou Montulli, an engineer at Netscape, needed a way for a website to remember what was in your basket between pages. His answer was the cookie: a small note the site leaves in your browser, which comes back with every request.",
     "source": "RFC 2109 (the first cookie standard, 1997) and Lou Montulli's own account (1994, Netscape)"
+  },
+  {
+    "id": "net-history-027",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "hook": "ping was written in one evening, in 1983.",
+    "body": "Mike Muuss, a programmer at a US Army research lab, wrote ping in December 1983 to chase a network problem. He named it after the sound of sonar: send a pulse, listen for the echo.",
+    "source": "Mike Muuss, \"The Story of the PING Program\" (his own page at the US Army Research Laboratory)"
+  },
+  {
+    "id": "net-history-028",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "hook": "traceroute was built on a clever trick in the late 1980s.",
+    "body": "Van Jacobson wrote traceroute by sending packets that were meant to die: TTL 1, then 2, then 3. Each router that dropped one sent back a note, and so revealed itself.",
+    "source": "the traceroute(8) manual page (credits Van Jacobson, 1988)"
+  },
+  {
+    "id": "net-history-029",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "hook": "The internet's routing protocol was first sketched on napkins.",
+    "body": "In 1989, at a meeting of internet engineers, Kirk Lougheed and Yakov Rekhter sketched a new way for networks to share routes on a few napkins. It became BGP, which still holds the internet together.",
+    "source": "RFC 1105 (BGP, June 1989); Yakov Rekhter's account of the \"three-napkin protocol\""
+  },
+  {
+    "id": "net-history-030",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "hook": "curl turned 1 in 1998 and now runs in billions of devices.",
+    "body": "Daniel Stenberg, a Swedish developer, released curl in March 1998 to fetch currency rates for a chat bot. It's now built into phones, cars, TVs and game consoles, and he still leads it.",
+    "source": "Daniel Stenberg, \"curl history\" (curl.se/docs/history.html)"
   }
 ]

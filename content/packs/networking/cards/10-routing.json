@@ -1,0 +1,251 @@
+[
+  {
+    "id": "net-routing-001",
+    "type": "quiz",
+    "topic": "routing",
+    "level": 2,
+    "hook": "Your packet crosses the world. How does it get there?",
+    "options": [
+      "Hop by hop, router to router",
+      "One direct wire",
+      "Always by satellite"
+    ],
+    "answer": "Hop by hop, router to router",
+    "explanation": "Each router looks at the destination address and passes the packet one step closer. Nobody plans the whole route in advance.",
+    "source": "RFC 1812, section 2.2 (routers forward each packet toward its destination)"
+  },
+  {
+    "id": "net-routing-002",
+    "type": "quiz",
+    "topic": "routing",
+    "level": 2,
+    "hook": "Packet for 10.1.2.3. Which door does the router pick?",
+    "files": {
+      "routes.txt": "10.0.0.0/8   door A\n10.1.0.0/16  door B\n0.0.0.0/0    door C\n"
+    },
+    "options": [
+      "door A",
+      "door B",
+      "door C"
+    ],
+    "answer": "door B",
+    "explanation": "A and B both match, but B's /16 is more exact than A's /8. The longest match wins.",
+    "body": "This is a tiny **routing table**: which door (link) to send each block of addresses through. Real routers on the internet hold close to a million lines.",
+    "proof": "from ipaddress import ip_address, ip_network\ndest = ip_address(\"10.1.2.3\")\nbest = []\nfor line in open(\"routes.txt\"):\n    net, door = line.split(None, 1)\n    if dest in ip_network(net):\n        best.append((ip_network(net).prefixlen, door.strip()))\nprint(max(best)[1])",
+    "source": "RFC 1812, section 5.2.4.3 (the longest matching route wins)"
+  },
+  {
+    "id": "net-routing-003",
+    "type": "quiz",
+    "topic": "routing",
+    "level": 2,
+    "hook": "Same router. Packet for 192.0.2.9. Which door?",
+    "files": {
+      "routes.txt": "10.0.0.0/8   door A\n10.1.0.0/16  door B\n0.0.0.0/0    door C\n"
+    },
+    "options": [
+      "door A",
+      "door B",
+      "door C"
+    ],
+    "answer": "door C",
+    "explanation": "Only 0.0.0.0/0 matches. That's the default route: \"anything I don't know, send this way\".",
+    "proof": "from ipaddress import ip_address, ip_network\ndest = ip_address(\"192.0.2.9\")\nbest = []\nfor line in open(\"routes.txt\"):\n    net, door = line.split(None, 1)\n    if dest in ip_network(net):\n        best.append((ip_network(net).prefixlen, door.strip()))\nprint(max(best)[1])"
+  },
+  {
+    "id": "net-routing-004",
+    "type": "truefalse",
+    "topic": "routing",
+    "level": 2,
+    "hook": "Your home router sends almost everything out one default route.",
+    "answer": "True",
+    "explanation": "It knows your home network and nothing else, so every other address goes out to your internet provider.",
+    "source": "RFC 1812, section 5.2.4.3 (the default route)"
+  },
+  {
+    "id": "net-routing-005",
+    "type": "truefalse",
+    "topic": "routing",
+    "level": 2,
+    "hook": "Every router knows the whole path to every website.",
+    "answer": "False",
+    "explanation": "A router only knows the next step for each block of addresses. The path emerges one hop at a time.",
+    "source": "RFC 1812, section 2.2 (hop-by-hop forwarding)"
+  },
+  {
+    "id": "net-routing-006",
+    "type": "quiz",
+    "topic": "routing",
+    "level": 2,
+    "hook": "A counter on each packet drops by 1 per router. Why?",
+    "options": [
+      "So lost packets die instead of looping forever",
+      "To charge you per hop",
+      "To measure your speed"
+    ],
+    "answer": "So lost packets die instead of looping forever",
+    "explanation": "It's called TTL, time to live. If a packet gets stuck in a loop, the counter hits 0 and the packet is thrown away.",
+    "source": "RFC 791, section 3.2 (Time to Live)"
+  },
+  {
+    "id": "net-routing-007",
+    "type": "predict",
+    "topic": "routing",
+    "level": 2,
+    "hook": "A packet starts with TTL 64 and crosses 12 routers.",
+    "code": "ttl = 64\nhops = 12\nprint(ttl - hops)",
+    "options": [
+      "12",
+      "52",
+      "64",
+      "76"
+    ],
+    "answer": "52",
+    "explanation": "Each router takes 1 off: 64 − 12 = 52 left when it arrives.",
+    "source": "RFC 791, section 3.2; RFC 1700 (64 as a common starting TTL)"
+  },
+  {
+    "id": "net-routing-008",
+    "type": "truefalse",
+    "topic": "routing",
+    "level": 2,
+    "hook": "A router throws away a packet whose TTL reaches 0.",
+    "answer": "True",
+    "explanation": "It drops the packet and sends back a little \"time exceeded\" note. The traceroute tool is built on that note.",
+    "source": "RFC 791, section 3.2; RFC 792 (Time Exceeded message)"
+  },
+  {
+    "id": "net-routing-009",
+    "type": "quiz",
+    "topic": "routing",
+    "level": 2,
+    "hook": "Your home \"router\" is secretly several boxes in one. Which isn't one?",
+    "options": [
+      "A web browser",
+      "A router",
+      "A Wi-Fi access point",
+      "A network switch"
+    ],
+    "answer": "A web browser",
+    "explanation": "The box routes between your home and the internet, switches between cables, and runs Wi-Fi. Browsing is your devices' job.",
+    "source": "RFC 1812 (routers); IEEE 802.11 (Wi-Fi), access points; IEEE 802.1D (switching)"
+  },
+  {
+    "id": "net-routing-010",
+    "type": "quiz",
+    "topic": "routing",
+    "level": 2,
+    "hook": "Your laptop is 192.168.1.5. Which address do websites see?",
+    "options": [
+      "Your router's public address",
+      "192.168.1.5",
+      "127.0.0.1"
+    ],
+    "answer": "Your router's public address",
+    "explanation": "Private addresses can't travel the internet, so your router swaps in its own public address on the way out. That's NAT.",
+    "body": "**NAT** (network address translation) lets every device in your home share one public IPv4 address.",
+    "source": "RFC 3022, section 2 (NAT replaces private addresses with the router's own)"
+  },
+  {
+    "id": "net-routing-011",
+    "type": "predict",
+    "topic": "routing",
+    "level": 2,
+    "hook": "Here's how your router remembers who asked for what.",
+    "code": "nat = {\n    40001: \"192.168.1.5\",\n    40002: \"192.168.1.9\",\n}\nprint(nat[40002])",
+    "options": [
+      "192.168.1.5",
+      "192.168.1.9",
+      "40002",
+      "Error"
+    ],
+    "answer": "192.168.1.9",
+    "explanation": "The reply came back to the router's port 40002, and its table says that port belongs to 192.168.1.9.",
+    "body": "When a device sends a packet out, the router gives it one of its own ports and writes it down. Replies to that port go back to that device.",
+    "source": "RFC 3022, section 2.2 (NAPT: ports tell devices apart)"
+  },
+  {
+    "id": "net-routing-012",
+    "type": "predict",
+    "topic": "routing",
+    "level": 2,
+    "hook": "A reply arrives at a port nobody asked from. Then?",
+    "code": "nat = {\n    40001: \"192.168.1.5\",\n    40002: \"192.168.1.9\",\n}\nprint(nat[40003])",
+    "options": [
+      "192.168.1.5",
+      "40003",
+      "Error"
+    ],
+    "answer": "Error",
+    "error": "KeyError",
+    "explanation": "No entry, so the router has nowhere to send it and drops it. That's also why strangers can't simply connect into your home.",
+    "source": "RFC 3022, section 2.2 (sessions are started from inside)"
+  },
+  {
+    "id": "net-routing-013",
+    "type": "truefalse",
+    "topic": "routing",
+    "level": 2,
+    "hook": "NAT lets a whole home share one public IPv4 address.",
+    "answer": "True",
+    "explanation": "Phones, laptops and TVs all go out through the router's single public address. It's one big reason IPv4 has lasted this long.",
+    "source": "RFC 3022, section 1 (NAT stretches scarce public addresses)"
+  },
+  {
+    "id": "net-routing-014",
+    "type": "quiz",
+    "topic": "routing",
+    "level": 2,
+    "hook": "Your phone joins Wi-Fi and gets an address in seconds. From whom?",
+    "options": [
+      "DHCP, usually on your router",
+      "Your phone makes one up",
+      "The website",
+      "Your SIM card"
+    ],
+    "answer": "DHCP, usually on your router",
+    "explanation": "DHCP hands out addresses: your phone asks, the router offers one, and lends it for a while.",
+    "source": "RFC 2131 (Dynamic Host Configuration Protocol)"
+  },
+  {
+    "id": "net-routing-015",
+    "type": "truefalse",
+    "topic": "routing",
+    "level": 2,
+    "hook": "Your laptop's home address can change from day to day.",
+    "answer": "True",
+    "explanation": "DHCP only lends an address, for a set time called a lease. When it runs out, you may get a different one.",
+    "source": "RFC 2131, section 1 (addresses are leased)"
+  },
+  {
+    "id": "net-routing-016",
+    "type": "quiz",
+    "topic": "routing",
+    "level": 2,
+    "hook": "Your laptop sends to a site outside your network. First stop?",
+    "options": [
+      "The default gateway, your router",
+      "The website directly",
+      "A DNS server"
+    ],
+    "answer": "The default gateway, your router",
+    "explanation": "The address isn't on your own subnet, so the laptop hands the packet to its gateway, the router, to pass along.",
+    "source": "RFC 1122, section 3.3.1.1 (local or remote: send remote packets to a gateway)"
+  },
+  {
+    "id": "net-routing-017",
+    "type": "quiz",
+    "topic": "routing",
+    "level": 2,
+    "hook": "Big networks tell each other which addresses they can reach with...",
+    "options": [
+      "BGP",
+      "DNS",
+      "DHCP",
+      "HTTP"
+    ],
+    "answer": "BGP",
+    "explanation": "BGP, the Border Gateway Protocol, is how the internet's networks share routes. When it goes wrong, whole sites vanish for an hour.",
+    "source": "RFC 4271 (BGP-4)"
+  }
+]

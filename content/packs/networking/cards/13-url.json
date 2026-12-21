@@ -1,0 +1,102 @@
+[
+  {
+    "id": "net-url-001",
+    "type": "syntax",
+    "topic": "url",
+    "level": 2,
+    "hook": "You press Enter. First, your browser reads the URL.",
+    "series": "url",
+    "code": "from urllib.parse import urlsplit\nlink = \"https://chai.example/menu\"\nparts = urlsplit(link)\nprint(parts.scheme)\nprint(parts.hostname)\nprint(parts.path)",
+    "output": "https\nchai.example\n/menu",
+    "body": "Three things matter: the **scheme** (https, so port 443 and a lock), the **host** (who to ask) and the **path** (what to ask for)."
+  },
+  {
+    "id": "net-url-002",
+    "type": "predict",
+    "topic": "url",
+    "level": 2,
+    "hook": "Next, the name has to become an address.",
+    "series": "url",
+    "code": "host = \"chai.example\"\nbook = {\n    \"chai.example\": \"203.0.113.7\",\n}\nprint(book[host])",
+    "options": [
+      "203.0.113.7",
+      "chai.example",
+      "Error"
+    ],
+    "answer": "203.0.113.7",
+    "explanation": "DNS turns the name into an IP address. Here a little dictionary plays the part of your resolver.",
+    "body": "For real, your computer checks its cache, then asks a resolver, which may ask the root and .example servers."
+  },
+  {
+    "id": "net-url-003",
+    "type": "syntax",
+    "topic": "url",
+    "level": 2,
+    "hook": "Then the knock: a real TCP handshake.",
+    "series": "url",
+    "code": "import socket\nshop = socket.socket()\nshop.bind((\"127.0.0.1\", 0))\nshop.listen()\ntab = socket.socket()\ntab.connect(shop.getsockname())\nprint(\"connected to the shop\")",
+    "output": "connected to the shop",
+    "body": "`connect` returns only after SYN, SYN-ACK, ACK have gone back and forth. Here both ends live on your computer (127.0.0.1); for chai.example it would be port 443 far away."
+  },
+  {
+    "id": "net-url-004",
+    "type": "quiz",
+    "topic": "url",
+    "level": 2,
+    "hook": "Next comes the lock. What does your browser check first?",
+    "series": "url",
+    "options": [
+      "The shop's certificate",
+      "Your password",
+      "The menu prices"
+    ],
+    "answer": "The shop's certificate",
+    "explanation": "In the TLS handshake the server shows a certificate for chai.example. Only if it's signed by someone trusted does the lock close.",
+    "source": "RFC 8446, sections 2 and 4.4.2 (the handshake and the certificate)"
+  },
+  {
+    "id": "net-url-005",
+    "type": "quiz",
+    "topic": "url",
+    "level": 2,
+    "hook": "Finally, you ask. What's the first line that comes back?",
+    "series": "url",
+    "files": {
+      "request.txt": "GET /menu HTTP/1.1\nHost: chai.example\n\n",
+      "response.txt": "HTTP/1.1 200 OK\nContent-Type: text/plain\nContent-Length: 18\n\nchai 15\nsamosa 20\n"
+    },
+    "options": [
+      "HTTP/1.1 200 OK",
+      "chai 15",
+      "Host: chai.example"
+    ],
+    "answer": "HTTP/1.1 200 OK",
+    "explanation": "The status line comes first: it worked. Then headers, a blank line, and the menu your browser draws.",
+    "proof": "from netlab import replay\nprint(replay(hide=[\"Server\"]).splitlines()[0])"
+  },
+  {
+    "id": "net-url-006",
+    "type": "syntax",
+    "topic": "url",
+    "level": 2,
+    "hook": "The whole trip, in one program you can run.",
+    "series": "url",
+    "tags": [
+      "try-it"
+    ],
+    "code": "import socket\nhost = \"localhost\"\nip = socket.gethostbyname(host)\nhere = (ip, 0)\nshop = socket.create_server(here)\ntab = socket.socket()\ntab.connect(shop.getsockname())\nkitchen, _ = shop.accept()\nask = \"GET /menu HTTP/1.1\\r\\n\\r\\n\"\ntab.sendall(ask.encode())\ngot = kitchen.recv(1000).decode()\nprint(ip, got.split()[1])",
+    "output": "127.0.0.1 /menu",
+    "body": "Type it into a file and run it: it looks up a name, opens a server, connects to it and sends a real HTTP request. It prints the address it found and the path the server received. Then try adding a reply."
+  },
+  {
+    "id": "net-url-007",
+    "type": "order",
+    "topic": "url",
+    "level": 2,
+    "hook": "DNS, TCP, TLS, HTTP: tap the trip in order.",
+    "code": "trip = [\"DNS lookup\"]\ntrip.append(\"TCP handshake\")\ntrip.append(\"TLS handshake\")\ntrip.append(\"HTTP request\")\nprint(\" -> \".join(trip))",
+    "output": "DNS lookup -> TCP handshake -> TLS handshake -> HTTP request",
+    "explanation": "Find the address, connect, lock the connection, then ask. Each step needs the one before it.",
+    "source": "RFC 1034 (DNS), RFC 9293 (TCP), RFC 8446 (TLS), RFC 9110 (HTTP)"
+  }
+]
