@@ -1,1 +1,389 @@
-[]
+[
+  {
+    "id": "sql-design-001",
+    "type": "predict",
+    "topic": "design",
+    "level": 2,
+    "note": "copies drift apart",
+    "hook": "Riya moved to Mumbai. Only one slip got the news.",
+    "setup": "CREATE TABLE slips (id INTEGER PRIMARY KEY, name VARCHAR(30), city VARCHAR(30), item VARCHAR(30));\nINSERT INTO slips (id, name, city, item) VALUES (1, 'Riya', 'Pune', 'Chai'), (2, 'Riya', 'Pune', 'Samosa'), (3, 'Meera', 'Chennai', 'Masala Dosa');",
+    "tables": {
+      "slips": "id | name | city | item\n1 | Riya | Pune | Chai\n2 | Riya | Pune | Samosa\n3 | Meera | Chennai | Masala Dosa"
+    },
+    "code": "UPDATE slips\nSET city = 'Mumbai'\nWHERE id = 1;\nSELECT DISTINCT city\nFROM slips\nWHERE name = 'Riya'\nORDER BY city;",
+    "options": [
+      "city\nMumbai",
+      "city\nMumbai\nPune",
+      "city\nPune",
+      "Error"
+    ],
+    "answer": "city\nMumbai\nPune",
+    "explanation": "Her city was copied onto two slips, and the UPDATE fixed only slip 1. Now Riya lives in Mumbai and in Pune at once: the copies disagree.",
+    "body": "This is called an **update anomaly**: a fact stored twice, then changed in only one place. Nothing crashed, so nobody notices. The cure is the rule from the JOIN topic: keep each fact in one place. Riya's city belongs in her one student row, and her orders point at her by id."
+  },
+  {
+    "id": "sql-design-002",
+    "type": "syntax",
+    "topic": "design",
+    "level": 2,
+    "doodle": "tick",
+    "hook": "Store the city once, and every order follows the change.",
+    "setup": "UPDATE students SET city = 'Mumbai' WHERE id = 1;",
+    "tables": {
+      "students": "id | name | city\n1 | Riya | Mumbai\n2 | Arjun | Delhi\n3 | Meera | Chennai\n4 | Kabir | Pune\n5 | Zoya | Mumbai\n6 | Dev | Delhi",
+      "orders": "id | student_id\n1 | 1\n2 | 1\n3 | 3\n4 | 4\n5 | 6\n6 | 3\n7 | 4"
+    },
+    "code": "SELECT o.id, s.city\nFROM orders AS o\nJOIN students AS s\nON s.id = o.student_id\nWHERE s.id = 1\nORDER BY o.id;",
+    "output": "id | city\n1 | Mumbai\n2 | Mumbai",
+    "body": "Here the city lives once, in Riya's student row, and one UPDATE has already changed it to Mumbai. Her two orders hold only her id, 1. The JOIN fetches her city fresh each time, so both orders agree. One fact, one place: there's no second copy to forget."
+  },
+  {
+    "id": "sql-design-003",
+    "type": "quiz",
+    "topic": "design",
+    "level": 2,
+    "doodle": "question",
+    "hook": "Where should a student's phone number live?",
+    "options": [
+      "Once, in their row in students",
+      "On every order they place",
+      "In both students and orders, to be safe",
+      "In the menu table"
+    ],
+    "answer": "Once, in their row in students",
+    "explanation": "A phone number is a fact about the student, so it goes in their one row. Orders already point at the student by id, and a JOIN can fetch the number."
+  },
+  {
+    "id": "sql-design-004",
+    "type": "syntax",
+    "topic": "design",
+    "level": 2,
+    "doodle": "cricket",
+    "hook": "A team has many players. Which table holds the link?",
+    "setup": "CREATE TABLE teams (id INTEGER PRIMARY KEY, name VARCHAR(20) NOT NULL);\nINSERT INTO teams (id, name) VALUES (1, 'Tigers'), (2, 'Kings');\nCREATE TABLE players (id INTEGER PRIMARY KEY, name VARCHAR(30) NOT NULL, team_id INTEGER REFERENCES teams (id));\nINSERT INTO players (id, name, team_id) VALUES (1, 'Ishan', 1), (2, 'Rohan', 1), (3, 'Kunal', 2);",
+    "tables": {
+      "teams": "id | name\n1 | Tigers\n2 | Kings",
+      "players": "id | name | team_id\n1 | Ishan | 1\n2 | Rohan | 1\n3 | Kunal | 2"
+    },
+    "code": "SELECT p.name\nFROM players AS p\nJOIN teams AS t\nON t.id = p.team_id\nWHERE t.name = 'Tigers'\nORDER BY p.name;",
+    "output": "name\nIshan\nRohan",
+    "body": "One team, many players, but each player in just one team: that shape is called **one-to-many**. The link goes on the *many* side. Every player row holds a `team_id`, and the team row never changes, however many players join. Students and orders work the same way: each order holds its `student_id`."
+  },
+  {
+    "id": "sql-design-005",
+    "type": "predict",
+    "topic": "design",
+    "level": 2,
+    "hook": "Each cell lists one buyer's orders. Count the orders.",
+    "setup": "CREATE TABLE buyers (name VARCHAR(30), order_ids VARCHAR(30));\nINSERT INTO buyers (name, order_ids) VALUES ('Riya', '1, 2'), ('Meera', '3, 6'), ('Kabir', '4, 7'), ('Dev', '5');",
+    "tables": {
+      "buyers": "name | order_ids\nRiya | 1, 2\nMeera | 3, 6\nKabir | 4, 7\nDev | 5"
+    },
+    "code": "SELECT COUNT(order_ids) AS total\nFROM buyers;",
+    "options": [
+      "total\n7",
+      "total\n4",
+      "total\n1",
+      "Error"
+    ],
+    "answer": "total\n4",
+    "explanation": "COUNT counts values, and each cell is one value: just text, like '1, 2'. Four buyers, four cells, so 4, though they placed 7 orders.",
+    "body": "A list of ids squeezed into one cell hides the orders from the database. The one-to-many shape fixes it: one row per order, each holding its buyer's id, as the real orders table does. Then `COUNT(*)` on orders says 7, and a JOIN can reach every one."
+  },
+  {
+    "id": "sql-design-006",
+    "type": "truefalse",
+    "topic": "design",
+    "level": 2,
+    "hook": "One cell holding '1, 2' can act as two foreign keys.",
+    "answer": "False",
+    "explanation": "A foreign key holds one id per cell. To the database, '1, 2' is just text: it can't check that order 1 or order 2 exists, or join on either."
+  },
+  {
+    "id": "sql-design-007",
+    "type": "quiz",
+    "topic": "design",
+    "level": 2,
+    "doodle": "circle",
+    "hook": "Students join many clubs; clubs have many members. How many tables?",
+    "options": [
+      "Three: students, clubs and a link table",
+      "Two: students and clubs",
+      "One big table of everything",
+      "One table for each club"
+    ],
+    "answer": "Three: students, clubs and a link table",
+    "explanation": "A club column fits one club, and a members column one student. A link table, like orders between students and menu, holds one row per student-club pair."
+  },
+  {
+    "id": "sql-design-008",
+    "type": "truefalse",
+    "topic": "design",
+    "level": 2,
+    "hook": "Every row of the orders link table points at two other tables.",
+    "answer": "True",
+    "explanation": "Each order holds a student_id, pointing at students, and an item_id, pointing at menu. All 7 orders match a real student and a real dish.",
+    "proof": "SELECT COUNT(*) = 7\nFROM orders AS o\nJOIN students AS s ON s.id = o.student_id\nJOIN menu AS m ON m.id = o.item_id;"
+  },
+  {
+    "id": "sql-design-009",
+    "type": "predict",
+    "topic": "design",
+    "level": 2,
+    "note": "Latte isn't Chai!",
+    "hook": "Who likes plain Chai? The lists in these cells play tricks.",
+    "setup": "CREATE TABLE favs (name VARCHAR(30), dishes VARCHAR(40));\nINSERT INTO favs (name, dishes) VALUES ('Riya', 'Chai, Samosa'), ('Kabir', 'Chai Latte, Vada Pav'), ('Dev', 'Lassi');",
+    "tables": {
+      "favs": "name | dishes\nRiya | Chai, Samosa\nKabir | Chai Latte, Vada Pav\nDev | Lassi"
+    },
+    "code": "SELECT name\nFROM favs\nWHERE dishes LIKE '%Chai%'\nORDER BY name;",
+    "options": [
+      "name\nRiya",
+      "name\nKabir\nRiya",
+      "name",
+      "Error"
+    ],
+    "answer": "name\nKabir\nRiya",
+    "explanation": "LIKE '%Chai%' finds Chai anywhere in the text, and 'Chai Latte' has it too. A cell full of dishes can't tell one dish from part of another."
+  },
+  {
+    "id": "sql-design-010",
+    "type": "syntax",
+    "topic": "design",
+    "level": 2,
+    "doodle": "chai",
+    "hook": "One dish per cell, and the search finds exactly Chai.",
+    "setup": "CREATE TABLE likes (name VARCHAR(30), dish VARCHAR(30));\nINSERT INTO likes (name, dish) VALUES ('Riya', 'Chai'), ('Riya', 'Samosa'), ('Kabir', 'Chai Latte'), ('Kabir', 'Vada Pav'), ('Dev', 'Lassi');",
+    "tables": {
+      "likes": "name | dish\nRiya | Chai\nRiya | Samosa\nKabir | Chai Latte\nKabir | Vada Pav\nDev | Lassi"
+    },
+    "code": "SELECT name\nFROM likes\nWHERE dish = 'Chai';",
+    "output": "name\nRiya",
+    "body": "The same likes, now one row per name and dish. `=` compares whole values, so Chai Latte isn't Chai. This rule, **one value per cell**, is called *first normal form*: the first of Codd's normal forms. A list goes down the rows, never inside one cell."
+  },
+  {
+    "id": "sql-design-011",
+    "type": "quiz",
+    "topic": "design",
+    "level": 2,
+    "hook": "Which column breaks the one-value-per-cell rule?",
+    "options": [
+      "phones: '98200 11111, 98200 22222'",
+      "name: 'Riya Sharma'",
+      "city: 'Navi Mumbai'",
+      "marks: 82"
+    ],
+    "answer": "phones: '98200 11111, 98200 22222'",
+    "explanation": "Two phone numbers in one cell make a list: hard to search, change or check. A full name or a two-word city is still one value."
+  },
+  {
+    "id": "sql-design-012",
+    "type": "quiz",
+    "topic": "design",
+    "level": 2,
+    "doodle": "idea",
+    "hook": "Two students called Riya. Which column should be the key?",
+    "options": [
+      "id, a number given to each row",
+      "name",
+      "city",
+      "marks"
+    ],
+    "answer": "id, a number given to each row",
+    "explanation": "A key must never repeat. Names, cities and marks all can: two Riyas, two students from Pune, two equal marks. A plain id is made to be unique."
+  },
+  {
+    "id": "sql-design-013",
+    "type": "predict",
+    "topic": "design",
+    "level": 2,
+    "note": "names repeat",
+    "hook": "A second Riya joins the college. This table says no.",
+    "code": "CREATE TABLE pupils (\n  name VARCHAR(30) PRIMARY KEY,\n  city VARCHAR(30));\nINSERT INTO pupils VALUES\n('Riya', 'Pune'),\n('Riya', 'Delhi');\nSELECT name, city FROM pupils;",
+    "options": [
+      "name | city\nRiya | Pune\nRiya | Delhi",
+      "name | city\nRiya | Pune",
+      "Error"
+    ],
+    "answer": "Error",
+    "error": "UNIQUE constraint",
+    "explanation": "name is the primary key, so no two rows may share one. The Riya from Delhi is refused, and the whole INSERT with her. Real names repeat, so they make poor keys."
+  },
+  {
+    "id": "sql-design-014",
+    "type": "syntax",
+    "topic": "design",
+    "level": 2,
+    "doodle": "book",
+    "hook": "Two Riyas, no trouble: let roll numbers be the key.",
+    "code": "CREATE TABLE pupils (\n  roll_no INTEGER PRIMARY KEY,\n  name VARCHAR(30) NOT NULL);\nINSERT INTO pupils VALUES\n(101, 'Riya'), (102, 'Riya');\nSELECT * FROM pupils\nORDER BY roll_no;",
+    "output": "roll_no | name\n101 | Riya\n102 | Riya",
+    "body": "A key can be a plain id that means nothing else, or something real that's already unique, like the roll number on an ID card. Either works if the value never repeats and never changes. Here the two Riyas are told apart by 101 and 102, not by name."
+  },
+  {
+    "id": "sql-design-015",
+    "type": "quiz",
+    "topic": "design",
+    "level": 2,
+    "hook": "Why do phone numbers make a poor primary key?",
+    "options": [
+      "People change numbers, and every link must follow",
+      "Phone numbers are too long to store",
+      "Databases can't sort phone numbers",
+      "No two people ever share one"
+    ],
+    "answer": "People change numbers, and every link must follow",
+    "explanation": "Other tables store the key to point at a row. If Meera's key is her number and she gets a new one, every row pointing at her must change too. A plain id never has to."
+  },
+  {
+    "id": "sql-design-016",
+    "type": "truefalse",
+    "topic": "design",
+    "level": 2,
+    "hook": "One primary key per table, but it can span two columns.",
+    "answer": "True",
+    "explanation": "One primary key per table, but it may be made of several columns together, like a student and a subject. Then it's the pair that must never repeat.",
+    "proof": "CREATE TABLE marks (student_id INTEGER, subject VARCHAR(20), PRIMARY KEY (student_id, subject));\nINSERT INTO marks VALUES (1, 'Maths'), (1, 'Science');\nSELECT COUNT(*) = 2 FROM marks;"
+  },
+  {
+    "id": "sql-design-017",
+    "type": "syntax",
+    "topic": "design",
+    "level": 2,
+    "doodle": "train",
+    "note": "the pair is the key",
+    "hook": "Seat 4 can be sold twice, once on each trip.",
+    "code": "CREATE TABLE bus (\n  trip INTEGER,\n  seat INTEGER,\n  PRIMARY KEY (trip, seat));\nINSERT INTO bus VALUES\n(1, 4), (2, 4), (1, 5);\nSELECT COUNT(*) AS seats FROM bus;",
+    "output": "seats\n3",
+    "body": "Here the key is two columns together: `PRIMARY KEY (trip, seat)`, written after the columns. Seat 4 may come back on trip 2, and trip 1 may sell many seats, but the same trip and seat twice is refused. Use a two-column key when only the pair is unique, like a student and a subject."
+  },
+  {
+    "id": "sql-design-018",
+    "type": "predict",
+    "topic": "design",
+    "level": 2,
+    "hook": "Key: student and subject together. Meera's Maths goes in again.",
+    "setup": "CREATE TABLE marks (student_id INTEGER, subject VARCHAR(20), score INTEGER, PRIMARY KEY (student_id, subject));\nINSERT INTO marks (student_id, subject, score) VALUES (1, 'Maths', 78), (1, 'Science', 88), (3, 'Maths', 92);",
+    "tables": {
+      "marks": "student_id | subject | score\n1 | Maths | 78\n1 | Science | 88\n3 | Maths | 92"
+    },
+    "code": "INSERT INTO marks VALUES\n(3, 'Science', 81),\n(3, 'Maths', 95);\nSELECT COUNT(*) AS total\nFROM marks;",
+    "options": [
+      "total\n5",
+      "total\n4",
+      "total\n3",
+      "Error"
+    ],
+    "answer": "Error",
+    "error": "UNIQUE constraint",
+    "explanation": "Meera (student 3) already has a Maths row, so the pair (3, Maths) would repeat. The whole INSERT is refused, her new Science row too. (3, Science) alone would have gone in."
+  },
+  {
+    "id": "sql-design-019",
+    "type": "bug",
+    "topic": "design",
+    "level": 3,
+    "doodle": "bug",
+    "hook": "Riya sits two exams, but only one score fits.",
+    "code": "CREATE TABLE marks (\n  student_id INTEGER,\n  subject VARCHAR(20),\n  PRIMARY KEY\n    (student_id));\nINSERT INTO marks VALUES\n(1, 'Maths'), (1, 'Science');",
+    "fix": "CREATE TABLE marks (\n  student_id INTEGER,\n  subject VARCHAR(20),\n  PRIMARY KEY\n    (student_id, subject));\nINSERT INTO marks VALUES\n(1, 'Maths'), (1, 'Science');",
+    "error": "UNIQUE constraint",
+    "explanation": "With student_id alone as the key, student 1 may appear only once, so her Science row is refused. The key should be the pair: one row per student per subject."
+  },
+  {
+    "id": "sql-design-020",
+    "type": "syntax",
+    "topic": "design",
+    "level": 2,
+    "doodle": "arrow",
+    "hook": "Delete a team, and its fans vanish along with it.",
+    "setup": "CREATE TABLE teams (id INTEGER PRIMARY KEY, name VARCHAR(20) NOT NULL);\nINSERT INTO teams (id, name) VALUES (1, 'Tigers'), (2, 'Kings');",
+    "tables": {
+      "teams": "id | name\n1 | Tigers\n2 | Kings"
+    },
+    "code": "CREATE TABLE fans (\n  team_id INTEGER REFERENCES\n    teams (id) ON DELETE CASCADE);\nINSERT INTO fans\nVALUES (1), (1), (2);\nDELETE FROM teams WHERE id = 1;\nSELECT COUNT(*) AS fans FROM fans;",
+    "output": "fans\n1",
+    "body": "`ON DELETE CASCADE` on a foreign key means: when the row I point at is deleted, delete me too. Without it, deleting team 1 would be refused while fans point at it. With it, the DELETE goes through and takes team 1's two fans along. Only team 2's fan is left."
+  },
+  {
+    "id": "sql-design-021",
+    "type": "predict",
+    "topic": "design",
+    "level": 3,
+    "note": "gone without a word",
+    "hook": "Players are tied on with CASCADE. Now delete the Tigers.",
+    "setup": "CREATE TABLE teams (id INTEGER PRIMARY KEY, name VARCHAR(20) NOT NULL);\nINSERT INTO teams (id, name) VALUES (1, 'Tigers'), (2, 'Kings');\nCREATE TABLE players (id INTEGER PRIMARY KEY, name VARCHAR(30) NOT NULL, team_id INTEGER REFERENCES teams (id) ON DELETE CASCADE);\nINSERT INTO players (id, name, team_id) VALUES (1, 'Ishan', 1), (2, 'Rohan', 1), (3, 'Kunal', 2);",
+    "tables": {
+      "teams": "id | name\n1 | Tigers\n2 | Kings",
+      "players": "id | name | team_id\n1 | Ishan | 1\n2 | Rohan | 1\n3 | Kunal | 2"
+    },
+    "code": "DELETE FROM teams\nWHERE name = 'Tigers';\nSELECT name FROM players;",
+    "options": [
+      "name\nKunal",
+      "name\nIshan\nRohan\nKunal",
+      "name",
+      "Error"
+    ],
+    "answer": "name\nKunal",
+    "explanation": "Ishan and Rohan point at team 1, the Tigers. CASCADE deletes them along with their team, without a word. Only Kunal, on the Kings, is left.",
+    "body": "That's the scary side of CASCADE: one DELETE, and rows in another table go too, with no warning and no list of what was lost. A wrong WHERE could empty several tables at once. Many designers keep CASCADE for rows that mean nothing alone, like the lines of a deleted bill."
+  },
+  {
+    "id": "sql-design-022",
+    "type": "truefalse",
+    "topic": "design",
+    "level": 2,
+    "hook": "ON DELETE CASCADE asks \"Are you sure?\" before removing child rows.",
+    "answer": "False",
+    "explanation": "It deletes them quietly, as part of the same DELETE: no warning, no list of what went. That's why designers use it only where losing those rows is truly fine."
+  },
+  {
+    "id": "sql-design-023",
+    "type": "quiz",
+    "topic": "design",
+    "level": 2,
+    "doodle": "squiggle",
+    "hook": "Spot the second table hiding inside this one.",
+    "code": "CREATE TABLE players (\n  id INTEGER PRIMARY KEY,\n  name VARCHAR(30),\n  team VARCHAR(20),\n  team_city VARCHAR(30),\n  coach VARCHAR(30));",
+    "options": [
+      "teams: team, team_city and coach",
+      "names: just the name column",
+      "ids: just the id column",
+      "None: it's fine as it is"
+    ],
+    "answer": "teams: team, team_city and coach",
+    "explanation": "team_city and coach are facts about the team, not the player, so every Tigers player would repeat them. Move them into a teams table, and give each player a team_id."
+  },
+  {
+    "id": "sql-design-024",
+    "type": "quiz",
+    "topic": "design",
+    "level": 3,
+    "mood": "arcade",
+    "doodle": "game",
+    "hook": "Boss round: this report card breaks the rules. Which fix?",
+    "code": "CREATE TABLE report (\n  name VARCHAR(30) PRIMARY KEY,\n  subjects VARCHAR(50),\n  scores VARCHAR(50));\nINSERT INTO report VALUES\n('Riya', 'Maths, Science',\n '78, 88');",
+    "options": [
+      "Give students an id, and put each score in its own row",
+      "Make subjects and scores VARCHAR(200), for more room",
+      "Add a maths column and a science column",
+      "Make subjects the primary key instead"
+    ],
+    "answer": "Give students an id, and put each score in its own row",
+    "explanation": "Names repeat, so key students by id. The subjects and scores cells hold lists: one row per student and subject, keyed by the pair, fixes both. A column per subject needs a new column for every new subject."
+  },
+  {
+    "id": "sql-design-025",
+    "type": "syntax",
+    "topic": "design",
+    "level": 2,
+    "tags": [
+      "try-it"
+    ],
+    "doodle": "rocket",
+    "hook": "Your turn: design a tiny library, then lend out a book.",
+    "code": "CREATE TABLE books (\n  id INTEGER PRIMARY KEY,\n  title VARCHAR(30));\nCREATE TABLE members (\n  id INTEGER PRIMARY KEY,\n  name VARCHAR(30));\nCREATE TABLE loans (\n  book_id INTEGER PRIMARY KEY,\n  member_id INTEGER);\nINSERT INTO books VALUES\n(1, 'Godaan'), (2, 'Gitanjali');\nSELECT * FROM books ORDER BY id;",
+    "output": "id | title\n1 | Godaan\n2 | Gitanjali",
+    "body": "Paste this into the free `sqlite3` program on a computer, or any online SQL playground. Then finish the library: point loans at books and members with REFERENCES, add two members and a loan, and JOIN all three to see who has which book. book_id is the loans key, so a book can't be lent twice at once: try it."
+  }
+]
