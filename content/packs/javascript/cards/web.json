@@ -229,6 +229,6 @@
     "doodle": "circle",
     "note": "nobody caught it",
     "hook": "In 2025, one unhandled error knocked big websites offline.",
-    "body": "**Cloudflare** runs computers that sit in front of a huge share of websites, passing their visitors through. On November 18, 2025, a settings file grew to twice its usual size. The code reading it had assumed it never would, ran into an error that nothing handled, and crashed. Sites like X and ChatGPT failed for hours. Cloudflare then published exactly what went wrong."
+    "body": "**Cloudflare** runs computers that sit in front of a huge share of websites, passing their visitors through. On November 18, 2025, a settings file grew to twice its usual size. The code reading it, which assumed it never would, hit an error nothing caught, and crashed. Sites like X and ChatGPT failed for hours. Cloudflare later published what went wrong."
   }
 ]
