@@ -374,5 +374,45 @@
     "note": "text should stay text",
     "hook": "Scientists renamed human genes because Excel kept turning them into dates.",
     "body": "Genes have short names like SEPT1 and MARCH1. Type those into Excel and it helpfully changes them to dates: 1 September, 1 March. A 2016 study found such mix-ups in about a fifth of papers that shared gene lists in Excel files. In 2020 the official naming committee gave up and renamed them, to SEPTIN1 and MARCHF1."
+  },
+  {
+    "id": "sql-world-041",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "tick",
+    "note": "half done means undone",
+    "hook": "Money gone but no cash? Indian banks must give it back.",
+    "body": "Sometimes an ATM takes money from your account, then jams before the notes come out: half a transfer. In 2019 India's central bank, the RBI, set a rule: the bank must put the money back within five days, or pay the customer ₹100 for each day late. In a database, a **transaction** undoes a half-done change with ROLLBACK."
+  },
+  {
+    "id": "sql-world-042",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "bug",
+    "note": "SELECT before you DELETE",
+    "hook": "A cleanup script got the wrong IDs and deleted whole company sites.",
+    "body": "In April 2022, Atlassian, maker of Jira, ran a script to remove an old app's data. It was handed the IDs of customers' whole sites instead of the app's. Hundreds of companies lost access, some for up to two weeks, while backups were restored. Atlassian published a long review. The lesson for every DELETE: SELECT the exact rows first."
+  },
+  {
+    "id": "sql-world-043",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "book",
+    "note": "outside numbers can change",
+    "hook": "In 2007, every book's ID number grew three digits longer.",
+    "body": "An **ISBN** is the number by a book's barcode, one per edition. In 2007 it grew from 10 digits to 13: old numbers gained `978` in front and a new last digit. A shop keyed on ISBN had to change every key, and every row elsewhere pointing to one. A table's own `id` never has to change."
+  },
+  {
+    "id": "sql-world-044",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "bug",
+    "note": "check which engine",
+    "hook": "For years, MySQL quietly ignored the foreign keys you wrote.",
+    "body": "Until 2010, MySQL stored tables with an engine called MyISAM by default. It accepted FOREIGN KEY in CREATE TABLE, then simply ignored it, so orders could point at students who didn't exist. It had no transactions either: no ROLLBACK. MySQL 5.5 switched the default to InnoDB, which keeps both promises. Old tutorials can still catch you out."
   }
 ]
