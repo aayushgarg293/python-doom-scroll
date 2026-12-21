@@ -1,0 +1,116 @@
+[
+  {
+    "id": "js-projects-orders-01",
+    "type": "syntax",
+    "topic": "projects",
+    "series": "orders",
+    "level": 1,
+    "doodle": "chai",
+    "hook": "New project: a chai stall that keeps track of every order.",
+    "code": "class Order {\n  constructor(name, cups) {\n    this.name = name;\n    this.cups = cups;\n  }\n}\nconsole.log(new Order('Riya', 2));",
+    "output": "Order { name: 'Riya', cups: 2 }",
+    "body": "Over the next parts this tracker takes orders, brews them (brewing takes time, so `await` comes in), and says sorry when the chai runs out. It starts with a class: every order gets a name and a number of cups. Node writes `Order` in front, so you can tell what it is."
+  },
+  {
+    "id": "js-projects-orders-02",
+    "type": "bug",
+    "topic": "projects",
+    "series": "orders",
+    "level": 2,
+    "hook": "The tracker should call out Riya. It says [object Object].",
+    "code": "class Order {\n  constructor(name) {\n    this.name = name;\n  }\n}\nconst riya = new Order('Riya');\nconsole.log(`Next: ${riya}`);",
+    "fix": "class Order {\n  constructor(name) {\n    this.name = name;\n  }\n}\nconst riya = new Order('Riya');\nconsole.log(`Next: ${riya.name}`);",
+    "output": "Next: [object Object]",
+    "explanation": "A template literal turns whatever sits in ${} into text, and a whole object becomes [object Object]. Ask for the part you want: riya.name is Riya.",
+    "body": "`console.log('Next:', riya)` would show `Next: Order { name: 'Riya' }`, because console.log prints objects its own way. Only turning the object into text loses it."
+  },
+  {
+    "id": "js-projects-orders-03",
+    "type": "predict",
+    "topic": "projects",
+    "series": "orders",
+    "level": 2,
+    "doodle": "chai",
+    "note": "small orders finish first",
+    "hook": "Riya orders first, three cups. Whose chai is ready first?",
+    "code": "const brew = (name, cups) => {\n  setTimeout(() => {\n    console.log(`${name}: ready`);\n  }, cups * 20);\n};\nbrew('Riya', 3);\nbrew('Dev', 1);",
+    "options": [
+      "Dev: ready\nRiya: ready",
+      "Riya: ready\nDev: ready",
+      "Riya: ready",
+      "Dev: ready"
+    ],
+    "answer": "Dev: ready\nRiya: ready",
+    "explanation": "setTimeout doesn't hold up the line, so both brews start at once. Dev's 1 cup takes 20 milliseconds, Riya's 3 take 60, so Dev's timer goes off first."
+  },
+  {
+    "id": "js-projects-orders-04",
+    "type": "bug",
+    "topic": "projects",
+    "series": "orders",
+    "level": 2,
+    "hook": "The tracker should say Riya: ready. It prints a Promise.",
+    "code": "const wait = (ms) => new Promise(\n  (done) => setTimeout(done, ms));\nconst brew = async (name) => {\n  await wait(20);\n  return `${name}: ready`;\n};\nconsole.log(brew('Riya'));",
+    "fix": "const wait = (ms) => new Promise(\n  (done) => setTimeout(done, ms));\nconst brew = async (name) => {\n  await wait(20);\n  return `${name}: ready`;\n};\nconsole.log(await brew('Riya'));",
+    "output": "Promise { <pending> }",
+    "explanation": "An async function hands back a promise straight away: a receipt for chai that's still brewing. await waits for the chai itself, so the fix prints Riya: ready."
+  },
+  {
+    "id": "js-projects-orders-05",
+    "type": "predict",
+    "topic": "projects",
+    "series": "orders",
+    "level": 2,
+    "hook": "Riya's 3 cups, then Dev's 1, each one awaited. What prints?",
+    "code": "const wait = (ms) => new Promise(\n  (done) => setTimeout(done, ms));\nfor (const cups of [3, 1]) {\n  await wait(cups * 20);\n  console.log('Poured', cups);\n}\nconsole.log('All served');",
+    "added": [
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "options": [
+      "Poured 3\nPoured 1\nAll served",
+      "Poured 1\nPoured 3\nAll served",
+      "All served\nPoured 3\nPoured 1",
+      "Poured 3\nAll served\nPoured 1"
+    ],
+    "answer": "Poured 3\nPoured 1\nAll served",
+    "explanation": "await pauses the loop until each wait is over. The 1-cup order doesn't even start until the 3 cups are poured, and All served waits for both.",
+    "body": "Compare part 3: there the timers ran side by side, so the small order won. With `await`, orders go one at a time, first come, first served. That's fair at a stall, though slower."
+  },
+  {
+    "id": "js-projects-orders-06",
+    "type": "quiz",
+    "topic": "projects",
+    "series": "orders",
+    "level": 2,
+    "doodle": "bug",
+    "hook": "Five cups wanted, three left. Which line saves the stall?",
+    "code": "const stock = 3;\nconst pour = async (cups) => {\n  if (cups > stock) {\n    throw new Error('Sold out!');\n  }\n  return `${cups} cups poured`;\n};",
+    "options": [
+      "try { await pour(5); } catch (error) {}",
+      "try { pour(5); } catch (error) {}",
+      "await pour(5);"
+    ],
+    "answer": "try { await pour(5); } catch (error) {}",
+    "explanation": "Without await, pour(5) just hands back a promise holding the error. try sees nothing thrown, so the program still crashes, a moment later. With await, the error lands inside try, and catch gets it.",
+    "body": "At the stall, catch would tell the customer: `console.log(error.message)` prints Sold out!, and the next order carries on. A bare `await pour(5)` with no try crashes the whole program."
+  },
+  {
+    "id": "js-projects-orders-07",
+    "type": "syntax",
+    "topic": "projects",
+    "series": "orders",
+    "level": 2,
+    "doodle": "sparkle",
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your order tracker, ready to run. Type it out and brew!",
+    "code": "const wait = (ms) => new Promise(\n  (done) => setTimeout(done, ms));\nclass Order {\n  constructor(name, cups) {\n    this.name = name;\n    this.cups = cups;\n  }\n}\nconst riya = new Order('Riya', 2);\nconsole.log(riya);\nawait wait(riya.cups * 20);\nconsole.log('Ready:', riya.name);",
+    "output": "Order { name: 'Riya', cups: 2 }\nReady: Riya",
+    "body": "Save it as `orders.js` and run `node orders.js`: the order shows, a tiny pause while it brews, then it's ready. Then grow it into a real tracker: loop over a few orders, and wrap each brew in a `try`/`catch` with part 6's stock check."
+  }
+]
