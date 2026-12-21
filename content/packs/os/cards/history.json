@@ -166,5 +166,77 @@
     "note": "plot twist",
     "doodle": "speech",
     "source": "Wikipedia History of Linux"
+  },
+  {
+    "id": "os-history-016",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "Before 1961, fixing one bug could cost you a whole day.",
+    "body": "With **batch processing**, you handed in your program and often waited a day for the results. In November 1961, at MIT, Fernando Corbató showed another way: three people at typewriter-like consoles, sharing one IBM computer at once. It became **CTSS**, the first general-purpose **time-sharing** system: everyone gets tiny slices of the computer's time, in turn.",
+    "picture": "Riya  --\\\nArjun ----> one big computer\nMeera --/   a slice each, in turn",
+    "doodle": "chai",
+    "source": "Wikipedia Compatible Time-Sharing System; Wikipedia Time-sharing"
+  },
+  {
+    "id": "os-history-017",
+    "type": "quiz",
+    "topic": "history",
+    "level": 1,
+    "hook": "CTSS, the shared MIT computer, was the first system with what?",
+    "options": [
+      "Passwords",
+      "A mouse",
+      "A colour screen",
+      "Wi-Fi"
+    ],
+    "answer": "Passwords",
+    "explanation": "Many people shared one machine, so each logged in with a password to guard their files. Corbató gets the credit, though he later said passwords had spread and become unmanageable.",
+    "note": "the very first login",
+    "source": "Wikipedia Compatible Time-Sharing System; Wikipedia Fernando J. Corbató"
+  },
+  {
+    "id": "os-history-018",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "Sharing one computer well won Corbató computing's top prize.",
+    "body": "In 1990, Fernando Corbató received the **Turing Award**, the ACM's highest honour, for leading the development of large **time-sharing** systems: CTSS, then **Multics**. Multics never sold well, but it gave the world ideas like folders inside folders, and it directly inspired Ken Thompson to build Unix.",
+    "doodle": "star",
+    "source": "Wikipedia Fernando J. Corbató; OSTEP ch. 8, Scheduling: The Multi-Level Feedback Queue"
+  },
+  {
+    "id": "os-history-019",
+    "type": "truefalse",
+    "topic": "history",
+    "level": 2,
+    "hook": "Windows still picks what runs next with an idea from 1962.",
+    "picture": "top     [chat] [typing]\nmiddle  [music]\nbottom  [video export]\n\nused your whole turn? move down\ngave the CPU back early? stay",
+    "answer": "True",
+    "explanation": "The multi-level feedback queue was first described by Corbató's team in 1962, for CTSS. Windows NT and later Windows, Solaris and BSD Unix systems all use a form of it as their base scheduler.",
+    "body": "A **scheduler** picks which program runs next. This one keeps a queue for each priority level. A new job starts at the top. Use up your whole turn and you drop a level; hand the CPU back early (say, to wait for a key press) and you stay. So quick, interactive jobs stay on top, and long number-crunchers sink.",
+    "source": "OSTEP ch. 8, Scheduling: The Multi-Level Feedback Queue"
+  },
+  {
+    "id": "os-history-020",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "Unix has had a command for being polite since 1973.",
+    "body": "`nice` starts a program with a gentler priority, so it takes less of the CPU and leaves more for others. The name comes from **niceness**: a process with a higher niceness value is *nicer* to everyone else, because it demands less. On Linux it runs from -20 to 19, and only root may make a program less nice.",
+    "picture": "nice -n 19 big-backup\n\n  big-backup: \"I can wait.\n               You go first.\"",
+    "note": "after you, please",
+    "doodle": "heart",
+    "source": "Wikipedia Nice (Unix); man 1 nice"
+  },
+  {
+    "id": "os-history-021",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "hook": "Linux's fair scheduler was written in a 62-hour burst.",
+    "body": "Ingo Molnár wrote the **Completely Fair Scheduler** (CFS) in a short burst of creativity: a huge kernel change, made in 62 hours. Inspired by Con Kolivas's fair-scheduling work, it arrived in Linux 2.6.23 in October 2007. CFS picks the task that has had the least time on the CPU so far. In Linux 6.6, a newer scheduler, EEVDF, replaced it.",
+    "doodle": "rocket",
+    "source": "OSTEP ch. 9, Scheduling: Proportional Share; Wikipedia Completely Fair Scheduler"
   }
 ]

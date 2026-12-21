@@ -118,5 +118,56 @@
     "note": "sorry, Stan",
     "doodle": "star",
     "source": "OSTEP ch. 5, Process API"
+  },
+  {
+    "id": "os-world-011",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "hook": "Why one broken website can't crash all your Chrome tabs.",
+    "body": "Google Chrome, launched in September 2008, gives each site its own **process** by default: a running program, walled off from the others. If one crashes, only its tab shows a \"Sad Tab\" page, and the rest carry on. An attacker who breaks into one site's process gets no others. Safari and Firefox later adopted the same design.",
+    "picture": "news site  ->  process 1   ok\nmaps site  ->  process 2   :(\nmail site  ->  process 3   ok",
+    "doodle": "sparkle",
+    "source": "Wikipedia Google Chrome"
+  },
+  {
+    "id": "os-world-012",
+    "type": "quiz",
+    "topic": "world",
+    "level": 2,
+    "hook": "In Google's data centres, how much CPU time goes on scheduling?",
+    "options": [
+      "About 5%",
+      "Under 0.1%",
+      "About 25%",
+      "About 50%"
+    ],
+    "answer": "About 5%",
+    "explanation": "A 2015 study of Google's data centres found the scheduler alone used about 5% of all CPU time, even after hard tuning. The whole OS took almost 20%.",
+    "body": "The **scheduler** is the part of the OS that picks which program runs next. It decides again and again, every second, on every machine. Across a giant data centre, even a small cost adds up, so modern schedulers like Linux's are built to spend as little time deciding as they can.",
+    "source": "OSTEP ch. 9, Scheduling: Proportional Share"
+  },
+  {
+    "id": "os-world-013",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "hook": "More cores won't make your one program any faster.",
+    "body": "Making one CPU much faster took far too much power, so chip makers packed several **cores** (CPUs) onto one chip instead. Intel and AMD brought out dual-core desktop chips in 2005. But a typical program uses just one core. To spread out, it must split its work into **threads** that run on different cores at once.",
+    "picture": "core 1: [ your script ]\ncore 2: [    idle     ]\ncore 3: [    idle     ]\ncore 4: [    idle     ]",
+    "note": "three cores napping",
+    "doodle": "idea",
+    "source": "OSTEP ch. 10, Multiprocessor Scheduling; Wikipedia Thread (computing)"
+  },
+  {
+    "id": "os-world-014",
+    "type": "truefalse",
+    "topic": "world",
+    "level": 1,
+    "hook": "One crashing thread can take its whole app down with it.",
+    "picture": "      one process\n thread A  thread B  thread C\n     \\        |        /\n      [ shared memory ]",
+    "answer": "True",
+    "explanation": "Threads of one process share its memory. So one thread doing something illegal can crash the whole process, every thread with it. Separate processes, like Chrome's, are walled off from each other instead.",
+    "source": "Wikipedia Thread (computing); OSTEP ch. 26, Concurrency: An Introduction"
   }
 ]
