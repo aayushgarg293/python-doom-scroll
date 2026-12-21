@@ -9,7 +9,7 @@ step**, and building databases that stay **correct** (good design,
 transactions) and **fast** (indexes). It ends with mini projects. The
 writers work from this file, so change it here first.
 
-**Status:** approved (open questions answered with the defaults below). Waves 5–6 are written: topics 13–16 (94 cards) and 16 facts, 465 cards in all. Wave 7 (topics 17–18) is next.
+**Status:** approved (open questions answered with the defaults below). Waves 5–7 are written: topics 13–18 (145 cards) and 24 facts, 524 cards in all. Wave 8 (topics 19–20) is next.
 
 ## What stays the same
 
@@ -258,6 +258,11 @@ columns in System R (035), Codd's view-updating rule (036), FETCH FIRST vs
 LIMIT/TOP (037), the shared Tokyo high-jump gold as RANK (world-033), league
 tables as ORDER BY with tie-breakers (034), greatest-n-per-group (035),
 SQLite's Sudoku query (036).
+
+Told in wave 7: ISO 8601 dates (history-038), Y2K (039), the Vancouver
+index cut instead of rounded (040), VisiCalc (041), Python's sqlite3 manual
+on placeholders (world-037), OWASP's top web risk (038), money in paise
+(039), genes renamed because of Excel dates (040).
 
 ## Not in stage 2
 
