@@ -20,6 +20,9 @@ and MySQL, so the same query also runs three more ways, and all must agree:
 
 A card that shows a difference between databases on purpose says so in its
 `quirk` (shown on the card); quirk cards skip the cross-checks.
+Foreign keys with ON DELETE CASCADE (or SET NULL, SET DEFAULT) work the same
+in PostgreSQL, MySQL and SQLite, but DuckDB doesn't support them, so cards
+using them skip the two DuckDB runs (see FK_ACTION).
 
 Results use one text form everywhere (card JSON, data/tables.json, the app):
 a header line of column names, then one line per row, cells joined by " | ".
@@ -78,6 +81,7 @@ LINTS: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"\b(IFNULL|IIF|GROUP_CONCAT|TOTAL|PRINTF|INSTR|TYPEOF|DATETIME|STRFTIME|JULIANDAY|UNIXEPOCH|RANDOM|ISNULL)\s*\(", re.I),
      "a function that isn't the same in PostgreSQL and MySQL (COALESCE, CONCAT and friends are)"),
     (re.compile(r"\b(GLOB|NOTNULL)\b", re.I), "GLOB and NOTNULL aren't in MySQL: use LIKE, IS NOT NULL"),
+    (re.compile(r"\bEXPLAIN\b", re.I), "EXPLAIN prints a different plan in every database: teach it in a quiz, not in code"),
     (re.compile(r"\bAUTOINCREMENT\b", re.I), "AUTOINCREMENT is SQLite-only (PostgreSQL and MySQL each have their own way)"),
     (re.compile(r"\bINSERT\s+OR\b|\bREPLACE\s+INTO\b", re.I), "INSERT OR / REPLACE INTO aren't standard SQL"),
     (re.compile(r"\bTEXT\b", re.I), "use VARCHAR(n) for text columns (MySQL's TEXT can't be a key, and CAST AS TEXT fails there)"),
@@ -253,7 +257,30 @@ def lint(sql: str) -> list[str]:
             problems.append(message)
     if whole_number_division(masked):
         problems.append(DIVISION_MESSAGE)
+    if commit_without_begin(sql):
+        problems.append("COMMIT or ROLLBACK with no BEGIN before it: SQLite refuses it, PostgreSQL only warns "
+                        "and MySQL does nothing, so start the transaction with BEGIN")
     return problems
+
+
+def commit_without_begin(sql: str) -> bool:
+    """A COMMIT or ROLLBACK with no transaction open: the databases disagree on what that does."""
+    open_tx = False
+    for statement in split_statements(sql):
+        word = mask(statement).strip().upper()
+        if re.match(r"(BEGIN|START\s+TRANSACTION)\b", word):
+            open_tx = True
+        elif re.match(r"(COMMIT|ROLLBACK|END)\b", word):
+            if not open_tx:
+                return True
+            open_tx = False
+    return False
+
+
+# PostgreSQL, MySQL and SQLite all carry out ON DELETE CASCADE (and SET NULL, SET DEFAULT), but
+# DuckDB refuses to make such a table ("FOREIGN KEY constraints cannot use CASCADE ..."). Cards
+# using them skip the DuckDB cross-checks; the case-insensitive SQLite check still runs.
+FK_ACTION = re.compile(r"\bON\s+(DELETE|UPDATE)\s+(CASCADE|SET\s+NULL|SET\s+DEFAULT)\b", re.I)
 
 
 # ---------- running ----------
@@ -424,8 +451,11 @@ def check_tables_json(pack_dir: Path, dataset: Dataset, report, where_pack: str,
 # ---------- one card ----------
 
 
-def _cross_variants(dataset: Dataset, setup: list[str], code: list[str], returns_rows: bool) -> list[tuple[str, str, Outcome]]:
-    """(name, hint, outcome) for each other way the card's SQL runs."""
+def _cross_variants(
+    dataset: Dataset, setup: list[str], code: list[str], returns_rows: bool
+) -> list[tuple[str, str, Outcome]]:
+    """(name, hint, outcome) for each other way the card's SQL runs (DuckDB is left out for
+    foreign keys with ON DELETE CASCADE and friends, which it doesn't support; see FK_ACTION)."""
     out = [
         (
             "SQLite comparing text ignoring case",
@@ -433,7 +463,7 @@ def _cross_variants(dataset: Dataset, setup: list[str], code: list[str], returns
             run_sqlite(dataset.statements, setup, code, nocase=True),
         )
     ]
-    if duckdb is not None:
+    if duckdb is not None and not any(FK_ACTION.search(mask(s)) for s in setup + code):
         out.append((
             "DuckDB",
             "a strict database (like PostgreSQL) disagrees",

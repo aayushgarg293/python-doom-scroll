@@ -25,12 +25,14 @@ import withCards from './cards/15-with.json';
 import ranking from './cards/16-ranking.json';
 import running from './cards/17-running.json';
 import text from './cards/18-text.json';
+import design from './cards/19-design.json';
+import transactions from './cards/20-transactions.json';
 import history from './cards/history.json';
 import world from './cards/world.json';
 
 const sqlPack: Pack = {
   manifest: manifest as PackManifest,
-  cards: [...meet, ...select, ...where, ...orderby, ...aggregates, ...groupby, ...nullCards, ...joins, ...changing, ...create, ...subqueries, ...caseCards, ...combining, ...morejoins, ...withCards, ...ranking, ...running, ...text, ...history, ...world] as Card[],
+  cards: [...meet, ...select, ...where, ...orderby, ...aggregates, ...groupby, ...nullCards, ...joins, ...changing, ...create, ...subqueries, ...caseCards, ...combining, ...morejoins, ...withCards, ...ranking, ...running, ...text, ...design, ...transactions, ...history, ...world] as Card[],
   tables,
 };
 

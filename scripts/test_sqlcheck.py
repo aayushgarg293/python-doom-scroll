@@ -126,6 +126,22 @@ class Rules(unittest.TestCase):
             self.assertTrue(division(sqlcheck.mask(bad)), bad)
         self.assertEqual(syntax("SELECT ROUND(price * 1.0 / 4, 2) AS q\nFROM menu\nWHERE id = 1;", "q\n3.75"), [])
 
+    def test_on_delete_cascade_skips_duckdb(self):
+        code = ("CREATE TABLE clubs (id INTEGER PRIMARY KEY);\n"
+                "CREATE TABLE members (id INTEGER PRIMARY KEY,\n"
+                "  club_id INTEGER REFERENCES clubs (id) ON DELETE CASCADE);\n"
+                "INSERT INTO clubs (id) VALUES (1);\n"
+                "INSERT INTO members (id, club_id) VALUES (1, 1);\n"
+                "DELETE FROM clubs WHERE id = 1;\n"
+                "SELECT COUNT(*) AS n FROM members;")
+        self.assertEqual(syntax(code, "n\n0"), [])
+
+    def test_commit_or_rollback_needs_begin(self):
+        self.assertTrue(has(syntax("UPDATE menu SET price = 1;\nROLLBACK;\nSELECT price FROM menu WHERE id = 1;", "price\n1"), "no BEGIN"))
+        ok = "BEGIN;\nUPDATE menu SET price = 1;\nROLLBACK;\nSELECT price FROM menu WHERE id = 1;"
+        self.assertEqual(syntax(ok, "price\n15"), [])
+        self.assertTrue(has(syntax("EXPLAIN SELECT name FROM students;", ""), "EXPLAIN"))
+
     def test_grouped_rows_need_order_by(self):
         errors = syntax("SELECT city, COUNT(*) AS n\nFROM students\nGROUP BY city;", "")
         self.assertTrue(has(errors, "add ORDER BY"), errors)

@@ -73,3 +73,25 @@ Not made yet. Prompt for Codex:
 
 Why these things: the magnifying glass and the beetle are debugging, the
 glasses are careful reading, the tick and checklist are tests.
+
+## Stage 4: "How Python works inside" (`stage4-cover.png`)
+
+Not made yet. Prompt for Codex:
+
+> A square illustration for a mobile learning app, in a hand-drawn doodle
+> style. The same friendly cartoon snake (not the Python logo), curled
+> round, with a little round door open in its side like a cupboard. Inside
+> the door: two small turning gears, a few small stacked boxes joined by
+> curved arrows, and a tiny glowing lightbulb. The snake looks down at the
+> open door with a curious, pleased face. Two small sparkle marks. Style:
+> thick, even, slightly wobbly ink outlines in near-black #1C1410, rounded
+> line ends, like a felt-tip marker sketch; flat colour fills only, no
+> gradients, no shading, no 3D, no texture. Limited palette: turmeric yellow
+> #F2B630, vermilion red #D63A2F, teal #0E7C7B, pink #FF6FB1, mint #34D399;
+> leave plenty of white space. Plain flat background #FFF9EA. Centred, with
+> a generous margin so nothing touches the edges. No words, no letters, no
+> numbers, no logos, no signature. 1024 × 1024.
+
+Why these things: the open door is "looking inside", the gears are the
+interpreter, and the boxes joined by arrows are names pointing at objects,
+as the memory pictures draw them.

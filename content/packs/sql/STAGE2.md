@@ -9,7 +9,7 @@ step**, and building databases that stay **correct** (good design,
 transactions) and **fast** (indexes). It ends with mini projects. The
 writers work from this file, so change it here first.
 
-**Status:** approved (open questions answered with the defaults below). Waves 5–7 are written: topics 13–18 (145 cards) and 24 facts, 524 cards in all. Wave 8 (topics 19–20) is next.
+**Status:** approved (open questions answered with the defaults below). Waves 5–8 are written: topics 13–20 (195 cards) and 32 facts, 582 cards in all. Wave 9 (topic 21, the projects) is next.
 
 ## What stays the same
 
@@ -263,6 +263,12 @@ Told in wave 7: ISO 8601 dates (history-038), Y2K (039), the Vancouver
 index cut instead of rounded (040), VisiCalc (041), Python's sqlite3 manual
 on placeholders (world-037), OWASP's top web risk (038), money in paise
 (039), genes renamed because of Excel dates (040).
+
+Told in wave 8: the write-ahead log and ARIES (history-042), the medieval
+Bible concordance as an index (043), the shared Social Security number and
+surrogate keys (044), the two generals problem (045), the RBI's failed-ATM
+rule (world-041), Atlassian's 2022 deletion outage (042), ISBN-10 to ISBN-13
+(043), MyISAM ignoring foreign keys (044).
 
 ## Not in stage 2
 

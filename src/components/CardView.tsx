@@ -3,6 +3,7 @@ import { Image, LayoutAnimation, Pressable, ScrollView, StyleSheet, Text, useWin
 
 import { answerOf, bugLine } from '../engine/answer';
 import type { SeriesPlace } from '../engine/feed';
+import { memoryHeight } from '../engine/memory';
 import type { CardProgress } from '../engine/progress';
 import { tablesFor } from '../engine/table';
 import type { Card, CardType, Mood } from '../engine/types';
@@ -17,6 +18,7 @@ import { TablesBlock } from './ResultTable';
 import { CardHeader } from './CardHeader';
 import { CodeBlock, FileLabel, FilesBlock, hasModule, MypyBlock, OutputBlock, PytestBlock, TracebackBlock } from './CodeBlock';
 import { Doodle } from './Doodle';
+import { MemoryBlock } from './MemoryBlock';
 import { RichText } from './RichText';
 import { Texture } from './Texture';
 import { TraceTable } from './TraceTable';
@@ -81,7 +83,9 @@ function revealSpace(card: Card, answered: boolean, expanded: boolean, width: nu
     if (answered) return 0;
     // The fixed line and the verdict replace the "tap the line" hint.
     const verdict = 18 + 40 + 8 + lines(card.explanation) * lineHeight + (card.body ? 36 : 0);
-    return Math.max(0, verdict + (compact ? 64 : 72) - 32);
+    // A picture of memory with the fix in place shows under the fix.
+    const memory = card.memory ? memoryHeight(card.memory, width, compact) : 0;
+    return Math.max(0, verdict + memory + (compact ? 64 : 72) - 32);
   }
   if (card.type === 'order') {
     if (answered) return 0;
@@ -103,7 +107,9 @@ function revealSpace(card: Card, answered: boolean, expanded: boolean, width: nu
     const verdict = 18 + 40 + 8 + lines(card.explanation) * lineHeight + (card.error ? 30 : 0) + (card.body ? 36 : 0);
     // A predict card shows Python's own error message (and pytest's or mypy's report) once answered; earlier it would give the answer away.
     const shown = card.type === 'predict' ? [card.traceback, card.pytest, card.mypy].filter((r): r is string => !!r) : [];
-    const traceback = shown.reduce((h, r) => h + tracebackHeight(r, width, compact), 0);
+    const traceback =
+      shown.reduce((h, r) => h + tracebackHeight(r, width, compact), 0) +
+      (card.type === 'predict' && card.memory ? memoryHeight(card.memory, width, compact) : 0);
     // The traceback replaces the "Python stops with…" line.
     if (traceback) return verdict - (card.error && card.traceback ? 30 : 0) + traceback;
     // A true/false card drops its buttons and hint when answered, which frees some room.
@@ -342,6 +348,9 @@ function CardViewInner(props: CardViewProps) {
                 {card.traceback && (card.type === 'quiz' || card.type === 'truefalse') ? (
                   <TracebackBlock traceback={card.traceback} skin={skin} compact={compact} />
                 ) : null}
+                {card.memory && (card.type === 'syntax' || card.type === 'quiz' || card.type === 'truefalse') ? (
+                  <MemoryBlock picture={card.memory} skin={skin} language={language} compact={compact} />
+                ) : null}
               </View>
             ) : null}
 
@@ -380,6 +389,8 @@ function CardViewInner(props: CardViewProps) {
                 traceback={card.type === 'predict' ? card.traceback : undefined}
                 pytest={card.type === 'predict' ? card.pytest : undefined}
                 mypy={card.type === 'predict' ? card.mypy : undefined}
+                memory={card.type === 'predict' ? card.memory : undefined}
+                language={language}
                 body={card.body}
                 combo={freshAnswer ? combo : undefined}
                 fresh={freshAnswer}
