@@ -61,5 +61,41 @@
     "doodle": "rocket",
     "hook": "GitHub hit a giant number two years early.",
     "body": "In 2019, GitHub set itself a goal: 100 million developers using it by 2025. On 25 January 2023, it announced it had already passed that mark. More than 10 million of them were in India. Plenty of them started right where you are: one command at a time."
+  },
+  {
+    "id": "git-world-008",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "note": "the dots on our cards",
+    "hook": "Every commit gets a 40-character name that nobody chooses.",
+    "body": "When you commit, Git works out a **fingerprint** of that snapshot: the files, the message, who made it and when. It's 40 characters long, using only the digits 0 to 9 and the letters a to f. Change one letter in one file and the fingerprint changes completely, so Git can always tell if something changed behind its back."
+  },
+  {
+    "id": "git-world-009",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "question",
+    "hook": "Type git on a brand-new Mac and it offers a download.",
+    "body": "A new Mac doesn't have Git ready yet. The first time you type `git` in Terminal, a window pops up saying the \"git\" command requires the command line developer tools, and asks whether to install them now. Those are Apple's free tools for programmers, and Git comes inside them. Click Install, agree to the terms, and wait a few minutes."
+  },
+  {
+    "id": "git-world-010",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "book",
+    "hook": "The best-known book about Git is free to read online.",
+    "body": "In 2009, Scott Chacon wrote **Pro Git**, and from the start anyone could read it free online. A second edition, written with Ben Straub, followed in 2014. It now lives on Git's own website, git-scm.com, and volunteers have translated it into many languages. Once this pack feels easy, it makes a great next step."
+  },
+  {
+    "id": "git-world-011",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "rocket",
+    "hook": "One project's history passed a million commits in 2020.",
+    "body": "Linux, the system inside Android phones and many of the internet's servers, is built by thousands of people at once, and each change is a commit. In August 2020, the Linux Foundation counted every change since 1991: over **one million commits**, from more than 20,000 people. Your `chai-shop` has one or two. Everyone starts somewhere."
   }
 ]

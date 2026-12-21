@@ -104,5 +104,41 @@
     "doodle": "speech",
     "hook": "Git had a twin, born the same month for the same reason.",
     "body": "When Linux lost free use of BitKeeper in April 2005, Linus Torvalds wasn't the only one to start coding. About two weeks later, Olivia Mackall announced **Mercurial**, another tool keeping a full copy of a project's history on every computer. Its command is `hg`, the chemical symbol for mercury. Git became far more popular, but Mercurial is still in use."
+  },
+  {
+    "id": "git-history-013",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "sparkle",
+    "hook": "Git turned 1.0 eight months after it was born.",
+    "body": "Software often gets the number **1.0** when its makers think it's ready for everyone. Git's came on 21 December 2005, about eight months after its first commit, announced by Junio Hamano. Hardly anything changed that day: the people building Linux had already been saving their daily work with Git for months."
+  },
+  {
+    "id": "git-history-014",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "note": "about 50, then a blank line",
+    "hook": "A blog post from 2008 still shapes how people write commits.",
+    "body": "A **commit message** is the short note you attach to each save. In April 2008, programmer Tim Pope blogged some advice: start with a summary of about 50 characters, leave a blank line, then add any details, wrapped at 72 characters. Write the summary like an instruction: \"Fix bug\", not \"Fixed bug\". People still call it the 50/72 rule."
+  },
+  {
+    "id": "git-history-015",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "bug",
+    "hook": "In 2017, two different files got the same fingerprint.",
+    "body": "Git names every commit with a fingerprint worked out from its contents, using a recipe called **SHA-1**. In February 2017, researchers from Google and CWI Amsterdam made two different PDF files with the same SHA-1. They called it SHAttered. By May, Git could spot that trick, and it has since begun moving to a stronger recipe, SHA-256."
+  },
+  {
+    "id": "git-history-016",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "arrow",
+    "hook": "Your project starts on main. Until 2020, it was master.",
+    "body": "Every Git project starts with one line of work, called a **branch**. For fifteen years Git named the first one `master`. In July 2020, Git 2.28 added a setting, `init.defaultBranch`, so you can choose the name yourself. From 1 October 2020, new projects made on GitHub start on `main`, and many people now use `main` everywhere."
   }
 ]
