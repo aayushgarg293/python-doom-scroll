@@ -6,13 +6,14 @@ command per card. Writers work from this file, so change it here first.
 
 **Status:** plan approved. Hashes are masked (open question 1: Aayush chose
 masking). Wave 0 is done: the shell runner (`scripts/termcheck.py`), its tests,
-the pack skeleton and the shared setups. Waves 1 and 2 are written: the
-whole terminal part, topics 1–11 (126 cards), and 19 facts. Next is wave 3,
-the first Git topics. The pack is in the app: the picker shows it, cards draw the `$ `
+the pack skeleton and the shared setups. Waves 1–3 are written: the
+whole terminal part, topics 1–11 (126 cards), the first Git topics, 12–17
+(89 cards: why, init, status, add, commit, log), and 27 facts. Next is
+wave 4: diff, .gitignore, branches, merge, conflicts. The pack is in the app: the picker shows it, cards draw the `$ `
 prompt, the starting point ("STARTING POINT" above the code) and, where a
 card shows ●●●●●●●, the pack's `maskNote`.
 
-Lessons from waves 1 and 2, for the next writers:
+Lessons from waves 1–3, for the next writers:
 - Check with the Git CI uses (2.56.1 in December 2026). Messages and date
   formats change between versions: 2.43 and 2.56 already differ. The checker
   prints the version it ran with.
@@ -44,7 +45,26 @@ Lessons from waves 1 and 2, for the next writers:
   card usually does it.
 - A try-it card works inside its own folder (`practice`, `cp-test`) so a
   learner's own files never show up, and it may tidy up with `rm -r` at the
-  end once `rm` has been taught.
+  end once `rm` has been taught, but never a folder holding a repo (next
+  point).
+- Git's history files are read-only, so for a normal user plain `rm -r` on
+  a repo (or `.git`) stops to ask about each one. The checker runs cards as
+  an ordinary user (`nobody` when started as root) so it sees those
+  questions too. Use `rm -rf` and say why, or leave the folder. And a card
+  that deletes a repo after committing can't have its ids masked: avoid it.
+- Git 2.56 still names a new repo's first branch `master`, with a long hint,
+  unless `init.defaultBranch` is set. The checker sets it to `main`; card
+  `git-init-003` teaches the setting. Keep saying `main`.
+- Full `git status` and most `fatal:` lines are longer than an option's 60
+  characters. Show them on syntax and bug cards; ask predicts with
+  `git status --short`, a quiz, or a true/false with a proof.
+- `git config --global user.name "Riya Sharma"` is over the 34-character
+  code line, so the set-up commands live in quiz options and body text.
+- Behaviour cards rely on: `git status --short` lists untracked (`??`)
+  files last; rewriting a file with the same text leaves it clean; if one
+  name given to `git add` doesn't match, it adds nothing at all;
+  `git commit -m Add menu` takes `menu` as a file name.
+- `/dev/null` is fine in hidden code (proofs, setups), never in shown code.
 
 ## Who it's for
 
