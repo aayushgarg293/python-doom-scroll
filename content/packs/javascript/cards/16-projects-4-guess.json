@@ -1,0 +1,136 @@
+[
+  {
+    "id": "js-projects-guess-01",
+    "type": "syntax",
+    "topic": "projects",
+    "series": "guess",
+    "level": 1,
+    "mood": "arcade",
+    "doodle": "game",
+    "hook": "Arcade time: build a guessing game, starting with one guess.",
+    "code": "const secret = 7;\nconst guess = 5;\nif (guess === secret) {\n  console.log('Got it!');\n} else {\n  console.log('Nope, not', guess);\n}",
+    "output": "Nope, not 5",
+    "body": "Over the next parts this grows into a real game. `secret` is the number to find: stuck at 7 for now, random later. There's no typing in, so your guess sits right in the code. Change the 5 to a 7 and run it again: Got it!"
+  },
+  {
+    "id": "js-projects-guess-02",
+    "type": "predict",
+    "topic": "projects",
+    "series": "guess",
+    "level": 1,
+    "mood": "arcade",
+    "doodle": "question",
+    "hook": "A wrong guess deserves a hint. What does 9 get?",
+    "code": "const secret = 7;\nconst guess = 9;\nconst hint = guess < secret\n  ? 'Higher!'\n  : 'Lower!';\nconsole.log(hint);",
+    "added": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "options": [
+      "Lower!",
+      "Higher!",
+      "Higher!\nLower!",
+      "false"
+    ],
+    "answer": "Lower!",
+    "explanation": "9 < 7 is false, so the ? picks the value after the colon: Lower! It tells the player the secret is smaller than 9."
+  },
+  {
+    "id": "js-projects-guess-03",
+    "type": "predict",
+    "topic": "projects",
+    "series": "guess",
+    "level": 2,
+    "mood": "arcade",
+    "doodle": "arrow",
+    "note": "watch the last guess!",
+    "hook": "Three guesses in a row. Look hard at the last one.",
+    "code": "const secret = 7;\nfor (const guess of [3, 9, 7]) {\n  const hint = guess < secret\n    ? 'Higher!'\n    : 'Lower!';\n  console.log(guess, hint);\n}",
+    "added": [
+      2,
+      6,
+      7
+    ],
+    "options": [
+      "3 Higher!\n9 Lower!\n7 Lower!",
+      "3 Higher!\n9 Lower!\n7 Got it!",
+      "3 Higher!\n9 Lower!",
+      "3 Lower!\n9 Higher!\n7 Lower!"
+    ],
+    "answer": "3 Higher!\n9 Lower!\n7 Lower!",
+    "explanation": "7 < 7 is false, so the right guess gets Lower! too. The hint only knows smaller or not: nothing checks for a win yet.",
+    "body": "No typing in, so the player's guesses sit in an array, and `for...of` plays them one by one. A hint that sends the winner away is a bug, and the next part fixes it."
+  },
+  {
+    "id": "js-projects-guess-04",
+    "type": "predict",
+    "topic": "projects",
+    "series": "guess",
+    "level": 1,
+    "mood": "arcade",
+    "doodle": "star",
+    "hook": "Now the game checks for a win. Does the 9 get played?",
+    "code": "const secret = 7;\nfor (const guess of [3, 7, 9]) {\n  console.log('You try', guess);\n  if (guess === secret) {\n    break;\n  }\n}",
+    "added": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "options": [
+      "You try 3\nYou try 7",
+      "You try 3\nYou try 7\nYou try 9",
+      "You try 3",
+      "You try 7"
+    ],
+    "answer": "You try 3\nYou try 7",
+    "explanation": "On 7, guess === secret is true and break ends the loop on the spot. The 9 is never played: once you've won, the game stops asking."
+  },
+  {
+    "id": "js-projects-guess-05",
+    "type": "bug",
+    "topic": "projects",
+    "series": "guess",
+    "level": 1,
+    "mood": "arcade",
+    "hook": "Three guesses, but the game counts four tries.",
+    "code": "const guesses = [3, 9, 7];\nlet tries = 1;\nfor (const guess of guesses) {\n  console.log('You try', guess);\n  tries++;\n}\nconsole.log(`Tries: ${tries}`);",
+    "fix": "const guesses = [3, 9, 7];\nlet tries = 0;\nfor (const guess of guesses) {\n  console.log('You try', guess);\n  tries++;\n}\nconsole.log(`Tries: ${tries}`);",
+    "output": "You try 3\nYou try 9\nYou try 7\nTries: 4",
+    "explanation": "tries++ already counts the first guess, so starting at 1 counts it twice. Start at 0, nothing tried yet, and each round adds exactly one."
+  },
+  {
+    "id": "js-projects-guess-06",
+    "type": "syntax",
+    "topic": "projects",
+    "series": "guess",
+    "level": 1,
+    "mood": "arcade",
+    "doodle": "sparkle",
+    "note": "now nobody knows the secret",
+    "hook": "Even you shouldn't know the secret. Let JavaScript roll it.",
+    "code": "const roll = Math.random();\nconsole.log(roll);\nconst secret =\n  Math.floor(roll * 10) + 1;\nconsole.log(secret);",
+    "seed": 1,
+    "output": "0.6270739405881613\n7",
+    "body": "`Math.random()` gives a new decimal every run, from 0 up to, but never quite, 1. Times 10, that's 0 to 9.99…; `Math.floor` chops it to a whole 0 to 9, and `+ 1` makes it 1 to 10. Here 0.627… became 6, then 7. Yours will differ."
+  },
+  {
+    "id": "js-projects-guess-07",
+    "type": "syntax",
+    "topic": "projects",
+    "series": "guess",
+    "level": 1,
+    "mood": "arcade",
+    "doodle": "game",
+    "tags": [
+      "try-it"
+    ],
+    "seed": 1,
+    "hook": "Your whole guessing game. Type it in and beat it!",
+    "code": "const roll = Math.random();\nconst secret =\n  Math.floor(roll * 10) + 1;\nfor (const guess of [5, 8, 7]) {\n  if (guess === secret) {\n    console.log(guess, 'Got it!');\n    break;\n  }\n  const hint = guess < secret\n    ? 'Higher!' : 'Lower!';\n  console.log(guess, hint);\n}",
+    "output": "5 Higher!\n8 Lower!\n7 Got it!",
+    "body": "Save it as `guess.js` and run `node guess.js`. The secret changes every run, so read the hints, change the guesses in the array and run again until you win. Then add a `tries` counter from part 5 and print it with Got it!"
+  }
+]
