@@ -1,1 +1,103 @@
-[]
+[
+  {
+    "id": "sql-projects-health-01",
+    "type": "syntax",
+    "topic": "projects",
+    "series": "health",
+    "level": 2,
+    "doodle": "tick",
+    "hook": "Before you trust a table, count its blanks.",
+    "code": "SELECT COUNT(*) AS total,\n  COUNT(club) AS filled,\n  COUNT(*) - COUNT(club) AS blank\nFROM students;",
+    "output": "total | filled | blank\n6 | 4 | 2",
+    "body": "A **health check** is a set of quick tests a careful analyst runs before believing a table. Test one: missing values. `COUNT(*)` counts every row, while `COUNT(club)` skips the NULLs. Take one from the other and you have the blanks: Arjun and Zoya, 2 of 6."
+  },
+  {
+    "id": "sql-projects-health-02",
+    "type": "predict",
+    "topic": "projects",
+    "series": "health",
+    "level": 2,
+    "hook": "Test two: students who never ordered a thing. How many?",
+    "code": "SELECT COUNT(*) AS never_ordered\nFROM students\nWHERE id NOT IN\n  (SELECT student_id FROM orders);",
+    "options": ["never_ordered\n0", "never_ordered\n2", "never_ordered\n4", "never_ordered\n7"],
+    "answer": "never_ordered\n2",
+    "explanation": "The orders only mention students 1, 3, 4 and 6. NOT IN keeps the two ids missing from that list: Arjun (2) and Zoya (5)."
+  },
+  {
+    "id": "sql-projects-health-03",
+    "type": "bug",
+    "topic": "projects",
+    "series": "health",
+    "level": 2,
+    "hook": "Gulab Jamun never sold, yet this test finds nothing.",
+    "code": "SELECT COUNT(o.id) AS unsold\nFROM menu AS m\nLEFT JOIN orders AS o\n  ON o.item_id = m.id\nWHERE o.id IS NULL;",
+    "fix": "SELECT COUNT(*) AS unsold\nFROM menu AS m\nLEFT JOIN orders AS o\n  ON o.item_id = m.id\nWHERE o.id IS NULL;",
+    "output": "unsold\n0",
+    "explanation": "After WHERE o.id IS NULL, every row left has a NULL o.id, and COUNT(o.id) skips NULLs. COUNT(*) counts the row itself: 1, Gulab Jamun."
+  },
+  {
+    "id": "sql-projects-health-04",
+    "type": "order",
+    "topic": "projects",
+    "series": "health",
+    "level": 2,
+    "hook": "Test three: which cities show up more than once?",
+    "code": "SELECT city, COUNT(*) AS times\nFROM students\nGROUP BY city\nHAVING COUNT(*) > 1\nORDER BY city",
+    "output": "city | times\nDelhi | 2\nPune | 2",
+    "explanation": "GROUP BY makes one pile per city, then HAVING keeps the piles holding more than one row: Delhi and Pune, two students each."
+  },
+  {
+    "id": "sql-projects-health-05",
+    "type": "syntax",
+    "topic": "projects",
+    "series": "health",
+    "level": 2,
+    "note": "92 and 81, twice each",
+    "hook": "Squeeze the repeat test into a single number.",
+    "code": "SELECT COUNT(*) AS scores,\n  COUNT(*) - COUNT(DISTINCT score)\n    AS repeats\nFROM exams;",
+    "output": "scores | repeats\n8 | 2",
+    "body": "`COUNT(DISTINCT score)` counts each different score once: 6 of them. The 8 rows minus those 6 leaves 2 extra copies, the second 92 and the second 81. Same trick as the blanks test: all rows, minus the ones that pass. A 0 would mean no repeats at all."
+  },
+  {
+    "id": "sql-projects-health-06",
+    "type": "syntax",
+    "topic": "projects",
+    "series": "health",
+    "level": 2,
+    "hook": "Give each test a name tag, written in quotes.",
+    "code": "SELECT 'no club' AS problem,\n  COUNT(*) - COUNT(club) AS found\nFROM students;",
+    "output": "problem | found\nno club | 2",
+    "body": "Text in quotes inside SELECT isn't a column of the table. It's written into the result as it is, on every row. Here there's one row, so one label. Once a report holds several tests, this label says which test found what."
+  },
+  {
+    "id": "sql-projects-health-07",
+    "type": "predict",
+    "topic": "projects",
+    "series": "health",
+    "level": 3,
+    "note": "0 means all clear",
+    "hook": "Stack two tests into one report. What does it say?",
+    "code": "SELECT 'no club' AS problem,\n  COUNT(*) - COUNT(club) AS found\nFROM students\nUNION ALL SELECT 'repeat name',\n  COUNT(*) - COUNT(DISTINCT name)\nFROM students\nORDER BY problem;",
+    "added": [3, 4, 5, 6, 7],
+    "options": [
+      "problem | found\nno club | 2\nrepeat name | 0",
+      "problem | found\nno club | 2",
+      "problem | found\nno club | 4\nrepeat name | 0",
+      "Error"
+    ],
+    "answer": "problem | found\nno club | 2\nrepeat name | 0",
+    "explanation": "UNION ALL stacks the two rows, named by the first SELECT. Arjun and Zoya have no club; all six names differ, so 6 - 6 = 0. That test passed."
+  },
+  {
+    "id": "sql-projects-health-08",
+    "type": "syntax",
+    "topic": "projects",
+    "series": "health",
+    "level": 2,
+    "tags": ["try-it"],
+    "hook": "Run the whole health check on a table of your own.",
+    "code": "CREATE TABLE signups (\n  name VARCHAR(30), age INTEGER);\nINSERT INTO signups VALUES\n  ('Asha', 19), ('Asha', 19),\n  ('Ravi', NULL), ('Neha', NULL);\nSELECT 'no age' AS problem,\n  COUNT(*) - COUNT(age) AS found\nFROM signups\nUNION ALL SELECT 'repeat name',\n  COUNT(*) - COUNT(DISTINCT name)\nFROM signups\nORDER BY problem;",
+    "output": "problem | found\nno age | 2\nrepeat name | 1",
+    "body": "Type it into the free `sqlite3` program on a computer, or any online SQL playground. Asha signed up twice and two ages are missing, so the report flags both. Then play: add a row, fill a blank with UPDATE, or stack a third test with another UNION ALL."
+  }
+]
