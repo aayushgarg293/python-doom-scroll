@@ -39,6 +39,9 @@ jobs:
       - name: Verify every card with real Python
         run: python scripts/verify_cards.py
 
+      - name: Test the card checker
+        run: python -m unittest discover -s scripts -p 'test_*.py'
+
       - uses: actions/setup-node@v5
         with:
           node-version: lts/*

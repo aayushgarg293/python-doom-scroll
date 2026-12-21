@@ -22,7 +22,8 @@ export function AnswerOptions({ card, skin, chosen, onAnswer, compact }: Props) 
   const answered = chosen !== undefined;
   const grid = options.every((o) => o.length <= GRID_MAX_CHARS);
   // Predict options are program output, so they're shown in the code font.
-  const mono = card.type === 'predict';
+  // Predict options are program output and trace options are values, so they're shown in the code font.
+  const mono = card.type === 'predict' || card.type === 'trace';
   const [bump] = useState(() => new Animated.Value(0));
 
   return (

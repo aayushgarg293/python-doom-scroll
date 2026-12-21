@@ -37,9 +37,9 @@ Stage 4's signature card. Below the code, the card draws what is in memory when 
 - Limits: up to 4 names and 5 boxes, so it fits on a phone.
 - Where it shows: under the code on syntax, quiz and true/false cards; after the answer on predict cards (the reveal: "here's what really happened"); and under the fix on bug cards.
 
-### Version stamps: the `python` field (wave 14)
+### Version stamps: the `version` field (wave 14)
 
-Some things are true of one Python version only: how many bytes a list takes (`sys.getsizeof([])` is 56 on Python 3.13), reference counts, bytecode names (`LOAD_FAST_LOAD_FAST` is new in 3.13), the `cpython-313` in a `.pyc` file's name. Cards about these carry `"python": "3.13"`.
+Some things are true of one Python version only: how many bytes a list takes (`sys.getsizeof([])` is 56 on Python 3.13), reference counts, bytecode names (`LOAD_FAST_LOAD_FAST` is new in 3.13), the `cpython-313` in a `.pyc` file's name. Cards about these carry `"version": "3.13"` (first called `python`; renamed to match the DSA pack, which shares the engine).
 
 - The app shows a small "on Python 3.13" stamp, so nobody is surprised when their own computer prints a different number.
 - The checker refuses such a card when it runs on any other version. It also refuses code using `sys.getsizeof`, `sys.getrefcount`, `dis` or `__pycache__` without the stamp, so a version-bound claim can't slip in unmarked.
@@ -49,7 +49,8 @@ Some things are true of one Python version only: how many bytes a list takes (`s
 
 The DSA pack built a `trace` card, approved by Aayush: the code, a table of chosen variables after each step, and one cell to fill in. Stage 4 reuses it rather than inventing another. It's ideal for generators (what does `next()` give the third time?), for how a `for` loop asks for the next item, and for the order in which `with` runs its setup and cleanup.
 
-- This needs the DSA branch's engine work merged into the Python branch first (the SQL branch has shown that such merges go cleanly). Until then, those slots stay predict cards.
+- Ported in wave 15 rather than merged: the DSA branch also carries the SQL engine and the pack picker, so only the trace card's own pieces came over (`scripts/tracecheck.py` and its tests, `src/engine/trace.ts`, `TraceTable`), file for file, so a later merge of the two branches meets the same code. The version stamp was renamed `version` here to match.
+- What it traces: the **first loop** in the code (in the first function call where it runs, or the module), one row before the loop and one at the end of each pass. So a generator is traced through the `for` loop that uses it (`for n in countdown(3):` with `n` and `total` watched), not through its own `yield` lines. Inner loops belong to the outer pass.
 
 ## Traps for writers (checked on Python 3.13)
 
@@ -64,7 +65,7 @@ The DSA pack built a `trace` card, approved by Aayush: the code, a table of chos
 | Wave | Topics | Cards (approx.) | Engine work |
 |---|---|---|---|
 | 13 | 34 Names & objects, 35 Mutable vs immutable | 48 | `memory` pictures |
-| 14 | 36 Copies, 37 Memory | 46 | `python` version stamps |
+| 14 | 36 Copies, 37 Memory | 46 | `version` stamps |
 | 15 | 38 Iterators & generators, 39 Magic methods | 50 | `trace` cards (merged from the DSA branch) |
 | 16 | 40 Numbers & text inside, 41 From source to running | 46 | none |
 | 17 | 42 Stage 4 projects, plus facts | 26 | none |
