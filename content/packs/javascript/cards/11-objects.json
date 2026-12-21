@@ -1,1 +1,466 @@
-[]
+[
+  {
+    "id": "js-objects-001",
+    "type": "syntax",
+    "topic": "objects",
+    "level": 1,
+    "doodle": "idea",
+    "note": "curly braces this time!",
+    "hook": "Arrays find things by position. Objects find them by name.",
+    "code": "const student = {\n  name: 'Riya',\n  marks: 82,\n};\nconsole.log(student);",
+    "output": "{ name: 'Riya', marks: 82 }",
+    "body": "Remember `typeof []` saying `'object'`? Here's a real **object**: a box of named values. Each pair has a **key** (the name, like `marks`) and a **value** (what's stored under it, like `82`). A colon joins them, commas separate the pairs, curly braces hold it all. The official word for a pair is a **property**."
+  },
+  {
+    "id": "js-objects-002",
+    "type": "quiz",
+    "topic": "objects",
+    "level": 1,
+    "doodle": "question",
+    "hook": "In { marks: 82 }, which part is the key?",
+    "options": [
+      "marks",
+      "82",
+      "The colon",
+      "The curly braces"
+    ],
+    "answer": "marks",
+    "explanation": "The key comes before the colon: it's the name you look things up by. 82 is its value, the thing stored under that name."
+  },
+  {
+    "id": "js-objects-003",
+    "type": "predict",
+    "topic": "objects",
+    "level": 1,
+    "hook": "Typed with double quotes and no spaces. How does Node show it?",
+    "code": "const tea = {\"cups\":2,\"hot\":true};\nconsole.log(tea);",
+    "options": [
+      "{ cups: 2, hot: true }",
+      "{\"cups\":2,\"hot\":true}",
+      "{ \"cups\": 2, \"hot\": true }",
+      "{ 'cups': 2, 'hot': true }"
+    ],
+    "answer": "{ cups: 2, hot: true }",
+    "explanation": "Node prints every object its own tidy way: spaces inside the braces, keys without quotes, however you typed it. The quotes around these keys were optional.",
+    "body": "Keys only need quotes when they aren't a plain name, like `'vada pav'` with its space. Node keeps those quotes when it prints: `{ 'vada pav': 20 }`."
+  },
+  {
+    "id": "js-objects-004",
+    "type": "syntax",
+    "topic": "objects",
+    "level": 1,
+    "hook": "Want just one value? Write a dot, then its key.",
+    "code": "const student = {\n  name: 'Riya',\n  marks: 82,\n};\nconsole.log(student.name);\nconsole.log(student.marks + 5);",
+    "output": "Riya\n87",
+    "body": "The object's name, a dot, then the key: `student.name` gives back `'Riya'`. You've done this before: `.length` asks a string for its length the same way. The value works like any other value: log it, do maths with it or drop it into a template literal."
+  },
+  {
+    "id": "js-objects-005",
+    "type": "truefalse",
+    "topic": "objects",
+    "level": 1,
+    "hook": "Ask for a key the object doesn't have, and the program crashes.",
+    "answer": "False",
+    "explanation": "A missing key isn't an error in JavaScript. You quietly get undefined, the same value as a let box you never filled.",
+    "body": "Handy, but sneaky: a typo in a key won't stop the program either. It just hands back `undefined`, and the trouble shows up a few lines later.",
+    "proof": "const student = { name: 'Riya' };\nlet crashed = false;\ntry {\n  student.city;\n} catch {\n  crashed = true;\n}\nconsole.log(crashed);"
+  },
+  {
+    "id": "js-objects-006",
+    "type": "bug",
+    "topic": "objects",
+    "level": 1,
+    "doodle": "bug",
+    "hook": "Chai 30, dosa 40. So why is the bill NaN?",
+    "code": "const bill = {\n  chai: 30,\n  dosa: 40,\n};\nlet total = bill.chai;\ntotal += bill.Dosa;\nconsole.log(total);",
+    "fix": "const bill = {\n  chai: 30,\n  dosa: 40,\n};\nlet total = bill.chai;\ntotal += bill.dosa;\nconsole.log(total);",
+    "output": "NaN",
+    "explanation": "Keys must match exactly, capital letters too. bill.Dosa is a key that isn't there, so it gives undefined, and 30 + undefined is NaN."
+  },
+  {
+    "id": "js-objects-007",
+    "type": "syntax",
+    "topic": "objects",
+    "level": 1,
+    "doodle": "sparkle",
+    "hook": "Add a key or change one. It's the same line.",
+    "code": "const student = { name: 'Riya' };\nstudent.city = 'Pune';\nstudent.name = 'Meera';\nconsole.log(student);",
+    "output": "{ name: 'Meera', city: 'Pune' }",
+    "body": "`object.key = value` stores a value under that key. If the key is new, the pair is added at the end. If it's already there, its old value is replaced. Notice that `student` is a `const`, and it changed anyway. More on that soon."
+  },
+  {
+    "id": "js-objects-008",
+    "type": "syntax",
+    "topic": "objects",
+    "level": 1,
+    "hook": "No dot needed: square brackets can look up a key too.",
+    "code": "const menu = {\n  chai: 10,\n  'vada pav': 20,\n};\nconst item = 'chai';\nconsole.log(menu[item]);\nconsole.log(menu['vada pav']);",
+    "output": "10\n20",
+    "body": "`menu['vada pav']` looks up the key written as text inside the brackets, a bit like an array's position. That works for keys with spaces, which a dot can't manage. Better still, the text can come from a variable: `menu[item]` uses whatever `item` holds, here `'chai'`."
+  },
+  {
+    "id": "js-objects-009",
+    "type": "bug",
+    "topic": "objects",
+    "level": 1,
+    "note": "dot means that exact word",
+    "hook": "The price checker knows dosa costs 40. It says undefined.",
+    "code": "const menu = {\n  chai: 10,\n  dosa: 40,\n};\nconst priceOf = (item) =>\n  menu.item;\nconsole.log(priceOf('dosa'));",
+    "fix": "const menu = {\n  chai: 10,\n  dosa: 40,\n};\nconst priceOf = (item) =>\n  menu[item];\nconsole.log(priceOf('dosa'));",
+    "output": "undefined",
+    "explanation": "A dot takes the key literally: menu.item looks for a key called item, and there isn't one. menu[item] uses what the variable holds: 'dosa'.",
+    "body": "One of the most common object bugs, and JavaScript never complains: a missing key just gives `undefined`. Rule of thumb: when the key's name sits in a variable, use square brackets."
+  },
+  {
+    "id": "js-objects-010",
+    "type": "predict",
+    "topic": "objects",
+    "level": 2,
+    "hook": "This menu really has a key called item. Now what prints?",
+    "code": "const menu = {\n  item: 'idli',\n  chai: 10,\n};\nconst item = 'chai';\nconsole.log(menu.item);\nconsole.log(menu[item]);",
+    "options": [
+      "idli\n10",
+      "10\n10",
+      "idli\nidli",
+      "10\nidli"
+    ],
+    "answer": "idli\n10",
+    "explanation": "menu.item reads the key literally named item: 'idli'. menu[item] reads the key named by the variable, 'chai', so it gives 10."
+  },
+  {
+    "id": "js-objects-011",
+    "type": "quiz",
+    "topic": "objects",
+    "level": 1,
+    "hook": "Which line gets the price of vada pav?",
+    "options": [
+      "menu['vada pav']",
+      "menu.vada pav",
+      "menu.'vada pav'",
+      "menu[vada pav]"
+    ],
+    "answer": "menu['vada pav']",
+    "explanation": "A key with a space must go in square brackets, as text in quotes. After a dot JavaScript reads one plain name, and without quotes vada and pav look like two variables."
+  },
+  {
+    "id": "js-objects-012",
+    "type": "predict",
+    "topic": "objects",
+    "level": 1,
+    "doodle": "samosa",
+    "hook": "Dosa comes off the order. What is left in the cart?",
+    "code": "const cart = { chai: 2, dosa: 1 };\ndelete cart.dosa;\nconsole.log(cart);\nconsole.log(cart.dosa);",
+    "options": [
+      "{ chai: 2 }\nundefined",
+      "{ chai: 2, dosa: undefined }\nundefined",
+      "{ chai: 2 }\nError",
+      "{ chai: 2, dosa: 1 }\n1"
+    ],
+    "answer": "{ chai: 2 }\nundefined",
+    "explanation": "delete removes the whole pair, key and value. After that, dosa is just a missing key, so reading it gives undefined, not an error.",
+    "body": "`delete` is a JavaScript word, not a function, so no brackets after it: `delete cart.dosa;`. Square brackets work too: `delete cart[item];`. You won't need it often: changing a value is far more common than removing a key."
+  },
+  {
+    "id": "js-objects-013",
+    "type": "order",
+    "topic": "objects",
+    "level": 1,
+    "doodle": "chai",
+    "hook": "Two more chai, then none. Put the cart code in order.",
+    "code": "const cart = { chai: 1 };\ncart.chai += 2;\nconsole.log(cart.chai);\ndelete cart.chai;\nconsole.log(cart);",
+    "output": "3\n{}",
+    "explanation": "The cart must exist first. Two more cups make 3, logged before delete removes the pair. That leaves an empty object, which Node shows as {}."
+  },
+  {
+    "id": "js-objects-014",
+    "type": "truefalse",
+    "topic": "objects",
+    "level": 1,
+    "hook": "A const object can still get new keys and new values.",
+    "answer": "True",
+    "explanation": "const locks the name to this one object, so student = {} would crash. What's inside the object can still change, just like a const array.",
+    "body": "Think of `const` as a name tag stuck to one box. You can't move the tag to a different box, but you can rearrange what's in the box as much as you like.",
+    "proof": "const student = { marks: 82 };\nstudent.marks = 95;\nstudent.city = 'Pune';\nconst ok = student.marks === 95;\nconsole.log(ok && !!student.city);"
+  },
+  {
+    "id": "js-objects-015",
+    "type": "predict",
+    "topic": "objects",
+    "level": 1,
+    "hook": "Riya has no address yet. Ask for her city anyway.",
+    "code": "const student = { name: 'Riya' };\nconsole.log(student.address.city);",
+    "options": [
+      "undefined",
+      "null",
+      "Error",
+      "{}"
+    ],
+    "answer": "Error",
+    "error": "TypeError",
+    "explanation": "student.address is a missing key, so it's undefined. Asking undefined for a key is a real crash: undefined has no keys at all.",
+    "body": "Node says **TypeError: Cannot read properties of undefined (reading 'city')**. Read it backwards: it was reading `city` from something that was `undefined`. One missing key gives `undefined` quietly; asking *that* for a key crashes. The topic on errors shows how to catch crashes like this."
+  },
+  {
+    "id": "js-objects-016",
+    "type": "syntax",
+    "topic": "objects",
+    "level": 1,
+    "hook": "One question mark before the dot, and the crash is gone.",
+    "code": "const riya = { name: 'Riya' };\nconst city = riya.address?.city;\nconsole.log(city);\nconsole.log(city ?? 'No city');",
+    "output": "undefined\nNo city",
+    "body": "`?.` is called **optional chaining**. If the value before it is `undefined` (or `null`), it stops and gives `undefined` instead of crashing. If the address is there, it reads the city as normal. Pair it with `??` from earlier for a friendly default."
+  },
+  {
+    "id": "js-objects-017",
+    "type": "predict",
+    "topic": "objects",
+    "level": 2,
+    "hook": "One ?. in the line. Is the whole thing safe now?",
+    "code": "const dev = { name: 'Dev' };\nconsole.log(dev?.address.city);",
+    "options": [
+      "undefined",
+      "Error",
+      "null",
+      "Dev"
+    ],
+    "answer": "Error",
+    "error": "TypeError",
+    "explanation": "?. only checks the value right before it. dev is there, so it reads dev.address: undefined. Then .city has no ?. to protect it, so it crashes.",
+    "body": "Put the `?.` where the missing piece is: `dev.address?.city`. The question mark asks *is this here?* about whatever sits just before it, nothing else."
+  },
+  {
+    "id": "js-objects-018",
+    "type": "predict",
+    "topic": "objects",
+    "level": 1,
+    "doodle": "cricket",
+    "hook": "A team is an array of players. Who's at position 1?",
+    "code": "const team = [\n  { name: 'Zoya', runs: 40 },\n  { name: 'Dev', runs: 12 },\n];\nconsole.log(team[1].name);\nconsole.log(team[0].runs);",
+    "options": [
+      "Dev\n40",
+      "Zoya\n12",
+      "Zoya\n40",
+      "Error"
+    ],
+    "answer": "Dev\n40",
+    "explanation": "Positions start at 0, so team[1] is Dev's object, and .name reads Dev. team[0] is Zoya's, and she made 40.",
+    "body": "Each item in this array is a whole object. Read it left to right: `team[1]` picks an object, then `.name` picks a value out of it. Lists of things with labels, like players, orders or students, almost always look like this."
+  },
+  {
+    "id": "js-objects-019",
+    "type": "predict",
+    "topic": "objects",
+    "level": 2,
+    "hook": "The order holds a list of items. How long is it?",
+    "code": "const order = {\n  table: 4,\n  items: ['chai', 'dosa'],\n};\nconsole.log(order.items.length);\nconsole.log(order.length);",
+    "options": [
+      "2\nundefined",
+      "2\n2",
+      "2\n4",
+      "2\nError"
+    ],
+    "answer": "2\nundefined",
+    "explanation": "order.items is an array, and arrays have a length: 2. The object itself has no key called length, so that's a missing key: undefined."
+  },
+  {
+    "id": "js-objects-020",
+    "type": "order",
+    "topic": "objects",
+    "level": 2,
+    "hook": "Make the order, then fill its list. Put it in order.",
+    "code": "const order = { table: 4 };\norder.items = ['chai'];\norder.items.push('dosa');\nconsole.log(order);",
+    "output": "{ table: 4, items: [ 'chai', 'dosa' ] }",
+    "explanation": "The object comes first, then the items key gets its array. Only then can push add dosa to that array, before the last line shows it all."
+  },
+  {
+    "id": "js-objects-021",
+    "type": "syntax",
+    "topic": "objects",
+    "level": 1,
+    "hook": "Turn an object into arrays: its keys, its values, or both.",
+    "code": "const menu = {\n  chai: 10,\n  dosa: 40,\n};\nconsole.log(Object.keys(menu));\nconsole.log(Object.values(menu));\nconsole.log(Object.entries(menu));",
+    "output": "[ 'chai', 'dosa' ]\n[ 10, 40 ]\n[ [ 'chai', 10 ], [ 'dosa', 40 ] ]",
+    "body": "`Object` (capital O) is JavaScript's toolbox for objects. `Object.keys` gives an array of the keys, `Object.values` the values, and `Object.entries` both: one little `[key, value]` array for each pair. And arrays you already know how to loop over."
+  },
+  {
+    "id": "js-objects-022",
+    "type": "syntax",
+    "topic": "objects",
+    "level": 1,
+    "note": "take the pair apart",
+    "hook": "Loop over every pair, and get the key and value at once.",
+    "code": "const team = { Dev: 40, Om: 12 };\nconst all = Object.entries(team);\nfor (const [name, runs] of all) {\n  console.log(name, runs);\n}",
+    "output": "Dev 40\nOm 12",
+    "body": "Each entry is a little array like `['Dev', 40]`. Writing `const [name, runs]` unpacks it: the first item goes into `name`, the second into `runs`. Square brackets right after `const` mean *take apart*, not *make an array*. So every round hands you one key and its value."
+  },
+  {
+    "id": "js-objects-023",
+    "type": "quiz",
+    "topic": "objects",
+    "level": 1,
+    "doodle": "question",
+    "hook": "Add up only the prices. Which one do you loop over?",
+    "options": [
+      "Object.values(menu)",
+      "Object.keys(menu)",
+      "Object.entries(menu)",
+      "menu.length"
+    ],
+    "answer": "Object.values(menu)",
+    "explanation": "Object.values gives just the values: the prices. keys would give the dish names, entries gives pairs, and an object has no length to count with."
+  },
+  {
+    "id": "js-objects-024",
+    "type": "bug",
+    "topic": "objects",
+    "level": 2,
+    "hook": "Dev made 40, Om made 12. The total says 0DevOm.",
+    "code": "const runs = { Dev: 40, Om: 12 };\nlet total = 0;\nconst all = Object.keys(runs);\nfor (const run of all) {\n  total += run;\n}\nconsole.log(total);",
+    "fix": "const runs = { Dev: 40, Om: 12 };\nlet total = 0;\nconst all = Object.values(runs);\nfor (const run of all) {\n  total += run;\n}\nconsole.log(total);",
+    "output": "0DevOm",
+    "explanation": "Object.keys hands over the names, Dev and Om, not the runs. Adding text to 0 glues it on. Object.values gives 40 and 12, which add up to 52."
+  },
+  {
+    "id": "js-objects-025",
+    "type": "predict",
+    "topic": "objects",
+    "level": 1,
+    "doodle": "train",
+    "hook": "No colons, no values. Is this object broken?",
+    "code": "const city = 'Goa';\nconst days = 3;\nconst trip = { city, days };\nconsole.log(trip);",
+    "options": [
+      "{ city: 'Goa', days: 3 }",
+      "{ 'Goa', 3 }",
+      "{ Goa: 'Goa', 3: 3 }",
+      "Error"
+    ],
+    "answer": "{ city: 'Goa', days: 3 }",
+    "explanation": "Writing just city is short for city: city. The key takes the variable's name, and the value is what the variable holds.",
+    "body": "This is called **shorthand**, and real code is full of it. When a key and the variable holding its value share a name, write it once: `{ city, days }` means `{ city: city, days: days }`."
+  },
+  {
+    "id": "js-objects-026",
+    "type": "syntax",
+    "topic": "objects",
+    "level": 1,
+    "hook": "Pull values out of an object into variables of their own.",
+    "code": "const riya = {\n  name: 'Riya',\n  marks: 82,\n};\nconst { name, marks } = riya;\nconsole.log(name, marks);",
+    "output": "Riya 82",
+    "body": "This is **destructuring**: curly braces on the *left* of `=` take values out. Each name inside picks the key with that same name, so `name` gets `'Riya'`. It's the shorthand from before, run in reverse. Ask for a key that isn't there and that variable just holds `undefined`."
+  },
+  {
+    "id": "js-objects-027",
+    "type": "predict",
+    "topic": "objects",
+    "level": 2,
+    "note": "same look, two boxes",
+    "hook": "Two orders, same chai, same cups. Are they equal?",
+    "code": "const riya = { chai: 2 };\nconst dev = { chai: 2 };\nconst kabir = riya;\nconsole.log(riya === dev);\nconsole.log(riya === kabir);",
+    "options": [
+      "false\ntrue",
+      "true\ntrue",
+      "true\nfalse",
+      "false\nfalse"
+    ],
+    "answer": "false\ntrue",
+    "explanation": "=== on objects asks: is this the very same object? riya and dev are two separate objects that only look alike. kabir is a second name for riya's.",
+    "body": "Same as arrays: `const kabir = riya;` doesn't copy anything, it gives one object two names. So `===` never compares what's inside two objects; it only tells you whether two names point at one object."
+  },
+  {
+    "id": "js-objects-028",
+    "type": "predict",
+    "topic": "objects",
+    "level": 2,
+    "hook": "Three dots copied an array. Do they copy an object too?",
+    "code": "const riya = { marks: 82 };\nconst copy = { ...riya };\ncopy.marks = 99;\nconsole.log(riya.marks);\nconsole.log(copy);",
+    "options": [
+      "82\n{ marks: 99 }",
+      "99\n{ marks: 99 }",
+      "82\n{ marks: 82 }",
+      "Error"
+    ],
+    "answer": "82\n{ marks: 99 }",
+    "explanation": "{ ...riya } spreads riya's pairs into a brand-new object. Changing the copy leaves riya alone, so she keeps her 82.",
+    "body": "Just like `[...home]` for arrays: the dots spread the pairs out, and the braces collect them into a **new** object. You can add or replace keys in the same go: `{ ...riya, city: 'Pune' }`."
+  },
+  {
+    "id": "js-objects-029",
+    "type": "syntax",
+    "topic": "objects",
+    "level": 1,
+    "doodle": "chai",
+    "hook": "Objects can hold functions too. Then they can do things.",
+    "code": "const shop = {\n  name: 'Corner Chai',\n  open() {\n    console.log('We are open!');\n  },\n};\nshop.open();",
+    "output": "We are open!",
+    "body": "A function inside an object is called a **method**. `open() { ... }` is the short way to write one; an arrow, `open: () => ...`, works too. Call it with a dot and brackets: `shop.open()`. Sound familiar? You've been writing *something dot word, brackets* since your very first line."
+  },
+  {
+    "id": "js-objects-030",
+    "type": "predict",
+    "topic": "objects",
+    "level": 1,
+    "hook": "Log a shop that holds a function. What does Node show?",
+    "code": "const shop = {\n  cups: 40,\n  open() {\n    console.log('Open!');\n  },\n};\nconsole.log(shop);",
+    "options": [
+      "{ cups: 40, open: [Function: open] }",
+      "Open!\n{ cups: 40 }",
+      "{ cups: 40 }",
+      "Open!"
+    ],
+    "answer": "{ cups: 40, open: [Function: open] }",
+    "explanation": "Logging shop calls nothing: there's no shop.open() anywhere. Node describes the function as [Function: open], the same way it showed a function kept in a const."
+  },
+  {
+    "id": "js-objects-031",
+    "type": "truefalse",
+    "topic": "objects",
+    "level": 1,
+    "doodle": "sparkle",
+    "hook": "console.log is a method: log lives inside an object called console.",
+    "answer": "True",
+    "explanation": "console is an object, and log is a function stored in it, so console.log(...) is a method call, just like shop.open(). Math.round works the same way.",
+    "proof": "const box = typeof console;\nconst fn = typeof console.log;\nconsole.log(box === 'object' &&\n  fn === 'function');"
+  },
+  {
+    "id": "js-objects-032",
+    "type": "syntax",
+    "topic": "objects",
+    "level": 1,
+    "hook": "Turn a whole object into one line of text.",
+    "code": "const riya = {\n  name: 'Riya',\n  marks: 82,\n};\nconst text = JSON.stringify(riya);\nconsole.log(text);\nconsole.log(typeof text);",
+    "output": "{\"name\":\"Riya\",\"marks\":82}\nstring",
+    "body": "`JSON.stringify` writes an object out as text, in a format called **JSON**: double quotes, no spaces. Apps use it to save data in a file or send it across the internet. `JSON.parse(text)` turns the text back into an object."
+  },
+  {
+    "id": "js-objects-033",
+    "type": "predict",
+    "topic": "objects",
+    "level": 2,
+    "mood": "arcade",
+    "doodle": "game",
+    "hook": "Boss level: brackets, a bag and a missing pet. Trace it!",
+    "code": "const hero = { gems: 3, bag: [] };\nconst stat = 'gems';\nhero[stat] += 2;\nhero.bag.push('sword');\nconst { gems, bag } = hero;\nconsole.log(gems, bag);\nconsole.log(hero.pet?.hp ?? 0);",
+    "options": [
+      "5 [ 'sword' ]\n0",
+      "3 [ 'sword' ]\n0",
+      "5 [ 'sword' ]\nundefined",
+      "Error"
+    ],
+    "answer": "5 [ 'sword' ]\n0",
+    "explanation": "hero[stat] is hero.gems, so 3 + 2 makes 5. push puts the sword in the bag. There's no pet, so ?. gives undefined and ?? swaps in 0."
+  },
+  {
+    "id": "js-objects-034",
+    "type": "syntax",
+    "topic": "objects",
+    "level": 1,
+    "doodle": "rocket",
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: describe yourself as an object, then loop over it.",
+    "code": "const me = {\n  name: 'Riya',\n  city: 'Pune',\n};\nme.age = 15;\nconst all = Object.entries(me);\nfor (const [key, value] of all) {\n  console.log(`${key}: ${value}`);\n}\nconsole.log(JSON.stringify(me));",
+    "output": "name: Riya\ncity: Pune\nage: 15\n{\"name\":\"Riya\",\"city\":\"Pune\",\"age\":15}",
+    "body": "Make a file called `profile.js`, type this in and run `node profile.js`. Then make it yours: your name, your city, a key or two more. Bonus: try `me.pet?.name` before there's a pet, then add one and try again."
+  }
+]
