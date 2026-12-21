@@ -226,14 +226,14 @@ export function MemoryBlock({ picture, skin, language, compact }: Props) {
 }
 
 const styles = StyleSheet.create({
-  wrap: { marginTop: 14, borderRadius: 14, paddingLeft: 14, paddingRight: 30, paddingTop: 10, paddingBottom: 12 },
+  wrap: { marginTop: 14, borderRadius: 14, paddingLeft: 12, paddingRight: 26, paddingTop: 10, paddingBottom: 12 },
   wrapCompact: { marginTop: 10, paddingTop: 8, paddingBottom: 10 },
   paper: { borderRadius: 4, boxShadow: '0 8px 16px rgba(60,40,10,0.16)' },
   label: { fontFamily: fonts.display, fontSize: 11, letterSpacing: 1.2, marginBottom: 6 },
   rows: { position: 'relative' },
   objectRow: { flexDirection: 'row', alignItems: 'center', marginTop: 12 },
   objectRowCompact: { marginTop: 8 },
-  names: { alignItems: 'flex-end', marginRight: 30, gap: 4 },
+  names: { alignItems: 'flex-end', marginRight: 26, gap: 4 },
   name: { fontFamily: fonts.monoBold, fontSize: 15, lineHeight: 22 },
   nameCompact: { fontSize: 13, lineHeight: 19 },
   boxWrap: { flexShrink: 1, alignItems: 'flex-start' },
@@ -243,7 +243,7 @@ const styles = StyleSheet.create({
   keyed: { flexDirection: 'column' },
   keyRow: { flexDirection: 'row', alignItems: 'stretch' },
   rowLine: { borderTopWidth: 1 },
-  cell: { minWidth: 28, paddingHorizontal: 8, paddingVertical: 4, alignItems: 'center', justifyContent: 'center' },
+  cell: { minWidth: 26, paddingHorizontal: 6, paddingVertical: 4, alignItems: 'center', justifyContent: 'center' },
   cellCompact: { paddingVertical: 3, paddingHorizontal: 6 },
   listCell: { paddingTop: 1 },
   cellLine: { borderLeftWidth: 1 },

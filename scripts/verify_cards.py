@@ -58,6 +58,11 @@ For each pack in content/packs/<id>/ this script:
         describes what the card's chosen names point at and everything they
         reach, objects numbered in the order found. It must equal `memory`
         (copy it from --show). At most 4 names and 5 objects;
+      - cards whose code prints something that changes between Python
+        versions (sys.getsizeof, sys.getrefcount, gc, dis, __pycache__ names)
+        must carry `"python": "3.13"`, the version they were checked on,
+        and a stamped card fails on any other version, so that moving to a
+        new Python means rechecking and restamping those cards together;
       - bug cards: `fix` is `code` with exactly one line changed. The broken
         code must crash with `error`, or print `output` (its wrong result);
         the fix must run without crashing and behave differently.
@@ -118,11 +123,11 @@ REQUIRED_BY_TYPE = {
 OPTIONAL_FIELDS = {
     "body", "code", "output", "options", "answer", "explanation", "error", "stdin", "tags",
     "mood", "note", "doodle", "proof", "fix", "files", "series", "added", "seed", "image", "traceback",
-    "alt", "rule", "judgement", "before", "pytest", "mypy", "memory",
+    "alt", "rule", "judgement", "before", "pytest", "mypy", "memory", "python",
     "setup", "tables", "quirk",  # SQL packs only
 }
 SQL_ONLY_FIELDS = {"setup", "tables", "quirk"}
-PYTHON_ONLY_FIELDS = {"traceback", "alt", "rule", "judgement", "before", "pytest", "mypy", "memory"}
+PYTHON_ONLY_FIELDS = {"traceback", "alt", "rule", "judgement", "before", "pytest", "mypy", "memory", "python"}
 QUIRK_MAX_WORDS = 25
 OUTPUT_FORMATS = {"text", "table"}
 ALLOWED_TAGS = {"try-it"}
@@ -156,6 +161,11 @@ PY_FILE_MAX_LINES = CODE_MAX_LINES  # a module or test file is code, so it gets 
 PYTEST_TYPES = {"syntax", "predict", "quiz", "bug"}
 MYPY_TYPES = {"syntax", "predict", "quiz", "bug"}
 MYPY_SUMMARY = re.compile(r"^(Success: no issues found in 1 source file|Found \d+ errors? in 1 file \(checked 1 source file\))$")
+# Code whose output depends on the Python version (sizes, reference counts, bytecode, cache file names):
+# such a card must say which version it was checked on, as `"python": "3.13"`.
+VERSION_BOUND = re.compile(r"\bgetsizeof\b|\bgetrefcount\b|\bdis\b|__pycache__|\bcache_tag\b|\bversion_info\b|\bsys\.version\b|\bget_instructions\b|\bgc\.")
+VERSION_STAMP = re.compile(r"^3\.[0-9]+$")
+RUNNING_VERSION = f"{sys.version_info.major}.{sys.version_info.minor}"
 MEMORY_TYPES = {"syntax", "predict", "quiz", "truefalse", "bug"}
 MEMORY_MAX_NAMES = 4
 MEMORY_MAX_OBJECTS = 5
@@ -569,6 +579,16 @@ def check_fields(card: dict, where: str, topic_ids: set[str], report: Report) ->
             report.error(where, "'mypy' needs 'code': the code mypy checks, as main.py")
         if "pytest" in card:
             report.error(where, "a card shows one tool's report: 'pytest' or 'mypy', not both")
+    stamp = card.get("python")
+    if "python" in card and (not isinstance(stamp, str) or not VERSION_STAMP.match(stamp)):
+        report.error(where, "'python' must be the version the card was checked on, like \"3.13\"")
+    elif isinstance(stamp, str) and stamp != RUNNING_VERSION:
+        report.error(where, f"this card is stamped Python {stamp}, but the checker runs Python {RUNNING_VERSION}: recheck its output and restamp it")
+    bound = [field for field in ("code", "fix", "proof", "alt", "before") if isinstance(card.get(field), str) and VERSION_BOUND.search(card[field])]
+    if bound and "python" not in card:
+        report.error(where, f"its {bound[0]} prints something that changes between Python versions (sizes, reference counts, bytecode): add \"python\": \"{RUNNING_VERSION}\"")
+    if "python" in card and not bound and not isinstance(card.get("code"), str):
+        report.error(where, "'python' stamps a card whose code depends on the version, but this card has no code")
     if "memory" in card:
         picture = card["memory"]
         if ctype not in MEMORY_TYPES:

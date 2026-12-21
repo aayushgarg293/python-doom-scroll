@@ -55,6 +55,8 @@ export interface Card {
   mypy?: string;
   /** A picture of memory when the code ends (the fix's, on a bug card): names, arrows, boxes. Taken by the checker from a real run. */
   memory?: MemoryPicture;
+  /** The Python version the card's output was checked on ("3.13"), for code whose output changes between versions: sizes, reference counts, bytecode. Shown as a small stamp. */
+  python?: string;
   /** Bug cards: `code` with exactly one line corrected. The changed line is the bug the reader taps. */
   fix?: string;
   /** Pretend typing for code that asks the user for input. */

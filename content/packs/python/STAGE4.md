@@ -6,7 +6,7 @@ By now the reader writes, tests and tidies real programs. Stage 4 opens the bonn
 
 These are the questions that turn "it works, somehow" into "I know *why* it works", and they're asked in every interview that goes past the basics. The writers work from this file, so make changes here first.
 
-**Status:** approved by Aayush (the full nine topics, with memory pictures). Wave 13 is under way.
+**Status:** approved by Aayush (the full nine topics, with memory pictures). Wave 13 is written: memory pictures, topics 34–35 and 7 facts bring the pack to 1,158 cards.
 
 ## What stays the same
 
