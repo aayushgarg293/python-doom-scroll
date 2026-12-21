@@ -9,7 +9,7 @@ step**, and building databases that stay **correct** (good design,
 transactions) and **fast** (indexes). It ends with mini projects. The
 writers work from this file, so change it here first.
 
-**Status:** approved (open questions answered with the defaults below). Waves 5–8 are written: topics 13–20 (195 cards) and 32 facts, 582 cards in all. Wave 9 (topic 21, the projects) is being written.
+**Status:** approved (open questions answered with the defaults below). Stage 2 is written: waves 5–9, topics 13–21 (225 cards, the four project series included) and 40 facts, 620 cards in the pack. Only the stage cover's picture is still to come (prompt in `art/BRIEF.md`).
 
 ## What stays the same
 
