@@ -192,6 +192,8 @@
     "cards/06-threads.json",
     "cards/07-memory.json",
     "cards/07-memory-paging.json",
+    "cards/08-concurrency.json",
+    "cards/09-syscalls.json",
     "cards/history.json",
     "cards/world.json"
   ]

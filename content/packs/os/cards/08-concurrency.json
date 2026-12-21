@@ -1,0 +1,502 @@
+[
+  {
+    "id": "os-concurrency-001",
+    "type": "fact",
+    "topic": "concurrency",
+    "level": 1,
+    "hook": "count = count + 1 looks like one step. It's three.",
+    "picture": " count = count + 1, for the CPU:\n  load   reg = count\n  add    reg = reg + 1\n  store  count = reg\n\n reg: a scratch slot in the CPU",
+    "body": "To the CPU, adding one is three steps. **Load**: copy `count` into a **register**, a tiny scratch slot inside the CPU. **Add** one to the register. **Store**: copy it back to memory. Each thread has its own registers, but `count` sits in memory that both threads share.",
+    "source": "OSTEP ch. 26, Concurrency: An Introduction",
+    "doodle": "idea",
+    "note": "three steps, not one"
+  },
+  {
+    "id": "os-concurrency-002",
+    "type": "quiz",
+    "topic": "concurrency",
+    "level": 1,
+    "hook": "Two threads each add one to zero. What can count be?",
+    "picture": " count = 0\n thread A:  count = count + 1\n thread B:  count = count + 1\n both done. count is ...?",
+    "options": [
+      "1 or 2",
+      "Always 2",
+      "Always 1",
+      "0, 1 or 2"
+    ],
+    "answer": "1 or 2",
+    "explanation": "If B loads before A stores, both load 0, both add to get 1, and both store 1. One add is lost. If they don't overlap, the count is 2.",
+    "proof": "from races import increments, outcomes, interleavings, ways_to_get\nt = increments()\no = outcomes([t, t])\nassert len(o) == 2\nprint(f'{o[0]} or {o[1]}')",
+    "source": "OSTEP ch. 26, Concurrency: An Introduction",
+    "doodle": "question"
+  },
+  {
+    "id": "os-concurrency-003",
+    "type": "fact",
+    "topic": "concurrency",
+    "level": 1,
+    "hook": "When the answer depends on who runs first.",
+    "picture": " no overlap:\n   A: load add store\n   B:               load add store\n they overlap:\n   A: load add      store\n   B:    load add store\n   (one add is lost)",
+    "body": "That's a **race condition**: the result depends on the timing, on which thread the OS happens to run when. The code is fine on its own. The trouble is two threads in it at once. OSTEP's counter program, run twice, gave a different wrong total each time.",
+    "source": "OSTEP ch. 26, Concurrency: An Introduction",
+    "doodle": "arrow"
+  },
+  {
+    "id": "os-concurrency-004",
+    "type": "quiz",
+    "topic": "concurrency",
+    "level": 1,
+    "hook": "Six steps, many orders. How many end with the right count?",
+    "picture": " A: load add store\n B: load add store\n the OS may switch threads\n between any two steps:\n 20 orders in all",
+    "options": [
+      "2",
+      "10",
+      "18",
+      "20"
+    ],
+    "answer": "2",
+    "explanation": "Only when one thread does all three steps before the other loads: A first, or B first. The other 18 orders lose an add and end with 1.",
+    "proof": "from races import increments, outcomes, interleavings, ways_to_get\nt = increments()\nassert interleavings([t, t]) == 20\nassert ways_to_get(1, [t, t]) == 18\nprint(ways_to_get(2, [t, t]))",
+    "doodle": "star"
+  },
+  {
+    "id": "os-concurrency-005",
+    "type": "quiz",
+    "topic": "concurrency",
+    "level": 1,
+    "hook": "Follow this order step by step. What's the count?",
+    "picture": " count starts at 0\n  A: load   (A's reg: 0)\n  B: load   (B's reg: 0)\n  A: add    (A's reg: 1)\n  A: store  (count: 1)\n  B: add    (B's reg: 1)\n  B: store  (count: ?)",
+    "options": [
+      "1",
+      "2",
+      "0"
+    ],
+    "answer": "1",
+    "explanation": "B loaded before A stored, so B started from the old 0 too. B's store writes 1 over A's 1. Two adds ran; the count went up by one.",
+    "proof": "from races import increments, outcomes, interleavings, ways_to_get\nt = increments()\nrest = [('add', 1), ('store',)]\nafter_loads = outcomes([rest, rest], start=0)\nassert after_loads == [1]\nassert 1 in outcomes([t, t])\nprint(after_loads[0])",
+    "source": "OSTEP ch. 26, Concurrency: An Introduction",
+    "doodle": "squiggle",
+    "note": "B's reg is stale"
+  },
+  {
+    "id": "os-concurrency-006",
+    "type": "truefalse",
+    "topic": "concurrency",
+    "level": 1,
+    "hook": "A race condition shows up every time the code runs.",
+    "picture": " A: load add store\n B:                load add store\n count right this time.\n next run? maybe not.",
+    "answer": "False",
+    "explanation": "Some orders don't overlap, and then the count is right. The race only bites when the switch between threads lands in the middle. That's what makes races sneaky: code can pass a test and still hide one.",
+    "proof": "from races import increments, outcomes, interleavings, ways_to_get\nt = increments()\nprint(ways_to_get(2, [t, t]) == 0)",
+    "source": "OSTEP ch. 26, Concurrency: An Introduction",
+    "doodle": "bug"
+  },
+  {
+    "id": "os-concurrency-007",
+    "type": "fact",
+    "topic": "concurrency",
+    "level": 1,
+    "hook": "The few lines where only one thread may be at once.",
+    "picture": "   dish = \"tea\"       own\n +---------------------+\n | count = count + 1   | shared!\n +---------------------+\n   print(dish)         own\n the box: critical section",
+    "body": "A **critical section** is code that touches something shared, like a variable two threads both use, and must not run in two threads at once. What we want there is **mutual exclusion**: while one thread is inside, the others are kept out. Dijkstra coined nearly all of these terms.",
+    "source": "OSTEP ch. 26, Concurrency: An Introduction",
+    "doodle": "circle"
+  },
+  {
+    "id": "os-concurrency-008",
+    "type": "quiz",
+    "topic": "concurrency",
+    "level": 1,
+    "hook": "Which line is the critical section?",
+    "picture": " shared by all threads:\n   orders = []\n each thread runs:\n   dish = \"tea\"\n   size = len(dish)\n   orders.append(dish)",
+    "options": [
+      "orders.append(dish)",
+      "dish = \"tea\"",
+      "size = len(dish)"
+    ],
+    "answer": "orders.append(dish)",
+    "explanation": "dish and size are each thread's own local variables. orders is one list every thread changes, so that line touches shared data.",
+    "source": "OSTEP ch. 26, Concurrency: An Introduction",
+    "doodle": "question"
+  },
+  {
+    "id": "os-concurrency-009",
+    "type": "fact",
+    "topic": "concurrency",
+    "level": 1,
+    "hook": "A lock lets one thread in and makes the rest wait.",
+    "picture": " lock(m)\n   count = count + 1\n unlock(m)\n\n m free -> take it, go in\n m held -> wait outside",
+    "body": "A **lock** is a variable that is either **free** or **held** by exactly one thread. Call lock before the critical section and unlock after. If another thread holds it, lock doesn't return until that thread lets go. POSIX threads call a lock a **mutex**, named for mutual exclusion.",
+    "source": "OSTEP ch. 28, Locks",
+    "doodle": "tick"
+  },
+  {
+    "id": "os-concurrency-010",
+    "type": "quiz",
+    "topic": "concurrency",
+    "level": 1,
+    "hook": "Same two threads, now with a lock. What can the count be?",
+    "picture": " count = 0\n thread A:      thread B:\n  lock           lock\n  load, add,     load, add,\n    store          store\n  unlock         unlock",
+    "options": [
+      "Only 2",
+      "1 or 2",
+      "Only 1",
+      "0, 1 or 2"
+    ],
+    "answer": "Only 2",
+    "explanation": "B can't load until A has stored and let go. Just 2 orders are left, A then B or B then A, and both count every add.",
+    "proof": "from races import increments, outcomes, interleavings\nL = increments(locked=True)\nassert interleavings([L, L]) == 2\no = outcomes([L, L])\nassert len(o) == 1\nprint(f'Only {o[0]}')",
+    "source": "OSTEP ch. 28, Locks",
+    "doodle": "tick"
+  },
+  {
+    "id": "os-concurrency-011",
+    "type": "syntax",
+    "topic": "concurrency",
+    "level": 1,
+    "hook": "Two threads pour a hundred thousand cups each, with a lock.",
+    "files": {
+      "tally.py": "from threading import Lock\nlock = Lock()\nbox = {\"tea\": 0}\ndef pour():\n    for _ in range(100000):\n        with lock: box[\"tea\"] += 1\n",
+      "main.py": "from threading import Thread\nfrom tally import pour, box\na = Thread(target=pour); a.start()\nb = Thread(target=pour); b.start()\na.join(); b.join()\nprint(box[\"tea\"])\n"
+    },
+    "code": "python3 main.py",
+    "output": "200000",
+    "body": "`with lock:` takes the lock, runs its line, then lets go. Each `+= 1` (load, add, store) happens with the lock held, so the other thread can't sneak in between. No add gets lost: 200000, every run.",
+    "doodle": "chai"
+  },
+  {
+    "id": "os-concurrency-012",
+    "type": "predict",
+    "topic": "concurrency",
+    "level": 1,
+    "hook": "Ask a held lock again, without waiting. What does it say?",
+    "files": {
+      "pot.py": "from threading import Lock\npot = Lock()\nprint(pot.acquire())\nprint(pot.acquire(blocking=False))\npot.release()\nprint(pot.acquire(blocking=False))\n"
+    },
+    "code": "python3 pot.py",
+    "options": [
+      "True\nFalse\nTrue",
+      "True\nTrue\nTrue",
+      "True\nFalse\nFalse",
+      "False\nTrue\nTrue"
+    ],
+    "answer": "True\nFalse\nTrue",
+    "explanation": "acquire takes the free lock: True. The second finds it held and, told not to wait, gives up: False. After release it's free again: True.",
+    "body": "`acquire()` is Python's lock and `release()` is unlock. A plain `acquire()` on a held lock would wait until it's free. Here even the holder can't take it twice: this kind of lock doesn't care who's asking.",
+    "doodle": "question"
+  },
+  {
+    "id": "os-concurrency-013",
+    "type": "truefalse",
+    "topic": "concurrency",
+    "level": 1,
+    "hook": "With a lock, other threads can see a half-done update.",
+    "picture": " lock\n   load    \\\n   add      > one block:\n   store   /  all or nothing\n unlock",
+    "answer": "False",
+    "explanation": "The lock makes load, add and store act as one atomic step: all or nothing. Other threads wait outside, so they only ever see the count before the update or after it.",
+    "source": "OSTEP ch. 28, Locks",
+    "doodle": "sparkle",
+    "note": "atomic = as a unit"
+  },
+  {
+    "id": "os-concurrency-014",
+    "type": "quiz",
+    "topic": "concurrency",
+    "level": 2,
+    "hook": "No lock, and each thread adds one twice. Which counts can happen?",
+    "picture": " count = 0, no lock\n thread A: add one, add one\n thread B: add one, add one\n (each add: load, add, store)",
+    "options": [
+      "2, 3 or 4",
+      "Only 4",
+      "3 or 4",
+      "1, 2, 3 or 4"
+    ],
+    "answer": "2, 3 or 4",
+    "explanation": "More steps, more ways to lose an add. But every store writes at least 1, so each second add starts from 1 or more, and the count never ends below 2. Only 6 of 924 orders reach 4.",
+    "proof": "from races import increments, outcomes, interleavings, ways_to_get\nt = increments(2)\nassert interleavings([t, t]) == 924\nassert ways_to_get(4, [t, t]) == 6\no = outcomes([t, t])\nassert len(o) == 3\nprint(f'{o[0]}, {o[1]} or {o[2]}')",
+    "doodle": "star"
+  },
+  {
+    "id": "os-concurrency-015",
+    "type": "predict",
+    "topic": "concurrency",
+    "level": 1,
+    "hook": "Locks work between whole programs too. Does Ravi get in?",
+    "code": "exec 9>pot.lock\nflock 9\nflock -n pot.lock echo ravi\necho $?",
+    "options": [
+      "1",
+      "ravi\n0",
+      "ravi\n1",
+      "0"
+    ],
+    "answer": "1",
+    "explanation": "The shell holds the lock on pot.lock. The second flock is another program asking for the same lock. -n means don't wait, so it gives up, echo never runs, and the exit code is 1.",
+    "body": "`exec 9>pot.lock` opens the file and keeps it open as number 9. `flock 9` asks the kernel for an exclusive lock on it: only one process may hold that at a time. The third line wants the lock first, then runs `echo ravi`.",
+    "quirk": "A Mac has no flock command; this needs Linux.",
+    "source": "man 2 flock",
+    "doodle": "arrow"
+  },
+  {
+    "id": "os-concurrency-016",
+    "type": "bug",
+    "topic": "concurrency",
+    "level": 1,
+    "hook": "Riya is done with the pot. Why does Ravi get nothing?",
+    "code": "exec 9>pot.lock\nflock 9\necho riya done\nflock 9\nflock -n pot.lock echo ravi",
+    "fix": "exec 9>pot.lock\nflock 9\necho riya done\nflock -u 9\nflock -n pot.lock echo ravi",
+    "output": "riya done",
+    "explanation": "Line 4 asks for the lock again instead of letting go, and Riya already holds it, so nothing changes. `flock -u 9` unlocks; then Ravi's flock gets the lock and prints ravi.",
+    "source": "man 2 flock",
+    "doodle": "bug",
+    "note": "-u for unlock"
+  },
+  {
+    "id": "os-concurrency-017",
+    "type": "fact",
+    "topic": "concurrency",
+    "level": 1,
+    "hook": "Locks fix races, but they come with a price.",
+    "picture": " forgot to unlock:\n   A: lock ... never lets go\n   B: waits forever\n one big lock for everything:\n   A: inside\n   B, C, D: queue up, even\n            for other work",
+    "body": "Forget an unlock, say on an early return, and every thread that wants that lock waits forever. Use one big lock for everything and threads queue even for unrelated work. Linux once had one, the **big kernel lock**; once machines with many CPUs were the norm, one thread in the kernel at a time was a bottleneck.",
+    "source": "OSTEP ch. 29, Lock-based Concurrent Data Structures",
+    "doodle": "chai"
+  },
+  {
+    "id": "os-concurrency-018",
+    "type": "predict",
+    "topic": "concurrency",
+    "level": 1,
+    "hook": "An error strikes while holding the lock. Is it still locked?",
+    "files": {
+      "spill.py": "from threading import Lock\npot = Lock()\ntry:\n    with pot: 1 / 0\nexcept ZeroDivisionError: pass\nprint(pot.locked())\n"
+    },
+    "code": "python3 spill.py",
+    "options": [
+      "False",
+      "True",
+      "ZeroDivisionError"
+    ],
+    "answer": "False",
+    "explanation": "`with` lets go of the lock when its block ends, even when it ends in an error. A plain acquire with no release would have stayed locked, leaving everyone else waiting.",
+    "body": "`locked()` tells you whether anyone holds the lock right now. The `try` and `except` catch the error, so the program carries on to the last line.",
+    "doodle": "heart"
+  },
+  {
+    "id": "os-concurrency-019",
+    "type": "fact",
+    "topic": "concurrency",
+    "level": 1,
+    "hook": "Two threads, two locks, and each waits for the other.",
+    "picture": " thread A         thread B\n holds lock X     holds lock Y\n wants lock Y     wants lock X\n      waits ...     waits ...\n\n nobody moves: deadlock",
+    "body": "A takes lock X, then the OS switches to B, which takes Y. Now A asks for Y and B asks for X. Each waits for the other to let go, and neither ever will: a **deadlock**. It doesn't happen on every run, only when the switch lands at that bad moment.",
+    "source": "OSTEP ch. 32, Common Concurrency Problems",
+    "doodle": "circle",
+    "note": "a ring of waiting"
+  },
+  {
+    "id": "os-concurrency-020",
+    "type": "quiz",
+    "topic": "concurrency",
+    "level": 1,
+    "hook": "Five thinkers, five forks, left fork first. What can go wrong?",
+    "picture": "      P   f   P\n    f           f\n    P           P\n      f   P   f\n one fork between neighbours;\n eating needs both of yours",
+    "options": [
+      "All hold one fork and wait forever",
+      "Nothing: left first is always safe",
+      "One of them grabs every fork",
+      "A fork gets used by two at once"
+    ],
+    "answer": "All hold one fork and wait forever",
+    "explanation": "If every philosopher picks up the left fork before anyone reaches right, all the forks are taken. Each waits for a neighbour's fork: a deadlock around a table.",
+    "body": "This is Dijkstra's **dining philosophers**: they sit at a round table, think, and now and then eat. To eat, a philosopher needs both forks, left and right. It's famous mostly as a puzzle, a fun way to see deadlock.",
+    "source": "OSTEP ch. 31, Semaphores",
+    "doodle": "samosa"
+  },
+  {
+    "id": "os-concurrency-021",
+    "type": "fact",
+    "topic": "concurrency",
+    "level": 1,
+    "hook": "Deadlock needs four things to be true at once.",
+    "picture": " mutual exclusion\n   one holder per lock\n hold-and-wait\n   keep yours, ask for more\n no preemption\n   a held lock can't be snatched\n circular wait: a ring of waits",
+    "body": "**Mutual exclusion**: a thread gets a lock all to itself. **Hold-and-wait**: it keeps the locks it has while waiting for more. **No preemption**: nobody can take a lock away from its holder. **Circular wait**: a ring of threads, each waiting for a lock the next one holds.",
+    "source": "OSTEP ch. 32, Common Concurrency Problems",
+    "doodle": "book"
+  },
+  {
+    "id": "os-concurrency-022",
+    "type": "quiz",
+    "topic": "concurrency",
+    "level": 1,
+    "hook": "Which of these is NOT a condition for deadlock?",
+    "picture": " deadlock needs all of:\n   mutual exclusion\n   hold-and-wait\n   ?\n   circular wait",
+    "options": [
+      "Locks can be taken away",
+      "Threads hold locks while they wait",
+      "Only one thread can hold a lock",
+      "A ring of threads waits on each other"
+    ],
+    "answer": "Locks can be taken away",
+    "explanation": "The condition is the opposite: no preemption, meaning a held lock can't be snatched. If it could, one stuck thread could be made to let go, and the rest could move.",
+    "source": "OSTEP ch. 32, Common Concurrency Problems",
+    "doodle": "question"
+  },
+  {
+    "id": "os-concurrency-023",
+    "type": "truefalse",
+    "topic": "concurrency",
+    "level": 1,
+    "hook": "Make just one of the four conditions false, and deadlock can't happen.",
+    "picture": " mutual exclusion   yes\n hold-and-wait      yes\n no preemption      yes\n circular wait      NO\n -> no deadlock",
+    "answer": "True",
+    "explanation": "Deadlock needs all four at once. That's the idea behind preventing it: each trick takes one condition away, and then a deadlock can't form.",
+    "source": "OSTEP ch. 32, Common Concurrency Problems",
+    "doodle": "tick"
+  },
+  {
+    "id": "os-concurrency-024",
+    "type": "quiz",
+    "topic": "concurrency",
+    "level": 1,
+    "hook": "Both threads take lock X before lock Y. What's gone?",
+    "picture": " thread A        thread B\n lock X          lock X\n lock Y          lock Y\n   ...             ...\n same order, always",
+    "options": [
+      "Circular wait",
+      "Mutual exclusion",
+      "No preemption",
+      "Hold-and-wait"
+    ],
+    "answer": "Circular wait",
+    "explanation": "Whoever gets X first goes on to Y. The other waits at X, holding nothing. A ring of waiting can't form, so there's no deadlock.",
+    "body": "OSTEP calls this probably the most practical fix: pick one order for your locks and always stick to it. The philosophers can be fixed the same way: one of them reaches for the right fork first, and the ring is broken.",
+    "source": "OSTEP ch. 32, Common Concurrency Problems",
+    "doodle": "arrow",
+    "note": "same order, no ring"
+  },
+  {
+    "id": "os-concurrency-025",
+    "type": "fact",
+    "topic": "concurrency",
+    "level": 1,
+    "hook": "A banker who only lends if everyone can still pay.",
+    "picture": " before lending, the banker asks:\n  after this, is there still\n  SOME order in which everyone\n  gets their max, finishes,\n  and gives it all back?\n yes -> hand it over\n no  -> the request waits",
+    "body": "Dijkstra's **banker's algorithm** avoids deadlock by planning ahead. Each process says up front the most it may ever need. Before handing anything out, the banker checks that a **safe** order would still exist afterwards. OSTEP notes it only suits places where every task's needs are known ahead, like some embedded systems.",
+    "source": "Wikipedia Banker's algorithm; OSTEP ch. 32, Common Concurrency Problems",
+    "doodle": "idea"
+  },
+  {
+    "id": "os-concurrency-026",
+    "type": "quiz",
+    "topic": "concurrency",
+    "level": 1,
+    "hook": "P0 holds one unit, may need four. How many more?",
+    "picture": " one kind of resource\n        holds   max\n   P0     1      4\n   P1     2      3",
+    "options": [
+      "3",
+      "4",
+      "5",
+      "1"
+    ],
+    "answer": "3",
+    "explanation": "What a process may still ask for is its maximum minus what it holds: 4 take away 1. The banker calls this its need.",
+    "proof": "from banker import need, can_finish_now, is_safe, is_safe_order, grant\nalloc = {'P0': [1], 'P1': [2]}\nmaxi = {'P0': [4], 'P1': [3]}\nn = need(alloc, maxi)\nassert n['P1'] == (1,)\nprint(n['P0'][0])",
+    "source": "Wikipedia Banker's algorithm",
+    "doodle": "sparkle"
+  },
+  {
+    "id": "os-concurrency-027",
+    "type": "quiz",
+    "topic": "concurrency",
+    "level": 1,
+    "hook": "One unit free. Is this state safe?",
+    "picture": " free: 1\n        holds  max  needs\n   P0     2     6     4\n   P1     1     2     1\n   P2     3     7     4",
+    "options": [
+      "Unsafe: P1 can finish, then the rest are stuck",
+      "Unsafe: nobody can finish",
+      "Safe"
+    ],
+    "answer": "Unsafe: P1 can finish, then the rest are stuck",
+    "explanation": "Only P1's need fits. It takes the 1, finishes and returns its 2, so 2 are free, but P0 and P2 each need 4. No order lets everyone finish.",
+    "body": "Unsafe doesn't mean stuck yet. It means the banker can no longer promise that everyone finishes.",
+    "proof": "from banker import need, can_finish_now, is_safe, is_safe_order, grant\nfree = [1]\nalloc = {'P0': [2], 'P1': [1], 'P2': [3]}\nmaxi = {'P0': [6], 'P1': [2], 'P2': [7]}\nassert can_finish_now(free, alloc, maxi) == ['P1']\nrest = {p: alloc[p] for p in ('P0', 'P2')}\nassert free[0] - 1 + maxi['P1'][0] == 2\nassert can_finish_now([2], rest, maxi) == []\nassert not is_safe(free, alloc, maxi)\nprint('Unsafe: P1 can finish, then the rest are stuck')",
+    "source": "Wikipedia Banker's algorithm",
+    "doodle": "question"
+  },
+  {
+    "id": "os-concurrency-028",
+    "type": "quiz",
+    "topic": "concurrency",
+    "level": 1,
+    "hook": "Three units free. Which request would the banker grant?",
+    "picture": " free: 3\n        holds  max  needs\n   P0     2     6     4\n   P1     1     3     2",
+    "options": [
+      "P1 asks for 2",
+      "P0 asks for 2",
+      "P0 asks for 3",
+      "P0 asks for 4"
+    ],
+    "answer": "P1 asks for 2",
+    "explanation": "With 2 more, P1 reaches its max, finishes and gives back 3, leaving 4 for P0. P0's requests leave too little for anyone to finish (or, for 4, more than is free).",
+    "proof": "from banker import need, can_finish_now, is_safe, is_safe_order, grant\nfree = [3]\nalloc = {'P0': [2], 'P1': [1]}\nmaxi = {'P0': [6], 'P1': [3]}\nasks = [('P1', 2), ('P0', 2), ('P0', 3), ('P0', 4)]\nok = [a for a in asks if grant(a[0], [a[1]], free, alloc, maxi)]\nassert ok == [('P1', 2)]\nassert free[0] - 2 + alloc['P1'][0] + 2 == need(alloc, maxi)['P0'][0] == 4\nprint(f'{ok[0][0]} asks for {ok[0][1]}')",
+    "source": "Wikipedia Banker's algorithm",
+    "doodle": "tick"
+  },
+  {
+    "id": "os-concurrency-029",
+    "type": "quiz",
+    "topic": "concurrency",
+    "level": 2,
+    "hook": "Two units free. Which order lets everyone finish?",
+    "picture": " free: 2\n        holds  max  needs\n   P0     3     9     6\n   P1     2     4     2\n   P2     2     6     4",
+    "options": [
+      "P1, P2, P0",
+      "P1, P0, P2",
+      "P2, P1, P0",
+      "P0, P1, P2"
+    ],
+    "answer": "P1, P2, P0",
+    "explanation": "Only P1 fits in 2. It finishes and returns all 4 it then holds: enough for P2, not P0. P2 finishes and returns 6, just enough for P0.",
+    "proof": "from banker import need, can_finish_now, is_safe, is_safe_order, grant\nfree = [2]\nalloc = {'P0': [3], 'P1': [2], 'P2': [2]}\nmaxi = {'P0': [9], 'P1': [4], 'P2': [6]}\nopts = ['P1, P2, P0', 'P1, P0, P2', 'P2, P1, P0', 'P0, P1, P2']\nassert need(alloc, maxi) == {'P0': (6,), 'P1': (2,), 'P2': (4,)}\nassert maxi['P1'][0] == 4 and maxi['P2'][0] == 6\nok = [o for o in opts if is_safe_order(o.split(', '), free, alloc, maxi)]\nassert len(ok) == 1\nprint(ok[0])",
+    "source": "Wikipedia Banker's algorithm",
+    "doodle": "train"
+  },
+  {
+    "id": "os-concurrency-030",
+    "type": "quiz",
+    "topic": "concurrency",
+    "level": 2,
+    "mood": "arcade",
+    "hook": "Boss round: two kinds of resource. Safe? In which order?",
+    "picture": " kinds A and B\n        holds    max\n        A  B    A  B\n  P0    1  0    2  2\n  P1    1  1    1  2\n  P2    0  1    3  1\n  free  1  1",
+    "options": [
+      "Safe: P1, P0, P2",
+      "Safe: P1, P2, P0",
+      "Safe: P0, P1, P2",
+      "Unsafe: no order works"
+    ],
+    "answer": "Safe: P1, P0, P2",
+    "explanation": "Needs: P0 (1,2), P1 (0,1), P2 (3,0). Only P1 fits in (1,1); done, it leaves (2,2) free. P0 fits, leaving (3,2). Then P2's 3 of A fit. P2 can't go second.",
+    "proof": "from banker import need, can_finish_now, is_safe, is_safe_order, grant\nfree = [1, 1]\nalloc = {'P0': [1, 0], 'P1': [1, 1], 'P2': [0, 1]}\nmaxi = {'P0': [2, 2], 'P1': [1, 2], 'P2': [3, 1]}\nassert need(alloc, maxi) == {'P0': (1, 2), 'P1': (0, 1), 'P2': (3, 0)}\nassert is_safe(free, alloc, maxi)\nopts = ['P1, P0, P2', 'P1, P2, P0', 'P0, P1, P2']\nok = [o for o in opts if is_safe_order(o.split(', '), free, alloc, maxi)]\nassert len(ok) == 1\nprint('Safe: ' + ok[0])",
+    "source": "Wikipedia Banker's algorithm",
+    "doodle": "game"
+  },
+  {
+    "id": "os-concurrency-031",
+    "type": "syntax",
+    "topic": "concurrency",
+    "level": 1,
+    "hook": "Now try it in your own terminal: threads and a lock.",
+    "files": {
+      "tally.py": "from threading import Lock\nlock = Lock()\nbox = {\"tea\": 0}\ndef pour():\n    for _ in range(100000):\n        with lock: box[\"tea\"] += 1\n",
+      "main.py": "from threading import Thread\nfrom tally import pour, box\na = Thread(target=pour); a.start()\nb = Thread(target=pour); b.start()\na.join(); b.join()\nprint(box[\"tea\"])\n"
+    },
+    "code": "python3 main.py\nexec 9>pot.lock\nflock 9\nflock -n pot.lock echo ravi\nflock -u 9\nflock -n pot.lock echo ravi",
+    "output": "200000\nravi",
+    "body": "Save both files, then run the lines. Python's threads share one lock, so the total is right every time. Then the shell takes a lock on a file: Ravi's first try fails quietly, and after `flock -u` he gets in. Add a third thread to main.py and watch the total grow.",
+    "quirk": "A Mac has no flock command, so those lines need Linux. The Python files work anywhere.",
+    "tags": [
+      "try-it"
+    ],
+    "doodle": "rocket"
+  }
+]
