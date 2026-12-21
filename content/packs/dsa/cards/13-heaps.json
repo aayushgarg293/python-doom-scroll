@@ -1,1 +1,368 @@
-[]
+[
+  {
+    "id": "dsa-heaps-001",
+    "type": "syntax",
+    "topic": "heaps",
+    "level": 1,
+    "hook": "Always grab the smallest first, without sorting anything.",
+    "code": "import heapq\norders = []\nfor mins in [12, 5, 30, 8]:\n    heapq.heappush(orders, mins)\nprint(heapq.heappop(orders))\nprint(heapq.heappop(orders))",
+    "output": "5\n8",
+    "body": "Orders ready in 12, 5, 30 and 8 minutes. A **heap** is a list that always keeps its smallest item at the front. `heappush` adds an item; `heappop` takes out the smallest. Both cost O(log n). A line where the most important item leaves first, not the oldest, is a **priority queue**; a heap builds one."
+  },
+  {
+    "id": "dsa-heaps-002",
+    "type": "predict",
+    "topic": "heaps",
+    "level": 1,
+    "hook": "Push four numbers onto a heap. Is the list sorted now?",
+    "code": "import heapq\nheap = []\nfor n in [5, 3, 8, 1]:\n    heapq.heappush(heap, n)\nprint(heap)",
+    "options": [
+      "[1, 3, 5, 8]",
+      "[1, 3, 8, 5]",
+      "[5, 3, 8, 1]",
+      "[1, 5, 3, 8]"
+    ],
+    "answer": "[1, 3, 8, 5]",
+    "explanation": "A heap only promises that the smallest is first. 1 climbed to the front, but 8 and 5 behind it were never sorted."
+  },
+  {
+    "id": "dsa-heaps-003",
+    "type": "syntax",
+    "topic": "heaps",
+    "level": 1,
+    "note": "parent, left kid, right kid",
+    "hook": "That jumbled list is really a tree, stored row by row.",
+    "code": "heap = [1, 3, 8, 5, 4]\nfor i in [0, 1]:\n    left = heap[2*i + 1]\n    right = heap[2*i + 2]\n    print(heap[i], left, right)",
+    "output": "1 3 8\n3 5 4",
+    "body": "A heap is a tree, like those in the trees topic, packed into a list one row at a time. The kids of spot `i` sit at spots `2i + 1` and `2i + 2`. The **heap rule**: every parent is smaller than or equal to its kids. So the root, spot 0, is the smallest. Nothing else is promised."
+  },
+  {
+    "id": "dsa-heaps-004",
+    "type": "quiz",
+    "topic": "heaps",
+    "level": 2,
+    "hook": "Only one of these lists follows the heap rule. Which?",
+    "options": [
+      "[2, 6, 4, 7, 9]",
+      "[2, 4, 6, 3, 9]",
+      "[5, 2, 8, 6, 9]",
+      "[1, 3, 2, 4, 1]"
+    ],
+    "answer": "[2, 6, 4, 7, 9]",
+    "explanation": "Each parent must be ≤ its kids at 2i + 1 and 2i + 2. 2 sits above 6 and 4, and 6 above 7 and 9. The others put 4 above 3, 5 above 2, or 3 above 1."
+  },
+  {
+    "id": "dsa-heaps-005",
+    "type": "bug",
+    "topic": "heaps",
+    "level": 2,
+    "hook": "Fastest lap, then the next fastest. Why does 64 beat 61?",
+    "code": "import heapq\nlaps = []\nfor t in [64, 58, 61, 70]:\n    heapq.heappush(laps, t)\nfirst = heapq.heappop(laps)\nsecond = laps[1]\nprint(first, second)",
+    "fix": "import heapq\nlaps = []\nfor t in [64, 58, 61, 70]:\n    heapq.heappush(laps, t)\nfirst = heapq.heappop(laps)\nsecond = laps[0]\nprint(first, second)",
+    "output": "58 64",
+    "explanation": "Only spot 0 is promised to be the smallest; spot 1 is just one of its kids. After the pop, the heap moved 61 to the front, so the next fastest is laps[0]."
+  },
+  {
+    "id": "dsa-heaps-006",
+    "type": "truefalse",
+    "topic": "heaps",
+    "level": 2,
+    "hook": "In a heap, the biggest number always waits at the very end.",
+    "answer": "False",
+    "explanation": "The biggest sits somewhere on the bottom row, but any spot there will do. Push 1, 9, 2 and you get [1, 9, 2]: the biggest is in the middle.",
+    "proof": "import heapq\nheap = []\nfor n in [1, 9, 2]:\n    heapq.heappush(heap, n)\nprint(heap[-1] == max(heap))"
+  },
+  {
+    "id": "dsa-heaps-007",
+    "type": "truefalse",
+    "topic": "heaps",
+    "level": 2,
+    "hook": "A list sorted smallest first is already a perfect heap.",
+    "answer": "True",
+    "explanation": "In a sorted list every item is ≤ everything after it, and a parent always comes before its kids. So every parent is ≤ its kids: the heap rule holds.",
+    "proof": "nums = list(range(100))\nprint(all(nums[(i - 1) // 2] <= nums[i] for i in range(1, 100)))"
+  },
+  {
+    "id": "dsa-heaps-008",
+    "type": "syntax",
+    "topic": "heaps",
+    "level": 2,
+    "note": "one row per step",
+    "hook": "A thousand times more items, only about twice the steps.",
+    "files": {
+      "count.py": "steps = [0]\nclass Num(int):\n    def __lt__(self, other):\n        steps[0] += 1\n        return int(self) < other\n"
+    },
+    "code": "import heapq\nfrom count import Num, steps\nfor n in [1000, 1_000_000]:\n    heap = list(range(n))\n    steps[0] = 0\n    heapq.heappush(heap, Num(-1))\n    print(n, steps[0])",
+    "output": "1000 9\n1000000 19",
+    "body": "`count.py` counts every comparison. A sorted list is already a heap, so push a new smallest, -1, and it climbs from the bottom row to the top, one row per step. n items fill only about log₂ n rows, so `heappush` and `heappop` cost O(log n)."
+  },
+  {
+    "id": "dsa-heaps-009",
+    "type": "order",
+    "topic": "heaps",
+    "level": 2,
+    "note": "3 just joined at the end",
+    "hook": "Push by hand: the new item climbs past bigger parents.",
+    "code": "h = [2, 6, 4, 9, 7, 5, 8, 3]\ni = len(h) - 1\np = (i - 1) // 2\nwhile i and h[i] < h[p]:\n    h[i], h[p] = h[p], h[i]\n    i, p = p, (p - 1) // 2\nprint(h)",
+    "output": "[2, 3, 4, 6, 7, 5, 8, 9]",
+    "explanation": "h is the heap. The parent of spot i is (i - 1) // 2. While 3 is smaller than its parent, they swap and i moves up a row: past 9, past 6, then it stops below 2."
+  },
+  {
+    "id": "dsa-heaps-010",
+    "type": "predict",
+    "topic": "heaps",
+    "level": 2,
+    "hook": "One call turns a whole list into a heap. Sorted yet?",
+    "code": "import heapq\nmarks = [9, 7, 4, 1]\nheapq.heapify(marks)\nprint(marks)",
+    "options": [
+      "[1, 4, 7, 9]",
+      "[1, 7, 4, 9]",
+      "[1, 9, 4, 7]",
+      "[1, 9, 7, 4]"
+    ],
+    "answer": "[1, 7, 4, 9]",
+    "explanation": "heapify fixes parents from the bottom row up: 1 rises to the root, and 9 sinks below 7. The heap rule holds, but the list isn't sorted.",
+    "body": "`heapq.heapify(marks)` rearranges the list in place into a heap, and returns None, so don't write `marks = heapq.heapify(marks)`. It costs O(n), less than n separate pushes, because most items sit near the bottom and barely move."
+  },
+  {
+    "id": "dsa-heaps-011",
+    "type": "syntax",
+    "topic": "heaps",
+    "level": 2,
+    "hook": "Python's heap keeps the smallest on top. Want the biggest instead?",
+    "code": "import heapq\nruns = [45, 102, 12, 77]\nheap = [-r for r in runs]\nheapq.heapify(heap)\nprint(-heapq.heappop(heap))\nprint(-heapq.heappop(heap))",
+    "output": "102\n77",
+    "body": "`heapq` is a **min-heap**: smallest on top. Python has no **max-heap** (biggest on top), so flip the signs. Store -102, -77 and so on: the biggest score becomes the smallest number, so it pops first. Put the minus back when you take it out."
+  },
+  {
+    "id": "dsa-heaps-012",
+    "type": "predict",
+    "topic": "heaps",
+    "level": 2,
+    "hook": "Pushed with a minus to get the biggest. What pops out?",
+    "code": "import heapq\nheap = []\nfor r in [45, 102, 12, 77]:\n    heapq.heappush(heap, -r)\ntop = heapq.heappop(heap)\nprint(top)",
+    "options": [
+      "102",
+      "-102",
+      "12",
+      "-12"
+    ],
+    "answer": "-102",
+    "explanation": "The heap holds -102, its smallest number, and hands back exactly that. Undo the flip as you pop: -heapq.heappop(heap) gives 102."
+  },
+  {
+    "id": "dsa-heaps-013",
+    "type": "syntax",
+    "topic": "heaps",
+    "level": 2,
+    "hook": "Give each task a number, and the most urgent goes first.",
+    "code": "import heapq\ntasks = []\nheapq.heappush(tasks, (2, \"mail\"))\nheapq.heappush(tasks, (1, \"bug\"))\nheapq.heappush(tasks, (3, \"tea\"))\nprint(heapq.heappop(tasks))\nprint(heapq.heappop(tasks)[1])",
+    "output": "(1, 'bug')\nmail",
+    "body": "Tuples compare item by item, first item first. So push `(priority, task)` pairs: the smallest priority number pops first, whatever order the tasks arrived in. Here 1 means most urgent. `[1]` takes out just the task."
+  },
+  {
+    "id": "dsa-heaps-014",
+    "type": "predict",
+    "topic": "heaps",
+    "level": 2,
+    "hook": "Two jobs share priority 1. Which one comes out first?",
+    "code": "import heapq\ntasks = [(1, \"pay rent\"),\n         (2, \"gym\"),\n         (1, \"call mom\")]\nheapq.heapify(tasks)\nprint(heapq.heappop(tasks)[1])",
+    "options": [
+      "pay rent",
+      "call mom",
+      "gym",
+      "Error"
+    ],
+    "answer": "call mom",
+    "explanation": "A tie on 1 moves on to the next item, the text. \"call mom\" comes before \"pay rent\" A to Z, so it wins. Arrival order doesn't count."
+  },
+  {
+    "id": "dsa-heaps-015",
+    "type": "quiz",
+    "topic": "heaps",
+    "level": 2,
+    "hook": "Which of these jobs is a heap made for?",
+    "options": [
+      "Always serve the most urgent caller next",
+      "Undo the last thing you typed",
+      "Serve customers in the order they came",
+      "Find a phone number by name"
+    ],
+    "answer": "Always serve the most urgent caller next",
+    "explanation": "A heap hands out the smallest (or most urgent) item in O(log n). Undo is a stack, arrival order is a queue, and lookup by name is a dict."
+  },
+  {
+    "id": "dsa-heaps-016",
+    "type": "trace",
+    "topic": "heaps",
+    "level": 2,
+    "hook": "Pop everything, one smallest at a time. Fill the gap.",
+    "code": "from heapq import heapify, heappop\nmarks = [9, 2, 7, 5]\nheapify(marks)\nout = []\nwhile marks:\n    out.append(heappop(marks))",
+    "watch": [
+      "marks",
+      "out"
+    ],
+    "rows": [
+      [
+        "[2, 5, 7, 9]",
+        "[]"
+      ],
+      [
+        "[5, 9, 7]",
+        "[2]"
+      ],
+      [
+        "[7, 9]",
+        "[2, 5]"
+      ],
+      [
+        "[9]",
+        "[2, 5, 7]"
+      ],
+      [
+        "[]",
+        "[2, 5, 7, 9]"
+      ]
+    ],
+    "blank": [
+      1,
+      0
+    ],
+    "options": [
+      "[5, 9, 7]",
+      "[5, 7, 9]",
+      "[9, 5, 7]",
+      "[7, 5, 9]"
+    ],
+    "answer": "[5, 9, 7]",
+    "explanation": "When 2 leaves, the last item, 9, jumps to the top and sinks below the smaller kid, 5. Only the front is promised, so 9 and 7 stay out of order.",
+    "body": "This is **heapsort**: heapify, then pop until empty. `out` fills up sorted, smallest first. n pops at O(log n) each make O(n log n), as fast as merge sort."
+  },
+  {
+    "id": "dsa-heaps-017",
+    "type": "predict",
+    "topic": "heaps",
+    "level": 2,
+    "hook": "Two lists, one of them messy. What does merge make of it?",
+    "code": "import heapq\nmon = [8, 50]\ntue = [40, 12, 75]\nprint(list(heapq.merge(mon, tue)))",
+    "options": [
+      "[8, 12, 40, 50, 75]",
+      "[8, 40, 12, 50, 75]",
+      "[8, 50, 40, 12, 75]",
+      "Error"
+    ],
+    "answer": "[8, 40, 12, 50, 75]",
+    "explanation": "merge only ever compares the front item of each list. It never sorts, so 12 comes out after 40. Feed it lists that are already sorted.",
+    "body": "`heapq.merge` joins already-sorted lists into one sorted run. It keeps a small heap holding the front item of each list and pops the smallest. For k lists with n items in all, that's O(n log k)."
+  },
+  {
+    "id": "dsa-heaps-018",
+    "type": "predict",
+    "topic": "heaps",
+    "level": 2,
+    "mood": "arcade",
+    "hook": "The leaderboard wants the top three. Who makes it?",
+    "code": "import heapq\nruns = [45, 102, 12, 77, 102, 30]\nprint(heapq.nlargest(3, runs))",
+    "options": [
+      "[102, 102, 77]",
+      "[102, 77, 45]",
+      "[77, 102, 102]",
+      "[102, 77]"
+    ],
+    "answer": "[102, 102, 77]",
+    "explanation": "nlargest gives the k biggest, biggest first, and keeps repeats: two players scored 102. heapq.nsmallest(k, runs) does the same from the bottom."
+  },
+  {
+    "id": "dsa-heaps-019",
+    "type": "syntax",
+    "topic": "heaps",
+    "level": 3,
+    "note": "the weakest of the best",
+    "hook": "Top three runs from a long list, holding just three at once.",
+    "code": "import heapq\ntop = []\nfor r in [45, 102, 12, 77, 88]:\n    heapq.heappush(top, r)\n    if len(top) > 3:\n        heapq.heappop(top)\nprint(top[0], sorted(top))",
+    "output": "77 [77, 88, 102]",
+    "body": "Keep a min-heap of the best three so far. Each new score goes in; with four, pop the smallest. `top[0]` is the weakest of the top three, the first to be kicked out, and also the 3rd largest. A heap of size k costs O(log k) per step, so n scores cost O(n log k)."
+  },
+  {
+    "id": "dsa-heaps-020",
+    "type": "quiz",
+    "topic": "heaps",
+    "level": 3,
+    "hook": "A million scores, and you want the top ten. Cost?",
+    "options": [
+      "O(n log k): about O(n)",
+      "O(n log n)",
+      "O(n²)",
+      "O(log n)"
+    ],
+    "answer": "O(n log k): about O(n)",
+    "explanation": "Each of the n scores costs one push or pop on a heap of only k = 10, so O(log 10) each. Sorting all million would be O(n log n)."
+  },
+  {
+    "id": "dsa-heaps-021",
+    "type": "trace",
+    "topic": "heaps",
+    "level": 3,
+    "mood": "arcade",
+    "hook": "Boss level: keep only the top three scores. Fill the gap.",
+    "code": "import heapq\nscores = [50, 80, 20, 90, 70]\ntop = []\nfor s in scores:\n    heapq.heappush(top, s)\n    if len(top) > 3:\n        heapq.heappop(top)",
+    "watch": [
+      "s",
+      "top"
+    ],
+    "rows": [
+      [
+        "–",
+        "[]"
+      ],
+      [
+        "50",
+        "[50]"
+      ],
+      [
+        "80",
+        "[50, 80]"
+      ],
+      [
+        "20",
+        "[20, 80, 50]"
+      ],
+      [
+        "90",
+        "[50, 80, 90]"
+      ],
+      [
+        "70",
+        "[70, 80, 90]"
+      ]
+    ],
+    "blank": [
+      5,
+      1
+    ],
+    "options": [
+      "[70, 80, 90]",
+      "[50, 70, 80]",
+      "[50, 80, 90]",
+      "[70, 90, 80]"
+    ],
+    "answer": "[70, 80, 90]",
+    "explanation": "70 joins and makes four, so the smallest, 50, is popped. The heap holds the top three, and top[0], 70, is the third highest score."
+  },
+  {
+    "id": "dsa-heaps-022",
+    "type": "syntax",
+    "topic": "heaps",
+    "level": 2,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: a hospital queue where the most urgent goes first.",
+    "files": {
+      "ward.py": "arrivals = [(\"Ravi\", 2),\n            (\"Meera\", 5),\n            (\"Kabir\", 5),\n            (\"Asha\", 3)]\n"
+    },
+    "code": "import heapq\nfrom ward import arrivals\nqueue = []\nn = 0\nfor name, urgency in arrivals:\n    n += 1\n    item = (-urgency, n, name)\n    heapq.heappush(queue, item)\nwhile queue:\n    name = heapq.heappop(queue)[2]\n    print(name)",
+    "output": "Meera\nKabir\nAsha\nRavi",
+    "body": "Now write it in a real file, with `ward.py` beside it. Urgency 5 is the worst, so push `-urgency` to make a max-heap. The arrival number `n` breaks ties: of two patients at 5, the first to arrive goes first, not the first A to Z. Then let a new patient arrive while others wait."
+  }
+]
