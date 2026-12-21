@@ -373,6 +373,26 @@
         "gulabi",
         "peacock"
       ]
+    },
+    {
+      "id": "iterators",
+      "title": "Iterators & generators",
+      "order": 38,
+      "colors": [
+        "haldi",
+        "cobalt",
+        "sindoor"
+      ]
+    },
+    {
+      "id": "magicmethods",
+      "title": "Magic methods",
+      "order": 39,
+      "colors": [
+        "gulabi",
+        "mint",
+        "neel"
+      ]
     }
   ],
   "sprinkleTopics": [
@@ -511,6 +531,8 @@
     "cards/35-mutability.json",
     "cards/36-copies.json",
     "cards/37-memory.json",
+    "cards/38-iterators.json",
+    "cards/39-magicmethods.json",
     "cards/history.json",
     "cards/world.json",
     "cards/stories.json"
