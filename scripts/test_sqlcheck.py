@@ -142,6 +142,12 @@ class Rules(unittest.TestCase):
         self.assertEqual(syntax(ok, "price\n15"), [])
         self.assertTrue(has(syntax("EXPLAIN SELECT name FROM students;", ""), "EXPLAIN"))
 
+    def test_try_it_cards_make_their_own_tables(self):
+        errors = check(type="syntax", body="b", tags=["try-it"], code="SELECT name FROM students\nWHERE id = 1;", output="name\nRiya")
+        self.assertTrue(has(errors, "makes its own tables"), errors)
+        own = "CREATE TABLE snacks (item VARCHAR(9));\nINSERT INTO snacks (item) VALUES ('Chai');\nSELECT item FROM snacks;"
+        self.assertEqual(check(type="syntax", body="b", tags=["try-it"], code=own, output="item\nChai"), [])
+
     def test_grouped_rows_need_order_by(self):
         errors = syntax("SELECT city, COUNT(*) AS n\nFROM students\nGROUP BY city;", "")
         self.assertTrue(has(errors, "add ORDER BY"), errors)

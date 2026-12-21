@@ -580,6 +580,16 @@ def check_card(card: dict, where: str, dataset: Dataset, report, show: bool) -> 
     elif "setup" in card:
         report.error(where, "'setup' must be text (SQL)")
 
+    if "try-it" in (card.get("tags") or []) and isinstance(code, str):
+        # A learner's own database doesn't have the pack's dataset, so a try-it card (a series
+        # finale too) makes and fills every table it uses.
+        masked = mask(code)
+        made = {m.lower() for m in re.findall(r"\bCREATE\s+TABLE\s+(\w+)", masked, re.I)}
+        borrowed = sorted(t for t in dataset.tables if t.lower() not in made and re.search(rf"\b{re.escape(t)}\b", masked, re.I))
+        if borrowed:
+            report.error(where, f"a try-it card makes its own tables (a learner's database doesn't have the pack's "
+                                f"{', '.join(borrowed)}): CREATE and fill a small one in the code")
+
     for sql_field in ("code", "fix"):
         if isinstance(card.get(sql_field), str) and not card.get("quirk"):
             for problem in lint(card[sql_field]):

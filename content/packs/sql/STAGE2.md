@@ -9,7 +9,7 @@ step**, and building databases that stay **correct** (good design,
 transactions) and **fast** (indexes). It ends with mini projects. The
 writers work from this file, so change it here first.
 
-**Status:** approved (open questions answered with the defaults below). Waves 5–8 are written: topics 13–20 (195 cards) and 32 facts, 582 cards in all. Wave 9 (topic 21, the projects) is next.
+**Status:** approved (open questions answered with the defaults below). Waves 5–8 are written: topics 13–20 (195 cards) and 32 facts, 582 cards in all. Wave 9 (topic 21, the projects) is being written.
 
 ## What stays the same
 
@@ -235,7 +235,8 @@ BEGIN, a mistake, ROLLBACK. Boss: which statements survive a ROLLBACK?
 | 4 | Data health check | finding NULLs, unmatched rows and repeats, then one UNION report |
 
 Each part's query stands alone and adds one step (marked as new lines, as in
-the Python pack's series); the finale is the whole query.
+the Python pack's series); the finale is the whole query, as a try-it card that
+makes its own small table (a learner's database doesn't have the dataset).
 
 ---
 
