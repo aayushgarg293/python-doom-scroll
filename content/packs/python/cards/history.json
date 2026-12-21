@@ -594,5 +594,44 @@
     "hook": "Since Python 3.12, some objects can never be thrown away.",
     "body": "Python usually frees an object once nothing points at it. But PEP 683, a proposal that arrived in Python 3.12, made some objects immortal: `None`, `True`, `False` and small numbers. Python never changes their count and never frees them. On Python 3.13, `sys.getrefcount(None)` gives 4294967295.",
     "note": "they live forever"
+  },
+  {
+    "id": "py-history-067",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "idea",
+    "mood": "zine",
+    "hook": "`yield` came to Python with ideas from two older languages.",
+    "body": "Generators, functions that hand back values one at a time with `yield`, arrived in Python 2.2, in 2001. The proposal, PEP 255, was written by Neil Schemenauer, Tim Peters and Magnus Lie Hetland. It credits ideas from Icon and CLU, two earlier programming languages.",
+    "note": "ideas travel between languages"
+  },
+  {
+    "id": "py-history-068",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "arrow",
+    "hook": "Your `for` loop has used the same hidden plan since 2001.",
+    "body": "A `for` loop first calls `iter()` to get an iterator, an object that hands out items one by one. Then it asks for each next item with `__next__`, until none are left. This agreed plan, the iterator protocol, came in Python 2.1, in 2001, from PEP 234 by Ka-Ping Yee and Guido van Rossum."
+  },
+  {
+    "id": "py-history-069",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "sparkle",
+    "hook": "Comprehensions without square brackets only arrived in 2004.",
+    "body": "`sum(price * 2 for price in prices)` uses a generator expression: like a list comprehension in round brackets, it hands out values one at a time instead of building a whole list first. Raymond Hettinger proposed them in PEP 289, and they arrived in Python 2.4, in 2004."
+  },
+  {
+    "id": "py-history-070",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "bug",
+    "hook": "A hidden stop signal once ended loops early, without a word.",
+    "body": "When an iterator runs out, it raises `StopIteration`, the signal that tells a `for` loop to stop. If one leaked out by mistake inside a generator, the loop just quietly ended, hiding the bug. PEP 479, accepted in 2014, turns it into a `RuntimeError` instead. That's the default since Python 3.7.",
+    "note": "errors should never pass silently"
   }
 ]

@@ -477,5 +477,23 @@
     "doodle": "arrow",
     "hook": "In the usual Python, an object's id is its address.",
     "body": "`id(snack)` gives back a big whole number for the object `snack` names. In CPython, the usual Python you download, that number is the object's address in memory: the spot where it sits. The official docs say so, but call it a detail of CPython, so other Pythons don't have to work this way."
+  },
+  {
+    "id": "py-world-054",
+    "type": "fact",
+    "topic": "world",
+    "level": 2,
+    "doodle": "question",
+    "hook": "Python has an operator that none of its own types use.",
+    "body": "`a @ b` multiplies matrices, which are grids of numbers. Its magic method, the special name Python calls behind the scenes, is `__matmul__`. It arrived in Python 3.5, in 2015, through PEP 465, because the scientific Python community (NumPy users) asked for it. Python itself has no built-in type that uses it."
+  },
+  {
+    "id": "py-world-055",
+    "type": "fact",
+    "topic": "world",
+    "level": 2,
+    "doodle": "book",
+    "hook": "Python's looping toolbox borrowed ideas from three other languages.",
+    "body": "The `itertools` module is a box of ready-made tools for looping, like `itertools.count()`, which counts up forever. Raymond Hettinger added it in Python 2.3, in 2003. Its official docs say its tools were inspired by APL, Haskell and SML, three other programming languages."
   }
 ]
