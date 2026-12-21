@@ -383,7 +383,7 @@
     "doodle": "tick",
     "note": "half done means undone",
     "hook": "Money gone but no cash? Indian banks must give it back.",
-    "body": "Sometimes an ATM takes money from your account, then jams before the notes come out: half a transfer. In 2019 India's central bank, the RBI, set a rule: the bank must put the money back within five days, or pay the customer ₹100 for each day late. Inside a database, a **transaction** keeps that from happening: a half-done change is undone with ROLLBACK."
+    "body": "Sometimes an ATM takes money from your account, then jams before the notes come out: half a transfer. In 2019 India's central bank, the RBI, set a rule: the bank must put the money back within five days, or pay the customer ₹100 for each day late. In a database, a **transaction** undoes a half-done change with ROLLBACK."
   },
   {
     "id": "sql-world-042",
