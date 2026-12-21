@@ -1,1 +1,142 @@
-[]
+[
+  {
+    "id": "dsa-interview-brackets-01",
+    "type": "trace",
+    "topic": "interview",
+    "series": "brackets",
+    "level": 2,
+    "note": "never below zero",
+    "hook": "Only round brackets. Can one number keep score?",
+    "code": "depth, ok = 0, True\nfor ch in \"())(\":\n    if ch == \"(\": depth += 1\n    else: depth -= 1\n    if depth < 0: ok = False\nprint(depth, ok)",
+    "watch": [
+      "ch",
+      "depth",
+      "ok"
+    ],
+    "rows": [
+      [
+        "–",
+        "0",
+        "True"
+      ],
+      [
+        "'('",
+        "1",
+        "True"
+      ],
+      [
+        "')'",
+        "0",
+        "True"
+      ],
+      [
+        "')'",
+        "-1",
+        "False"
+      ],
+      [
+        "'('",
+        "0",
+        "False"
+      ]
+    ],
+    "blank": [
+      4,
+      1
+    ],
+    "options": [
+      "0",
+      "1",
+      "-1",
+      "2"
+    ],
+    "answer": "0",
+    "explanation": "The last ( lifts depth from -1 back to 0, but ok stays False: the second ) had nothing open to close.",
+    "body": "**Valid brackets**: does every opener close, in the right order? Interview tip: solve a smaller version first. With only ( and ), one counter works: +1 for (, -1 for ). Valid means it never drops below 0 and ends at 0. One walk, O(n), with no extra memory."
+  },
+  {
+    "id": "dsa-interview-brackets-02",
+    "type": "predict",
+    "topic": "interview",
+    "series": "brackets",
+    "level": 2,
+    "hook": "Square and curly brackets join in. Is one counter still enough?",
+    "code": "depth, ok = 0, True\nfor ch in \"{(})\":\n    if ch in \"([{\": depth += 1\n    else: depth -= 1\n    if depth < 0: ok = False\nprint(depth, ok)",
+    "added": [
+      2,
+      3
+    ],
+    "options": [
+      "0 True",
+      "0 False",
+      "-1 False",
+      "1 True"
+    ],
+    "answer": "0 True",
+    "explanation": "Depth never dips and ends at 0, so the counter is happy. But } closed a (. A counter knows how many brackets are open, never which ones.",
+    "body": "Say it aloud: \"A counter forgets which opener came last. The newest opener must close first, last in, first out, so I need a stack.\" That's the better idea, and naming why the simple one breaks is half the answer."
+  },
+  {
+    "id": "dsa-interview-brackets-03",
+    "type": "syntax",
+    "topic": "interview",
+    "series": "brackets",
+    "level": 2,
+    "note": "closer in, opener out",
+    "hook": "Every closing bracket has one partner. A dict remembers which.",
+    "code": "pair = dict(zip(\")]}\", \"([{\"))\nprint(pair)\nstack = [\"{\", \"(\"]\nch = \"}\"\nprint(stack.pop() == pair[ch])",
+    "output": "{')': '(', ']': '[', '}': '{'}\nFalse",
+    "body": "`zip` pairs each closer with its opener, and `dict` turns those pairs into a lookup: `pair[\"}\"]` is `\"{\"`. On a closer, pop the newest opener off the stack and compare. Here } wants {, but ( is on top, so it's a mismatch. One O(1) lookup per closer."
+  },
+  {
+    "id": "dsa-interview-brackets-04",
+    "type": "bug",
+    "topic": "interview",
+    "series": "brackets",
+    "level": 2,
+    "hook": "{[]} is perfectly fine, yet the checker cries mismatch twice.",
+    "code": "pair = dict(zip(\")]}\", \"([{\"))\nstack = []\nfor ch in \"{[]}\":\n    if ch in \"([{\":\n        stack.append(ch)\n    elif stack.pop(0) != pair[ch]:\n        print(\"Mismatch at\", ch)",
+    "fix": "pair = dict(zip(\")]}\", \"([{\"))\nstack = []\nfor ch in \"{[]}\":\n    if ch in \"([{\":\n        stack.append(ch)\n    elif stack.pop() != pair[ch]:\n        print(\"Mismatch at\", ch)",
+    "output": "Mismatch at ]\nMismatch at }",
+    "explanation": "pop(0) takes the oldest opener, from the bottom of the pile. A closer must match the newest one, on top, which plain pop() takes."
+  },
+  {
+    "id": "dsa-interview-brackets-05",
+    "type": "predict",
+    "topic": "interview",
+    "series": "brackets",
+    "level": 3,
+    "mood": "arcade",
+    "hook": "The string starts with a closer. What does the checker do?",
+    "code": "pair = dict(zip(\")]}\", \"([{\"))\nstack = []\nfor ch in \"](\":\n    if ch in \"([{\":\n        stack.append(ch)\n    elif stack.pop() != pair[ch]:\n        print(\"Mismatch at\", ch)",
+    "added": [
+      3
+    ],
+    "options": [
+      "Error",
+      "Mismatch at ]",
+      "Mismatch at (",
+      "Nothing"
+    ],
+    "answer": "Error",
+    "error": "IndexError",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 6, in <module>\n    elif stack.pop() != pair[ch]:\nIndexError: pop from empty list",
+    "explanation": "] arrives with nothing open, so pop() runs on an empty list and Python stops. Check `not stack` before you pop.",
+    "body": "Say the edge cases aloud before coding: an empty string (valid, nothing to close), a closer with nothing open (this crash: answer False instead), and openers left over at the end (also invalid, so the stack must end empty)."
+  },
+  {
+    "id": "dsa-interview-brackets-06",
+    "type": "syntax",
+    "topic": "interview",
+    "series": "brackets",
+    "level": 2,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "The whole bracket checker, edge cases and all. Now run it.",
+    "code": "pair = dict(zip(\")]}\", \"([{\"))\ns = input(\"Brackets? \")\nstack, ok = [], True\nfor ch in s:\n    if ch in \"([{\":\n        stack.append(ch)\n    elif not stack:\n        ok = False\n    elif stack.pop() != pair[ch]:\n        ok = False\nprint(ok and not stack)",
+    "stdin": "{[()]}",
+    "output": "Brackets? {[()]}\nTrue",
+    "body": "Type it into `brackets.py` and try `{[()]}`, `{(})`, `](` and `((`. Each bracket is pushed and popped at most once: **O(n) time**, and the stack may hold every opener: **O(n) memory**. Then wrap it in `def valid(s)` that returns False the moment something's wrong."
+  }
+]

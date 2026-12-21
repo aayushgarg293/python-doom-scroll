@@ -1,1 +1,97 @@
-[]
+[
+  {
+    "id": "dsa-interview-twosum-01",
+    "type": "predict",
+    "topic": "interview",
+    "series": "twosum",
+    "level": 2,
+    "note": "say the slow one first",
+    "hook": "Start with the obvious plan: try every pair. How many tries?",
+    "code": "prices = [40, 25, 60, 15, 35]\nchecks = 0\nfor i, a in enumerate(prices):\n    for b in prices[i + 1:]:\n        checks += 1\n        if a + b == 50:\n            print(a, b, checks)",
+    "options": [
+      "15 35 10",
+      "15 35 20",
+      "15 35 25",
+      "15 35 4"
+    ],
+    "answer": "15 35 10",
+    "explanation": "Each price only meets the ones after it: 4 + 3 + 2 + 1 = 10 tries, and the one pair that makes 50 is the very last.",
+    "body": "**Two sum**: given a list and a target, find two items that add up to it. In an interview, say the **brute force** first, the simple plan that tries everything: \"I'll check every pair.\" It's slow, but it's correct, and it shows you understood the problem before you speed it up."
+  },
+  {
+    "id": "dsa-interview-twosum-02",
+    "type": "truefalse",
+    "topic": "interview",
+    "series": "twosum",
+    "level": 2,
+    "hook": "Twice as many prices means about four times as many pairs.",
+    "answer": "True",
+    "explanation": "100 prices make 4,950 pairs and 200 make 19,900, about 4×. Work that grows with n × n is O(n²): fine for 5 prices, painful for a million.",
+    "proof": "def pairs(n):\n    tries = 0\n    for i in range(n):\n        for j in range(i + 1, n):\n            tries += 1\n    return tries\nprint(round(pairs(200) / pairs(100)) == 4)"
+  },
+  {
+    "id": "dsa-interview-twosum-03",
+    "type": "quiz",
+    "topic": "interview",
+    "series": "twosum",
+    "level": 2,
+    "hook": "Your slow answer works. What is the interviewer really scoring?",
+    "options": [
+      "How you talk through your thinking",
+      "How fast you type the code",
+      "Whether you skip the slow answer",
+      "How few lines you write"
+    ],
+    "answer": "How you talk through your thinking",
+    "explanation": "Interviewers grade how you reason: the brute force, its Big O, then a better idea, said out loud. Silent, perfect code tells them far less.",
+    "body": "So say the next step aloud: \"Trying pairs is O(n²). For each price, the partner I need is target minus price. If I keep a dict of prices I've already seen, each check is one O(1) lookup, so a single walk does it: O(n).\""
+  },
+  {
+    "id": "dsa-interview-twosum-04",
+    "type": "order",
+    "topic": "interview",
+    "series": "twosum",
+    "level": 3,
+    "mood": "arcade",
+    "hook": "The fast way: one walk and a dict. Put it together.",
+    "code": "prices, seen = [5, 3, 7], {}\nfor i, p in enumerate(prices):\n    if 10 - p in seen:\n        print(seen[10 - p], i)\n    seen[p] = i",
+    "output": "1 2",
+    "explanation": "Check before you store. Stored first, 5 would find itself and print 0 0. One walk with an O(1) lookup per price is O(n)."
+  },
+  {
+    "id": "dsa-interview-twosum-05",
+    "type": "predict",
+    "topic": "interview",
+    "series": "twosum",
+    "level": 2,
+    "note": "ask before you code",
+    "hook": "Twin prices, and a target nobody can reach. What comes back?",
+    "files": {
+      "pairs.py": "def two_sum(nums, target):\n    seen = {}\n    for i, n in enumerate(nums):\n        need = target - n\n        if need in seen:\n            return seen[need], i\n        seen[n] = i"
+    },
+    "code": "from pairs import two_sum\nprint(two_sum([2, 7, 4], 11))\nprint(two_sum([5, 5], 10))\nprint(two_sum([4, 9], 20))",
+    "options": [
+      "(1, 2)\n(0, 1)\nNone",
+      "(1, 2)\n(0, 0)\nNone",
+      "(1, 2)\nNone\nNone",
+      "(1, 2)\n(0, 1)\nError"
+    ],
+    "answer": "(1, 2)\n(0, 1)\nNone",
+    "explanation": "The second 5 finds the first one, stored at index 0. With no pair, the loop just ends, and a function that never returns gives None.",
+    "body": "Edge cases are odd inputs that break careless code. Ask about them before you code: \"Can the same price appear twice? What if no pair adds up?\" Here `None` means no pair. Some versions want `[]` or `(-1, -1)` instead, so agree on one with the interviewer."
+  },
+  {
+    "id": "dsa-interview-twosum-06",
+    "type": "syntax",
+    "topic": "interview",
+    "series": "twosum",
+    "level": 2,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "The whole two sum, in one walk. Now write it yourself.",
+    "code": "def two_sum(nums, target):\n    seen = {}\n    for i, n in enumerate(nums):\n        need = target - n\n        if need in seen:\n            return seen[need], i\n        seen[n] = i\n    return None\n\nprices = [40, 25, 60, 15]\nprint(two_sum(prices, 75))\nprint(two_sum(prices, 500))",
+    "output": "(2, 3)\nNone",
+    "body": "Type this into `two_sum.py` and run it. Then try `[3, 3]` with target 6, and an empty list. Say the cost aloud: one walk with O(1) lookups is **O(n) time**, and the dict may hold every price, **O(n) memory**. The brute force was O(n²) time but needed no extra memory."
+  }
+]
