@@ -16,13 +16,20 @@ import functions from './cards/10-functions.json';
 import objects from './cards/11-objects.json';
 import arraymethods from './cards/12-arraymethods.json';
 import errors from './cards/13-errors.json';
+import classes from './cards/14-classes.json';
+import asyncCards from './cards/15-async.json';
+import password from './cards/16-projects-1-password.json';
+import chaibill from './cards/16-projects-2-chaibill.json';
+import scorecard from './cards/16-projects-3-scorecard.json';
+import guess from './cards/16-projects-4-guess.json';
+import orders from './cards/16-projects-5-orders.json';
 import history from './cards/history.json';
 import world from './cards/world.json';
 import web from './cards/web.json';
 
 const javascriptPack: Pack = {
   manifest: manifest as PackManifest,
-  cards: [...basics, ...variables, ...numbers, ...strings, ...comparisons, ...truthy, ...ifelse, ...arrays, ...loops, ...functions, ...objects, ...arraymethods, ...errors, ...history, ...world, ...web] as Card[],
+  cards: [...basics, ...variables, ...numbers, ...strings, ...comparisons, ...truthy, ...ifelse, ...arrays, ...loops, ...functions, ...objects, ...arraymethods, ...errors, ...classes, ...asyncCards, ...password, ...chaibill, ...scorecard, ...guess, ...orders, ...history, ...world, ...web] as Card[],
 };
 
 export default javascriptPack;

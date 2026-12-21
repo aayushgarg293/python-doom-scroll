@@ -200,6 +200,13 @@
     }
   ],
   "sprinkleEvery": 5,
+  "series": [
+    { "id": "password", "title": "Password checker" },
+    { "id": "chaibill", "title": "Chai stall bill" },
+    { "id": "scorecard", "title": "Cricket scorecard" },
+    { "id": "guess", "title": "Guess the number" },
+    { "id": "orders", "title": "Chai order tracker" }
+  ],
   "cardFiles": [
     "cards/01-basics.json",
     "cards/02-variables.json",
@@ -214,6 +221,13 @@
     "cards/11-objects.json",
     "cards/12-arraymethods.json",
     "cards/13-errors.json",
+    "cards/14-classes.json",
+    "cards/15-async.json",
+    "cards/16-projects-1-password.json",
+    "cards/16-projects-2-chaibill.json",
+    "cards/16-projects-3-scorecard.json",
+    "cards/16-projects-4-guess.json",
+    "cards/16-projects-5-orders.json",
     "cards/history.json",
     "cards/world.json",
     "cards/web.json"
