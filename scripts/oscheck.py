@@ -111,7 +111,7 @@ UNSTABLE_OUTPUT = [
     (re.compile(r"\b\d+(?:\.\d+)?\s?(?:kB|KB|MB|GB|KiB|MiB|GiB|TiB)\b|\b\d+(?:\.\d+)?[KMG]\b"), "a memory size"),
     (re.compile(r"^(?:Pid|PPid|TracerPid|Tgid|Ngid|Uid|Gid|Vm\w+|Rss\w+):", re.M), "a process id, user number or memory line from /proc"),
 ]
-PID_LIST = re.compile(r"^\s*\d+\s+\S", re.M)
+PID_LIST = re.compile(r"^[ \t]*\d+[ \t]+\S", re.M)
 
 
 # ---------------------------------------------------------------- linting

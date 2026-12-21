@@ -89,7 +89,7 @@ class Unstable(unittest.TestCase):
             self.assertTrue(oscheck.unstable(text), text)
 
     def test_fine_output(self):
-        for text in ["143", "-rw-r--r--", "TERM", "cat: f: Permission denied", "3 menu.txt", "/home/riya", "1024"]:
+        for text in ["143", "-rw-r--r--", "TERM", "cat: f: Permission denied", "3 menu.txt", "/home/riya", "1024", "4096\n1024\nff", "0\n10\nThreads:        1"]:
             self.assertEqual(oscheck.unstable(text), [], text)
 
 
