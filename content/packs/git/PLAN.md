@@ -6,15 +6,16 @@ command per card. Writers work from this file, so change it here first.
 
 **Status:** plan approved. Hashes are masked (open question 1: Aayush chose
 masking). Wave 0 is done: the shell runner (`scripts/termcheck.py`), its tests,
-the pack skeleton and the shared setups. Waves 1–4 are written: the
+the pack skeleton and the shared setups. All five waves are written: the
 whole terminal part, topics 1–11 (126 cards), Git topics 12–17 (89 cards:
-why, init, status, add, commit, log) and 18–22 (77 cards: diff,
-.gitignore, branches, merge, conflicts), and 33 facts: 325 cards. Next is
-wave 5: undo, remotes, pull requests, the team day. The pack is in the app: the picker shows it, cards draw the `$ `
+why, init, status, add, commit, log), 18–22 (77 cards: diff,
+.gitignore, branches, merge, conflicts) and 23–26 (63 cards: undo,
+remotes, pull requests, and the 8-part team-day series), and 39 facts:
+394 cards. The pack is in the app: the picker shows it, cards draw the `$ `
 prompt, the starting point ("STARTING POINT" above the code) and, where a
 card shows ●●●●●●●, the pack's `maskNote`.
 
-Lessons from waves 1–4, for the next writers:
+Lessons from waves 1–5, for the next writers:
 - Check with the Git CI uses (2.56.1 in December 2026). Messages and date
   formats change between versions: 2.43 and 2.56 already differ. The checker
   prints the version it ran with.
@@ -83,6 +84,24 @@ Lessons from waves 1–4, for the next writers:
   "timed out" on cards ending in `rm`: the checker closed the terminal a
   moment too soon. Fixed; a real timeout still means a card is waiting for
   typing.
+- Remotes are folders: `shop-with-server`'s origin is `../server.git`, but
+  a clone made from `~` (Arjun's, or a try-it's) stores the full path, so
+  its pushes print `To /home/riya/server.git`. Pull prints `From
+  ../server`, without `.git`. `git remote add origin ../server.git` is 35
+  characters: kept, with its warning, since learners type exactly that.
+- A try-it that builds its own server clones an empty repo: `warning: You
+  appear to have cloned an empty repository.` And its `git push -u origin
+  main` fails (`src refspec main does not match any`) where the learner
+  never set `init.defaultBranch`; each such body says so.
+- `git commit --amend` keeps the original commit's `Date:` line in its
+  output; `git revert` has no `-q` (in a setup, use `--no-edit` and send
+  the output to `/dev/null`).
+- A try-it may carry a `setup` and `scene` when it builds on an earlier
+  try-it's folder (`git-prs-014` picks up `remote-test`), so two try-its
+  don't teach the same steps.
+- In a series, each part's hidden `setup` replays every earlier part, so
+  any part stands alone; keep branch names and commit messages identical
+  from part to part.
 
 ## Who it's for
 
