@@ -1,0 +1,101 @@
+[
+  {
+    "id": "js-projects-scorecard-01",
+    "type": "syntax",
+    "topic": "projects",
+    "series": "scorecard",
+    "level": 1,
+    "doodle": "cricket",
+    "hook": "Every cricket scorecard starts with the runs. Add them up.",
+    "code": "const runs = [45, 72, 50];\nconst total = runs.reduce(\n  (sum, run) => sum + run, 0);\nconsole.log('Total:', total);\nconst avg = total / runs.length;\nconsole.log(avg.toFixed(1));",
+    "output": "Total: 167\n55.7",
+    "body": "Three batters, three scores, one array. `reduce` adds them into a total. The average shares the total out: divide by how many scores there are, `runs.length`. 167 / 3 is 55.666…, and `toFixed(1)` keeps one decimal, rounding up to 55.7."
+  },
+  {
+    "id": "js-projects-scorecard-02",
+    "type": "predict",
+    "topic": "projects",
+    "series": "scorecard",
+    "level": 2,
+    "doodle": "star",
+    "note": "the dots matter!",
+    "hook": "Find the top score. One line has three dots, one doesn't.",
+    "code": "const runs = [45, 72, 50];\nconsole.log(Math.max(...runs));\nconsole.log(Math.max(runs));",
+    "added": [
+      2,
+      3
+    ],
+    "options": [
+      "72\n72",
+      "72\nNaN",
+      "72\nError",
+      "72\n[ 45, 72, 50 ]"
+    ],
+    "answer": "72\nNaN",
+    "explanation": "Math.max wants numbers, like Math.max(45, 72, 50). The dots spill the array's items into the brackets. Without them, Math.max gets one whole array, which isn't a number: NaN.",
+    "body": "You met three dots copying an array: `[...runs]`. Inside a function call's brackets they do the same spilling, so `Math.max(...runs)` means `Math.max(45, 72, 50)`. Now we know the top score. Next: whose score is it?"
+  },
+  {
+    "id": "js-projects-scorecard-03",
+    "type": "quiz",
+    "topic": "projects",
+    "series": "scorecard",
+    "level": 1,
+    "doodle": "cricket",
+    "hook": "The top score is 72. Which line finds the batter?",
+    "code": "const team = [\n  { name: 'Riya', runs: 45 },\n  { name: 'Dev', runs: 72 },\n];\nconst top = 72;",
+    "options": [
+      "team.find((player) => player.runs === top)",
+      "team.filter((player) => player.runs === top)",
+      "team.find((player) => top)",
+      "team.find(top)"
+    ],
+    "answer": "team.find((player) => player.runs === top)",
+    "explanation": "find hands back the first player whose runs equal top: Dev. filter gives an array, not a player. 72 on its own is truthy, so find picks Riya. And find(top) crashes: 72 isn't a function.",
+    "body": "Now each batter is an object, so a name and runs stay together. find runs the arrow on each player in turn and stops at the first one that gives `true`. The 72 here stands in for `Math.max` from the last part."
+  },
+  {
+    "id": "js-projects-scorecard-04",
+    "type": "bug",
+    "topic": "projects",
+    "series": "scorecard",
+    "level": 1,
+    "hook": "Dev and Zoya both made fifties. The scorecard shows just one.",
+    "code": "const runs = [45, 72, 50];\nconst fifties = runs.find(\n  (run) => run >= 50);\nconsole.log('Fifties:', fifties);",
+    "fix": "const runs = [45, 72, 50];\nconst fifties = runs.filter(\n  (run) => run >= 50);\nconsole.log('Fifties:', fifties);",
+    "output": "Fifties: 72",
+    "explanation": "find stops at the first match, so it hands back only 72. filter keeps every score that passes, so Zoya's 50 joins Dev's 72 in a new array."
+  },
+  {
+    "id": "js-projects-scorecard-05",
+    "type": "syntax",
+    "topic": "projects",
+    "series": "scorecard",
+    "level": 2,
+    "doodle": "arrow",
+    "note": "braces unpack each player",
+    "hook": "Print one scorecard line per batter, straight from the objects.",
+    "code": "const team = [\n  { name: 'Riya', runs: 45 },\n  { name: 'Dev', runs: 72 },\n];\nteam.forEach(({ name, runs }) =>\n  console.log(name, runs));",
+    "added": [
+      5,
+      6
+    ],
+    "output": "Riya 45\nDev 72",
+    "body": "Remember `const { name, marks } = riya;`, pulling keys out into variables? It works in an arrow's brackets too. `({ name, runs })` unpacks each player as forEach hands it over, so inside you write `name`, not `player.name`. Shorter lines, same scorecard."
+  },
+  {
+    "id": "js-projects-scorecard-06",
+    "type": "syntax",
+    "topic": "projects",
+    "series": "scorecard",
+    "level": 1,
+    "doodle": "cricket",
+    "tags": [
+      "try-it"
+    ],
+    "hook": "The whole scorecard. Type it in, then add your own team.",
+    "code": "const team = [\n  { name: 'Riya', runs: 45 },\n  { name: 'Dev', runs: 72 },\n  { name: 'Zoya', runs: 50 },\n];\nteam.forEach(({ name, runs }) =>\n  console.log(name, runs));\nconst top = Math.max(...team.map(\n  (player) => player.runs));\nconst star = team.find((player) =>\n  player.runs === top);\nconsole.log('Top:', star.name);",
+    "output": "Riya 45\nDev 72\nZoya 50\nTop: Dev",
+    "body": "Make a file called `scorecard.js`, type this in and run `node scorecard.js`. `team.map` makes the runs array, and the dots spill it into `Math.max`. Then add batters from a match you played. Bonus: bring back the total with `reduce`, and the fifties with `filter`."
+  }
+]
