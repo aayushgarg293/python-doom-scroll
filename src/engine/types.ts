@@ -6,7 +6,7 @@ import type { MemoryPicture } from './memory';
  * card against these rules before it ships.
  */
 
-export type CardType = 'fact' | 'syntax' | 'predict' | 'quiz' | 'truefalse' | 'bug' | 'order' | 'pick' | 'cover';
+export type CardType = 'fact' | 'syntax' | 'predict' | 'quiz' | 'truefalse' | 'bug' | 'order' | 'pick' | 'cover' | 'trace';
 
 /**
  * A card's costume. Most cards wear the app's home look; a mood dresses a card
@@ -55,9 +55,18 @@ export interface Card {
   mypy?: string;
   /** A picture of memory when the code ends (the fix's, on a bug card): names, arrows, boxes. Taken by the checker from a real run. */
   memory?: MemoryPicture;
-  // A card whose output changes between versions of its language (sizes, reference counts, bytecode)
-  // also carries the version it was checked on ("3.13"), in a field named after the pack's runner.
-  // Read it with checkedOn() in ./words.ts; it's shown as a small stamp.
+  /** The version of the pack's language the card's output was checked on ("3.13"), for code whose output changes between versions: sizes, reference counts, bytecode. Shown as a small stamp. */
+  version?: string;
+  /** Trace cards: the variables shown as the table's columns. */
+  watch?: string[];
+  /**
+   * Trace cards: the table, as each value's repr() text. The first row is the
+   * values just before the loop starts, then a row per pass ("\u2013" for a
+   * variable that doesn't exist yet). Recorded by running the code.
+   */
+  rows?: string[][];
+  /** Trace cards: the cell the reader fills in, [row, column] counted from 0. Its text is the answer. */
+  blank?: [number, number];
   /** Bug cards: `code` with exactly one line corrected. The changed line is the bug the reader taps. */
   fix?: string;
   /** Pretend typing for code that asks the user for input. */

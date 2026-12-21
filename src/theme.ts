@@ -93,6 +93,7 @@ const HOME_LABELS: Skin['labels'] = {
   order: 'PUT IT IN ORDER',
   pick: 'WHICH IS BETTER?',
   cover: 'NEW STAGE',
+  trace: 'FILL THE TABLE',
   'try-it': 'TRY IT YOURSELF',
 };
 
@@ -173,6 +174,7 @@ const ARCADE: Skin = {
     order: '> SORT THE CODE',
     pick: '> PICK ONE',
     cover: '> NEW WORLD',
+    trace: '> TRACE IT',
     'try-it': '> SIDE QUEST',
   },
   moreLabel: 'PRESS START ▶',
@@ -217,6 +219,7 @@ const ZINE: Skin = {
     order: 'Put it in order',
     pick: 'Which reads better?',
     cover: 'A new chapter',
+    trace: 'Fill the table',
     'try-it': 'Try it yourself',
   },
   moreLabel: 'Tell me more ↓',

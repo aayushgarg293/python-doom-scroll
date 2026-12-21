@@ -60,12 +60,17 @@ For each pack in content/packs/<id>/ this script:
         (copy it from --show). At most 4 names and 5 objects;
       - cards whose code prints something that changes between Python
         versions (sys.getsizeof, sys.getrefcount, gc, dis, __pycache__ names)
-        must carry `"python": "3.13"`, the version they were checked on,
+        must carry `"version": "3.13"`, the version they were checked on,
         and a stamped card fails on any other version, so that moving to a
         new Python means rechecking and restamping those cards together;
       - bug cards: `fix` is `code` with exactly one line changed. The broken
         code must crash with `error`, or print `output` (its wrong result);
-        the fix must run without crashing and behave differently.
+        the fix must run without crashing and behave differently;
+      - trace cards: the table of `watch`ed variables, before the first loop
+        and after each pass, must be exactly what Python records (see
+        scripts/tracecheck.py), and the blank cell must hold the answer;
+      - code that imports time or timeit is refused: a timing changes from
+        run to run, so speed is shown by counting steps instead.
   * checks series (multi-part mini projects): every part names a series
     listed in pack.json, a series' parts sit together in one file, and its
     last part is a try-it card holding the whole program (up to
@@ -99,6 +104,7 @@ import tempfile
 from pathlib import Path
 
 import sqlcheck
+import tracecheck
 
 ROOT = Path(__file__).resolve().parent.parent
 PACKS_DIR = ROOT / "content" / "packs"
@@ -107,7 +113,7 @@ PALETTE = set(json.loads((ROOT / "src" / "palette.json").read_text(encoding="utf
 DOODLES = set(json.loads((ROOT / "src" / "doodles" / "doodles.json").read_text(encoding="utf-8")))
 MOODS = {"arcade", "zine"}
 
-CARD_TYPES = {"fact", "syntax", "predict", "quiz", "truefalse", "bug", "order", "pick", "cover"}
+CARD_TYPES = {"fact", "syntax", "predict", "quiz", "truefalse", "bug", "order", "pick", "cover", "trace"}
 COMMON_REQUIRED = {"id", "type", "topic", "level", "hook"}
 REQUIRED_BY_TYPE = {
     "fact": {"body"},
@@ -119,17 +125,22 @@ REQUIRED_BY_TYPE = {
     "order": {"code", "output", "explanation"},
     "pick": {"code", "alt", "answer", "explanation"},
     "cover": {"image"},
+    "trace": {"code", "watch", "rows", "blank", "options", "answer", "explanation"},
 }
 OPTIONAL_FIELDS = {
     "body", "code", "output", "options", "answer", "explanation", "error", "stdin", "tags",
     "mood", "note", "doodle", "proof", "fix", "files", "series", "added", "seed", "image", "traceback",
-    "alt", "rule", "judgement", "before", "pytest", "mypy", "memory", "python",
+    "alt", "rule", "judgement", "before", "pytest", "mypy", "memory", "version",
+    "watch", "rows", "blank",  # trace cards only
     "setup", "tables", "quirk",  # SQL packs only
 }
+TRACE_ONLY_FIELDS = {"watch", "rows", "blank"}
 SQL_ONLY_FIELDS = {"setup", "tables", "quirk"}
-PYTHON_ONLY_FIELDS = {"traceback", "alt", "rule", "judgement", "before", "pytest", "mypy", "memory", "python"}
+PYTHON_ONLY_FIELDS = {"traceback", "alt", "rule", "judgement", "before", "pytest", "mypy", "memory", "version"} | TRACE_ONLY_FIELDS
 QUIRK_MAX_WORDS = 25
 OUTPUT_FORMATS = {"text", "table"}
+# Timings change from run to run (and phone to phone), so no card may rest on one.
+TIMING = re.compile(r"^\s*(?:import\s+(?:time|timeit)\b|from\s+(?:time|timeit)\s+import\b)", re.M)
 ALLOWED_TAGS = {"try-it"}
 
 HOOK_MAX_WORDS = 12
@@ -162,7 +173,7 @@ PYTEST_TYPES = {"syntax", "predict", "quiz", "bug"}
 MYPY_TYPES = {"syntax", "predict", "quiz", "bug"}
 MYPY_SUMMARY = re.compile(r"^(Success: no issues found in 1 source file|Found \d+ errors? in 1 file \(checked 1 source file\))$")
 # Code whose output depends on the Python version (sizes, reference counts, bytecode, cache file names):
-# such a card must say which version it was checked on, as `"python": "3.13"`.
+# such a card must say which version it was checked on, as `"version": "3.13"`.
 VERSION_BOUND = re.compile(r"\bgetsizeof\b|\bgetrefcount\b|\bdis\b|__pycache__|\bcache_tag\b|\bversion_info\b|\bsys\.version\b|\bget_instructions\b|\bgc\.")
 VERSION_STAMP = re.compile(r"^3\.[0-9]+$")
 RUNNING_VERSION = f"{sys.version_info.major}.{sys.version_info.minor}"
@@ -466,6 +477,18 @@ def check_fields(card: dict, where: str, topic_ids: set[str], report: Report) ->
         if "error" in card:
             report.error(where, "an order card's program must run: its reward is seeing what it prints")
 
+    if ctype == "trace":
+        tracecheck.check_fields(card, where, report)
+    else:
+        for field in sorted(TRACE_ONLY_FIELDS & card.keys()):
+            report.error(where, f"'{field}' is only for trace cards")
+
+    for field in ("code", "fix", "proof"):
+        if isinstance(card.get(field), str) and TIMING.search(card[field]):
+            report.error(where, f"'{field}' imports time or timeit: timings change from run to run, so count steps instead")
+    for name, contents in (card.get("files") or {}).items() if isinstance(card.get("files"), dict) else []:
+        if isinstance(contents, str) and str(name).endswith(".py") and TIMING.search(contents):
+            report.error(where, f"{name} imports time or timeit: timings change from run to run, so count steps instead")
     if ctype == "pick":
         if "options" in card:
             report.error(where, "pick cards have no 'options': the choices are the two snippets, A (`code`) and B (`alt`)")
@@ -579,16 +602,16 @@ def check_fields(card: dict, where: str, topic_ids: set[str], report: Report) ->
             report.error(where, "'mypy' needs 'code': the code mypy checks, as main.py")
         if "pytest" in card:
             report.error(where, "a card shows one tool's report: 'pytest' or 'mypy', not both")
-    stamp = card.get("python")
-    if "python" in card and (not isinstance(stamp, str) or not VERSION_STAMP.match(stamp)):
-        report.error(where, "'python' must be the version the card was checked on, like \"3.13\"")
+    stamp = card.get("version")
+    if "version" in card and (not isinstance(stamp, str) or not VERSION_STAMP.match(stamp)):
+        report.error(where, "'version' must be the version the card was checked on, like \"3.13\"")
     elif isinstance(stamp, str) and stamp != RUNNING_VERSION:
         report.error(where, f"this card is stamped Python {stamp}, but the checker runs Python {RUNNING_VERSION}: recheck its output and restamp it")
     bound = [field for field in ("code", "fix", "proof", "alt", "before") if isinstance(card.get(field), str) and VERSION_BOUND.search(card[field])]
-    if bound and "python" not in card:
-        report.error(where, f"its {bound[0]} prints something that changes between Python versions (sizes, reference counts, bytecode): add \"python\": \"{RUNNING_VERSION}\"")
-    if "python" in card and not bound and not isinstance(card.get("code"), str):
-        report.error(where, "'python' stamps a card whose code depends on the version, but this card has no code")
+    if bound and "version" not in card:
+        report.error(where, f"its {bound[0]} prints something that changes between Python versions (sizes, reference counts, bytecode): add \"version\": \"{RUNNING_VERSION}\"")
+    if "version" in card and not bound and not isinstance(card.get("code"), str):
+        report.error(where, "'version' stamps a card whose code depends on the version, but this card has no code")
     if "memory" in card:
         picture = card["memory"]
         if ctype not in MEMORY_TYPES:
@@ -1055,6 +1078,9 @@ def check_code(card: dict, where: str, runner: list[str], report: Report, show: 
     elif ctype in ("syntax", "pick") and not expected_error and shown:
         report.error(where, f"Python printed {shown!r}; add it as the card's 'output'")
 
+    if ctype == "trace" and status == 0:
+        tracecheck.check_run(card, where, runner, run_once, report, show)
+
     fix = card.get("fix")
     if ctype == "bug" and isinstance(fix, str):
         fix_status, fix_stdout, fix_stderr = run_code(runner, fix, card.get("stdin"), card.get("files"), f"{where} (fix)", report)
@@ -1249,6 +1275,8 @@ def check_pack(pack_dir: Path, seen_ids: dict[str, str], report: Report, show: b
                     report.error(where, f"'{field}' is only for Python packs")
                 if card.get("type") == "pick":
                     report.error(where, "pick cards are checked with ruff, so they're only for Python packs")
+                if card.get("type") == "trace":
+                    report.error(where, "trace cards record Python variables as the code runs, so they're only for Python packs")
             if is_sql and card.get("type") in CARD_TYPES:
                 if dataset is not None:
                     sqlcheck.check_card(card, where, dataset, report, show)

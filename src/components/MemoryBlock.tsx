@@ -95,7 +95,8 @@ export function MemoryBlock({ picture, skin, language, compact }: Props) {
         ) : box.items.length === 0 ? (
           <View style={[styles.cells, edge]}>
             <View style={[styles.cell, compact && styles.cellCompact]}>
-              <Text style={[cellText, { color: c.colors.comment }]}>empty</Text>
+              {/* An object of the card's own class with no attributes is just a box; an empty list or dict says so. */}
+              <Text style={[cellText, { color: c.colors.comment }]}>{keyed && box.type !== 'dict' ? ' ' : 'empty'}</Text>
             </View>
           </View>
         ) : keyed ? (
