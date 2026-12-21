@@ -221,5 +221,57 @@
     "body": "To run faster, CPUs guess which instructions come next and start them early. Wrong guesses get undone, but leave traces, and **Meltdown** and **Spectre** showed those traces can expose memory meant to be protected. One fix, KPTI, takes most of the kernel out of each program's page table (its map of memory). Safer, but switching page tables costs speed.",
     "doodle": "bug",
     "source": "OSTEP ch. 23, Complete Virtual Memory Systems"
+  },
+  {
+    "id": "os-world-019",
+    "type": "quiz",
+    "topic": "world",
+    "level": 1,
+    "hook": "Of 105 real concurrency bugs, which kind was most common?",
+    "options": [
+      "Not deadlocks: 74 of 105",
+      "Deadlocks: 74 of 105",
+      "About half of each",
+      "Deadlocks: all 105"
+    ],
+    "answer": "Not deadlocks: 74 of 105",
+    "explanation": "The other 31 were deadlocks. The two big kinds of the rest: steps meant to run as one got split up, or one thread ran before another was ready.",
+    "body": "A study by Lu and colleagues went through concurrency bugs found and fixed in four big open-source programs: the MySQL database, the Apache web server, the Mozilla web browser and the OpenOffice office suite. Mozilla had nearly 60 of them.",
+    "proof": "non_deadlock = {'MySQL': 14, 'Apache': 13, 'Mozilla': 41, 'OpenOffice': 6}\ndeadlock = {'MySQL': 9, 'Apache': 4, 'Mozilla': 16, 'OpenOffice': 2}\nnd, d = sum(non_deadlock.values()), sum(deadlock.values())\nassert (nd + d, d) == (105, 31)\nassert non_deadlock['Mozilla'] + deadlock['Mozilla'] == 57\nprint(f'Not deadlocks: {nd} of {nd + d}' if nd > d else 'Deadlocks')",
+    "doodle": "bug",
+    "source": "OSTEP ch. 32, Common Concurrency Problems"
+  },
+  {
+    "id": "os-world-020",
+    "type": "fact",
+    "topic": "world",
+    "level": 2,
+    "hook": "Many databases let deadlocks happen, then clean up after them.",
+    "picture": " A --waits for--> B\n ^                |\n +---waits for----+\n a cycle: deadlock!",
+    "body": "Avoiding every deadlock can cost speed. So many database systems run a **deadlock detector** now and then instead. It draws who is waiting for whom as a graph and looks for a cycle, like A waiting for B while B waits for A. Found one? The system is restarted, sometimes with a person helping to repair the data.",
+    "doodle": "circle",
+    "source": "OSTEP ch. 32, Common Concurrency Problems"
+  },
+  {
+    "id": "os-world-021",
+    "type": "truefalse",
+    "topic": "world",
+    "level": 2,
+    "hook": "Linux's own code keeps a written list of lock orders.",
+    "answer": "True",
+    "explanation": "Threads that always take locks in the same order can't end up waiting in a circle. A comment at the top of Linux's memory-mapping code (version 5.2) lists ten groups of lock orders to follow.",
+    "doodle": "tick",
+    "source": "OSTEP ch. 32, Common Concurrency Problems"
+  },
+  {
+    "id": "os-world-022",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "hook": "Some bugs vanish the moment you try to watch them.",
+    "body": "A race condition's result depends on the exact timing of threads. Run the program in a debugger, or add extra logging, and the timing shifts, so the bug may disappear. Programmers call a bug like that a **Heisenbug**. That's why it's better to avoid races by careful design than to hope to catch them later.",
+    "note": "now you see it",
+    "doodle": "question",
+    "source": "Wikipedia Race condition"
   }
 ]

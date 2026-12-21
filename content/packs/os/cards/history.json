@@ -298,5 +298,94 @@
     "explanation": "An IBM team led by David Sayre showed its virtual memory system consistently worked better than the best hand-managed systems. That ended the debate over virtual memory for business computers.",
     "body": "Memory was very expensive in the 1950s and 60s. A big program that didn't fit had to manage it itself, with **overlays**: the programmer planned which pieces to load from slower storage, and when. **Virtual memory** hands that juggling to the computer, so programmers can write as if memory were big.",
     "source": "Wikipedia Virtual memory"
+  },
+  {
+    "id": "os-history-027",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "In the early 1960s, one counter taught programs to take turns.",
+    "body": "In 1962 or 1963, Edsger Dijkstra's team was building an operating system for a computer called the Electrologica X8. To stop programs clashing over shared things, he invented the **semaphore**: a count of free resources, changed only by two operations. One takes a unit, waiting if none is left. The other gives one back. Their system became known as THE.",
+    "doodle": "idea",
+    "source": "Wikipedia Semaphore (programming); OSTEP ch. 31, Semaphores"
+  },
+  {
+    "id": "os-history-028",
+    "type": "quiz",
+    "topic": "history",
+    "level": 1,
+    "hook": "Semaphores have two operations, P and V. What language named them?",
+    "options": [
+      "Dutch",
+      "German",
+      "Latin",
+      "Greek"
+    ],
+    "answer": "Dutch",
+    "explanation": "Dijkstra was Dutch. His first paper took P from *passering* (passing) and V from *vrijgave* (release), words borrowed from railway signals. Later he wrote that P meant *prolaag*: try to decrease.",
+    "body": "Today they go by friendlier names too: **wait** and **signal**, **acquire** and **release**, or **down** and **up**, as in the Linux kernel. POSIX, the standard Unix-like systems follow, calls them `sem_wait()` and `sem_post()`.",
+    "note": "impress your friends",
+    "doodle": "speech",
+    "source": "OSTEP ch. 31, Semaphores; Wikipedia Semaphore (programming)"
+  },
+  {
+    "id": "os-history-029",
+    "type": "truefalse",
+    "topic": "history",
+    "level": 1,
+    "hook": "The dining philosophers puzzle began with philosophers at a table.",
+    "picture": "      P0\n   f      f\n P4        P1\n  f        f\n   P3  f  P2\n5 diners, 5 forks, 2 to eat",
+    "answer": "False",
+    "explanation": "In 1965, Edsger Dijkstra set it as a student exam question about computers competing for tape drives. He then retold it with diners, the \"dining quintet\". Soon after, Tony Hoare gave it today's name.",
+    "body": "Each philosopher needs both neighbouring forks to eat. If all five grab their left fork at once, each waits forever for the right one: a **deadlock**, where nobody can make progress.",
+    "source": "Wikipedia Dining philosophers problem; OSTEP ch. 31, Semaphores"
+  },
+  {
+    "id": "os-history-030",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "hook": "A way to dodge deadlock, named after a careful bank.",
+    "body": "Dijkstra's **banker's algorithm** came from the design of THE and was written up in Dutch, in his note EWD108. Each program declares the most it could ever need. Like a bank that never lends so much it can't serve every customer, the OS grants a request only if everyone can still finish. One textbook says it suits only limited settings.",
+    "doodle": "star",
+    "source": "Wikipedia Banker's algorithm; Wikipedia Edsger W. Dijkstra; OSTEP ch. 32, Common Concurrency Problems"
+  },
+  {
+    "id": "os-history-031",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "hook": "A race condition in a radiation machine hurt real patients.",
+    "body": "Between 1985 and 1987, the **Therac-25**, a computer-controlled radiation therapy machine, gave at least six overdoses. Some patients died; others were seriously hurt. One fault: if an operator picked X-ray mode, then quickly switched to electron mode within 8 seconds, the beam could stay set for X-rays. Older models had hardware safety locks; this one relied on software checks.",
+    "source": "Wikipedia Therac-25; Wikipedia Race condition"
+  },
+  {
+    "id": "os-history-032",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "hook": "In 2003, one race condition silenced a power company's alarms.",
+    "body": "On 14 August 2003, a race condition in the alarm software at FirstEnergy, an Ohio power company, stalled its alarms for over an hour. Operators didn't know, so they missed overloaded power lines failing. A manageable local blackout cascaded across parts of the US and most of Ontario, Canada, affecting about 55 million people.",
+    "doodle": "idea",
+    "source": "Wikipedia Northeast blackout of 2003; Wikipedia Race condition"
+  },
+  {
+    "id": "os-history-033",
+    "type": "quiz",
+    "topic": "history",
+    "level": 2,
+    "hook": "1997: a lander on Mars keeps resetting. What did engineers do?",
+    "picture": "high:   needs the lock, waits\nmedium: runs, runs, runs\nlow:    holds the lock, can't run",
+    "options": [
+      "Patched its software from Earth",
+      "Switched to a spare computer",
+      "Ended the mission early",
+      "Turned off the rover"
+    ],
+    "answer": "Patched its software from Earth",
+    "explanation": "They reproduced the bug on a copy of the lander on Earth. On 21 July they patched it to use **priority inheritance**: a low task holding a lock that a high task needs borrows the high priority.",
+    "body": "Mars Pathfinder landed on 4 July 1997. A bug seen in tests, filed as a low-priority glitch, made it reset four times: **priority inversion**. A high-priority task waited for a lock held by a low-priority one, and medium tasks kept the low one from running, so it never let go.",
+    "doodle": "rocket",
+    "source": "Wikipedia Mars Pathfinder; Wikipedia Priority inversion; OSTEP ch. 28, Locks"
   }
 ]
