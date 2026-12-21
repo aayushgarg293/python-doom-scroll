@@ -67,6 +67,10 @@ class LooksLikeATerminal(unittest.TestCase):
     def test_hidden_files_include_the_git_config(self) -> None:
         self.assertEqual(shown("ls -a"), ".  ..  .gitconfig")
 
+    def test_a_signal_is_not_a_timeout(self) -> None:
+        result = termcheck.run(GIT_PACK, {}, "echo bye\nkill -KILL $$")
+        self.assertEqual((result.status, result.output, result.problems), (128 + 9, "bye", []))
+
     def test_never_runs_as_root(self) -> None:
         # Root skips questions a learner gets, such as rm's "remove write-protected file?"
         self.assertNotEqual(shown("id -u"), "0")
