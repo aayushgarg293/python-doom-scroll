@@ -1,1 +1,128 @@
-[]
+[
+  {
+    "id": "sql-projects-league-01",
+    "type": "syntax",
+    "topic": "projects",
+    "series": "league",
+    "level": 2,
+    "mood": "arcade",
+    "doodle": "cricket",
+    "hook": "Level 1 of the league table: who batted how often?",
+    "code": "SELECT team, COUNT(*) AS played\nFROM matches\nGROUP BY team\nORDER BY team;",
+    "output": "team | played\nKings | 2\nRiders | 2\nTigers | 3",
+    "body": "Every league table starts with **played**: how many times each team has batted. One row of `matches` is one innings, so `COUNT(*)` per team counts them. Each part of this series adds one more column, until the whole table is built."
+  },
+  {
+    "id": "sql-projects-league-02",
+    "type": "bug",
+    "topic": "projects",
+    "series": "league",
+    "level": 2,
+    "mood": "arcade",
+    "hook": "Total runs added, but the league table came out upside down.",
+    "code": "SELECT team, COUNT(*) AS played,\n  SUM(runs) AS total\nFROM matches\nGROUP BY team\nORDER BY total;",
+    "fix": "SELECT team, COUNT(*) AS played,\n  SUM(runs) AS total\nFROM matches\nGROUP BY team\nORDER BY total DESC;",
+    "output": "team | played | total\nRiders | 2 | 321\nKings | 2 | 346\nTigers | 3 | 481",
+    "explanation": "ORDER BY sorts smallest first unless told otherwise, so the bottom team, the Riders, sat on top. DESC puts the Tigers' 481 first."
+  },
+  {
+    "id": "sql-projects-league-03",
+    "type": "order",
+    "topic": "projects",
+    "series": "league",
+    "level": 2,
+    "mood": "arcade",
+    "note": "three numbers, one pile",
+    "hook": "Next column: average runs per innings. Put the lines in order.",
+    "code": "SELECT team, COUNT(*) AS played,\n  SUM(runs) AS total,\n  ROUND(AVG(runs), 1) AS mean\nFROM matches\nGROUP BY team\nORDER BY total DESC",
+    "output": "team | played | total | mean\nTigers | 3 | 481 | 160.3\nKings | 2 | 346 | 173\nRiders | 2 | 321 | 160.5",
+    "explanation": "All three columns come from the same pile of rows per team. The Tigers' 172, 160 and 149 average 160.33..., and ROUND keeps one decimal: 160.3."
+  },
+  {
+    "id": "sql-projects-league-04",
+    "type": "syntax",
+    "topic": "projects",
+    "series": "league",
+    "level": 2,
+    "mood": "arcade",
+    "doodle": "star",
+    "hook": "One more column: every team's top score of the season.",
+    "code": "SELECT team, COUNT(*) AS played,\n  SUM(runs) AS total,\n  ROUND(AVG(runs), 1) AS mean,\n  MAX(runs) AS top\nFROM matches\nGROUP BY team\nORDER BY total DESC;",
+    "added": [
+      3,
+      4
+    ],
+    "output": "team | played | total | mean | top\nTigers | 3 | 481 | 160.3 | 172\nKings | 2 | 346 | 173 | 201\nRiders | 2 | 321 | 160.5 | 188",
+    "body": "`MAX(runs)` finds each team's biggest innings. Now look closer: the Tigers lead on total, but the Kings have the top score (201) and the best average (173). A total rewards batting more often, and the Tigers batted once more than anyone."
+  },
+  {
+    "id": "sql-projects-league-05",
+    "type": "predict",
+    "topic": "projects",
+    "series": "league",
+    "level": 2,
+    "mood": "arcade",
+    "hook": "Give each team its place with RANK. Who gets 1?",
+    "code": "WITH league AS (\n  SELECT team, SUM(runs) AS total\n  FROM matches GROUP BY team)\nSELECT team, RANK() OVER (\n  ORDER BY total DESC) AS pos\nFROM league\nORDER BY pos;",
+    "options": [
+      "team | pos\nTigers | 1\nKings | 2\nRiders | 3",
+      "team | pos\nKings | 1\nTigers | 2\nRiders | 3",
+      "team | pos\nRiders | 1\nKings | 2\nTigers | 3",
+      "team | pos\nKings | 1\nRiders | 2\nTigers | 3"
+    ],
+    "answer": "team | pos\nTigers | 1\nKings | 2\nRiders | 3",
+    "explanation": "The WITH step adds up the totals first: 481, 346, 321. Then RANK numbers them biggest first, so the Tigers take place 1."
+  },
+  {
+    "id": "sql-projects-league-06",
+    "type": "predict",
+    "topic": "projects",
+    "series": "league",
+    "level": 3,
+    "mood": "arcade",
+    "doodle": "game",
+    "hook": "Boss round: rank the teams by average instead. Who's top now?",
+    "code": "WITH league AS (\n  SELECT team, AVG(runs) AS mean\n  FROM matches GROUP BY team)\nSELECT team, RANK() OVER (\n  ORDER BY mean DESC) AS pos\nFROM league\nORDER BY pos;",
+    "added": [
+      2,
+      5
+    ],
+    "options": [
+      "team | pos\nKings | 1\nRiders | 2\nTigers | 3",
+      "team | pos\nTigers | 1\nKings | 2\nRiders | 3",
+      "team | pos\nKings | 1\nTigers | 2\nRiders | 3",
+      "team | pos\nKings | 1\nRiders | 2\nTigers | 2"
+    ],
+    "answer": "team | pos\nKings | 1\nRiders | 2\nTigers | 3",
+    "explanation": "Kings average 173. The Riders' 160.5 just beats the Tigers' 160.33..., so the top run-scorers drop to last. No tie, so no shared place."
+  },
+  {
+    "id": "sql-projects-league-07",
+    "type": "bug",
+    "topic": "projects",
+    "series": "league",
+    "level": 2,
+    "mood": "arcade",
+    "hook": "The title race, but the Tigers' tally shrinks all season.",
+    "code": "SELECT id, team, SUM(runs) OVER (\n  PARTITION BY team\n  ORDER BY runs) AS so_far\nFROM matches\nORDER BY id;",
+    "fix": "SELECT id, team, SUM(runs) OVER (\n  PARTITION BY team\n  ORDER BY id) AS so_far\nFROM matches\nORDER BY id;",
+    "output": "id | team | so_far\n1 | Tigers | 481\n2 | Kings | 145\n3 | Riders | 321\n4 | Tigers | 309\n5 | Kings | 346\n6 | Riders | 133\n7 | Tigers | 149",
+    "explanation": "ORDER BY runs added each team's innings smallest first, so innings 1 got the whole 481. ORDER BY id adds them in the order they were played."
+  },
+  {
+    "id": "sql-projects-league-08",
+    "type": "syntax",
+    "topic": "projects",
+    "series": "league",
+    "level": 2,
+    "mood": "arcade",
+    "doodle": "cricket",
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your own league table, start to finish, in a real database.",
+    "code": "CREATE TABLE innings (\n  team VARCHAR(30), runs INTEGER);\nINSERT INTO innings VALUES\n  ('Lions', 150), ('Hawks', 170),\n  ('Lions', 120), ('Hawks', 95);\nWITH league AS (SELECT team,\n  SUM(runs) AS total,\n  MAX(runs) AS top\n  FROM innings GROUP BY team)\nSELECT *, RANK() OVER (\n  ORDER BY total DESC) AS pos\nFROM league ORDER BY pos;",
+    "output": "team | total | top | pos\nLions | 270 | 150 | 1\nHawks | 265 | 170 | 2",
+    "body": "Run it in the free `sqlite3` program on a computer, or any online SQL playground. The Lions top the table, though the Hawks hold the top score. Now add your own matches, or bring back more columns: add `COUNT(*) AS played` to the WITH step."
+  }
+]
