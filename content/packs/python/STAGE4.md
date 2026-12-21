@@ -6,7 +6,7 @@ By now the reader writes, tests and tidies real programs. Stage 4 opens the bonn
 
 These are the questions that turn "it works, somehow" into "I know *why* it works", and they're asked in every interview that goes past the basics. The writers work from this file, so make changes here first.
 
-**Status:** planned, waiting for Aayush's go-ahead (see "Questions for Aayush" at the end).
+**Status:** approved by Aayush (the full nine topics, with memory pictures). Wave 13 is under way.
 
 ## What stays the same
 

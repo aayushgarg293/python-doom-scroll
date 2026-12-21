@@ -6,6 +6,7 @@ import { typedLines } from '../engine/typed';
 import type { Card } from '../engine/types';
 import { fonts, type Skin } from '../theme';
 import { MypyBlock, OutputBlock, PytestBlock, TracebackBlock } from './CodeBlock';
+import { MemoryBlock } from './MemoryBlock';
 
 interface Props {
   card: Card;
@@ -119,7 +120,9 @@ export function BugCode({ card, skin, language, chosen, onAnswer, compact, note 
             {codeLine(fixedLine, 'fixed')}
           </View>
         </View>
-      ) : !answered ? (
+      ) : null}
+      {answered && card.memory ? <MemoryBlock picture={card.memory} skin={skin} language={language} compact={compact} /> : null}
+      {!answered ? (
         <Text style={[styles.hint, { color: skin.inkSoft }, pixel && styles.hintPixel]}>
           {pixel ? 'TAP THE BUGGY LINE ↑' : 'tap the line with the bug ↑'}
         </Text>
