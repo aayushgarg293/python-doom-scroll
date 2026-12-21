@@ -246,5 +246,60 @@
     "doodle": "speech",
     "hook": "JSON files can't hold a comment, and that's on purpose.",
     "body": "A **comment** is a note for humans that the computer skips, like `// check this`. Douglas Crockford took comments out of JSON. He later explained why: people were using them to hide instructions for the programs reading the file, so different programs could read the same file differently. The official JSON standard still has no comments."
+  },
+  {
+    "id": "js-history-028",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "book",
+    "hook": "Coders were writing about promises long before JavaScript existed.",
+    "body": "In 1976, two computer scientists, Daniel Friedman and David Wise, used the word **promise** for a stand-in: a placeholder for an answer that isn't ready yet. In 1977, Henry Baker and Carl Hewitt wrote about a similar idea, the **future**. JavaScript's own `Promise`, built in since ES2015, is that same idea, about forty years later."
+  },
+  {
+    "id": "js-history-029",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "tick",
+    "hook": "Before JavaScript had promises built in, coders wrote a rulebook.",
+    "body": "Around 2011, libraries like **Q** and jQuery (whose Deferred arrived that January) each had their own promises, and they didn't quite match. So in December 2012, a group of coders released **Promises/A+**, a short, open rulebook for how a promise's `then` should behave. Any library could follow it. When ES2015 built promises into JavaScript, they were based on it."
+  },
+  {
+    "id": "js-history-030",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "sparkle",
+    "note": "still a function!",
+    "hook": "JavaScript's classes are an old trick in new clothes.",
+    "body": "Before 2015, coders built objects with a plain function, the word `new` and a **prototype**, an object others borrow from. ES2015 added `class`, a tidier way to write the same thing. Underneath, classes still use prototypes: the methods you write live on the class's prototype, shared by every object it builds. Ask `typeof` about a class and it says `'function'`."
+  },
+  {
+    "id": "js-history-031",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "arrow",
+    "hook": "The await you're learning was borrowed from another language.",
+    "body": "In 2012, Microsoft's language **C#** added `async` and `await`, so code that waits for something could read top to bottom. JavaScript took the idea. Brian Terlson, then at Microsoft, led the proposal at TC39, and async functions joined the rulebook in **ES2017**. Underneath, they run on promises: an async function always gives back a promise."
+  },
+  {
+    "id": "js-history-032",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "speech",
+    "hook": "The tool that lets pages fetch data started in an email app.",
+    "body": "In the late 1990s, Microsoft's Exchange team was building **Outlook Web Access**: email in a browser. To get new mail without reloading the page, they made XMLHTTP, which shipped with Internet Explorer 5 in 1999. Its maker, Alex Hopmann, said the XML in its name was mostly an excuse to ship it in an XML library. Other browsers copied it."
+  },
+  {
+    "id": "js-history-033",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "Node.js began with a question about an upload progress bar.",
+    "body": "In a 2013 interview, Ryan Dahl said a photo upload on Flickr got him thinking. The page had to keep asking the server how much of the file had arrived, just to fill its **progress bar**. He wanted servers that never sit idle while they wait, so they can handle many jobs at once. In 2009, that idea became **Node.js**."
   }
 ]

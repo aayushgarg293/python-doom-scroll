@@ -230,5 +230,61 @@
     "note": "nobody caught it",
     "hook": "In 2025, one unhandled error knocked big websites offline.",
     "body": "**Cloudflare** runs computers that sit in front of a huge share of websites, passing their visitors through. On November 18, 2025, a settings file grew to twice its usual size. The code reading it, which assumed it never would, hit an error nothing caught, and crashed. Sites like X and ChatGPT failed for hours. Cloudflare later published what went wrong."
+  },
+  {
+    "id": "js-web-026",
+    "type": "fact",
+    "topic": "web",
+    "level": 1,
+    "doodle": "star",
+    "hook": "One of the first safe online purchases was a Sting CD.",
+    "body": "On August 11, 1994, a young company called NetMarket sold Sting's album *Ten Summoner's Tales* to a buyer in Philadelphia. He paid by credit card over the internet, protected by **encryption**: scrambling data so only the right computer can read it. The New York Times reported it the next day. A few others claim earlier online sales."
+  },
+  {
+    "id": "js-web-027",
+    "type": "fact",
+    "topic": "web",
+    "level": 1,
+    "doodle": "sparkle",
+    "note": "gone to the desert",
+    "hook": "Google's very first doodle was an out-of-office note.",
+    "body": "On August 30, 1998, Google's founders, Larry Page and Sergey Brin, went to the Burning Man festival in the Nevada desert. They put the festival's stick-figure logo behind the second \"o\" in Google, a playful way of saying they were away. Google wasn't even a company yet: it was set up a few days later."
+  },
+  {
+    "id": "js-web-028",
+    "type": "fact",
+    "topic": "web",
+    "level": 1,
+    "doodle": "heart",
+    "hook": "Some of the earliest emoji were just 12 dots wide.",
+    "body": "In 1999, Shigetaka Kurita led the design of 176 **emoji** for NTT DOCOMO, a Japanese phone company, for its i-mode phone internet. Each fit in a grid of 12 by 12 dots. The word comes from Japanese: *e* means picture, *moji* means character. In 2016, New York's Museum of Modern Art added the set to its collection."
+  },
+  {
+    "id": "js-web-029",
+    "type": "fact",
+    "topic": "web",
+    "level": 1,
+    "doodle": "book",
+    "hook": "Wikipedia began as a side project for a slower encyclopedia.",
+    "body": "**Nupedia**, an online encyclopedia started in 2000, had experts check every article first. It grew very slowly. On January 15, 2001, Jimmy Wales and Larry Sanger launched Wikipedia, a **wiki**: a site anyone can edit. It was meant to feed drafts to Nupedia, but quickly outgrew it. \"Wiki\" comes from a Hawaiian word for quick."
+  },
+  {
+    "id": "js-web-030",
+    "type": "fact",
+    "topic": "web",
+    "level": 1,
+    "doodle": "game",
+    "note": "the whole video!",
+    "hook": "YouTube's first video is 19 seconds about elephants.",
+    "body": "On April 23, 2005, Jawed Karim, one of YouTube's three founders, uploaded *Me at the zoo*. He stands by the elephants at San Diego Zoo and says the cool thing about them is that they have \"really, really, really long, um, trunks\". That's about it. It's still online, with hundreds of millions of views."
+  },
+  {
+    "id": "js-web-031",
+    "type": "fact",
+    "topic": "web",
+    "level": 1,
+    "doodle": "speech",
+    "hook": "The very first tweet was just five words long.",
+    "body": "On March 21, 2006, Jack Dorsey, one of Twitter's founders, posted \"just setting up my twttr\". The app's name had no vowels back then. Early tweets were often sent as phone text messages, which allowed 160 characters, so Twitter kept 20 for the sender's name: that's where the old 140-character limit came from. Twitter is now called X."
   }
 ]

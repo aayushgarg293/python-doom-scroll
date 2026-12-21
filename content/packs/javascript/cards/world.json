@@ -218,5 +218,51 @@
     "doodle": "star",
     "hook": "NASA used Node.js to keep track of its spacesuits.",
     "body": "In 2013, water leaked into astronaut Luca Parmitano's helmet during a spacewalk. Records about each spacesuit, from its parts to its past trips, were scattered in different places. A NASA team then built a system with Node.js that moves the data from three old databases into one, so engineers can look up a suit's history in one place."
+  },
+  {
+    "id": "js-world-025",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "circle",
+    "note": "one thread, many jobs",
+    "hook": "Node does one thing at a time, yet never sits waiting.",
+    "body": "Node runs your JavaScript on a single **thread**: one line of work, one step at a time. When code has to wait, for a file or a reply from the internet, Node hands the waiting to the computer's system, using a library called **libuv**, and carries on. When the answer is ready, its **event loop** picks your code back up."
+  },
+  {
+    "id": "js-world-026",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "heart",
+    "hook": "One of the web's best-known toolkits began inside Facebook.",
+    "body": "Jordan Walke, an engineer at Facebook, created **React**, a library for building a page from small, reusable pieces called **components**: a button, a comment, a like counter. Facebook shared it free at the JSConf US conference in May 2013. It's now one of the most used JavaScript libraries, and React Native, which this app is built with, grew from it."
+  },
+  {
+    "id": "js-world-027",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "Vue began as one person's experiment while working at Google.",
+    "body": "Evan You built quick **prototypes** (rough test versions of an idea) at Google Creative Lab, using a toolkit called AngularJS. He kept the parts he liked and made something lighter of his own. He shared it as **Vue.js** in February 2014. It's **open source**: anyone can read its code, use it free and help improve it."
+  },
+  {
+    "id": "js-world-028",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "squiggle",
+    "hook": "VS Code is built on a toolkit made for a different editor.",
+    "body": "GitHub built a code editor called **Atom** out of web tech. The layer underneath, which joined a browser engine with Node.js, was called Atom Shell. In April 2015 it was renamed **Electron**, and other apps took it up, like VS Code and Slack. GitHub retired Atom in December 2022, but Electron is still going strong."
+  },
+  {
+    "id": "js-world-029",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "star",
+    "hook": "Every year, thousands of coders say which JavaScript tools they love.",
+    "body": "In 2016, Sacha Greif wanted to know which JavaScript tools were worth learning, so he asked other developers. Over 9,000 answered his first **State of JavaScript** survey. The next year, more than 28,000 did. It has kept going, asking what people use, like and want to learn next, so coders can spot which tools are rising."
   }
 ]
