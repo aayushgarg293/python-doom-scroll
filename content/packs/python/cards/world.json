@@ -450,5 +450,32 @@
     "doodle": "idea",
     "hook": "In 2016, about a million schoolchildren got a tiny Python-ready computer.",
     "body": "The BBC gave about a million UK schoolchildren a micro:bit, a tiny computer board. It can be programmed in MicroPython, a small Python for boards like it, made by Damien George after a Kickstarter campaign in 2013. Kickstarter is a website where people chip in to fund an idea before it exists."
+  },
+  {
+    "id": "py-world-051",
+    "type": "fact",
+    "topic": "world",
+    "level": 2,
+    "doodle": "snake",
+    "hook": "Not every Python frees memory the instant you're done with it.",
+    "body": "PyPy, another Python (written in RPython, a restricted kind of Python), doesn't count how many names point at each object. Instead, now and then, a tracing garbage collector follows the trail from your names to everything they use, and frees the rest. So on PyPy, an object isn't always freed the moment its last name goes."
+  },
+  {
+    "id": "py-world-052",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "rocket",
+    "hook": "How small can a working Python get?",
+    "body": "MicroPython's makers say it is compact enough to fit and run within 256 KB of code space and 16 KB of RAM. A KB, or kilobyte, is about a thousand bytes. Code space holds the program itself; RAM is the working memory it uses while it runs. That's how it runs on tiny chip boards."
+  },
+  {
+    "id": "py-world-053",
+    "type": "fact",
+    "topic": "world",
+    "level": 2,
+    "doodle": "arrow",
+    "hook": "In the usual Python, an object's id is its address.",
+    "body": "`id(snack)` gives back a big whole number for the object `snack` names. In CPython, the usual Python you download, that number is the object's address in memory: the spot where it sits. The official docs say so, but call it a detail of CPython, so other Pythons don't have to work this way."
   }
 ]

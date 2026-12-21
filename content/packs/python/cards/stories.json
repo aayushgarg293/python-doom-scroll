@@ -646,5 +646,25 @@
     "doodle": "question",
     "hook": "Instagram once switched off a piece of Python on purpose.",
     "body": "Python's garbage collector finds objects stuck pointing at each other in a loop, and frees them. In 2017, Instagram's engineers wrote that turning it off on their servers made them about 10% more efficient. That was their measurement, for their servers. In your own code, leave it on."
+  },
+  {
+    "id": "py-stories-072",
+    "type": "fact",
+    "topic": "stories",
+    "level": 2,
+    "doodle": "question",
+    "mood": "zine",
+    "hook": "This surprise trips up so many people, Python answers it officially.",
+    "body": "Write `def add(item, bag=[])` and that empty list is made once, when the function is defined. Every call without a bag shares the same list, so items pile up. Python's official Programming FAQ (frequently asked questions) has an entry for it: \"Why are default values shared between objects?\"",
+    "note": "you're not alone"
+  },
+  {
+    "id": "py-stories-073",
+    "type": "fact",
+    "topic": "stories",
+    "level": 2,
+    "doodle": "sparkle",
+    "hook": "Python keeps small numbers ready-made, from -5 up to 256.",
+    "body": "CPython, the usual Python you download, keeps one ready-made object for each whole number from -5 to 256, and reuses it. That's why two names set to `7` often point at the very same object. Python's C API docs (for people extending Python in C) describe this. So compare numbers with `==`, not `is`."
   }
 ]
