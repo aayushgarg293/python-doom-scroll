@@ -1,1 +1,381 @@
-[]
+[
+  {
+    "id": "js-errors-001",
+    "type": "syntax",
+    "topic": "errors",
+    "level": 1,
+    "doodle": "arrow",
+    "note": "name, colon, message",
+    "hook": "Red error text isn't scary. Here's how to read it.",
+    "code": "const chaiCount = 3;\nconsole.log(chaiCont);",
+    "error": "ReferenceError",
+    "body": "When code crashes, Node prints a few lines. The first ends in `main.js:2`: line 2. Below it, that line again, with a `^` under the spot. Then the key line: `ReferenceError: chaiCont is not defined`. Before the colon is the error's **name**, the kind of problem. After it, the **message** says what exactly. Skip the `at ...` lines below."
+  },
+  {
+    "id": "js-errors-002",
+    "type": "quiz",
+    "topic": "errors",
+    "level": 1,
+    "doodle": "question",
+    "hook": "Which error stops a file before line 1 even runs?",
+    "options": [
+      "SyntaxError",
+      "ReferenceError",
+      "TypeError",
+      "None: line 1 always runs"
+    ],
+    "answer": "SyntaxError",
+    "explanation": "A SyntaxError is broken grammar, like a missing quote. Node reads the whole file first, so it refuses before running anything. A ReferenceError (unknown name) or TypeError (wrong kind of value) strikes while the code runs."
+  },
+  {
+    "id": "js-errors-003",
+    "type": "predict",
+    "topic": "errors",
+    "level": 1,
+    "hook": "Two items in the cart. Shout the third one?",
+    "code": "const cart = ['chai', 'dosa'];\nconst third = cart[2];\nconsole.log(third.toUpperCase());",
+    "options": [
+      "DOSA",
+      "UNDEFINED",
+      "undefined",
+      "Error"
+    ],
+    "answer": "Error",
+    "error": "TypeError",
+    "explanation": "cart only has positions 0 and 1, so cart[2] is undefined. undefined has no properties at all, so asking it for toUpperCase is a TypeError.",
+    "body": "Node says `Cannot read properties of undefined (reading 'toUpperCase')`, the most common TypeError of all. Read it as: something was `undefined`, and you asked it for `toUpperCase`. So look just before that dot: what was undefined? Here, `third`. A **TypeError** means a value was the wrong kind for the job."
+  },
+  {
+    "id": "js-errors-004",
+    "type": "quiz",
+    "topic": "errors",
+    "level": 1,
+    "hook": "Node says: reading 'length'. Which part was undefined?",
+    "code": "const order = { item: 'dosa' };\nconsole.log(order.items.length);",
+    "options": [
+      "order",
+      "order.items",
+      "order.item",
+      "length"
+    ],
+    "answer": "order.items",
+    "error": "TypeError",
+    "explanation": "The message names what was being read: length. It was read from the thing just before it, order.items, which is undefined because the key is item, with no s."
+  },
+  {
+    "id": "js-errors-005",
+    "type": "syntax",
+    "topic": "errors",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "Catch a crash, and your program keeps going.",
+    "code": "const cart = ['chai'];\ntry {\n  console.log(cart[1].length);\n} catch (error) {\n  console.log('No second item');\n}\nconsole.log('Still running');",
+    "output": "No second item\nStill running",
+    "body": "`try { }` means *try these lines*. If one crashes, JavaScript jumps into `catch { }` and runs that instead of stopping. Handling a crash like this is called **catching** it. In `catch (error)`, `error` is a name you choose: it holds what went wrong. After catch, the program simply carries on."
+  },
+  {
+    "id": "js-errors-006",
+    "type": "predict",
+    "topic": "errors",
+    "level": 1,
+    "hook": "Nothing goes wrong inside try. Does catch run anyway?",
+    "code": "const price = 15;\ntry {\n  console.log(price * 2);\n} catch (error) {\n  console.log('Oops');\n}",
+    "options": [
+      "30",
+      "Oops",
+      "30\nOops",
+      "Error"
+    ],
+    "answer": "30",
+    "explanation": "catch runs only when something inside try crashes. price * 2 is a perfectly fine 30, so catch is skipped, like an else that never gets its turn."
+  },
+  {
+    "id": "js-errors-007",
+    "type": "syntax",
+    "topic": "errors",
+    "level": 1,
+    "note": "no name in the message",
+    "hook": "Ask the caught error what kind it was, and why.",
+    "code": "const order = {};\ntry {\n  console.log(order.dish.name);\n} catch (error) {\n  console.log(error.name);\n  console.log(error.message);\n}",
+    "output": "TypeError\nCannot read properties of undefined (reading 'name')",
+    "body": "The `error` that catch hands you is an object. `error.name` is the kind, and `error.message` is the words after the colon. Log those, never the whole `error`: that also prints a long list of `at ...` lines, the **stack trace**, which traces the path your code took to the crash."
+  },
+  {
+    "id": "js-errors-008",
+    "type": "predict",
+    "topic": "errors",
+    "level": 1,
+    "doodle": "chai",
+    "hook": "The recipe forgot the milk. Does the chai still get poured?",
+    "code": "try {\n  console.log('Boil water');\n  console.log(milk.length);\n  console.log('Pour chai');\n} catch (error) {\n  console.log(error.name);\n}",
+    "options": [
+      "Boil water\nReferenceError",
+      "Boil water\nPour chai\nReferenceError",
+      "ReferenceError",
+      "Boil water\nundefined\nPour chai"
+    ],
+    "answer": "Boil water\nReferenceError",
+    "explanation": "Boil water prints first. milk was never made, so line 3 crashes with a ReferenceError and JavaScript leaves try right there. Pour chai is skipped; catch logs the error's name."
+  },
+  {
+    "id": "js-errors-009",
+    "type": "truefalse",
+    "topic": "errors",
+    "level": 1,
+    "hook": "After a crash inside try, the rest of try still runs.",
+    "answer": "False",
+    "explanation": "JavaScript leaves try at the crashing line and jumps straight to catch. Every line below it inside try is skipped.",
+    "proof": "let poured = false;\ntry {\n  console.log(milk.length);\n  poured = true;\n} catch (error) {}\nconsole.log(poured);"
+  },
+  {
+    "id": "js-errors-010",
+    "type": "order",
+    "topic": "errors",
+    "level": 1,
+    "hook": "Make cups, try a crash, catch it. Put it in order.",
+    "code": "let cups = 1;\ntry {\n  cups.pour();\n  cups = 5;\n} catch (error) {\n  console.log(cups, error.name);\n}",
+    "output": "1 TypeError",
+    "explanation": "cups must exist before try. The crash comes first inside try, so cups = 5 never runs. catch logs 1 and the error's name; error only exists inside catch."
+  },
+  {
+    "id": "js-errors-011",
+    "type": "predict",
+    "topic": "errors",
+    "level": 2,
+    "note": "try can't guard line 2",
+    "hook": "The try is right there, so this one's safe?",
+    "code": "const order = {};\nconst dish = order.dish.name;\ntry {\n  console.log(dish);\n} catch (error) {\n  console.log('No dish');\n}",
+    "options": [
+      "No dish",
+      "undefined",
+      "No dish\nundefined",
+      "Error"
+    ],
+    "answer": "Error",
+    "error": "TypeError",
+    "explanation": "The crash happens on line 2, before JavaScript even reaches try. try only guards the lines inside its own braces, so move the risky line in there."
+  },
+  {
+    "id": "js-errors-012",
+    "type": "predict",
+    "topic": "errors",
+    "level": 2,
+    "note": "not even Start prints",
+    "hook": "A missing quote, inside a try. Does catch save it?",
+    "code": "console.log('Start');\ntry {\n  console.log('Chai);\n} catch (error) {\n  console.log('Caught it');\n}",
+    "options": [
+      "Start\nCaught it",
+      "Caught it",
+      "Start",
+      "Error"
+    ],
+    "answer": "Error",
+    "error": "SyntaxError",
+    "explanation": "A missing quote is broken grammar. Node reads the whole file before running a line, so it refuses at once: no Start, and catch never gets its chance.",
+    "body": "`try` catches crashes that happen **while** the code runs. A SyntaxError in your own file happens before that, while Node is still reading it, so no `try` in that file can catch it. Node says `SyntaxError: Invalid or unexpected token` and shows the broken line: fix the grammar first."
+  },
+  {
+    "id": "js-errors-013",
+    "type": "truefalse",
+    "topic": "errors",
+    "level": 1,
+    "hook": "A ReferenceError still lets the lines above it run.",
+    "answer": "True",
+    "explanation": "Unlike a SyntaxError, a ReferenceError happens while the code runs. Every line before the crash has already run and printed; only the lines after it are lost.",
+    "proof": "let ranFirst = false;\ntry {\n  ranFirst = true;\n  console.log(chaiCont);\n} catch (error) {}\nconsole.log(ranFirst);"
+  },
+  {
+    "id": "js-errors-014",
+    "type": "syntax",
+    "topic": "errors",
+    "level": 1,
+    "doodle": "book",
+    "hook": "Turn a line of text into a real object.",
+    "code": "const text = '{\"dish\": \"dosa\"}';\nconst order = JSON.parse(text);\nconsole.log(order.dish);\nconsole.log(order);",
+    "output": "dosa\n{ dish: 'dosa' }",
+    "body": "Apps send data as **JSON**: plain text written like an object. `JSON.parse` reads that text and builds a real object, so `order.dish` works. (`JSON.stringify` does the reverse.) JSON is stricter than JavaScript: every key and every bit of text needs **double** quotes, so the whole line sits inside single ones."
+  },
+  {
+    "id": "js-errors-015",
+    "type": "predict",
+    "topic": "errors",
+    "level": 2,
+    "hook": "Single quotes inside the JSON. What does catch report?",
+    "code": "const text = \"{'dish': 'dosa'}\";\ntry {\n  const order = JSON.parse(text);\n  console.log(order.dish);\n} catch (error) {\n  console.log(error.name);\n}",
+    "options": [
+      "dosa",
+      "SyntaxError",
+      "undefined",
+      "Error"
+    ],
+    "answer": "SyntaxError",
+    "explanation": "JSON allows only double quotes, so JSON.parse can't read this text and fails with a SyntaxError. That happens while the code runs, so catch catches it, unlike a typo in your own file.",
+    "body": "Node's message: `Expected property name or '}' in JSON at position 1`. Position 1 is the second character, the first `'`, counting from 0 like an array. Text from outside your program can be broken in any way, so `JSON.parse` is a classic job for `try`."
+  },
+  {
+    "id": "js-errors-016",
+    "type": "bug",
+    "topic": "errors",
+    "level": 1,
+    "note": "the crash shows on line 2",
+    "hook": "Should print dosa. JSON.parse crashes instead.",
+    "code": "const text = '{dish: \"dosa\"}';\nconst order = JSON.parse(text);\nconsole.log(order.dish);",
+    "fix": "const text = '{\"dish\": \"dosa\"}';\nconst order = JSON.parse(text);\nconsole.log(order.dish);",
+    "error": "SyntaxError",
+    "explanation": "JavaScript objects can leave keys bare, but JSON can't: dish needs double quotes. The crash shows up on line 2, where JSON.parse reads the text, but the broken text is on line 1."
+  },
+  {
+    "id": "js-errors-017",
+    "type": "syntax",
+    "topic": "errors",
+    "level": 1,
+    "doodle": "sparkle",
+    "hook": "Make your own error, on purpose, with throw.",
+    "code": "const chaiLeft = 0;\nif (chaiLeft === 0) {\n  throw new Error('Out of chai');\n}\nconsole.log('Pouring');",
+    "error": "Error",
+    "body": "`throw` stops the program on purpose, just like a crash. `new Error('Out of chai')` makes a fresh error object holding your message, and Node shows `Error: Out of chai`. (`new` builds things; more on it with classes in topic 14.) Throw when your program meets something it shouldn't carry on with."
+  },
+  {
+    "id": "js-errors-018",
+    "type": "predict",
+    "topic": "errors",
+    "level": 1,
+    "hook": "One pot is empty. Does the loop pour the rest?",
+    "code": "const pots = [2, 0, 3];\nfor (const cups of pots) {\n  if (cups === 0) {\n    throw new Error('Empty pot');\n  }\n  console.log(`Pour ${cups}`);\n}",
+    "options": [
+      "Pour 2\nPour 3",
+      "Pour 2\nEmpty pot\nPour 3",
+      "Pour 2\nPour 0\nPour 3",
+      "Error"
+    ],
+    "answer": "Error",
+    "error": "Error",
+    "explanation": "Pour 2 prints, then the 0 reaches throw. Nothing catches it, so it ends the whole program like any crash: the loop never gets to 3.",
+    "body": "`throw` doesn't print and move on. An uncaught error, yours or JavaScript's, stops everything, so Node shows `Error: Empty pot` after the Pour 2 that already printed. A `try` inside the loop, around its lines, would pour 2 and 3 and report the empty one."
+  },
+  {
+    "id": "js-errors-019",
+    "type": "predict",
+    "topic": "errors",
+    "level": 1,
+    "hook": "You throw it, and catch catches it. What's the message?",
+    "code": "try {\n  throw new Error('Out of chai');\n  console.log('Pouring');\n} catch (error) {\n  console.log(error.message);\n}",
+    "options": [
+      "Out of chai",
+      "Error: Out of chai",
+      "Pouring\nOut of chai",
+      "Error"
+    ],
+    "answer": "Out of chai",
+    "explanation": "throw jumps straight to catch, so Pouring is skipped. error.message is just your words, without Error: in front; that part is error.name."
+  },
+  {
+    "id": "js-errors-020",
+    "type": "bug",
+    "topic": "errors",
+    "level": 2,
+    "hook": "Only 2 cups from a pot of 5. Why Not enough?",
+    "code": "function pour(cups, left) {\n  if (cups < left) {\n    throw new Error('Not enough');\n  }\n  return left - cups;\n}\nconsole.log(pour(2, 5));",
+    "fix": "function pour(cups, left) {\n  if (cups > left) {\n    throw new Error('Not enough');\n  }\n  return left - cups;\n}\nconsole.log(pour(2, 5));",
+    "error": "Error",
+    "explanation": "The check is backwards: cups < left is true when there's plenty, so it throws on a good order. Throw only when cups > left, when more is asked than the pot holds."
+  },
+  {
+    "id": "js-errors-021",
+    "type": "syntax",
+    "topic": "errors",
+    "level": 1,
+    "doodle": "tick",
+    "hook": "finally runs at the very end, whatever happened.",
+    "code": "try {\n  console.log(pot.size);\n} catch (error) {\n  console.log('No pot');\n} finally {\n  console.log('Wash cups');\n}",
+    "output": "No pot\nWash cups",
+    "body": "A `finally { }` block goes after catch, and it runs last **every time**: after a crash that was caught, like this one, and after a try that went fine. Use it for jobs that must happen either way, like a goodbye or tidying up. (`pot` was never made, so line 2 is a ReferenceError.)"
+  },
+  {
+    "id": "js-errors-022",
+    "type": "predict",
+    "topic": "errors",
+    "level": 2,
+    "hook": "toFixed with 200 digits. Can a price be that precise?",
+    "code": "const price = 12.5;\nconsole.log(price.toFixed(2));\nconsole.log(price.toFixed(200));",
+    "options": [
+      "12.50\n12.50",
+      "12.50\n12.5",
+      "12.50\nInfinity",
+      "Error"
+    ],
+    "answer": "Error",
+    "error": "RangeError",
+    "explanation": "12.50 prints first. But toFixed takes 0 to 100 digits, and 200 is outside that range, so JavaScript stops with a RangeError.",
+    "body": "Node says `RangeError: toFixed() digits argument must be between 0 and 100`. A **RangeError** is a new one: the value is the right kind, a number, but too big or too small for the job. You'll meet it rarely, but now you can read it."
+  },
+  {
+    "id": "js-errors-023",
+    "type": "truefalse",
+    "topic": "errors",
+    "level": 1,
+    "hook": "A RangeError means the value was the wrong kind.",
+    "answer": "False",
+    "explanation": "Wrong kind is a TypeError, like a number asked for toUpperCase. A RangeError means the kind was right, a number, but outside the allowed range, like 200 digits for toFixed.",
+    "proof": "let kind = '';\ntry {\n  (5).toFixed(200);\n} catch (error) {\n  kind = error.name;\n}\nconsole.log(kind === 'TypeError');"
+  },
+  {
+    "id": "js-errors-024",
+    "type": "quiz",
+    "topic": "errors",
+    "level": 1,
+    "doodle": "question",
+    "hook": "Which catch makes your bugs hardest to find?",
+    "options": [
+      "An empty one: catch (error) { }",
+      "One that logs error.message",
+      "One that logs error.name",
+      "One that sets a backup value and says why"
+    ],
+    "answer": "An empty one: catch (error) { }",
+    "explanation": "An empty catch swallows every error, typos included, without a word. The program carries on with wrong values and you never learn why. Always let catch say something."
+  },
+  {
+    "id": "js-errors-025",
+    "type": "bug",
+    "topic": "errors",
+    "level": 2,
+    "hook": "Two items in the cart. So why does it say empty?",
+    "code": "const cart = ['chai', 'dosa'];\ntry {\n  console.log(crat.length);\n} catch (error) {\n  console.log('Cart is empty');\n}",
+    "fix": "const cart = ['chai', 'dosa'];\ntry {\n  console.log(cart.length);\n} catch (error) {\n  console.log('Cart is empty');\n}",
+    "output": "Cart is empty",
+    "explanation": "crat is a typo, a ReferenceError, and catch blames an empty cart for it, so the real bug hides. Fix the name, and let catch log error.message so the next typo speaks up."
+  },
+  {
+    "id": "js-errors-026",
+    "type": "predict",
+    "topic": "errors",
+    "level": 2,
+    "mood": "arcade",
+    "doodle": "game",
+    "hook": "Boss level: three numbers, one loop, two kinds of crash.",
+    "code": "for (const num of [1, 200, '2']) {\n  try {\n    console.log(num.toFixed(num));\n  } catch (error) {\n    console.log(error.name);\n  }\n}",
+    "options": [
+      "1.0\nRangeError\nTypeError",
+      "1.0\nRangeError",
+      "1.0\nRangeError\n2.00",
+      "1.0\nTypeError\nTypeError"
+    ],
+    "answer": "1.0\nRangeError\nTypeError",
+    "explanation": "1 with 1 digit is 1.0. 200 digits is past the 100 limit: RangeError. '2' is text, and text has no toFixed: TypeError. The try sits inside the loop, so every round survives."
+  },
+  {
+    "id": "js-errors-027",
+    "type": "syntax",
+    "topic": "errors",
+    "level": 1,
+    "doodle": "rocket",
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: a chai pot that says no instead of crashing.",
+    "code": "let pot = 5;\nfor (const cups of [2, 4, 1]) {\n  try {\n    if (cups > pot) {\n      throw new Error('Too much');\n    }\n    pot -= cups;\n    console.log('Left:', pot);\n  } catch (error) {\n    console.log(error.message);\n  }\n}",
+    "output": "Left: 3\nToo much\nLeft: 2",
+    "body": "Make a file called `pot.js`, type this in and run `node pot.js`. Then play: change the orders, or add a `finally` that logs `'Next order'`. Then put a typo inside `try`, like `pott`, and see what catch reports. Bonus: loop over `JSON.parse('[2, 4, 1]')` instead, as if the orders came from an app."
+  }
+]
