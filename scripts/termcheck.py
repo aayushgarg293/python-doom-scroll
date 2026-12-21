@@ -67,6 +67,7 @@ CLOCK_STEP = 60  # each git command runs a minute after the one before
 COLUMNS, ROWS = 80, 50
 RUN_TIMEOUT_SECONDS = 10
 MASK = "●"
+SEEN_IDS = ".card-ids"  # ids the git wrapper noted, one per line
 SCENE_MAX_WORDS = 16
 PROMPT_MAX_CHARS = 4
 
@@ -183,7 +184,12 @@ def _write_home(root: Path) -> Path:
     tools.mkdir()
     clock = root / ".card-clock"
     clock.write_text("0", encoding="utf-8")
-    # A stand-in git that steps the clock a minute per command, then runs the real one.
+    seen = root / SEEN_IDS
+    seen.write_text("", encoding="utf-8")
+    # A stand-in git that steps the clock a minute per command, runs the real one, then
+    # notes every id it could have shown: stored objects, and the files in the work tree
+    # (git diff names an edited file's id before Git stores it). So ids stay masked even
+    # if the card later edits the file or deletes the repo.
     wrapper = tools / "git"
     wrapper.write_text(
         "#!/bin/bash\n"
@@ -191,7 +197,14 @@ def _write_home(root: Path) -> Path:
         f"echo \"$n\" > '{clock}'\n"
         f"stamp=\"$(( {CLOCK_START} + (n - 1) * {CLOCK_STEP} )) +0000\"\n"
         "export GIT_AUTHOR_DATE=\"$stamp\" GIT_COMMITTER_DATE=\"$stamp\"\n"
-        f"exec '{REAL_GIT}' \"$@\"\n",
+        f"'{REAL_GIT}' \"$@\"\n"
+        "status=$?\n"
+        "{\n"
+        f"  '{REAL_GIT}' cat-file --batch-all-objects --batch-check='%(objectname)'\n"
+        f"  top=$('{REAL_GIT}' rev-parse --show-toplevel) &&\n"
+        f"    '{REAL_GIT}' -C \"$top\" ls-files -z -c -o | (cd \"$top\" && xargs -0 -r '{REAL_GIT}' hash-object --)\n"
+        f"}} >> '{seen}' 2>/dev/null\n"
+        "exit $status\n",
         encoding="utf-8",
     )
     wrapper.chmod(0o755)
@@ -307,8 +320,10 @@ def clean(raw: str, root: Path) -> str:
 
 
 def object_ids(root: Path) -> set[str]:
-    """Every object id in every repo under root: commits, trees, files."""
-    ids: set[str] = set()
+    """Every object id in every repo under root (commits, trees, files), and every id
+    the git wrapper noted while the card ran."""
+    seen = root / SEEN_IDS
+    ids: set[str] = set(seen.read_text(encoding="utf-8").split()) if seen.exists() else set()
     for head in root.rglob("HEAD"):
         git_dir = head.parent
         if not (git_dir / "objects").is_dir() or not (git_dir / "refs").is_dir():

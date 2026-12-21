@@ -82,6 +82,19 @@ class PinsGitDown(unittest.TestCase):
         out = shown("echo vada >> menu.txt\ngit commit -am 'Add vada'", start="shop-one-commit")
         self.assertTrue(out.startswith("[main ●●●●●●●] Add vada"), out)
 
+    def test_diff_of_an_unsaved_edit_is_masked(self) -> None:
+        # the edited file's id isn't stored in the repo yet
+        out = shown("echo vada >> menu.txt\ngit diff", start="shop-one-commit")
+        self.assertIn("index ●●●●●●●..●●●●●●● 100644", out)
+
+    def test_ids_stay_masked_after_the_repo_is_gone(self) -> None:
+        out = shown("git commit -q --allow-empty -m one\ngit log --oneline -1\ncd ..\nrm -rf chai-shop",
+                    start="shop-one-commit")
+        self.assertEqual(out, "●●●●●●● (HEAD -> main) one")
+
+    def test_git_keeps_its_exit_status(self) -> None:
+        self.assertEqual(shown("git commit -q -m nothing\necho $?", start="shop-one-commit").splitlines()[-1], "1")
+
     def test_name_email_and_branch(self) -> None:
         self.assertEqual(shown("git log --format='%an <%ae>' -1\ngit branch --show-current", start="shop-one-commit"),
                          "Riya Sharma <riya@example.com>\nmain")
