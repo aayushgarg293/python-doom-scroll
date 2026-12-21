@@ -234,7 +234,18 @@ function CardViewInner(props: CardViewProps) {
             {props.series ? <SeriesStrip place={props.series} skin={skin} /> : null}
 
             <View style={styles.labelRow}>
-              <Label skin={skin} text={isTryIt ? skin.labels['try-it'] : skin.labels[card.type]} />
+              <View style={styles.labels}>
+                <Label skin={skin} text={isTryIt ? skin.labels['try-it'] : skin.labels[card.type]} />
+                {card.python ? (
+                  // What this card prints is true of one Python version; say which.
+                  <Text
+                    style={[styles.versionStamp, { color: skin.ink, borderColor: skin.ink }, pixel && { fontFamily: fonts.pixel, fontSize: 8, transform: [] }]}
+                    accessibilityLabel={`Checked on Python ${card.python}`}
+                  >
+                    {pixel ? `PY ${card.python}` : `on Python ${card.python}`}
+                  </Text>
+                ) : null}
+              </View>
               {!isFact ? <Doodle name={doodle} size={compact ? 40 : 50} color={skin.doodle} play={active} delay={150} /> : null}
             </View>
 
@@ -464,6 +475,8 @@ const styles = StyleSheet.create({
   seriesPixel: { fontSize: 9, lineHeight: 14 },
   dots: { flexDirection: 'row', gap: 5 },
   dot: { width: 9, height: 9, borderRadius: 5, borderWidth: 1.5 },
+  labels: { flexDirection: 'row', alignItems: 'center', gap: 10, flexShrink: 1 },
+  versionStamp: { fontFamily: fonts.hand, fontSize: 14, borderWidth: 1.5, borderRadius: 999, paddingHorizontal: 9, paddingTop: 1, transform: [{ rotate: '-3deg' }] },
   labelRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 14, minHeight: 40 },
   chip: { fontSize: 13, letterSpacing: 1, paddingHorizontal: 12, paddingVertical: 6, borderRadius: 8, overflow: 'hidden' },
   chipOutlined: { fontSize: 18, borderWidth: 2.5, borderRadius: 999, paddingHorizontal: 14, paddingTop: 2, transform: [{ rotate: '-4deg' }] },
