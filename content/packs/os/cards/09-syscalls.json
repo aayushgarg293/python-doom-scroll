@@ -1,0 +1,375 @@
+[
+  {
+    "id": "os-syscalls-001",
+    "type": "fact",
+    "topic": "syscalls",
+    "level": 1,
+    "hook": "Your program can't put a single letter on screen alone.",
+    "picture": " your program        the kernel\n (user mode)         (kernel mode)\n\n \"write this\"  ---->  screen\n \"open a file\" ---->  disk\n \"more memory\" ---->  RAM",
+    "body": "Showing text, opening a file, starting a program, getting more memory: your code can't do any of it by itself. It asks the kernel with a **system call**, a request for one of the services the kernel offers. This topic follows those requests on their trip.",
+    "source": "OSTEP ch. 6, Limited Direct Execution",
+    "doodle": "speech"
+  },
+  {
+    "id": "os-syscalls-002",
+    "type": "fact",
+    "topic": "syscalls",
+    "level": 1,
+    "hook": "A system call is a jump into the kernel and back.",
+    "picture": " app (user mode)| kernel\n                |\n trap --------->| handler runs\n                | does the work\n <--------------| return-from-trap\n app carries on |",
+    "body": "To make a system call, a program runs a special **trap** instruction. In one step it jumps into the kernel and switches the CPU to kernel mode. When the work is done, the kernel runs **return-from-trap**: back into the program, and back to user mode.",
+    "source": "OSTEP ch. 6, Limited Direct Execution",
+    "doodle": "arrow",
+    "note": "in, work, out"
+  },
+  {
+    "id": "os-syscalls-003",
+    "type": "quiz",
+    "topic": "syscalls",
+    "level": 1,
+    "hook": "The trap lands in the kernel. Who chose the landing spot?",
+    "picture": " set up by the kernel at boot:\n +------------------+-------+\n | a system call    | run A |\n | a key is pressed | run B |\n | the disk is done | run C |\n +------------------+-------+",
+    "options": [
+      "The kernel, in a trap table set up at boot",
+      "The app, by giving a memory address",
+      "The CPU, picking a spot at random",
+      "The disk, when it's ready"
+    ],
+    "answer": "The kernel, in a trap table set up at boot",
+    "explanation": "At boot the kernel tells the hardware which code runs for each event: the trap table. If apps could name an address, they could jump straight past the permission checks.",
+    "body": "The app only puts a **system-call number** in a register (a tiny storage slot inside the CPU). The kernel checks that the number is valid, then runs the matching code. Changing the trap table is itself forbidden in user mode.",
+    "source": "OSTEP ch. 6, Limited Direct Execution",
+    "doodle": "question"
+  },
+  {
+    "id": "os-syscalls-004",
+    "type": "syntax",
+    "topic": "syscalls",
+    "level": 1,
+    "hook": "Skip print() and make the write call yourself.",
+    "files": {
+      "raw.py": "import os\nos.write(1, b\"hi\\n\")\n"
+    },
+    "code": "python3 raw.py",
+    "output": "hi",
+    "body": "`os.write` asks for the **write** system call: write these bytes to file number 1. Number 1 is standard output, here your terminal (more on the numbers soon). The `b` makes `\"hi\\n\"` raw bytes, because write deals in bytes, not text.",
+    "source": "man 2 write",
+    "doodle": "rocket"
+  },
+  {
+    "id": "os-syscalls-005",
+    "type": "quiz",
+    "topic": "syscalls",
+    "level": 1,
+    "hook": "print() tidies up your text. Then who puts it on screen?",
+    "picture": " print(\"hi\")\n    |  works out the text\n    v\n write(1, \"hi\\n\")  <- system call\n    |\n    v\n kernel -> your terminal",
+    "options": [
+      "The write system call, handled by the kernel",
+      "print() draws the letters itself",
+      "The terminal reads Python's memory",
+      "The fork system call"
+    ],
+    "answer": "The write system call, handled by the kernel",
+    "explanation": "Routines like C's printf work out the formatting, then write to standard output. Python's print does the same job. Either way, only the kernel can deliver the text.",
+    "source": "OSTEP ch. 39, Interlude: Files and Directories (39.4)",
+    "doodle": "idea"
+  },
+  {
+    "id": "os-syscalls-006",
+    "type": "fact",
+    "topic": "syscalls",
+    "level": 1,
+    "hook": "Programs don't name their open files. They number them.",
+    "picture": " fd | what it is\n ---+-------------------------\n  0 | standard input  (keys)\n  1 | standard output (screen)\n  2 | standard error  (screen)",
+    "body": "Opening a file hands back a **file descriptor** (fd): a small number the program uses for every read or write after that. Every program starts with three already open: 0 for input, 1 for normal output, 2 for error messages. Usually all three are your terminal.",
+    "source": "man 3 stdin; man 2 open",
+    "doodle": "book",
+    "note": "0 in, 1 out, 2 oops"
+  },
+  {
+    "id": "os-syscalls-007",
+    "type": "predict",
+    "topic": "syscalls",
+    "level": 1,
+    "hook": "Ask a program which file numbers it has open.",
+    "code": "ls /proc/self/fd",
+    "options": [
+      "0  1  2  3",
+      "0  1  2",
+      "1  2  3",
+      "3"
+    ],
+    "answer": "0  1  2  3",
+    "explanation": "0, 1 and 2 are the three every program starts with. And 3? To list a folder, ls has to open it, and that open got number 3.",
+    "body": "Like `/proc/self/comm`, the folder `/proc/self/fd` describes whoever reads it: here, ls. Each entry is one of its open file descriptors.",
+    "source": "OSTEP ch. 39, Interlude: Files and Directories",
+    "doodle": "star"
+  },
+  {
+    "id": "os-syscalls-008",
+    "type": "syntax",
+    "topic": "syscalls",
+    "level": 1,
+    "hook": "Error messages travel in a lane of their own.",
+    "code": "echo \"all good\"\necho \"no milk\" >&2",
+    "output": "all good\nno milk",
+    "body": "`>&2` sends echo's output to file descriptor 2, **standard error**, instead of 1. Your terminal shows both lanes, so here they look the same. The difference appears when you send one lane somewhere else and not the other.",
+    "source": "man 1 bash (REDIRECTION)",
+    "doodle": "train"
+  },
+  {
+    "id": "os-syscalls-009",
+    "type": "predict",
+    "topic": "syscalls",
+    "level": 1,
+    "hook": "Send lane 2 to the bin. What's left on screen?",
+    "files": {
+      "menu.txt": "chai\nsamosa\n"
+    },
+    "code": "ls menu.txt nowhere 2>/dev/null\necho $?",
+    "options": [
+      "menu.txt\n2",
+      "menu.txt\n0",
+      "ls: cannot access 'nowhere': No such file or directory\n2",
+      "2"
+    ],
+    "answer": "menu.txt\n2",
+    "explanation": "ls lists menu.txt on fd 1 and complains about nowhere on fd 2. 2>/dev/null sends fd 2 into /dev/null, which swallows everything. The exit code still reports the failure.",
+    "body": "That's what the `2>/dev/null` you met earlier was doing: the number before `>` picks the lane. A plain `>` means `1>`.",
+    "source": "man 1 bash (REDIRECTION)",
+    "doodle": "tick"
+  },
+  {
+    "id": "os-syscalls-010",
+    "type": "bug",
+    "topic": "syscalls",
+    "level": 1,
+    "hook": "Riya wanted to hide the complaint. She hid the wrong lane.",
+    "files": {
+      "menu.txt": "chai\nsamosa\n"
+    },
+    "code": "echo \"Riya's files:\"\nls menu.txt nowhere 1>/dev/null\necho \"the end\"",
+    "fix": "echo \"Riya's files:\"\nls menu.txt nowhere 2>/dev/null\necho \"the end\"",
+    "output": "Riya's files:\nls: cannot access 'nowhere': No such file or directory\nthe end",
+    "explanation": "1>/dev/null threw away fd 1, the list itself, and kept fd 2, the complaint. To hide only errors, send fd 2 away: 2>/dev/null.",
+    "doodle": "bug"
+  },
+  {
+    "id": "os-syscalls-011",
+    "type": "predict",
+    "topic": "syscalls",
+    "level": 1,
+    "hook": "Your program opens its first file. Which number does it get?",
+    "files": {
+      "menu.txt": "chai\nsamosa\n",
+      "first.py": "import os\nmode = os.O_RDONLY\nfd = os.open(\"menu.txt\", mode)\nprint(fd)\n"
+    },
+    "code": "python3 first.py",
+    "options": [
+      "3",
+      "0",
+      "1",
+      "4"
+    ],
+    "answer": "3",
+    "explanation": "open hands out the lowest number not already in use. 0, 1 and 2 are taken from the start, so the first file gets 3.",
+    "body": "`os.O_RDONLY` asks to open the file for reading only.",
+    "source": "man 2 open; OSTEP ch. 39, Interlude: Files and Directories",
+    "doodle": "circle"
+  },
+  {
+    "id": "os-syscalls-012",
+    "type": "truefalse",
+    "topic": "syscalls",
+    "level": 1,
+    "hook": "File number 3 means the same file in every program.",
+    "picture": " program A         program B\n 3 -> notes.txt    3 -> photo.png\n 4 -> menu.txt     4 -> (not open)",
+    "answer": "False",
+    "explanation": "Each process has its own private table of file descriptors. A number is just a slot in that table, so two programs' 3s can point at different files.",
+    "source": "OSTEP ch. 39, Interlude: Files and Directories; man 2 open",
+    "doodle": "heart"
+  },
+  {
+    "id": "os-syscalls-013",
+    "type": "predict",
+    "topic": "syscalls",
+    "level": 2,
+    "hook": "Free up number 0 first. Now which number does open give?",
+    "files": {
+      "menu.txt": "chai\nsamosa\n",
+      "zero.py": "import os\nos.close(0)\nmode = os.O_RDONLY\nfd = os.open(\"menu.txt\", mode)\nprint(fd)\n"
+    },
+    "code": "python3 zero.py",
+    "options": [
+      "0",
+      "3",
+      "2",
+      "Error"
+    ],
+    "answer": "0",
+    "explanation": "The lowest free number wins. Closing fd 0 made 0 free again, so the new file took 0, not 3.",
+    "body": "This rule isn't just trivia: the shell leans on it to make `>` work. More on that in a moment.",
+    "source": "man 2 open",
+    "doodle": "sparkle",
+    "note": "lowest free number"
+  },
+  {
+    "id": "os-syscalls-014",
+    "type": "fact",
+    "topic": "syscalls",
+    "level": 1,
+    "hook": "cat hello.txt is just four kinds of system call.",
+    "picture": " open(\"hello.txt\")  -> fd 3\n read(3)            -> \"hi\\n\"\n write(1, \"hi\\n\")\n read(3)            -> 0 bytes\n close(3)",
+    "body": "**open** gets a file descriptor (3). **read** fetches bytes through it. **write** sends them to fd 1, your screen. A read that brings back 0 bytes means the end of the file, so cat calls **close** to say it's done. Saving a file is the same dance: open, write, close.",
+    "source": "OSTEP ch. 39, Interlude: Files and Directories (39.4); man 2 read",
+    "doodle": "squiggle"
+  },
+  {
+    "id": "os-syscalls-015",
+    "type": "predict",
+    "topic": "syscalls",
+    "level": 1,
+    "hook": "Read just five bytes from standard input. What comes back?",
+    "files": {
+      "menu.txt": "tea\ncoffee\n",
+      "peek.py": "import os\ndata = os.read(0, 5)\nprint(data)\n"
+    },
+    "code": "python3 peek.py < menu.txt",
+    "options": [
+      "b'tea\\nc'",
+      "b'tea\\n'",
+      "b'tea\\ncoffee\\n'",
+      "b'tea'"
+    ],
+    "answer": "b'tea\\nc'",
+    "explanation": "< menu.txt makes the file fd 0. read takes up to the number of bytes you ask for, line or no line: t, e, a, the newline, and the c of coffee.",
+    "body": "The rest of the file waits for the next read. When a read finally brings back nothing, the program knows it reached the end.",
+    "source": "man 2 read",
+    "doodle": "cricket"
+  },
+  {
+    "id": "os-syscalls-016",
+    "type": "syntax",
+    "topic": "syscalls",
+    "level": 1,
+    "hook": "Open your own fd 3, straight from the shell.",
+    "code": "exec 3>notes.txt\necho \"buy milk\" >&3\nexec 3>&-\ncat notes.txt",
+    "output": "buy milk",
+    "body": "`exec` with only a redirection changes the shell's own files: `exec 3>notes.txt` opens notes.txt as fd 3. `>&3` writes to it, and `exec 3>&-` closes it. Nothing showed until cat, because fd 3 isn't your screen.",
+    "source": "man 1 bash (REDIRECTION, exec)",
+    "doodle": "book"
+  },
+  {
+    "id": "os-syscalls-017",
+    "type": "fact",
+    "topic": "syscalls",
+    "level": 1,
+    "hook": "Four system calls run every command you type.",
+    "picture": " bash --fork--> child\n  |              | exec ls\n  | wait         | ls runs\n  |              | exit(2)\n  |<--- code 2 --+\n echo $?   -> 2",
+    "body": "**fork** copies the shell, **exec** swaps your program into the copy, and the shell **waits**. When the program calls **exit**, its open files are closed and its exit code goes to the parent, which collects it with wait. That's the number `$?` shows.",
+    "source": "OSTEP ch. 5, Interlude: Process API (5.4); man 2 _exit; man 2 wait",
+    "doodle": "arrow"
+  },
+  {
+    "id": "os-syscalls-018",
+    "type": "quiz",
+    "topic": "syscalls",
+    "level": 1,
+    "hook": "wc menu.txt > out.txt: when does out.txt get opened?",
+    "picture": " bash\n  | fork\n  v\n child: close fd 1\n        open out.txt -> gets 1\n        exec wc\n wc writes to fd 1: the file",
+    "options": [
+      "In the child, after fork and before exec",
+      "Inside wc, which spots the >",
+      "In bash, after wc has finished",
+      "In the terminal, as the text scrolls by"
+    ],
+    "answer": "In the child, after fork and before exec",
+    "explanation": "Between fork and exec, the child closes fd 1 and opens out.txt, which takes the lowest free number: 1. Open files survive exec, so wc writes to fd 1 as usual, never knowing.",
+    "source": "OSTEP ch. 5, Interlude: Process API (5.4)",
+    "doodle": "idea",
+    "note": "fork, rewire, exec"
+  },
+  {
+    "id": "os-syscalls-019",
+    "type": "predict",
+    "topic": "syscalls",
+    "level": 2,
+    "hook": "Where does fd 1 point when you use >?",
+    "code": "stat -c %N /proc/self/fd/1 > w.txt\ncat w.txt",
+    "options": [
+      "'/proc/self/fd/1' -> '/home/riya/w.txt'",
+      "'/proc/self/fd/1' -> '/dev/null'",
+      "'/proc/self/fd/1' -> '/dev/pts/0'",
+      "Nothing: it all went into w.txt"
+    ],
+    "answer": "'/proc/self/fd/1' -> '/home/riya/w.txt'",
+    "explanation": "/proc/self/fd/1 is a link to whatever fd 1 is. The shell pointed stat's fd 1 at w.txt before stat started, so that's what stat found, and wrote, into w.txt.",
+    "body": "Run it without `> w.txt` and fd 1 points at your terminal, a device file with a name like `/dev/pts/0`.",
+    "doodle": "question"
+  },
+  {
+    "id": "os-syscalls-020",
+    "type": "quiz",
+    "topic": "syscalls",
+    "level": 1,
+    "hook": "Why does a system call cost more than a normal function call?",
+    "picture": " function call:\n   jump in, run, jump back\n system call:\n   trap, save registers,\n   enter kernel mode, check\n   the number, run, restore,\n   return-from-trap",
+    "options": [
+      "It traps into the kernel and saves registers",
+      "The kernel runs on a slower chip",
+      "Every system call reads the disk",
+      "It waits for other programs to finish"
+    ],
+    "answer": "It traps into the kernel and saves registers",
+    "explanation": "A normal call just jumps. A system call must trap, switch modes, and save the program's registers, then restore them on the way back. Linux's own manual says it plainly: system calls can be slow.",
+    "body": "Linux trims the cost for a few busy calls. Asking the time is so common that the kernel puts the answer in memory your program can read, through the **vDSO**. That call then becomes a normal function call and a few memory reads.",
+    "source": "OSTEP ch. 6, Limited Direct Execution; man 7 vdso",
+    "doodle": "chai"
+  },
+  {
+    "id": "os-syscalls-021",
+    "type": "truefalse",
+    "topic": "syscalls",
+    "level": 1,
+    "hook": "Talk to the disk directly, and file permissions can't stop you.",
+    "picture": " app ---X---> disk\n  |   (refused in user mode)\n  v\n kernel: \"may you read it?\"\n  |  yes\n  v\n disk",
+    "answer": "False",
+    "explanation": "You can't skip the kernel: in user mode the CPU refuses disk requests. Every read goes through a system call, so the kernel checks permissions first. Otherwise any program could read the whole disk.",
+    "source": "OSTEP ch. 6, Limited Direct Execution",
+    "doodle": "star"
+  },
+  {
+    "id": "os-syscalls-022",
+    "type": "predict",
+    "topic": "syscalls",
+    "level": 2,
+    "mood": "arcade",
+    "hook": "Boss round: two redirections, one order. What hits the screen?",
+    "code": "ls nowhere 2>&1 > out.txt\necho ---\ncat out.txt",
+    "options": [
+      "ls: cannot access 'nowhere': No such file or directory\n---",
+      "---\nls: cannot access 'nowhere': No such file or directory",
+      "---"
+    ],
+    "answer": "ls: cannot access 'nowhere': No such file or directory\n---",
+    "explanation": "Redirections run left to right. 2>&1 makes fd 2 a copy of fd 1, still the screen. Only then does fd 1 move to out.txt. So the error hits the screen and out.txt stays empty.",
+    "body": "Swap them, `ls nowhere > out.txt 2>&1`, and both lanes land in the file: fd 1 moves first, then fd 2 copies it.",
+    "source": "man 1 bash (REDIRECTION)",
+    "doodle": "game"
+  },
+  {
+    "id": "os-syscalls-023",
+    "type": "syntax",
+    "topic": "syscalls",
+    "level": 1,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Now try it in your own terminal: follow the numbers.",
+    "code": "ls /proc/self/fd\necho \"to fd 1\"\necho \"to fd 2\" >&2\nls nowhere 2>/dev/null\necho $?\nexec 3>notes.txt\necho \"a note\" >&3\nexec 3>&-\ncat notes.txt\nstat -c %N /proc/self/fd/1 > w.txt\ncat w.txt",
+    "output": "0  1  2  3\nto fd 1\nto fd 2\n2\na note\n'/proc/self/fd/1' -> '/home/riya/w.txt'",
+    "body": "Both lanes reach your screen until you send one elsewhere. Then try `ls nowhere > out.txt` and `ls nowhere > out.txt 2>&1`, and `cat out.txt` after each: which lane landed in the file? Your own path will show your home folder, not riya's.",
+    "quirk": "A Mac has no /proc folder: skip those lines, or try ls /dev/fd instead.",
+    "doodle": "rocket"
+  }
+]
