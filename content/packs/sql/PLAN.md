@@ -402,6 +402,12 @@ Planned in `STAGE2.md` beside this file: topics 13–21 (combining results,
 more joins, WITH and views, window functions, text and numbers, table
 design, transactions and indexes, projects), in waves 5–9.
 
+## Stage 3
+
+Drafted in `STAGE3.md` beside this file: topics 22–30 (reports that pivot,
+dates, moving windows, streaks, trees and recursive queries, changing data in
+bulk, SQL's sharp corners, how a query runs, projects), in waves 10–14.
+
 ## Open questions for Aayush
 
 1. Is the dataset right (four tables, Indian names and food, a college setting)?
