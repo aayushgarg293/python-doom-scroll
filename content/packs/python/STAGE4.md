@@ -6,7 +6,7 @@ By now the reader writes, tests and tidies real programs. Stage 4 opens the bonn
 
 These are the questions that turn "it works, somehow" into "I know *why* it works", and they're asked in every interview that goes past the basics. The writers work from this file, so make changes here first.
 
-**Status:** approved by Aayush (the full nine topics, with memory pictures). Wave 13 (memory pictures, topics 34–35, 7 facts) and wave 14 (version stamps, topics 36–37, 8 facts) bring the pack to 1,213 cards.
+**Status:** approved by Aayush (the full nine topics, with memory pictures). Wave 13 (memory pictures, topics 34–35, 7 facts), wave 14 (version stamps, topics 36–37, 8 facts) and wave 15 (trace cards, topics 38–39, 8 facts) bring the pack to 1,274 cards.
 
 ## What stays the same
 
@@ -66,7 +66,7 @@ The DSA pack built a `trace` card, approved by Aayush: the code, a table of chos
 |---|---|---|---|
 | 13 | 34 Names & objects, 35 Mutable vs immutable | 48 | `memory` pictures |
 | 14 | 36 Copies, 37 Memory | 46 | `version` stamps |
-| 15 | 38 Iterators & generators, 39 Magic methods | 50 | `trace` cards (merged from the DSA branch) |
+| 15 | 38 Iterators & generators, 39 Magic methods | 50 | `trace` cards (ported from the DSA branch) |
 | 16 | 40 Numbers & text inside, 41 From source to running | 46 | none |
 | 17 | 42 Stage 4 projects, plus facts | 26 | none |
 
@@ -219,5 +219,5 @@ About 40, in the same three sets (history, world, stories). Use well-documented 
 
 1. **Size.** Nine topics and about 215 cards, like stages 2 and 3? Or a lighter stage 4 (say topics 34, 35, 36, 38, 39 and the projects, about 140 cards) to reach stage 5 (NumPy, pandas, charts) sooner?
 2. **Memory pictures.** Build the `memory` card (names on the left, boxes on the right, arrows between, drawn from a real run)? It's the stage's biggest engine job and its best teaching tool.
-3. **Trace cards.** Reuse the DSA pack's approved `trace` card, which means merging the DSA branch's engine into this one first?
+3. **Trace cards.** Reuse the DSA pack's approved `trace` card? (Done in wave 15: ported rather than merged.)
 4. **Stage cover.** Another Codex illustration in the same style? I'll add a prompt to `art/BRIEF.md`: the snake opening a little door in its own side, with gears and labelled boxes inside.
