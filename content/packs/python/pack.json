@@ -353,6 +353,26 @@
         "peacock",
         "gulabi"
       ]
+    },
+    {
+      "id": "copies",
+      "title": "Copies, shallow & deep",
+      "order": 36,
+      "colors": [
+        "cobalt",
+        "mint",
+        "haldi"
+      ]
+    },
+    {
+      "id": "memory",
+      "title": "Memory",
+      "order": 37,
+      "colors": [
+        "neel",
+        "gulabi",
+        "peacock"
+      ]
     }
   ],
   "sprinkleTopics": [
@@ -489,6 +509,8 @@
     "cards/33-projects3-4-asknumber.json",
     "cards/34-objects.json",
     "cards/35-mutability.json",
+    "cards/36-copies.json",
+    "cards/37-memory.json",
     "cards/history.json",
     "cards/world.json",
     "cards/stories.json"

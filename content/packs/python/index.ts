@@ -50,6 +50,8 @@ import tipcalc from './cards/33-projects3-3-tipcalc.json';
 import asknumber from './cards/33-projects3-4-asknumber.json';
 import objects from './cards/34-objects.json';
 import mutability from './cards/35-mutability.json';
+import copies from './cards/36-copies.json';
+import memory from './cards/37-memory.json';
 import history from './cards/history.json';
 import stories from './cards/stories.json';
 import world from './cards/world.json';
@@ -103,6 +105,8 @@ const pythonPack: Pack = {
     ...asknumber,
     ...objects,
     ...mutability,
+    ...copies,
+    ...memory,
     ...history,
     ...world,
     ...stories,
