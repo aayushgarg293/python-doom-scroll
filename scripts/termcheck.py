@@ -22,7 +22,11 @@ way a learner would see them:
     branch, no system config, no pager, no colours, no editor (GIT_EDITOR=true:
     like saving and closing it at once), and fixed dates: the first git command
     runs at 2026-01-05 10:00 UTC and each one after it a minute later, so commit
-    order is what a learner gets.
+    order is what a learner gets;
+  * as an ordinary user. Started as root (as in some containers), the checker
+    runs the setup and the card as `nobody` instead, since root skips
+    questions a learner gets, such as rm's "remove write-protected regular
+    file?" for Git's read-only history files.
 
 The terminal's text is then cleaned: carriage-return redraws keep their last
 state, Git's progress lines are dropped (their speeds change every run, their
@@ -65,6 +69,10 @@ RUN_TIMEOUT_SECONDS = 10
 MASK = "●"
 SCENE_MAX_WORDS = 16
 PROMPT_MAX_CHARS = 4
+
+# Root skips questions a learner would get (rm on Git's read-only files), so
+# when the checker runs as root, cards run as this ordinary user instead.
+CARD_UID = CARD_GID = 65534 if os.geteuid() == 0 else None
 
 REAL_GIT = shutil.which("git") or "/usr/bin/git"
 BASH = shutil.which("bash") or "/bin/bash"
@@ -188,6 +196,21 @@ def _write_home(root: Path) -> Path:
     return home
 
 
+def _as_card_user() -> dict:
+    """subprocess arguments that run a command as the card's ordinary user."""
+    if CARD_UID is None:
+        return {}
+    return {"user": CARD_UID, "group": CARD_GID, "extra_groups": []}
+
+
+def _hand_over(root: Path) -> None:
+    """Give the card's folder to the ordinary user the card runs as."""
+    if CARD_UID is None:
+        return
+    for path in [root, *root.rglob("*")]:
+        os.chown(path, CARD_UID, CARD_GID, follow_symlinks=False)
+
+
 def _env(root: Path, home: Path) -> dict[str, str]:
     return {
         "HOME": str(home),
@@ -233,6 +256,7 @@ def _run_in_terminal(code: str, cwd: Path, env: dict[str, str]) -> tuple[int, by
         start_new_session=True,
         preexec_fn=become_terminal_owner,
         close_fds=True,
+        **_as_card_user(),
     )
     os.close(slave)
     chunks: list[bytes] = []
@@ -288,7 +312,8 @@ def object_ids(root: Path) -> set[str]:
         if not (git_dir / "objects").is_dir() or not (git_dir / "refs").is_dir():
             continue
         done = subprocess.run(
-            [REAL_GIT, f"--git-dir={git_dir}", "cat-file", "--batch-all-objects", "--batch-check=%(objectname)"],
+            # safe.directory: the repo may belong to the card's user, not to us
+            [REAL_GIT, "-c", "safe.directory=*", f"--git-dir={git_dir}", "cat-file", "--batch-all-objects", "--batch-check=%(objectname)"],
             capture_output=True,
             text=True,
             env={"PATH": "/usr/bin:/bin", "GIT_CONFIG_NOSYSTEM": "1", "HOME": str(root)},
@@ -326,6 +351,7 @@ def run(pack_dir: Path, card: dict, code: str) -> Run:
             for name, contents in files.items():
                 if isinstance(name, str) and isinstance(contents, str) and re.match(r"^[\w][\w.-]*$", name):
                     (home / name).write_text(contents, encoding="utf-8")
+        _hand_over(root)
         cwd = home
         setup = setup_script(pack_dir, card)
         if setup.strip():
@@ -337,6 +363,7 @@ def run(pack_dir: Path, card: dict, code: str) -> Run:
                 capture_output=True,
                 text=True,
                 timeout=RUN_TIMEOUT_SECONDS,
+                **_as_card_user(),
             )
             if done.returncode != 0:
                 last = (done.stderr.strip().splitlines() or [f"exit {done.returncode}"])[-1]

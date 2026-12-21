@@ -67,6 +67,11 @@ class LooksLikeATerminal(unittest.TestCase):
     def test_hidden_files_include_the_git_config(self) -> None:
         self.assertEqual(shown("ls -a"), ".  ..  .gitconfig")
 
+    def test_never_runs_as_root(self) -> None:
+        # Root skips questions a learner gets, such as rm's "remove write-protected file?"
+        self.assertNotEqual(shown("id -u"), "0")
+        self.assertNotEqual(shown("cat who.txt", setup="id -u > who.txt"), "0")
+
 
 class PinsGitDown(unittest.TestCase):
     def test_commit_ids_are_masked(self) -> None:
