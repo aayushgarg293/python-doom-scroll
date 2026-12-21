@@ -1,1 +1,552 @@
-[]
+[
+  {
+    "id": "dsa-dp-001",
+    "type": "syntax",
+    "topic": "dp",
+    "level": 1,
+    "hook": "Count every question fib(6) asks. Spot the repeats.",
+    "note": "same answer, eight times",
+    "code": "asked = [0] * 7\ndef fib(n):\n    asked[n] += 1\n    if n < 2: return n\n    return fib(n-1) + fib(n-2)\nfib(6)\nprint(asked)",
+    "output": "[5, 8, 5, 3, 2, 1, 1]",
+    "body": "`asked[n]` counts how often fib(n) is needed. Each smaller question is a **subproblem**, and here they **overlap**: the same ones come back again and again. fib(1) is asked 8 times, with the same answer every time. **Dynamic programming** (DP) means solving each subproblem once, saving the answer, and reusing it."
+  },
+  {
+    "id": "dsa-dp-002",
+    "type": "syntax",
+    "topic": "dp",
+    "level": 1,
+    "hook": "Write each answer down once. Look it up after that.",
+    "code": "memo = {0: 0, 1: 1}\ndef fib(n):\n    if n in memo: return memo[n]\n    memo[n] = fib(n-1) + fib(n-2)\n    return memo[n]\nprint(fib(50))",
+    "output": "12586269025",
+    "body": "A **memo** is a dict of answers already worked out, like a note to self. Before working, check it; after working, save to it. That's **memoisation**. The base cases go in first: fib(0) is 0, fib(1) is 1. Without the memo, fib(50) makes over 40 billion calls. With it, each n is worked out once."
+  },
+  {
+    "id": "dsa-dp-003",
+    "type": "predict",
+    "topic": "dp",
+    "level": 2,
+    "hook": "Without a memo, fib(10) makes 177 calls. With one?",
+    "code": "calls, memo = [0], {0: 0, 1: 1}\ndef fib(n):\n    calls[0] += 1\n    if n in memo: return memo[n]\n    memo[n] = fib(n-1) + fib(n-2)\n    return memo[n]\nprint(fib(10), calls[0])",
+    "options": [
+      "55 19",
+      "55 177",
+      "55 10",
+      "55 11"
+    ],
+    "answer": "55 19",
+    "explanation": "fib(10) down to fib(2) are each worked out once, making two calls each: 9 × 2, plus the first call, is 19. Every other ask is a quick dict look-up."
+  },
+  {
+    "id": "dsa-dp-004",
+    "type": "truefalse",
+    "topic": "dp",
+    "level": 2,
+    "hook": "With a memo, fib(n) makes fewer than 2n calls.",
+    "answer": "True",
+    "explanation": "Each n from n down to 2 is worked out once and makes two calls, so 2n − 1 calls in all. That's O(n), down from roughly O(2ⁿ) without the memo.",
+    "proof": "def calls(n):\n    count, memo = [0], {0: 0, 1: 1}\n    def fib(k):\n        count[0] += 1\n        if k not in memo:\n            memo[k] = fib(k-1) + fib(k-2)\n        return memo[k]\n    fib(n)\n    return count[0]\nprint(all(calls(n) < 2 * n for n in range(1, 200)))"
+  },
+  {
+    "id": "dsa-dp-005",
+    "type": "predict",
+    "topic": "dp",
+    "level": 2,
+    "hook": "The memo moved inside the function. Which sums get worked out?",
+    "note": "a new notebook every call",
+    "code": "def fib(n):\n    memo = {0: 0, 1: 1}\n    if n in memo: return memo[n]\n    print(n, end=\" \")\n    memo[n] = fib(n-1) + fib(n-2)\n    return memo[n]\nfib(5)",
+    "options": [
+      "5 4 3 2 2 3 2 ",
+      "5 4 3 2 ",
+      "2 3 4 5 ",
+      "5 4 3 2 1 0 "
+    ],
+    "answer": "5 4 3 2 2 3 2 ",
+    "explanation": "Each call makes a fresh memo, so whatever it saves is thrown away when it returns. fib(3) and fib(2) get worked out again. Make the memo once, outside the function."
+  },
+  {
+    "id": "dsa-dp-006",
+    "type": "syntax",
+    "topic": "dp",
+    "level": 2,
+    "hook": "One line on top, and 20,736 calls shrink to 56.",
+    "files": {
+      "fast.py": "from functools import cache\ncoins = [1, 3, 4]\n@cache\ndef best(n):\n    if n == 0: return 0\n    return 1 + min(best(n - c)\n        for c in coins if c <= n)\n"
+    },
+    "code": "from fast import best\nprint(best(20))\ninfo = best.cache_info()\nprint(info.misses, info.hits)",
+    "output": "5\n21 35",
+    "body": "Greedy's slow `best` from topic 14, now with `@cache` from `functools`. It's a memo Python keeps for you: before running best(n), it looks n up in a hidden dict. `cache_info()` counts **misses**, amounts worked out (0 to 20, once each), and **hits**, answers handed straight back. 21 + 35 = 56 calls."
+  },
+  {
+    "id": "dsa-dp-007",
+    "type": "predict",
+    "topic": "dp",
+    "level": 2,
+    "hook": "The step sizes arrive as a list. What does @cache think?",
+    "code": "from functools import cache\n@cache\ndef ways(n, steps):\n    if n == 0: return 1\n    return sum(ways(n - s, steps)\n        for s in steps if s <= n)\nprint(ways(4, [1, 2]))",
+    "options": [
+      "5",
+      "Error",
+      "4",
+      "None"
+    ],
+    "answer": "Error",
+    "error": "TypeError",
+    "explanation": "@cache files each answer in a dict, keyed by the arguments. A list can change, so it can't be a key: TypeError, unhashable type 'list'. Pass a tuple, (1, 2), instead."
+  },
+  {
+    "id": "dsa-dp-008",
+    "type": "syntax",
+    "topic": "dp",
+    "level": 2,
+    "hook": "No recursion at all: fill the answers in from the bottom.",
+    "code": "n = 10\ndp = [0] * (n + 1)\ndp[1] = 1\nfor i in range(2, n + 1):\n    dp[i] = dp[i-1] + dp[i-2]\nprint(dp)",
+    "output": "[0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55]",
+    "body": "A memo works **top-down**: start at fib(n) and recurse down to the base cases. **Bottom-up** goes the other way. A **table** (here the list `dp`, where `dp[i]` holds fib(i)) is filled from the small end, and each slot needs only the two before it. One loop, O(n), and no RecursionError even for n = 5,000."
+  },
+  {
+    "id": "dsa-dp-009",
+    "type": "trace",
+    "topic": "dp",
+    "level": 2,
+    "hook": "One new slot per pass. Fill the gap in the table.",
+    "code": "n = 4\ndp = [0] * (n + 1)\ndp[1] = 1\nfor i in range(2, n + 1):\n    dp[i] = dp[i-1] + dp[i-2]",
+    "watch": [
+      "i",
+      "dp"
+    ],
+    "rows": [
+      [
+        "–",
+        "[0, 1, 0, 0, 0]"
+      ],
+      [
+        "2",
+        "[0, 1, 1, 0, 0]"
+      ],
+      [
+        "3",
+        "[0, 1, 1, 2, 0]"
+      ],
+      [
+        "4",
+        "[0, 1, 1, 2, 3]"
+      ]
+    ],
+    "blank": [
+      2,
+      1
+    ],
+    "options": [
+      "[0, 1, 1, 2, 0]",
+      "[0, 1, 1, 0, 0]",
+      "[0, 1, 2, 3, 0]",
+      "[0, 1, 1, 2, 3]"
+    ],
+    "answer": "[0, 1, 1, 2, 0]",
+    "explanation": "When i is 3, only dp[3] changes: dp[2] + dp[1] = 1 + 1 = 2. dp[4] is still 0, waiting for the next pass."
+  },
+  {
+    "id": "dsa-dp-010",
+    "type": "order",
+    "topic": "dp",
+    "level": 2,
+    "hook": "Rebuild the table version so fib(9) comes out 34.",
+    "code": "def fib(n):\n    dp = [0] * (n + 1)\n    dp[1] = 1\n    for i in range(2, n + 1):\n        dp[i] = dp[i-1] + dp[i-2]\n    return dp[n]\nprint(fib(9))",
+    "output": "34",
+    "explanation": "Make the table, set the base case, fill it, and return only once the loop is done. Set dp[1] after the loop, or return before it, and you get 0."
+  },
+  {
+    "id": "dsa-dp-011",
+    "type": "trace",
+    "topic": "dp",
+    "level": 2,
+    "hook": "Only two numbers ride along the loop. Fill the gap.",
+    "note": "the table, minus the table",
+    "code": "n = 5\na, b = 0, 1\nfor _ in range(n):\n    a, b = b, a + b\nprint(a)",
+    "watch": [
+      "a",
+      "b"
+    ],
+    "rows": [
+      [
+        "0",
+        "1"
+      ],
+      [
+        "1",
+        "1"
+      ],
+      [
+        "1",
+        "2"
+      ],
+      [
+        "2",
+        "3"
+      ],
+      [
+        "3",
+        "5"
+      ],
+      [
+        "5",
+        "8"
+      ]
+    ],
+    "blank": [
+      4,
+      1
+    ],
+    "options": [
+      "5",
+      "4",
+      "3",
+      "8"
+    ],
+    "answer": "5",
+    "explanation": "Each pass slides both along: the new a is the old b, 3, and the new b is old a + old b, 2 + 3 = 5.",
+    "body": "The table only ever looks two slots back, so why keep all of it? After k passes, `a` is fib(k) and `b` is fib(k + 1). `a, b = b, a + b` moves both one step at once. Still O(n) time, but O(1) **space**: the memory used stays the same however big n gets."
+  },
+  {
+    "id": "dsa-dp-012",
+    "type": "quiz",
+    "topic": "dp",
+    "level": 2,
+    "hook": "fib(1000): the table keeps 1,001 numbers. The two-number loop keeps?",
+    "options": [
+      "2, so O(1) space",
+      "1,001, so O(n) space",
+      "500, so O(n) space",
+      "1, so O(1) space"
+    ],
+    "answer": "2, so O(1) space",
+    "explanation": "a and b are overwritten every pass, so the memory never grows with n. Both versions take O(n) time; only the space differs. Interviewers often ask for this last step."
+  },
+  {
+    "id": "dsa-dp-013",
+    "type": "bug",
+    "topic": "dp",
+    "level": 2,
+    "hook": "Table built, loop written. Then the very last pass crashes.",
+    "code": "def fib(n):\n    dp = [0] * n\n    dp[1] = 1\n    for i in range(2, n + 1):\n        dp[i] = dp[i-1] + dp[i-2]\n    return dp[n]\nprint(fib(8))",
+    "fix": "def fib(n):\n    dp = [0] * (n + 1)\n    dp[1] = 1\n    for i in range(2, n + 1):\n        dp[i] = dp[i-1] + dp[i-2]\n    return dp[n]\nprint(fib(8))",
+    "error": "IndexError",
+    "explanation": "Answers for 0 up to n need n + 1 slots. With only n, the last index is n − 1, so writing dp[8] runs off the end."
+  },
+  {
+    "id": "dsa-dp-014",
+    "type": "syntax",
+    "topic": "dp",
+    "level": 2,
+    "hook": "Climb stairs one or two at a time. Count every way.",
+    "code": "n = 5\nways = [1] * (n + 1)\nfor i in range(2, n + 1):\n    one_step = ways[i-1]\n    two_steps = ways[i-2]\n    ways[i] = one_step + two_steps\nprint(ways)",
+    "output": "[1, 1, 2, 3, 5, 8]",
+    "body": "Your last move onto stair i was one step (from i − 1) or two steps (from i − 2), so add their ways. What a slot means, 'ways to reach stair i', is the DP's **state**; the rule linking states drives every DP. `[1] * (n + 1)` starts ways[0] and ways[1] at 1. Fibonacci again!"
+  },
+  {
+    "id": "dsa-dp-015",
+    "type": "truefalse",
+    "topic": "dp",
+    "level": 2,
+    "hook": "There is exactly one way to climb zero stairs.",
+    "note": "standing still counts!",
+    "answer": "True",
+    "explanation": "Taking no steps at all is one way. It has to be 1: ways[2] = ways[1] + ways[0], and 2 stairs have two ways, 1 + 1 or 2.",
+    "proof": "from itertools import product\ndef brute(n):\n    return sum(sum(s) == n\n               for k in range(n + 1)\n               for s in product([1, 2], repeat=k))\nprint(brute(0) == 1 and brute(2) == 2)"
+  },
+  {
+    "id": "dsa-dp-016",
+    "type": "syntax",
+    "topic": "dp",
+    "level": 2,
+    "hook": "Fewest coins for every amount from 0 to 7, in one list.",
+    "code": "coins = [1, 3, 4]\nbest = [0]\nfor a in range(1, 8):\n    tries = [best[a - c] + 1\n        for c in coins if c <= a]\n    best.append(min(tries))\nprint(best)",
+    "output": "[0, 1, 2, 1, 1, 2, 2, 2]",
+    "body": "Same coins, now bottom-up. `best[a]` is the fewest coins for amount a. The last coin is 1, 3 or 4, and `best[a - c]` already knows the rest. Try each coin, keep the smallest. best[6] is 2, 3 + 3: the answer greedy missed. O(amount × coins) in all."
+  },
+  {
+    "id": "dsa-dp-017",
+    "type": "trace",
+    "topic": "dp",
+    "level": 2,
+    "hook": "Amount 6: try each coin last. What lands in tries?",
+    "code": "coins = [1, 3, 4]\nbest = [0, 1]\nfor a in range(2, 7):\n    tries = [best[a - c] + 1\n        for c in coins if c <= a]\n    best.append(min(tries))",
+    "watch": [
+      "a",
+      "tries"
+    ],
+    "rows": [
+      [
+        "–",
+        "–"
+      ],
+      [
+        "2",
+        "[2]"
+      ],
+      [
+        "3",
+        "[3, 1]"
+      ],
+      [
+        "4",
+        "[2, 2, 1]"
+      ],
+      [
+        "5",
+        "[2, 3, 2]"
+      ],
+      [
+        "6",
+        "[3, 2, 3]"
+      ]
+    ],
+    "blank": [
+      5,
+      1
+    ],
+    "options": [
+      "[3, 2, 3]",
+      "[3, 3, 2]",
+      "[2, 2, 3]",
+      "[6, 2, 1]"
+    ],
+    "answer": "[3, 2, 3]",
+    "explanation": "A 1 leaves 5 (2 coins), so 3. A 3 leaves 3 (1 coin), so 2. A 4 leaves 2 (2 coins), so 3. The smallest is 2: 3 + 3.",
+    "body": "To keep the table short, `best` starts with amounts 0 and 1 already filled in."
+  },
+  {
+    "id": "dsa-dp-018",
+    "type": "predict",
+    "topic": "dp",
+    "level": 2,
+    "hook": "Coins 2 and 5 this time, amounts 1 to 7. What prints?",
+    "code": "coins = [2, 5]\nbest = [0]\nfor a in range(1, 8):\n    tries = [best[a - c] + 1\n        for c in coins if c <= a]\n    best.append(min(tries))\nprint(best[7])",
+    "options": [
+      "2",
+      "Error",
+      "3",
+      "0"
+    ],
+    "answer": "Error",
+    "error": "ValueError",
+    "explanation": "No coin fits amount 1, so tries is empty, and min() of nothing crashes with a ValueError. Real code fills such amounts with float(\"inf\"), infinity, meaning 'can't be done'."
+  },
+  {
+    "id": "dsa-dp-019",
+    "type": "bug",
+    "topic": "dp",
+    "level": 2,
+    "hook": "4 + 4 pays 8 in two coins. This table says three.",
+    "code": "coins = [1, 3, 4]\nbest = [1]\nfor a in range(1, 9):\n    tries = [best[a - c] + 1\n        for c in coins if c <= a]\n    best.append(min(tries))\nprint(best[8])",
+    "fix": "coins = [1, 3, 4]\nbest = [0]\nfor a in range(1, 9):\n    tries = [best[a - c] + 1\n        for c in coins if c <= a]\n    best.append(min(tries))\nprint(best[8])",
+    "output": "3",
+    "explanation": "best[0] is the base case: amount 0 needs 0 coins. Every answer is built on top of it, so starting at 1 adds one extra coin to everything."
+  },
+  {
+    "id": "dsa-dp-020",
+    "type": "syntax",
+    "topic": "dp",
+    "level": 3,
+    "hook": "Rob a street of houses, but never two next door.",
+    "code": "prev = best = 0\nfor cash in [2, 7, 9, 3, 1]:\n    take = prev + cash\n    prev = best\n    best = max(best, take)\nprint(best)",
+    "output": "12",
+    "body": "The interview classic **house robber**. At each house, skip it (keep `best`, the top total so far) or take it: its cash plus `prev`, the best total that skips the house next door. Then shift along: the old best becomes prev. 2 + 9 + 1 = 12. One pass, O(n) time, O(1) space."
+  },
+  {
+    "id": "dsa-dp-021",
+    "type": "trace",
+    "topic": "dp",
+    "level": 3,
+    "hook": "The last house holds 6. Is it worth taking?",
+    "code": "prev = best = 0\nfor cash in [5, 1, 2, 10, 6]:\n    take = prev + cash\n    prev = best\n    best = max(best, take)",
+    "watch": [
+      "cash",
+      "take",
+      "best"
+    ],
+    "rows": [
+      [
+        "–",
+        "–",
+        "0"
+      ],
+      [
+        "5",
+        "5",
+        "5"
+      ],
+      [
+        "1",
+        "1",
+        "5"
+      ],
+      [
+        "2",
+        "7",
+        "7"
+      ],
+      [
+        "10",
+        "15",
+        "15"
+      ],
+      [
+        "6",
+        "13",
+        "15"
+      ]
+    ],
+    "blank": [
+      5,
+      2
+    ],
+    "options": [
+      "15",
+      "13",
+      "21",
+      "19"
+    ],
+    "answer": "15",
+    "explanation": "Taking 6 means skipping the 10 next door: prev (7) + 6 = 13. Keeping 5 + 10 = 15 is better, so best stays 15."
+  },
+  {
+    "id": "dsa-dp-022",
+    "type": "order",
+    "topic": "dp",
+    "level": 3,
+    "hook": "Rebuild the house robber so this street pays 39.",
+    "code": "prev = best = 0\nfor cash in [6, 7, 1, 30, 8, 2]:\n    take = prev + cash\n    prev = best\n    best = max(best, take)\nprint(best)",
+    "output": "39",
+    "explanation": "take must use prev before prev moves on, and prev must grab the old best before best changes. Swap any two of those lines and the totals go wrong."
+  },
+  {
+    "id": "dsa-dp-023",
+    "type": "predict",
+    "topic": "dp",
+    "level": 2,
+    "hook": "Only right or down: how many routes across this grid?",
+    "code": "R, C = 3, 4\nways = [[1] * C for _ in range(R)]\nfor r in range(1, R):\n    for c in range(1, C):\n        ways[r][c] = (ways[r-1][c]\n            + ways[r][c-1])\nprint(ways[-1][-1])",
+    "options": [
+      "10",
+      "12",
+      "7",
+      "6"
+    ],
+    "answer": "10",
+    "explanation": "Each cell's count is the cell above plus the cell to its left. The rows go 1 1 1 1, then 1 2 3 4, then 1 3 6 10.",
+    "body": "Start top-left, finish bottom-right, moving only right or down. Cells on the top row or left edge have one route each, a straight line, so the grid starts full of 1s. Any other cell is reached from above or from the left, so add those two."
+  },
+  {
+    "id": "dsa-dp-024",
+    "type": "quiz",
+    "topic": "dp",
+    "level": 2,
+    "hook": "A rock blocks one grid cell. What goes in its box?",
+    "options": [
+      "0",
+      "1",
+      "Above plus left, as usual",
+      "-1"
+    ],
+    "answer": "0",
+    "explanation": "No route can pass through the rock, so its count is 0. The cells after it simply add a 0 from that side, and the table carries on as before."
+  },
+  {
+    "id": "dsa-dp-025",
+    "type": "syntax",
+    "topic": "dp",
+    "level": 3,
+    "hook": "masala and salsa: how many letters can they share, in order?",
+    "files": {
+      "lcs.py": "def lcs(a, b):\n    if not a or not b: return 0\n    x, y = a[1:], b[1:]\n    if a[0] == b[0]:\n        return 1 + lcs(x, y)\n    return max(lcs(x, b),\n               lcs(a, y))\n"
+    },
+    "code": "from lcs import lcs\nprint(lcs(\"masala\", \"salsa\"))",
+    "output": "4",
+    "body": "A **subsequence** keeps some letters in order and skips the rest: \"sala\" hides in both words. The **longest common subsequence** (LCS) is the longest one two words share. If the first letters match, keep it and move on in both. If not, drop the first letter of one word or the other, and keep the better."
+  },
+  {
+    "id": "dsa-dp-026",
+    "type": "predict",
+    "topic": "dp",
+    "level": 3,
+    "hook": "dosa and soda: same four letters. How much do they share?",
+    "files": {
+      "lcs.py": "def lcs(a, b):\n    if not a or not b: return 0\n    x, y = a[1:], b[1:]\n    if a[0] == b[0]:\n        return 1 + lcs(x, y)\n    return max(lcs(x, b),\n               lcs(a, y))\n"
+    },
+    "code": "from lcs import lcs\nprint(lcs(\"dosa\", \"soda\"))",
+    "options": [
+      "2",
+      "4",
+      "3",
+      "1"
+    ],
+    "answer": "2",
+    "explanation": "Order matters. \"sa\", \"da\" and \"oa\" appear in both words in order, but no three letters do. The same letters, shuffled, can share very little."
+  },
+  {
+    "id": "dsa-dp-027",
+    "type": "quiz",
+    "topic": "dp",
+    "level": 3,
+    "hook": "Two 50-letter words, @cache on lcs. How many different subproblems?",
+    "options": [
+      "About 2,600",
+      "About 100",
+      "About 2⁵⁰",
+      "Exactly 50"
+    ],
+    "answer": "About 2,600",
+    "explanation": "Each subproblem is a pair of leftovers: one of 51 endings of the first word, one of 51 of the second. 51 × 51 = 2,601, so O(n × m), not exponential."
+  },
+  {
+    "id": "dsa-dp-028",
+    "type": "quiz",
+    "topic": "dp",
+    "level": 2,
+    "hook": "Which of these questions calls for dynamic programming?",
+    "options": [
+      "Fewest coins to pay 87 rupees",
+      "Is 87 in this sorted list?",
+      "Print every name in a list",
+      "The highest of 10 marks"
+    ],
+    "answer": "Fewest coins to pay 87 rupees",
+    "explanation": "Look for 'how many ways' or 'the best', built from smaller versions that repeat. Paying 87 builds on the answers for smaller amounts, which keep coming back. The others never repeat a subproblem."
+  },
+  {
+    "id": "dsa-dp-029",
+    "type": "predict",
+    "topic": "dp",
+    "level": 3,
+    "mood": "arcade",
+    "hook": "Boss level: fib(20), with a memo and without. Count every call.",
+    "files": {
+      "slow.py": "calls = [0]\ndef fib(n):\n    calls[0] += 1\n    if n < 2: return n\n    return fib(n-1) + fib(n-2)\n",
+      "fast.py": "calls, memo = [0], {0: 0, 1: 1}\ndef fib(n):\n    calls[0] += 1\n    if n in memo: return memo[n]\n    memo[n] = fib(n-1) + fib(n-2)\n    return memo[n]\n"
+    },
+    "code": "import slow, fast\nprint(slow.fib(20), slow.calls[0])\nprint(fast.fib(20), fast.calls[0])",
+    "options": [
+      "6765 21891\n6765 39",
+      "6765 6765\n6765 39",
+      "6765 21891\n6765 20",
+      "6765 1048576\n6765 39"
+    ],
+    "answer": "6765 21891\n6765 39",
+    "explanation": "Without a memo, the calls grow about 1.6 times per step of n: 21,891. With one, it's 2n − 1 = 39. Same answer, over 500 times less work."
+  },
+  {
+    "id": "dsa-dp-030",
+    "type": "syntax",
+    "topic": "dp",
+    "level": 2,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: climb with 1, 2 or 3 steps at a time.",
+    "stdin": "7",
+    "code": "steps = (1, 2, 3)\nn = int(input(\"Stairs? \"))\nways = [1] + [0] * n\nfor i in range(1, n + 1):\n    ways[i] = sum(ways[i - s]\n        for s in steps if s <= i)\nprint(\"Ways:\", ways[n])\nprint(\"Table:\", ways)",
+    "output": "Stairs? 7\nWays: 44\nTable: [1, 1, 2, 4, 7, 13, 24, 44]",
+    "body": "Now write it in a real file. The last move onto stair i was 1, 2 or 3 steps, so add up the ways to each of those stairs. `[1] + [0] * n` sets ways[0] to 1: standing still is one way. Then try steps = (1, 3, 5), or keep only the last three counts for O(1) space."
+  }
+]
