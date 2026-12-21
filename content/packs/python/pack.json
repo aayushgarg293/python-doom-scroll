@@ -313,6 +313,26 @@
         "peacock",
         "gulabi"
       ]
+    },
+    {
+      "id": "typehints",
+      "title": "Type hints",
+      "order": 32,
+      "colors": [
+        "gulabi",
+        "cobalt",
+        "haldi"
+      ]
+    },
+    {
+      "id": "projects3",
+      "title": "Stage 3 projects",
+      "order": 33,
+      "colors": [
+        "peacock",
+        "sindoor",
+        "mint"
+      ]
     }
   ],
   "sprinkleTopics": [
@@ -384,6 +404,22 @@
     {
       "id": "contacts",
       "title": "Contact book"
+    },
+    {
+      "id": "fixbill",
+      "title": "Fix the broken bill"
+    },
+    {
+      "id": "tidyscore",
+      "title": "Tidy the scorecard"
+    },
+    {
+      "id": "tipcalc",
+      "title": "Tested tip calculator"
+    },
+    {
+      "id": "asknumber",
+      "title": "A safe number asker"
     }
   ],
   "cardFiles": [
@@ -426,6 +462,11 @@
     "cards/29-style.json",
     "cards/30-cleancode.json",
     "cards/31-testing.json",
+    "cards/32-typehints.json",
+    "cards/33-projects3-1-fixbill.json",
+    "cards/33-projects3-2-tidyscore.json",
+    "cards/33-projects3-3-tipcalc.json",
+    "cards/33-projects3-4-asknumber.json",
     "cards/history.json",
     "cards/world.json",
     "cards/stories.json"

@@ -1,3 +1,5 @@
+import type { MemoryPicture } from './memory';
+
 /**
  * The card format shared by every content pack. The engine never assumes a
  * subject: Python is just the first pack. scripts/verify_cards.py checks every
@@ -49,6 +51,10 @@ export interface Card {
   before?: string;
   /** What pytest reports for the card's test files (FAILED lines, then the summary, e.g. "1 failed, 2 passed"). The tests import `code` as main. */
   pytest?: string;
+  /** What mypy, the type checker, reports for `code` saved as main.py: error lines, then the summary ("Success: no issues found in 1 source file"). */
+  mypy?: string;
+  /** A picture of memory when the code ends (the fix's, on a bug card): names, arrows, boxes. Taken by the checker from a real run. */
+  memory?: MemoryPicture;
   /** Bug cards: `code` with exactly one line corrected. The changed line is the bug the reader taps. */
   fix?: string;
   /** Pretend typing for code that asks the user for input. */

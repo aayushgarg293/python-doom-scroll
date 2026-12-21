@@ -48,6 +48,16 @@ For each pack in content/packs/<id>/ this script:
         requirements-dev.txt) runs there and its report (FAILED lines and the
         summary, timing removed) must equal `pytest`. A predict card's answer
         is then the summary line; on a bug card the fix must pass every test;
+      - cards with `mypy`: the card's `code` is saved as main.py beside its
+        files and mypy (pinned) checks it, with no config and no cache. Its
+        report (error lines, then the summary) must equal `mypy`. The code
+        still runs as usual, since Python itself ignores type hints. On a
+        bug card mypy must find an error, and none in the fix;
+      - cards with `memory` (a picture of memory: names, arrows, boxes): the
+        code (the fix, on a bug card) runs as main.py, then the checker
+        describes what the card's chosen names point at and everything they
+        reach, objects numbered in the order found. It must equal `memory`
+        (copy it from --show). At most 4 names and 5 objects;
       - bug cards: `fix` is `code` with exactly one line changed. The broken
         code must crash with `error`, or print `output` (its wrong result);
         the fix must run without crashing and behave differently.
@@ -108,11 +118,11 @@ REQUIRED_BY_TYPE = {
 OPTIONAL_FIELDS = {
     "body", "code", "output", "options", "answer", "explanation", "error", "stdin", "tags",
     "mood", "note", "doodle", "proof", "fix", "files", "series", "added", "seed", "image", "traceback",
-    "alt", "rule", "judgement", "before", "pytest",
+    "alt", "rule", "judgement", "before", "pytest", "mypy", "memory",
     "setup", "tables", "quirk",  # SQL packs only
 }
 SQL_ONLY_FIELDS = {"setup", "tables", "quirk"}
-PYTHON_ONLY_FIELDS = {"traceback", "alt", "rule", "judgement", "before", "pytest"}
+PYTHON_ONLY_FIELDS = {"traceback", "alt", "rule", "judgement", "before", "pytest", "mypy", "memory"}
 QUIRK_MAX_WORDS = 25
 OUTPUT_FORMATS = {"text", "table"}
 ALLOWED_TAGS = {"try-it"}
@@ -144,6 +154,14 @@ MAX_FILES = 2
 FILE_MAX_LINES = 6
 PY_FILE_MAX_LINES = CODE_MAX_LINES  # a module or test file is code, so it gets code's limit
 PYTEST_TYPES = {"syntax", "predict", "quiz", "bug"}
+MYPY_TYPES = {"syntax", "predict", "quiz", "bug"}
+MYPY_SUMMARY = re.compile(r"^(Success: no issues found in 1 source file|Found \d+ errors? in 1 file \(checked 1 source file\))$")
+MEMORY_TYPES = {"syntax", "predict", "quiz", "truefalse", "bug"}
+MEMORY_MAX_NAMES = 4
+MEMORY_MAX_OBJECTS = 5
+MEMORY_MAX_ITEMS = 6
+MEMORY_WARN_ITEM_CHARS = 14  # a box's cell wider than this crowds a phone
+MEMORY_REF = re.compile(r"^(.*: )?#([0-9]+)$")
 FILE_NAME = re.compile(r"^[A-Za-z0-9_][A-Za-z0-9_.-]*$")
 
 # How to run a card's code, per pack runner. The code is passed as the last argument.
@@ -401,8 +419,8 @@ def check_fields(card: dict, where: str, topic_ids: set[str], report: Report) ->
         for field in ("options", "answer"):
             if field in card:
                 report.error(where, f"bug cards have no '{field}': the answer is the line that changed in 'fix'")
-        if "error" not in card and "output" not in card and "pytest" not in card:
-            report.error(where, "a bug card needs 'error' (how it crashes), 'output' (what it wrongly prints, \"\" for nothing) or 'pytest' (the tests it fails)")
+        if not any(field in card for field in ("error", "output", "pytest", "mypy")):
+            report.error(where, "a bug card needs 'error' (how it crashes), 'output' (what it wrongly prints, \"\" for nothing), 'pytest' (the tests it fails) or 'mypy' (what the type checker says)")
         code, fix = card.get("code"), card.get("fix")
         if isinstance(code, str) and isinstance(fix, str):
             code_lines, fix_lines = code.split("\n"), fix.split("\n")
@@ -541,6 +559,39 @@ def check_fields(card: dict, where: str, topic_ids: set[str], report: Report) ->
             report.error(where, "a card's code can't crash and also be tested: leave out 'error' and 'traceback'")
         if ctype == "predict" and isinstance(summary, str) and card.get("answer") != summary.strip().split("\n")[-1]:
             report.error(where, "a predict card with 'pytest' asks what pytest reports: its answer is the summary line")
+    if "mypy" in card:
+        said = card["mypy"]
+        if ctype not in MYPY_TYPES:
+            report.error(where, f"'mypy' is for {', '.join(sorted(MYPY_TYPES))} cards")
+        if not isinstance(said, str) or not MYPY_SUMMARY.match(said.strip().split("\n")[-1]):
+            report.error(where, "'mypy' must be mypy's report, ending in its summary line (\"Success: no issues found in 1 source file\" or \"Found 1 error in 1 file (checked 1 source file)\")")
+        if not isinstance(card.get("code"), str):
+            report.error(where, "'mypy' needs 'code': the code mypy checks, as main.py")
+        if "pytest" in card:
+            report.error(where, "a card shows one tool's report: 'pytest' or 'mypy', not both")
+    if "memory" in card:
+        picture = card["memory"]
+        if ctype not in MEMORY_TYPES:
+            report.error(where, f"'memory' is for {', '.join(sorted(MEMORY_TYPES))} cards")
+        if not isinstance(card.get("code"), str):
+            report.error(where, "'memory' needs 'code': the picture is what memory holds when the code ends")
+        names = picture.get("names") if isinstance(picture, dict) else None
+        objects = picture.get("objects") if isinstance(picture, dict) else None
+        if not isinstance(names, dict) or not names or not isinstance(objects, list):
+            report.error(where, "'memory' must be {\"names\": {...}, \"objects\": [...]}: copy it from --show")
+        else:
+            if len(names) > MEMORY_MAX_NAMES:
+                report.error(where, f"'memory' draws {len(names)} names (max {MEMORY_MAX_NAMES}): name fewer in it")
+            if len(objects) > MEMORY_MAX_OBJECTS:
+                report.error(where, f"'memory' draws {len(objects)} objects (max {MEMORY_MAX_OBJECTS}): use smaller data")
+            for box in objects:
+                items = box.get("items") if isinstance(box, dict) else None
+                if isinstance(items, list):
+                    if len(items) > MEMORY_MAX_ITEMS:
+                        report.error(where, f"a {box.get('type')} in 'memory' holds {len(items)} items (max {MEMORY_MAX_ITEMS})")
+                    for item in items:
+                        if isinstance(item, str) and len(item) > MEMORY_WARN_ITEM_CHARS:
+                            report.warn(where, f"memory cell {item!r} is {len(item)} characters (aim for {MEMORY_WARN_ITEM_CHARS} or fewer)")
     if "main.py" in (card.get("files") or {}) and "traceback" not in card:
         report.error(where, "a card's code is saved as main.py, so a file can't take that name")
 
@@ -745,6 +796,183 @@ def check_tests(card: dict, where: str, report: Report, show: bool) -> None:
             report.error(where, f"with the fix, the tests should all pass, but pytest says: {fixed.splitlines()[-1]}")
 
 
+def card_mypy(card: dict, code: str) -> str:
+    """What mypy (pinned in requirements-dev.txt) says about a card's code, saved as main.py beside its files.
+    No config file and no cache, so every run starts from nothing."""
+    files = dict(card.get("files") or {})
+    files["main.py"] = code
+    with tempfile.TemporaryDirectory(prefix="types-") as folder:
+        for name, contents in files.items():
+            if isinstance(name, str) and isinstance(contents, str) and FILE_NAME.match(name):
+                (Path(folder) / name).write_text(contents, encoding="utf-8")
+        try:
+            done = subprocess.run(
+                [sys.executable, "-I", "-m", "mypy", "--no-color-output", "--cache-dir=/dev/null", "--config-file=", "main.py"],
+                capture_output=True, text=True, timeout=RUN_TIMEOUT_SECONDS * 6, cwd=folder,
+            )
+        except subprocess.TimeoutExpired:
+            return "mypy timed out"
+    return "\n".join(line.rstrip() for line in (done.stdout + done.stderr).strip().splitlines())
+
+
+_MYPY: bool | None = None
+
+
+def mypy_installed() -> bool:
+    global _MYPY
+    if _MYPY is None:
+        _MYPY = subprocess.run([sys.executable, "-I", "-m", "mypy", "--version"], capture_output=True).returncode == 0
+    return _MYPY
+
+
+def check_types(card: dict, where: str, report: Report, show: bool) -> None:
+    """Cards with `mypy`: the type checker's report on the card's code must read exactly as the card says.
+    On a bug card that report is the broken code's: it must find an error, and the fix must have none."""
+    code, expected = card.get("code"), card.get("mypy")
+    if not isinstance(code, str) or not isinstance(expected, str):
+        return
+    if not mypy_installed():
+        report.error(where, "mypy isn't installed, so this card's types can't be checked: pip install -r requirements-dev.txt")
+        return
+    real = card_mypy(card, code)
+    if show:
+        print(f"[mypy]\n{real}")
+    if real != expected.strip():
+        report.error(where, f"mypy says something else:\n{real}")
+    fix = card.get("fix")
+    if card.get("type") == "bug" and isinstance(fix, str):
+        if real.startswith("Success"):
+            report.error(where, "mypy finds nothing wrong with the broken code, so it can't be the symptom")
+        fixed = card_mypy(card, fix)
+        if show:
+            print(f"[mypy, fixed]\n{fixed}")
+        if not fixed.startswith("Success"):
+            report.error(where, f"with the fix, mypy should find nothing, but it says: {fixed.splitlines()[-1] if fixed else fixed}")
+
+
+# Runs a card's code saved as main.py, then describes what its names point at, as a picture of memory:
+# each name, and each object the names reach. Objects are numbered in the order they're found, never by
+# address. Numbers, text, True/False and None inside a container are written in its box; everything else
+# gets its own box, and a container holds "#2" for "an arrow to object 2".
+MEMORY_WRAPPER = r"""
+import builtins as _bi, json as _json, sys as _sys, types as _types
+_g = {'__name__': '__main__', '__builtins__': _bi}
+try:
+    exec(compile(open('main.py', encoding='utf-8').read(), 'main.py', 'exec'), _g)
+except BaseException:
+    import traceback as _tb
+    _tb.print_exc()
+finally:
+    _sys.stdout.flush()
+    _INLINE = (int, float, complex, str, bytes, bool, type(None))
+    _num, _objs, _queue = {}, [], []
+    def _ref(o):
+        if id(o) not in _num:
+            _num[id(o)] = len(_objs) + 1
+            _objs.append(None)
+            _queue.append(o)
+        return '#' + str(_num[id(o)])
+    def _item(o):
+        return repr(o) if isinstance(o, _INLINE) else _ref(o)
+    def _box(o):
+        kind = type(o).__name__
+        if isinstance(o, _INLINE):
+            return {'type': kind, 'value': repr(o)}
+        if isinstance(o, (list, tuple)):
+            return {'type': kind, 'items': [_item(v) for v in o]}
+        if isinstance(o, (set, frozenset)):
+            return {'type': kind, 'items': sorted(_item(v) for v in o)}
+        if isinstance(o, dict):
+            return {'type': kind, 'items': [repr(k) + ': ' + _item(v) for k, v in o.items()]}
+        if isinstance(o, (_types.FunctionType, _types.BuiltinFunctionType)):
+            return {'type': 'function', 'value': o.__name__}
+        if hasattr(o, '__dict__') and not isinstance(o, type):
+            return {'type': kind, 'items': [k + ': ' + _item(v) for k, v in vars(o).items()]}
+        text = repr(o)
+        return {'type': kind, 'value': '' if ' at 0x' in text or len(text) > 30 else text}
+    _names = {}
+    for _k, _v in list(_g.items()):
+        if _k.startswith('_') or isinstance(_v, _types.ModuleType):
+            continue
+        if isinstance(_v, (type, _types.FunctionType)) and getattr(_v, '__name__', None) == _k:
+            continue
+        _names[_k] = int(_ref(_v)[1:])
+    _i = 0
+    while _i < len(_queue):
+        _objs[_i] = _box(_queue[_i])
+        _i += 1
+    _sys.__stderr__.write('\n@@MEMORY@@' + _json.dumps({'names': _names, 'objects': _objs}) + '\n')
+"""
+
+
+def card_memory(runner: list[str], card: dict, code: str) -> dict | None:
+    """The picture of memory when a card's code ends (see MEMORY_WRAPPER), or None if it couldn't be taken."""
+    files = dict(card.get("files") or {})
+    files["main.py"] = code
+    _, _, stderr = run_once(runner, MEMORY_WRAPPER, card.get("stdin"), files, card.get("seed"))
+    marker = stderr.rfind("@@MEMORY@@")
+    if marker < 0:
+        return None
+    return json.loads(stderr[marker + len("@@MEMORY@@"):].strip())
+
+
+def memory_of(picture: dict, wanted: list[str]) -> dict:
+    """The picture narrowed to some of its names (in the code's order) and the objects they reach, renumbered."""
+    names = [name for name in picture["names"] if name in wanted]
+    old = picture["objects"]
+    order: list[int] = []
+
+    def visit(n: int) -> int:
+        if n not in order:
+            order.append(n)
+        return order.index(n) + 1
+
+    for name in names:
+        visit(picture["names"][name])
+    i = 0
+    while i < len(order):  # breadth first, as the checker numbers them
+        for item in old[order[i] - 1].get("items", []):
+            ref = MEMORY_REF.match(item)
+            if ref:
+                visit(int(ref.group(2)))
+        i += 1
+
+    def renumber(item: str) -> str:
+        ref = MEMORY_REF.match(item)
+        return f"{ref.group(1) or ''}#{order.index(int(ref.group(2))) + 1}" if ref else item
+
+    objects = []
+    for n in order:
+        box = dict(old[n - 1])
+        if "items" in box:
+            box["items"] = [renumber(item) for item in box["items"]]
+        objects.append(box)
+    return {"names": {name: order.index(picture["names"][name]) + 1 for name in names}, "objects": objects}
+
+
+def check_memory(card: dict, where: str, runner: list[str], report: Report, show: bool) -> None:
+    """Cards with `memory`: the picture must be exactly what memory holds when the code ends (the fix's, on a
+    bug card). The card picks which names to draw; the checker draws everything they reach."""
+    picture = card.get("memory")
+    code = card.get("fix") if card.get("type") == "bug" else card.get("code")
+    if not isinstance(code, str) or not isinstance(picture, dict) or not isinstance(picture.get("names"), dict):
+        return
+    real = card_memory(runner, card, code)
+    if real is None:
+        report.error(where, "couldn't take a picture of memory: the code may have stopped Python itself")
+        return
+    if show:
+        print("[memory, every name]\n" + json.dumps(real, ensure_ascii=False))
+    missing = [name for name in picture["names"] if name not in real["names"]]
+    if missing:
+        report.error(where, f"'memory' draws {', '.join(missing)}, but the code ends without such a name")
+        return
+    expected = memory_of(real, list(picture["names"]))
+    same = list(picture["names"].items()) == list(expected["names"].items()) and picture.get("objects") == expected["objects"]
+    if not same:
+        report.error(where, "memory holds something else when the code ends:\n" + json.dumps(expected, ensure_ascii=False))
+
+
 def check_before(card: dict, where: str, runner: list[str], report: Report) -> None:
     """A refactor changes how code reads, never what it does: before and after must print the same."""
     before, code = card.get("before"), card.get("code")
@@ -815,7 +1043,7 @@ def check_code(card: dict, where: str, runner: list[str], report: Report, show: 
         if fix_status != 0:
             last = fix_stderr.strip().splitlines()[-1] if fix_stderr.strip() else "exit " + str(fix_status)
             report.error(where, f"the fixed code doesn't work either: {last}")
-        elif not expected_error and "pytest" not in card and printed(fix_stdout) == shown:
+        elif not expected_error and "pytest" not in card and "mypy" not in card and printed(fix_stdout) == shown:
             report.error(where, f"the fixed code prints the same as the broken code ({shown!r}), so there's no visible bug")
 
 
@@ -1010,8 +1238,12 @@ def check_pack(pack_dir: Path, seen_ids: dict[str, str], report: Report, show: b
                     check_pick(card, where, runner, report, show)
                 if "pytest" in card:
                     check_tests(card, where, report, show)
+                if "mypy" in card:
+                    check_types(card, where, report, show)
                 if "before" in card:
                     check_before(card, where, runner, report)
+                if "memory" in card:
+                    check_memory(card, where, runner, report, show)
                 check_proof(card, where, runner, report)
             elif "code" in card and not runner and not is_sql:
                 report.warn(where, "pack has no runner, so this code wasn't run")
