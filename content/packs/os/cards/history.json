@@ -387,5 +387,107 @@
     "body": "Mars Pathfinder landed on 4 July 1997. A bug seen in tests, filed as a low-priority glitch, made it reset four times: **priority inversion**. A high-priority task waited for a lock held by a low-priority one, and medium tasks kept the low one from running, so it never let go.",
     "doodle": "rocket",
     "source": "Wikipedia Mars Pathfinder; Wikipedia Priority inversion; OSTEP ch. 28, Locks"
+  },
+  {
+    "id": "os-history-034",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "Why do we say a computer boots? Blame some boots.",
+    "body": "**Booting** is short for **bootstrapping**, from the old saying \"pull yourself up by your bootstraps\", once a way to describe an impossible task. A starting computer seems to do just that: a tiny program loads a bigger one, and so on, until the whole OS runs. The technique was first described in the 1950s; plain \"boot\" is recorded from 1975.",
+    "picture": "tiny start-up program\n  loads -> boot loader\n    loads -> kernel\n      starts -> everything else",
+    "doodle": "arrow",
+    "source": "Wikipedia Booting; Wikipedia Bootstrapping"
+  },
+  {
+    "id": "os-history-035",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "The PC's BIOS took its name from another operating system.",
+    "body": "**BIOS** means Basic Input/Output System: the **firmware** (software built into the motherboard) that wakes up the hardware when a PC switches on. Gary Kildall coined the term for his operating system **CP/M**, where it first appeared in 1975. There, it named the machine-specific part loaded during boot that talks directly to the hardware.",
+    "doodle": "idea",
+    "source": "Wikipedia BIOS"
+  },
+  {
+    "id": "os-history-036",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "A Linux boot menu borrowed its name from physics.",
+    "body": "**GRUB**, a **boot loader** (the program that loads the kernel) used by most Linux versions, stands for GRand Unified Bootloader: a play on physics' Grand Unified Theory. Erich Boleyn wrote it, released in 1995, to boot GNU Hurd, the Free Software Foundation's own OS. It became a GNU package in 1999. Its rewrite, GRUB 2, began as PUPA.",
+    "doodle": "sparkle",
+    "source": "Wikipedia GNU GRUB"
+  },
+  {
+    "id": "os-history-037",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "systemd's name hides a French phrase about improvising.",
+    "body": "In 2010, Lennart Poettering and Kay Sievers of Red Hat set out to replace **init**, the first program Linux's kernel starts, so more of start-up could run at once. The d follows the Unix habit of ending daemon names in d, and plays on French *Système D*: a knack for improvising. Fedora made it the default first, in May 2011.",
+    "doodle": "speech",
+    "source": "Wikipedia Systemd; Wikipedia Init"
+  },
+  {
+    "id": "os-history-038",
+    "type": "quiz",
+    "topic": "history",
+    "level": 1,
+    "hook": "Unix's first pipes weren't written with a bar. How, then?",
+    "body": "Ken Thompson wrote the first Unix shell, which came with the first Unix in 1971. Both the word **shell** and the idea of keeping it outside the kernel came from Multics. It was so small that even `if` and `goto` were separate commands. Its `<` and `>` for reading and writing files live on in most shells.",
+    "options": [
+      "cmd1 >cmd2>",
+      "cmd1 -> cmd2",
+      "cmd1 => cmd2",
+      "pipe cmd1 cmd2"
+    ],
+    "answer": "cmd1 >cmd2>",
+    "explanation": "Version 3's manual wrote a pipe as `command1 >command2>`, which looks a lot like sending output to a file. By Version 4 it had become `command1 | command2`, the bar we still use.",
+    "doodle": "squiggle",
+    "source": "Wikipedia Thompson shell"
+  },
+  {
+    "id": "os-history-039",
+    "type": "quiz",
+    "topic": "history",
+    "level": 1,
+    "hook": "Why does a shell's if block end with fi?",
+    "picture": "if   ...  fi\ncase ...  esac\ndo   ...  done   (ALGOL: od)",
+    "options": [
+      "Borrowed from ALGOL 68",
+      "Short for \"finish\"",
+      "A typo that stuck",
+      "It saved memory"
+    ],
+    "answer": "Borrowed from ALGOL 68",
+    "explanation": "Stephen Bourne had worked on an ALGOL 68 compiler at Cambridge, and reused that language's endings: if...fi and case...esac. Only ALGOL's od lost out, to done.",
+    "body": "Work on the **Bourne shell** began in 1976 at Bell Labs. It replaced the Thompson shell under the same name, `sh`, and shipped in 1979 with Version 7 Unix. It was built for writing scripts too, with variables, loops and the **environment**: settings a script hands down to the programs it starts.",
+    "note": "if, backwards",
+    "doodle": "book",
+    "source": "Wikipedia Bourne shell"
+  },
+  {
+    "id": "os-history-040",
+    "type": "truefalse",
+    "topic": "history",
+    "level": 1,
+    "hook": "Bash's name is a nod to the shell it replaced.",
+    "answer": "True",
+    "explanation": "Bash is short for **Bourne Again SHell**. Brian Fox wrote it for the GNU Project, releasing it in 1989, as a free stand-in for the Bourne shell, `sh`, which is named after its author, Stephen Bourne.",
+    "body": "The Free Software Foundation thought a free shell that could run existing scripts was so important that it paid for the work itself, one of the few projects it funded directly. Fox began coding in January 1988. Bash was one of the earliest programs Linus Torvalds ported to Linux.",
+    "doodle": "tick",
+    "source": "Wikipedia Bash (Unix shell); Wikipedia Bourne shell"
+  },
+  {
+    "id": "os-history-041",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "The #! line atop scripts was announced in a 1980 email.",
+    "body": "In January 1980, Dennis Ritchie announced a change: if a file being run begins with `#!`, the rest of the line names the program to run it. Before, only the shell could run scripts. His advice: start with `#! /bin/sh`, a full path, as no search is done. At first, the whole line could hold just 16 characters.",
+    "note": "he never named it",
+    "doodle": "star",
+    "source": "Wikipedia Shebang (Unix)"
   }
 ]

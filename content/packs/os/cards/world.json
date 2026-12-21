@@ -273,5 +273,54 @@
     "note": "now you see it",
     "doodle": "question",
     "source": "Wikipedia Race condition"
+  },
+  {
+    "id": "os-world-023",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "hook": "On a Mac, Terminal's default shell hasn't been bash since 2019.",
+    "body": "Bash was a Mac's default shell from OS X 10.3 Panther, in 2003. Newer bash versions use version 3 of the GPL license, which Apple declined to accept, so Apple stopped updating bash at 3.2. Then, with macOS Catalina in 2019, Apple made **zsh** the default shell.",
+    "doodle": "heart",
+    "source": "Wikipedia Bash (Unix shell)"
+  },
+  {
+    "id": "os-world-024",
+    "type": "quiz",
+    "topic": "world",
+    "level": 1,
+    "hook": "Linux keeps your home folder in $HOME. Where does Windows?",
+    "options": [
+      "%USERPROFILE%",
+      "$HOME",
+      "%HOME%",
+      "$USERPROFILE"
+    ],
+    "answer": "%USERPROFILE%",
+    "explanation": "Windows' command prompt wraps a variable's name in % signs, and the home folder lives in USERPROFILE. Unlike Linux, Windows ignores upper and lower case in the name.",
+    "body": "**Environment variables** came to Unix in their modern form in 1979, with Version 7, and to Microsoft's systems with PC DOS 2.0 in 1982. Windows has a PATH too, listing folders to search for programs, but it separates them with semicolons (`;`) where Unix uses colons (`:`).",
+    "picture": "Linux PATH:\n  /usr/local/bin:/usr/bin:/bin\nWindows PATH:\n  C:\\Windows\\system32;C:\\Apps",
+    "doodle": "question",
+    "source": "Wikipedia Environment variable; Wikipedia PATH (variable)"
+  },
+  {
+    "id": "os-world-025",
+    "type": "fact",
+    "topic": "world",
+    "level": 2,
+    "hook": "Your PC can refuse to start a boot loader it doesn't trust.",
+    "body": "Newer PCs use **UEFI**, the firmware that replaced the BIOS. With **Secure Boot** on, it loads only boot loaders and drivers carrying an accepted **digital signature**, a seal proving who made the code and that nobody changed it. Windows has supported it since Windows 8. Linux versions such as Fedora and Ubuntu start with **shim**, a small signed boot loader.",
+    "doodle": "circle",
+    "source": "Wikipedia UEFI"
+  },
+  {
+    "id": "os-world-026",
+    "type": "fact",
+    "topic": "world",
+    "level": 2,
+    "hook": "A hole hid in bash's environment variables for 25 years.",
+    "body": "In September 2014, people discovered **Shellshock**: a bug in how bash passed function definitions to the programs it starts, through **environment variables**. It let attackers run their own code through some web server scripts, and attacks across the internet quickly followed. The bug had been in bash's code since August 1989. Patches arrived soon after.",
+    "doodle": "bug",
+    "source": "Wikipedia Bash (Unix shell)"
   }
 ]
