@@ -1,0 +1,240 @@
+[
+  {
+    "id": "git-prs-001",
+    "type": "quiz",
+    "topic": "prs",
+    "level": 1,
+    "hook": "Riya's branch is ready. What does a pull request ask for?",
+    "options": [
+      "Please review my branch, then merge it into main",
+      "Please pull everyone's commits onto my laptop",
+      "Please copy the whole repo into a new folder",
+      "Please delete main and use my branch instead"
+    ],
+    "answer": "Please review my branch, then merge it into main",
+    "explanation": "A pull request asks your team to look over your branch and, once they're happy, merge it into main. It happens on GitHub's website.",
+    "body": "The name means you're asking the project to *pull* your changes in. On GitHub you pick your branch, write a title and a few lines on what it does, and open it. Teammates read it there, and when it's good, someone presses the merge button.",
+    "note": "a polite knock",
+    "doodle": "speech"
+  },
+  {
+    "id": "git-prs-002",
+    "type": "predict",
+    "topic": "prs",
+    "level": 1,
+    "hook": "Surely Git has a command for pull requests. Let's try it.",
+    "start": "shop-with-server",
+    "code": "git pull-request",
+    "options": [
+      "git: 'pull-request' is not a git command. See 'git --help'.",
+      "Pull request opened for branch 'main'.",
+      "To ../server.git\n * [new pull request]  main",
+      "Everything up-to-date"
+    ],
+    "answer": "git: 'pull-request' is not a git command. See 'git --help'.",
+    "explanation": "Pull requests aren't part of Git. They're a feature of GitHub's website: Git moves the commits, GitHub hosts the conversation about them.",
+    "body": "Git itself only knows branches, commits and remotes. Sites built on Git add the teamwork on top. GitLab has the very same thing but calls it a **merge request**, which says what it asks for. Same idea, different name.",
+    "note": "not Git's job",
+    "doodle": "question"
+  },
+  {
+    "id": "git-prs-003",
+    "type": "syntax",
+    "topic": "prs",
+    "level": 1,
+    "hook": "The Git half of a pull request: branch, commit, push.",
+    "start": "shop-with-server",
+    "code": "git switch -c lassi\necho lassi >> menu.txt\ngit commit -am \"Add lassi\"\ngit push -u origin lassi",
+    "output": "Switched to a new branch 'lassi'\n[lassi ●●●●●●●] Add lassi\n 1 file changed, 1 insertion(+)\nTo ../server.git\n * [new branch]      lassi -> lassi\nbranch 'lassi' set up to track 'origin/lassi'.",
+    "body": "That part is all yours, in the terminal. The last line sends the branch, not main, up to the server (here, a folder playing GitHub's part). On GitHub, the website then offers to open a pull request for the branch you just pushed. GitHub's reply to a real push even includes a link for it, plus a few progress lines.",
+    "doodle": "arrow"
+  },
+  {
+    "id": "git-prs-004",
+    "type": "predict",
+    "topic": "prs",
+    "level": 1,
+    "hook": "Riya pushed her lassi branch. Arjun pulls main. Any lassi?",
+    "start": "shop-team",
+    "setup": "git switch -q -c lassi\necho lassi >> menu.txt\ngit commit -q -am \"Add lassi\"\ngit push -q -u origin lassi",
+    "scene": "Riya pushed her lassi branch. Now we're Arjun, on main in his copy.",
+    "code": "cd ~/arjun/chai-shop\ngit pull -q\ncat menu.txt",
+    "options": [
+      "chai\nsamosa",
+      "chai\nsamosa\nlassi",
+      "lassi"
+    ],
+    "answer": "chai\nsamosa",
+    "explanation": "Pushing a branch doesn't touch main. Lassi waits on its own branch until the team merges it, and that's exactly what a pull request asks for. (-q keeps pull quiet.)",
+    "body": "That's the point of a branch: main stays the version everyone agreed on, while new work waits on its own branch for a yes. Arjun's Git does fetch news of the lassi branch, but his main doesn't change.",
+    "doodle": "train"
+  },
+  {
+    "id": "git-prs-005",
+    "type": "order",
+    "topic": "prs",
+    "level": 1,
+    "hook": "Order it: make the branch, commit on it, then push it up.",
+    "start": "shop-with-server",
+    "setup": "echo lassi >> menu.txt",
+    "scene": "Riya added lassi to menu.txt on main but hasn't committed it yet.",
+    "code": "git switch -c lassi\ngit commit -am \"Add lassi\"\ngit push -u origin lassi",
+    "output": "Switched to a new branch 'lassi'\n[lassi ●●●●●●●] Add lassi\n 1 file changed, 1 insertion(+)\nTo ../server.git\n * [new branch]      lassi -> lassi\nbranch 'lassi' set up to track 'origin/lassi'.",
+    "explanation": "The edit comes along to the new branch, so the commit lands on lassi, not main. Then the push gives the server that branch for a pull request.",
+    "body": "Commit on main by mistake and the change skips the review. That's why the branch comes first: main stays exactly what the team agreed on.",
+    "doodle": "arrow"
+  },
+  {
+    "id": "git-prs-006",
+    "type": "bug",
+    "topic": "prs",
+    "level": 1,
+    "hook": "Riya pushed lassi, but its pull request shows no changes.",
+    "start": "shop-with-server",
+    "code": "git switch -c lassi\necho lassi >> menu.txt\ngit add menu.txt\ngit push -u origin lassi",
+    "fix": "git switch -c lassi\necho lassi >> menu.txt\ngit commit -am \"Add lassi\"\ngit push -u origin lassi",
+    "explanation": "She added the edit but never committed it. A push sends commits only, so the server's lassi is the same as main: nothing to review.",
+    "body": "The push still said *new branch*, so it looked fine. But an added file sits in the staging box on your computer until a commit saves it. Branch, edit, add, **commit**, then push.",
+    "doodle": "bug",
+    "output": "Switched to a new branch 'lassi'\nTo ../server.git\n * [new branch]      lassi -> lassi\nbranch 'lassi' set up to track 'origin/lassi'."
+  },
+  {
+    "id": "git-prs-007",
+    "type": "quiz",
+    "topic": "prs",
+    "level": 1,
+    "hook": "A reviewer comments on line 2. How do you answer in code?",
+    "options": [
+      "Fix it, commit, and push to the same branch",
+      "Open a brand-new pull request for the fix",
+      "Delete the branch and start all over again",
+      "Make the fix straight on main and push that"
+    ],
+    "answer": "Fix it, commit, and push to the same branch",
+    "explanation": "A pull request follows its branch. New commits pushed to that branch show up in the same pull request, right under the comments.",
+    "body": "In a **review**, teammates read your changes line by line on GitHub, ask questions, suggest fixes and finally approve. You can reply to each comment. It's a conversation, not an exam: even great programmers get comments on most pull requests.",
+    "note": "same branch, same PR",
+    "doodle": "speech"
+  },
+  {
+    "id": "git-prs-008",
+    "type": "syntax",
+    "topic": "prs",
+    "level": 1,
+    "hook": "Review asked for more? Push again, and the pull request updates.",
+    "start": "shop-with-server",
+    "setup": "git switch -q -c lassi\necho lassi >> menu.txt\ngit commit -q -am \"Add lassi\"\ngit push -q -u origin lassi",
+    "scene": "Riya's lassi branch is pushed and its pull request is open.",
+    "code": "echo \"mango lassi\" >> menu.txt\ngit commit -am \"Add mango lassi\"\ngit push",
+    "output": "[lassi ●●●●●●●] Add mango lassi\n 1 file changed, 1 insertion(+)\nTo ../server.git\n   ●●●●●●●..●●●●●●●  lassi -> lassi",
+    "body": "No new pull request needed. The push moved the server's lassi forward one commit (the two codes are its old and new commit), and the open pull request shows the new commit by itself. Plain `git push` works because `-u` remembered where lassi goes.",
+    "note": "it updates itself",
+    "doodle": "sparkle"
+  },
+  {
+    "id": "git-prs-009",
+    "type": "quiz",
+    "topic": "prs",
+    "level": 1,
+    "hook": "Your pull request says \"checks failed\". What failed?",
+    "options": [
+      "Tests that ran on your code automatically",
+      "Your internet connection during the push",
+      "A teammate's vote on whether they like it",
+      "GitHub's copy of your commits got lost"
+    ],
+    "answer": "Tests that ran on your code automatically",
+    "explanation": "Checks are automatic tests a computer runs on every pull request. A red cross means one found a problem; a green tick means all passed.",
+    "body": "This is called **CI**, short for continuous integration: each time you push, a computer somewhere sets up the project and runs its tests, so nobody merges broken code by accident. Open the failed check to read why, fix it, push again, and the checks run again.",
+    "doodle": "tick"
+  },
+  {
+    "id": "git-prs-010",
+    "type": "truefalse",
+    "topic": "prs",
+    "level": 1,
+    "hook": "Big pull requests get more careful reviews than small ones.",
+    "answer": "False",
+    "explanation": "Reviewers get tired. Twenty changed lines get read closely and merged fast; two thousand tend to get a skim, or sit waiting for days.",
+    "body": "Aim for one idea per pull request, like one idea per card. Small branches also mean fewer merge conflicts, since less of the file changes at once. A big job can go in as a few small pull requests, one after another.",
+    "note": "small = fast",
+    "doodle": "idea"
+  },
+  {
+    "id": "git-prs-011",
+    "type": "quiz",
+    "topic": "prs",
+    "level": 1,
+    "hook": "You can't push to a stranger's project. How do you still help?",
+    "options": [
+      "Fork it, push to your copy, open a pull request",
+      "Clone it and push straight to their main",
+      "Make a branch in their repo from your laptop",
+      "Wait until they add your commits for you"
+    ],
+    "answer": "Fork it, push to your copy, open a pull request",
+    "explanation": "A fork is your own copy of their repo, on GitHub. You can push there, then open a pull request asking them to pull your branch in.",
+    "body": "Open-source projects get help this way: press GitHub's fork button, clone your fork, branch, commit, push, then open the pull request. The owners still decide what gets merged, and your fork stays yours.",
+    "doodle": "heart"
+  },
+  {
+    "id": "git-prs-012",
+    "type": "predict",
+    "topic": "prs",
+    "level": 1,
+    "hook": "The team merged it on GitHub. Is lassi on Riya's main now?",
+    "start": "shop-with-server",
+    "setup": "git switch -q -c lassi\necho lassi >> menu.txt\ngit commit -q -am \"Add lassi\"\ngit push -q -u origin lassi\ngit push -q origin lassi:main",
+    "scene": "Riya pushed lassi, and the team merged her pull request on GitHub.",
+    "code": "git switch -q main\ncat menu.txt",
+    "options": [
+      "chai\nsamosa",
+      "chai\nsamosa\nlassi",
+      "lassi"
+    ],
+    "answer": "chai\nsamosa",
+    "explanation": "The merge changed main on the server, not on Riya's laptop. Her main only moves when she brings the news home with git pull. (-q keeps switch quiet.)",
+    "body": "So after a pull request is merged: `git switch main`, then `git pull`, and lassi arrives. Then `git branch -d lassi` tidies up the branch you no longer need.",
+    "note": "pull it home",
+    "doodle": "arrow"
+  },
+  {
+    "id": "git-prs-013",
+    "type": "predict",
+    "topic": "prs",
+    "level": 2,
+    "mood": "arcade",
+    "hook": "Boss round: the review fix, pushed from main. Where did it go?",
+    "start": "shop-with-server",
+    "setup": "git switch -q -c lassi\necho lassi >> menu.txt\ngit commit -q -am \"Add lassi\"\ngit push -q -u origin lassi\ngit switch -q main",
+    "scene": "Riya's lassi pull request is open. She's back on main, making the reviewer's fix.",
+    "code": "echo \"mango lassi\" >> menu.txt\ngit commit -qam \"Fix lassi\"\ngit push",
+    "options": [
+      "To ../server.git\n   ●●●●●●●..●●●●●●●  main -> main",
+      "To ../server.git\n   ●●●●●●●..●●●●●●●  lassi -> lassi",
+      "Everything up-to-date",
+      "error: failed to push some refs to '../server.git'"
+    ],
+    "answer": "To ../server.git\n   ●●●●●●●..●●●●●●●  main -> main",
+    "explanation": "git push sends the branch you're on: main. The fix skipped the review and landed straight on main, and the pull request never saw it.",
+    "body": "Before fixing anything for a review, check the star in `git branch`. Be on the pull request's branch (`git switch lassi`), then commit and push.",
+    "note": "which branch are you on?"
+  },
+  {
+    "id": "git-prs-014",
+    "type": "syntax",
+    "topic": "prs",
+    "level": 1,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: the Git half of a pull request, review round included.",
+    "code": "cd remote-test/shop\ngit switch -c vada-pav\necho \"vada pav\" >> menu.txt\ngit commit -am \"Add vada pav\"\ngit push -u origin vada-pav\necho \"pav bhaji\" >> menu.txt\ngit commit -am \"Add pav bhaji\"\ngit push\ngit branch -a",
+    "output": "Switched to a new branch 'vada-pav'\n[vada-pav ●●●●●●●] Add vada pav\n 1 file changed, 1 insertion(+)\nTo /home/riya/remote-test/server.git\n * [new branch]      vada-pav -> vada-pav\nbranch 'vada-pav' set up to track 'origin/vada-pav'.\n[vada-pav ●●●●●●●] Add pav bhaji\n 1 file changed, 1 insertion(+)\nTo /home/riya/remote-test/server.git\n   ●●●●●●●..●●●●●●●  vada-pav -> vada-pav\n  main\n* vada-pav\n  remotes/origin/main\n  remotes/origin/vada-pav",
+    "body": "Do the last topic's try-it first, then type these in a terminal. The first push sends the branch a pull request would be made from. The second is a review round: a new commit on the same branch, and the pull request would show it straight away. On GitHub, the website part comes next.",
+    "doodle": "rocket",
+    "quirk": "Your push lines show your own home folder, like /Users/riya/pr-test/server.git on a Mac.",
+    "setup": "mkdir remote-test\ncd remote-test\ngit init -q --bare server.git\ngit clone -q server.git shop 2> /dev/null\ncd shop\necho chai > menu.txt\ngit add menu.txt\ngit commit -q -m \"Add menu\"\ngit push -q -u origin main\ncd ~",
+    "scene": "Your remote-test folder from the last topic's try-it, with Add menu pushed."
+  }
+]
