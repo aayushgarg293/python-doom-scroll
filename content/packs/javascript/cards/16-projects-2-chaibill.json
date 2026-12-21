@@ -1,0 +1,109 @@
+[
+  {
+    "id": "js-projects-chaibill-01",
+    "type": "syntax",
+    "topic": "projects",
+    "series": "chaibill",
+    "level": 1,
+    "doodle": "chai",
+    "note": "prices in rupees",
+    "hook": "Every bill at the chai stall starts with a menu.",
+    "code": "const menu = {\n  chai: 20,\n  samosa: 25,\n};\nconst item = 'samosa';\nconsole.log(menu[item]);\nconsole.log(menu.chai * 2);",
+    "output": "25\n40",
+    "body": "An object makes a perfect menu: each dish is a key, and its price is the value. `menu.chai` works when you know the dish while writing the code. When the dish sits in a variable, like the `item` someone just ordered, use square brackets: `menu[item]`."
+  },
+  {
+    "id": "js-projects-chaibill-02",
+    "type": "predict",
+    "topic": "projects",
+    "series": "chaibill",
+    "level": 1,
+    "doodle": "samosa",
+    "hook": "One chai, one dosa. But dosa isn't on the menu.",
+    "code": "const menu = {\n  chai: 20, samosa: 25,\n};\nconst order = ['chai', 'dosa'];\nconst prices = order.map(\n  (item) => menu[item]);\nconsole.log(prices);",
+    "added": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "options": [
+      "[ 20, undefined ]",
+      "[ 20, 0 ]",
+      "[ 20 ]",
+      "Error"
+    ],
+    "answer": "[ 20, undefined ]",
+    "explanation": "Asking an object for a key it doesn't have gives undefined, not a crash. map still makes one price for every item, so the dosa's spot holds undefined.",
+    "body": "An order is now an array of dishes, and `map` swaps each dish for its price. Keep an eye on that undefined: add it to a number and you get `NaN`. A real stall would check the menu first, with `menu[item] ?? 0` or an `if`."
+  },
+  {
+    "id": "js-projects-chaibill-03",
+    "type": "quiz",
+    "topic": "projects",
+    "series": "chaibill",
+    "level": 1,
+    "doodle": "question",
+    "hook": "Add up this order with reduce. Which arrow goes inside?",
+    "code": "const menu = {\n  chai: 20, samosa: 25,\n};\nconst order = ['chai', 'samosa'];",
+    "options": [
+      "(sum, item) => sum + menu[item]",
+      "(sum, item) => sum + item",
+      "(sum, item) => menu[item]",
+      "(sum, item) => sum + menu.item"
+    ],
+    "answer": "(sum, item) => sum + menu[item]",
+    "explanation": "sum carries the total so far, and each round adds this item's price. The others glue the names together, keep only the last price, or look for a key called item, which gives NaN."
+  },
+  {
+    "id": "js-projects-chaibill-04",
+    "type": "predict",
+    "topic": "projects",
+    "series": "chaibill",
+    "level": 2,
+    "note": "1.1 = food + 10%",
+    "hook": "Add a 10% tip to a 45 rupee bill. Easy maths?",
+    "code": "const food = 45;\nconst pay = food * 1.1;\nconsole.log(pay);\nconsole.log(pay.toFixed(2));",
+    "added": [
+      2,
+      3,
+      4
+    ],
+    "options": [
+      "49.5\n49.50",
+      "49.50000000000001\n49.50",
+      "49.50000000000001\n49.5",
+      "49.5\n49.5"
+    ],
+    "answer": "49.50000000000001\n49.50",
+    "explanation": "Computers keep decimals with tiny errors, like 0.1 + 0.2, so a crumb shows up at the end. toFixed(2) rounds to exactly two decimals, the way money is written.",
+    "body": "Times `1.1` is the whole bill (1) plus 10% of it (0.1), in one step. The crumb isn't JavaScript being careless: nearly every language does it. Do the maths first, then call `toFixed(2)` only when you show the price, since it hands back text."
+  },
+  {
+    "id": "js-projects-chaibill-05",
+    "type": "bug",
+    "topic": "projects",
+    "series": "chaibill",
+    "level": 1,
+    "hook": "The food costs 45, yet the bill asks for 4.50.",
+    "code": "const food = 45;\nconst pay = food * 0.1;\nconst neat = pay.toFixed(2);\nconsole.log(`Food: ${food}`);\nconsole.log(`Pay: ${neat}`);",
+    "fix": "const food = 45;\nconst pay = food * 1.1;\nconst neat = pay.toFixed(2);\nconsole.log(`Food: ${food}`);\nconsole.log(`Pay: ${neat}`);",
+    "output": "Food: 45\nPay: 4.50",
+    "explanation": "Times 0.1 works out just the tip, 10% of 45. Times 1.1 keeps the whole 45 and adds the 10% on top, so the customer pays 49.50."
+  },
+  {
+    "id": "js-projects-chaibill-06",
+    "type": "syntax",
+    "topic": "projects",
+    "series": "chaibill",
+    "level": 1,
+    "doodle": "chai",
+    "tags": [
+      "try-it"
+    ],
+    "hook": "The whole chai stall bill. Open the stall and take orders!",
+    "code": "const menu = {\n  chai: 20,\n  samosa: 25,\n};\nconst order = ['chai', 'samosa'];\nconst add = (sum, item) =>\n  sum + menu[item];\nconst food = order.reduce(add, 0);\nconst pay = food * 1.1;\nconst neat = pay.toFixed(2);\nconsole.log(`Food: ${food}`);\nconsole.log(`Pay: ${neat}`);",
+    "output": "Food: 45\nPay: 49.50",
+    "body": "Make a file called `chaibill.js`, type this in and run `node chaibill.js`. Here the arrow has a name, `add`, and goes into reduce by name. Add a dish to the menu and more items to the order. Bonus: order a dosa, then beat the NaN with `(menu[item] ?? 0)`."
+  }
+]
