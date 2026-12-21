@@ -1,1 +1,146 @@
-[]
+[
+  {
+    "id": "dsa-interview-reverselist-01",
+    "type": "predict",
+    "topic": "interview",
+    "series": "reverselist",
+    "level": 2,
+    "hook": "Copy the values out and flip them. Is the chain reversed?",
+    "files": {
+      "node.py": "class Node:\n    def __init__(self, val,\n                 next=None):\n        self.val = val\n        self.next = next\n    def __repr__(self):\n        return f\"Node({self.val})\"\n"
+    },
+    "code": "from node import Node\nhead = Node(1, Node(2, Node(3)))\nvals, cur = [], head\nwhile cur:\n    vals.append(cur.val)\n    cur = cur.next\nprint(vals[::-1], head.next)",
+    "options": [
+      "[3, 2, 1] Node(2)",
+      "[3, 2, 1] None",
+      "[3, 2, 1] Node(3)",
+      "[1, 2, 3] Node(2)"
+    ],
+    "answer": "[3, 2, 1] Node(2)",
+    "explanation": "vals[::-1] flips only the copy. The arrows never moved, so head.next is still Node(2). And the copy costs O(n) extra memory.",
+    "body": "\"Reverse a linked list\" is one of the most asked linked-list questions. In an interview, say the simple idea first: copy the values into a list and read them backwards. It shows you understand the task. Then comes the follow-up: reverse the chain itself, by turning the arrows, with only O(1) extra memory."
+  },
+  {
+    "id": "dsa-interview-reverselist-02",
+    "type": "trace",
+    "topic": "interview",
+    "series": "reverselist",
+    "level": 2,
+    "note": "head never moves",
+    "hook": "Every arrow turns round. Where is head when it's done?",
+    "files": {
+      "node.py": "class Node:\n    def __init__(self, val,\n                 next=None):\n        self.val = val\n        self.next = next\n    def __repr__(self):\n        return f\"Node({self.val})\"\n"
+    },
+    "code": "from node import Node\nhead = Node(1, Node(2, Node(3)))\nprev, cur = None, head\nwhile cur:\n    nxt = cur.next\n    cur.next = prev\n    prev, cur = cur, nxt",
+    "watch": [
+      "head",
+      "prev",
+      "cur"
+    ],
+    "rows": [
+      [
+        "Node(1)",
+        "None",
+        "Node(1)"
+      ],
+      [
+        "Node(1)",
+        "Node(1)",
+        "Node(2)"
+      ],
+      [
+        "Node(1)",
+        "Node(2)",
+        "Node(3)"
+      ],
+      [
+        "Node(1)",
+        "Node(3)",
+        "None"
+      ]
+    ],
+    "blank": [
+      3,
+      0
+    ],
+    "options": [
+      "Node(1)",
+      "Node(3)",
+      "None",
+      "Node(2)"
+    ],
+    "answer": "Node(1)",
+    "explanation": "Nothing in the loop changes head, so it still names Node(1), which is now the last node. The new first node is prev, Node(3).",
+    "body": "The in-place answer you met earlier: save `nxt`, flip `cur.next` back to `prev`, step both forward. One pass, O(n), and only three extra names, O(1) memory. Notice the trap: `head` is left on the old first node, which now points at `None`. Whoever wants the reversed list needs `prev`."
+  },
+  {
+    "id": "dsa-interview-reverselist-03",
+    "type": "bug",
+    "topic": "interview",
+    "series": "reverselist",
+    "level": 2,
+    "hook": "Reverse three coaches, then print from head. Only one is left.",
+    "files": {
+      "node.py": "class Node:\n    def __init__(self, val,\n                 next=None):\n        self.val = val\n        self.next = next\n    def __repr__(self):\n        return f\"Node({self.val})\"\n",
+      "rev.py": "def reverse(head):\n    prev, cur = None, head\n    while cur:\n        nxt = cur.next\n        cur.next = prev\n        prev, cur = cur, nxt\n    return prev\n"
+    },
+    "code": "from node import Node\nfrom rev import reverse\nhead = Node(1, Node(2, Node(3)))\nreverse(head)\nprint(head, head.next)",
+    "fix": "from node import Node\nfrom rev import reverse\nhead = Node(1, Node(2, Node(3)))\nhead = reverse(head)\nprint(head, head.next)",
+    "output": "Node(1) None",
+    "explanation": "reverse hands back the new head, Node(3), but nothing caught it. head still names Node(1), now the last coach. Catch the answer: head = reverse(head).",
+    "body": "In an interview the loop goes in a function, `reverse(head)` in `rev.py`, and it ends with `return prev`, the new first node. The caller must keep that return value: the old head is now the tail."
+  },
+  {
+    "id": "dsa-interview-reverselist-04",
+    "type": "predict",
+    "topic": "interview",
+    "series": "reverselist",
+    "level": 2,
+    "hook": "Reverse an empty list, then a one-coach list. Any crash?",
+    "files": {
+      "node.py": "class Node:\n    def __init__(self, val,\n                 next=None):\n        self.val = val\n        self.next = next\n    def __repr__(self):\n        return f\"Node({self.val})\"\n",
+      "rev.py": "def reverse(head):\n    prev, cur = None, head\n    while cur:\n        nxt = cur.next\n        cur.next = prev\n        prev, cur = cur, nxt\n    return prev\n"
+    },
+    "code": "from node import Node\nfrom rev import reverse\nprint(reverse(None))\nsolo = reverse(Node(7))\nprint(solo, solo.next)",
+    "options": [
+      "None\nNode(7) None",
+      "Error",
+      "None\nNone None",
+      "None\nNode(7) Node(7)"
+    ],
+    "answer": "None\nNode(7) None",
+    "explanation": "With no nodes, while cur is false at once, so prev comes back as None. One node: its arrow flips to None and it is its own new head.",
+    "body": "Interviewers always ask about the **edge cases**, the smallest inputs: an empty list and a single node. Say them out loud and run them by hand through your code. Here the plain loop already handles both, so no extra `if` is needed. Code that starts with `head.next` would crash on the empty list."
+  },
+  {
+    "id": "dsa-interview-reverselist-05",
+    "type": "truefalse",
+    "topic": "interview",
+    "series": "reverselist",
+    "level": 3,
+    "mood": "arcade",
+    "hook": "Recursion can reverse a chain of 5,000 coaches too.",
+    "code": "def reverse(head):\n    if not head or not head.next:\n        return head\n    new_head = reverse(head.next)\n    head.next.next = head\n    head.next = None\n    return new_head",
+    "answer": "False",
+    "explanation": "Each node waits on its own call, so 5,000 nodes means 5,000 calls deep. Python stops near 1,000 with a RecursionError. The loop needs no stack: O(1) memory.",
+    "body": "The usual follow-up: \"Now do it with recursion.\" Read it as: reverse everything after me first, then make my next node point back at me (`head.next.next = head`) and cut my own arrow. No node or one node is the base case. Still O(n) time, but O(n) memory for the waiting calls.",
+    "proof": "class Node:\n    def __init__(self, val, next=None):\n        self.val = val\n        self.next = next\ndef reverse(head):\n    if not head or not head.next:\n        return head\n    new_head = reverse(head.next)\n    head.next.next = head\n    head.next = None\n    return new_head\nhead = None\nfor v in range(5000):\n    head = Node(v, head)\ntry:\n    reverse(head)\n    print(True)\nexcept RecursionError:\n    print(False)"
+  },
+  {
+    "id": "dsa-interview-reverselist-06",
+    "type": "syntax",
+    "topic": "interview",
+    "series": "reverselist",
+    "level": 2,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: the whole reversal, edge cases and all.",
+    "files": {
+      "node.py": "class Node:\n    def __init__(self, val,\n                 next=None):\n        self.val = val\n        self.next = next\n    def __repr__(self):\n        return f\"Node({self.val})\"\n"
+    },
+    "code": "from node import Node\ndef reverse(head):\n    prev, cur = None, head\n    while cur:\n        nxt = cur.next\n        cur.next = prev\n        prev, cur = cur, nxt\n    return prev\nhead = Node(1, Node(2, Node(3)))\nhead = reverse(head)\nprint(head, head.next.next)\nprint(reverse(None))",
+    "output": "Node(3) Node(1)\nNone",
+    "body": "Now write it in a real file, with `node.py` beside it, and say it the interview way: one pass, so O(n) time; three names, so O(1) extra memory. Catch the new head, and try the empty list. Then add the recursive version and check both give the same answer on five nodes."
+  }
+]

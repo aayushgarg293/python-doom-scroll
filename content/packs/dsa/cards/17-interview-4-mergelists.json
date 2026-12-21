@@ -1,1 +1,182 @@
-[]
+[
+  {
+    "id": "dsa-interview-mergelists-01",
+    "type": "quiz",
+    "topic": "interview",
+    "series": "mergelists",
+    "level": 2,
+    "hook": "Two sorted lists of marks. Why not just sorted(a + b)?",
+    "options": [
+      "It works, but ignores that both are sorted",
+      "It puts the marks in the wrong order",
+      "It crashes if the lengths differ",
+      "It drops marks found in both lists"
+    ],
+    "answer": "It works, but ignores that both are sorted",
+    "explanation": "sorted(a + b) is correct but costs O(n log n). Both lists are already in order, so one walk can merge them in O(n).",
+    "body": "Say the simple answer first: it's correct, and it shows you understand the task. Then the interviewer asks, \"Can you do better?\" The better idea uses what you were given: each list's front is its smallest item, so the smaller of the two fronts comes next overall."
+  },
+  {
+    "id": "dsa-interview-mergelists-02",
+    "type": "trace",
+    "topic": "interview",
+    "series": "mergelists",
+    "level": 2,
+    "hook": "Two fingers walk two sorted lists. Where is j after 7?",
+    "code": "a, b = [2, 7, 9], [4, 8, 10, 12]\ni, j, out = 0, 0, []\nwhile i < len(a) and j < len(b):\n    out.append(min(a[i], b[j]))\n    if a[i] <= b[j]: i += 1\n    else: j += 1",
+    "watch": [
+      "i",
+      "j",
+      "out"
+    ],
+    "rows": [
+      [
+        "0",
+        "0",
+        "[]"
+      ],
+      [
+        "1",
+        "0",
+        "[2]"
+      ],
+      [
+        "1",
+        "1",
+        "[2, 4]"
+      ],
+      [
+        "2",
+        "1",
+        "[2, 4, 7]"
+      ],
+      [
+        "2",
+        "2",
+        "[2, 4, 7, 8]"
+      ],
+      [
+        "3",
+        "2",
+        "[2, 4, 7, 8, 9]"
+      ]
+    ],
+    "blank": [
+      3,
+      1
+    ],
+    "options": [
+      "1",
+      "2",
+      "0",
+      "3"
+    ],
+    "answer": "1",
+    "explanation": "7 beat 8, so it came from a and only i moved. j stays on 8, waiting its turn. Each pass moves exactly one finger.",
+    "body": "Two **pointers**, `i` into `a` and `j` into `b`, mark each list's front. Take the smaller front with `min`, then move that finger on. Each pass takes one item, so n items in all cost O(n). Look at the last row: `a` ran out with 10 and 12 still waiting in `b`."
+  },
+  {
+    "id": "dsa-interview-mergelists-03",
+    "type": "predict",
+    "topic": "interview",
+    "series": "mergelists",
+    "level": 2,
+    "hook": "One list ran out. Glue on both leftovers. Does it crash?",
+    "code": "a, b = [2, 7, 9], [4, 8, 10, 12]\ni, j, out = 3, 2, [2, 4, 7, 8, 9]\nout += a[i:] + b[j:]\nprint(out)",
+    "added": [
+      2,
+      3,
+      4
+    ],
+    "options": [
+      "[2, 4, 7, 8, 9, 10, 12]",
+      "Error",
+      "[2, 4, 7, 8, 9]",
+      "[2, 4, 7, 8, 9, 8, 10, 12]"
+    ],
+    "answer": "[2, 4, 7, 8, 9, 10, 12]",
+    "explanation": "a[3:] starts past the end of a, but a slice never crashes: it's just []. b[2:] brings 10 and 12, already in order.",
+    "body": "Line 2 stands in for the loop: it stopped with `i` past the end of `a`. Leftovers are sorted and at least as big as everything taken, so they go at the end as they are. Because a slice past the end is empty, you can add both leftovers without asking which list ran out."
+  },
+  {
+    "id": "dsa-interview-mergelists-04",
+    "type": "syntax",
+    "topic": "interview",
+    "series": "mergelists",
+    "level": 2,
+    "note": "a fake first coach",
+    "hook": "A fake first node saves you a messy special case.",
+    "files": {
+      "node.py": "class Node:\n    def __init__(self, val,\n                 next=None):\n        self.val = val\n        self.next = next\n    def __repr__(self):\n        return f\"Node({self.val})\"\n"
+    },
+    "code": "from node import Node\ndummy = tail = Node(0)\nfor mark in [35, 60, 90]:\n    tail.next = Node(mark)\n    tail = tail.next\nprint(dummy.next, tail)",
+    "output": "Node(35) Node(90)",
+    "body": "Now the linked-list version. A **dummy node** (also called a **sentinel**) is a fake first node holding no real data. The new chain hangs off it, so the first node is added like every other, with no \"is it empty yet?\" check. `tail` sits on the last node, where the next one goes. The real answer starts at `dummy.next`."
+  },
+  {
+    "id": "dsa-interview-mergelists-05",
+    "type": "trace",
+    "topic": "interview",
+    "series": "mergelists",
+    "level": 3,
+    "mood": "arcade",
+    "hook": "Swap names so a holds the smaller front. Where's b?",
+    "files": {
+      "node.py": "class Node:\n    def __init__(self, val,\n                 next=None):\n        self.val = val\n        self.next = next\n    def __repr__(self):\n        return f\"Node({self.val})\"\n"
+    },
+    "code": "from node import Node\na, b = Node(2, Node(7)), Node(4)\ndummy = tail = Node(0)\nwhile a and b:\n    if b.val < a.val: a, b = b, a\n    tail.next = a\n    tail, a = a, a.next",
+    "watch": [
+      "a",
+      "b",
+      "tail"
+    ],
+    "rows": [
+      [
+        "Node(2)",
+        "Node(4)",
+        "Node(0)"
+      ],
+      [
+        "Node(7)",
+        "Node(4)",
+        "Node(2)"
+      ],
+      [
+        "None",
+        "Node(7)",
+        "Node(4)"
+      ]
+    ],
+    "blank": [
+      2,
+      1
+    ],
+    "options": [
+      "Node(7)",
+      "Node(4)",
+      "None",
+      "Node(2)"
+    ],
+    "answer": "Node(7)",
+    "explanation": "4 beat 7, so the names swapped: a took the 4 chain, b the 7 chain. tail hooked Node(4) on, a stepped to None, and the loop ended with 7 left.",
+    "body": "The merge on chains. If `b` has the smaller front, swap the names, so you always take from `a`: hook `a` onto `tail`, then step both forward. No new nodes are made; the old ones are just relinked. When one chain runs out, the loop stops and the other chain is left over."
+  },
+  {
+    "id": "dsa-interview-mergelists-06",
+    "type": "syntax",
+    "topic": "interview",
+    "series": "mergelists",
+    "level": 2,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: merge two sorted chains, leftovers and all.",
+    "files": {
+      "node.py": "class Node:\n    def __init__(self, val,\n                 next=None):\n        self.val = val\n        self.next = next\n    def __repr__(self):\n        return f\"Node({self.val})\"\n",
+      "test_merge.py": "from node import Node\nfrom main import merge\ndef test_merge():\n    m = merge(Node(1, Node(4)),\n              Node(2))\n    assert m.next.next.val == 4\n    assert not merge(None, None)\n"
+    },
+    "code": "from node import Node\ndef merge(a, b):\n    dummy = tail = Node(0)\n    while a and b:\n        if b.val < a.val:\n            a, b = b, a\n        tail.next = a\n        tail, a = a, a.next\n    tail.next = a or b\n    return dummy.next",
+    "pytest": "1 passed",
+    "body": "Write it in a real file, with `node.py` and the test beside it. `tail.next = a or b` hooks on the leftovers in one step: no copying. Each node is taken once, so O(n + m) time for chains of n and m nodes, and O(1) extra memory: just the dummy. Then test one empty chain."
+  }
+]
