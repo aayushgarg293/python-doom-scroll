@@ -85,6 +85,18 @@ class Recording(unittest.TestCase):
     def test_a_loop_that_never_runs_has_one_row(self) -> None:
         self.assertEqual(rows_of("n = 1\nwhile n > 5:\n    n -= 1", ["n"]), [["1"]])
 
+    def test_a_loop_inside_a_generator_goes_on_after_each_yield(self) -> None:
+        code = "def countdown(n):\n    while n > 0:\n        yield n\n        n -= 1\nfor k in countdown(3):\n    pass"
+        self.assertEqual(rows_of(code, ["n"]), [["3"], ["2"], ["1"], ["0"]])
+
+    def test_a_generator_left_unfinished_keeps_the_passes_it_made(self) -> None:
+        code = "def countdown(n):\n    while n > 0:\n        yield n\n        n -= 1\ngen = countdown(3)\nprint(next(gen), next(gen))"
+        self.assertEqual(rows_of(code, ["n"]), [["3"], ["2"]])
+
+    def test_a_generator_that_returns_inside_its_loop(self) -> None:
+        code = "def first(xs):\n    for x in xs:\n        yield x\n        return\nprint(list(first([4, 5])))"
+        self.assertEqual(rows_of(code, ["x"]), [[M], ["4"]])
+
     def test_no_loop(self) -> None:
         rows, why = tracecheck.record(vc.run_once, PY, {"code": "n = 1", "watch": ["n"]})
         self.assertIsNone(rows)

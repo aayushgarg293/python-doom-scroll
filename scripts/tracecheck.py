@@ -16,6 +16,8 @@ exist yet (a for loop's variable before the first pass) shows as MISSING.
 A pass ends when the loop goes back to its first line (the next round, or the
 final check that stops it), or leaves the loop some other way (break, return,
 the end of the program). Loops inside the traced loop are part of its passes.
+A loop inside a generator is followed across its yields: each yield only
+pauses the generator, so a pass can end on the next call to next().
 """
 
 from __future__ import annotations
@@ -28,7 +30,10 @@ MARK = "\x00TRACE"
 
 # Run with the card's code saved as main.py beside it; WATCH is filled in.
 HARNESS = r'''
-import ast as _ast, json as _json, sys as _sys
+import ast as _ast, dis as _dis, inspect as _inspect, json as _json, sys as _sys
+_GENERATOR = _inspect.CO_GENERATOR
+_YIELD = _dis.opmap["YIELD_VALUE"]
+_RESUME = _dis.opmap["RESUME"]
 _src = open("main.py", encoding="utf-8").read()
 _watch = WATCH
 _loops = [n for n in _ast.walk(_ast.parse(_src)) if isinstance(n, (_ast.For, _ast.While))]
@@ -56,6 +61,8 @@ def _local(frame, event, arg):
                 _snap(frame)
             st["done"] = True
     elif event == "return":
+        if _paused(frame):
+            return _local  # a generator paused at yield: its loop goes on when it's resumed
         if st["pending"]:
             _snap(frame)
         st["done"] = True
@@ -71,7 +78,18 @@ def _probe(frame, event, arg):
         return _local
     return _probe if st["frame"] is None else None
 
+def _paused(frame):
+    # A generator's frame "returns" at every yield (it then stands on the
+    # instruction just after it); it has really finished only when it didn't
+    # stop at a yield.
+    if not frame.f_code.co_flags & _GENERATOR:
+        return False
+    code, at = frame.f_code.co_code, frame.f_lasti
+    return code[at] == _YIELD or (code[at] == _RESUME and at >= 2 and code[at - 2] == _YIELD)
+
 def _start(frame, event, arg):
+    if not _st["done"] and frame is _st["frame"]:
+        return _local  # the traced generator, resumed
     if _st["done"] or _st["frame"] is not None or frame.f_code.co_filename != "main.py":
         return None
     return _probe
