@@ -1,0 +1,327 @@
+[
+  {
+    "id": "js-async-001",
+    "type": "syntax",
+    "topic": "async",
+    "level": 1,
+    "doodle": "chai",
+    "note": "the queue keeps moving",
+    "hook": "Order chai, get a token. The line keeps moving.",
+    "code": "console.log('Token 7: chai');\nsetTimeout(() => {\n  console.log('Token 7 ready!');\n}, 200);\nconsole.log('Next in line');",
+    "output": "Token 7: chai\nNext in line\nToken 7 ready!",
+    "body": "`setTimeout` takes two things: a function to run later, and how long to wait in **milliseconds** (thousandths of a second: 1000 is one second). It doesn't stop your program. JavaScript books the job and goes straight on, like a chai stall that hands you a token and serves the next person. When the time is up, your function runs."
+  },
+  {
+    "id": "js-async-002",
+    "type": "predict",
+    "topic": "async",
+    "level": 1,
+    "doodle": "question",
+    "hook": "Toss now, see the result in 100 ms. What prints?",
+    "code": "console.log('Toss!');\nsetTimeout(() => {\n  console.log('Heads');\n}, 100);\nconsole.log('Wait for it...');",
+    "options": [
+      "Toss!\nHeads\nWait for it...",
+      "Toss!\nWait for it...\nHeads",
+      "Toss!\nWait for it...",
+      "Heads\nToss!\nWait for it..."
+    ],
+    "answer": "Toss!\nWait for it...\nHeads",
+    "explanation": "setTimeout doesn't pause anything. It books Heads for 100 ms later, and the next line runs straight away. So Wait for it... beats Heads, even though it's written below it."
+  },
+  {
+    "id": "js-async-003",
+    "type": "predict",
+    "topic": "async",
+    "level": 1,
+    "hook": "Zero milliseconds. Surely that means right now?",
+    "code": "setTimeout(() => {\n  console.log('Chai');\n}, 0);\nconsole.log('Samosa');\nconsole.log('Dosa');",
+    "options": [
+      "Chai\nSamosa\nDosa",
+      "Samosa\nChai\nDosa",
+      "Samosa\nDosa\nChai",
+      "Samosa\nDosa"
+    ],
+    "answer": "Samosa\nDosa\nChai",
+    "explanation": "A timer never cuts in. Even with 0 ms it waits until every line of the file has run, so Samosa and Dosa print first and Chai comes last."
+  },
+  {
+    "id": "js-async-004",
+    "type": "truefalse",
+    "topic": "async",
+    "level": 1,
+    "hook": "A timer set to 0 ms runs before the next line.",
+    "answer": "False",
+    "explanation": "0 ms means \"as soon as you're free\", and JavaScript isn't free until the code in front of it has finished. So the next line, and every line after it, runs first.",
+    "proof": "let ran = false;\nsetTimeout(() => {\n  ran = true;\n}, 0);\nconsole.log(ran);"
+  },
+  {
+    "id": "js-async-005",
+    "type": "predict",
+    "topic": "async",
+    "level": 1,
+    "doodle": "samosa",
+    "hook": "Dosa was ordered first. Whose plate comes out first?",
+    "code": "setTimeout(() => {\n  console.log('Dosa');\n}, 200);\nsetTimeout(() => {\n  console.log('Chai');\n}, 50);\nconsole.log('Orders in');",
+    "options": [
+      "Dosa\nChai\nOrders in",
+      "Orders in\nDosa\nChai",
+      "Orders in\nChai\nDosa",
+      "Chai\nDosa\nOrders in"
+    ],
+    "answer": "Orders in\nChai\nDosa",
+    "explanation": "Both timers wait while Orders in prints. Then the shorter wait wins: chai's 50 ms runs out before dosa's 200 ms, whichever was set first.",
+    "body": "Two timers with the *same* wait are different: they run in the order you set them."
+  },
+  {
+    "id": "js-async-006",
+    "type": "predict",
+    "topic": "async",
+    "level": 2,
+    "hook": "Three timers from one loop. Which number shows first?",
+    "code": "for (const cups of [3, 1, 2]) {\n  setTimeout(() => {\n    console.log(cups);\n  }, cups * 50);\n}",
+    "options": [
+      "3\n1\n2",
+      "1\n2\n3",
+      "3\n2\n1",
+      "Error"
+    ],
+    "answer": "1\n2\n3",
+    "explanation": "Each number waits cups * 50 ms: 1 waits 50, 2 waits 100, 3 waits 150. The loop sets all three at once, so they come out shortest wait first: sorted!"
+  },
+  {
+    "id": "js-async-007",
+    "type": "bug",
+    "topic": "async",
+    "level": 1,
+    "doodle": "bug",
+    "hook": "Chai due in 100 ms. Instead: instant chai, then a crash.",
+    "code": "const brew = () => {\n  console.log('Chai ready');\n};\nconsole.log('Token 9');\nsetTimeout(brew(), 100);",
+    "fix": "const brew = () => {\n  console.log('Chai ready');\n};\nconsole.log('Token 9');\nsetTimeout(brew, 100);",
+    "error": "TypeError",
+    "explanation": "brew() with brackets runs brew right now and hands setTimeout its result, undefined. setTimeout needs the function itself, so pass brew without brackets and let the timer call it later."
+  },
+  {
+    "id": "js-async-008",
+    "type": "syntax",
+    "topic": "async",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "A promise is a token for a value that comes later.",
+    "code": "const token =\n  Promise.resolve('chai');\nconsole.log(token);",
+    "output": "Promise { 'chai' }",
+    "body": "Slow jobs, like fetching data from the internet, hand you a **promise** straight away: a receipt for a value that's on its way. A promise is always in one of three states: **pending** (still waiting), **fulfilled** (done, holding its value) or **rejected** (it failed, holding an error). `Promise.resolve` makes one that's already fulfilled, so Node shows the value inside."
+  },
+  {
+    "id": "js-async-009",
+    "type": "quiz",
+    "topic": "async",
+    "level": 1,
+    "doodle": "question",
+    "hook": "Node shows Promise { <pending> }. What does that tell you?",
+    "options": [
+      "The value isn't ready yet",
+      "The job failed",
+      "The value is ready inside",
+      "The promise is broken"
+    ],
+    "answer": "The value isn't ready yet",
+    "explanation": "Pending means still waiting, like a token for chai that's still brewing. A ready one is fulfilled and shows its value; a failed one is rejected and holds an error."
+  },
+  {
+    "id": "js-async-010",
+    "type": "syntax",
+    "topic": "async",
+    "level": 1,
+    "hook": "Tell the promise: call me when it's ready.",
+    "code": "const token =\n  Promise.resolve('chai');\ntoken.then((drink) => {\n  console.log(`Got my ${drink}`);\n});",
+    "output": "Got my chai",
+    "body": "`.then()` takes a function. When the promise is fulfilled, it calls that function with the value inside, here `'chai'`, which lands in `drink`. It's the same trick as `setTimeout` and `forEach`: you hand over a function, and someone else calls it at the right moment."
+  },
+  {
+    "id": "js-async-011",
+    "type": "predict",
+    "topic": "async",
+    "level": 2,
+    "hook": "The chai is already made. Does then run straight away?",
+    "code": "const token =\n  Promise.resolve('chai');\ntoken.then((drink) => {\n  console.log(drink);\n});\nconsole.log('Waiting');",
+    "options": [
+      "chai\nWaiting",
+      "Waiting\nchai",
+      "Promise { 'chai' }\nWaiting",
+      "Waiting"
+    ],
+    "answer": "Waiting\nchai",
+    "explanation": "Even a fulfilled promise never calls your function in the middle of other code. .then books it for when the current code is done, so Waiting prints first."
+  },
+  {
+    "id": "js-async-012",
+    "type": "predict",
+    "topic": "async",
+    "level": 1,
+    "hook": "It says return 'chai'. So why doesn't it print chai?",
+    "code": "async function brew() {\n  return 'chai';\n}\nconsole.log(brew());",
+    "options": [
+      "chai",
+      "'chai'",
+      "Promise { 'chai' }",
+      "undefined"
+    ],
+    "answer": "Promise { 'chai' }",
+    "explanation": "An async function always hands back a promise, never the plain value. Its return value goes inside that promise, so the log shows the token, not the chai.",
+    "body": "Write `async` before `function` (or before an arrow's brackets: `async () => ...`) to make an **async function**: one that's allowed to wait for slow things inside. Because it might take a while, its caller always gets a promise back."
+  },
+  {
+    "id": "js-async-013",
+    "type": "syntax",
+    "topic": "async",
+    "level": 1,
+    "doodle": "tick",
+    "note": "await = wait, then unwrap",
+    "hook": "One word takes the chai out of the token.",
+    "code": "const brew = async () => 'chai';\nconst cup = await brew();\nconsole.log(cup);",
+    "output": "chai",
+    "body": "`await` goes in front of a promise. It waits until the promise is fulfilled, then hands you the value inside, so `cup` holds `'chai'`, not a promise. `await` works inside an `async` function, or at the top of a file like this one."
+  },
+  {
+    "id": "js-async-014",
+    "type": "predict",
+    "topic": "async",
+    "level": 2,
+    "hook": "brew has to wait for the kettle. Peek at it early?",
+    "code": "const boil = async () => 'hot';\nasync function brew() {\n  await boil();\n  return 'chai';\n}\nconsole.log(brew());",
+    "options": [
+      "chai",
+      "Promise { 'chai' }",
+      "Promise { <pending> }",
+      "Promise { 'hot' }"
+    ],
+    "answer": "Promise { <pending> }",
+    "explanation": "brew stops at its await, and hands back its promise at once. Nothing awaits brew, so the log looks while it's still waiting: pending. Writing await brew() would print chai."
+  },
+  {
+    "id": "js-async-015",
+    "type": "syntax",
+    "topic": "async",
+    "level": 1,
+    "doodle": "sparkle",
+    "note": "a recipe: copy it",
+    "hook": "Want your code to really pause? Copy this little recipe.",
+    "code": "const wait = (ms) => new Promise(\n  (done) => setTimeout(done, ms));\nconsole.log('Boil water');\nawait wait(200);\nconsole.log('Chai ready');",
+    "output": "Boil water\nChai ready",
+    "body": "Lines 1–2 make `wait(ms)`: it gives back a promise that's fulfilled after `ms` milliseconds. Copy it as it is; you don't need to follow every bracket yet. (`new Promise` makes a fresh token, and `setTimeout` calls `done` to mark it ready.) With `await`, the code below truly waits 200 ms before it runs."
+  },
+  {
+    "id": "js-async-016",
+    "type": "bug",
+    "topic": "async",
+    "level": 1,
+    "doodle": "bug",
+    "hook": "The chai takes 100 ms. The screen says pending instead.",
+    "code": "const wait = (ms) => new Promise(\n  (done) => setTimeout(done, ms));\nconst brew = async () => {\n  await wait(100);\n  return 'chai';\n};\nconsole.log(brew());",
+    "fix": "const wait = (ms) => new Promise(\n  (done) => setTimeout(done, ms));\nconst brew = async () => {\n  await wait(100);\n  return 'chai';\n};\nconsole.log(await brew());",
+    "output": "Promise { <pending> }",
+    "explanation": "brew() hands back its token at once, and the log shows it while the chai is still brewing. Put await before brew() and the log waits the 100 ms, then gets chai."
+  },
+  {
+    "id": "js-async-017",
+    "type": "truefalse",
+    "topic": "async",
+    "level": 2,
+    "hook": "While your code awaits, nothing else can run.",
+    "answer": "False",
+    "explanation": "await pauses only the code after it. Meanwhile JavaScript is free, so timers go off and other jobs carry on, like the chai stall serving others while your order brews.",
+    "proof": "const wait = (ms) => new Promise(\n  (done) => setTimeout(done, ms));\nlet nothingRan = true;\nsetTimeout(() => {\n  nothingRan = false;\n}, 50);\nawait wait(100);\nconsole.log(nothingRan);"
+  },
+  {
+    "id": "js-async-018",
+    "type": "order",
+    "topic": "async",
+    "level": 1,
+    "hook": "Two chai, one await at a time. Put the bill in order.",
+    "code": "const price = async () => 15;\nlet bill = await price();\nconsole.log('Bill:', bill);\nbill += await price();\nconsole.log('Bill:', bill);",
+    "output": "Bill: 15\nBill: 30",
+    "explanation": "price must exist before it's awaited, and bill before it's logged. The first log shows one chai, 15; then a second await adds another 15, and the last log shows 30."
+  },
+  {
+    "id": "js-async-019",
+    "type": "syntax",
+    "topic": "async",
+    "level": 1,
+    "hook": "A promise that fails? Catch it like any other crash.",
+    "code": "const load = async (text) =>\n  JSON.parse(text);\ntry {\n  await load('{dish}');\n} catch (error) {\n  console.log(error.name);\n}",
+    "output": "SyntaxError",
+    "body": "`'{dish}'` isn't valid JSON, so `JSON.parse` crashes inside `load`, and `load`'s promise is **rejected**. `await` turns that rejection back into a normal crash, right on its own line, so the `try` / `catch` around it catches it, just as in topic 13. No `await`, no catch."
+  },
+  {
+    "id": "js-async-020",
+    "type": "bug",
+    "topic": "async",
+    "level": 2,
+    "hook": "The try and catch are right there. Why the crash?",
+    "code": "const load = async (text) =>\n  JSON.parse(text);\ntry {\n  load('chai, 2');\n} catch (error) {\n  console.log('Bad order');\n}",
+    "fix": "const load = async (text) =>\n  JSON.parse(text);\ntry {\n  await load('chai, 2');\n} catch (error) {\n  console.log('Bad order');\n}",
+    "error": "SyntaxError",
+    "explanation": "Without await, load's failure stays tucked inside the promise it hands back, so nothing crashes inside try. Node finds that rejected promise afterwards, with no one handling it, and stops. With await, the failure lands inside try."
+  },
+  {
+    "id": "js-async-021",
+    "type": "predict",
+    "topic": "async",
+    "level": 2,
+    "hook": "This promise fails, and nobody's listening. Does anyone notice?",
+    "code": "const brew = async () => {\n  throw new Error('No milk');\n};\nbrew();\nconsole.log('Next order');",
+    "options": [
+      "Next order",
+      "Error",
+      "No milk\nNext order",
+      "Nothing at all"
+    ],
+    "answer": "Error",
+    "error": "Error",
+    "explanation": "brew's failure goes into its promise, so Next order still prints. But no await or catch ever takes that rejected promise, so Node stops the program with Error: No milk.",
+    "body": "A rejected promise that nobody handles is called an **unhandled rejection**. Node treats it as a crash, just like an error you never caught. So `await` what an async function gives back, and put a `try` around it if it might fail. Otherwise its failure stays hidden until the whole program stops."
+  },
+  {
+    "id": "js-async-022",
+    "type": "syntax",
+    "topic": "async",
+    "level": 2,
+    "doodle": "train",
+    "hook": "Cook the whole order at once, then wait for every plate.",
+    "code": "const cook = async (dish) =>\n  `${dish} ready`;\nconst food = await Promise.all([\n  cook('chai'),\n  cook('dosa'),\n]);\nconsole.log(food);",
+    "output": "[ 'chai ready', 'dosa ready' ]",
+    "body": "`Promise.all` takes an array of promises and gives back one promise, fulfilled when *all* of them are. `await` it, and you get an array of their values, in the same order you listed them, even if dosa finishes first. Slow jobs run side by side, so two 100 ms waits take about 100 ms, not 200."
+  },
+  {
+    "id": "js-async-023",
+    "type": "predict",
+    "topic": "async",
+    "level": 2,
+    "mood": "arcade",
+    "doodle": "game",
+    "hook": "Boss level: a timer, an await and gems that keep changing.",
+    "code": "let gems = 1;\nsetTimeout(() => {\n  console.log('Late:', gems);\n}, 100);\nconst loot = async () => 5;\ngems += await loot();\nconsole.log('Now:', gems);",
+    "options": [
+      "Late: 1\nNow: 6",
+      "Now: 6\nLate: 1",
+      "Now: 6\nLate: 6",
+      "Now: Promise { 5 }\nLate: 1"
+    ],
+    "answer": "Now: 6\nLate: 6",
+    "explanation": "The timer books its log for 100 ms later. await loot() hands back 5 straight away, so gems becomes 6 and Now: 6 prints. When the timer finally runs, it reads gems as it is then: 6."
+  },
+  {
+    "id": "js-async-024",
+    "type": "syntax",
+    "topic": "async",
+    "level": 1,
+    "doodle": "rocket",
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: a chai stall that cooks two orders at once.",
+    "code": "const wait = (ms) => new Promise(\n  (done) => setTimeout(done, ms));\nconst cook = async (dish, ms) => {\n  await wait(ms);\n  console.log(`${dish} done`);\n  return `${dish} ready`;\n};\nconst food = await Promise.all([\n  cook('Chai', 200),\n  cook('Samosa', 100),\n]);\nconsole.log(food);",
+    "output": "Samosa done\nChai done\n[ 'Chai ready', 'Samosa ready' ]",
+    "body": "Make a file called `token.js`, type this in and run `node token.js`. Then play: change the waits and watch which dish is done first, or add a third dish. Then make `cook` throw a `new Error` for one dish, and wrap the `await` in a `try` / `catch` that logs `error.message`."
+  }
+]
