@@ -130,6 +130,46 @@
         "haldi",
         "peacock"
       ]
+    },
+    {
+      "id": "heaps",
+      "title": "Heaps: heapq",
+      "order": 13,
+      "colors": [
+        "neel",
+        "gulabi",
+        "mint"
+      ]
+    },
+    {
+      "id": "greedy",
+      "title": "Greedy",
+      "order": 14,
+      "colors": [
+        "peacock",
+        "cobalt",
+        "haldi"
+      ]
+    },
+    {
+      "id": "dp",
+      "title": "Dynamic programming",
+      "order": 15,
+      "colors": [
+        "gulabi",
+        "sindoor",
+        "neel"
+      ]
+    },
+    {
+      "id": "graphs",
+      "title": "Graphs",
+      "order": 16,
+      "colors": [
+        "cobalt",
+        "haldi",
+        "sindoor"
+      ]
     }
   ],
   "sprinkleTopics": [
@@ -165,6 +205,10 @@
     "cards/10-binarysearch.json",
     "cards/11-trees.json",
     "cards/12-bfsdfs.json",
+    "cards/13-heaps.json",
+    "cards/14-greedy.json",
+    "cards/15-dp.json",
+    "cards/16-graphs.json",
     "cards/history.json",
     "cards/world.json"
   ]

@@ -15,12 +15,16 @@ import sorting from './cards/09-sorting.json';
 import binarysearch from './cards/10-binarysearch.json';
 import trees from './cards/11-trees.json';
 import bfsdfs from './cards/12-bfsdfs.json';
+import heaps from './cards/13-heaps.json';
+import greedy from './cards/14-greedy.json';
+import dp from './cards/15-dp.json';
+import graphs from './cards/16-graphs.json';
 import history from './cards/history.json';
 import world from './cards/world.json';
 
 const dsaPack: Pack = {
   manifest: manifest as PackManifest,
-  cards: [...bigo, ...arrays, ...strings, ...hashing, ...stacks, ...queues, ...linkedlists, ...recursion, ...sorting, ...binarysearch, ...trees, ...bfsdfs, ...history, ...world] as Card[],
+  cards: [...bigo, ...arrays, ...strings, ...hashing, ...stacks, ...queues, ...linkedlists, ...recursion, ...sorting, ...binarysearch, ...trees, ...bfsdfs, ...heaps, ...greedy, ...dp, ...graphs, ...history, ...world] as Card[],
 };
 
 export default dsaPack;
