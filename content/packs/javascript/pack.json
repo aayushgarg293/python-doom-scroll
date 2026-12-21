@@ -211,6 +211,9 @@
     "cards/08-arrays.json",
     "cards/09-loops.json",
     "cards/10-functions.json",
+    "cards/11-objects.json",
+    "cards/12-arraymethods.json",
+    "cards/13-errors.json",
     "cards/history.json",
     "cards/world.json",
     "cards/web.json"

@@ -13,13 +13,16 @@ import ifelse from './cards/07-ifelse.json';
 import arrays from './cards/08-arrays.json';
 import loops from './cards/09-loops.json';
 import functions from './cards/10-functions.json';
+import objects from './cards/11-objects.json';
+import arraymethods from './cards/12-arraymethods.json';
+import errors from './cards/13-errors.json';
 import history from './cards/history.json';
 import world from './cards/world.json';
 import web from './cards/web.json';
 
 const javascriptPack: Pack = {
   manifest: manifest as PackManifest,
-  cards: [...basics, ...variables, ...numbers, ...strings, ...comparisons, ...truthy, ...ifelse, ...arrays, ...loops, ...functions, ...history, ...world, ...web] as Card[],
+  cards: [...basics, ...variables, ...numbers, ...strings, ...comparisons, ...truthy, ...ifelse, ...arrays, ...loops, ...functions, ...objects, ...arraymethods, ...errors, ...history, ...world, ...web] as Card[],
 };
 
 export default javascriptPack;
