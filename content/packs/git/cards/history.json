@@ -68,5 +68,123 @@
     "level": 1,
     "hook": "Git's inventor handed it over after about four months.",
     "body": "Linus Torvalds wanted to get back to Linux. So in July 2005 he passed Git into the care of Junio Hamano, one of its early helpers. Junio has led Git ever since, and was still its maintainer at Git's 20th birthday in 2025. A **maintainer** decides which changes get in."
+  },
+  {
+    "id": "git-history-009",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "bug",
+    "hook": "One delete command nearly wiped out Toy Story 2.",
+    "body": "Around 1998, while Pixar was making *Toy Story 2*, someone ran an `rm` command that deletes whole folders on the film's files. Most of the movie vanished, and the backups turned out to be broken. The rescue: Galyn Susman, working from home after having a baby, had a copy on her home computer. Only a few days' work was lost."
+  },
+  {
+    "id": "git-history-010",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "note": "small tools, big ideas",
+    "hook": "Unix grew from one idea: small tools that work together.",
+    "body": "At Bell Labs, Doug McIlroy spent years asking for a way to plug programs into each other. In 1973, Ken Thompson added one to Unix: the **pipe**, written `|`, which feeds one command's output into the next. In 1978, McIlroy wrote the idea down: \"Make each program do one thing well.\" That's why `ls` only lists and `cat` only shows."
+  },
+  {
+    "id": "git-history-011",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "squiggle",
+    "hook": "Early Unix made you type five letters to change folder.",
+    "body": "In early Unix, the command to change folder was `chdir`, short for *change directory*. (**Directory** is the older word for folder.) A Unix manual page from 1974 still lists it that way. By the end of the 1970s, shells had shortened it to `cd`. Unix people loved short names: `ls`, `cp`, `mv` and `rm` save keystrokes too."
+  },
+  {
+    "id": "git-history-012",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "speech",
+    "hook": "Git had a twin, born the same month for the same reason.",
+    "body": "When Linux lost free use of BitKeeper in April 2005, Linus Torvalds wasn't the only one to start coding. About two weeks later, Olivia Mackall announced **Mercurial**, another tool keeping a full copy of a project's history on every computer. Its command is `hg`, the chemical symbol for mercury. Git became far more popular, but Mercurial is still in use."
+  },
+  {
+    "id": "git-history-013",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "sparkle",
+    "hook": "Git turned 1.0 eight months after it was born.",
+    "body": "Software often gets the number **1.0** when its makers think it's ready for everyone. Git's came on 21 December 2005, about eight months after its first commit, announced by Junio Hamano. Hardly anything changed that day: the people building Linux had already been saving their daily work with Git for months."
+  },
+  {
+    "id": "git-history-014",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "note": "about 50, then a blank line",
+    "hook": "A blog post from 2008 still shapes how people write commits.",
+    "body": "A **commit message** is the short note you attach to each save. In April 2008, programmer Tim Pope blogged some advice: start with a summary of about 50 characters, leave a blank line, then add any details, wrapped at 72 characters. Write the summary like an instruction: \"Fix bug\", not \"Fixed bug\". People still call it the 50/72 rule."
+  },
+  {
+    "id": "git-history-015",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "bug",
+    "hook": "In 2017, two different files got the same fingerprint.",
+    "body": "Git names every commit with a fingerprint worked out from its contents, using a recipe called **SHA-1**. In February 2017, researchers from Google and CWI Amsterdam made two different PDF files with the same SHA-1. They called it SHAttered. By May, Git could spot that trick, and it has since begun moving to a stronger recipe, SHA-256."
+  },
+  {
+    "id": "git-history-016",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "arrow",
+    "hook": "Your project starts on main. Until 2020, it was master.",
+    "body": "Every Git project starts with one line of work, called a **branch**. For fifteen years Git named the first one `master`. In July 2020, Git 2.28 added a setting, `init.defaultBranch`, so you can choose the name yourself. From 1 October 2020, new projects made on GitHub start on `main`, and many people now use `main` everywhere."
+  },
+  {
+    "id": "git-history-017",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "book",
+    "hook": "The word diff is older than Git by about 30 years.",
+    "body": "Douglas McIlroy and James Hunt built **diff** at Bell Labs, and it came with Unix in 1974. It compares two files and lists only the lines that changed. In 1990, Wayne Davison designed the style with `+` and `-` lines, called **unified diff**. That's the style `git diff` shows you today: the same idea, fifty years on."
+  },
+  {
+    "id": "git-history-018",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "note": "o-r-t, not a typo",
+    "hook": "The word ort on every merge is a programmer's joke.",
+    "body": "A merge prints `Merge made by the 'ort' strategy.` A **strategy** is Git's recipe for joining work. Elijah Newren wrote ort to replace the old one, `recursive`, and it became the default in Git 2.34, in November 2021. The name is short for \"Ostensibly Recursive's Twin\": a faster look-alike. He also liked that `git merge -s ort` reads like \"sort\"."
+  },
+  {
+    "id": "git-history-019",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "arrow",
+    "hook": "Before 2019, there was no git switch at all.",
+    "body": "For years, `git checkout` did two very different jobs: hop to another branch, and undo changes to a file. Mixing them up confused plenty of people. So in August 2019, Git 2.23 split the work into two new commands: `git switch` for branches and `git restore` for files. `checkout` still works, so you'll meet it in older guides."
+  },
+  {
+    "id": "git-history-020",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "speech",
+    "hook": "Pull requests are older than GitHub. They began as emails.",
+    "body": "In July 2005, Ryan Anderson added a small script to Git, `git-request-pull-script`. It wrote a short message asking someone to pull your changes, for you to send by email. Today it's the command `git request-pull`. In February 2008, GitHub turned the idea into a button, announced with a blog post titled \"Oh yeah, there's pull requests now\"."
+  },
+  {
+    "id": "git-history-021",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "note": "small and often",
+    "doodle": "arrow",
+    "hook": "Merging a little, many times a day, was once a radical idea.",
+    "body": "Joining everyone's work often, not in one scary lump, has a name: **continuous integration**, or **CI**. Grady Booch used the phrase in the early 1990s. Later that decade, Kent Beck's **Extreme Programming** made it a rule: merge small changes several times a day, and run the tests each time. The automatic checks on a pull request are CI at work."
   }
 ]

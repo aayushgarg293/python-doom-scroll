@@ -1,6 +1,6 @@
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
-import { showTabs, tokenizeLine } from '../engine/highlight';
+import { codeTokens, showTabs } from '../engine/highlight';
 import { parseTable } from '../engine/table';
 import { typedLines } from '../engine/typed';
 import { cream, fonts, ink, type Skin } from '../theme';
@@ -11,6 +11,8 @@ interface Props {
   code: string;
   skin: Skin;
   language?: string;
+  /** The pack's prompt ("$ "), drawn before each line. */
+  prompt?: string;
   /** Typed-in text for code that calls input(). */
   stdin?: string;
   /** Lines (1-based) that are new in this part of a series: marked with a +, the rest dimmed a little. */
@@ -18,7 +20,7 @@ interface Props {
   compact?: boolean;
 }
 
-export function CodeBlock({ code, skin, language, stdin, added, compact }: Props) {
+export function CodeBlock({ code, skin, language, prompt, stdin, added, compact }: Props) {
   const lines = code.split('\n');
   const c = skin.code;
   const fresh = new Set(added ?? []);
@@ -42,8 +44,8 @@ export function CodeBlock({ code, skin, language, stdin, added, compact }: Props
                 style={[styles.code, { color: c.text }, compact && styles.codeCompact, added && !fresh.has(i + 1) && styles.older]}
               >
                 {added ? <Text style={{ color: c.colors.string }}>{fresh.has(i + 1) ? '+ ' : '  '}</Text> : null}
-                {tokenizeLine(line, language).map((t, j) => (
-                  <Text key={j} style={{ color: c.colors[t.kind], fontStyle: t.kind === 'comment' ? 'italic' : 'normal' }}>
+                {codeTokens(line, language, prompt).map((t, j) => (
+                  <Text key={j} style={{ color: c.colors[t.kind], fontStyle: t.kind === 'comment' && !t.prompt ? 'italic' : 'normal' }}>
                     {t.text}
                   </Text>
                 ))}

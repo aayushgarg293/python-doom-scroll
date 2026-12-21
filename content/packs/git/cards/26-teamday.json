@@ -1,0 +1,143 @@
+[
+  {
+    "id": "git-teamday-001",
+    "type": "syntax",
+    "topic": "teamday",
+    "series": "teamday",
+    "level": 1,
+    "hook": "Morning on the team: pull before you touch anything.",
+    "start": "shop-team",
+    "setup": "echo chai > ~/arjun/chai-shop/drinks.txt\ngit -C ~/arjun/chai-shop add drinks.txt\ngit -C ~/arjun/chai-shop commit -q -m \"Add drinks\"\ngit -C ~/arjun/chai-shop push -q",
+    "scene": "Overnight, Arjun pushed a new file, drinks.txt. Riya hasn't pulled yet.",
+    "code": "git pull",
+    "output": "From ../server\n   ●●●●●●●..●●●●●●●  main       -> origin/main\nUpdating ●●●●●●●..●●●●●●●\nFast-forward\n drinks.txt | 1 +\n 1 file changed, 1 insertion(+)\n create mode 100644 drinks.txt",
+    "body": "A team day starts with `git pull`, so you build on everyone's latest work, not yesterday's. Here it brings in Arjun's overnight commit: `Fast-forward` means main simply moved ahead, and `create mode` means `drinks.txt` is a new file. Riya's copy now matches the server.",
+    "note": "pull first, then work",
+    "doodle": "chai"
+  },
+  {
+    "id": "git-teamday-002",
+    "type": "predict",
+    "topic": "teamday",
+    "series": "teamday",
+    "level": 1,
+    "hook": "Today's job gets its own branch. Where is Riya now?",
+    "start": "shop-team",
+    "setup": "echo chai > ~/arjun/chai-shop/drinks.txt\ngit -C ~/arjun/chai-shop add drinks.txt\ngit -C ~/arjun/chai-shop commit -q -m \"Add drinks\"\ngit -C ~/arjun/chai-shop push -q\ngit pull -q",
+    "scene": "Riya pulled Arjun's drinks.txt. Today's job: add lassi to it.",
+    "code": "git switch -c lassi\ngit branch",
+    "options": [
+      "Switched to a new branch 'lassi'\n* lassi\n  main",
+      "Switched to a new branch 'lassi'\n  lassi\n* main",
+      "Switched to a new branch 'lassi'\n* lassi"
+    ],
+    "answer": "Switched to a new branch 'lassi'\n* lassi\n  main",
+    "explanation": "-c makes the branch and hops onto it, so the * sits on lassi. main is still there, untouched: it's what the team shares. git branch lists names in A to Z order.",
+    "body": "One job, one branch. Riya's lassi work stays off `main` until the team has looked at it, so a half-done change never gets in anyone's way."
+  },
+  {
+    "id": "git-teamday-003",
+    "type": "predict",
+    "topic": "teamday",
+    "series": "teamday",
+    "level": 1,
+    "hook": "Lassi goes into drinks.txt. Which branch gets the commit?",
+    "start": "shop-team",
+    "setup": "echo chai > ~/arjun/chai-shop/drinks.txt\ngit -C ~/arjun/chai-shop add drinks.txt\ngit -C ~/arjun/chai-shop commit -q -m \"Add drinks\"\ngit -C ~/arjun/chai-shop push -q\ngit pull -q\ngit switch -q -c lassi",
+    "scene": "Riya is on her new branch, lassi. drinks.txt holds one line: chai.",
+    "code": "echo lassi >> drinks.txt\ngit add drinks.txt\ngit commit -m \"Add lassi\"",
+    "options": [
+      "[lassi ●●●●●●●] Add lassi\n 1 file changed, 1 insertion(+)",
+      "[main ●●●●●●●] Add lassi\n 1 file changed, 1 insertion(+)",
+      "[lassi ●●●●●●●] Add lassi\n 1 file changed, 2 insertions(+)"
+    ],
+    "answer": "[lassi ●●●●●●●] Add lassi\n 1 file changed, 1 insertion(+)",
+    "explanation": "A commit lands on the branch you're on, and Git names it in the brackets: lassi. Only one line is new, so it counts 1 insertion; chai was already saved.",
+    "doodle": "tick"
+  },
+  {
+    "id": "git-teamday-004",
+    "type": "syntax",
+    "topic": "teamday",
+    "series": "teamday",
+    "level": 1,
+    "hook": "Send the branch up, then ask the team to look.",
+    "start": "shop-team",
+    "setup": "echo chai > ~/arjun/chai-shop/drinks.txt\ngit -C ~/arjun/chai-shop add drinks.txt\ngit -C ~/arjun/chai-shop commit -q -m \"Add drinks\"\ngit -C ~/arjun/chai-shop push -q\ngit pull -q\ngit switch -q -c lassi\necho lassi >> drinks.txt\ngit add drinks.txt\ngit commit -q -m \"Add lassi\"",
+    "scene": "On branch lassi, Riya committed \"Add lassi\". It's only on her computer.",
+    "code": "git push -u origin lassi",
+    "output": "To ../server.git\n * [new branch]      lassi -> lassi\nbranch 'lassi' set up to track 'origin/lassi'.",
+    "body": "Now the server has a `lassi` branch too, and `-u` remembers the pairing, so later a plain `git push` will do. On GitHub, Riya would next open a **pull request**: a page asking the team to review `lassi` and merge it into main. That happens on the website; it's not a Git command.",
+    "note": "now the team can see it",
+    "doodle": "rocket"
+  },
+  {
+    "id": "git-teamday-005",
+    "type": "order",
+    "topic": "teamday",
+    "series": "teamday",
+    "level": 2,
+    "hook": "Arjun pushed first. Update main, then merge it into lassi.",
+    "start": "shop-team",
+    "setup": "echo chai > ~/arjun/chai-shop/drinks.txt\ngit -C ~/arjun/chai-shop add drinks.txt\ngit -C ~/arjun/chai-shop commit -q -m \"Add drinks\"\ngit -C ~/arjun/chai-shop push -q\ngit pull -q\ngit switch -q -c lassi\necho lassi >> drinks.txt\ngit add drinks.txt\ngit commit -q -m \"Add lassi\"\ngit push -q -u origin lassi\necho coffee >> ~/arjun/chai-shop/drinks.txt\ngit -C ~/arjun/chai-shop commit -q -am \"Add coffee\"\ngit -C ~/arjun/chai-shop push -q",
+    "scene": "Riya's lassi pull request is open. Meanwhile Arjun added coffee to drinks.txt on main and pushed.",
+    "code": "git switch main\ngit pull\ngit switch lassi\ngit merge main",
+    "output": "Switched to branch 'main'\nYour branch is up to date with 'origin/main'.\nFrom ../server\n   ●●●●●●●..●●●●●●●  main       -> origin/main\nUpdating ●●●●●●●..●●●●●●●\nFast-forward\n drinks.txt | 1 +\n 1 file changed, 1 insertion(+)\nSwitched to branch 'lassi'\nYour branch is up to date with 'origin/lassi'.\nAuto-merging drinks.txt\nCONFLICT (content): Merge conflict in drinks.txt\nAutomatic merge failed; fix conflicts and then commit the result.",
+    "explanation": "main has to catch Arjun's coffee first: switch to it, pull. Then back on lassi, merge main in. Both added a line right after chai, so Git stops with a CONFLICT.",
+    "body": "Why bring main in yourself? The pull request can only merge cleanly once lassi and main agree. Fixing the clash on your own branch keeps main tidy for everyone.",
+    "doodle": "arrow"
+  },
+  {
+    "id": "git-teamday-006",
+    "type": "predict",
+    "topic": "teamday",
+    "series": "teamday",
+    "level": 1,
+    "hook": "Lassi and coffee fought for one spot. Peek inside.",
+    "start": "shop-team",
+    "setup": "echo chai > ~/arjun/chai-shop/drinks.txt\ngit -C ~/arjun/chai-shop add drinks.txt\ngit -C ~/arjun/chai-shop commit -q -m \"Add drinks\"\ngit -C ~/arjun/chai-shop push -q\ngit pull -q\ngit switch -q -c lassi\necho lassi >> drinks.txt\ngit add drinks.txt\ngit commit -q -m \"Add lassi\"\ngit push -q -u origin lassi\necho coffee >> ~/arjun/chai-shop/drinks.txt\ngit -C ~/arjun/chai-shop commit -q -am \"Add coffee\"\ngit -C ~/arjun/chai-shop push -q\ngit switch -q main\ngit pull -q\ngit switch -q lassi\ngit merge -q main > /dev/null || true",
+    "scene": "Riya merged main into lassi, and Git said CONFLICT in drinks.txt.",
+    "code": "cat drinks.txt",
+    "options": [
+      "chai\n<<<<<<< HEAD\nlassi\n=======\ncoffee\n>>>>>>> main",
+      "chai\n<<<<<<< HEAD\ncoffee\n=======\nlassi\n>>>>>>> main",
+      "chai\nlassi\ncoffee",
+      "chai\ncoffee"
+    ],
+    "answer": "chai\n<<<<<<< HEAD\nlassi\n=======\ncoffee\n>>>>>>> main",
+    "explanation": "Riya is on lassi, so HEAD, the top half, is her lassi. The bottom half is coffee from main. chai sits outside the fence: both sides agreed on it.",
+    "note": "top = yours",
+    "doodle": "squiggle"
+  },
+  {
+    "id": "git-teamday-007",
+    "type": "bug",
+    "topic": "teamday",
+    "series": "teamday",
+    "level": 2,
+    "hook": "Fixed, committed, pushed. So why didn't the pull request change?",
+    "start": "shop-team",
+    "setup": "echo chai > ~/arjun/chai-shop/drinks.txt\ngit -C ~/arjun/chai-shop add drinks.txt\ngit -C ~/arjun/chai-shop commit -q -m \"Add drinks\"\ngit -C ~/arjun/chai-shop push -q\ngit pull -q\ngit switch -q -c lassi\necho lassi >> drinks.txt\ngit add drinks.txt\ngit commit -q -m \"Add lassi\"\ngit push -q -u origin lassi\necho coffee >> ~/arjun/chai-shop/drinks.txt\ngit -C ~/arjun/chai-shop commit -q -am \"Add coffee\"\ngit -C ~/arjun/chai-shop push -q\ngit switch -q main\ngit pull -q\ngit switch -q lassi\ngit merge -q main > /dev/null || true",
+    "scene": "Mid-merge on lassi: drinks.txt has conflict markers around lassi and coffee.",
+    "code": "echo chai > drinks.txt\necho lassi >> drinks.txt\necho coffee >> drinks.txt\ngit add drinks.txt\ngit commit -m \"Merge main\"\ngit push origin main",
+    "fix": "echo chai > drinks.txt\necho lassi >> drinks.txt\necho coffee >> drinks.txt\ngit add drinks.txt\ngit commit -m \"Merge main\"\ngit push",
+    "output": "[lassi ●●●●●●●] Merge main\nEverything up-to-date",
+    "explanation": "The pull request shows the lassi branch, but git push origin main sent main, which had nothing new. A plain git push sends lassi, the pairing -u set up.",
+    "body": "Riya's file was right: keep both drinks, no markers left, then add and commit to finish the merge. Only the push went astray. Once lassi is pushed, the pull request updates by itself, with no clash left. It's ready to merge.",
+    "doodle": "bug"
+  },
+  {
+    "id": "git-teamday-008",
+    "type": "syntax",
+    "topic": "teamday",
+    "series": "teamday",
+    "level": 1,
+    "hook": "Your turn: a whole team day, server included.",
+    "code": "git init --bare day/server.git\ngit clone day/server.git day/shop\ncd day/shop\necho chai > drinks.txt\ngit add drinks.txt\ngit commit -m \"Add drinks\"\ngit push -u origin main\ngit switch -c lassi\necho lassi >> drinks.txt\ngit commit -am \"Add lassi\"\ngit push -u origin lassi\ngit branch -a",
+    "output": "Initialized empty Git repository in /home/riya/day/server.git/\nCloning into 'day/shop'...\nwarning: You appear to have cloned an empty repository.\ndone.\n[main (root-commit) ●●●●●●●] Add drinks\n 1 file changed, 1 insertion(+)\n create mode 100644 drinks.txt\nTo /home/riya/day/server.git\n * [new branch]      main -> main\nbranch 'main' set up to track 'origin/main'.\nSwitched to a new branch 'lassi'\n[lassi ●●●●●●●] Add lassi\n 1 file changed, 1 insertion(+)\nTo /home/riya/day/server.git\n * [new branch]      lassi -> lassi\nbranch 'lassi' set up to track 'origin/lassi'.\n* lassi\n  main\n  remotes/origin/lassi\n  remotes/origin/main",
+    "body": "Open a terminal (Terminal on a Mac, Git Bash on Windows) and type these. `day/server.git` plays GitHub; the empty-repo warning is fine. If the push says `src refspec main does not match any`, your first branch is `master`: set `init.defaultBranch`, as earlier. With a teammate, you'd then merge main in, fix any clash and push.",
+    "tags": [
+      "try-it"
+    ]
+  }
+]

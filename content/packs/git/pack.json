@@ -3,12 +3,13 @@
   "name": "Git & the terminal",
   "tagline": "Learn the terminal and Git, one command at a time",
   "colors": [
-    "ink",
-    "mint",
-    "haldi"
+    "haldi",
+    "peacock",
+    "ink"
   ],
   "runner": "shell",
   "prompt": "$ ",
+  "maskNote": "●●●●●●● stands for a code Git makes for each commit and each version of a file, so yours will be different.",
   "labels": {
     "predict": "What does the terminal show?"
   },
@@ -295,6 +296,12 @@
     }
   ],
   "sprinkleEvery": 5,
+  "series": [
+    {
+      "id": "teamday",
+      "title": "A day on the chai-shop team"
+    }
+  ],
   "setups": [
     {
       "id": "shop-folder",
@@ -336,6 +343,26 @@
     "cards/04-mkdir.json",
     "cards/05-touch.json",
     "cards/06-cat.json",
+    "cards/07-echo.json",
+    "cards/08-cp.json",
+    "cards/09-mv.json",
+    "cards/10-rm.json",
+    "cards/11-paths.json",
+    "cards/12-why.json",
+    "cards/13-init.json",
+    "cards/14-status.json",
+    "cards/15-add.json",
+    "cards/16-commit.json",
+    "cards/17-log.json",
+    "cards/18-diff.json",
+    "cards/19-ignore.json",
+    "cards/20-branches.json",
+    "cards/21-merge.json",
+    "cards/22-conflicts.json",
+    "cards/23-undo.json",
+    "cards/24-remotes.json",
+    "cards/25-prs.json",
+    "cards/26-teamday.json",
     "cards/history.json",
     "cards/world.json"
   ]

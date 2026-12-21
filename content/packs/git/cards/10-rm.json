@@ -1,0 +1,186 @@
+[
+  {
+    "id": "git-rm-001",
+    "type": "syntax",
+    "topic": "rm",
+    "level": 1,
+    "hook": "Two letters, and a file you don't need is gone.",
+    "files": {
+      "menu.txt": "chai\nsamosa\n",
+      "notes.txt": "call Arjun\n"
+    },
+    "code": "rm notes.txt\nls",
+    "output": "menu.txt",
+    "body": "`rm` is short for **remove**: it deletes the file you name. Like `mkdir` and `touch`, it says nothing when it works, so `ls` is how you see that `notes.txt` has gone and `menu.txt` is untouched.",
+    "doodle": "tick"
+  },
+  {
+    "id": "git-rm-002",
+    "type": "truefalse",
+    "topic": "rm",
+    "level": 1,
+    "hook": "A file deleted with rm waits in the Recycle Bin.",
+    "answer": "False",
+    "explanation": "rm skips the bin. The file is gone straight away, and there's no undo button to bring it back.",
+    "body": "That's not a reason to fear `rm`, just to slow down. Before you press Enter, check the name. Anything precious? Copy it first with `cp`. Later in this pack, Git becomes your safety net: a file you've saved in Git can be brought back.",
+    "note": "no undo here",
+    "doodle": "heart"
+  },
+  {
+    "id": "git-rm-003",
+    "type": "predict",
+    "topic": "rm",
+    "level": 1,
+    "hook": "Point plain rm at a folder. Does it go?",
+    "setup": "mkdir bills\ntouch bills/jan.txt",
+    "scene": "There's a folder called bills here, with jan.txt inside.",
+    "code": "rm bills",
+    "options": [
+      "rm: cannot remove 'bills': Is a directory",
+      "rm: cannot remove 'bills': Directory not empty",
+      "rm: cannot remove 'bills': Permission denied"
+    ],
+    "answer": "rm: cannot remove 'bills': Is a directory",
+    "explanation": "On its own, rm only deletes files. \"Directory\" is the terminal's word for a folder, so it refuses and leaves bills exactly as it was.",
+    "quirk": "On a Mac the message reads \"rm: bills: is a directory\". Same refusal, different words.",
+    "doodle": "question"
+  },
+  {
+    "id": "git-rm-004",
+    "type": "syntax",
+    "topic": "rm",
+    "level": 1,
+    "hook": "Add -r and rm takes the folder and all inside.",
+    "setup": "mkdir bills\ntouch bills/jan.txt bills/feb.txt menu.txt",
+    "scene": "A bills folder holding jan.txt and feb.txt, plus menu.txt.",
+    "code": "rm -r bills\nls",
+    "output": "menu.txt",
+    "body": "`-r` means **recursive**: go into the folder, delete everything in it (folders inside folders too), then the folder itself. One short command can remove a lot, all at once and for good, so it's the one to read twice.",
+    "note": "-r = and everything inside",
+    "doodle": "arrow"
+  },
+  {
+    "id": "git-rm-005",
+    "type": "predict",
+    "topic": "rm",
+    "level": 1,
+    "hook": "rmdir removes folders. Does it take a full one?",
+    "setup": "mkdir old bills\ntouch bills/jan.txt",
+    "scene": "Two folders here: old is empty, bills holds jan.txt.",
+    "code": "rmdir old\nrmdir bills",
+    "options": [
+      "rmdir: failed to remove 'bills': Directory not empty",
+      "rmdir: failed to remove 'old': Directory not empty",
+      "rmdir: failed to remove 'bills': Is a directory"
+    ],
+    "answer": "rmdir: failed to remove 'bills': Directory not empty",
+    "explanation": "rmdir only removes empty folders. old went quietly; bills still holds a file, so rmdir leaves it alone.",
+    "body": "That makes `rmdir` the gentle choice: it can never take a file with it. Use it to tidy away empty folders, and reach for `rm -r` only when you really mean \"the folder and everything in it\".",
+    "doodle": "squiggle"
+  },
+  {
+    "id": "git-rm-006",
+    "type": "quiz",
+    "topic": "rm",
+    "level": 1,
+    "hook": "What does the -i in rm -i notes.txt add?",
+    "options": [
+      "It asks first; type y to delete",
+      "It deletes without asking",
+      "It moves the file to the Recycle Bin",
+      "It shows what's inside the file first"
+    ],
+    "answer": "It asks first; type y to delete",
+    "explanation": "-i stands for interactive. rm stops and asks about each file, and only deletes it if you answer y.",
+    "body": "It looks like `rm: remove regular file 'notes.txt'?`. Type `y` and press Enter to delete; type anything else (or just press Enter) and the file stays. Handy when you're deleting several files and want to check each one.",
+    "quirk": "On a Mac the question reads \"remove notes.txt?\". Answer it the same way: y deletes, anything else keeps.",
+    "doodle": "speech"
+  },
+  {
+    "id": "git-rm-007",
+    "type": "order",
+    "topic": "rm",
+    "level": 1,
+    "hook": "Peek inside, delete the folder, then check it's gone.",
+    "setup": "mkdir bills\ntouch bills/jan.txt bills/feb.txt menu.txt",
+    "scene": "A bills folder holding jan.txt and feb.txt, plus menu.txt.",
+    "code": "ls bills\nrm -r bills\nls",
+    "output": "feb.txt  jan.txt\nmenu.txt",
+    "explanation": "Look first, so you know exactly what's about to go. Then delete, then `ls` again to see only menu.txt is left.",
+    "body": "This is the habit that keeps `rm -r` safe: **run `ls` on the folder first, then read your command twice** before pressing Enter. Is it the right name? Are you in the right place (`pwd`)? Two seconds of checking beats any undo button.",
+    "note": "look, then delete",
+    "doodle": "circle"
+  },
+  {
+    "id": "git-rm-008",
+    "type": "quiz",
+    "topic": "rm",
+    "level": 1,
+    "hook": "You'll see rm -rf online. What do r and f mean?",
+    "options": [
+      "r: folders and all inside; f: don't ask",
+      "r: read it first; f: files only",
+      "r: recycle bin; f: forever",
+      "r: remove; f: folder"
+    ],
+    "answer": "r: folders and all inside; f: don't ask",
+    "explanation": "-r deletes a folder and everything in it. -f (force) never asks and never complains, not even about a name that isn't there.",
+    "body": "Together they mean \"delete all of this, no questions\". That's useful, and it's why `rm -rf` deserves the slowest read of any command. Run `ls` on the folder first, check `pwd`, and never paste an `rm -rf` you found online without knowing exactly what it points at.",
+    "note": "read it twice",
+    "doodle": "idea"
+  },
+  {
+    "id": "git-rm-009",
+    "type": "bug",
+    "topic": "rm",
+    "level": 1,
+    "hook": "Riya wanted notes.txt gone, but it's still here.",
+    "files": {
+      "menu.txt": "chai\nsamosa\n",
+      "notes.txt": "call Arjun\n"
+    },
+    "code": "rm notes.tx\nls",
+    "fix": "rm notes.txt\nls",
+    "output": "rm: cannot remove 'notes.tx': No such file or directory\nmenu.txt  notes.txt",
+    "explanation": "A missing t: there's no file called notes.tx, so rm complains and deletes nothing at all. Fix the name and notes.txt goes.",
+    "body": "A typo in `rm` is harmless: no near-miss guessing, no deleting something else instead. You just get \"No such file or directory\". Press the up arrow to bring the command back, fix it, and run it again.",
+    "quirk": "On a Mac the message reads \"rm: notes.tx: No such file or directory\".",
+    "doodle": "bug"
+  },
+  {
+    "id": "git-rm-010",
+    "type": "predict",
+    "topic": "rm",
+    "level": 2,
+    "mood": "arcade",
+    "hook": "Boss round: Riya deletes a file with a space in its name.",
+    "setup": "touch notes.txt old 'old notes.txt'",
+    "scene": "Three files here: notes.txt, old, and one named old notes.txt, with a space.",
+    "code": "rm old notes.txt\nls",
+    "options": [
+      "'old notes.txt'",
+      "notes.txt  old",
+      "rm: cannot remove 'old': No such file or directory",
+      "notes.txt"
+    ],
+    "answer": "'old notes.txt'",
+    "explanation": "A space means \"next name\", so rm deleted two files, old and notes.txt. The one she meant survives. ls puts quotes around a name with a space.",
+    "body": "To name a file with a space, wrap it in quotes: `rm 'old notes.txt'`. Better still, give files names without spaces (`old-notes.txt`), and this trap never opens.",
+    "note": "two files gone!"
+  },
+  {
+    "id": "git-rm-011",
+    "type": "syntax",
+    "topic": "rm",
+    "level": 1,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: make some throwaway files, then delete them.",
+    "code": "mkdir practice\ncd practice\ntouch draft1.txt draft2.txt\necho keep me > keep.txt\nls\nrm draft1.txt draft2.txt\nls\ncat keep.txt\ncd ..\nrm -r practice\nls practice",
+    "output": "draft1.txt  draft2.txt  keep.txt\nkeep.txt\nkeep me\nls: cannot access 'practice': No such file or directory",
+    "body": "Open a terminal (Terminal on a Mac, Git Bash on Windows) and type these one at a time. Everything happens inside a new `practice` folder, so nothing of yours is touched. Read each `rm` line before pressing Enter: that's the habit to keep.",
+    "quirk": "On a Mac the last line reads \"ls: practice: No such file or directory\".",
+    "doodle": "rocket"
+  }
+]

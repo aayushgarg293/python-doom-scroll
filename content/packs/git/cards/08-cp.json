@@ -1,0 +1,161 @@
+[
+  {
+    "id": "git-cp-001",
+    "type": "syntax",
+    "topic": "cp",
+    "level": 1,
+    "hook": "One command, and the menu has a twin.",
+    "start": "shop-folder",
+    "code": "cp menu.txt backup.txt\nls",
+    "output": "backup.txt  menu.txt  prices.txt",
+    "body": "`cp` is short for **copy**. First name the file you have, then the name for the copy. The original stays exactly where it was, and a second file with the same words inside appears next to it.",
+    "note": "what you have, then new name",
+    "doodle": "sparkle"
+  },
+  {
+    "id": "git-cp-002",
+    "type": "predict",
+    "topic": "cp",
+    "level": 1,
+    "hook": "Copy the menu into a folder. What does each ls show?",
+    "start": "shop-folder",
+    "code": "mkdir old\ncp menu.txt old/\nls\nls old",
+    "options": [
+      "menu.txt  old  prices.txt\nmenu.txt",
+      "old  prices.txt\nmenu.txt",
+      "menu.txt  old  prices.txt",
+      "cp: cannot create regular file 'old/': Not a directory"
+    ],
+    "answer": "menu.txt  old  prices.txt\nmenu.txt",
+    "explanation": "Give `cp` a folder as the second name and the copy goes inside it, keeping its name. The original stays put, so there's a `menu.txt` in both places.",
+    "body": "The `/` after `old` says \"this is a folder\". It's optional, but it helps: if the folder isn't there, cp complains instead of quietly making a file called `old`.",
+    "doodle": "arrow"
+  },
+  {
+    "id": "git-cp-003",
+    "type": "truefalse",
+    "topic": "cp",
+    "level": 1,
+    "hook": "cp asks before it replaces a file that's already there.",
+    "files": {
+      "menu.txt": "chai\nsamosa\n",
+      "special.txt": "vada pav\n"
+    },
+    "answer": "False",
+    "explanation": "If the second name already exists, cp writes over it without a word. `cp special.txt menu.txt` leaves the menu saying only \"vada pav\".",
+    "body": "Want a warning? `cp -i` asks \"overwrite?\" first and waits for you to type y or n. Plain `cp` trusts you completely, so check the names with `ls` before you copy onto one.",
+    "proof": "cp special.txt menu.txt\n[ \"$(cat menu.txt)\" = \"vada pav\" ] && echo False || echo True",
+    "doodle": "speech"
+  },
+  {
+    "id": "git-cp-004",
+    "type": "bug",
+    "topic": "cp",
+    "level": 1,
+    "hook": "Riya backed up her menu and lost every item. Which line?",
+    "files": {
+      "menu.txt": "chai\nsamosa\n"
+    },
+    "code": "touch backup.txt\ncp backup.txt menu.txt\ncat menu.txt",
+    "fix": "touch backup.txt\ncp menu.txt backup.txt\ncat menu.txt",
+    "output": "",
+    "explanation": "cp copies the first name onto the second. She copied the empty backup over her menu, so `cat` had nothing to print. The file you have always comes first.",
+    "note": "from, then to",
+    "doodle": "bug"
+  },
+  {
+    "id": "git-cp-005",
+    "type": "predict",
+    "topic": "cp",
+    "level": 1,
+    "hook": "Try to copy a whole folder the same way as a file.",
+    "code": "mkdir old\ncp old older\nls",
+    "options": [
+      "cp: -r not specified; omitting directory 'old'\nold",
+      "old  older",
+      "older",
+      "cp: cannot stat 'old': No such file or directory\nold"
+    ],
+    "answer": "cp: -r not specified; omitting directory 'old'\nold",
+    "explanation": "Plain `cp` only copies files. It skips the folder (\"omitting directory\") and says what it was missing: the `-r` option. So nothing new appears.",
+    "quirk": "On a Mac the message reads `cp: old is a directory (not copied).`",
+    "doodle": "question"
+  },
+  {
+    "id": "git-cp-006",
+    "type": "syntax",
+    "topic": "cp",
+    "level": 1,
+    "hook": "Add -r and cp copies a folder with everything inside.",
+    "start": "shop-folder",
+    "setup": "cd ..",
+    "scene": "You're in your home folder; chai-shop holds menu.txt and prices.txt.",
+    "code": "cp -r chai-shop shop-backup\nls shop-backup",
+    "output": "menu.txt  prices.txt",
+    "body": "`-r` stands for **recursive**: copy the folder, everything in it, everything in the folders inside it, and so on down. You get a full second shop, file for file.",
+    "note": "r = and everything inside",
+    "doodle": "chai"
+  },
+  {
+    "id": "git-cp-007",
+    "type": "predict",
+    "topic": "cp",
+    "level": 1,
+    "hook": "Copy the menu, then add chips. Does the backup change?",
+    "start": "shop-folder",
+    "code": "cp menu.txt backup.txt\necho chips >> menu.txt\ncat backup.txt",
+    "options": [
+      "chai\nsamosa",
+      "chai\nsamosa\nchips",
+      "chips",
+      "chai\nsamosa\nchips\nchips"
+    ],
+    "answer": "chai\nsamosa",
+    "explanation": "A copy is a separate file, not a link. Once it's made, changing the menu doesn't touch the backup, which is exactly why backups work.",
+    "doodle": "samosa"
+  },
+  {
+    "id": "git-cp-008",
+    "type": "order",
+    "topic": "cp",
+    "level": 1,
+    "hook": "Make a folder, copy the menu in, step inside, then look.",
+    "start": "shop-folder",
+    "code": "mkdir old\ncp menu.txt old/\ncd old\nls",
+    "output": "menu.txt",
+    "explanation": "The folder has to exist before anything goes in it, and the copy needs to happen while you're still next to `menu.txt`. Then `cd` in and `ls` to check.",
+    "doodle": "squiggle"
+  },
+  {
+    "id": "git-cp-009",
+    "type": "predict",
+    "topic": "cp",
+    "level": 2,
+    "mood": "arcade",
+    "hook": "Boss round: copy each file onto the other. Did they swap?",
+    "start": "shop-folder",
+    "code": "cp menu.txt prices.txt\ncp prices.txt menu.txt\ncat menu.txt",
+    "options": [
+      "chai\nsamosa",
+      "chai 15\nsamosa 20",
+      "chai\nsamosa\nchai 15\nsamosa 20",
+      "cp: 'prices.txt' and 'menu.txt' are the same file"
+    ],
+    "answer": "chai\nsamosa",
+    "explanation": "The first copy wiped the prices, so `prices.txt` already held the menu. Copying it back just put the menu onto itself. The prices are gone for good."
+  },
+  {
+    "id": "git-cp-010",
+    "type": "syntax",
+    "topic": "cp",
+    "level": 1,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: make a backup, change the original, compare.",
+    "code": "mkdir cp-test\ncd cp-test\necho chai > menu.txt\ncp menu.txt backup.txt\necho samosa >> menu.txt\ncat backup.txt\nmkdir old\ncp old older\ncp -r old older\nls",
+    "output": "chai\ncp: -r not specified; omitting directory 'old'\nbackup.txt  menu.txt  old  older",
+    "body": "Open a terminal (Terminal on a Mac, Git Bash on Windows) and type these one at a time. The backup keeps only chai, since it was copied before samosa arrived. Then watch cp refuse a folder until you add `-r`.",
+    "doodle": "idea"
+  }
+]

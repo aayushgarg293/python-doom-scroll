@@ -34,5 +34,133 @@
     "doodle": "rocket",
     "hook": "Microsoft moved all of Windows into Git.",
     "body": "In 2017, Microsoft finished moving Windows' code into Git: about 3.5 million files, around 300 GB, worked on by thousands of engineers. Microsoft called it the largest Git **repo** (a project Git keeps track of) on the planet. Plain Git struggled at that size, so Microsoft built extra software to speed it up and gave it away free."
+  },
+  {
+    "id": "git-world-005",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "star",
+    "hook": "GitHub started as a small website. Microsoft paid billions for it.",
+    "body": "**GitHub** is a website that keeps copies of Git projects online, so teams can share them. Chris Wanstrath, PJ Hyett and Tom Preston-Werner launched it in April 2008. Ten years later, in 2018, Microsoft bought it for $7.5 billion, paid in Microsoft shares. Git itself is a different thing: a free program that no company owns."
+  },
+  {
+    "id": "git-world-006",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "note": "see you in 3020",
+    "hook": "There's a copy of GitHub's code inside an Arctic mountain.",
+    "body": "On 2 February 2020, GitHub took a snapshot of every active public project and wrote it onto special film: about 21 terabytes, on nearly 200 reels. Since July 2020, the reels have sat in the Arctic World Archive, inside an old coal mine in Svalbard, Norway, deep under the frozen ground. GitHub hopes they'll last a thousand years."
+  },
+  {
+    "id": "git-world-007",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "rocket",
+    "hook": "GitHub hit a giant number two years early.",
+    "body": "In 2019, GitHub set itself a goal: 100 million developers using it by 2025. On 25 January 2023, it announced it had already passed that mark. More than 10 million of them were in India. Plenty of them started right where you are: one command at a time."
+  },
+  {
+    "id": "git-world-008",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "note": "the dots on our cards",
+    "hook": "Every commit gets a 40-character name that nobody chooses.",
+    "body": "When you commit, Git works out a **fingerprint** of that snapshot: the files, the message, who made it and when. It's 40 characters long, using only the digits 0 to 9 and the letters a to f. Change one letter in one file and the fingerprint changes completely, so Git can always tell if something changed behind its back."
+  },
+  {
+    "id": "git-world-009",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "question",
+    "hook": "Type git on a brand-new Mac and it offers a download.",
+    "body": "A new Mac doesn't have Git ready yet. The first time you type `git` in Terminal, a window pops up saying the \"git\" command requires the command line developer tools, and asks whether to install them now. Those are Apple's free tools for programmers, and Git comes inside them. Click Install, agree to the terms, and wait a few minutes."
+  },
+  {
+    "id": "git-world-010",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "book",
+    "hook": "The best-known book about Git is free to read online.",
+    "body": "In 2009, Scott Chacon wrote **Pro Git**, and from the start anyone could read it free online. A second edition, written with Ben Straub, followed in 2014. It now lives on Git's own website, git-scm.com, and volunteers have translated it into many languages. Once this pack feels easy, it makes a great next step."
+  },
+  {
+    "id": "git-world-011",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "rocket",
+    "hook": "One project's history passed a million commits in 2020.",
+    "body": "Linux, the system inside Android phones and many of the internet's servers, is built by thousands of people at once, and each change is a commit. In August 2020, the Linux Foundation counted every change since 1991: over **one million commits**, from more than 20,000 people. Your `chai-shop` has one or two. Everyone starts somewhere."
+  },
+  {
+    "id": "git-world-012",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "tick",
+    "hook": "Someone has probably already written your .gitignore for you.",
+    "body": "GitHub keeps a free, public collection of ready-made `.gitignore` files, called `github/gitignore`, with templates for many programming languages, tools and operating systems. The Python one already lists the clutter Python leaves behind. When you make a new project on GitHub's website, a menu offers these templates, so you can start with a good list and add your own lines."
+  },
+  {
+    "id": "git-world-013",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "note": "change it, don't just delete",
+    "doodle": "bug",
+    "hook": "Millions of passwords and keys leak into public code every year.",
+    "body": "GitGuardian, a security company, checks public GitHub commits yearly. Its 2025 report found more than 20 million new **secrets** (passwords and keys that unlock accounts) added during 2024, and most keys leaked in 2022 still worked. That's why files like `.env` belong in `.gitignore`. If a secret ever goes online, change it: deleting the file doesn't erase old commits."
+  },
+  {
+    "id": "git-world-014",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "squiggle",
+    "hook": "One Linux merge joined 66 branches at once.",
+    "body": "Most merges join two branches. Git can join more in one go: an **octopus merge**. In January 2014, Linus Torvalds took in sound-driver updates and found a single merge commit joining 66 at once. He accepted it, but replied: \"that's not an octopus, that's a Cthulhu merge\". (Cthulhu is a tentacled monster from horror stories.) He suggested 15 at most."
+  },
+  {
+    "id": "git-world-015",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "question",
+    "hook": "Why is the remote called origin? It's where your copy came from.",
+    "body": "When you `git clone` a project, Git calls the place you copied it from `origin`: the copy your copy came from. It's only a nickname: `git remote rename origin home` changes it. Commands like `git push` and `git pull` use `origin` when you don't name a remote, which is why almost everyone keeps it."
+  },
+  {
+    "id": "git-world-016",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "note": "your safety net",
+    "doodle": "book",
+    "hook": "Lost a commit? Git quietly kept a diary of where you've been.",
+    "body": "Each time you commit, switch branch or undo, Git notes where you were in the **reflog**, short for *reference log*. `git reflog` shows that list, so a commit you thought was gone can usually be found again. It stays on your computer; Git tidies old lines away: by default after 90 days, or 30 for commits no branch leads to."
+  },
+  {
+    "id": "git-world-017",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "speech",
+    "hook": "The project Git was built for still sends changes by email.",
+    "body": "Linux mostly skips GitHub's pull requests. People email each change as a **patch** (the diff, as plain text) to a public mailing list, and others review it by replying. Maintainers then email Linus Torvalds asking him to pull their work. In 2012 he wrote \"I don't do github pull requests\": GitHub drops details he needs, like a working email address."
+  },
+  {
+    "id": "git-world-018",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "tick",
+    "hook": "Since 2019, GitHub can test your code every time you push.",
+    "body": "**GitHub Actions** runs small jobs on GitHub's computers when something happens in a project, like a push or a new pull request. In August 2019 it learned to build and test code, free for public projects, and on 13 November 2019 it opened to everyone. A green tick or a red cross beside a commit shows whether the tests passed."
   }
 ]

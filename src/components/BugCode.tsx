@@ -1,7 +1,7 @@
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { bugLine } from '../engine/answer';
-import { tokenizeLine } from '../engine/highlight';
+import { codeTokens } from '../engine/highlight';
 import { typedLines } from '../engine/typed';
 import type { Card } from '../engine/types';
 import { fonts, type Skin } from '../theme';
@@ -11,6 +11,8 @@ interface Props {
   card: Card;
   skin: Skin;
   language?: string;
+  /** The pack's prompt ("$ "), drawn before each line. */
+  prompt?: string;
   /** The tapped line number ("3"), once answered. */
   chosen?: string;
   onAnswer: (line: string) => void;
@@ -27,7 +29,7 @@ const WRONG_ROW = 'rgba(255,90,79,0.30)';
  * and after an answer, the fixed line. Answering only adds things below the
  * code; the lines themselves never move.
  */
-export function BugCode({ card, skin, language, chosen, onAnswer, compact, note }: Props) {
+export function BugCode({ card, skin, language, prompt, chosen, onAnswer, compact, note }: Props) {
   const c = skin.code;
   const broken = bugLine(card);
   const answered = chosen !== undefined;
@@ -37,8 +39,8 @@ export function BugCode({ card, skin, language, chosen, onAnswer, compact, note 
 
   const codeLine = (line: string, key: string | number, extra?: object) => (
     <Text key={key} style={[styles.code, { color: c.text }, compact && styles.codeCompact, extra]}>
-      {tokenizeLine(line, language).map((t, j) => (
-        <Text key={j} style={{ color: c.colors[t.kind], fontStyle: t.kind === 'comment' ? 'italic' : 'normal' }}>
+      {codeTokens(line, language, prompt).map((t, j) => (
+        <Text key={j} style={{ color: c.colors[t.kind], fontStyle: t.kind === 'comment' && !t.prompt ? 'italic' : 'normal' }}>
           {t.text}
         </Text>
       ))}

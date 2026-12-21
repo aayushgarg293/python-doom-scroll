@@ -66,8 +66,15 @@ export interface Card {
   image?: string;
   /** Which doodle to draw on the card (a name from src/doodles/doodles.json). */
   doodle?: string;
-  /** Packs with a dataset: hidden code that runs before `code` (it changes the data, so the card lists its `tables`). */
+  /**
+   * Hidden code that runs before `code`. Packs with a dataset: it changes the data, so the card lists its
+   * `tables`. Shell packs: it prepares the folder, and `scene` says in words where you start.
+   */
   setup?: string;
+  /** Shell packs: the starting point, by the id of one of the pack's `setups`. Its `says` is shown on the card. */
+  start?: string;
+  /** Shell packs: the line shown instead of a hidden `setup` ("You're in chai-shop; menu.txt has two lines"). */
+  scene?: string;
   /**
    * Packs with a dataset: the tables to show above the code (name → rows in the
    * result text form), when the pack's own tables wouldn't be right. Empty shows none.
@@ -105,6 +112,13 @@ export interface Series {
   title: string;
 }
 
+/** A starting point shell cards share: the hidden commands live in the pack's setups/<id>.sh. */
+export interface Setup {
+  id: string;
+  /** What the card shows instead of the commands. */
+  says: string;
+}
+
 /** Words a pack can rename on its cards: a card type's label, or the try-it label. */
 export type LabelKey = CardType | 'try-it';
 
@@ -127,6 +141,12 @@ export interface PackManifest {
   errorLine?: string;
   /** Card labels this pack words differently, e.g. { "predict": "What does this return?" }. */
   labels?: Partial<Record<LabelKey, string>>;
+  /** Drawn before every line of code (a shell's "$ "), never stored in the code itself. */
+  prompt?: string;
+  /** Shared starting points for this pack's cards (shell packs). */
+  setups?: Setup[];
+  /** Shown on a card whose code, output or options hold ●●●●●●●: what the dots stand for. */
+  maskNote?: string;
   /** The .sql files that build the tables every card's code runs on (SQL packs). */
   dataset?: string[];
   idPrefix?: string;
@@ -139,8 +159,6 @@ export interface PackManifest {
   /** Multi-part mini projects; their cards say which one they belong to. */
   series?: Series[];
   cardFiles: string[];
-  /** Shell packs: the prompt drawn before each command, e.g. "$ ". */
-  prompt?: string;
   /** Checker only: which rules a shell pack's commands follow ("os": run as an ordinary user, nothing that changes). */
   shellProfile?: string;
   /** Checker only: the language cards' proofs are written in, when it isn't the pack's runner. */

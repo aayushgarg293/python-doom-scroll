@@ -22,7 +22,11 @@ way a learner would see them:
     branch, no system config, no pager, no colours, no editor (GIT_EDITOR=true:
     like saving and closing it at once), and fixed dates: the first git command
     runs at 2026-01-05 10:00 UTC and each one after it a minute later, so commit
-    order is what a learner gets.
+    order is what a learner gets;
+  * as an ordinary user. Started as root (as in some containers), the checker
+    runs the setup and the card as `nobody` instead, since root skips
+    questions a learner gets, such as rm's "remove write-protected regular
+    file?" for Git's read-only history files.
 
 The terminal's text is then cleaned: carriage-return redraws keep their last
 state, Git's progress lines are dropped (their speeds change every run, their
@@ -62,9 +66,15 @@ CLOCK_START = 1767607200  # 2026-01-05 10:00:00 UTC
 CLOCK_STEP = 60  # each git command runs a minute after the one before
 COLUMNS, ROWS = 80, 50
 RUN_TIMEOUT_SECONDS = 10
+TIMED_OUT, SETUP_FAILED = -1, -2  # Run.status when the card never finished
 MASK = "●"
+SEEN_IDS = ".card-ids"  # ids the git wrapper noted, one per line
 SCENE_MAX_WORDS = 16
 PROMPT_MAX_CHARS = 4
+
+# Root skips questions a learner would get (rm on Git's read-only files), so
+# when the checker runs as root, cards run as this ordinary user instead.
+CARD_UID = CARD_GID = 65534 if os.geteuid() == 0 else None
 
 REAL_GIT = shutil.which("git") or "/usr/bin/git"
 BASH = shutil.which("bash") or "/bin/bash"
@@ -140,7 +150,9 @@ def lint_code(code: str, *, typed: bool = True) -> list[str]:
             problems.append(f"line {n}: ls -l shows owners, sizes and dates that differ on every machine")
         if re.search(r"\bgit\s+(?:--version|version)\b", stripped):
             problems.append(f"line {n}: git --version prints a different number on every machine")
-        for path in re.findall(r"(?:^|[\s=:'\"])(/[^\s'\";|&)]*)", stripped):
+        for path in re.findall(r"(?:^|[\s=:'\"<>])(/[^\s'\";|&)<>]*)", stripped):
+            if path == "/dev/null" and not typed:
+                continue  # hidden code may throw output away; a learner never types it
             if not (path == SHOWN_HOME or path.startswith(SHOWN_HOME + "/")):
                 problems.append(f"line {n} names {path}: cards stay inside {SHOWN_HOME}")
         if re.search(r"\brm\b[^;&|]*?\s(?:/|~|~/|\.\.|\.\./?|\*|/home/riya/?)(?:\s|$)", stripped + " "):
@@ -158,7 +170,7 @@ def hex_runs(text: str) -> list[str]:
 
 @dataclass
 class Run:
-    status: int  # exit status of the card's commands; -1 timed out, -2 setup failed
+    status: int  # exit status of the card's commands (128 + n if signal n ended it); TIMED_OUT, SETUP_FAILED
     output: str  # the cleaned terminal text
     problems: list[str] = field(default_factory=list)  # setup failures, leftover hashes, colour codes...
 
@@ -173,7 +185,12 @@ def _write_home(root: Path) -> Path:
     tools.mkdir()
     clock = root / ".card-clock"
     clock.write_text("0", encoding="utf-8")
-    # A stand-in git that steps the clock a minute per command, then runs the real one.
+    seen = root / SEEN_IDS
+    seen.write_text("", encoding="utf-8")
+    # A stand-in git that steps the clock a minute per command, runs the real one, then
+    # notes every id it could have shown: stored objects, and the files in the work tree
+    # (git diff names an edited file's id before Git stores it). So ids stay masked even
+    # if the card later edits the file or deletes the repo.
     wrapper = tools / "git"
     wrapper.write_text(
         "#!/bin/bash\n"
@@ -181,11 +198,33 @@ def _write_home(root: Path) -> Path:
         f"echo \"$n\" > '{clock}'\n"
         f"stamp=\"$(( {CLOCK_START} + (n - 1) * {CLOCK_STEP} )) +0000\"\n"
         "export GIT_AUTHOR_DATE=\"$stamp\" GIT_COMMITTER_DATE=\"$stamp\"\n"
-        f"exec '{REAL_GIT}' \"$@\"\n",
+        f"'{REAL_GIT}' \"$@\"\n"
+        "status=$?\n"
+        "{\n"
+        f"  '{REAL_GIT}' cat-file --batch-all-objects --batch-check='%(objectname)'\n"
+        f"  top=$('{REAL_GIT}' rev-parse --show-toplevel) &&\n"
+        f"    '{REAL_GIT}' -C \"$top\" ls-files -z -c -o | (cd \"$top\" && xargs -0 -r '{REAL_GIT}' hash-object --)\n"
+        f"}} >> '{seen}' 2>/dev/null\n"
+        "exit $status\n",
         encoding="utf-8",
     )
     wrapper.chmod(0o755)
     return home
+
+
+def _as_card_user() -> dict:
+    """subprocess arguments that run a command as the card's ordinary user."""
+    if CARD_UID is None:
+        return {}
+    return {"user": CARD_UID, "group": CARD_GID, "extra_groups": []}
+
+
+def _hand_over(root: Path) -> None:
+    """Give the card's folder to the ordinary user the card runs as."""
+    if CARD_UID is None:
+        return
+    for path in [root, *root.rglob("*")]:
+        os.chown(path, CARD_UID, CARD_GID, follow_symlinks=False)
 
 
 def _env(root: Path, home: Path) -> dict[str, str]:
@@ -233,6 +272,7 @@ def _run_in_terminal(code: str, cwd: Path, env: dict[str, str]) -> tuple[int, by
         start_new_session=True,
         preexec_fn=become_terminal_owner,
         close_fds=True,
+        **_as_card_user(),
     )
     os.close(slave)
     chunks: list[bytes] = []
@@ -260,9 +300,18 @@ def _run_in_terminal(code: str, cwd: Path, env: dict[str, str]) -> tuple[int, by
                 os.killpg(proc.pid, signal.SIGKILL)
             except ProcessLookupError:
                 pass
+        # Wait before closing the terminal: closing it hangs up (SIGHUP) a shell that
+        # has finished writing but not yet exited.
+        try:
+            status = proc.wait(timeout=max(1.0, deadline - time.monotonic()) if not timed_out else None)
+        except subprocess.TimeoutExpired:
+            timed_out = True
+            os.killpg(proc.pid, signal.SIGKILL)
+            status = proc.wait()
         os.close(master)
-        status = proc.wait()
-    return (-1 if timed_out else status), b"".join(chunks)
+    if timed_out:
+        return TIMED_OUT, b"".join(chunks)
+    return (128 - status if status < 0 else status), b"".join(chunks)
 
 
 def clean(raw: str, root: Path) -> str:
@@ -281,14 +330,17 @@ def clean(raw: str, root: Path) -> str:
 
 
 def object_ids(root: Path) -> set[str]:
-    """Every object id in every repo under root: commits, trees, files."""
-    ids: set[str] = set()
+    """Every object id in every repo under root (commits, trees, files), and every id
+    the git wrapper noted while the card ran."""
+    seen = root / SEEN_IDS
+    ids: set[str] = set(seen.read_text(encoding="utf-8").split()) if seen.exists() else set()
     for head in root.rglob("HEAD"):
         git_dir = head.parent
         if not (git_dir / "objects").is_dir() or not (git_dir / "refs").is_dir():
             continue
         done = subprocess.run(
-            [REAL_GIT, f"--git-dir={git_dir}", "cat-file", "--batch-all-objects", "--batch-check=%(objectname)"],
+            # safe.directory: the repo may belong to the card's user, not to us
+            [REAL_GIT, "-c", "safe.directory=*", f"--git-dir={git_dir}", "cat-file", "--batch-all-objects", "--batch-check=%(objectname)"],
             capture_output=True,
             text=True,
             env={"PATH": "/usr/bin:/bin", "GIT_CONFIG_NOSYSTEM": "1", "HOME": str(root)},
@@ -326,6 +378,7 @@ def run(pack_dir: Path, card: dict, code: str) -> Run:
             for name, contents in files.items():
                 if isinstance(name, str) and isinstance(contents, str) and re.match(r"^[\w][\w.-]*$", name):
                     (home / name).write_text(contents, encoding="utf-8")
+        _hand_over(root)
         cwd = home
         setup = setup_script(pack_dir, card)
         if setup.strip():
@@ -337,10 +390,11 @@ def run(pack_dir: Path, card: dict, code: str) -> Run:
                 capture_output=True,
                 text=True,
                 timeout=RUN_TIMEOUT_SECONDS,
+                **_as_card_user(),
             )
             if done.returncode != 0:
                 last = (done.stderr.strip().splitlines() or [f"exit {done.returncode}"])[-1]
-                return Run(-2, "", [f"the setup failed: {clean(last, root)}"])
+                return Run(SETUP_FAILED, "", [f"the setup failed: {clean(last, root)}"])
             cwd = Path(where_file.read_text(encoding="utf-8").strip())
         status, raw = _run_in_terminal(_to_real(code, home), cwd, env)
         text = clean(raw.decode("utf-8", errors="replace"), root)
@@ -352,7 +406,7 @@ def run(pack_dir: Path, card: dict, code: str) -> Run:
             problems.append(f"the output shows {leftover!r}, which looks like a commit id")
         if str(root) in text or "card-" in text and "/tmp" in text:
             problems.append("the output shows the checker's temporary folder")
-        if status == -1:
+        if status == TIMED_OUT:
             problems.append(f"timed out after {RUN_TIMEOUT_SECONDS}s (waiting for typing, or an editor?)")
         return Run(status, text, problems)
 

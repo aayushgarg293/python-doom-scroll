@@ -6,11 +6,16 @@ command per card. Writers work from this file, so change it here first.
 
 **Status:** plan approved. Hashes are masked (open question 1: Aayush chose
 masking). Wave 0 is done: the shell runner (`scripts/termcheck.py`), its tests,
-the pack skeleton and the shared setups. Wave 1 is written: topics 1–6
-(67 cards) and 12 facts. The pack isn't in `content/packs/index.ts` yet, so the
-app doesn't show it (question 2).
+the pack skeleton and the shared setups. All five waves are written: the
+whole terminal part, topics 1–11 (126 cards), Git topics 12–17 (89 cards:
+why, init, status, add, commit, log), 18–22 (77 cards: diff,
+.gitignore, branches, merge, conflicts) and 23–26 (63 cards: undo,
+remotes, pull requests, and the 8-part team-day series), and 39 facts:
+394 cards. The pack is in the app: the picker shows it, cards draw the `$ `
+prompt, the starting point ("STARTING POINT" above the code) and, where a
+card shows ●●●●●●●, the pack's `maskNote`.
 
-Lessons from wave 1, for the next writers:
+Lessons from waves 1–5, for the next writers:
 - Check with the Git CI uses (2.56.1 in December 2026). Messages and date
   formats change between versions: 2.43 and 2.56 already differ. The checker
   prints the version it ran with.
@@ -30,6 +35,73 @@ Lessons from wave 1, for the next writers:
 - Mac wording differs (zsh: `zsh: command not found: PWD`; BSD tools:
   `ls: chai-shp: No such file or directory`). It goes in a `quirk`, never in
   the answer.
+- `cp`, `mv`, `rm` and `rmdir` quote names with straight quotes, unlike
+  `mkdir`. When a name has a space, `ls` puts quotes around it and adds a
+  space before the other names.
+- `mv menu.txt old` quietly renames the file when there's no `old` folder;
+  `old/` refuses instead. Good bug-card material.
+- Moods: `zine` is for history and stories, not for a safety card or a
+  how-to. A mood goes on about 1 card in 8, and the boss cards already
+  take `arcade`.
+- Don't write "this pack never…" about cards in other files: some other
+  card usually does it.
+- A try-it card works inside its own folder (`practice`, `cp-test`) so a
+  learner's own files never show up, and it may tidy up with `rm -r` at the
+  end once `rm` has been taught, but never a folder holding a repo (next
+  point).
+- Git's history files are read-only, so for a normal user plain `rm -r` on
+  a repo (or `.git`) stops to ask about each one. The checker runs cards as
+  an ordinary user (`nobody` when started as root) so it sees those
+  questions too. Use `rm -rf` and say why, or leave the folder. And a card
+  that deletes a repo after committing can't have its ids masked: avoid it.
+- Git 2.56 still names a new repo's first branch `master`, with a long hint,
+  unless `init.defaultBranch` is set. The checker sets it to `main`; card
+  `git-init-003` teaches the setting. Keep saying `main`.
+- Full `git status` and most `fatal:` lines are longer than an option's 60
+  characters. Show them on syntax and bug cards; ask predicts with
+  `git status --short`, a quiz, or a true/false with a proof.
+- `git config --global user.name "Riya Sharma"` is over the 34-character
+  code line, so the set-up commands live in quiz options and body text.
+- Behaviour cards rely on: `git status --short` lists untracked (`??`)
+  files last; rewriting a file with the same text leaves it clean; if one
+  name given to `git add` doesn't match, it adds nothing at all;
+  `git commit -m Add menu` takes `menu` as a file name.
+- `/dev/null` is fine in hidden code (proofs, setups), never in shown code.
+- The checker masks every id Git could show, including the ones `git diff`
+  prints for an edit Git hasn't stored yet, and ids from a repo the card
+  deleted afterwards. Any other hex run is still refused.
+- An empty merge message doesn't call the merge off: Git says "Not
+  committing merge" and stays mid-merge until `git commit`.
+- Switching branches carries an edit along only if the file is the same on
+  both branches; otherwise Git refuses ("would be overwritten by
+  checkout"). Mid-merge, `git switch` is refused too.
+- `git add .` skips ignored files without a word; only naming one gets the
+  refusal. An untracked folder shows as `?? bills/`, not its files.
+- `--stat` for a changed line (` menu.txt | 2 +-` plus its total) is over
+  an option's 60 characters; it fits only when lines are just added or
+  removed.
+- Several checkers running at once used to fail now and then with a false
+  "timed out" on cards ending in `rm`: the checker closed the terminal a
+  moment too soon. Fixed; a real timeout still means a card is waiting for
+  typing.
+- Remotes are folders: `shop-with-server`'s origin is `../server.git`, but
+  a clone made from `~` (Arjun's, or a try-it's) stores the full path, so
+  its pushes print `To /home/riya/server.git`. Pull prints `From
+  ../server`, without `.git`. `git remote add origin ../server.git` is 35
+  characters: kept, with its warning, since learners type exactly that.
+- A try-it that builds its own server clones an empty repo: `warning: You
+  appear to have cloned an empty repository.` And its `git push -u origin
+  main` fails (`src refspec main does not match any`) where the learner
+  never set `init.defaultBranch`; each such body says so.
+- `git commit --amend` keeps the original commit's `Date:` line in its
+  output; `git revert` has no `-q` (in a setup, use `--no-edit` and send
+  the output to `/dev/null`).
+- A try-it may carry a `setup` and `scene` when it builds on an earlier
+  try-it's folder (`git-prs-014` picks up `remote-test`), so two try-its
+  don't teach the same steps.
+- In a series, each part's hidden `setup` replays every earlier part, so
+  any part stands alone; keep branch names and commit messages identical
+  from part to part.
 
 ## Who it's for
 
@@ -641,7 +713,7 @@ clean; push only when CI's checks would pass.
    **Alternative:** the checker swaps each real object id it finds for
    `●●●●●●●` (`[main ●●●●●●●] Add menu`). The app draws that as a chip:
    "a code unique to your commit". Any other hex run is still refused.
-2. **The app side.** Outside my lane, but the pack needs it: register the pack
+2. **The app side.** *Decided: done.* Outside my lane, but the pack needs it: register the pack
    in `content/packs/index.ts`, draw the `$ ` prompt, show the starting-point
    line (`start`/`scene`), add `start`/`scene` to `src/engine/types.ts`, and
    colour shell code (optional). All small and pack-agnostic. Shall I make

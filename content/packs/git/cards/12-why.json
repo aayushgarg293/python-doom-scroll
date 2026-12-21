@@ -1,0 +1,218 @@
+[
+  {
+    "id": "git-why-001",
+    "type": "syntax",
+    "topic": "why",
+    "level": 1,
+    "hook": "Riya saved every version of her menu. Look at the mess.",
+    "setup": "mkdir chai-shop\ncd chai-shop\ntouch menu.txt menu_old.txt menu_final.txt menu_final_v2.txt menu_final_v2_REAL_final.txt",
+    "scene": "You're in chai-shop, where Riya keeps her menu files.",
+    "code": "ls",
+    "output": "menu.txt        menu_final_v2.txt             menu_old.txt\nmenu_final.txt  menu_final_v2_REAL_final.txt",
+    "body": "Every time Riya changed the menu, she saved a copy under a new name, just in case. Now she has five files and no idea which is newest, what changed, or why. Nearly everyone does this before they meet **Git**, a program built to end exactly this mess.",
+    "note": "sound familiar?",
+    "doodle": "squiggle"
+  },
+  {
+    "id": "git-why-002",
+    "type": "quiz",
+    "topic": "why",
+    "level": 1,
+    "hook": "What do names like menu_final_v2 really tell you?",
+    "options": [
+      "Very little: not the order, not what changed",
+      "Exactly which version is the newest",
+      "What changed in each version",
+      "Who made each change, and when"
+    ],
+    "answer": "Very little: not the order, not what changed",
+    "explanation": "The names are guesses typed in a hurry. \"final\" stopped meaning final two files ago, and no name says what changed or why.",
+    "body": "Git keeps that history for you instead: every saved version in order, each with a note saying what changed, who changed it and when. One `menu.txt`, with all its past kept safely behind it.",
+    "doodle": "question"
+  },
+  {
+    "id": "git-why-003",
+    "type": "syntax",
+    "topic": "why",
+    "level": 1,
+    "hook": "Riya starts a diary of her menu changes. Smart move.",
+    "files": {
+      "changes.txt": "Mon: first menu\nTue: added samosa\nWed: chai now 15\nThu: undid Wed\n"
+    },
+    "code": "cat changes.txt",
+    "output": "Mon: first menu\nTue: added samosa\nWed: chai now 15\nThu: undid Wed",
+    "body": "Git does this for you, and better. Whenever you say so, it takes a **snapshot** of the whole project, called a **commit**, and stores it with a short **message** like *Add samosa*. Riya's diary only describes each change; a commit also keeps every file exactly as it was.",
+    "note": "Git automates this",
+    "doodle": "book"
+  },
+  {
+    "id": "git-why-004",
+    "type": "quiz",
+    "topic": "why",
+    "level": 1,
+    "hook": "In Git, what exactly is a commit?",
+    "options": [
+      "A snapshot of your project, with a message",
+      "A copy of one file, renamed _final",
+      "Uploading your files to the internet",
+      "A promise to finish the work later"
+    ],
+    "answer": "A snapshot of your project, with a message",
+    "explanation": "A commit saves how every file in the project looks at that moment, plus a short message saying what changed.",
+    "body": "Commits line up one after another, oldest to newest, and together they make your project's **history**. You decide when to make one, usually after each small step: *Add samosa*, *Fix chai price*. You'll make your first one a few topics from now.",
+    "doodle": "train"
+  },
+  {
+    "id": "git-why-005",
+    "type": "predict",
+    "topic": "why",
+    "level": 1,
+    "hook": "No copy, no Git, one quick edit. What's left of the menu?",
+    "files": {
+      "menu.txt": "chai\nsamosa\n"
+    },
+    "code": "echo \"masala chai\" > menu.txt\ncat menu.txt",
+    "options": [
+      "masala chai",
+      "chai\nsamosa\nmasala chai",
+      "masala chai\nsamosa",
+      "chai\nsamosa"
+    ],
+    "answer": "masala chai",
+    "explanation": "> replaces everything in the file. The samosa line is gone, and with no saved version anywhere, there's nothing to bring it back from.",
+    "body": "Slips like this are why people hoard copies. With Git, you'd have a commit from before the edit, and one command puts the old menu back. In fact you can go back to **any** commit, not just the last one.",
+    "doodle": "samosa"
+  },
+  {
+    "id": "git-why-006",
+    "type": "truefalse",
+    "topic": "why",
+    "level": 1,
+    "hook": "Git can only take you back to your latest snapshot.",
+    "answer": "False",
+    "explanation": "Every commit stays in the history. You can look at, or go back to, any of them: yesterday's, or one from a year ago.",
+    "proof": "mkdir p\ncd p\ngit init -q\necho chai > menu.txt\ngit add menu.txt\ngit commit -q -m \"Add menu\"\necho samosa >> menu.txt\ngit commit -q -a -m \"Add samosa\"\necho \"vada pav\" >> menu.txt\ngit commit -q -a -m \"Add vada pav\"\n[ \"$(git show HEAD~2:menu.txt)\" = chai ] && echo False || echo True",
+    "body": "Three snapshots? You can open the first as easily as the last. That's what makes Git a safety net: try a wild idea, and if it goes wrong, step back to any point where things worked.",
+    "note": "every one is kept"
+  },
+  {
+    "id": "git-why-007",
+    "type": "predict",
+    "topic": "why",
+    "level": 1,
+    "hook": "Arjun sends his menu. Riya copies it over hers.",
+    "setup": "printf 'chai\\nsamosa\\n' > menu.txt\nmkdir arjun\nprintf 'chai\\nvada pav\\n' > arjun/menu.txt",
+    "scene": "Riya's menu.txt adds samosa. Arjun's copy, in the arjun folder, adds vada pav.",
+    "code": "cp arjun/menu.txt menu.txt\ncat menu.txt",
+    "options": [
+      "chai\nvada pav",
+      "chai\nsamosa\nvada pav",
+      "chai\nsamosa",
+      "cp: 'arjun/menu.txt' and 'menu.txt' are the same file"
+    ],
+    "answer": "chai\nvada pav",
+    "explanation": "cp replaced Riya's file with Arjun's, no questions asked. His vada pav line arrived; her samosa line vanished.",
+    "body": "Swapping files by email or chat goes like this: the last copy wins, and someone's work gets lost. Teams using Git share commits instead. Git combines both people's changes, and if two edits clash on the same line, it stops and asks you to choose.",
+    "doodle": "speech"
+  },
+  {
+    "id": "git-why-008",
+    "type": "quiz",
+    "topic": "why",
+    "level": 1,
+    "hook": "Git and GitHub: the same thing, or not?",
+    "options": [
+      "Git is a program; GitHub is a website",
+      "Two names for the same thing",
+      "GitHub is the program; Git is the website",
+      "Git is the free version of GitHub"
+    ],
+    "answer": "Git is a program; GitHub is a website",
+    "explanation": "Git runs on your computer and keeps your project's history. GitHub is a website where you can keep a copy of a Git project online and share it.",
+    "body": "Think of Git as the camera and GitHub as one online photo album. You don't need a GitHub account to use Git, and other sites, like GitLab and Bitbucket, do the same job. This pack teaches Git first; sharing comes later.",
+    "note": "the #1 mix-up",
+    "doodle": "idea"
+  },
+  {
+    "id": "git-why-009",
+    "type": "truefalse",
+    "topic": "why",
+    "level": 1,
+    "hook": "Git needs the internet to save a snapshot.",
+    "answer": "False",
+    "explanation": "Git keeps every commit inside your project folder, on your own computer. Saving, looking back and going back all work offline. Only sharing needs a connection.",
+    "proof": "mkdir p\ncd p\ngit init -q\necho chai > menu.txt\ngit add menu.txt\ngit commit -q -m \"Add menu\" && echo False || echo True",
+    "body": "Handy on a train or a patchy connection: keep making commits, and share them later when you're back online. It's also why Git is fast. Everything it needs is right there on your disk.",
+    "doodle": "train"
+  },
+  {
+    "id": "git-why-010",
+    "type": "quiz",
+    "topic": "why",
+    "level": 1,
+    "hook": "git --version answers git version 2.56.1. What's that telling you?",
+    "options": [
+      "Git is installed, and 2.56.1 is its version",
+      "Your project has 2.56 snapshots",
+      "Your project is on version 2",
+      "Git needs an update first"
+    ],
+    "answer": "Git is installed, and 2.56.1 is its version",
+    "explanation": "--version asks a program which version it is. Any answer like this means Git is installed and ready. Your number may differ, and that's fine.",
+    "body": "If you see `command not found` instead, Git isn't installed yet. On Windows, installing Git for Windows gives you Git and Git Bash together; on Linux, it comes from your package manager. Any recent version works for this pack.",
+    "quirk": "On a Mac without Git, typing git offers to install Apple's Command Line Tools, which include Git.",
+    "doodle": "tick"
+  },
+  {
+    "id": "git-why-011",
+    "type": "bug",
+    "topic": "why",
+    "level": 1,
+    "hook": "Riya's safe copy of the old menu isn't safe at all.",
+    "files": {
+      "menu.txt": "chai\nsamosa\n"
+    },
+    "code": "cp menu.txt menu_v1.txt\necho \"masala chai\" > menu_v1.txt\ncat menu_v1.txt",
+    "fix": "cp menu.txt menu_v1.txt\necho \"masala chai\" > menu.txt\ncat menu_v1.txt",
+    "output": "masala chai",
+    "explanation": "Line 2 wrote the new menu into the backup instead of menu.txt, wiping the copy she'd just made. Point it at menu.txt and the backup keeps chai and samosa.",
+    "body": "Hand-made backups fail in small ways: a wrong name, a copy made a moment too late. A Git commit is made the same way every time, with one command, so the old version is really there when you need it.",
+    "doodle": "bug"
+  },
+  {
+    "id": "git-why-012",
+    "type": "predict",
+    "topic": "why",
+    "level": 2,
+    "mood": "arcade",
+    "hook": "Boss round: two backups by hand. What's in v1.txt now?",
+    "files": {
+      "menu.txt": "chai\nsamosa\n"
+    },
+    "code": "cp menu.txt v1.txt\necho \"vada pav\" >> menu.txt\ncp menu.txt v1.txt\necho \"masala chai\" > menu.txt\ncat v1.txt",
+    "options": [
+      "chai\nsamosa\nvada pav",
+      "chai\nsamosa",
+      "masala chai",
+      "chai\nsamosa\nvada pav\nmasala chai"
+    ],
+    "answer": "chai\nsamosa\nvada pav",
+    "explanation": "The second cp should have made v2.txt but reused v1.txt, so it replaced the first backup. The original two-line menu is now gone from every file.",
+    "body": "Git never reuses an old snapshot's place: each commit is a new one, and the old ones stay. Had Riya made a commit at each step, all three menus would still be there.",
+    "note": "one name, two jobs"
+  },
+  {
+    "id": "git-why-013",
+    "type": "syntax",
+    "topic": "why",
+    "level": 1,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: make the version mess yourself, then tidy up.",
+    "code": "mkdir why-git\ncd why-git\necho chai > menu.txt\ncp menu.txt menu_final.txt\necho samosa >> menu_final.txt\ncp menu_final.txt menu_final2.txt\nls\ncat menu_final2.txt\ncd ..\nrm -r why-git",
+    "output": "menu.txt  menu_final.txt  menu_final2.txt\nchai\nsamosa",
+    "body": "Open a terminal (Terminal on a Mac, Git Bash on Windows) and type these. Three files already, and you can't tell what changed without opening each one. Then type `git --version`: if it answers with a version number, Git is ready for the next topic.",
+    "doodle": "rocket"
+  }
+]

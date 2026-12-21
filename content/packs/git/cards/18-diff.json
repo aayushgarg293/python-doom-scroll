@@ -1,0 +1,213 @@
+[
+  {
+    "id": "git-diff-001",
+    "type": "syntax",
+    "topic": "diff",
+    "level": 1,
+    "hook": "Changed a file? git diff shows exactly which lines.",
+    "start": "shop-two-commits",
+    "code": "echo \"vada pav\" >> menu.txt\ngit diff",
+    "output": "diff --git a/menu.txt b/menu.txt\nindex ●●●●●●●..●●●●●●● 100644\n--- a/menu.txt\n+++ b/menu.txt\n@@ -1,2 +1,3 @@\n chai\n samosa\n+vada pav",
+    "body": "It shows what you've changed since your last `git add` or commit. The first four lines name the file: `a/` is Git's copy, `b/` yours now. The `@@` line says where in the file. Then the lines: a space in front means unchanged, `+` means added (green on your screen).",
+    "note": "+ = a new line",
+    "doodle": "arrow"
+  },
+  {
+    "id": "git-diff-002",
+    "type": "quiz",
+    "topic": "diff",
+    "level": 1,
+    "hook": "What is @@ -1,2 +1,3 @@ in a diff telling you?",
+    "options": [
+      "Where: lines 1–2 before, lines 1–3 now",
+      "1 line removed, 2 kept, 3 added",
+      "An error code from Git",
+      "The short id of the commit"
+    ],
+    "answer": "Where: lines 1–2 before, lines 1–3 now",
+    "explanation": "-1,2 is the old file: from line 1, two lines. +1,3 is the new one: from line 1, three lines. It's an address, not a count of changes.",
+    "body": "In a long file, Git doesn't print everything: just the changed bit plus a few lines around it, under an `@@` line saying where it is. Several changes far apart get several `@@` lines.",
+    "doodle": "question"
+  },
+  {
+    "id": "git-diff-003",
+    "type": "predict",
+    "topic": "diff",
+    "level": 1,
+    "hook": "--stat turns the whole diff into a two-line summary. Count?",
+    "start": "shop-two-commits",
+    "code": "echo \"vada pav\" >> menu.txt\ngit diff --stat",
+    "options": [
+      " menu.txt | 1 +\n 1 file changed, 1 insertion(+)",
+      " menu.txt | 3 +++\n 1 file changed, 3 insertions(+)",
+      " menu.txt | 1 -\n 1 file changed, 1 deletion(-)",
+      "+vada pav"
+    ],
+    "answer": " menu.txt | 1 +\n 1 file changed, 1 insertion(+)",
+    "explanation": "One line was added, so --stat counts 1 and draws one +. chai and samosa didn't change, so they aren't counted.",
+    "body": "`--stat` is the quick look: one line per changed file, with a little bar of `+` and `-`, then a total. Plain `git diff` when you want to read the lines; `--stat` when you just want to know how much.",
+    "note": "the short version",
+    "doodle": "sparkle"
+  },
+  {
+    "id": "git-diff-004",
+    "type": "predict",
+    "topic": "diff",
+    "level": 1,
+    "hook": "> rewrote the menu as just chai. What does --stat count?",
+    "start": "shop-two-commits",
+    "code": "echo chai > menu.txt\ngit diff --stat",
+    "options": [
+      " menu.txt | 1 -\n 1 file changed, 1 deletion(-)",
+      " menu.txt | 2 --\n 1 file changed, 2 deletions(-)",
+      " menu.txt | 1 +\n 1 file changed, 1 insertion(+)"
+    ],
+    "answer": " menu.txt | 1 -\n 1 file changed, 1 deletion(-)",
+    "explanation": "Git compares the file before and after, not how you typed it. chai is still there; only samosa is gone: one line removed, one -.",
+    "body": "The full `git diff` shows it as `-samosa` under an unchanged ` chai`. A `-` line is one that's in Git's copy but not in your file any more. On your screen, `-` lines are red.",
+    "doodle": "samosa"
+  },
+  {
+    "id": "git-diff-005",
+    "type": "quiz",
+    "topic": "diff",
+    "level": 1,
+    "hook": "chai became masala chai. How does git diff show that?",
+    "options": [
+      "-chai, then +masala chai",
+      "~masala chai",
+      "+masala chai, and nothing else",
+      "chai -> masala chai"
+    ],
+    "answer": "-chai, then +masala chai",
+    "explanation": "Git has no \"changed\" mark. It only knows lines: the old one went (-) and a new one came (+). A changed line is always a pair.",
+    "body": "It looks a bit dramatic for one word, but it's simple: read the `-` line as *before* and the `+` line under it as *after*. Spot the difference between the two, and that's your change.",
+    "note": "one -, one +",
+    "doodle": "chai"
+  },
+  {
+    "id": "git-diff-006",
+    "type": "syntax",
+    "topic": "diff",
+    "level": 1,
+    "hook": "One word changed, and Git shows the line twice.",
+    "start": "shop-two-commits",
+    "code": "echo \"masala chai\" > menu.txt\necho samosa >> menu.txt\ngit diff",
+    "output": "diff --git a/menu.txt b/menu.txt\nindex ●●●●●●●..●●●●●●● 100644\n--- a/menu.txt\n+++ b/menu.txt\n@@ -1,2 +1,2 @@\n-chai\n+masala chai\n samosa",
+    "body": "The menu went from `chai`, `samosa` to `masala chai`, `samosa`. So Git shows `-chai` (the line as it was), `+masala chai` (the line as it is), and ` samosa` with a space: untouched, shown so you can see where you are. `@@ -1,2 +1,2 @@`: two lines before, two now.",
+    "doodle": "squiggle"
+  },
+  {
+    "id": "git-diff-007",
+    "type": "bug",
+    "topic": "diff",
+    "level": 1,
+    "hook": "Riya ran git add, and git diff says her change is gone.",
+    "start": "shop-two-commits",
+    "code": "echo \"vada pav\" >> menu.txt\ngit add menu.txt\ngit diff",
+    "fix": "echo \"vada pav\" >> menu.txt\ngit add menu.txt\ngit diff --staged",
+    "output": "",
+    "explanation": "Plain git diff compares your files with the box (the staging area). After git add, they match, so it shows nothing. --staged compares the box with the last commit.",
+    "body": "Nothing vanished: `vada pav` is still in `menu.txt` and safely in the box. `git diff` only shows changes you **haven't** added yet. Packed changes need `git diff --staged`.",
+    "note": "not lost, just packed",
+    "doodle": "bug"
+  },
+  {
+    "id": "git-diff-008",
+    "type": "syntax",
+    "topic": "diff",
+    "level": 1,
+    "hook": "git diff --staged shows what your next commit will save.",
+    "start": "shop-two-commits",
+    "setup": "echo \"vada pav\" >> menu.txt\ngit add menu.txt",
+    "scene": "Riya added vada pav to menu.txt and ran git add menu.txt.",
+    "code": "git diff --staged",
+    "output": "diff --git a/menu.txt b/menu.txt\nindex ●●●●●●●..●●●●●●● 100644\n--- a/menu.txt\n+++ b/menu.txt\n@@ -1,2 +1,3 @@\n chai\n samosa\n+vada pav",
+    "body": "Remember the box from `git add`? Git calls it the **staging area**, and `--staged` shows what's packed in it, compared with the last commit. That's exactly what `git commit` would save right now. `git diff --cached` is another name for the same thing.",
+    "note": "what's in the box",
+    "doodle": "tick"
+  },
+  {
+    "id": "git-diff-009",
+    "type": "predict",
+    "topic": "diff",
+    "level": 1,
+    "hook": "Menu packed, prices not. Which file does plain git diff show?",
+    "start": "shop-two-commits",
+    "setup": "echo \"chai 15\" > prices.txt\ngit add prices.txt\ngit commit -q -m \"Add prices\"",
+    "scene": "Three commits; the last one added prices.txt with one line, chai 15.",
+    "code": "echo \"vada pav\" >> menu.txt\ngit add menu.txt\necho \"samosa 20\" >> prices.txt\ngit diff --stat",
+    "options": [
+      " prices.txt | 1 +\n 1 file changed, 1 insertion(+)",
+      " menu.txt | 1 +\n 1 file changed, 1 insertion(+)",
+      " prices.txt | 2 ++\n 1 file changed, 2 insertions(+)"
+    ],
+    "answer": " prices.txt | 1 +\n 1 file changed, 1 insertion(+)",
+    "explanation": "menu.txt's change is in the box, so plain git diff skips it. prices.txt's new line isn't added yet, so that's the one it shows.",
+    "body": "Two commands, two questions. `git diff`: what have I changed but not packed? `git diff --staged`: what's packed and about to be saved? Here `--staged` would show `menu.txt` instead.",
+    "doodle": "circle"
+  },
+  {
+    "id": "git-diff-010",
+    "type": "quiz",
+    "topic": "diff",
+    "level": 1,
+    "hook": "About to commit. What's the five-second check worth doing every time?",
+    "options": [
+      "git diff --staged: read what's going in",
+      "git log: count your commits so far",
+      "ls: make sure your files are still there",
+      "None: Git checks your changes for you"
+    ],
+    "answer": "git diff --staged: read what's going in",
+    "explanation": "A commit saves exactly what's in the box. Reading the diff first catches a stray test line, a typo or a file you never meant to change.",
+    "body": "Make it a habit: `git diff` before `git add`, `git diff --staged` before `git commit`. It also helps you write the message: the diff tells you what you actually did.",
+    "note": "look before you save",
+    "doodle": "idea"
+  },
+  {
+    "id": "git-diff-011",
+    "type": "order",
+    "topic": "diff",
+    "level": 1,
+    "hook": "Edit, check the diff, add, check the box, then commit.",
+    "start": "shop-two-commits",
+    "code": "echo \"vada pav\" >> menu.txt\ngit diff --stat\ngit add menu.txt\ngit diff --staged --stat\ngit commit -m \"Add vada pav\"",
+    "output": " menu.txt | 1 +\n 1 file changed, 1 insertion(+)\n menu.txt | 1 +\n 1 file changed, 1 insertion(+)\n[main ●●●●●●●] Add vada pav\n 1 file changed, 1 insertion(+)",
+    "explanation": "Nothing to diff before the edit. Plain diff sees it before git add; --staged sees it after. Commit last, once you've checked what's going in.",
+    "body": "The same change shows up three times: unpacked, packed, saved. Two quick looks on the way cost you seconds and catch the mistakes you'd otherwise find a week later."
+  },
+  {
+    "id": "git-diff-012",
+    "type": "predict",
+    "topic": "diff",
+    "level": 2,
+    "mood": "arcade",
+    "hook": "Boss round: add, edit, add again, edit. What's left to diff?",
+    "start": "shop-two-commits",
+    "code": "echo \"vada pav\" >> menu.txt\ngit add menu.txt\necho jalebi >> menu.txt\ngit add menu.txt\necho poha >> menu.txt\ngit diff --stat",
+    "options": [
+      " menu.txt | 1 +\n 1 file changed, 1 insertion(+)",
+      " menu.txt | 2 ++\n 1 file changed, 2 insertions(+)",
+      " menu.txt | 3 +++\n 1 file changed, 3 insertions(+)"
+    ],
+    "answer": " menu.txt | 1 +\n 1 file changed, 1 insertion(+)",
+    "explanation": "The second git add packed vada pav and jalebi. Only poha came after it, so plain git diff counts just that one line.",
+    "body": "Plain `git diff` always measures from the box, not from the last commit. `git diff --staged --stat` here would show 2 lines: vada pav and jalebi, waiting to be committed.",
+    "note": "it counts from the box"
+  },
+  {
+    "id": "git-diff-013",
+    "type": "syntax",
+    "topic": "diff",
+    "level": 1,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: change a file and read your own diff.",
+    "code": "mkdir diff-test\ncd diff-test\ngit init\necho chai > menu.txt\ngit add menu.txt\ngit commit -m \"Add menu\"\necho samosa >> menu.txt\ngit diff\ngit add menu.txt\ngit diff --staged\ngit commit -m \"Add samosa\"",
+    "output": "Initialized empty Git repository in /home/riya/diff-test/.git/\n[main (root-commit) ●●●●●●●] Add menu\n 1 file changed, 1 insertion(+)\n create mode 100644 menu.txt\ndiff --git a/menu.txt b/menu.txt\nindex ●●●●●●●..●●●●●●● 100644\n--- a/menu.txt\n+++ b/menu.txt\n@@ -1 +1,2 @@\n chai\n+samosa\ndiff --git a/menu.txt b/menu.txt\nindex ●●●●●●●..●●●●●●● 100644\n--- a/menu.txt\n+++ b/menu.txt\n@@ -1 +1,2 @@\n chai\n+samosa\n[main ●●●●●●●] Add samosa\n 1 file changed, 1 insertion(+)",
+    "body": "Open a terminal (Terminal on a Mac, Git Bash on Windows) and type these one at a time, in a new `diff-test` folder. Watch the same `+samosa` show up in plain `git diff`, then only in `--staged` after `git add`. If a diff fills the screen, press q.",
+    "doodle": "rocket"
+  }
+]

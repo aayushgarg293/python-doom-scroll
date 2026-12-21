@@ -1,4 +1,4 @@
-import { tokenizeLine } from '../highlight';
+import { codeTokens, tokenizeLine } from '../highlight';
 
 describe('python highlighting', () => {
   it('colours builtins, strings, numbers and comments', () => {
@@ -30,5 +30,50 @@ describe('tabs', () => {
       .map((t) => t.text)
       .join('');
     expect(text).toBe('→   return total');
+  });
+});
+
+describe('shell', () => {
+  const kinds = (line: string) => tokenizeLine(line, 'shell').map((t) => [t.text, t.kind]);
+
+  it('colours the command, its options and quoted text', () => {
+    expect(kinds('ls -a')).toEqual([
+      ['ls', 'keyword'],
+      [' ', 'plain'],
+      ['-a', 'builtin'],
+    ]);
+    expect(kinds('git commit -m "Add menu"')).toEqual([
+      ['git', 'keyword'],
+      [' commit ', 'plain'],
+      ['-m', 'builtin'],
+      [' ', 'plain'],
+      ['"Add menu"', 'string'],
+    ]);
+  });
+
+  it('starts a new command after ; && and |', () => {
+    expect(tokenizeLine('cd shop && ls', 'shell').filter((t) => t.kind === 'keyword').map((t) => t.text)).toEqual(['cd', 'ls']);
+  });
+
+  it('keeps a # inside a word, and colours a comment', () => {
+    expect(kinds('echo chai#2')).toEqual([
+      ['echo', 'keyword'],
+      [' chai#2', 'plain'],
+    ]);
+    expect(kinds('ls # look')).toEqual([
+      ['ls', 'keyword'],
+      [' ', 'plain'],
+      ['# look', 'comment'],
+    ]);
+  });
+});
+
+describe('codeTokens', () => {
+  it("draws the pack's prompt before the line, marked as the prompt", () => {
+    expect(codeTokens('pwd', 'shell', '$ ')).toEqual([
+      { text: '$ ', kind: 'comment', prompt: true },
+      { text: 'pwd', kind: 'keyword' },
+    ]);
+    expect(codeTokens('pwd', 'shell', undefined)).toEqual([{ text: 'pwd', kind: 'keyword' }]);
   });
 });

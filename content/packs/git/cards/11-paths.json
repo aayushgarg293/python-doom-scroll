@@ -1,0 +1,233 @@
+[
+  {
+    "id": "git-paths-001",
+    "type": "syntax",
+    "topic": "paths",
+    "level": 1,
+    "hook": "Every file has an address, and slashes join its parts.",
+    "setup": "mkdir -p chai-shop/menu\nprintf 'chai\\nlassi\\n' > chai-shop/menu/drinks.txt",
+    "scene": "In your home folder: chai-shop, holding a menu folder with drinks.txt inside.",
+    "code": "cat chai-shop/menu/drinks.txt",
+    "output": "chai\nlassi",
+    "body": "`chai-shop/menu/drinks.txt` is a **path**: the address of a file. Read it left to right: go into `chai-shop`, then into `menu`, then take `drinks.txt`. Each `/` means \"inside\". With a path, `cat` reads a file three steps away without you moving at all.",
+    "note": "/ means inside",
+    "doodle": "arrow"
+  },
+  {
+    "id": "git-paths-002",
+    "type": "syntax",
+    "topic": "paths",
+    "level": 1,
+    "hook": "Start a path with a slash and it works from anywhere.",
+    "setup": "mkdir -p chai-shop/menu/drinks\ncd chai-shop/menu/drinks",
+    "scene": "You're deep inside: chai-shop, then menu, then drinks.",
+    "code": "cd /home/riya/chai-shop\npwd",
+    "output": "/home/riya/chai-shop",
+    "body": "A path that starts with `/` is **absolute**: it starts at the very top of the computer, so it means the same thing wherever you stand. A path without it, like `chai-shop/menu`, is **relative**: it starts from the folder you're in. `pwd` always answers with an absolute path.",
+    "quirk": "On a Mac, home is /Users/riya, so the full address there is /Users/riya/chai-shop.",
+    "note": "the full address",
+    "doodle": "star"
+  },
+  {
+    "id": "git-paths-003",
+    "type": "bug",
+    "topic": "paths",
+    "level": 1,
+    "hook": "menu is real, but cd can't find it from home.",
+    "setup": "mkdir -p chai-shop/menu",
+    "scene": "In your home folder: chai-shop, with a folder called menu inside it.",
+    "code": "cd menu\npwd",
+    "fix": "cd chai-shop/menu\npwd",
+    "output": "bash: cd: menu: No such file or directory\n/home/riya",
+    "explanation": "A relative path starts where you are. From home, there's no menu, only chai-shop. The full route chai-shop/menu walks through the shop to get there.",
+    "doodle": "bug"
+  },
+  {
+    "id": "git-paths-004",
+    "type": "predict",
+    "topic": "paths",
+    "level": 1,
+    "hook": "Two sets of dots in one cd. How far up?",
+    "setup": "mkdir -p chai-shop/menu/drinks\ncd chai-shop/menu/drinks",
+    "scene": "You're in drinks, inside menu, inside chai-shop, inside your home folder.",
+    "code": "cd ../..\npwd",
+    "options": [
+      "/home/riya/chai-shop",
+      "/home/riya/chai-shop/menu",
+      "/home/riya",
+      "bash: cd: ../..: No such file or directory"
+    ],
+    "answer": "/home/riya/chai-shop",
+    "explanation": "Each .. is one folder up: the first takes you from drinks to menu, the second from menu to chai-shop. The / between them just joins the two steps.",
+    "doodle": "arrow"
+  },
+  {
+    "id": "git-paths-005",
+    "type": "truefalse",
+    "topic": "paths",
+    "level": 1,
+    "hook": "Typing cd . with a single dot takes you up one folder.",
+    "setup": "mkdir chai-shop\ncd chai-shop",
+    "scene": "You're in chai-shop, inside your home folder.",
+    "answer": "False",
+    "proof": "[ \"$(cd . && pwd)\" = \"$(pwd)\" ] && echo False || echo True",
+    "explanation": "One dot means the folder you're already in, so cd . goes nowhere. It takes two dots, .., to go up a folder.",
+    "body": "A single `.` looks useless, but it's handy whenever a command wants a place and the place is right here. The next card shows one.",
+    "note": "one dot = here"
+  },
+  {
+    "id": "git-paths-006",
+    "type": "syntax",
+    "topic": "paths",
+    "level": 1,
+    "hook": "Copy a file from upstairs to right here with one dot.",
+    "setup": "mkdir -p chai-shop/backup\nprintf 'chai\\nsamosa\\n' > chai-shop/menu.txt\ncd chai-shop/backup",
+    "scene": "You're in backup, inside chai-shop. menu.txt sits in chai-shop.",
+    "code": "cp ../menu.txt .\nls",
+    "output": "menu.txt",
+    "body": "`../menu.txt` is the menu one folder up. The lone `.` at the end means **this folder**, so `cp` copies the menu into `backup`, keeping its name. Don't forget the dot: without a place to copy to, `cp` stops and complains.",
+    "doodle": "sparkle"
+  },
+  {
+    "id": "git-paths-007",
+    "type": "predict",
+    "topic": "paths",
+    "level": 1,
+    "hook": "A squiggle at the start of the path. Where do you land?",
+    "setup": "mkdir -p chai-shop/menu/drinks\ncd chai-shop/menu/drinks",
+    "scene": "You're in drinks, inside menu, inside chai-shop, inside your home folder.",
+    "code": "cd ~/chai-shop\npwd",
+    "options": [
+      "/home/riya/chai-shop",
+      "/home/riya/chai-shop/menu/drinks/chai-shop",
+      "/home/riya",
+      "bash: cd: chai-shop: No such file or directory"
+    ],
+    "answer": "/home/riya/chai-shop",
+    "explanation": "The ~ (a tilde) is short for your home folder, so ~/chai-shop means /home/riya/chai-shop. It works the same from any folder, however deep.",
+    "quirk": "On a Mac, ~ is /Users/riya. In Git Bash, it's your Windows user folder, /c/Users/riya.",
+    "note": "~ = home",
+    "doodle": "heart"
+  },
+  {
+    "id": "git-paths-008",
+    "type": "predict",
+    "topic": "paths",
+    "level": 1,
+    "hook": "The notes are one folder up. Can cat still reach them?",
+    "files": {
+      "notes.txt": "buy milk\ncall Arjun\n"
+    },
+    "setup": "mkdir chai-shop\ncd chai-shop",
+    "scene": "You're in chai-shop. notes.txt sits one folder up, in your home folder.",
+    "code": "cat ../notes.txt",
+    "options": [
+      "buy milk\ncall Arjun",
+      "cat: notes.txt: No such file or directory",
+      "cat: ../notes.txt: No such file or directory",
+      "bash: ../notes.txt: Permission denied"
+    ],
+    "answer": "buy milk\ncall Arjun",
+    "explanation": "../notes.txt means notes.txt in the folder above. Any command that takes a file or folder name takes a path too: cat, ls, cp, mv and rm alike.",
+    "body": "So `ls ..` lists the folder above, and `cp ../notes.txt .` copies the notes down here. You rarely need to walk somewhere just to use a file.",
+    "doodle": "book"
+  },
+  {
+    "id": "git-paths-009",
+    "type": "predict",
+    "topic": "paths",
+    "level": 1,
+    "hook": "Peek into the folder next door without leaving yours.",
+    "setup": "mkdir chai-shop bills\ntouch bills/jan.txt bills/feb.txt\ncd chai-shop",
+    "scene": "You're in chai-shop. Next to it, in your home folder, is bills.",
+    "code": "ls ../bills",
+    "options": [
+      "feb.txt  jan.txt",
+      "ls: cannot access 'bills': No such file or directory",
+      "bills  chai-shop",
+      "jan.txt  feb.txt"
+    ],
+    "answer": "feb.txt  jan.txt",
+    "explanation": "../bills means: go up to home, then into bills. ls lists what's there, sorted A to Z, and you never left chai-shop.",
+    "doodle": "question"
+  },
+  {
+    "id": "git-paths-010",
+    "type": "bug",
+    "topic": "paths",
+    "level": 1,
+    "hook": "A folder name with a space, and cd counts two names.",
+    "setup": "mkdir 'my shop'",
+    "scene": "Your home folder holds a folder called my shop, with a space.",
+    "code": "cd my shop\npwd",
+    "fix": "cd \"my shop\"\npwd",
+    "output": "bash: cd: too many arguments\n/home/riya",
+    "explanation": "The shell splits a command at spaces, so cd got two names, my and shop. Quotes keep \"my shop\" together as one name.",
+    "body": "Spaces in names make every command harder to type. That's why most people use dashes instead: `my-shop`, `chai-shop`.",
+    "note": "quotes hold it together"
+  },
+  {
+    "id": "git-paths-011",
+    "type": "quiz",
+    "topic": "paths",
+    "level": 1,
+    "hook": "Windows says C:\\Users\\riya. What does Git Bash's pwd say?",
+    "options": [
+      "/c/Users/riya",
+      "C:\\Users\\riya",
+      "/home/riya",
+      "\\c\\Users\\riya"
+    ],
+    "answer": "/c/Users/riya",
+    "explanation": "Git Bash writes Windows paths the bash way: forward slashes, and the C: drive becomes a folder called /c at the top.",
+    "body": "Windows joins folders with backslashes `\\`, but in bash a backslash means something else, so always use `/`. Same folder, two ways of writing its address.",
+    "quirk": "PowerShell and Command Prompt still show C:\\Users\\riya. Only Git Bash uses /c/.",
+    "doodle": "speech"
+  },
+  {
+    "id": "git-paths-012",
+    "type": "order",
+    "topic": "paths",
+    "level": 1,
+    "hook": "Two folders down, check, two folders up, check again.",
+    "setup": "mkdir -p chai-shop/menu",
+    "scene": "In your home folder: chai-shop, with a folder called menu inside it.",
+    "code": "cd chai-shop/menu\npwd\ncd ../..\npwd",
+    "output": "/home/riya/chai-shop/menu\n/home/riya",
+    "explanation": "One path takes you two folders down, and ../.. brings you two folders back up. Each pwd checks where that left you."
+  },
+  {
+    "id": "git-paths-013",
+    "type": "predict",
+    "topic": "paths",
+    "level": 2,
+    "mood": "arcade",
+    "hook": "Boss round: five jumps through the shop. Where does Riya land?",
+    "setup": "mkdir -p chai-shop/menu/drinks chai-shop/bills",
+    "scene": "In chai-shop: folders menu (with drinks inside) and bills.",
+    "code": "cd chai-shop/menu/drinks\ncd ../..\ncd ./bills\ncd ~/chai-shop/menu\ncd ..\npwd",
+    "options": [
+      "/home/riya/chai-shop",
+      "/home/riya/chai-shop/bills",
+      "/home/riya/chai-shop/menu",
+      "/home/riya"
+    ],
+    "answer": "/home/riya/chai-shop",
+    "explanation": "Down to drinks, up two to chai-shop, into bills, then ~/chai-shop/menu jumps to menu from anywhere. One more .. lands in chai-shop.",
+    "doodle": "game"
+  },
+  {
+    "id": "git-paths-014",
+    "type": "syntax",
+    "topic": "paths",
+    "level": 1,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: travel by path, then find your way home.",
+    "code": "mkdir -p practice/a/b\ncd practice/a/b\npwd\ncd ../..\npwd\ncd ~\npwd\nls practice\nrm -r practice",
+    "output": "/home/riya/practice/a/b\n/home/riya/practice\n/home/riya\na",
+    "body": "Open a terminal (Terminal on a Mac, Git Bash on Windows) and type these. Your paths will show your own name. Then try `cd ..` and `ls ~` from different folders, and press Tab to finish long paths. The last line tidies up.",
+    "doodle": "rocket"
+  }
+]

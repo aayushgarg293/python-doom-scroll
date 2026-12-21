@@ -9,12 +9,32 @@ import cd from './cards/03-cd.json';
 import mkdir from './cards/04-mkdir.json';
 import touch from './cards/05-touch.json';
 import cat from './cards/06-cat.json';
+import echo from './cards/07-echo.json';
+import cp from './cards/08-cp.json';
+import mv from './cards/09-mv.json';
+import rm from './cards/10-rm.json';
+import paths from './cards/11-paths.json';
+import why from './cards/12-why.json';
+import init from './cards/13-init.json';
+import status from './cards/14-status.json';
+import add from './cards/15-add.json';
+import commit from './cards/16-commit.json';
+import log from './cards/17-log.json';
+import diff from './cards/18-diff.json';
+import ignore from './cards/19-ignore.json';
+import branches from './cards/20-branches.json';
+import merge from './cards/21-merge.json';
+import conflicts from './cards/22-conflicts.json';
+import undo from './cards/23-undo.json';
+import remotes from './cards/24-remotes.json';
+import prs from './cards/25-prs.json';
+import teamday from './cards/26-teamday.json';
 import history from './cards/history.json';
 import world from './cards/world.json';
 
 const gitPack: Pack = {
   manifest: manifest as PackManifest,
-  cards: [...pwd, ...ls, ...cd, ...mkdir, ...touch, ...cat, ...history, ...world] as Card[],
+  cards: [...pwd, ...ls, ...cd, ...mkdir, ...touch, ...cat, ...echo, ...cp, ...mv, ...rm, ...paths, ...why, ...init, ...status, ...add, ...commit, ...log, ...diff, ...ignore, ...branches, ...merge, ...conflicts, ...undo, ...remotes, ...prs, ...teamday, ...history, ...world] as Card[],
 };
 
 export default gitPack;

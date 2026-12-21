@@ -67,6 +67,15 @@ class LooksLikeATerminal(unittest.TestCase):
     def test_hidden_files_include_the_git_config(self) -> None:
         self.assertEqual(shown("ls -a"), ".  ..  .gitconfig")
 
+    def test_a_signal_is_not_a_timeout(self) -> None:
+        result = termcheck.run(GIT_PACK, {}, "echo bye\nkill -KILL $$")
+        self.assertEqual((result.status, result.output, result.problems), (128 + 9, "bye", []))
+
+    def test_never_runs_as_root(self) -> None:
+        # Root skips questions a learner gets, such as rm's "remove write-protected file?"
+        self.assertNotEqual(shown("id -u"), "0")
+        self.assertNotEqual(shown("cat who.txt", setup="id -u > who.txt"), "0")
+
 
 class PinsGitDown(unittest.TestCase):
     def test_commit_ids_are_masked(self) -> None:
@@ -76,6 +85,19 @@ class PinsGitDown(unittest.TestCase):
     def test_commit_summary_is_masked(self) -> None:
         out = shown("echo vada >> menu.txt\ngit commit -am 'Add vada'", start="shop-one-commit")
         self.assertTrue(out.startswith("[main ●●●●●●●] Add vada"), out)
+
+    def test_diff_of_an_unsaved_edit_is_masked(self) -> None:
+        # the edited file's id isn't stored in the repo yet
+        out = shown("echo vada >> menu.txt\ngit diff", start="shop-one-commit")
+        self.assertIn("index ●●●●●●●..●●●●●●● 100644", out)
+
+    def test_ids_stay_masked_after_the_repo_is_gone(self) -> None:
+        out = shown("git commit -q --allow-empty -m one\ngit log --oneline -1\ncd ..\nrm -rf chai-shop",
+                    start="shop-one-commit")
+        self.assertEqual(out, "●●●●●●● (HEAD -> main) one")
+
+    def test_git_keeps_its_exit_status(self) -> None:
+        self.assertEqual(shown("git commit -q -m nothing\necho $?", start="shop-one-commit").splitlines()[-1], "1")
 
     def test_name_email_and_branch(self) -> None:
         self.assertEqual(shown("git log --format='%an <%ae>' -1\ngit branch --show-current", start="shop-one-commit"),
@@ -119,6 +141,12 @@ class Lint(unittest.TestCase):
         self.assertRefused("whoami", "machine")
         self.assertRefused("echo hi \\", "one line")
         self.assertRefused("nano menu.txt", "editor")
+        self.assertRefused("cat menu.txt >/etc/menu", "stay inside")
+        self.assertRefused("git log >/dev/null", "stay inside")  # a learner never types it
+
+    def test_hidden_code_may_drop_output(self) -> None:
+        for code in ("git log >/dev/null 2>&1", "git log 2> /dev/null"):
+            self.assertEqual(termcheck.lint_code(code, typed=False), [], code)
 
     def test_allows(self) -> None:
         for code in ("cd ~/chai-shop", "cat /home/riya/menu.txt", "rm -r old-menus", "git push -u origin main",

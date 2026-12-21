@@ -1,0 +1,237 @@
+[
+  {
+    "id": "git-log-001",
+    "type": "syntax",
+    "topic": "log",
+    "level": 1,
+    "hook": "One command reads back every commit you've ever made.",
+    "start": "shop-two-commits",
+    "code": "git log --format=%s",
+    "output": "Add samosa\nAdd menu",
+    "body": "`git log` shows the repo's **history**: the list of commits (saved snapshots) in this project. `--format=%s` asks for one line per commit, just its message. `%s` stands for **subject**, Git's name for the message you typed after `-m`.",
+    "note": "%s = the message",
+    "doodle": "book"
+  },
+  {
+    "id": "git-log-002",
+    "type": "predict",
+    "topic": "log",
+    "level": 1,
+    "hook": "Three commits in a row. Which one does git log list first?",
+    "start": "shop-two-commits",
+    "setup": "echo \"vada pav\" >> menu.txt\ngit commit -q -a -m \"Add vada pav\"",
+    "scene": "Riya committed Add menu, then Add samosa, then Add vada pav.",
+    "code": "git log --format=%s",
+    "options": [
+      "Add vada pav\nAdd samosa\nAdd menu",
+      "Add menu\nAdd samosa\nAdd vada pav",
+      "Add vada pav",
+      "Add menu"
+    ],
+    "answer": "Add vada pav\nAdd samosa\nAdd menu",
+    "explanation": "git log starts with the newest commit and walks back in time. The top line is the latest; the very first commit is at the bottom.",
+    "body": "It's like a chat app with the newest message on top. Read it upside down and you'd think `Add vada pav` came first. When in doubt: **top = newest**.",
+    "note": "newest on top!",
+    "doodle": "arrow"
+  },
+  {
+    "id": "git-log-003",
+    "type": "predict",
+    "topic": "log",
+    "level": 1,
+    "hook": "Four commits, but -2 asks for less. What's left?",
+    "start": "shop-two-commits",
+    "setup": "echo \"vada pav\" >> menu.txt\ngit commit -q -a -m \"Add vada pav\"\necho \"chai 15\" > prices.txt\ngit add prices.txt\ngit commit -q -m \"Add prices\"",
+    "scene": "Four commits, in order: Add menu, Add samosa, Add vada pav, Add prices.",
+    "code": "git log -2 --format=%s",
+    "options": [
+      "Add prices\nAdd vada pav",
+      "Add menu\nAdd samosa",
+      "Add vada pav\nAdd prices",
+      "Add prices"
+    ],
+    "answer": "Add prices\nAdd vada pav",
+    "explanation": "-2 means \"only the last two\". Newest first, so you get the two most recent commits, latest on top.",
+    "body": "Any number works: `-1` for just the latest commit, `-5` for the last five. Handy once a project has hundreds of commits and you only care about today's.",
+    "doodle": "sparkle"
+  },
+  {
+    "id": "git-log-004",
+    "type": "syntax",
+    "topic": "log",
+    "level": 1,
+    "hook": "Arjun joined the shop. Whose commit is whose?",
+    "start": "shop-two-commits",
+    "setup": "echo \"chai 15\" > prices.txt\ngit add prices.txt\ngit -c user.name=\"Arjun Mehta\" -c user.email=arjun@example.com commit -q -m \"Add prices\"",
+    "scene": "Riya made two commits; then Arjun committed prices.txt as a third.",
+    "code": "git log --format=\"%an: %s\"",
+    "output": "Arjun Mehta: Add prices\nRiya Sharma: Add samosa\nRiya Sharma: Add menu",
+    "body": "`%an` is the **author name**: the `user.name` set on the computer that made the commit. Anything else inside the format is printed as typed, like the `: ` here. The quotes keep the whole format together, because it has a space in it.",
+    "note": "%an = author name",
+    "doodle": "speech"
+  },
+  {
+    "id": "git-log-005",
+    "type": "bug",
+    "topic": "log",
+    "level": 1,
+    "hook": "Riya wants names and messages, but Git says it's confused.",
+    "start": "shop-two-commits",
+    "code": "git log --format=%an: %s",
+    "fix": "git log --format=\"%an: %s\"",
+    "output": "fatal: ambiguous argument '%s': unknown revision or path not in the working tree.\nUse '--' to separate paths from revisions, like this:\n'git <command> [<revision>...] -- [<file>...]'",
+    "explanation": "Without quotes, the space splits the format in two, and Git reads %s as a separate word it doesn't know. Quotes keep it in one piece.",
+    "body": "It's the same rule as a file name with a space: the terminal splits words at spaces. Whenever a format (or a commit message) has a space in it, wrap it in quotes.",
+    "doodle": "bug"
+  },
+  {
+    "id": "git-log-006",
+    "type": "syntax",
+    "topic": "log",
+    "level": 1,
+    "hook": "Plain git log shows four lines about each commit.",
+    "start": "shop-two-commits",
+    "code": "git log -1",
+    "output": "commit ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●● (HEAD -> main)\nAuthor: Riya Sharma <riya@example.com>\nDate:   Mon Jan 5 10:03:00 2026 +0000\n\n    Add samosa",
+    "body": "Line 1: the commit's **id**, a 40-character code, and `(HEAD -> main)`: \"you are here\", the newest commit on `main`. Then who made it, when, and the message, indented. Your ids and dates will be your own. Plain `git log` shows this block for every commit; `-1` keeps just the newest.",
+    "note": "your date will differ",
+    "doodle": "circle"
+  },
+  {
+    "id": "git-log-007",
+    "type": "quiz",
+    "topic": "log",
+    "level": 1,
+    "hook": "git log filled the screen and the prompt vanished. Now what?",
+    "options": [
+      "Press q to get back to the prompt",
+      "Close the terminal; it's stuck",
+      "Type exit and press Enter",
+      "Wait; it finishes by itself"
+    ],
+    "answer": "Press q to get back to the prompt",
+    "explanation": "A long history opens in a viewer that shows one screenful at a time. Space shows the next page, q quits back to the prompt.",
+    "body": "Nothing is broken: Git is just being polite with a long list. Look for a `:` or `(END)` at the bottom of the screen; that's the viewer waiting for you. Arrow keys scroll, Space jumps a page, and **q** quits.",
+    "note": "q for quit",
+    "doodle": "question"
+  },
+  {
+    "id": "git-log-008",
+    "type": "quiz",
+    "topic": "log",
+    "level": 1,
+    "hook": "Riya and Arjun both commit \"Add menu\". Same code?",
+    "options": [
+      "No: every commit gets its own code",
+      "Yes: same message, same code",
+      "Yes, if the files match exactly",
+      "Only if they commit at the same time"
+    ],
+    "answer": "No: every commit gets its own code",
+    "explanation": "Git works out the code from everything in the commit: the files, the author, the time and the commit before it. Change any of that and the code changes.",
+    "body": "That's why your ids never match the ones in a tutorial (or on these cards, where they're shown as dots). The code is the commit's name: later, you can use it to point Git at one exact snapshot.",
+    "doodle": "star"
+  },
+  {
+    "id": "git-log-009",
+    "type": "predict",
+    "topic": "log",
+    "level": 1,
+    "hook": "--oneline squeezes each commit into one line. What's on it?",
+    "start": "shop-two-commits",
+    "code": "git log --oneline",
+    "options": [
+      "●●●●●●● (HEAD -> main) Add samosa\n●●●●●●● Add menu",
+      "●●●●●●● Add menu\n●●●●●●● (HEAD -> main) Add samosa",
+      "Add samosa\nAdd menu",
+      "●●●●●●● Add samosa"
+    ],
+    "answer": "●●●●●●● (HEAD -> main) Add samosa\n●●●●●●● Add menu",
+    "explanation": "Each line is a short id (the first few characters of the long one) and the message, newest first. (HEAD -> main) marks where you are.",
+    "body": "`--oneline` is the everyday view: short enough to scan, and the short id is still enough for Git to know which commit you mean.",
+    "doodle": "squiggle"
+  },
+  {
+    "id": "git-log-010",
+    "type": "syntax",
+    "topic": "log",
+    "level": 1,
+    "hook": "Ask git log about one file, and it skips the rest.",
+    "start": "shop-one-commit",
+    "setup": "echo \"chai 15\" > prices.txt\ngit add prices.txt\ngit commit -q -m \"Add prices\"\necho samosa >> menu.txt\ngit commit -q -a -m \"Add samosa\"",
+    "scene": "Three commits: Add menu, Add prices (only prices.txt), then Add samosa.",
+    "code": "git log --format=%s -- menu.txt",
+    "output": "Add samosa\nAdd menu",
+    "body": "Put `--` and a file name at the end, and `git log` lists only the commits that changed that file. `Add prices` touched `prices.txt` alone, so it's left out. The `--` tells Git \"file names from here on\", so it never mixes them up with anything else.",
+    "note": "-- then a file name",
+    "doodle": "arrow"
+  },
+  {
+    "id": "git-log-011",
+    "type": "predict",
+    "topic": "log",
+    "level": 1,
+    "hook": "Same shop, now asking about prices.txt. Which commits show?",
+    "start": "shop-one-commit",
+    "setup": "echo \"chai 15\" > prices.txt\ngit add prices.txt\ngit commit -q -m \"Add prices\"\necho samosa >> menu.txt\ngit commit -q -a -m \"Add samosa\"",
+    "scene": "Three commits: Add menu, Add prices (only prices.txt), then Add samosa.",
+    "code": "git log --format=%s -- prices.txt",
+    "options": [
+      "Add prices",
+      "Add samosa\nAdd prices\nAdd menu",
+      "Add prices\nAdd menu",
+      "Add samosa"
+    ],
+    "answer": "Add prices",
+    "explanation": "Only one commit ever changed prices.txt: Add prices. The other two changed menu.txt alone, so they're skipped.",
+    "doodle": "chai"
+  },
+  {
+    "id": "git-log-012",
+    "type": "order",
+    "topic": "log",
+    "level": 1,
+    "hook": "Change the menu, add it, commit it, then check the history.",
+    "start": "shop-one-commit",
+    "code": "echo samosa >> menu.txt\ngit add menu.txt\ngit commit -m \"Add samosa\"\ngit log --format=%s",
+    "output": "[main ●●●●●●●] Add samosa\n 1 file changed, 1 insertion(+)\nAdd samosa\nAdd menu",
+    "explanation": "Edit first, so there's something to save. Add puts it in the next snapshot, commit saves it, and log shows the new commit on top.",
+    "body": "This is the loop you'll repeat all day: **change, add, commit**, and a quick `git log` whenever you want to see where you've got to."
+  },
+  {
+    "id": "git-log-013",
+    "type": "predict",
+    "topic": "log",
+    "level": 2,
+    "mood": "arcade",
+    "hook": "Boss round: the newest commit that touched menu.txt is…?",
+    "start": "shop-one-commit",
+    "setup": "echo \"chai 15\" > prices.txt\ngit add prices.txt\ngit commit -q -m \"Add prices\"\necho samosa >> menu.txt\ngit commit -q -a -m \"Add samosa\"\necho \"chai 20\" > prices.txt\ngit commit -q -a -m \"Raise chai price\"",
+    "scene": "Four commits: Add menu, Add prices, Add samosa, Raise chai price.",
+    "code": "git log -1 --format=%s -- menu.txt",
+    "options": [
+      "Add samosa",
+      "Raise chai price",
+      "Add menu",
+      "Add samosa\nAdd menu"
+    ],
+    "answer": "Add samosa",
+    "explanation": "-- menu.txt keeps only the commits that changed menu.txt (Add samosa and Add menu). Newest first, and -1 keeps the top one.",
+    "body": "Raise chai price is the newest commit overall, but it only changed `prices.txt`. Filters stack: the file filter goes first, then `-1` takes the top of what's left.",
+    "note": "filter, then count"
+  },
+  {
+    "id": "git-log-014",
+    "type": "syntax",
+    "topic": "log",
+    "level": 1,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: make two commits, then read your history.",
+    "code": "mkdir log-test\ncd log-test\ngit init\necho chai > menu.txt\ngit add menu.txt\ngit commit -m \"Add menu\"\necho samosa >> menu.txt\ngit add menu.txt\ngit commit -m \"Add samosa\"\ngit log --format=%s\ngit log -1",
+    "output": "Initialized empty Git repository in /home/riya/log-test/.git/\n[main (root-commit) ●●●●●●●] Add menu\n 1 file changed, 1 insertion(+)\n create mode 100644 menu.txt\n[main ●●●●●●●] Add samosa\n 1 file changed, 1 insertion(+)\nAdd samosa\nAdd menu\ncommit ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●● (HEAD -> main)\nAuthor: Riya Sharma <riya@example.com>\nDate:   Mon Jan 5 10:04:00 2026 +0000\n\n    Add samosa",
+    "body": "Open a terminal (Terminal on a Mac, Git Bash on Windows) and type these one at a time. It all happens in a new `log-test` folder, so your own files stay out of it. Your last command shows your own name, today's date and a real id.",
+    "doodle": "rocket"
+  }
+]
