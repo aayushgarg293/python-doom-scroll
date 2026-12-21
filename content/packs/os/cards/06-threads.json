@@ -1,0 +1,293 @@
+[
+  {
+    "id": "os-threads-001",
+    "type": "fact",
+    "topic": "threads",
+    "level": 1,
+    "hook": "Inside every running program, at least one worker is busy.",
+    "picture": " +-------- a process --------+\n | memory: code and data     |\n |                           |\n | main thread  -> working   |\n | + thread 2   -> working   |\n +---------------------------+",
+    "body": "A **thread** is a worker inside a process: it follows the program's code one step at a time. A process starts with one, the **main thread**, and can add more. Each extra thread follows the code on its own, but they all live in the same process.",
+    "source": "OSTEP ch. 26, Concurrency: An Introduction",
+    "doodle": "idea",
+    "note": "workers, not programs"
+  },
+  {
+    "id": "os-threads-002",
+    "type": "predict",
+    "topic": "threads",
+    "level": 1,
+    "hook": "grep counts the threads in its own process. How many?",
+    "code": "grep Threads /proc/self/status",
+    "options": [
+      "Threads:        0",
+      "Threads:        1",
+      "Threads:        2",
+      "Threads:        4"
+    ],
+    "answer": "Threads:        1",
+    "explanation": "The Threads line counts the threads in the process reading it: grep's. grep is a one-thread program, so it finds just its main thread.",
+    "quirk": "A Mac has no /proc folder, so this one needs Linux.",
+    "source": "man 5 proc_pid_status",
+    "doodle": "sparkle"
+  },
+  {
+    "id": "os-threads-003",
+    "type": "bug",
+    "topic": "threads",
+    "level": 1,
+    "hook": "Riya asks grep for the thread count. Silence.",
+    "code": "grep threads /proc/self/status\necho $?",
+    "fix": "grep Threads /proc/self/status\necho $?",
+    "output": "1",
+    "explanation": "grep matches letters exactly, capitals too, and the line starts with a capital T. No match means nothing printed and exit code 1.",
+    "doodle": "bug"
+  },
+  {
+    "id": "os-threads-004",
+    "type": "predict",
+    "topic": "threads",
+    "level": 1,
+    "hook": "Riya's program starts one extra thread. How many are alive?",
+    "files": {
+      "count.py": "import threading as th\nbell = th.Event()\ncook = th.Thread(target=bell.wait)\ncook.start()\nprint(th.active_count())\nbell.set()\n"
+    },
+    "code": "python3 count.py",
+    "options": [
+      "1",
+      "2",
+      "3"
+    ],
+    "answer": "2",
+    "explanation": "The program began with its main thread. It started a cook, who is still waiting for the bell, so two threads are alive when it counts.",
+    "body": "`th.Thread(target=...)` makes a thread that will run that function, and `.start()` sets it going. This cook runs `bell.wait`: it waits until main rings `bell.set()`. `th.active_count()` counts the threads still alive.",
+    "doodle": "chai"
+  },
+  {
+    "id": "os-threads-005",
+    "type": "fact",
+    "topic": "threads",
+    "level": 1,
+    "hook": "Two cooks in one kitchen, or two kitchens?",
+    "picture": "  2 threads       2 processes\n +-----------+   +-----+ +-----+\n |  kitchen  |   |  k  | |  k  |\n | cook cook |   | cook| | cook|\n +-----------+   +-----+ +-----+\n  one memory     two memories",
+    "body": "Threads of one process share its memory, like two cooks in one kitchen: the same variables, the same lists. Two processes each get their own memory, like two kitchens: one can't touch the other's pots. Sharing makes teamwork easy, but two cooks grabbing the same pot can clash. More on that later.",
+    "source": "OSTEP ch. 26, Concurrency: An Introduction",
+    "doodle": "samosa",
+    "note": "one kitchen, two cooks"
+  },
+  {
+    "id": "os-threads-006",
+    "type": "syntax",
+    "topic": "threads",
+    "level": 1,
+    "hook": "Two threads, one list. Both cups land in it.",
+    "files": {
+      "kitchen.py": "from threading import Thread\norders = []\ndef cook(): orders.append(\"chai\")\na = Thread(target=cook); a.start()\nb = Thread(target=cook); b.start()\na.join(); b.join(); print(orders)\n"
+    },
+    "code": "python3 kitchen.py",
+    "output": "['chai', 'chai']",
+    "body": "Both threads run `cook`, and both add to the same `orders` list, because threads share their process's memory. `join()` waits for a thread to finish, so main prints only after both cooks are done.",
+    "source": "OSTEP ch. 26, Concurrency: An Introduction",
+    "doodle": "chai"
+  },
+  {
+    "id": "os-threads-007",
+    "type": "predict",
+    "topic": "threads",
+    "level": 2,
+    "hook": "Same order list, but with fork. What gets printed?",
+    "files": {
+      "fork.py": "import os\norders = []\npid = os.fork()\nif pid == 0: orders.append(\"chai\")\nelse: os.wait()\nprint(orders)\n"
+    },
+    "code": "python3 fork.py",
+    "options": [
+      "['chai']\n[]",
+      "['chai']\n['chai']",
+      "[]\n[]",
+      "['chai']"
+    ],
+    "answer": "['chai']\n[]",
+    "explanation": "fork gave the child its own copy of memory, so its order went into its own list. The parent waited for the child, so the child printed first.",
+    "source": "man 2 fork",
+    "doodle": "question",
+    "note": "two kitchens now"
+  },
+  {
+    "id": "os-threads-008",
+    "type": "quiz",
+    "topic": "threads",
+    "level": 1,
+    "hook": "Two threads run the same steps. How does each keep its place?",
+    "picture": "  step 1  wash the cups\n  step 2  boil water   <- cook A\n  step 3  add tea\n  step 4  pour         <- cook B",
+    "options": [
+      "Each has its own program counter",
+      "They share one counter and take turns",
+      "The process notes it for both",
+      "They always stay on the same step"
+    ],
+    "answer": "Each has its own program counter",
+    "explanation": "The program counter is a register (a tiny CPU slot) saying which instruction runs next. Every thread has its own registers, so each can be on a different step.",
+    "source": "OSTEP ch. 26, Concurrency: An Introduction",
+    "doodle": "arrow"
+  },
+  {
+    "id": "os-threads-009",
+    "type": "fact",
+    "topic": "threads",
+    "level": 1,
+    "hook": "Why bother with threads? Two good reasons.",
+    "picture": " 1. split the work\n    core 1: photos 1 to 50\n    core 2: photos 51 to 100\n 2. don't sit idle\n    thread A: waiting for disk\n    thread B: still busy",
+    "body": "**Split the work**: a **core** is one CPU, running one thing at a time. With several cores, each thread can take a slice of a big job at the same moment. **Don't sit idle**: while one thread waits for something slow, like the disk or the network, the others keep working.",
+    "source": "OSTEP ch. 26, Concurrency: An Introduction (26.1 Why Use Threads?)",
+    "doodle": "rocket"
+  },
+  {
+    "id": "os-threads-010",
+    "type": "quiz",
+    "topic": "threads",
+    "level": 1,
+    "hook": "A chat app waits for the network. Does its screen freeze?",
+    "picture": " thread 1: waiting for a message\n thread 2: draws the screen\n thread 3: listens for your taps",
+    "options": [
+      "No: its other threads keep working",
+      "Yes: the whole app waits",
+      "Only on a phone",
+      "Yes, until the message arrives"
+    ],
+    "answer": "No: its other threads keep working",
+    "explanation": "A thread that waits is blocked, so the scheduler runs the app's other threads meanwhile. Even on one core, the screen keeps drawing.",
+    "source": "OSTEP ch. 26, Concurrency: An Introduction (26.1 Why Use Threads?)",
+    "doodle": "speech"
+  },
+  {
+    "id": "os-threads-011",
+    "type": "truefalse",
+    "topic": "threads",
+    "level": 1,
+    "hook": "More threads always make a program faster.",
+    "picture": " core 1: [T1]   waiting: T3 T5\n core 2: [T2]   waiting: T4 T6",
+    "answer": "False",
+    "explanation": "A core runs one thread at a time. With more threads than cores, the extras wait their turn, and every switch costs time to save and load registers.",
+    "source": "OSTEP ch. 26, Concurrency: An Introduction",
+    "doodle": "circle"
+  },
+  {
+    "id": "os-threads-012",
+    "type": "quiz",
+    "topic": "threads",
+    "level": 2,
+    "hook": "Why is switching threads lighter than switching processes?",
+    "picture": " process switch   thread switch\n save registers   save registers\n load registers   load registers\n swap memory map  (same memory)",
+    "options": [
+      "The memory map stays the same",
+      "Threads skip saving registers",
+      "Threads can't be paused",
+      "Threads bypass the kernel"
+    ],
+    "answer": "The memory map stays the same",
+    "explanation": "Both switches save one worker's registers and load the next one's. Threads of one process share memory, so the OS needn't swap in another memory map (a page table).",
+    "source": "OSTEP ch. 26, Concurrency: An Introduction",
+    "doodle": "train"
+  },
+  {
+    "id": "os-threads-013",
+    "type": "fact",
+    "topic": "threads",
+    "level": 2,
+    "hook": "On Linux, one call makes threads and processes alike.",
+    "picture": "            clone()\n          /         \\\n share the memory    own copy\n  and the group     of memory\n    = a thread      = a process",
+    "body": "Linux makes new workers with **clone**. Its options say what the newcomer shares. Share the memory and join the parent's thread group: that's a thread. Take your own copy: that's a process (`fork` uses clone too). A new process at least needs its own copy of the page tables. A new thread moves into memory that's already set up.",
+    "source": "man 2 clone; man 2 fork",
+    "doodle": "squiggle"
+  },
+  {
+    "id": "os-threads-014",
+    "type": "quiz",
+    "topic": "threads",
+    "level": 1,
+    "hook": "One browser tab crashes. Why do the others survive?",
+    "picture": " [tab 1]   [tab 2]   [tab 3]\n   ok        :(        ok\n          \"Sad Tab\"",
+    "options": [
+      "The tabs run in separate processes",
+      "Tabs restart too fast to notice",
+      "Crashes only hit the screen",
+      "Each tab is one thread of a process"
+    ],
+    "answer": "The tabs run in separate processes",
+    "explanation": "Chrome gives sites their own processes. Processes don't share memory, so a crash shows a \"Sad Tab\" in that one tab while the rest carry on.",
+    "source": "Wikipedia Google Chrome (Stability)",
+    "doodle": "heart"
+  },
+  {
+    "id": "os-threads-015",
+    "type": "truefalse",
+    "topic": "threads",
+    "level": 2,
+    "hook": "A crash in one thread takes down only that thread.",
+    "picture": " +---- one process ----+\n | thread 1: crash!    |\n | thread 2: ???       |\n | thread 3: ???       |\n +---------------------+",
+    "answer": "False",
+    "explanation": "A crash, like touching memory a program mustn't, arrives as a signal. An unhandled signal hits the whole thread group, so every thread in the process goes down.",
+    "body": "That's why browsers use processes for tabs, not threads. Careful: a Python error inside a thread isn't a crash like this. Python catches it, prints it, and only that thread stops.",
+    "source": "man 2 clone (CLONE_THREAD); man 7 signal",
+    "doodle": "bug",
+    "note": "sink or swim together"
+  },
+  {
+    "id": "os-threads-016",
+    "type": "predict",
+    "topic": "threads",
+    "level": 2,
+    "hook": "One thread calls exit. Does main get to finish?",
+    "files": {
+      "bye.py": "import os\nfrom threading import Thread\ndef stop(): os._exit(3)\nt = Thread(target=stop)\nt.start(); t.join()\nprint(\"main: end\")\n"
+    },
+    "code": "python3 bye.py\necho $?",
+    "options": [
+      "main: end\n0",
+      "main: end\n3",
+      "3",
+      "0"
+    ],
+    "answer": "3",
+    "explanation": "os._exit ends the whole process, not just the thread that called it. Main never got to print, and the exit code is the 3 the thread chose.",
+    "source": "man 2 _exit",
+    "doodle": "star"
+  },
+  {
+    "id": "os-threads-017",
+    "type": "quiz",
+    "topic": "threads",
+    "level": 2,
+    "mood": "arcade",
+    "hook": "Boss round: three of these are shared by threads. Which isn't?",
+    "picture": " one process, two threads\n  [ process ID     ]\n  [ open files     ]\n  [ stack          ]\n  [ current folder ]",
+    "options": [
+      "The stack",
+      "The process ID",
+      "The open files",
+      "The current folder"
+    ],
+    "answer": "The stack",
+    "explanation": "Each thread gets its own stack, for its own function calls and local variables. The process ID, open files and current folder belong to the process, so all its threads share them.",
+    "source": "man 7 pthreads",
+    "doodle": "game"
+  },
+  {
+    "id": "os-threads-018",
+    "type": "syntax",
+    "topic": "threads",
+    "level": 1,
+    "hook": "Now try it in your own terminal: count the workers.",
+    "files": {
+      "count.py": "import threading as th\nbell = th.Event()\ncook = th.Thread(target=bell.wait)\ncook.start()\nprint(th.active_count())\nbell.set()\n",
+      "kitchen.py": "from threading import Thread\norders = []\ndef cook(): orders.append(\"chai\")\na = Thread(target=cook); a.start()\nb = Thread(target=cook); b.start()\na.join(); b.join(); print(orders)\n"
+    },
+    "code": "grep Threads /proc/self/status\npython3 count.py\npython3 kitchen.py",
+    "output": "Threads:        1\n2\n['chai', 'chai']",
+    "body": "Save both files, then run the three lines. Now copy count.py's two `cook` lines, name the copy `cook2`, and run it again: the count goes up to 3. You've just started threads of your own.",
+    "quirk": "A Mac has no /proc folder, so the first line needs Linux. The Python files work anywhere.",
+    "tags": [
+      "try-it"
+    ],
+    "doodle": "rocket"
+  }
+]

@@ -1,0 +1,540 @@
+[
+  {
+    "id": "os-scheduling-001",
+    "type": "fact",
+    "topic": "scheduling",
+    "level": 1,
+    "hook": "One CPU core does one thing at a time. Really.",
+    "picture": " one core, sliced into turns\n CPU  MCBMCBMCBMCB\n      time ----->\n M = music   C = chat\n B = browser",
+    "body": "A **CPU core** runs one program's instructions at any moment. So how do music, chat and the browser all seem to run? The OS gives each a tiny turn, then switches, many times a second. It's too fast to notice, so it looks like everything at once. This sharing is called **time sharing**.",
+    "source": "OSTEP ch. 4, The Abstraction: The Process",
+    "doodle": "sparkle",
+    "note": "the great illusion"
+  },
+  {
+    "id": "os-scheduling-002",
+    "type": "truefalse",
+    "topic": "scheduling",
+    "level": 1,
+    "hook": "A program stuck in an endless loop can hog the CPU forever.",
+    "picture": " while True:     <- never ends\n     pass\n ...\n tick! timer interrupt\n the OS is back in charge",
+    "answer": "False",
+    "explanation": "Before running any program, the OS starts a hardware timer. Every few milliseconds it goes off and hands control back to the OS, which can pause the loop and run something else.",
+    "body": "This alarm is the **timer interrupt**. An *interrupt* is the hardware tapping the OS on the shoulder: whatever was running stops, and the OS's own code runs. Without it, the OS would have to wait for each program to hand the CPU back politely.",
+    "source": "OSTEP ch. 6, Limited Direct Execution",
+    "doodle": "circle"
+  },
+  {
+    "id": "os-scheduling-003",
+    "type": "fact",
+    "topic": "scheduling",
+    "level": 1,
+    "hook": "Pause one process, start another: the context switch.",
+    "picture": "  A was running    B runs next\n +-----------+    +-----------+\n | A's regs  |    | B's regs  |\n |  saved    | -> |  loaded   |\n +-----------+    +-----------+",
+    "body": "To switch, the OS saves the running process's **registers** (the CPU's scratch slots, including the one that says which instruction is next). Then it loads the registers it saved earlier for the next process, which carries on where it left off. That's a **context switch**. The part of the OS that picks who goes next is the **scheduler**.",
+    "source": "OSTEP ch. 6, Limited Direct Execution",
+    "doodle": "arrow",
+    "note": "bookmark, then swap"
+  },
+  {
+    "id": "os-scheduling-004",
+    "type": "truefalse",
+    "topic": "scheduling",
+    "level": 1,
+    "hook": "Switching between processes is free: it takes no time at all.",
+    "picture": " AAAA [switch] BBBB [switch] AAAA\n        ^ the OS's work,\n          nobody's job runs",
+    "answer": "False",
+    "explanation": "Saving and loading registers takes the OS a little time. Worse, the CPU's caches (its small, fast memory) are full of the old process's data, so the new one starts slow.",
+    "source": "OSTEP ch. 7, Scheduling: Introduction",
+    "doodle": "squiggle"
+  },
+  {
+    "id": "os-scheduling-005",
+    "type": "fact",
+    "topic": "scheduling",
+    "level": 1,
+    "hook": "How long did your job take? Count from arrival.",
+    "picture": " all arrive at tick 0\n tick 12345678\n CPU  AAAAABBC\n A = export  B = chat  C = music",
+    "body": "**Turnaround time** is when a job finishes minus when it arrived. It's the whole stretch from \"please do this\" to \"done\": time in line plus time running. Here all three jobs arrive together at the start, so each job's turnaround is simply the tick it finishes on.",
+    "source": "OSTEP ch. 7, Scheduling: Introduction",
+    "doodle": "train"
+  },
+  {
+    "id": "os-scheduling-006",
+    "type": "quiz",
+    "topic": "scheduling",
+    "level": 1,
+    "hook": "Same timeline. What is music's turnaround time?",
+    "picture": " all arrive at tick 0\n tick 12345678\n CPU  AAAAABBC\n A = export  B = chat  C = music",
+    "options": [
+      "8",
+      "1",
+      "7",
+      "5"
+    ],
+    "answer": "8",
+    "explanation": "Music arrived at 0 and finished at the end of tick 8: 8 minus 0 is 8. It ran for just 1 tick, but turnaround counts the time in line too.",
+    "proof": "from cpu import fcfs\nprint(fcfs({'A': 5, 'B': 2, 'C': 1}).turnaround['C'])",
+    "source": "OSTEP ch. 7, Scheduling: Introduction",
+    "doodle": "question"
+  },
+  {
+    "id": "os-scheduling-007",
+    "type": "fact",
+    "topic": "scheduling",
+    "level": 1,
+    "hook": "Waiting time: the ticks you spent ready but not running.",
+    "picture": " tick 12345678\n CPU  AAAAABBC\n A    #####\n B    .....##\n C    .......#\n . = ready, waiting  # = running",
+    "body": "**Waiting time** is turnaround minus the time a job actually ran (its **burst**: how much CPU it needs). It's pure time in the queue: ready to go, with nothing to do but wait for a turn. The dots in the picture are waiting.",
+    "source": "OSTEP ch. 7, Scheduling: Introduction",
+    "doodle": "chai",
+    "note": "the dots are waiting"
+  },
+  {
+    "id": "os-scheduling-008",
+    "type": "quiz",
+    "topic": "scheduling",
+    "level": 1,
+    "hook": "Chat needed 2 ticks. How long did it wait?",
+    "picture": " all arrive at tick 0\n tick 12345678\n CPU  AAAAABBC\n A = export  B = chat  C = music",
+    "options": [
+      "5",
+      "2",
+      "7",
+      "0"
+    ],
+    "answer": "5",
+    "explanation": "Chat finished at tick 7, so its turnaround is 7. Take away the 2 ticks it ran: 5 ticks of waiting, all spent behind export.",
+    "proof": "from cpu import fcfs\nprint(fcfs({'A': 5, 'B': 2, 'C': 1}).wait['B'])",
+    "source": "OSTEP ch. 7, Scheduling: Introduction",
+    "doodle": "speech"
+  },
+  {
+    "id": "os-scheduling-009",
+    "type": "quiz",
+    "topic": "scheduling",
+    "level": 1,
+    "hook": "First come, first served. What does the timeline look like?",
+    "picture": " in line, in this order:\n A = export  ##   (2 ticks)\n B = backup  ###  (3 ticks)\n C = music   #    (1 tick)",
+    "body": "**First come, first served** (FCFS, also called FIFO, first in first out) is the simplest scheduler: one line, like a queue at a ticket counter. Each job runs to the end before the next one starts.",
+    "options": [
+      "AABBBC",
+      "CAABBB",
+      "ABCABB",
+      "BBBAAC"
+    ],
+    "answer": "AABBBC",
+    "explanation": "FCFS never reorders and never interrupts: export runs its 2 ticks, then backup its 3, then music its 1.",
+    "proof": "from cpu import fcfs\nprint(fcfs({'A': 2, 'B': 3, 'C': 1}).strip)",
+    "source": "OSTEP ch. 7, Scheduling: Introduction",
+    "doodle": "chai"
+  },
+  {
+    "id": "os-scheduling-010",
+    "type": "fact",
+    "topic": "scheduling",
+    "level": 1,
+    "hook": "One huge job up front, and everyone queues behind it.",
+    "picture": " A = video export  ########\n B = chat          #\n C = music         #\n FCFS: CPU  AAAAAAAABC\n B and C: tiny, but stuck",
+    "body": "This is the **convoy effect**: short jobs stuck in line behind one heavy job, like queueing at the shop behind someone with three full trolleys. Chat and music need almost nothing, yet they wait the longest. FCFS is simple, but a long job up front makes everyone wait.",
+    "source": "OSTEP ch. 7, Scheduling: Introduction",
+    "doodle": "train",
+    "note": "the trolley queue"
+  },
+  {
+    "id": "os-scheduling-011",
+    "type": "quiz",
+    "topic": "scheduling",
+    "level": 1,
+    "hook": "Same convoy. What is the average waiting time?",
+    "picture": " all arrive at tick 0\n A = export (8)  B = chat (1)\n C = music (1)\n FCFS: CPU  AAAAAAAABC",
+    "options": [
+      "5.67",
+      "1",
+      "8",
+      "3.33"
+    ],
+    "answer": "5.67",
+    "explanation": "Export waits 0, chat waits 8, music waits 9. That's 17 ticks of waiting shared by 3 jobs: about 5.67 each.",
+    "proof": "from cpu import fcfs\nprint(fcfs({'A': 8, 'B': 1, 'C': 1}).avg_wait)",
+    "source": "OSTEP ch. 7, Scheduling: Introduction",
+    "doodle": "question"
+  },
+  {
+    "id": "os-scheduling-012",
+    "type": "quiz",
+    "topic": "scheduling",
+    "level": 1,
+    "hook": "Let the shortest job go first. Now what's the average wait?",
+    "picture": " all arrive at tick 0\n A = export (8)  B = chat (1)\n C = music (1)\n SJF: CPU  BCAAAAAAAA",
+    "body": "**Shortest job first** (SJF) runs the job that needs the least CPU, all the way to the end, then the next shortest, and so on. It's the \"ten items or fewer\" till at the shop.",
+    "options": [
+      "1",
+      "5.67",
+      "0",
+      "2"
+    ],
+    "answer": "1",
+    "explanation": "Chat waits 0, music 1, export 2. That's 3 ticks shared by 3 jobs: 1 each, down from 5.67 with FCFS. Export finishes just 2 ticks later.",
+    "proof": "from cpu import sjf\nprint(sjf({'A': 8, 'B': 1, 'C': 1}).avg_wait)",
+    "source": "OSTEP ch. 7, Scheduling: Introduction",
+    "doodle": "samosa"
+  },
+  {
+    "id": "os-scheduling-013",
+    "type": "truefalse",
+    "topic": "scheduling",
+    "level": 1,
+    "hook": "When all jobs arrive together, SJF gives the best average turnaround.",
+    "picture": " A = export #####\n B = chat   ##\n C = music  #\n every order: ABC ACB BAC\n              BCA CAB CBA\n SJF picks CBA",
+    "answer": "True",
+    "explanation": "A short job first delays the others a little; a long job first delays everyone a lot. With every job there from the start, no order beats shortest first.",
+    "proof": "from itertools import permutations\nfrom cpu import fcfs, sjf\nj = {'A': 5, 'B': 2, 'C': 1}\nbest = min(float(fcfs({k: j[k] for k in p}).avg_turnaround) for p in permutations(j))\nprint(float(sjf(j).avg_turnaround) == best)",
+    "source": "OSTEP ch. 7, Scheduling: Introduction",
+    "doodle": "tick"
+  },
+  {
+    "id": "os-scheduling-014",
+    "type": "quiz",
+    "topic": "scheduling",
+    "level": 1,
+    "hook": "SJF needs one thing the OS almost never has. What?",
+    "picture": " job       needs\n export    ???\n chat      ???\n music     ???",
+    "options": [
+      "How long each job will run",
+      "How many jobs are waiting",
+      "Which job arrived first",
+      "How much memory each job uses"
+    ],
+    "answer": "How long each job will run",
+    "explanation": "To pick the shortest job you must know every job's length in advance. A real OS usually knows very little about that, so real schedulers watch how jobs behave instead.",
+    "source": "OSTEP ch. 7, Scheduling: Introduction (7.9 No More Oracle)",
+    "doodle": "idea"
+  },
+  {
+    "id": "os-scheduling-015",
+    "type": "quiz",
+    "topic": "scheduling",
+    "level": 2,
+    "hook": "Export starts alone. Two short jobs arrive just after. Timeline?",
+    "picture": " A = export  arrives 0, needs 8\n B = chat    arrives 1, needs 2\n C = music   arrives 1, needs 1\n SJF: once a job starts,\n it runs to the end",
+    "options": [
+      "AAAAAAAACBB",
+      "ACBBAAAAAAA",
+      "AAAAAAAABBC",
+      "CBBAAAAAAAA"
+    ],
+    "answer": "AAAAAAAACBB",
+    "explanation": "At tick 0 only export is there, so it starts, and plain SJF never stops a running job. When export ends, the shortest waiting job goes next: music, then chat.",
+    "proof": "from cpu import sjf\nprint(sjf({'A': (0, 8), 'B': (1, 2), 'C': (1, 1)}).strip)",
+    "source": "OSTEP ch. 7, Scheduling: Introduction",
+    "doodle": "train"
+  },
+  {
+    "id": "os-scheduling-016",
+    "type": "quiz",
+    "topic": "scheduling",
+    "level": 2,
+    "hook": "Same jobs, but now the OS may pause export. Timeline?",
+    "picture": " A = export  arrives 0, needs 8\n B = chat    arrives 1, needs 2\n C = music   arrives 1, needs 1\n STCF: every tick, the job\n with the least work left runs",
+    "body": "To **preempt** a job is to pause it mid-run so another can go. Almost every modern scheduler preempts.",
+    "options": [
+      "AAAAAAAACBB",
+      "ABBCAAAAAAA",
+      "ACBBAAAAAAA",
+      "AAAAAAAABBC"
+    ],
+    "answer": "ACBBAAAAAAA",
+    "explanation": "When music and chat arrive, export still has 7 ticks left; they need 1 and 2. So export is paused. This is STCF (shortest time-to-completion first), also called preemptive SJF.",
+    "proof": "from cpu import srtf\nprint(srtf({'A': (0, 8), 'B': (1, 2), 'C': (1, 1)}).strip)",
+    "source": "OSTEP ch. 7, Scheduling: Introduction",
+    "doodle": "arrow",
+    "note": "pause the big one"
+  },
+  {
+    "id": "os-scheduling-017",
+    "type": "fact",
+    "topic": "scheduling",
+    "level": 1,
+    "hook": "Round robin: everyone gets a short turn, then back of the line.",
+    "picture": "  +--> A --> B --> C --+\n  |                    |\n  +--- back of line <--+\n each turn = one time slice",
+    "body": "**Round robin** (RR) gives each job a **time slice**: a short turn on the CPU. When the slice is used up, the timer interrupt fires and the job goes to the back of the queue, unfinished, and the next job gets a go. Nobody waits long for a first turn, so it feels responsive.",
+    "source": "OSTEP ch. 7, Scheduling: Introduction",
+    "doodle": "cricket"
+  },
+  {
+    "id": "os-scheduling-018",
+    "type": "quiz",
+    "topic": "scheduling",
+    "level": 1,
+    "hook": "Round robin, one-tick slices. What does the timeline look like?",
+    "picture": " all arrive at tick 0, in order\n A = export  ###  (3 ticks)\n B = chat    ##   (2 ticks)\n C = music   #    (1 tick)",
+    "options": [
+      "ABCABA",
+      "AAABBC",
+      "CBBAAA",
+      "ABCAAB"
+    ],
+    "answer": "ABCABA",
+    "explanation": "A, B and C get one tick each, and music is already done. Export and chat take turns again, chat finishes, then export runs its last tick alone.",
+    "proof": "from cpu import rr\nprint(rr({'A': 3, 'B': 2, 'C': 1}, slice=1).strip)",
+    "source": "OSTEP ch. 7, Scheduling: Introduction",
+    "doodle": "circle"
+  },
+  {
+    "id": "os-scheduling-019",
+    "type": "quiz",
+    "topic": "scheduling",
+    "level": 1,
+    "hook": "Response time: arrival to first run. What's music's under round robin?",
+    "picture": " 3 jobs, 3 ticks each, all at 0\n A = export B = chat C = music\n SJF: CPU  AAABBBCCC\n RR:  CPU  ABCABCABC\n response = first run - arrival",
+    "body": "**Response time** is how long a job waits before it first gets the CPU. It's what you feel when you type and wait for the screen to react.",
+    "options": [
+      "2",
+      "6",
+      "0",
+      "8"
+    ],
+    "answer": "2",
+    "explanation": "Under round robin, music's first tick is the third one, so it waited 2 ticks to start. Under SJF it would wait 6. Short turns get every job going quickly.",
+    "proof": "from cpu import rr\nprint(rr({'A': 3, 'B': 3, 'C': 3}, slice=1).response['C'])",
+    "source": "OSTEP ch. 7, Scheduling: Introduction",
+    "doodle": "speech"
+  },
+  {
+    "id": "os-scheduling-020",
+    "type": "quiz",
+    "topic": "scheduling",
+    "level": 1,
+    "hook": "Same round robin. How many context switches does it make?",
+    "picture": " RR:  CPU  ABCABCABC\n each change of letter\n = one context switch",
+    "options": [
+      "8",
+      "2",
+      "3",
+      "9"
+    ],
+    "answer": "8",
+    "explanation": "The letter changes between every pair of neighbouring ticks: 8 times in 9 ticks. SJF's AAABBBCCC switches only twice. Quick starts cost extra switching.",
+    "proof": "from cpu import rr\nprint(rr({'A': 3, 'B': 3, 'C': 3}, slice=1).switches)",
+    "source": "OSTEP ch. 7, Scheduling: Introduction",
+    "doodle": "squiggle"
+  },
+  {
+    "id": "os-scheduling-021",
+    "type": "truefalse",
+    "topic": "scheduling",
+    "level": 1,
+    "hook": "The tinier the time slice, the better the computer runs.",
+    "picture": " big:  [work.....]s[work.....]s\n tiny: [w]s[w]s[w]s[w]s[w]s[w]s\n s = switch: OS time, not yours",
+    "answer": "False",
+    "explanation": "Tiny slices make jobs start quickly, but every switch costs time. Make the slice too small and the cost of switching takes over: the CPU is busy switching instead of working.",
+    "body": "OS designers pick a slice long enough that the switching cost is small next to the work (they call this **amortizing** the cost), yet short enough that the system still feels responsive.",
+    "source": "OSTEP ch. 7, Scheduling: Introduction",
+    "doodle": "bug"
+  },
+  {
+    "id": "os-scheduling-022",
+    "type": "truefalse",
+    "topic": "scheduling",
+    "level": 1,
+    "hook": "Give round robin a slice longer than every job: it's FCFS.",
+    "picture": " A = export #####\n B = chat   ##\n C = music  #\n slice = 6 ticks",
+    "answer": "True",
+    "explanation": "If every job finishes inside its first slice, nobody is ever paused. Each one runs start to end in arrival order, which is exactly first come, first served.",
+    "proof": "from cpu import fcfs, rr\nj = {'A': 5, 'B': 2, 'C': 1}\nprint(rr(j, slice=6).strip == fcfs(j).strip)",
+    "source": "OSTEP ch. 7, Scheduling: Introduction",
+    "doodle": "tick"
+  },
+  {
+    "id": "os-scheduling-023",
+    "type": "truefalse",
+    "topic": "scheduling",
+    "level": 1,
+    "hook": "More apps open means each one gets slower, in proportion.",
+    "picture": " app       state\n music     running\n chat      blocked: no message\n editor    blocked: no key press\n browser   blocked: network",
+    "answer": "False",
+    "explanation": "An app waiting for a key press, a message or the network is **blocked**: it uses no CPU until that happens. Only apps with work to do right now take turns on the CPU.",
+    "body": "So a pile of open-but-idle apps doesn't share out the CPU like slices of a cake. (They do still take up memory, which is another story.)",
+    "source": "OSTEP ch. 4, The Abstraction: The Process (4.4 Process States); ch. 7 (7.8 Incorporating I/O)",
+    "doodle": "heart",
+    "note": "idle apps don't queue"
+  },
+  {
+    "id": "os-scheduling-024",
+    "type": "quiz",
+    "topic": "scheduling",
+    "level": 2,
+    "hook": "A job uses its whole turn, every turn. What happens to it?",
+    "picture": " top queue:    chat, editor\n middle queue: (empty)\n bottom queue: video export\n used the whole slice? down one\n gave the CPU up early? stay",
+    "body": "MLFQ, the **multi-level feedback queue**, keeps several queues, from high priority to low, and always runs jobs from the highest busy queue. Every new job starts at the top.",
+    "options": [
+      "It moves down to a lower queue",
+      "It moves up to the top queue",
+      "It gets a longer turn at the top",
+      "Nothing: every job is treated the same"
+    ],
+    "answer": "It moves down to a lower queue",
+    "explanation": "MLFQ can't know job lengths, so it watches. Jobs that hog their whole slice sink. Jobs that give up the CPU early, like an editor waiting for keys, stay high and feel snappy.",
+    "source": "OSTEP ch. 8, Scheduling: The Multi-Level Feedback Queue",
+    "doodle": "rocket"
+  },
+  {
+    "id": "os-scheduling-025",
+    "type": "syntax",
+    "topic": "scheduling",
+    "level": 1,
+    "hook": "Every process carries a niceness. Here's yours.",
+    "code": "nice",
+    "output": "0",
+    "body": "Run `nice` on its own and it prints the current **niceness**: a number that tells the scheduler how much to favour a process. Higher means *nicer*: the process lets others go ahead of it. Most processes start at the default, 0.",
+    "source": "man 1 nice; man 2 setpriority",
+    "doodle": "heart",
+    "note": "be nice to others"
+  },
+  {
+    "id": "os-scheduling-026",
+    "type": "quiz",
+    "topic": "scheduling",
+    "level": 1,
+    "hook": "Niceness has a floor and a ceiling. What's the politest value?",
+    "picture": " -20 ....... 0 ....... ??\n pushy    default    polite\n most CPU          least CPU",
+    "options": [
+      "19",
+      "-20",
+      "0",
+      "100"
+    ],
+    "answer": "19",
+    "explanation": "On Linux, niceness runs from -20 (most favourable to the process) to 19 (least favourable). A process at 19 gets little CPU whenever other work is waiting.",
+    "proof": "import os\nprint(os.nice(100))",
+    "source": "man 1 nice; man 2 setpriority; man 7 sched (The nice value)",
+    "doodle": "star"
+  },
+  {
+    "id": "os-scheduling-027",
+    "type": "predict",
+    "topic": "scheduling",
+    "level": 1,
+    "hook": "Run nice inside nice. What does the inner one print?",
+    "code": "nice -n 10 nice",
+    "options": [
+      "10",
+      "0",
+      "-10",
+      "1"
+    ],
+    "answer": "10",
+    "explanation": "`nice -n 10` starts a command with its niceness raised by 10. The command here is another `nice`, which just prints the niceness it was given: 10.",
+    "source": "man 1 nice",
+    "doodle": "star"
+  },
+  {
+    "id": "os-scheduling-028",
+    "type": "predict",
+    "topic": "scheduling",
+    "level": 1,
+    "hook": "Ask for a niceness of 30. What do you actually get?",
+    "code": "nice -n 30 nice",
+    "options": [
+      "30",
+      "19",
+      "20",
+      "nice: invalid adjustment"
+    ],
+    "answer": "19",
+    "explanation": "Niceness can't go above 19 on Linux. Ask for more and you're quietly held at the top: 19.",
+    "source": "man 2 nice",
+    "doodle": "sparkle"
+  },
+  {
+    "id": "os-scheduling-029",
+    "type": "predict",
+    "topic": "scheduling",
+    "level": 2,
+    "hook": "Nice inside nice inside nice. What's the final niceness?",
+    "code": "nice -n 5 nice -n 3 nice",
+    "options": [
+      "8",
+      "3",
+      "5",
+      "15"
+    ],
+    "answer": "8",
+    "explanation": "A new process starts with its parent's niceness. The middle `nice` starts at 5, then adds 3 for the last one: 8.",
+    "source": "man 1 nice; man 2 setpriority",
+    "doodle": "squiggle"
+  },
+  {
+    "id": "os-scheduling-030",
+    "type": "predict",
+    "topic": "scheduling",
+    "level": 2,
+    "hook": "Be nice by 10, then try to take 5 back.",
+    "code": "nice -n 10 nice -n -5 nice",
+    "options": [
+      "5",
+      "nice: cannot set niceness: Permission denied\n10",
+      "10",
+      "15"
+    ],
+    "answer": "nice: cannot set niceness: Permission denied\n10",
+    "explanation": "Going back down means asking for more CPU, which ordinary users usually may not do. nice warns, then runs the command anyway at the niceness it already had: 10.",
+    "source": "man 2 nice",
+    "doodle": "bug",
+    "note": "no take-backs"
+  },
+  {
+    "id": "os-scheduling-031",
+    "type": "bug",
+    "topic": "scheduling",
+    "level": 1,
+    "hook": "Riya wants her export to go easy. Spot the slip.",
+    "files": {
+      "export.py": "import os\nprint(\"niceness:\", os.nice(0))\n"
+    },
+    "code": "python3 export.py\nnice -n -10 python3 export.py",
+    "fix": "python3 export.py\nnice -n 10 python3 export.py",
+    "output": "niceness: 0\nnice: cannot set niceness: Permission denied\nniceness: 0",
+    "explanation": "A minus asks for *more* priority, the opposite of being nice, and ordinary users usually can't have it. `-n 10` makes the export politer, so chat and music stay snappy.",
+    "source": "man 1 nice; man 2 nice",
+    "doodle": "bug"
+  },
+  {
+    "id": "os-scheduling-032",
+    "type": "quiz",
+    "topic": "scheduling",
+    "level": 2,
+    "mood": "arcade",
+    "hook": "Boss round: round robin, slice 2. What's the finish order?",
+    "picture": " all arrive at tick 0, in order\n A = export  ####   (4 ticks)\n B = chat    ###    (3 ticks)\n C = music   #####  (5 ticks)\n slice = 2 ticks",
+    "options": [
+      "A, B, C",
+      "B, A, C",
+      "C, B, A",
+      "B, C, A"
+    ],
+    "answer": "A, B, C",
+    "explanation": "Turns go AA BB CC, then AA (export done at tick 8), B (chat done at 9), then CCC. Chat is shortest, but export's second turn comes first and finishes it.",
+    "proof": "from cpu import rr\nprint(', '.join(rr({'A': 4, 'B': 3, 'C': 5}, slice=2).order))",
+    "source": "OSTEP ch. 7, Scheduling: Introduction",
+    "doodle": "game"
+  },
+  {
+    "id": "os-scheduling-033",
+    "type": "syntax",
+    "topic": "scheduling",
+    "level": 1,
+    "hook": "Now try it in your own terminal: be nice.",
+    "files": {
+      "job.py": "import os\nprint(\"niceness:\", os.nice(0))\n"
+    },
+    "code": "python3 job.py\nnice -n 10 python3 job.py\nnice -n 5 nice -n 3 nice\nnice -n 30 python3 job.py\nnice -n -5 python3 job.py",
+    "output": "niceness: 0\nniceness: 10\n8\nniceness: 19\nnice: cannot set niceness: Permission denied\nniceness: 0",
+    "body": "Save `job.py` and run each line. A real use: put `nice -n 19` in front of a long, heavy job, like zipping a huge folder, so the apps you're using stay snappy while it works.",
+    "tags": [
+      "try-it"
+    ],
+    "doodle": "rocket"
+  }
+]

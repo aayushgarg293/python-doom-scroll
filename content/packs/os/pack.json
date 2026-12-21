@@ -188,6 +188,8 @@
     "cards/02-files.json",
     "cards/03-processes.json",
     "cards/04-signals.json",
+    "cards/05-scheduling.json",
+    "cards/06-threads.json",
     "cards/history.json",
     "cards/world.json"
   ]
