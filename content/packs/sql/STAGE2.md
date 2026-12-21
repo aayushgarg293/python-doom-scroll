@@ -271,6 +271,12 @@ surrogate keys (044), the two generals problem (045), the RBI's failed-ATM
 rule (world-041), Atlassian's 2022 deletion outage (042), ISBN-10 to ISBN-13
 (043), MyISAM ignoring foreign keys (044).
 
+Told in wave 9: Babbage's "wrong figures" (history-046), Hollerith's punched
+cards for the 1890 census (047), Wisden since 1864 (048), the Mars Climate
+Orbiter's mixed units (049), England's COVID cases lost to the XLS row limit
+(world-045), dbt's data tests (046), umpires and scorers agreeing the totals
+(047), the Reinhart–Rogoff spreadsheet's missing rows (048).
+
 ## Not in stage 2
 
 Stored procedures, triggers, user accounts and permissions (GRANT), JSON

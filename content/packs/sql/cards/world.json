@@ -414,5 +414,45 @@
     "note": "check which engine",
     "hook": "For years, MySQL quietly ignored the foreign keys you wrote.",
     "body": "Until 2010, MySQL stored tables with an engine called MyISAM by default. It accepted FOREIGN KEY in CREATE TABLE, then simply ignored it, so orders could point at students who didn't exist. It had no transactions either: no ROLLBACK. MySQL 5.5 switched the default to InnoDB, which keeps both promises. Old tutorials can still catch you out."
+  },
+  {
+    "id": "sql-world-045",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "bug",
+    "note": "old format, row limit",
+    "hook": "England's COVID figures once missed thousands of cases: a full spreadsheet.",
+    "body": "In October 2020, nearly 16,000 positive tests went missing from England's daily figures. Public Health England had loaded lab results into Excel's old XLS format, which holds only 65,536 rows a sheet. Rows past that were simply cut off, and contact tracing for those people was delayed. A quick health check, counting rows in and rows out, catches this."
+  },
+  {
+    "id": "sql-world-046",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "tick",
+    "note": "no rows means pass",
+    "hook": "Data teams test their tables with checks called unique and not_null.",
+    "body": "Many data analysts build their tables with a tool called **dbt**, writing each one as a SELECT. It comes with four ready-made tests: `unique`, `not_null`, `accepted_values` and `relationships` (every key points at a real row). Each test is a query that hunts for bad rows. No rows back means the test passes. It's a data health check, often run daily."
+  },
+  {
+    "id": "sql-world-047",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "cricket",
+    "note": "two records must agree",
+    "hook": "Cricket's laws make umpires check the scorers' sums at each interval.",
+    "body": "The Laws of Cricket say scorers must acknowledge every umpire's signal. The umpires must also agree the runs, wickets and overs with the scorers at least at every interval except drinks breaks, and at the end of the match. Two records, checked against each other. In SQL, a total that matches a second count is a good sign."
+  },
+  {
+    "id": "sql-world-048",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "question",
+    "note": "count your rows",
+    "hook": "A student checked two famous economists' spreadsheet and found missing rows.",
+    "body": "In 2010, Harvard economists Carmen Reinhart and Kenneth Rogoff published a much-quoted study of government debt. In 2013 Thomas Herndon, a student at UMass Amherst, tried to repeat it for a class. He found one average in their spreadsheet left out five countries' rows. The authors admitted it. An average is only as good as the rows it covers."
   }
 ]
