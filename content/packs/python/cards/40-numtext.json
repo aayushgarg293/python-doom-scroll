@@ -1,0 +1,378 @@
+[
+  {
+    "id": "py-numtext-001",
+    "type": "syntax",
+    "topic": "numtext",
+    "level": 2,
+    "hook": "Whole numbers in Python never run out of room.",
+    "note": "no top for ints!",
+    "code": "seats = 2 ** 64\nprint(seats)\nprint(seats * seats)\nprint(len(str(2 ** 1000)))",
+    "output": "18446744073709551616\n340282366920938463463374607431768211456\n302",
+    "body": "Many languages give a whole number a fixed space, so past about 9 quintillion (19 digits) it **overflows**: it wraps round to a wrong number. Python's `int` just takes more memory as it grows, so `2 ** 1000` keeps all 302 digits. One safety limit: turning an int of over 4,300 digits into text raises a ValueError."
+  },
+  {
+    "id": "py-numtext-002",
+    "type": "syntax",
+    "topic": "numtext",
+    "level": 2,
+    "hook": "0.1 isn't really 0.1. Ask for 20 decimals and see.",
+    "code": "print(bin(5))\nprint(f\"{0.5:.20f}\")\nprint(f\"{0.1:.20f}\")",
+    "output": "0b101\n0.50000000000000000000\n0.10000000000000000555",
+    "body": "Computers store numbers in **binary**: just 0s and 1s, each place worth double the one to its right, so `0b101` is 4 + 0 + 1. Halves and quarters fit exactly. A tenth doesn't: in binary it goes on forever, like 1/3 = 0.333… for us. A **float** (*floating point* number) stores the nearest value it can."
+  },
+  {
+    "id": "py-numtext-003",
+    "type": "predict",
+    "topic": "numtext",
+    "level": 2,
+    "hook": "Round 2.675 to two places. School says 2.68. Python?",
+    "code": "price = 2.675\nprint(round(price, 2))",
+    "options": [
+      "2.68",
+      "2.67",
+      "2.675",
+      "3"
+    ],
+    "answer": "2.67",
+    "explanation": "2.675 is stored as the nearest binary value, 2.67499999…, a hair below. That really is closer to 2.67, so round() is right about the number it was given.",
+    "body": "See the hair yourself: `f\"{2.675:.20f}\"` prints `2.67499999999999982236`. This isn't the even-number rule from `round(2.5)`; it's binary. When the last paisa matters, there's a better tool, a few cards on."
+  },
+  {
+    "id": "py-numtext-004",
+    "type": "predict",
+    "topic": "numtext",
+    "level": 3,
+    "hook": "Add 0.3 until you reach 0.9. How many steps?",
+    "note": "a hair short!",
+    "code": "total = 0\nsteps = 0\nwhile total < 0.9:\n    total += 0.3\n    steps += 1\nprint(steps)",
+    "options": [
+      "3",
+      "4",
+      "2",
+      "It never stops"
+    ],
+    "answer": "4",
+    "explanation": "After three steps total is 0.8999999999999999, a hair under 0.9, so the loop goes round once more. Floats that should be equal often miss by a hair."
+  },
+  {
+    "id": "py-numtext-005",
+    "type": "bug",
+    "topic": "numtext",
+    "level": 2,
+    "hook": "Paid 0.1, then 0.2, of a 0.3 bill. Still owes?",
+    "code": "import math\npaid = 0.1 + 0.2\nif paid == 0.3:\n    print(\"Paid in full\")\nelse:\n    print(\"Still owes\")",
+    "fix": "import math\npaid = 0.1 + 0.2\nif math.isclose(paid, 0.3):\n    print(\"Paid in full\")\nelse:\n    print(\"Still owes\")",
+    "output": "Still owes",
+    "explanation": "paid is 0.30000000000000004, so == says no. math.isclose() asks \"equal, give or take a tiny hair?\", which is the right question for two floats.",
+    "body": "By default `math.isclose(a, b)` allows a gap of about one part in a billion. It's the same idea as `pytest.approx` from testing."
+  },
+  {
+    "id": "py-numtext-006",
+    "type": "predict",
+    "topic": "numtext",
+    "level": 2,
+    "hook": "Floats have a ceiling. What's ten times the biggest?",
+    "note": "1e308: a 1, 308 zeros",
+    "code": "biggest = 1e308\nprint(biggest * 10)",
+    "options": [
+      "1e309",
+      "inf",
+      "Error",
+      "0.0"
+    ],
+    "answer": "inf",
+    "explanation": "1e308 means 1 followed by 308 zeros, near the top a float can hold. Go past it and Python gives inf, a special float meaning infinity, with no error.",
+    "body": "Whole numbers have no top, but floats do: about 1.8e308. `float(\"inf\")` makes infinity on purpose, and it's bigger than any int, even `10 ** 400`. A few steps crash instead: `2.0 ** 10000` raises an OverflowError."
+  },
+  {
+    "id": "py-numtext-007",
+    "type": "truefalse",
+    "topic": "numtext",
+    "level": 2,
+    "hook": "A float that means \"not a number\" equals itself.",
+    "answer": "False",
+    "proof": "oops = float(\"nan\")\nprint(oops == oops)",
+    "explanation": "NaN, short for \"not a number\", is the float for results with no answer, like inf minus inf. By the rules floats follow, NaN equals nothing, not even itself.",
+    "body": "To spot one, use `math.isnan(oops)`, since `==` never will. `==`, `<` and `>` with a NaN all say False."
+  },
+  {
+    "id": "py-numtext-008",
+    "type": "syntax",
+    "topic": "numtext",
+    "level": 2,
+    "hook": "Money needs exact paisa. Decimal counts the way you do.",
+    "code": "from decimal import Decimal\ntea = Decimal(\"0.10\")\ncake = Decimal(\"0.20\")\nprint(tea + cake)\nprint(Decimal(0.1))",
+    "output": "0.30\n0.1000000000000000055511151231257827021181583404541015625",
+    "body": "`Decimal` stores a number in base ten, digit by digit, the way you write it, so `0.10 + 0.20` is exactly `0.30` (it even keeps the last zero). Give it **text** in quotes. Hand it a float, `Decimal(0.1)`, and it copies that float's binary value faithfully, error and all."
+  },
+  {
+    "id": "py-numtext-009",
+    "type": "quiz",
+    "topic": "numtext",
+    "level": 2,
+    "hook": "Which of these holds exactly one tenth?",
+    "options": [
+      "Decimal(\"0.1\")",
+      "Decimal(0.1)",
+      "round(0.1, 1)",
+      "float(\"0.1\")"
+    ],
+    "answer": "Decimal(\"0.1\")",
+    "explanation": "Only text reaches Decimal untouched. The other three all go through a float, and a float can't hold a tenth exactly: it's always a hair over."
+  },
+  {
+    "id": "py-numtext-010",
+    "type": "pick",
+    "topic": "numtext",
+    "level": 2,
+    "hook": "Both print 0.5. Which Decimal would you trust with money?",
+    "code": "from decimal import Decimal\nprice = Decimal(0.5)\nprint(price)",
+    "alt": "from decimal import Decimal\nprice = Decimal(\"0.5\")\nprint(price)",
+    "answer": "B",
+    "output": "0.5",
+    "rule": "RUF032",
+    "explanation": "A half is exact in binary, so A got lucky. Change the price to 0.1 and A drags the float's error along. Quotes are safe for every price.",
+    "body": "The linter ruff flags A as RUF032: *`Decimal()` called with a float*."
+  },
+  {
+    "id": "py-numtext-011",
+    "type": "predict",
+    "topic": "numtext",
+    "level": 2,
+    "hook": "Three ten-paisa coins, counted two ways. What prints?",
+    "code": "from decimal import Decimal\ncoin = Decimal(\"0.1\")\nprint(coin * 3)\nprint(0.1 * 3)",
+    "options": [
+      "0.3\n0.3",
+      "0.3\n0.30000000000000004",
+      "0.30000000000000004\n0.3",
+      "0.30\n0.3"
+    ],
+    "answer": "0.3\n0.30000000000000004",
+    "explanation": "The Decimal holds exactly one tenth, so three of them make exactly 0.3. The float starts a hair over a tenth, and times three the hair shows."
+  },
+  {
+    "id": "py-numtext-012",
+    "type": "syntax",
+    "topic": "numtext",
+    "level": 2,
+    "hook": "A third has no exact decimal. Fraction keeps it whole.",
+    "code": "from fractions import Fraction\nthird = Fraction(1, 3)\nprint(third + Fraction(1, 6))\nprint(third * 3)\nprint(1 / 3)",
+    "output": "1/2\n1\n0.3333333333333333",
+    "body": "`Fraction(1, 3)` keeps a top and a bottom number, like on paper, so nothing is ever rounded: a third plus a sixth is exactly a half. Decimal can't, since a third never ends in base ten either. So: floats for speed, Decimal for money, Fraction for exact shares."
+  },
+  {
+    "id": "py-numtext-013",
+    "type": "syntax",
+    "topic": "numtext",
+    "level": 2,
+    "hook": "Text is numbers underneath. ord() and chr() switch between them.",
+    "code": "print(ord(\"A\"), ord(\"a\"))\nprint(chr(8377))\nprint(chr(ord(\"A\") + 2))",
+    "output": "65 97\n₹\nC",
+    "body": "**Unicode** is the world's numbered list of characters: letters, digits, ₹, emoji, every script, about 150,000 of them. `ord()` gives a character's number, and `chr()` turns a number back into its character. A Python string is a row of these numbers."
+  },
+  {
+    "id": "py-numtext-014",
+    "type": "predict",
+    "topic": "numtext",
+    "level": 2,
+    "hook": "Sort chai, Chai and aloo. Which order comes out?",
+    "note": "capitals jump the queue",
+    "code": "snacks = [\"chai\", \"Chai\", \"aloo\"]\nprint(sorted(snacks))",
+    "options": [
+      "['aloo', 'chai', 'Chai']",
+      "['aloo', 'Chai', 'chai']",
+      "['Chai', 'aloo', 'chai']",
+      "['chai', 'Chai', 'aloo']"
+    ],
+    "answer": "['Chai', 'aloo', 'chai']",
+    "explanation": "Text is sorted by character numbers. Capital C is 67 and small a is 97, so every capital letter comes before every small one.",
+    "body": "For dictionary order, sort by the small-letter version: `sorted(snacks, key=str.lower)`. The same numbers explain why `\"Z\" < \"a\"` is True."
+  },
+  {
+    "id": "py-numtext-015",
+    "type": "syntax",
+    "topic": "numtext",
+    "level": 2,
+    "hook": "One character on screen can take three bytes in a file.",
+    "code": "print(\"chai\".encode())\nprint(\"₹\".encode())\nprint(len(\"₹\"), len(\"₹\".encode()))",
+    "output": "b'chai'\nb'\\xe2\\x82\\xb9'\n1 3",
+    "body": "A **byte** is the small unit files and networks carry: a number from 0 to 255. `.encode()` turns text into bytes with **UTF-8**, the usual way: English letters take 1 byte each, ₹ takes 3, an emoji 4. `b'…'` marks bytes; `\\xe2` is one byte, its number written in hex (base 16)."
+  },
+  {
+    "id": "py-numtext-016",
+    "type": "trace",
+    "topic": "numtext",
+    "level": 2,
+    "hook": "Weigh a price in bytes, one character at a time.",
+    "code": "price = \"₹20\"\nsize = 0\nfor letter in price:\n    size += len(letter.encode())",
+    "watch": [
+      "letter",
+      "size"
+    ],
+    "rows": [
+      [
+        "–",
+        "0"
+      ],
+      [
+        "'₹'",
+        "3"
+      ],
+      [
+        "'2'",
+        "4"
+      ],
+      [
+        "'0'",
+        "5"
+      ]
+    ],
+    "blank": [
+      3,
+      1
+    ],
+    "options": [
+      "5",
+      "3",
+      "6",
+      "9"
+    ],
+    "answer": "5",
+    "explanation": "₹ takes 3 bytes in UTF-8 and each digit takes 1, so size goes 3, 4, 5. Three characters on screen, five bytes in a file."
+  },
+  {
+    "id": "py-numtext-017",
+    "type": "bug",
+    "topic": "numtext",
+    "level": 3,
+    "hook": "Snip one byte to keep the ₹ sign. Why the crash?",
+    "code": "price = \"₹50\"\ndata = price.encode()\nsign = data[:1]\nprint(sign.decode())",
+    "fix": "price = \"₹50\"\ndata = price.encode()\nsign = data[:3]\nprint(sign.decode())",
+    "error": "UnicodeDecodeError",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 4, in <module>\n    print(sign.decode())\nUnicodeDecodeError: 'utf-8' codec can't decode byte 0xe2 in position 0: unexpected end of data",
+    "explanation": "₹ is 3 bytes in UTF-8, so one byte is only a third of it, and decode() can't read a third of a character. Take all 3 bytes, or slice the text: price[:1].",
+    "body": "`.decode()` is the way back, from bytes to text. Cutting bytes by count is risky as soon as the text holds anything beyond plain English letters."
+  },
+  {
+    "id": "py-numtext-018",
+    "type": "truefalse",
+    "topic": "numtext",
+    "level": 3,
+    "hook": "Two words that look exactly alike always have the same len().",
+    "answer": "False",
+    "proof": "plain = \"caf\\u00e9\"\njoined = \"cafe\\u0301\"\nprint(len(plain) == len(joined))",
+    "explanation": "é can be one character, or a plain e followed by an accent mark that sits on top of it. Both show café, but one has 4 characters and the other 5.",
+    "body": "Unicode calls that accent a *combining* mark. `unicodedata.normalize(\"NFC\", word)` squeezes the pair into one character, so the two words then match."
+  },
+  {
+    "id": "py-numtext-019",
+    "type": "order",
+    "topic": "numtext",
+    "level": 2,
+    "hook": "Work out a word's shelf number from its letters.",
+    "code": "def shelf(name):\n    total = sum(map(ord, name))\n    return total % 10\nprint(shelf(\"chai\"))",
+    "output": "5",
+    "explanation": "shelf needs its def before anyone can call it, and total must exist before return can use it. The call comes last, once the function is ready.",
+    "body": "This is a tiny **hash**: a number worked out from the value itself. A set or dict keeps items on numbered shelves like these, so to find chai it works out chai's shelf and looks only there. Python's real `hash()` is cleverer, and for text it changes every run."
+  },
+  {
+    "id": "py-numtext-020",
+    "type": "trace",
+    "topic": "numtext",
+    "level": 2,
+    "hook": "A list checks item after item. Count the looks.",
+    "code": "menu = [\"idli\", \"vada\", \"chai\"]\nlooks = 0\nfor dish in menu:\n    looks += 1\n    if dish == \"chai\":\n        break",
+    "watch": [
+      "dish",
+      "looks"
+    ],
+    "rows": [
+      [
+        "–",
+        "0"
+      ],
+      [
+        "'idli'",
+        "1"
+      ],
+      [
+        "'vada'",
+        "2"
+      ],
+      [
+        "'chai'",
+        "3"
+      ]
+    ],
+    "blank": [
+      3,
+      1
+    ],
+    "options": [
+      "3",
+      "1",
+      "2",
+      "4"
+    ],
+    "answer": "3",
+    "explanation": "A list has no shelves, so finding chai means checking from the front: idli, vada, chai. Three looks. \"chai\" in menu does the same, so 1,000 dishes can cost 1,000 looks."
+  },
+  {
+    "id": "py-numtext-021",
+    "type": "quiz",
+    "topic": "numtext",
+    "level": 2,
+    "hook": "A set of 10,000 dishes. How does it find chai so fast?",
+    "options": [
+      "It works out chai's shelf from the text and looks there",
+      "It keeps the dishes in alphabetical order",
+      "It checks every dish, just very quickly",
+      "It remembers where it last found chai"
+    ],
+    "answer": "It works out chai's shelf from the text and looks there",
+    "explanation": "The set turns chai into a number, its hash, that names the shelf. One look, however many dishes. It's also why a list can't be a key: change it and its shelf would change."
+  },
+  {
+    "id": "py-numtext-022",
+    "type": "predict",
+    "topic": "numtext",
+    "level": 2,
+    "hook": "Add idli, change vada's price. What order are the keys in?",
+    "code": "menu = {\"vada\": 15, \"chai\": 10}\nmenu[\"idli\"] = 20\nmenu[\"vada\"] = 18\nprint(list(menu))",
+    "options": [
+      "['vada', 'chai', 'idli']",
+      "['chai', 'idli', 'vada']",
+      "['idli', 'vada', 'chai']",
+      "A different order each run"
+    ],
+    "answer": "['vada', 'chai', 'idli']",
+    "explanation": "Since Python 3.7, a dict keeps its keys in the order they were first added. Changing vada's price updates the value but leaves vada in its place.",
+    "body": "Sets make no such promise: their order can change from run to run, so print `sorted(...)` of a set."
+  },
+  {
+    "id": "py-numtext-023",
+    "type": "bug",
+    "topic": "numtext",
+    "level": 3,
+    "mood": "arcade",
+    "hook": "Boss level: 5% GST on ₹21.50, and it's a paisa short.",
+    "code": "from decimal import Decimal\nbill = 21.50\ngst = bill * 5 / 100\nprint(round(gst, 2))",
+    "fix": "from decimal import Decimal\nbill = Decimal(\"21.50\")\ngst = bill * 5 / 100\nprint(round(gst, 2))",
+    "output": "1.07",
+    "explanation": "5% of 21.50 is exactly 1.075, which rounds up to 1.08. The float prints 1.075 but is really 1.07499…, a hair below, so round() went down. A Decimal from text is exact.",
+    "body": "Decimal's `round()` sends an exact half to the even neighbour, like `round(2.5)`: 1.075 becomes 1.08 because 8 is even. Shops with their own rounding rule can set one, but that's a story for later."
+  },
+  {
+    "id": "py-numtext-024",
+    "type": "syntax",
+    "topic": "numtext",
+    "level": 2,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: one bill, added up in floats and in Decimal.",
+    "code": "from decimal import Decimal\nprices = [\"21.50\", \"9.90\", \"3.30\"]\ntotal = 0.0\nexact = Decimal(\"0\")\nfor price in prices:\n    total += float(price)\n    exact += Decimal(price)\nprint(total, exact)\nprint(round(total * 5 / 100, 2))\nprint(round(exact * 5 / 100, 2))",
+    "output": "34.699999999999996 34.70\n1.73\n1.74",
+    "body": "Type this into `bill.py` and run it. The float total drifts and its GST lands a paisa low; the Decimal one is exact. Then add your own prices, or try 18% GST. Games and science use floats for speed; shops and banks use Decimal."
+  }
+]
