@@ -353,6 +353,7 @@
     "cards/20-branches.json",
     "cards/21-merge.json",
     "cards/22-conflicts.json",
+    "cards/23-undo.json",
     "cards/history.json",
     "cards/world.json"
   ]
