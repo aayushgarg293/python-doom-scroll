@@ -48,6 +48,8 @@ import fixbill from './cards/33-projects3-1-fixbill.json';
 import tidyscore from './cards/33-projects3-2-tidyscore.json';
 import tipcalc from './cards/33-projects3-3-tipcalc.json';
 import asknumber from './cards/33-projects3-4-asknumber.json';
+import objects from './cards/34-objects.json';
+import mutability from './cards/35-mutability.json';
 import history from './cards/history.json';
 import stories from './cards/stories.json';
 import world from './cards/world.json';
@@ -99,6 +101,8 @@ const pythonPack: Pack = {
     ...tidyscore,
     ...tipcalc,
     ...asknumber,
+    ...objects,
+    ...mutability,
     ...history,
     ...world,
     ...stories,

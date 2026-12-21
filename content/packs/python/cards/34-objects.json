@@ -1,0 +1,557 @@
+[
+  {
+    "id": "py-objects-001",
+    "type": "syntax",
+    "topic": "objects",
+    "level": 2,
+    "note": "tags, not boxes",
+    "hook": "A variable isn't a box. It's a tag tied to something.",
+    "code": "price = 20\norder = [\"chai\", \"vada\"]\nprint(price, order)",
+    "output": "20 ['chai', 'vada']",
+    "memory": {
+      "names": {
+        "price": 1,
+        "order": 2
+      },
+      "objects": [
+        {
+          "type": "int",
+          "value": "20"
+        },
+        {
+          "type": "list",
+          "items": [
+            "'chai'",
+            "'vada'"
+          ]
+        }
+      ]
+    },
+    "body": "Every value Python makes (a number, some text, a list) is an **object**: a thing kept in memory. A variable is a **name** with an arrow to its object, like a luggage tag on a string. The picture shows it: names on the left, objects in boxes on the right."
+  },
+  {
+    "id": "py-objects-002",
+    "type": "syntax",
+    "topic": "objects",
+    "level": 2,
+    "hook": "squad = team: one list, now wearing two name tags.",
+    "code": "team = [\"Virat\", \"Rohit\"]\nsquad = team\nprint(squad)",
+    "output": "['Virat', 'Rohit']",
+    "memory": {
+      "names": {
+        "team": 1,
+        "squad": 1
+      },
+      "objects": [
+        {
+          "type": "list",
+          "items": [
+            "'Virat'",
+            "'Rohit'"
+          ]
+        }
+      ]
+    },
+    "body": "`=` never copies anything. It ties the name on the left to the object on the right. `team` already points at a list, so now `squad` points at that very same list: one box, two arrows. That's why a change made through one name shows up through the other."
+  },
+  {
+    "id": "py-objects-003",
+    "type": "truefalse",
+    "topic": "objects",
+    "level": 2,
+    "hook": "squad = team gives squad its own copy of the list.",
+    "answer": "False",
+    "proof": "team = [\"Virat\"]\nsquad = team\nsquad.append(\"Rohit\")\nprint(len(team) == 1)",
+    "explanation": "= copies nothing. squad is a second tag on team's list, so appending through squad grows team too: it has two players now."
+  },
+  {
+    "id": "py-objects-004",
+    "type": "predict",
+    "topic": "objects",
+    "level": 2,
+    "hook": "Two tags on one 10. Move one. Where's the other?",
+    "code": "chai = 10\ntea = chai\nchai = chai + 5\nprint(tea)",
+    "options": [
+      "10",
+      "15",
+      "Error"
+    ],
+    "answer": "10",
+    "memory": {
+      "names": {
+        "chai": 1,
+        "tea": 2
+      },
+      "objects": [
+        {
+          "type": "int",
+          "value": "15"
+        },
+        {
+          "type": "int",
+          "value": "10"
+        }
+      ]
+    },
+    "explanation": "chai + 5 builds a new number, 15, and moves only chai's tag onto it. tea still points at the old 10. Moving one tag never moves another."
+  },
+  {
+    "id": "py-objects-005",
+    "type": "syntax",
+    "topic": "objects",
+    "level": 2,
+    "note": "the heart of it all",
+    "hook": "Two different things: change the object, or move the tag.",
+    "code": "marks = [70, 80]\nold = marks\nmarks.append(90)\nmarks = marks + [60]\nprint(old, marks)",
+    "output": "[70, 80, 90] [70, 80, 90, 60]",
+    "memory": {
+      "names": {
+        "marks": 1,
+        "old": 2
+      },
+      "objects": [
+        {
+          "type": "list",
+          "items": [
+            "70",
+            "80",
+            "90",
+            "60"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "70",
+            "80",
+            "90"
+          ]
+        }
+      ]
+    },
+    "body": "**Changing** reaches into the object: `.append(90)` adds to the one list, so every tag on it sees 90. **Rebinding** is `name = ...`: Python builds a brand-new list from `marks + [60]` and moves only the `marks` tag onto it. `old` stays on the first list."
+  },
+  {
+    "id": "py-objects-006",
+    "type": "predict",
+    "topic": "objects",
+    "level": 2,
+    "hook": "bag = bag + [...]. Does cart get the vada too?",
+    "code": "cart = [\"chai\"]\nbag = cart\nbag = bag + [\"vada\"]\nprint(cart)",
+    "options": [
+      "['chai']",
+      "['chai', 'vada']",
+      "['vada']",
+      "Error"
+    ],
+    "answer": "['chai']",
+    "memory": {
+      "names": {
+        "cart": 1,
+        "bag": 2
+      },
+      "objects": [
+        {
+          "type": "list",
+          "items": [
+            "'chai'"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "'chai'",
+            "'vada'"
+          ]
+        }
+      ]
+    },
+    "explanation": "bag + [\"vada\"] builds a new list, and = moves bag's tag onto it. cart still points at the old list, untouched."
+  },
+  {
+    "id": "py-objects-007",
+    "type": "predict",
+    "topic": "objects",
+    "level": 3,
+    "note": "+= is not = +",
+    "hook": "Same code, but with +=. What does cart hold now?",
+    "code": "cart = [\"chai\"]\nbag = cart\nbag += [\"vada\"]\nprint(cart)",
+    "options": [
+      "['chai']",
+      "['chai', 'vada']",
+      "['vada']",
+      "Error"
+    ],
+    "answer": "['chai', 'vada']",
+    "memory": {
+      "names": {
+        "cart": 1,
+        "bag": 1
+      },
+      "objects": [
+        {
+          "type": "list",
+          "items": [
+            "'chai'",
+            "'vada'"
+          ]
+        }
+      ]
+    },
+    "explanation": "On a list, += changes the list itself, adding each item, and makes no new list. bag and cart share that list, so cart sees vada too.",
+    "body": "`bag += x` and `bag = bag + x` look like twins. On a list they aren't: one changes the shared list, the other builds a new one. On numbers and text you can't see a difference, since those can never be changed (more on that next topic)."
+  },
+  {
+    "id": "py-objects-008",
+    "type": "quiz",
+    "topic": "objects",
+    "level": 2,
+    "hook": "lunch and menu share a list. Which line changes both?",
+    "code": "menu = [\"idli\"]\nlunch = menu",
+    "options": [
+      "lunch.append(\"dosa\")",
+      "lunch = lunch + [\"dosa\"]",
+      "lunch = [\"idli\", \"dosa\"]",
+      "None: lunch is a separate list"
+    ],
+    "answer": "lunch.append(\"dosa\")",
+    "explanation": "append reaches into the shared list, so menu sees dosa too. The other two lines build a new list and move only lunch's tag onto it."
+  },
+  {
+    "id": "py-objects-009",
+    "type": "quiz",
+    "topic": "objects",
+    "level": 2,
+    "hook": "The picture shows two lists now. Which line made the second?",
+    "code": "lunch = [\"dal\", \"rice\"]\ndinner = lunch\nlunch = lunch + [\"roti\"]",
+    "memory": {
+      "names": {
+        "lunch": 1,
+        "dinner": 2
+      },
+      "objects": [
+        {
+          "type": "list",
+          "items": [
+            "'dal'",
+            "'rice'",
+            "'roti'"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "'dal'",
+            "'rice'"
+          ]
+        }
+      ]
+    },
+    "options": [
+      "Line 1: lunch = [\"dal\", \"rice\"]",
+      "Line 2: dinner = lunch",
+      "Line 3: lunch = lunch + [\"roti\"]"
+    ],
+    "answer": "Line 3: lunch = lunch + [\"roti\"]",
+    "explanation": "Line 1 made the first list. Line 2 only tied a second tag to it. Line 3's + built a brand-new list and moved lunch onto it, leaving dinner behind."
+  },
+  {
+    "id": "py-objects-010",
+    "type": "order",
+    "topic": "objects",
+    "level": 2,
+    "hook": "Share a plate, add to it, then get your own.",
+    "code": "plates = [\"idli\"]\nmine = plates\nmine += [\"vada\"]\nmine = mine + [\"dosa\"]\nprint(plates, mine)",
+    "output": "['idli', 'vada'] ['idli', 'vada', 'dosa']",
+    "explanation": "mine needs plates to tie onto. += changes the shared list, so plates gets vada. Only after that does + build mine a new list, so dosa stays off plates."
+  },
+  {
+    "id": "py-objects-011",
+    "type": "syntax",
+    "topic": "objects",
+    "level": 2,
+    "hook": "Every object has an ID number. Same number, same object.",
+    "code": "team = [\"Virat\"]\nsquad = team\nrival = [\"Virat\"]\nprint(id(team) == id(squad))\nprint(id(team) == id(rival))",
+    "output": "True\nFalse",
+    "memory": {
+      "names": {
+        "team": 1,
+        "squad": 1,
+        "rival": 2
+      },
+      "objects": [
+        {
+          "type": "list",
+          "items": [
+            "'Virat'"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "'Virat'"
+          ]
+        }
+      ]
+    },
+    "body": "Each object has an **identity**: a number that belongs to it alone for as long as it exists. `id()` tells you that number. Equal ids mean one object. `rival` holds the same name, but it's a second list with its own id. The number changes every run, so compare ids, never print them."
+  },
+  {
+    "id": "py-objects-012",
+    "type": "predict",
+    "topic": "objects",
+    "level": 2,
+    "hook": "Check the list's ID after an append, then after a +.",
+    "code": "runs = [4, 6]\nstart = id(runs)\nruns.append(1)\nprint(id(runs) == start)\nruns = runs + [2]\nprint(id(runs) == start)",
+    "options": [
+      "True\nTrue",
+      "True\nFalse",
+      "False\nFalse",
+      "False\nTrue"
+    ],
+    "answer": "True\nFalse",
+    "explanation": "append changes the same list, so its id stays. runs + [2] builds a new list with a new id, and runs is now tied to that one."
+  },
+  {
+    "id": "py-objects-013",
+    "type": "syntax",
+    "topic": "objects",
+    "level": 2,
+    "hook": "Twins aren't the same person: == versus is.",
+    "code": "mine = [\"chai\", \"vada\"]\nyours = [\"chai\", \"vada\"]\nprint(mine == yours)\nprint(mine is yours)",
+    "output": "True\nFalse",
+    "memory": {
+      "names": {
+        "mine": 1,
+        "yours": 2
+      },
+      "objects": [
+        {
+          "type": "list",
+          "items": [
+            "'chai'",
+            "'vada'"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "'chai'",
+            "'vada'"
+          ]
+        }
+      ]
+    },
+    "body": "`==` asks: *are the values equal?* Same items, so True. `is` asks: *is this the very same object?* Two lists were built, so False. It's like `id(mine) == id(yours)`. You'll want `==` nearly always; `is` is for checking whether names share one object."
+  },
+  {
+    "id": "py-objects-014",
+    "type": "predict",
+    "topic": "objects",
+    "level": 2,
+    "hook": "Three names, two lists. Which ones are the same object?",
+    "code": "team = [\"Virat\", \"Rohit\"]\nsquad = team\nfans = [\"Virat\", \"Rohit\"]\nprint(squad is team, fans is team)",
+    "options": [
+      "True True",
+      "True False",
+      "False False",
+      "False True"
+    ],
+    "answer": "True False",
+    "explanation": "squad = team ties a second tag to team's list, so is says True. fans has equal items but is a separate list, so is says False."
+  },
+  {
+    "id": "py-objects-015",
+    "type": "bug",
+    "topic": "objects",
+    "level": 2,
+    "hook": "Same order as last time, but the shop calls it new.",
+    "code": "saved = [\"chai\", \"vada\"]\norder = [\"chai\", \"vada\"]\nif order is saved:\n    print(\"Same again!\")\nelse:\n    print(\"New order\")",
+    "fix": "saved = [\"chai\", \"vada\"]\norder = [\"chai\", \"vada\"]\nif order == saved:\n    print(\"Same again!\")\nelse:\n    print(\"New order\")",
+    "output": "New order",
+    "explanation": "is asks whether order and saved are one list. They're two lists with equal items, so it's False. == compares the items, which is what the shop meant."
+  },
+  {
+    "id": "py-objects-016",
+    "type": "quiz",
+    "topic": "objects",
+    "level": 2,
+    "hook": "Does score hold 100? Pick the line that asks properly.",
+    "options": [
+      "if score == 100:",
+      "if score is 100:",
+      "Either: they mean the same"
+    ],
+    "answer": "if score == 100:",
+    "explanation": "== asks about the value, which is what you mean. is asks whether it's the very same object in memory, a different question. Python even warns you about this one.",
+    "body": "Write `score is 100` and Python prints *SyntaxWarning: \"is\" with 'int' literal. Did you mean \"==\"?* The same goes for text: compare words with `==`. Whether two equal numbers or texts are one object is up to Python, so `is` on them can give either answer."
+  },
+  {
+    "id": "py-objects-017",
+    "type": "truefalse",
+    "topic": "objects",
+    "level": 2,
+    "hook": "Your whole program has just one None in it.",
+    "answer": "True",
+    "proof": "def nothing():\n    pass\nfirst = nothing()\nsecond = print(end=\"\")\nprint(first is second)",
+    "explanation": "Python makes None once, when it starts. Every \"nothing here\" in your program is a tag on that one object, so two Nones are always the same object.",
+    "body": "That's why `if bag is None:` is the right check: it asks *is this the one None?*, and nothing else can pass. True and False are single objects too."
+  },
+  {
+    "id": "py-objects-018",
+    "type": "pick",
+    "topic": "objects",
+    "level": 2,
+    "hook": "Both spot the missing seat. Which check would a pro write?",
+    "code": "seat = None\nif seat == None:\n    print(\"No seat yet\")",
+    "alt": "seat = None\nif seat is None:\n    print(\"No seat yet\")",
+    "answer": "B",
+    "output": "No seat yet",
+    "rule": "E711",
+    "explanation": "There's only one None, so is None asks exactly the right question and can't be fooled. == None asks for equality, which a class can define its own way."
+  },
+  {
+    "id": "py-objects-019",
+    "type": "syntax",
+    "topic": "objects",
+    "level": 2,
+    "hook": "Hand a list to a function, and you hand over the list.",
+    "code": "def add_chai(order):\n    order.append(\"chai\")\ntable_5 = [\"vada\"]\nadd_chai(table_5)\nprint(table_5)",
+    "output": "['vada', 'chai']",
+    "body": "Calling `add_chai(table_5)` copies nothing. Python ties the parameter `order` to your very list, as a second tag, for as long as the call runs. So `.append` inside changes *your* list. Arguments are never copied: the function gets the same object you passed."
+  },
+  {
+    "id": "py-objects-020",
+    "type": "predict",
+    "topic": "objects",
+    "level": 3,
+    "hook": "The function empties the cart. Or does it?",
+    "code": "def clear(items):\n    items = []\ncart = [\"chai\", \"vada\"]\nclear(cart)\nprint(cart)",
+    "options": [
+      "[]",
+      "['chai', 'vada']",
+      "None",
+      "Error"
+    ],
+    "answer": "['chai', 'vada']",
+    "explanation": "items = [] makes a new empty list and moves only the function's tag, items, onto it. cart still points at the full list. Rebinding inside never reaches you.",
+    "body": "Inside a function, `=` on a parameter only moves the function's own tag. To empty the caller's list, change the list itself: `items.clear()` empties a list in place."
+  },
+  {
+    "id": "py-objects-021",
+    "type": "bug",
+    "topic": "objects",
+    "level": 2,
+    "hook": "add_tip should add 20 to the bill. The bill never changes.",
+    "code": "def add_tip(bill):\n    bill = bill + [20]\norders = [100, 50]\nadd_tip(orders)\nprint(orders)",
+    "fix": "def add_tip(bill):\n    bill.append(20)\norders = [100, 50]\nadd_tip(orders)\nprint(orders)",
+    "output": "[100, 50]",
+    "memory": {
+      "names": {
+        "orders": 1
+      },
+      "objects": [
+        {
+          "type": "list",
+          "items": [
+            "100",
+            "50",
+            "20"
+          ]
+        }
+      ]
+    },
+    "explanation": "bill + [20] builds a new list and moves only the function's tag onto it, and that list is lost when the call ends. append changes the caller's list itself."
+  },
+  {
+    "id": "py-objects-022",
+    "type": "syntax",
+    "topic": "objects",
+    "level": 2,
+    "note": "even int is an object",
+    "hook": "Functions, modules, even int itself: all objects.",
+    "code": "import math\ndef greet():\n    return \"Hi\"\nprint(type(greet))\nprint(type(math))\nprint(type(int))",
+    "output": "<class 'function'>\n<class 'module'>\n<class 'type'>",
+    "body": "In Python, *everything* is an object, not just data. A function is an object of type `function`, a module is a `module`, and a class like `int` is an object of type `type`. So like any object, they can get a second name, go in a list, or be passed to a function."
+  },
+  {
+    "id": "py-objects-023",
+    "type": "truefalse",
+    "topic": "objects",
+    "level": 2,
+    "hook": "Give print a second name, and that name works as print.",
+    "answer": "True",
+    "proof": "say = print\nsay(say is print)",
+    "explanation": "print is an object like any other. say = print ties a second tag to that one function, so say(...) calls the very same print."
+  },
+  {
+    "id": "py-objects-024",
+    "type": "predict",
+    "topic": "objects",
+    "level": 2,
+    "hook": "A list of functions. Pick one out, then call it.",
+    "code": "def double(n):\n    return n * 2\njobs = [double, len]\nprint(jobs[0](5), jobs[1](\"dal\"))",
+    "options": [
+      "10 3",
+      "double len",
+      "[10, 3]",
+      "Error"
+    ],
+    "answer": "10 3",
+    "explanation": "A list can hold functions like any value. jobs[0] is double, so jobs[0](5) calls it: 10. jobs[1] is len, and \"dal\" has 3 letters."
+  },
+  {
+    "id": "py-objects-025",
+    "type": "predict",
+    "topic": "objects",
+    "level": 3,
+    "mood": "arcade",
+    "hook": "Boss: three names, one function call. Who's sharing?",
+    "code": "def grow(squad):\n    squad.append(\"Rohit\")\n    return squad\nodi = [\"Virat\"]\nt20 = grow(odi)\ntest = t20 + [\"Gill\"]\nprint(t20 is odi, test is odi)",
+    "options": [
+      "True True",
+      "True False",
+      "False False",
+      "False True"
+    ],
+    "answer": "True False",
+    "memory": {
+      "names": {
+        "odi": 1,
+        "t20": 1,
+        "test": 2
+      },
+      "objects": [
+        {
+          "type": "list",
+          "items": [
+            "'Virat'",
+            "'Rohit'"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "'Virat'",
+            "'Rohit'",
+            "'Gill'"
+          ]
+        }
+      ]
+    },
+    "explanation": "grow changes odi's own list and hands that same list back, so t20 is a second tag on it. t20 + [\"Gill\"] builds a new list for test."
+  },
+  {
+    "id": "py-objects-026",
+    "type": "syntax",
+    "topic": "objects",
+    "level": 2,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Draw the picture on paper, then let Python check you.",
+    "code": "chai = [\"milk\", \"tea\"]\nmasala = chai\nmasala.append(\"ginger\")\nsweet = chai\nsweet = sweet + [\"sugar\"]\nprint(chai)\nprint(sweet)\nprint(id(chai) == id(masala))\nprint(id(chai) == id(sweet))",
+    "output": "['milk', 'tea', 'ginger']\n['milk', 'tea', 'ginger', 'sugar']\nTrue\nFalse",
+    "body": "Before you run it, draw it: names on the left, a box for each list, an arrow from every name. Which names share a box? Guess the two True/False lines. Then type it into a file called `objects.py`, run it, and check your drawing."
+  }
+]

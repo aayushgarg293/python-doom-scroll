@@ -535,5 +535,34 @@
     "doodle": "arrow",
     "hook": "Simple type hints used to need an import first.",
     "body": "Since Python 3.9 you can write `list[int]`, a list of whole numbers, with no import (PEP 585). Since Python 3.10, `int | None` means an int or nothing (PEP 604). Before that, people imported `List` and `Optional` from the `typing` module. Older code still shows them."
+  },
+  {
+    "id": "py-history-061",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "circle",
+    "hook": "Python tidies memory by counting. Loops broke the count.",
+    "body": "Python counts how many names, lists and so on point at each object. When the count drops to zero, the object is freed at once. But two objects pointing at each other in a loop never reach zero. So Python 2.0, in 2000, added a garbage collector: a cleaner that finds those loops and frees them."
+  },
+  {
+    "id": "py-history-062",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "book",
+    "mood": "zine",
+    "hook": "Dicts started remembering their order almost by accident.",
+    "body": "In CPython 3.6 (CPython is the usual Python you download), a new, faster design for dicts happened to keep keys in the order you added them. At first that was just a side effect, not a promise. In Python 3.7 it became an official rule of the language.",
+    "note": "a happy accident"
+  },
+  {
+    "id": "py-history-063",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "rocket",
+    "hook": "One Python upgrade made the same code noticeably faster.",
+    "body": "Python 3.11, from 2022, was the first result of the Faster CPython project (CPython is the usual Python you download). Its official notes say it runs 10 to 60% faster than 3.10, depending on the task. On their set of test programs, it was about 1.25 times as fast on average."
   }
 ]

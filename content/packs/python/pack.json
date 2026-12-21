@@ -333,6 +333,26 @@
         "sindoor",
         "mint"
       ]
+    },
+    {
+      "id": "objects",
+      "title": "Names & objects",
+      "order": 34,
+      "colors": [
+        "neel",
+        "haldi",
+        "mint"
+      ]
+    },
+    {
+      "id": "mutability",
+      "title": "Mutable vs immutable",
+      "order": 35,
+      "colors": [
+        "sindoor",
+        "peacock",
+        "gulabi"
+      ]
     }
   ],
   "sprinkleTopics": [
@@ -467,6 +487,8 @@
     "cards/33-projects3-2-tidyscore.json",
     "cards/33-projects3-3-tipcalc.json",
     "cards/33-projects3-4-asknumber.json",
+    "cards/34-objects.json",
+    "cards/35-mutability.json",
     "cards/history.json",
     "cards/world.json",
     "cards/stories.json"

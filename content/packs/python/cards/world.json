@@ -431,5 +431,24 @@
     "doodle": "speech",
     "hook": "One web framework reads your type hints to check incoming data.",
     "body": "FastAPI, a popular framework (a toolkit for building web apps), was created by Sebastián Ramírez and first released in 2018. Write `def order(cups: int)` and FastAPI reads that hint: when a web request arrives, it checks that `cups` really is a whole number. Here the hints do real work."
+  },
+  {
+    "id": "py-world-049",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "star",
+    "hook": "The rupee sign ₹ only got its shape in 2010.",
+    "body": "D. Udaya Kumar designed the ₹ sign, and India adopted it in July 2010. Later that same year it joined Unicode 6.0, the world's big list that gives each character its own number. So in Python, `chr(8377)` gives back `\"₹\"`: character number 8377.",
+    "note": "try chr(8377)!"
+  },
+  {
+    "id": "py-world-050",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "In 2016, about a million schoolchildren got a tiny Python-ready computer.",
+    "body": "The BBC gave about a million UK schoolchildren a micro:bit, a tiny computer board. It can be programmed in MicroPython, a small Python for boards like it, made by Damien George after a Kickstarter campaign in 2013. Kickstarter is a website where people chip in to fund an idea before it exists."
   }
 ]
