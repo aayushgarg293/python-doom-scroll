@@ -59,7 +59,7 @@ For each pack in content/packs/<id>/ this script:
         reach, objects numbered in the order found. It must equal `memory`
         (copy it from --show). At most 4 names and 5 objects;
       - cards whose code prints something that changes between Python
-        versions (sys.getsizeof, sys.getrefcount, dis, __pycache__ names)
+        versions (sys.getsizeof, sys.getrefcount, gc, dis, __pycache__ names)
         must carry `"python": "3.13"`, the version they were checked on,
         and a stamped card fails on any other version, so that moving to a
         new Python means rechecking and restamping those cards together;
@@ -149,7 +149,7 @@ MYPY_TYPES = {"syntax", "predict", "quiz", "bug"}
 MYPY_SUMMARY = re.compile(r"^(Success: no issues found in 1 source file|Found \d+ errors? in 1 file \(checked 1 source file\))$")
 # Code whose output depends on the Python version (sizes, reference counts, bytecode, cache file names):
 # such a card must say which version it was checked on, as `"python": "3.13"`.
-VERSION_BOUND = re.compile(r"\bgetsizeof\b|\bgetrefcount\b|\bdis\b|__pycache__|\bcache_tag\b|\bversion_info\b|\bsys\.version\b|\bget_instructions\b")
+VERSION_BOUND = re.compile(r"\bgetsizeof\b|\bgetrefcount\b|\bdis\b|__pycache__|\bcache_tag\b|\bversion_info\b|\bsys\.version\b|\bget_instructions\b|\bgc\.")
 VERSION_STAMP = re.compile(r"^3\.[0-9]+$")
 RUNNING_VERSION = f"{sys.version_info.major}.{sys.version_info.minor}"
 MEMORY_TYPES = {"syntax", "predict", "quiz", "truefalse", "bug"}
