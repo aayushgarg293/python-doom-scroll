@@ -492,6 +492,6 @@
     "hook": "Your turn: a shopping cart that adds itself up.",
     "code": "const prices = [40, 15, 120, 30];\nlet total = 0;\nlet cheap = 0;\nfor (const price of prices) {\n  total += price;\n  if (price < 50) {\n    cheap++;\n  }\n}\nconsole.log('Total:', total);\nconsole.log('Under 50:', cheap);",
     "output": "Total: 205\nUnder 50: 3",
-    "body": "Make a file called `bill.js`, type this in and run `node bill.js`. Then add your own prices. Bonus: make an empty `pricey` array before the loop and `.push()` every price over 100 into it, then print it at the end."
+    "body": "Make a file called `total.js`, type this in and run `node total.js`. Then add your own prices. Bonus: make an empty `pricey` array before the loop and `.push()` every price over 100 into it, then print it at the end."
   }
 ]
