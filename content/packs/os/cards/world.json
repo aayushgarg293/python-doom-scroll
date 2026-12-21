@@ -169,5 +169,57 @@
     "answer": "True",
     "explanation": "Threads of one process share its memory. So one thread doing something illegal can crash the whole process, every thread with it. Separate processes, like Chrome's, are walled off from each other instead.",
     "source": "Wikipedia Thread (computing); OSTEP ch. 26, Concurrency: An Introduction"
+  },
+  {
+    "id": "os-world-015",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "hook": "When memory runs out, Linux picks one program to kill.",
+    "body": "If memory is used up and the kernel can't free enough, it calls the **OOM killer** (out of memory). It picks one task, usually a memory-hungry one, and kills it, hoping the freed memory lets everything else carry on. Blunt, but it saves the system. Pick badly, though, and it might kill the program that draws your screen.",
+    "picture": "memory: [browser][game][notes]\n                full!\nOOM killer picks: game\nmemory: [browser][free][notes]",
+    "note": "sorry, game",
+    "doodle": "bug",
+    "source": "kernel.org Concepts overview; OSTEP ch. 22, Beyond Physical Memory: Policies"
+  },
+  {
+    "id": "os-world-016",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "hook": "When memory fills up, your computer borrows the disk.",
+    "body": "When memory fills up, the OS parks some pages on the disk. Windows keeps them in a file called **pagefile.sys**. Linux calls it **swap**: a swap partition or a swap file. macOS uses several swap files. Disk is far slower than memory, so if everything waits on swap, the machine can grind to a halt: **swap death**.",
+    "picture": "memory full\n    |  parks idle pages\n    v\nWindows: pagefile.sys\nLinux:   swap\nmacOS:   swap files",
+    "doodle": "arrow",
+    "source": "Wikipedia Memory paging; OSTEP ch. 21, Beyond Physical Memory: Mechanisms"
+  },
+  {
+    "id": "os-world-017",
+    "type": "quiz",
+    "topic": "world",
+    "level": 2,
+    "hook": "Your new 1 TB drive shows up as how much?",
+    "options": [
+      "About 931 GB",
+      "Exactly 1,000 GB",
+      "About 1,024 GB",
+      "About 500 GB"
+    ],
+    "answer": "About 931 GB",
+    "explanation": "The maker counts 1 TB as a trillion bytes. Some systems count a GB as 1,073,741,824 bytes (1024 x 1024 x 1024), so the same bytes come to about 931 of them. Nothing is missing.",
+    "body": "Kilo, mega and giga mean powers of 1000, yet computers often used them for powers of 1024. The muddle even led to lawsuits. So in January 1999 the IEC, a standards body, published new names: **kibi** (KiB), **mebi** (MiB), **gibi** (GiB). 1 KiB is 1024 bytes; 1 kB is 1000.",
+    "proof": "print(f\"About {10**12 // 2**30} GB\")",
+    "doodle": "question",
+    "source": "Wikipedia Binary prefix"
+  },
+  {
+    "id": "os-world-018",
+    "type": "fact",
+    "topic": "world",
+    "level": 2,
+    "hook": "In 2018, two attacks peeked into memory that was walled off.",
+    "body": "To run faster, CPUs guess which instructions come next and start them early. Wrong guesses get undone, but leave traces, and **Meltdown** and **Spectre** showed those traces can expose memory meant to be protected. One fix, KPTI, takes most of the kernel out of each program's page table (its map of memory). Safer, but switching page tables costs speed.",
+    "doodle": "bug",
+    "source": "OSTEP ch. 23, Complete Virtual Memory Systems"
   }
 ]

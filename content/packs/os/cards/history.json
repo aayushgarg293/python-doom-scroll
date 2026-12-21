@@ -238,5 +238,65 @@
     "body": "Ingo Molnár wrote the **Completely Fair Scheduler** (CFS) in a short burst of creativity: a huge kernel change, made in 62 hours. Inspired by Con Kolivas's fair-scheduling work, it arrived in Linux 2.6.23 in October 2007. CFS picks the task that has had the least time on the CPU so far. In Linux 6.6, a newer scheduler, EEVDF, replaced it.",
     "doodle": "rocket",
     "source": "OSTEP ch. 9, Scheduling: Proportional Share; Wikipedia Completely Fair Scheduler"
+  },
+  {
+    "id": "os-history-022",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "The first virtual memory was called a \"one-level store\".",
+    "body": "Tom Kilburn's team at the University of Manchester, with Ferranti and Plessey, built **Atlas**, the first computer with **virtual memory**. Programs saw one big store. Behind the scenes, the machine moved 512-word **pages** between small, fast core memory and a big, slow magnetic drum. Paging prototypes worked by 1959, and Atlas was commissioned on 7 December 1962.",
+    "picture": "what a program saw:\n[      one big store       ]\n\nwhat was really there:\n[ core ] [      drum       ]\n  fast      big, slow",
+    "doodle": "star",
+    "source": "Wikipedia Atlas (computer); Wikipedia Virtual memory; Wikipedia Tom Kilburn"
+  },
+  {
+    "id": "os-history-023",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "Why is a crashed program's memory file called a core dump?",
+    "body": "For about 20 years, from 1955 to 1975, most main memory was **magnetic core**: tiny magnetic rings with wires threaded through them, one ring per bit. They were nearly always strung by hand, often under microscopes. Memory got called \"core\", and the name stuck: a file holding a program's memory as it died is still a **core dump**.",
+    "picture": "  |    |    |\n--o----o----o--\n  |    |    |\n--o----o----o--\n  |    |    |\n\no = one ring = one bit",
+    "note": "memory you could hold",
+    "doodle": "circle",
+    "source": "Wikipedia Magnetic-core memory; man 5 core"
+  },
+  {
+    "id": "os-history-024",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "hook": "The best rule for freeing memory needs to see the future.",
+    "body": "László Bélády left Hungary after the 1956 revolution and moved to the US in 1961, where he joined IBM. In 1966 he described **MIN**: when memory is full, throw out the page that will be needed furthest in the future. Nothing does better, but no real OS knows the future, so it's the yardstick other rules are measured against.",
+    "doodle": "idea",
+    "source": "Wikipedia László Bélády; OSTEP ch. 22, Beyond Physical Memory: Policies"
+  },
+  {
+    "id": "os-history-025",
+    "type": "truefalse",
+    "topic": "history",
+    "level": 2,
+    "hook": "Bélády found his famous anomaly all on his own.",
+    "answer": "False",
+    "explanation": "He found it in 1969 with R. A. Nelson and G. S. Shedler: with FIFO, more memory can mean more misses. Only his name stuck, and one textbook wonders how Nelson and Shedler feel about that.",
+    "source": "OSTEP ch. 22, Beyond Physical Memory: Policies"
+  },
+  {
+    "id": "os-history-026",
+    "type": "quiz",
+    "topic": "history",
+    "level": 1,
+    "hook": "1969: who juggled memory better, programmers or the computer?",
+    "options": [
+      "The computer, by itself",
+      "Programmers, by hand",
+      "They came out even",
+      "Neither could manage it"
+    ],
+    "answer": "The computer, by itself",
+    "explanation": "An IBM team led by David Sayre showed its virtual memory system consistently worked better than the best hand-managed systems. That ended the debate over virtual memory for business computers.",
+    "body": "Memory was very expensive in the 1950s and 60s. A big program that didn't fit had to manage it itself, with **overlays**: the programmer planned which pieces to load from slower storage, and when. **Virtual memory** hands that juggling to the computer, so programmers can write as if memory were big.",
+    "source": "Wikipedia Virtual memory"
   }
 ]
