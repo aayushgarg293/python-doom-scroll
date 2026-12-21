@@ -326,5 +326,102 @@
     "doodle": "star",
     "hook": "A way of exploring mazes helped win computing's top prize.",
     "body": "In the early 1970s John Hopcroft and Robert Tarjan showed how one DFS walk answers tricky questions about a graph, dots joined by lines, in linear time, O(n). One: can this circuit be drawn flat with no wires crossing? In 1986 they shared the Turing Award for their work on algorithms and data structures."
+  },
+  {
+    "id": "dsa-history-036",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "book",
+    "hook": "A 1964 sorting program came with a brand-new structure inside.",
+    "body": "In June 1964 J. W. J. Williams published Heapsort, a short program in *Communications of the ACM*. Inside it was his new **binary heap**: a tree kept in a plain list, where each parent comes before its children, so the top item always sits at the front. Later that year Robert Floyd published an improved version."
+  },
+  {
+    "id": "dsa-history-037",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "idea",
+    "note": "greedy: two rarest first",
+    "hook": "A student skipped his final exam by beating his professor's method.",
+    "body": "In 1951 Robert Fano let his MIT class swap the final exam for a term paper: find the shortest way to write messages in 0s and 1s. David Huffman's answer beat the method Fano had built with Claude Shannon. Huffman's greedy step: keep joining the two rarest symbols. Common letters end up with the shortest codes."
+  },
+  {
+    "id": "dsa-history-038",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "speech",
+    "hook": "A famous method got a vague name to hide some maths.",
+    "body": "Richard Bellman worked at RAND, a research group paid by the US Air Force. By his own account, the Secretary of Defense, Charles Wilson, hated the word *research*. So Bellman called his maths of step-by-step decisions **dynamic programming**, a name \"not even a Congressman could object to\". Here *programming* means planning, as in a timetable, not writing code."
+  },
+  {
+    "id": "dsa-history-039",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "sparkle",
+    "note": "ways[0] = 1: the empty line",
+    "hook": "Poets in India counted rhythms the way you count stairs.",
+    "body": "Indian poetry builds lines from short beats (1 unit) and long beats (2 units). How many rhythms fill n units? Scholars from Virahāṅka to Hemachandra (around 1150) saw it: a rhythm ends in a short beat after n − 1 units, or a long one after n − 2. Add those two counts. That's climbing stairs, solved with DP.",
+    "code": "ways = [1, 1]\nfor n in range(2, 8):\n    ways += [ways[-1] + ways[-2]]\nprint(ways[1:])",
+    "output": "[1, 2, 3, 5, 8, 13, 21]"
+  },
+  {
+    "id": "dsa-history-040",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "question",
+    "hook": "How far apart are two words? A 1965 paper counted.",
+    "body": "Vladimir Levenshtein, a Soviet mathematician working on codes that survive errors, measured it in 1965: the fewest single letters to insert, delete or change to turn one word into the other. \"chai\" to \"chair\" is 1; \"kitten\" to \"sitting\" is 3. It's now called **Levenshtein distance**. The usual way to compute it fills a DP table."
+  },
+  {
+    "id": "dsa-history-041",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "circle",
+    "note": "degree = lines at a dot",
+    "hook": "A city's seven bridges started a whole new kind of maths.",
+    "body": "Could you walk through Königsberg crossing each of its seven bridges exactly once? In 1736 Leonhard Euler showed you can't. Only land and bridges matter: dots and lines, a **graph**. Count each dot's lines, its **degree**. Such a walk needs 0 or 2 dots with an odd degree. Königsberg had 4.",
+    "code": "# bridges at each piece of land\nbridges = [5, 3, 3, 3]\nodd = [n for n in bridges\n       if n % 2 == 1]\nprint(len(odd))",
+    "output": "4"
+  },
+  {
+    "id": "dsa-history-042",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "train",
+    "hook": "The cheapest way to connect towns was solved again and again.",
+    "body": "Join every town using the least total cable. Otakar Borůvka solved it in 1926, for an electricity network in Moravia. Vojtěch Jarník found another way in 1930, which Robert Prim found again in 1957. Joseph Kruskal's 1956 method is pure greedy: keep adding the cheapest link that doesn't close a loop."
+  },
+  {
+    "id": "dsa-history-043",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "speech",
+    "hook": "Its inventor was amazed this 20-minute idea made him famous.",
+    "body": "In a 2001 interview, Edsger Dijkstra recalled the question behind his shortest-path method: \"What is the shortest way to travel from Rotterdam to Groningen?\" He designed it without pencil and paper, which, he said, pushes you \"to avoid all avoidable complexities\". It became, \"to my great amazement, one of the cornerstones of my fame.\""
+  },
+  {
+    "id": "dsa-history-044",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "star",
+    "hook": "The first famous maths proof that leaned on a computer.",
+    "body": "In 1852 Francis Guthrie noticed four colours could fill a map of England's counties, neighbours always different. Could any map need five? As a graph, countries are nodes and shared borders are edges. In 1976 Kenneth Appel and Wolfgang Haken proved four always suffice, using about 1,200 hours of computer time. Their department stamped its mail \"Four colors suffice\"."
+  },
+  {
+    "id": "dsa-history-045",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "rocket",
+    "hook": "A robot named Shakey needed directions, so its makers upgraded a classic.",
+    "body": "At SRI in California, Peter Hart, Nils Nilsson and Bertram Raphael wanted Shakey, a wheeled robot, to plan its own routes. Their 1968 answer, **A\\***, is Dijkstra's method plus a guess: how far is the goal in a straight line? Paths heading the right way get tried first, so far fewer places get checked."
   }
 ]

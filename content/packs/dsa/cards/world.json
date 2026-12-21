@@ -301,5 +301,102 @@
     "body": "Python first reads your code into an **abstract syntax tree**. `total = price * 2` becomes an Assign node at the root, with two children: the name `total`, and a BinOp (binary operation) node whose own children are `price` and `2`. The `ast` module lets you peek. Then Python turns the tree into instructions and runs them.",
     "code": "import ast\nsrc = \"total = price * 2\"\nline = ast.parse(src).body[0]\nprint(type(line).__name__)\nprint(type(line.value).__name__)",
     "output": "Assign\nBinOp"
+  },
+  {
+    "id": "dsa-world-032",
+    "type": "fact",
+    "topic": "world",
+    "level": 2,
+    "doodle": "rocket",
+    "hook": "A spacecraft on Mars kept rebooting over who should go first.",
+    "body": "After landing in July 1997, NASA's Mars Pathfinder kept resetting itself. Its software ran tasks by **priority**: the most urgent ready task goes first, a priority queue's rule. But a low-priority weather task held a lock an urgent task needed, and medium tasks kept elbowing it aside. The fix, sent from Earth: the lock-holder borrows the urgent task's priority."
+  },
+  {
+    "id": "dsa-world-033",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "question",
+    "note": "same word, two meanings",
+    "hook": "Your computer's memory has a heap too. It's a different one.",
+    "body": "Programs keep long-lived data in a region of memory called **the heap**. Python's docs say all Python objects live in a private heap. That heap is just a big pool of memory, handed out in chunks. It has nothing to do with the heap you're learning, a tree kept in a list with the smallest item on top."
+  },
+  {
+    "id": "dsa-world-034",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "arrow",
+    "hook": "ZIP files and PNG pictures shrink with the same 1950s trick.",
+    "body": "Both use **DEFLATE**, designed by Phil Katz for his PKZIP program. First it replaces repeated stretches with short pointers back to earlier copies. Then **Huffman coding**, from 1952, gives frequent symbols short codes of 0s and 1s and rare ones longer codes. gzip, and many web pages on their way to your browser, use DEFLATE too."
+  },
+  {
+    "id": "dsa-world-035",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "circle",
+    "note": "two florins win",
+    "hook": "Britain's old coins could fool the simplest way of giving change.",
+    "body": "In the 1960s, British coins included the half crown (30 pence), florin (24), shilling (12), sixpence (6) and threepence (3). Pay 48 pence greedily, always grabbing the biggest coin that fits, and you hand over three coins. Two florins do it with two. Greedy only works for some coin sets.",
+    "code": "coins = [30, 24, 12, 6, 3, 1]\nleft, used = 48, []\nfor c in coins:\n    while left >= c:\n        left -= c\n        used.append(c)\nprint(used)",
+    "output": "[30, 12, 6]"
+  },
+  {
+    "id": "dsa-world-036",
+    "type": "fact",
+    "topic": "world",
+    "level": 2,
+    "doodle": "bug",
+    "hook": "When Python asks \"Did you mean\", it's counting edits.",
+    "body": "Misspell a name and Python (3.10 and later) suggests a fix. It scores your typo against the names that exist by **edit distance**: how many letters to add, delete or change. A comment in Python's own source says it fills the DP table one row at a time instead of the whole grid. Fixing only a capital letter costs less."
+  },
+  {
+    "id": "dsa-world-037",
+    "type": "fact",
+    "topic": "world",
+    "level": 2,
+    "doodle": "tick",
+    "hook": "Git shows your changes by finding what two versions share.",
+    "body": "To show what changed in a file, a diff tool finds the longest list of lines both versions keep in the same order, the **longest common subsequence** (the lines needn't sit side by side). Every other line was added (+) or removed (−). Git's default method is Eugene Myers's 1986 algorithm, which finds the fewest such edits."
+  },
+  {
+    "id": "dsa-world-038",
+    "type": "fact",
+    "topic": "world",
+    "level": 2,
+    "doodle": "speech",
+    "hook": "A 1967 trick still cleans up noisy signals, from phones to spacecraft.",
+    "body": "Radio signals arrive with errors. Andrew Viterbi's 1967 algorithm works out the most likely message sent, step by step, keeping only the best path into each possible state: DP's habit of reusing smaller answers. It has decoded signals in mobile phones, Wi-Fi and deep-space links. Viterbi went on to co-found Qualcomm in 1985."
+  },
+  {
+    "id": "dsa-world-039",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "train",
+    "hook": "Your maps app sees a whole country as dots and lines.",
+    "body": "To a route planner, junctions are nodes, roads are edges, and each edge's weight is its travel time. The best route is a shortest path. A country has millions of junctions, too many to search from scratch on every tap, so many planners precompute shortcuts between major roads, then search only a little. Traffic changes the weights."
+  },
+  {
+    "id": "dsa-world-040",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "star",
+    "hook": "Google's first big idea: a link is a vote.",
+    "body": "In 1998 Stanford students Larry Page and Sergey Brin described **PageRank**, named after Page. The web is a graph: pages are nodes, links are one-way edges. A page matters if important pages link to it. Picture a surfer clicking random links, now and then jumping anywhere. PageRank is how often they land on each page."
+  },
+  {
+    "id": "dsa-world-041",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "tick",
+    "note": "prerequisites first",
+    "hook": "Python can put your study plan in an order that works.",
+    "body": "Courses that need other courses form a directed graph. A **topological order** lists each one after everything it needs. Python 3.9 added `graphlib` to find one. Build tools work the same way: `make`, written by Stuart Feldman at Bell Labs in 1976, uses file dependencies to decide what to rebuild first.",
+    "code": "import graphlib as gl\nneeds = {\"graphs\": {\"BFS\"},\n         \"BFS\": {\"queues\"}}\nts = gl.TopologicalSorter(needs)\nprint(list(ts.static_order()))",
+    "output": "['queues', 'BFS', 'graphs']"
   }
 ]
