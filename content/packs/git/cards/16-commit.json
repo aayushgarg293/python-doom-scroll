@@ -1,0 +1,275 @@
+[
+  {
+    "id": "git-commit-001",
+    "type": "syntax",
+    "topic": "commit",
+    "level": 1,
+    "hook": "One command, and your files become a saved snapshot.",
+    "start": "shop-new-repo",
+    "code": "git add menu.txt\ngit commit -m \"Add menu\"",
+    "output": "[main (root-commit) ●●●●●●●] Add menu\n 1 file changed, 1 insertion(+)\n create mode 100644 menu.txt",
+    "body": "A **commit** is a snapshot: Git saves the files you added with `git add`, exactly as they are now, for good. `-m` means **message**: a short note, in quotes, saying what this snapshot is. Git answers with a three-line report; the next cards read it line by line.",
+    "note": "saved for good",
+    "doodle": "star"
+  },
+  {
+    "id": "git-commit-002",
+    "type": "quiz",
+    "topic": "commit",
+    "level": 1,
+    "hook": "Riya's first commit says (root-commit). What does that mean?",
+    "options": [
+      "It's the very first commit in this repo",
+      "It was made by the computer's main user",
+      "It saved the folder's top level only",
+      "Something went wrong at the start"
+    ],
+    "answer": "It's the very first commit in this repo",
+    "explanation": "A root is where a tree starts. Your first commit is where your project's history starts, so Git marks it once and never again.",
+    "body": "The first line reads `[main (root-commit) ●●●●●●●] Add menu`: the branch you're on (`main`), *root-commit* on the first one only, the commit's code, then your message. The code is unique to each commit: Git makes a fresh one every time, and you'll use it later to point at one exact snapshot.",
+    "doodle": "circle"
+  },
+  {
+    "id": "git-commit-003",
+    "type": "quiz",
+    "topic": "commit",
+    "level": 1,
+    "hook": "What is create mode 100644 menu.txt telling you?",
+    "options": [
+      "menu.txt is a new, ordinary file in Git",
+      "Git made 100,644 copies of menu.txt",
+      "menu.txt is now locked against edits",
+      "menu.txt was deleted from the folder"
+    ],
+    "answer": "menu.txt is a new, ordinary file in Git",
+    "explanation": "\"create\" means this file is new to Git's history. 100644 is Git's label for a normal file you can read and edit.",
+    "body": "You'll only see a `create mode` line when a commit brings in a file Git hasn't saved before. The line above it, `1 file changed, 1 insertion(+)`, counts the change: one file touched, one line added. Nothing to learn by heart here: just a sign the new file made it in.",
+    "note": "new file, nothing scary",
+    "doodle": "tick"
+  },
+  {
+    "id": "git-commit-004",
+    "type": "predict",
+    "topic": "commit",
+    "level": 1,
+    "hook": "Second commit: does Git count every line, or just the new one?",
+    "start": "shop-one-commit",
+    "code": "echo samosa >> menu.txt\ngit add menu.txt\ngit commit -m \"Add samosa\"",
+    "options": [
+      "[main ●●●●●●●] Add samosa\n 1 file changed, 1 insertion(+)",
+      "[main ●●●●●●●] Add samosa\n 2 files changed, 2 insertions(+)",
+      "On branch main\nnothing to commit, working tree clean"
+    ],
+    "answer": "[main ●●●●●●●] Add samosa\n 1 file changed, 1 insertion(+)",
+    "explanation": "A commit reports only what changed since the last snapshot: one new line in one file. No root-commit and no create line, since menu.txt isn't new.",
+    "doodle": "samosa"
+  },
+  {
+    "id": "git-commit-005",
+    "type": "syntax",
+    "topic": "commit",
+    "level": 1,
+    "hook": "Commit before git add, and Git saves nothing at all.",
+    "start": "shop-one-commit",
+    "code": "echo samosa >> menu.txt\ngit commit -m \"Add samosa\"",
+    "output": "On branch main\nChanges not staged for commit:\n  (use \"git add <file>...\" to update what will be committed)\n  (use \"git restore <file>...\" to discard changes in working directory)\n        modified:   menu.txt\n\nno changes added to commit (use \"git add\" and/or \"git commit -a\")",
+    "body": "Git only commits what's **staged**: changes you've packed with `git add`. Here nothing was, so instead of a snapshot you get a status report and the last line: **no changes added to commit**. Your edit is safe in the file. Run `git add menu.txt`, then commit again.",
+    "note": "add first!",
+    "doodle": "bug"
+  },
+  {
+    "id": "git-commit-006",
+    "type": "predict",
+    "topic": "commit",
+    "level": 1,
+    "hook": "Nothing has changed since the last commit. Commit anyway?",
+    "start": "shop-one-commit",
+    "code": "git commit -m \"Add menu again\"",
+    "options": [
+      "On branch main\nnothing to commit, working tree clean",
+      "[main ●●●●●●●] Add menu again\n 0 files changed",
+      "no changes added to commit"
+    ],
+    "answer": "On branch main\nnothing to commit, working tree clean",
+    "explanation": "Every file matches the last snapshot, so there's nothing new to save. Git refuses to make an empty commit and says the folder is clean.",
+    "body": "The **working tree** is Git's name for your project folder as it is right now. *Clean* means it matches the latest commit exactly. It's the calm message you want to see after a commit.",
+    "doodle": "sparkle"
+  },
+  {
+    "id": "git-commit-007",
+    "type": "truefalse",
+    "topic": "commit",
+    "level": 1,
+    "hook": "A commit saves only the changes you added, not every edit.",
+    "answer": "True",
+    "explanation": "Only staged changes go in. Edit two files, add one, commit, and the other edit stays waiting in the folder, not yet saved.",
+    "body": "That's the point of `git add`: you choose what goes in each snapshot. Fixed the prices and started a menu change? Commit the prices now, and the half-done menu later.",
+    "proof": "mkdir shop\ncd shop\ngit init -q\necho chai > menu.txt\ngit add menu.txt\ngit commit -q -m \"Add menu\"\necho samosa >> menu.txt\necho \"chai 15\" > prices.txt\ngit add prices.txt\ngit commit -q -m \"Add prices\"\ngit status --short | grep -q \"^ M menu.txt\" && echo True || echo False",
+    "doodle": "idea"
+  },
+  {
+    "id": "git-commit-008",
+    "type": "quiz",
+    "topic": "commit",
+    "level": 1,
+    "hook": "Which commit message will future Riya thank her for?",
+    "options": [
+      "Add samosa price",
+      "fixed stuff",
+      "changes",
+      "asdfgh"
+    ],
+    "answer": "Add samosa price",
+    "explanation": "It says exactly what changed. Months later, a list of messages like it reads like a diary of the project.",
+    "body": "Good messages are short (about 50 characters at most), start with a verb (*Add*, *Fix*, *Remove*) and name the change. Many teams write them as commands, \"Add samosa price\" rather than \"Added\". Soon you'll list them all with `git log`, and \"fixed stuff\" tells you nothing there.",
+    "note": "say what changed",
+    "doodle": "speech"
+  },
+  {
+    "id": "git-commit-009",
+    "type": "quiz",
+    "topic": "commit",
+    "level": 1,
+    "hook": "Forgot -m and a strange editor filled the screen?",
+    "options": [
+      ":wq then Enter",
+      "Ctrl+S",
+      "Type exit then Enter",
+      "Close the terminal"
+    ],
+    "answer": ":wq then Enter",
+    "explanation": "That's usually Vim. In Vim, : starts a command, w means write (save) and q means quit.",
+    "body": "Without `-m`, Git opens a text editor so you can write the message there. Often it's **Vim**, which ignores normal typing at first. Press `i` to start typing, write your message on the top line, press `Esc`, then type `:wq` and Enter. Stuck? `Esc` then `:q!` quits without saving. Easier still: always use `-m`.",
+    "quirk": "On Windows, Git Bash opens the editor you picked when installing Git; Vim is the default choice.",
+    "note": "Esc, then :wq",
+    "doodle": "question"
+  },
+  {
+    "id": "git-commit-010",
+    "type": "syntax",
+    "topic": "commit",
+    "level": 1,
+    "hook": "Close the message editor empty, and Git calls the commit off.",
+    "start": "shop-new-repo",
+    "code": "git add menu.txt\ngit commit\ngit status --short",
+    "output": "Aborting commit due to empty commit message.\nA  menu.txt",
+    "body": "On your computer, `git commit` without `-m` first opens an editor for the message. Here it was closed with nothing written, so Git **aborts**: no snapshot is made. Nothing is lost, though: `A ` shows `menu.txt` is still staged, ready for `git commit -m \"Add menu\"`.",
+    "doodle": "squiggle"
+  },
+  {
+    "id": "git-commit-011",
+    "type": "bug",
+    "topic": "commit",
+    "level": 1,
+    "hook": "Riya's commit message has a space, and Git trips on it.",
+    "start": "shop-new-repo",
+    "code": "git add menu.txt\ngit commit -m Add menu",
+    "fix": "git add menu.txt\ngit commit -m \"Add menu\"",
+    "output": "error: pathspec 'menu' did not match any file(s) known to git",
+    "explanation": "Without quotes, a space splits the words: Add is the message and menu looks like a file name. Wrap the whole message in quotes.",
+    "body": "A **pathspec** is Git's word for a file name you've given it. Git hunted for a file called `menu`, found none, and made no commit. The quotes turn `\"Add menu\"` into one piece, the same trick as quoting a file name with a space.",
+    "note": "quotes keep it together",
+    "doodle": "bug"
+  },
+  {
+    "id": "git-commit-012",
+    "type": "predict",
+    "topic": "commit",
+    "level": 1,
+    "hook": "A one-word message without quotes. Will Git take it?",
+    "start": "shop-one-commit",
+    "code": "echo samosa >> menu.txt\ngit add menu.txt\ngit commit -m Samosa",
+    "options": [
+      "[main ●●●●●●●] Samosa\n 1 file changed, 1 insertion(+)",
+      "error: pathspec 'Samosa' did not match any file(s)",
+      "error: commit message needs quotes"
+    ],
+    "answer": "[main ●●●●●●●] Samosa\n 1 file changed, 1 insertion(+)",
+    "explanation": "With no space, there's nothing to split: Samosa is the whole message. Quotes only matter once a message has a space.",
+    "body": "Still, quoting every message is a good habit: one day you'll add a second word and forget. And a one-word message rarely says enough. \"Add samosa to menu\" says much more.",
+    "doodle": "samosa"
+  },
+  {
+    "id": "git-commit-013",
+    "type": "predict",
+    "topic": "commit",
+    "level": 1,
+    "hook": "-a skips git add. Does this commit still work?",
+    "start": "shop-one-commit",
+    "code": "echo samosa >> menu.txt\ngit commit -am \"Add samosa\"",
+    "options": [
+      "[main ●●●●●●●] Add samosa\n 1 file changed, 1 insertion(+)",
+      "no changes added to commit",
+      "error: unknown switch 'a'"
+    ],
+    "answer": "[main ●●●●●●●] Add samosa\n 1 file changed, 1 insertion(+)",
+    "explanation": "-a means all: stage every changed file Git already keeps, then commit. -am is -a and -m squeezed together.",
+    "body": "It's a handy shortcut for files Git already knows, like `menu.txt` here. But *already knows* is the catch: a brand-new file isn't included. See the next card.",
+    "note": "-a = add the known ones",
+    "doodle": "arrow"
+  },
+  {
+    "id": "git-commit-014",
+    "type": "bug",
+    "topic": "commit",
+    "level": 1,
+    "hook": "Riya used -am, but prices.txt never made it into the commit.",
+    "start": "shop-one-commit",
+    "code": "echo \"chai 15\" > prices.txt\ngit status --short\ngit commit -am \"Add prices\"",
+    "fix": "echo \"chai 15\" > prices.txt\ngit add prices.txt\ngit commit -am \"Add prices\"",
+    "output": "?? prices.txt\nOn branch main\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n        prices.txt\n\nnothing added to commit but untracked files present (use \"git add\" to track)",
+    "explanation": "-a only picks up files Git already tracks. prices.txt is new (??), so it needs its own git add first, in place of the status line.",
+    "body": "Git has never saved `prices.txt`, so it's **untracked** and `-a` leaves it out. The first time, every new file needs `git add`. After that it's tracked, and `-am` will pick up its changes.",
+    "doodle": "bug"
+  },
+  {
+    "id": "git-commit-015",
+    "type": "order",
+    "topic": "commit",
+    "level": 1,
+    "hook": "Change the menu, pack it, save it, then check it's all clean.",
+    "start": "shop-one-commit",
+    "code": "echo samosa >> menu.txt\ngit add menu.txt\ngit commit -m \"Add samosa\"\ngit status",
+    "output": "[main ●●●●●●●] Add samosa\n 1 file changed, 1 insertion(+)\nOn branch main\nnothing to commit, working tree clean",
+    "explanation": "Edit first, then stage it with add, then commit. A last git status confirms everything is saved.",
+    "body": "This is the everyday Git loop: **edit, add, commit**, with `git status` whenever you're unsure. You'll type it hundreds of times, and it soon feels like breathing.",
+    "note": "edit, add, commit",
+    "doodle": "chai"
+  },
+  {
+    "id": "git-commit-016",
+    "type": "predict",
+    "topic": "commit",
+    "level": 2,
+    "mood": "arcade",
+    "hook": "Boss round: -am, one staged file, one new file. What's left?",
+    "start": "shop-one-commit",
+    "setup": "echo \"chai 15\" > prices.txt\necho \"call Arjun\" > notes.txt\ngit add notes.txt",
+    "scene": "One commit so far. New notes.txt is added; new prices.txt isn't.",
+    "code": "echo samosa >> menu.txt\ngit commit -q -am \"Add samosa\"\ngit status --short",
+    "options": [
+      "?? prices.txt",
+      "A  notes.txt\n?? prices.txt",
+      " M menu.txt\n?? prices.txt",
+      "?? notes.txt\n?? prices.txt"
+    ],
+    "answer": "?? prices.txt",
+    "explanation": "The commit took the staged notes.txt, and -a added menu.txt's edit. Only prices.txt, never added, is left. -q (quiet) hides the commit's report.",
+    "note": "only one survives"
+  },
+  {
+    "id": "git-commit-017",
+    "type": "syntax",
+    "topic": "commit",
+    "level": 1,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: make a practice repo and save two snapshots.",
+    "code": "mkdir commit-test\ncd commit-test\ngit init\necho chai > menu.txt\ngit add menu.txt\ngit commit -m \"Add menu\"\necho samosa >> menu.txt\ngit commit -am \"Add samosa\"\ngit status",
+    "output": "Initialized empty Git repository in /home/riya/commit-test/.git/\n[main (root-commit) ●●●●●●●] Add menu\n 1 file changed, 1 insertion(+)\n create mode 100644 menu.txt\n[main ●●●●●●●] Add samosa\n 1 file changed, 1 insertion(+)\nOn branch main\nnothing to commit, working tree clean",
+    "body": "Open a terminal (Terminal on a Mac, Git Bash on Windows) and type these one at a time. It all happens in a new `commit-test` folder, so your own files stay out of it. Haven't set your name yet? Do the `git config` step from the git init cards first.",
+    "quirk": "Your first line shows your own home folder instead, like /Users/riya on a Mac.",
+    "doodle": "rocket"
+  }
+]
