@@ -1,1 +1,138 @@
-[]
+[
+  {
+    "id": "dsa-interview-islands-01",
+    "type": "quiz",
+    "topic": "interview",
+    "series": "islands",
+    "level": 2,
+    "hook": "Five squares of land on this map. How many islands?",
+    "code": "grid = [\"110\",\n        \"001\",\n        \"011\"]",
+    "options": [
+      "2",
+      "1",
+      "3",
+      "5"
+    ],
+    "answer": "2",
+    "explanation": "Land joins only up, down, left or right. The top pair touches the rest at a corner, which doesn't count. Some versions count corners, so ask first.",
+    "body": "The classic: a map of \"1\" (land) and \"0\" (water). An island is land joined up, down, left or right. Count the islands. Before any code, ask: do corners join? Can the map be empty? May I change it? Asking shows the interviewer you think before you type."
+  },
+  {
+    "id": "dsa-interview-islands-02",
+    "type": "bug",
+    "topic": "interview",
+    "series": "islands",
+    "level": 2,
+    "hook": "An empty map has zero islands. This code just crashes.",
+    "code": "grid = []\nR = len(grid)\nC = len(grid[0])\nprint(R, \"rows,\", C, \"columns\")",
+    "fix": "grid = []\nR = len(grid)\nC = len(grid[0]) if grid else 0\nprint(R, \"rows,\", C, \"columns\")",
+    "error": "IndexError",
+    "explanation": "An empty list has no row 0, so grid[0] raises an IndexError. Measure the columns only when there is a row.",
+    "body": "Interviewers test the edges: an empty map, a map of all water, a single cell. Name them out loud before you code. With 0 rows and 0 columns, the loops that come later run zero times, so the count is 0. All water gives 0 too: nothing to sink."
+  },
+  {
+    "id": "dsa-interview-islands-03",
+    "type": "predict",
+    "topic": "interview",
+    "series": "islands",
+    "level": 2,
+    "hook": "Flood the island at the top left. What's left of the map?",
+    "files": {
+      "sea.py": "grid = [list(\"1100\"),\n        list(\"0100\"),\n        list(\"0011\")]\nR = len(grid)\nC = len(grid[0]) if grid else 0\n",
+      "dfs.py": "from sea import grid, R, C\ndef sink(r, c):\n    if (0 <= r < R and 0 <= c < C\n        and grid[r][c] == \"1\"):\n        grid[r][c] = \"0\"\n        sink(r+1, c); sink(r-1, c)\n        sink(r, c+1); sink(r, c-1)\n"
+    },
+    "code": "from dfs import sink, grid\nsink(0, 0)\nfor row in grid:\n    print(\"\".join(row))",
+    "options": [
+      "0000\n0000\n0011",
+      "0000\n0000\n0000",
+      "0000\n0100\n0011",
+      "Error"
+    ],
+    "answer": "0000\n0000\n0011",
+    "explanation": "sink spreads up, down, left and right through land only. The bottom pair touches (1, 1) at a corner, so it stays dry. The edge check makes sink(-1, 0) do nothing.",
+    "body": "**sink** is DFS: if this cell is land on the map, turn it to water, then sink its four neighbours. Edges first, so -1 never wraps round. Water *before* the calls, or two cells would sink each other forever. The rows are lists, not strings, because a string can't be changed."
+  },
+  {
+    "id": "dsa-interview-islands-04",
+    "type": "trace",
+    "topic": "interview",
+    "series": "islands",
+    "level": 2,
+    "hook": "Only dry land starts a new island. Fill in the count.",
+    "note": "sunk already!",
+    "files": {
+      "sea.py": "grid = [list(\"1100\"),\n        list(\"0001\"),\n        list(\"1011\"),\n        list(\"0010\")]\nR = len(grid)\nC = len(grid[0]) if grid else 0\n",
+      "dfs.py": "from sea import grid, R, C\ndef sink(r, c):\n    if (0 <= r < R and 0 <= c < C\n        and grid[r][c] == \"1\"):\n        grid[r][c] = \"0\"\n        sink(r+1, c); sink(r-1, c)\n        sink(r, c+1); sink(r, c-1)\n"
+    },
+    "code": "from dfs import sink, grid, R, C\ncount = 0\nfor r in range(R):\n    for c in range(C):\n        if grid[r][c] == \"1\":\n            count += 1\n            sink(r, c)",
+    "watch": [
+      "r",
+      "count"
+    ],
+    "rows": [
+      [
+        "–",
+        "0"
+      ],
+      [
+        "0",
+        "1"
+      ],
+      [
+        "1",
+        "2"
+      ],
+      [
+        "2",
+        "3"
+      ],
+      [
+        "3",
+        "3"
+      ]
+    ],
+    "blank": [
+      4,
+      1
+    ],
+    "options": [
+      "3",
+      "4",
+      "2",
+      "5"
+    ],
+    "answer": "3",
+    "explanation": "Row 3 has land at (3, 2), but it joined the island found at (1, 3) and sank back then. Only cells still dry start a new island.",
+    "body": "That's the whole count: walk every cell, and when one is still land, count it and sink its island. Is it fast? The loop looks at R × C cells, and each cell sinks at most once, checking four neighbours. A fixed amount of work per cell: O(R × C) time."
+  },
+  {
+    "id": "dsa-interview-islands-05",
+    "type": "truefalse",
+    "topic": "interview",
+    "series": "islands",
+    "level": 3,
+    "mood": "arcade",
+    "hook": "Recursion can sink any island, however long it stretches.",
+    "answer": "False",
+    "explanation": "Each sink call waits for its neighbour's, so a strip of 3,000 land cells goes 3,000 calls deep. Python stops near 1,000 with a RecursionError.",
+    "proof": "grid = [[\"1\"] * 3000]\ndef sink(r, c):\n    if 0 <= c < 3000 and grid[r][c] == \"1\":\n        grid[r][c] = \"0\"\n        sink(r, c + 1)\ntry:\n    sink(0, 0)\n    print(True)\nexcept RecursionError:\n    print(False)",
+    "body": "So, BFS or DFS? Both visit each cell once: O(R × C). Recursive DFS is the shortest to write. BFS with a deque, or DFS with your own list as a stack, never hits the limit. Tell the interviewer that trade-off, then pick one."
+  },
+  {
+    "id": "dsa-interview-islands-06",
+    "type": "syntax",
+    "topic": "interview",
+    "series": "islands",
+    "level": 3,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: count the islands and find the biggest one.",
+    "files": {
+      "sea.py": "grid = [list(\"1110010\"),\n        list(\"1001011\")]\nR = len(grid)\nC = len(grid[0]) if grid else 0\ndef at(r, c):\n    if 0 <= r < R and 0 <= c < C:\n        return grid[r][c]\n"
+    },
+    "code": "from sea import grid, R, C, at\ndef sink(r, c):\n    if at(r, c) != \"1\": return 0\n    grid[r][c] = \"0\"\n    return 1 + sum(sink(r+d, c) +\n        sink(r, c+d)\n        for d in (1, -1))\nsizes = [sink(r, c)\n         for r in range(R)\n         for c in range(C)]\nprint(sum(s > 0 for s in sizes),\n      max(sizes, default=0))",
+    "output": "3 4",
+    "body": "Now write it in a real file. `at` is the edge check: off the map it gives None. sink now returns how much land it sank, this cell plus its neighbours'. Count the sizes above 0, take the biggest. O(R × C) time. Then test grid = [] and all water: both print 0 0."
+  }
+]

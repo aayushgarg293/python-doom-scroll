@@ -1,1 +1,144 @@
-[]
+[
+  {
+    "id": "dsa-interview-stairs-01",
+    "type": "predict",
+    "topic": "interview",
+    "series": "stairs",
+    "level": 2,
+    "hook": "Say the simple answer first. How many ways up 6 stairs?",
+    "code": "def ways(n):\n    if n <= 1:\n        return 1\n    return ways(n-1) + ways(n-2)\nprint(ways(0), ways(1), ways(6))",
+    "options": [
+      "1 1 13",
+      "0 1 13",
+      "1 1 8",
+      "0 1 8"
+    ],
+    "answer": "1 1 13",
+    "explanation": "The last move onto stair 6 came from stair 5 (one step) or stair 4 (two), so add their ways. 0 or 1 stairs leave exactly one way.",
+    "body": "One step or two at a time: how many ways up n stairs? Tell the interviewer the idea first: every climb ends with a 1-step or a 2-step, so ways(n) = ways(n − 1) + ways(n − 2). The base cases, 0 and 1 stairs, are also the edge cases."
+  },
+  {
+    "id": "dsa-interview-stairs-02",
+    "type": "truefalse",
+    "topic": "interview",
+    "series": "stairs",
+    "level": 2,
+    "hook": "Double the stairs from 12 to 24, and the work doubles.",
+    "note": "same climbs, again and again",
+    "answer": "False",
+    "explanation": "12 stairs take 465 calls; 24 take 150,049, over 300 times more. Each extra stair multiplies the work by about 1.6: exponential, roughly O(2ⁿ).",
+    "proof": "calls = 0\ndef ways(n):\n    global calls\n    calls += 1\n    if n <= 1:\n        return 1\n    return ways(n - 1) + ways(n - 2)\nways(12)\nsmall, calls = calls, 0\nways(24)\nprint(small == 465 and calls == 150049 and calls == 2 * small)",
+    "body": "Why so slow? ways(24) asks for ways(22) twice, ways(21) three times, and so on down. Tell the interviewer: \"This works, but it's O(2ⁿ): the same smaller climbs get solved again and again. Let me remember them.\""
+  },
+  {
+    "id": "dsa-interview-stairs-03",
+    "type": "bug",
+    "topic": "interview",
+    "series": "stairs",
+    "level": 2,
+    "hook": "The memo should make it fast. Instead it crashes at once.",
+    "code": "memo = {0: 1, 1: 1}\ndef ways(n):\n    if memo[n]: return memo[n]\n    total = ways(n-1) + ways(n-2)\n    memo[n] = total\n    return total\nprint(ways(24), len(memo))",
+    "fix": "memo = {0: 1, 1: 1}\ndef ways(n):\n    if n in memo: return memo[n]\n    total = ways(n-1) + ways(n-2)\n    memo[n] = total\n    return total\nprint(ways(24), len(memo))",
+    "error": "KeyError",
+    "explanation": "memo[n] crashes with a KeyError when n isn't stored yet, and every new stair isn't. n in memo asks first, safely. Fixed, it stores 25 answers, for 0 to 24 stairs.",
+    "body": "A **memo** is a dict of answers already worked out. Look n up first; work it out and write it down only when it's missing. Tell the interviewer: \"There are only n + 1 different questions, so with a memo it's O(n) time, plus O(n) space for the dict.\""
+  },
+  {
+    "id": "dsa-interview-stairs-04",
+    "type": "predict",
+    "topic": "interview",
+    "series": "stairs",
+    "level": 3,
+    "mood": "arcade",
+    "hook": "The memo is fast now. Can it climb 5,000 stairs?",
+    "code": "memo = {0: 1, 1: 1}\ndef ways(n):\n    if n in memo: return memo[n]\n    total = ways(n-1) + ways(n-2)\n    memo[n] = total\n    return total\nprint(len(str(ways(5000))))",
+    "added": [
+      7
+    ],
+    "options": [
+      "1046",
+      "5000",
+      "Error",
+      "1000"
+    ],
+    "answer": "Error",
+    "error": "RecursionError",
+    "explanation": "ways(5000) waits on ways(4999), which waits on ways(4998), and so on: 5,000 calls deep. Python stops near 1,000 with a RecursionError.",
+    "body": "Every waiting call sits on the **call stack**, Python's pile of unfinished calls, and Python caps it near 1,000. So the memo still needs O(n) of stack. The fix interviewers expect is **bottom-up**: a loop that works out stair 2, then 3, then 4. No waiting calls at all."
+  },
+  {
+    "id": "dsa-interview-stairs-05",
+    "type": "trace",
+    "topic": "interview",
+    "series": "stairs",
+    "level": 2,
+    "hook": "Only the last two answers matter. Fill in the climb.",
+    "note": "two numbers, no table",
+    "code": "n = 6\na, b = 1, 1\nfor i in range(2, n + 1):\n    a, b = b, a + b\nprint(b)",
+    "watch": [
+      "i",
+      "a",
+      "b"
+    ],
+    "rows": [
+      [
+        "–",
+        "1",
+        "1"
+      ],
+      [
+        "2",
+        "1",
+        "2"
+      ],
+      [
+        "3",
+        "2",
+        "3"
+      ],
+      [
+        "4",
+        "3",
+        "5"
+      ],
+      [
+        "5",
+        "5",
+        "8"
+      ],
+      [
+        "6",
+        "8",
+        "13"
+      ]
+    ],
+    "blank": [
+      4,
+      2
+    ],
+    "options": [
+      "8",
+      "5",
+      "7",
+      "13"
+    ],
+    "answer": "8",
+    "explanation": "At i = 5 the new b is the old a + old b, 3 + 5 = 8: the ways to reach stair 5. a slides up to the old b, 5.",
+    "body": "Bottom-up, from stair 2 upwards. Each stair needs only the two below it, so keep two numbers, not a table: `a` is the ways to stair i − 1, `b` to stair i. O(n) time, O(1) space. For 0 or 1 stairs the loop never runs, and b is 1."
+  },
+  {
+    "id": "dsa-interview-stairs-06",
+    "type": "syntax",
+    "topic": "interview",
+    "series": "stairs",
+    "level": 2,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: the whole climb, with its edge cases tested first.",
+    "stdin": "30",
+    "code": "# O(n) time, O(1) space\ndef ways(n):\n    a, b = 1, 1\n    for i in range(2, n + 1):\n        a, b = b, a + b\n    return b\nassert ways(0) == ways(1) == 1\nassert ways(4) == 5\nn = int(input(\"Stairs? \"))\nprint(\"Ways:\", ways(n))",
+    "output": "Stairs? 30\nWays: 1346269",
+    "body": "Now write it in a real file. The asserts check the edge cases first, as you would out loud. Then tell the story: plain recursion is O(2ⁿ), the memo O(n) time and space, two numbers O(n) time and O(1) space. Try 100 stairs: Python's whole numbers never overflow."
+  }
+]
