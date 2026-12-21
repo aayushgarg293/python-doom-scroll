@@ -170,6 +170,16 @@
         "haldi",
         "sindoor"
       ]
+    },
+    {
+      "id": "interview",
+      "title": "Interview classics",
+      "order": 17,
+      "colors": [
+        "mint",
+        "cobalt",
+        "gulabi"
+      ]
     }
   ],
   "sprinkleTopics": [
@@ -209,7 +219,49 @@
     "cards/14-greedy.json",
     "cards/15-dp.json",
     "cards/16-graphs.json",
+    "cards/17-interview-1-twosum.json",
+    "cards/17-interview-2-brackets.json",
+    "cards/17-interview-3-reverselist.json",
+    "cards/17-interview-4-mergelists.json",
+    "cards/17-interview-5-stock.json",
+    "cards/17-interview-6-kadane.json",
+    "cards/17-interview-7-islands.json",
+    "cards/17-interview-8-stairs.json",
     "cards/history.json",
     "cards/world.json"
+  ],
+  "series": [
+    {
+      "id": "twosum",
+      "title": "Two sum"
+    },
+    {
+      "id": "brackets",
+      "title": "Valid brackets"
+    },
+    {
+      "id": "reverselist",
+      "title": "Reverse a linked list"
+    },
+    {
+      "id": "mergelists",
+      "title": "Merge two sorted lists"
+    },
+    {
+      "id": "stock",
+      "title": "Best time to buy and sell"
+    },
+    {
+      "id": "kadane",
+      "title": "Maximum subarray"
+    },
+    {
+      "id": "islands",
+      "title": "Number of islands"
+    },
+    {
+      "id": "stairs",
+      "title": "Climbing stairs"
+    }
   ]
 }
