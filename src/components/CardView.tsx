@@ -257,12 +257,12 @@ function CardViewInner(props: CardViewProps) {
             <View style={styles.labelRow}>
               <Label skin={skin} text={isTryIt ? skin.labels['try-it'] : skin.labels[card.type]} />
               {card.python ? (
-                // What this card prints is true of one Python version; the stamp says which, in the doodle's corner.
+                // What this card prints is true of one version of the language; the stamp says which, in the doodle's corner.
                 <Text
                   style={[styles.versionStamp, { color: skin.ink, borderColor: skin.ink }, pixel && styles.versionStampPixel]}
-                  accessibilityLabel={`Checked on Python ${card.python}`}
+                  accessibilityLabel={`Checked on ${pack.manifest.name} ${card.python}`}
                 >
-                  {pixel ? `PY ${card.python}` : `on Python ${card.python}`}
+                  {pixel ? `${pack.manifest.name.slice(0, 2).toUpperCase()} ${card.python}` : `on ${pack.manifest.name} ${card.python}`}
                 </Text>
               ) : null}
               {!isFact && !card.python ? <Doodle name={doodle} size={compact ? 40 : 50} color={skin.doodle} play={active} delay={150} /> : null}

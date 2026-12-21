@@ -151,7 +151,7 @@ class OtherCards(unittest.TestCase):
     def test_python_only_fields_are_refused(self):
         errors = syntax("console.log(1);", "1", stdin="5")
         self.assertTrue(has(errors, "'stdin' isn't for JavaScript cards"))
-        for field in ("pytest", "mypy"):
+        for field in ("pytest", "mypy", "memory", "python"):
             errors = syntax("console.log(1);", "1", **{field: "x"})
             self.assertTrue(has(errors, f"'{field}' isn't for JavaScript cards"), errors)
 
