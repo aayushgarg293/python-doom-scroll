@@ -347,6 +347,7 @@
     "cards/14-status.json",
     "cards/15-add.json",
     "cards/16-commit.json",
+    "cards/17-log.json",
     "cards/history.json",
     "cards/world.json"
   ]
