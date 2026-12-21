@@ -201,6 +201,26 @@
         "sindoor",
         "peacock"
       ]
+    },
+    {
+      "id": "design",
+      "title": "Designing tables",
+      "order": 19,
+      "colors": [
+        "cobalt",
+        "haldi",
+        "mint"
+      ]
+    },
+    {
+      "id": "transactions",
+      "title": "Transactions & indexes",
+      "order": 20,
+      "colors": [
+        "gulabi",
+        "neel",
+        "sindoor"
+      ]
     }
   ],
   "sprinkleTopics": [
@@ -242,6 +262,8 @@
     "cards/16-ranking.json",
     "cards/17-running.json",
     "cards/18-text.json",
+    "cards/19-design.json",
+    "cards/20-transactions.json",
     "cards/history.json",
     "cards/world.json"
   ]
