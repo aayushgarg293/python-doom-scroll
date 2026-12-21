@@ -40,6 +40,7 @@ class Running(unittest.TestCase):
     def test_environment(self):
         self.assertEqual(shows("echo $HOME\necho $USER"), "/home/riya\nriya")
         self.assertEqual(shows("cat /proc/self/comm"), "cat")
+        self.assertEqual(shows("echo $PATH"), "/usr/local/bin:/usr/bin:/bin")
 
     def test_the_shell_stays_as_in_a_terminal(self):
         self.assertEqual(shows("ps -o comm="), "bash\nps")

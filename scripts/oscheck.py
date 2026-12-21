@@ -111,6 +111,7 @@ UNSTABLE_OUTPUT = [
     (re.compile(r"\b\d+(?:\.\d+)?\s?(?:kB|KB|MB|GB|KiB|MiB|GiB|TiB)\b|\b\d+(?:\.\d+)?[KMG]\b"), "a memory size"),
     (re.compile(r"^(?:Pid|PPid|TracerPid|Tgid|Ngid|Uid|Gid|Vm\w+|Rss\w+):", re.M), "a process id, user number or memory line from /proc"),
 ]
+OS_PATH = "/usr/local/bin:/usr/bin:/bin"
 PID_LIST = re.compile(r"^[ \t]*\d+[ \t]+\S", re.M)
 
 
@@ -279,6 +280,9 @@ def run(pack_dir: Path, card: dict, code: str) -> termcheck.Run:
         root = Path(folder).resolve()
         home = termcheck._write_home(root)
         env = termcheck._env(root, home)
+        # termcheck puts a stand-in git first on PATH; OS cards don't use it, and `echo $PATH`
+        # should show what a learner's machine might: plain system folders.
+        env["PATH"] = OS_PATH
         files = card.get("files")
         if isinstance(files, dict):
             for name, contents in files.items():
