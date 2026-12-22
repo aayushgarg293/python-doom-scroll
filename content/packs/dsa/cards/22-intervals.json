@@ -1,1 +1,419 @@
-[]
+[
+  {
+    "id": "dsa-intervals-001",
+    "type": "syntax",
+    "topic": "intervals",
+    "level": 2,
+    "doodle": "arrow",
+    "hook": "One line tells you if two meetings clash.",
+    "code": "a = (9, 11)    # Asha, 9 to 11\nb = (10, 12)   # Ravi, 10 to 12\nprint(a[0] < b[1] and b[0] < a[1])",
+    "output": "True",
+    "body": "An **interval** is a stretch from a start to an end, written as a pair: `(9, 11)` runs from 9 o'clock to 11. `a[0]` is the start, `a[1]` the end. Two intervals overlap when each starts before the other ends: Asha starts before Ravi ends (9 < 12), and Ravi starts before Asha ends (10 < 11)."
+  },
+  {
+    "id": "dsa-intervals-002",
+    "type": "predict",
+    "topic": "intervals",
+    "level": 2,
+    "hook": "One inside another, two touching, two crossing. Which ones clash?",
+    "code": "pairs = [((9, 13), (10, 11)),\n         ((9, 10), (10, 12)),\n         ((14, 16), (9, 15))]\nfor (s1, e1), (s2, e2) in pairs:\n    print(s1 < e2 and s2 < e1)",
+    "options": [
+      "True\nFalse\nTrue",
+      "True\nTrue\nTrue",
+      "False\nFalse\nTrue",
+      "False\nTrue\nTrue"
+    ],
+    "answer": "True\nFalse\nTrue",
+    "explanation": "(10, 11) sits inside (9, 13), so each starts before the other ends. 9 to 10 and 10 to 12 only touch: 10 < 10 is False. The last pair crosses."
+  },
+  {
+    "id": "dsa-intervals-003",
+    "type": "quiz",
+    "topic": "intervals",
+    "level": 2,
+    "doodle": "question",
+    "note": "ask before you code",
+    "hook": "One meeting ends at 3, the next starts at 3. Overlap?",
+    "options": [
+      "It depends: ask, then say which rule you use",
+      "Yes, always: they share the moment 3",
+      "No, never: touching isn't overlapping",
+      "Only if the list is sorted"
+    ],
+    "answer": "It depends: ask, then say which rule you use",
+    "explanation": "For room bookings, a meeting ending at 3 frees the room for one starting at 3, so compare with <. For \"is anyone busy at 3?\", both count, so <=. Saying which one you picked shows care."
+  },
+  {
+    "id": "dsa-intervals-004",
+    "type": "truefalse",
+    "topic": "intervals",
+    "level": 2,
+    "hook": "If Asha's meeting doesn't start during Ravi's, they can't clash.",
+    "answer": "False",
+    "explanation": "Asha has (9, 13) and Ravi (10, 11). Asha starts at 9, before Ravi's meeting, yet his whole meeting sits inside hers. That's why the test checks both ways.",
+    "proof": "asha, ravi = (9, 13), (10, 11)\nstarts_during = ravi[0] <= asha[0] < ravi[1]\nclash = asha[0] < ravi[1] and ravi[0] < asha[1]\nprint(starts_during or not clash)"
+  },
+  {
+    "id": "dsa-intervals-005",
+    "type": "truefalse",
+    "topic": "intervals",
+    "level": 2,
+    "hook": "Sorted by start, a meeting can only clash with its neighbours.",
+    "answer": "False",
+    "explanation": "In (9, 17), (10, 11), (12, 13), the long one clashes with (12, 13) two places later. So merging compares with the furthest end so far, not just the booking before.",
+    "proof": "day = sorted([(9, 17), (10, 11), (12, 13)])\nn = len(day)\npairs = [(i, j) for i in range(n) for j in range(i + 1, n)\n         if day[i][0] < day[j][1] and day[j][0] < day[i][1]]\nprint(all(j == i + 1 for i, j in pairs))"
+  },
+  {
+    "id": "dsa-intervals-006",
+    "type": "syntax",
+    "topic": "intervals",
+    "level": 2,
+    "hook": "Overlapping bookings everywhere. Squash them into clean busy blocks.",
+    "code": "day = [(9, 11), (13, 14), (8, 10)]\nout, end = [], -1\nfor s, e in sorted(day):\n    if s > end:\n        out.append([s, e])\n    end = out[-1][1] = max(end, e)\nprint(out)",
+    "output": "[[8, 11], [13, 14]]",
+    "body": "Sort by start. `end` is where the latest busy block ends (-1: nothing yet). A booking that starts after `end` opens a new block. Otherwise it joins the last block, which stretches if it ends later. The last line sets both `end` and that block's end. The sort is O(n log n), the walk O(n)."
+  },
+  {
+    "id": "dsa-intervals-007",
+    "type": "predict",
+    "topic": "intervals",
+    "level": 2,
+    "hook": "A short meeting hides inside a long one. What's left?",
+    "code": "day = [(13, 16), (8, 14), (9, 10)]\nout, end = [], -1\nfor s, e in sorted(day):\n    if s > end:\n        out.append([s, e])\n    end = out[-1][1] = max(end, e)\nprint(out)",
+    "options": [
+      "[[8, 16]]",
+      "[[8, 10], [13, 16]]",
+      "[[8, 14], [13, 16]]",
+      "[[8, 14], [9, 10], [13, 16]]"
+    ],
+    "answer": "[[8, 16]]",
+    "explanation": "(9, 10) ends before 14, so max keeps the end at 14. Then (13, 16) starts before 14 and stretches the block to 16. Without max, end would drop to 10."
+  },
+  {
+    "id": "dsa-intervals-008",
+    "type": "predict",
+    "topic": "intervals",
+    "level": 2,
+    "hook": "8 to 9, then 9 to 10. One busy block or two?",
+    "code": "day = [(8, 9), (11, 12), (9, 10)]\nout, end = [], -1\nfor s, e in sorted(day):\n    if s > end:\n        out.append([s, e])\n    end = out[-1][1] = max(end, e)\nprint(out)",
+    "options": [
+      "[[8, 10], [11, 12]]",
+      "[[8, 9], [9, 10], [11, 12]]",
+      "[[8, 12]]",
+      "[[8, 9], [9, 12]]"
+    ],
+    "answer": "[[8, 10], [11, 12]]",
+    "explanation": "(9, 10) starts at 9, and 9 > 9 is False, so it joins the 8 o'clock block. No gap opens between them. (11, 12) starts after 10: a new block."
+  },
+  {
+    "id": "dsa-intervals-009",
+    "type": "bug",
+    "topic": "intervals",
+    "level": 2,
+    "hook": "One meeting fills the day, yet two busy blocks appear.",
+    "code": "day = [(8, 18), (9, 10), (11, 12)]\nday.sort(key=lambda t: t[1])\nend = -1\nfor s, e in day:\n    if s > end:\n        print(\"busy from\", s)\n    end = max(end, e)",
+    "fix": "day = [(8, 18), (9, 10), (11, 12)]\nday.sort()\nend = -1\nfor s, e in day:\n    if s > end:\n        print(\"busy from\", s)\n    end = max(end, e)",
+    "output": "busy from 9\nbusy from 11",
+    "explanation": "Sorted by end, (8, 18) comes last, after two blocks have opened. Sorted by start, it comes first and swallows the others. Merging always sorts by start."
+  },
+  {
+    "id": "dsa-intervals-010",
+    "type": "bug",
+    "topic": "intervals",
+    "level": 2,
+    "hook": "Nobody booked 8 to 13, yet the first block says so.",
+    "code": "day = [(8, 9), (10, 12), (11, 13)]\nout, end = [], -1\nfor s, e in sorted(day):\n    if s > end:\n        out.append([s, e])\n    end = out[0][1] = max(end, e)\nprint(out)",
+    "fix": "day = [(8, 9), (10, 12), (11, 13)]\nout, end = [], -1\nfor s, e in sorted(day):\n    if s > end:\n        out.append([s, e])\n    end = out[-1][1] = max(end, e)\nprint(out)",
+    "output": "[[8, 13], [10, 12]]",
+    "explanation": "out[0] is the day's first block. Sorted by start, a booking can only join the newest block, out[-1], so that's the one to stretch."
+  },
+  {
+    "id": "dsa-intervals-011",
+    "type": "quiz",
+    "topic": "intervals",
+    "level": 2,
+    "hook": "Merging bookings is one walk. Why isn't it O(n)?",
+    "options": [
+      "Sorting them first costs O(n log n)",
+      "Each booking is checked against all others",
+      "max() looks through the whole list",
+      "append() gets slower as the list grows"
+    ],
+    "answer": "Sorting them first costs O(n log n)",
+    "explanation": "The walk is O(n), but the sort before it is O(n log n), and the bigger cost wins. If the bookings already come sorted, merging is O(n)."
+  },
+  {
+    "id": "dsa-intervals-012",
+    "type": "syntax",
+    "topic": "intervals",
+    "level": 2,
+    "hook": "A new booking lands across two busy blocks. What happens?",
+    "code": "day = [(8, 9), (11, 13), (15, 17)]\ns, e = 12, 16\nfor a, b in day:\n    if a <= e and s <= b:\n        s = min(s, a)\n        e = max(e, b)\nprint(\"new block\", (s, e))",
+    "output": "new block (11, 17)",
+    "body": "`day` is already sorted and merged. The new booking swallows every block it touches, growing as it goes; the rest stay put. Put the grown block in its place and the day reads (8, 9), (11, 17), still sorted and merged. One walk, O(n), with no need to sort again."
+  },
+  {
+    "id": "dsa-intervals-013",
+    "type": "order",
+    "topic": "intervals",
+    "level": 2,
+    "doodle": "chai",
+    "hook": "Three meetings today. Rebuild the code that finds the free gaps.",
+    "code": "day = [(8, 9), (10, 12), (15, 17)]\nfree = day[0][1]\nfor s, e in day[1:]:\n    print(\"free\", free, \"to\", s)\n    free = e",
+    "output": "free 9 to 10\nfree 12 to 15",
+    "explanation": "The day is sorted and merged, so each gap runs from one booking's end to the next one's start. Print the gap first, then move free on. One walk: O(n)."
+  },
+  {
+    "id": "dsa-intervals-014",
+    "type": "predict",
+    "topic": "intervals",
+    "level": 2,
+    "hook": "One room, three meetings. Fewest to cancel so nothing clashes?",
+    "code": "day = [(8, 14), (9, 10), (11, 12)]\nday.sort(key=lambda t: t[1])\nfree, kept = 0, 0\nfor s, e in day:\n    if s >= free:\n        kept, free = kept + 1, e\nprint(\"cancel\", len(day) - kept)",
+    "options": [
+      "cancel 1",
+      "cancel 2",
+      "cancel 0",
+      "cancel 3"
+    ],
+    "answer": "cancel 1",
+    "explanation": "Keep whatever ends first, as with the talks in Greedy: (9, 10) and (11, 12) both fit, so only the long (8, 14) goes. Fewest cancelled is most kept. The sort makes it O(n log n)."
+  },
+  {
+    "id": "dsa-intervals-015",
+    "type": "syntax",
+    "topic": "intervals",
+    "level": 2,
+    "hook": "How many rooms does a day need? Count up, count down.",
+    "code": "day = [(9, 11), (10, 13), (9, 10)]\ntimes = [(s, 1) for s, e in day]\ntimes += [(e, -1) for s, e in day]\nnow = 0\nfor t, d in sorted(times):\n    now += d\n    print(t, now)",
+    "output": "9 1\n9 2\n10 1\n10 2\n11 1\n13 0",
+    "body": "Each booking becomes two marks: +1 when it starts, -1 when it ends. Sorted by time, a running count says how many meetings are on right now. The highest count, 2, is the rooms you need. At 10, (10, -1) sorts before (10, 1): a room frees up before the next meeting takes it. This is called a **sweep**."
+  },
+  {
+    "id": "dsa-intervals-016",
+    "type": "predict",
+    "topic": "intervals",
+    "level": 2,
+    "files": {
+      "count.py": "def rooms(times):\n    now = most = 0\n    for t, d in times:\n        now += d\n        most = max(most, now)\n    return most\n"
+    },
+    "hook": "Four meetings, three inside the long one. Rooms needed?",
+    "code": "from count import rooms\nday = [(9, 17), (10, 11),\n       (12, 13), (14, 15)]\ntimes = [(s, 1) for s, e in day]\ntimes += [(e, -1) for s, e in day]\ntimes.sort()\nprint(rooms(times))",
+    "options": [
+      "2",
+      "4",
+      "3",
+      "1"
+    ],
+    "answer": "2",
+    "explanation": "The short ones never overlap each other, so at most two meetings are on at once: the long one and one short. Rooms needed is the highest count at any moment, not the number of clashes."
+  },
+  {
+    "id": "dsa-intervals-017",
+    "type": "bug",
+    "topic": "intervals",
+    "level": 2,
+    "files": {
+      "count.py": "def rooms(times):\n    now = most = 0\n    for t, d in times:\n        now += d\n        most = max(most, now)\n    return most\n"
+    },
+    "hook": "Back-to-back meetings fit in one room. The code says two.",
+    "code": "from count import rooms\nday = [(9, 10), (10, 11), (8, 9)]\ntimes = [(s, 1) for s, e in day]\ntimes += [(e, -1) for s, e in day]\ntimes.sort(key=lambda t: t[0])\nprint(rooms(times))",
+    "fix": "from count import rooms\nday = [(9, 10), (10, 11), (8, 9)]\ntimes = [(s, 1) for s, e in day]\ntimes += [(e, -1) for s, e in day]\ntimes.sort()\nprint(rooms(times))",
+    "output": "2",
+    "explanation": "Sorting by time alone keeps the starts, added first, ahead of the ends at 9 and 10, so a meeting walks in before the last one leaves. Sorting whole pairs puts -1 before 1."
+  },
+  {
+    "id": "dsa-intervals-018",
+    "type": "trace",
+    "topic": "intervals",
+    "level": 3,
+    "hook": "Each room is a time it frees up, kept on a heap.",
+    "code": "import heapq\nday = [(9, 11), (8, 10), (10, 12)]\nends = [0]\nfor s, e in sorted(day):\n    if ends[0] <= s:\n        heapq.heappop(ends)\n    heapq.heappush(ends, e)",
+    "watch": [
+      "s",
+      "ends"
+    ],
+    "rows": [
+      [
+        "–",
+        "[0]"
+      ],
+      [
+        "8",
+        "[10]"
+      ],
+      [
+        "9",
+        "[10, 11]"
+      ],
+      [
+        "10",
+        "[11, 12]"
+      ]
+    ],
+    "blank": [
+      3,
+      1
+    ],
+    "options": [
+      "[11, 12]",
+      "[10, 11, 12]",
+      "[12]",
+      "[10, 12]"
+    ],
+    "answer": "[11, 12]",
+    "body": "`ends` is a heap (from Heaps) of the times each room frees up; `[0]` is one room, free from the start. Take bookings by start. If the room that frees soonest, `ends[0]`, is free by now, pop it and reuse it. Then push this booking's end. The rooms needed: `len(ends)`.",
+    "explanation": "At 10, the room free at 10 is on top, so it's reused: pop 10, push 12. Two times are left, so two rooms. Each push and pop is O(log n), O(n log n) in all."
+  },
+  {
+    "id": "dsa-intervals-019",
+    "type": "syntax",
+    "topic": "intervals",
+    "level": 2,
+    "hook": "Free 9 to 12 and 11 to 14. When can both meet?",
+    "code": "asha = (9, 12)   # free\nravi = (11, 14)  # free\ns = max(asha[0], ravi[0])\ne = min(asha[1], ravi[1])\nif s < e:\n    print(\"both free\", s, \"to\", e)",
+    "output": "both free 11 to 12",
+    "body": "The shared part of two intervals starts at the later start and ends at the earlier end. If that start isn't before that end, they share nothing at all. It's the clash test again, but now it hands you the actual stretch of time."
+  },
+  {
+    "id": "dsa-intervals-020",
+    "type": "trace",
+    "topic": "intervals",
+    "level": 3,
+    "files": {
+      "free.py": "a = [(8, 9), (11, 14)]   # Asha\nb = [(10, 12), (13, 17)]  # Ravi\n"
+    },
+    "hook": "Two free lists, one finger on each. Which finger moves?",
+    "code": "from free import a, b\ni = j = 0\nwhile i < len(a) and j < len(b):\n    s = max(a[i][0], b[j][0])\n    e = min(a[i][1], b[j][1])\n    i += a[i][1] == e\n    j += b[j][1] == e",
+    "watch": [
+      "i",
+      "j",
+      "s",
+      "e"
+    ],
+    "rows": [
+      [
+        "0",
+        "0",
+        "–",
+        "–"
+      ],
+      [
+        "1",
+        "0",
+        "10",
+        "9"
+      ],
+      [
+        "1",
+        "1",
+        "11",
+        "12"
+      ],
+      [
+        "2",
+        "1",
+        "13",
+        "14"
+      ]
+    ],
+    "blank": [
+      2,
+      1
+    ],
+    "options": [
+      "1",
+      "0",
+      "2",
+      "3"
+    ],
+    "answer": "1",
+    "body": "Both lists are sorted. Each pass takes the shared part of the two slots under the fingers: they can meet when `s < e`. Then whoever's slot ends at `e` is done with it, so that finger steps on. `a[i][1] == e` is True or False, and True counts as 1.",
+    "explanation": "In pass 2 they share 11 to 12. Ravi's (10, 12) ends at 12, so j steps on; Asha's (11, 14) has time left, so i stays. Each pass moves a finger: O(n + m)."
+  },
+  {
+    "id": "dsa-intervals-021",
+    "type": "trace",
+    "topic": "intervals",
+    "level": 3,
+    "mood": "arcade",
+    "hook": "Boss level: how many rooms does this day really need?",
+    "code": "day = [(8, 12), (9, 10), (10, 11)]\ntimes = [(s, 1) for s, e in day]\ntimes += [(e, -1) for s, e in day]\nnow = most = 0\nfor t, d in sorted(times):\n    now += d\n    most = max(most, now)",
+    "watch": [
+      "t",
+      "d",
+      "now",
+      "most"
+    ],
+    "rows": [
+      [
+        "–",
+        "–",
+        "0",
+        "0"
+      ],
+      [
+        "8",
+        "1",
+        "1",
+        "1"
+      ],
+      [
+        "9",
+        "1",
+        "2",
+        "2"
+      ],
+      [
+        "10",
+        "-1",
+        "1",
+        "2"
+      ],
+      [
+        "10",
+        "1",
+        "2",
+        "2"
+      ],
+      [
+        "11",
+        "-1",
+        "1",
+        "2"
+      ],
+      [
+        "12",
+        "-1",
+        "0",
+        "2"
+      ]
+    ],
+    "blank": [
+      4,
+      3
+    ],
+    "options": [
+      "2",
+      "3",
+      "1",
+      "4"
+    ],
+    "answer": "2",
+    "explanation": "At 10, the end mark (10, -1) sorts before the start (10, 1), so the 9 o'clock meeting leaves before the next walks in and now never passes 2. Starts first would say 3."
+  },
+  {
+    "id": "dsa-intervals-022",
+    "type": "syntax",
+    "topic": "intervals",
+    "level": 2,
+    "tags": [
+      "try-it"
+    ],
+    "doodle": "rocket",
+    "hook": "Your turn: tidy a messy day and list your free time.",
+    "code": "day = [(13, 15), (9, 10),\n       (14, 16), (10, 11)]\nout, end = [], -1\nfor s, e in sorted(day):\n    if s > end:\n        out.append([s, e])\n    end = out[-1][1] = max(end, e)\nfree = 8\nfor s, e in out + [(18, 18)]:\n    if s > free:\n        print(free, \"to\", s)\n    free = e",
+    "output": "8 to 9\n11 to 13\n16 to 18",
+    "body": "Now type it into a real file. The first loop merges the bookings into busy blocks; the second prints each gap between them, from 8 in the morning. `(18, 18)` is a pretend booking that closes the day at 18. Then put in your own day, and try a booking that runs past 18."
+  }
+]
