@@ -301,5 +301,60 @@
     "doodle": "idea",
     "hook": "Node.js began with a question about an upload progress bar.",
     "body": "In a 2013 interview, Ryan Dahl said a photo upload on Flickr got him thinking. The page had to keep asking the server how much of the file had arrived, just to fill its **progress bar**. He wanted servers that never sit idle while they wait, so they can handle many jobs at once. In 2009, that idea became **Node.js**."
+  },
+  {
+    "id": "js-history-034",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "book",
+    "hook": "The first list of HTML tags had just 18 of them.",
+    "body": "In late 1991, Tim Berners-Lee shared a short, informal note called **HTML Tags**. It described 18 elements: a title, headings from `<h1>` to `<h6>`, paragraphs, lists and the `<a>` tag for links. Most were borrowed from a document format already used at CERN. The link was the new part. HTML wasn't written up as a proper rulebook until 1993."
+  },
+  {
+    "id": "js-history-035",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "speech",
+    "note": "still works today",
+    "hook": "Pictures on web pages began as one student's email.",
+    "body": "On February 25, 1993, Marc Andreessen, a student building the Mosaic browser, emailed a mailing list for web makers: \"I'd like to propose a new, optional HTML tag: IMG.\" It needed one thing, `SRC`, the picture's address. Others suggested different designs, but Mosaic shipped his within months, and `<img src=\"…\">` is still how pages show a picture."
+  },
+  {
+    "id": "js-history-036",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "sparkle",
+    "hook": "Styling a page with CSS started as a proposal from CERN.",
+    "body": "Early pages couldn't choose their own colours or fonts. On October 10, 1994, Håkon Wium Lie, working at CERN, posted \"Cascading HTML style sheets, a proposal\". Bert Bos joined him, and the first official version, **CSS1**, came out in December 1996. HTML says what's on the page; CSS says how it looks."
+  },
+  {
+    "id": "js-history-037",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "tick",
+    "hook": "The word document in your code comes from a 1998 rulebook.",
+    "body": "Netscape and Internet Explorer each let JavaScript reach into a page, in their own different ways. So the W3C, the web's standards group, wrote one shared design: the **DOM**, the Document Object Model, a page as objects your code can read and change. DOM Level 1 became a W3C Recommendation on October 1, 1998."
+  },
+  {
+    "id": "js-history-038",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "arrow",
+    "hook": "innerHTML was a Microsoft extra that every browser copied.",
+    "body": "Internet Explorer 4, in 1997, let code swap a part of a page for new HTML in one line: `innerHTML`. It wasn't in any rulebook, but it was so handy that the other browsers built it too. Only years later did it get written into the official rules, along with HTML5."
+  },
+  {
+    "id": "js-history-039",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "star",
+    "hook": "querySelector copied a trick coders loved in their libraries.",
+    "body": "Libraries like **jQuery** let coders find parts of a page with CSS's way of naming them, like `#bill` or `.done`, instead of long, clumsy lookups. Browser makers took the hint. By 2009, Safari, Chrome, Internet Explorer 8 and Firefox 3.5 had `querySelector` built in. Mozilla's developers said the libraries were much of the inspiration."
   }
 ]

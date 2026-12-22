@@ -264,5 +264,43 @@
     "doodle": "star",
     "hook": "Every year, thousands of coders say which JavaScript tools they love.",
     "body": "In 2016, Sacha Greif wanted to know which JavaScript tools were worth learning, so he asked other developers. Over 9,000 answered his first **State of JavaScript** survey. The next year, more than 28,000 did. It has kept going, asking what people use, like and want to learn next, so coders can spot which tools are rising."
+  },
+  {
+    "id": "js-world-030",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "squiggle",
+    "note": "try it on a news site",
+    "hook": "One line in the console lets you type over any website.",
+    "body": "Open a page, then the console (right-click, **Inspect**, **Console**), and type `document.designMode = 'on'`. Now click any text on the page and change it. Only your copy of the page changes, the one in your browser's memory. Reload, and it's all back. The website's own files were never touched."
+  },
+  {
+    "id": "js-world-031",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "heart",
+    "note": "never paste strangers' code",
+    "hook": "Facebook's console shouts Stop! to protect you from scammers.",
+    "body": "Some scammers tell people to paste code into the console, promising a hidden feature. The code then acts as them, on their account. That's **self-XSS**. So Facebook prints a huge red **Stop!** there, with a warning. Chrome now blocks pasting into the console at first, until you type `allow pasting`."
+  },
+  {
+    "id": "js-world-032",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "tick",
+    "hook": "The cards in this stage were checked in a pretend browser.",
+    "body": "**jsdom** is free code that builds a web page inside Node, with `document`, `querySelector` and the rest, but no screen. Coders use it to test page code without opening a browser. Every card here ran in it: the checker builds the page, runs `main.js`, clicks what the card says, and compares the page afterwards."
+  },
+  {
+    "id": "js-world-033",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "book",
+    "hook": "Rival browser makers write their help pages together.",
+    "body": "**MDN**, short for MDN Web Docs, is where many coders look up HTML, CSS and JavaScript. It started at Mozilla, which makes Firefox. In October 2017, Microsoft, Google, Samsung and the W3C agreed to work on it together, and Microsoft pointed almost 8,000 of its own help pages to MDN instead."
   }
 ]

@@ -286,5 +286,42 @@
     "doodle": "speech",
     "hook": "The very first tweet was just five words long.",
     "body": "On March 21, 2006, Jack Dorsey, one of Twitter's founders, posted \"just setting up my twttr\". The app's name had no vowels back then. Early tweets were often sent as phone text messages, which allowed 160 characters, so Twitter kept 20 for the sender's name: that's where the old 140-character limit came from. Twitter is now called X."
+  },
+  {
+    "id": "js-web-032",
+    "type": "fact",
+    "topic": "web",
+    "level": 1,
+    "doodle": "star",
+    "hook": "The first .com name was registered six years before the web.",
+    "body": "On March 15, 1985, Symbolics, a computer company in Cambridge, Massachusetts, registered **symbolics.com**, the first .com domain name. There were no web pages yet: names like it were for email and other internet services. The web arrived in 1991. The name was sold in 2009, and today it's a little museum site."
+  },
+  {
+    "id": "js-web-033",
+    "type": "fact",
+    "topic": "web",
+    "level": 1,
+    "doodle": "sparkle",
+    "note": "please don't blink",
+    "hook": "Blinking text began as a joke, and it took ages to die.",
+    "body": "Netscape engineer Lou Montulli says that one evening he joked about making text blink. The next day, he found a colleague had built it overnight: the `<blink>` tag. Internet Explorer never supported it. Firefox finally removed it in version 23, in 2013, much to many designers' relief."
+  },
+  {
+    "id": "js-web-034",
+    "type": "fact",
+    "topic": "web",
+    "level": 1,
+    "doodle": "circle",
+    "hook": "Browsers once took a test that only passed with a smiley.",
+    "body": "In April 2005, the Web Standards Project released **Acid2**, a page that draws a yellow smiley face only if the browser follows the rules of HTML and CSS exactly. Get one rule wrong and the face comes out broken. A test build of Safari passed first, that same month, and Safari 2.0.2 became the first released browser to pass."
+  },
+  {
+    "id": "js-web-035",
+    "type": "fact",
+    "topic": "web",
+    "level": 1,
+    "doodle": "train",
+    "hook": "Old versions of websites live on in a giant library.",
+    "body": "The **Internet Archive**, a non-profit library started by Brewster Kahle in 1996, began saving copies of web pages that year. In October 2001 it opened the **Wayback Machine**: type a website's address and pick a date to see the page as it looked then. Many early sites survive only there."
   }
 ]
