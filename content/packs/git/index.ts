@@ -45,12 +45,13 @@ import tags from './cards/39-tags.json';
 import fetch from './cards/40-fetch.json';
 import rebase from './cards/41-rebase.json';
 import habits from './cards/42-habits.json';
+import github from './cards/43-github.json';
 import history from './cards/history.json';
 import world from './cards/world.json';
 
 const gitPack: Pack = {
   manifest: manifest as PackManifest,
-  cards: [...pwd, ...ls, ...cd, ...mkdir, ...touch, ...cat, ...echo, ...cp, ...mv, ...rm, ...paths, ...why, ...init, ...status, ...add, ...commit, ...log, ...diff, ...ignore, ...branches, ...merge, ...conflicts, ...undo, ...remotes, ...prs, ...teamday, ...headtail, ...wildcards, ...grep, ...pipes, ...sort, ...streams, ...find, ...scripts, ...shortcuts, ...report, ...stash, ...show, ...tags, ...fetch, ...rebase, ...habits, ...history, ...world] as Card[],
+  cards: [...pwd, ...ls, ...cd, ...mkdir, ...touch, ...cat, ...echo, ...cp, ...mv, ...rm, ...paths, ...why, ...init, ...status, ...add, ...commit, ...log, ...diff, ...ignore, ...branches, ...merge, ...conflicts, ...undo, ...remotes, ...prs, ...teamday, ...headtail, ...wildcards, ...grep, ...pipes, ...sort, ...streams, ...find, ...scripts, ...shortcuts, ...report, ...stash, ...show, ...tags, ...fetch, ...rebase, ...habits, ...github, ...history, ...world] as Card[],
 };
 
 export default gitPack;

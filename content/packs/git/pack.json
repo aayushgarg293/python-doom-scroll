@@ -434,6 +434,16 @@
         "haldi",
         "cobalt"
       ]
+    },
+    {
+      "id": "github",
+      "title": "GitHub around Git",
+      "order": 43,
+      "colors": [
+        "neel",
+        "gulabi",
+        "haldi"
+      ]
     }
   ],
   "sprinkleTopics": [
@@ -506,6 +516,10 @@
     {
       "id": "shop-diverged",
       "says": "main got \"Add prices\" after the menu branch added vada pav"
+    },
+    {
+      "id": "open-project",
+      "says": "Meera's project is on a server (upstream.git); your fork of it is fork.git"
     }
   ],
   "cardFiles": [
@@ -551,6 +565,7 @@
     "cards/40-fetch.json",
     "cards/41-rebase.json",
     "cards/42-habits.json",
+    "cards/43-github.json",
     "cards/history.json",
     "cards/world.json"
   ]

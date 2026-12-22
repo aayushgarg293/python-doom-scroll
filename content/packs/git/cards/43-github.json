@@ -1,0 +1,205 @@
+[
+  {
+    "id": "git-github-001",
+    "type": "quiz",
+    "topic": "github",
+    "level": 1,
+    "hook": "Your first push to GitHub asks you to sign in. With what?",
+    "options": [
+      "A personal access token, or an SSH key",
+      "Your GitHub account password",
+      "Your laptop's login password",
+      "Nothing: GitHub takes pushes from anyone"
+    ],
+    "answer": "A personal access token, or an SSH key",
+    "explanation": "GitHub doesn't take your account password for git push. It wants a token (a password made just for Git, which you can cancel) or an SSH key.",
+    "body": "A **personal access token** is a long code GitHub makes for you in its settings. You paste it where the terminal asks for a password, and you can give it limits and an end date. An **SSH key** is a pair of files your computer makes once; then GitHub knows that computer. Git usually remembers either after the first time.",
+    "quirk": "Git for Windows usually opens a browser window to sign you in to GitHub, then remembers you. No token pasting needed.",
+    "doodle": "question"
+  },
+  {
+    "id": "git-github-002",
+    "type": "truefalse",
+    "topic": "github",
+    "level": 1,
+    "hook": "When git push asks for a password, type your GitHub password.",
+    "answer": "False",
+    "explanation": "GitHub stopped taking account passwords for Git years ago, so the push fails. Paste a personal access token there instead.",
+    "body": "Yes, the terminal still says *Password*. It's an old word for \"the secret that proves it's you\", and for GitHub that's the token. One surprise: the terminal shows **nothing** while you type or paste a password, not even dots. That's on purpose, so nobody can read it over your shoulder. Paste, then press Enter.",
+    "note": "it says password, wants token",
+    "doodle": "speech"
+  },
+  {
+    "id": "git-github-003",
+    "type": "quiz",
+    "topic": "github",
+    "level": 1,
+    "hook": "An SSH key comes in two halves. Which one goes to GitHub?",
+    "options": [
+      "The public half; the private one stays home",
+      "The private half, so GitHub can check it",
+      "Both halves, so GitHub has a full copy",
+      "Neither: you paste the key into each push"
+    ],
+    "answer": "The public half; the private one stays home",
+    "explanation": "The public half is like a lock you hand out: GitHub fits it to your account. Only the private half, which never leaves your computer, can open it.",
+    "body": "An **SSH key** is two files made together. The private one lives in a hidden `.ssh` folder in your home folder: never share it, never commit it. The public one ends in `.pub`, and you paste it into GitHub's settings. Lose the laptop? Delete that public key on GitHub, and the old laptop can't push any more.",
+    "doodle": "idea"
+  },
+  {
+    "id": "git-github-004",
+    "type": "syntax",
+    "topic": "github",
+    "level": 1,
+    "hook": "Your token sits in .env. Make Git prove it's ignored.",
+    "setup": "git init -q chai-shop\ncd chai-shop\necho chai > menu.txt\necho \"TOKEN=not-a-real-token\" > .env",
+    "scene": "A new repo, chai-shop, holds menu.txt and a .env file with a fake token.",
+    "code": "echo \".env\" > .gitignore\ngit status --short --ignored",
+    "output": "?? .gitignore\n?? menu.txt\n!! .env",
+    "body": "Treat a token exactly like a password: it **is** one. Keep it in `.env`, list `.env` in `.gitignore`, and check before your first push. `--ignored` adds the files Git is looking away from, marked `!!`. If your secret file shows as `??` instead, it's one `git add .` away from GitHub.",
+    "note": "!! means hidden",
+    "doodle": "tick"
+  },
+  {
+    "id": "git-github-005",
+    "type": "truefalse",
+    "topic": "github",
+    "level": 1,
+    "hook": "Anyone can push to a public repo on GitHub.",
+    "answer": "False",
+    "explanation": "Public means anyone can read and clone it. Pushing still needs the owner's say: only people they add can push.",
+    "body": "Every repo on GitHub is **public** (anyone on the internet can see the code and its whole history) or **private** (only you and the people you invite). Public is how open-source projects work: strangers help by forking and opening a pull request. Private is for work you're not ready to share. Either way, never put a secret in it.",
+    "doodle": "heart"
+  },
+  {
+    "id": "git-github-006",
+    "type": "predict",
+    "topic": "github",
+    "level": 1,
+    "hook": "The password file is deleted and committed. Is the password gone?",
+    "setup": "git init -q chai-shop\ncd chai-shop\necho chai > menu.txt\necho \"PASSWORD=chai123\" > .env\ngit add .\ngit commit -q -m \"Add menu\"\ngit rm -q .env\ngit commit -q -m \"Remove password\"",
+    "scene": "Riya committed .env with a password, then deleted it in a second commit.",
+    "code": "ls -a\ngit log -p | grep chai123",
+    "options": [
+      ".  ..  .git  menu.txt\n-PASSWORD=chai123\n+PASSWORD=chai123",
+      ".  ..  .git  menu.txt",
+      ".  ..  .git  menu.txt\n-PASSWORD=chai123",
+      ".  ..  .env  .git  menu.txt\n+PASSWORD=chai123"
+    ],
+    "answer": ".  ..  .git  menu.txt\n-PASSWORD=chai123\n+PASSWORD=chai123",
+    "explanation": "The file is gone from the folder, but history keeps every commit: + where it was added, - where it was removed. Anyone with a clone can run this.",
+    "body": "Push it to a public GitHub repo, and anybody can search its history like this, and some may already have a clone. Making the repo private later doesn't call those copies back. So a pushed secret counts as **leaked**: change the password (or cancel the token) on the site it's for, and keep the new one in an ignored `.env`.",
+    "doodle": "bug"
+  },
+  {
+    "id": "git-github-007",
+    "type": "quiz",
+    "topic": "github",
+    "level": 1,
+    "hook": "Every GitHub project has an Issues tab. What's an issue?",
+    "options": [
+      "A bug report or idea, written down beside the code",
+      "An error message Git prints when a push fails",
+      "A commit that broke the tests",
+      "A branch GitHub marks as broken"
+    ],
+    "answer": "A bug report or idea, written down beside the code",
+    "explanation": "Issues are the project's shared to-do list: bugs to fix, ideas to try. Each one gets a number, a title and a conversation underneath.",
+    "body": "Found a bug in a project? Search its issues first: someone may have reported it already. Each issue gets a number, like **#12**, and people can comment, attach screenshots and add labels such as *bug*. Issues aren't part of Git: they live on GitHub's website, next to the repo, like pull requests.",
+    "doodle": "book"
+  },
+  {
+    "id": "git-github-008",
+    "type": "syntax",
+    "topic": "github",
+    "level": 1,
+    "hook": "Write fix #12 in a commit message: the issue closes itself.",
+    "start": "shop-two-commits",
+    "code": "echo lassi >> menu.txt\ngit add menu.txt\ngit commit -m \"Add lassi, fix #12\"",
+    "output": "[main ●●●●●●●] Add lassi, fix #12\n 1 file changed, 1 insertion(+)",
+    "body": "To Git, `fix #12` is just words in a message. GitHub reads them: when the commit reaches the project's main branch there (usually by a merged pull request), issue 12 closes itself, with a link to the commit. **fix**, **fixes**, **closes** and **resolves** all work. Then nobody has to remember to tidy the to-do list.",
+    "doodle": "tick"
+  },
+  {
+    "id": "git-github-009",
+    "type": "quiz",
+    "topic": "github",
+    "level": 1,
+    "hook": "You forked Meera's project. Which copy do people call upstream?",
+    "options": [
+      "Meera's original project",
+      "Your fork on GitHub",
+      "The clone on your laptop",
+      "Whichever branch you pushed last"
+    ],
+    "answer": "Meera's original project",
+    "explanation": "Upstream is the original, where the news comes from. Your fork is your copy: you can push there, and ask the original to take your work.",
+    "body": "Think of a river: changes flow down from the original to the copies. Your clone's **origin** is your fork, the one you push to; the original is called **upstream**, and you bring in its news from there. The same word also means a branch's partner on a remote (\"has no upstream branch\"). Next topic, you'll set it up for real.",
+    "doodle": "arrow"
+  },
+  {
+    "id": "git-github-010",
+    "type": "syntax",
+    "topic": "github",
+    "level": 1,
+    "hook": "Before you help, read the project's house rules: CONTRIBUTING.md.",
+    "setup": "git init -q chai-recipes\ncd chai-recipes\nprintf '# Chai recipes\\nRecipes for every kind of chai.\\n' > README.md\nprintf 'Boil water and tea leaves.\\nAdd ginger and cardamon.\\n' > masala.txt\nprintf 'Open an issue before big changes.\\nOne fix per pull request.\\nBe kind in reviews.\\n' > CONTRIBUTING.md\ngit add .\ngit -c user.name=\"Meera Iyer\" -c user.email=meera@example.com commit -q -m \"Add docs\"",
+    "scene": "You're in a clone of Meera's open project, chai-recipes.",
+    "code": "ls\ncat CONTRIBUTING.md",
+    "output": "CONTRIBUTING.md  README.md  masala.txt\nOpen an issue before big changes.\nOne fix per pull request.\nBe kind in reviews.",
+    "body": "`README.md` says what a project is. `CONTRIBUTING.md` says how its owners like help: how to report a bug, how to name branches, what tests to run. The capital letters make both stand out at the top of a folder. Read them before your first pull request: following the house rules is the quickest way to get a yes.",
+    "doodle": "book"
+  },
+  {
+    "id": "git-github-011",
+    "type": "quiz",
+    "topic": "github",
+    "level": 1,
+    "hook": "Your first pull request to a stranger's project. Which is best?",
+    "options": [
+      "A small fix, like a typo in the README",
+      "Rewrite the whole project in your own style",
+      "Rename every file so it reads better to you",
+      "A hundred changes at once, to save their time"
+    ],
+    "answer": "A small fix, like a typo in the README",
+    "explanation": "A small change is quick to read and easy to say yes to. It shows you've read their rules, and it teaches you how the project works.",
+    "body": "Most open projects are run by a few people, often volunteers. Start small: many projects label easy issues **good first issue**. For anything big, open an issue and ask first. And be kind in issues and reviews: say what you did, what you expected, what happened, and thank people. You're a guest in their house.",
+    "doodle": "heart"
+  },
+  {
+    "id": "git-github-012",
+    "type": "predict",
+    "topic": "github",
+    "level": 2,
+    "mood": "arcade",
+    "hook": "Boss round: Riya's fix went to her fork. What does Meera pull?",
+    "start": "open-project",
+    "setup": "git clone -q fork.git chai-recipes\ncd chai-recipes\ngit switch -q -c fix-typo\nprintf 'Boil water and tea leaves.\\nAdd ginger and cardamom.\\n' > masala.txt\ngit commit -q -am \"Fix cardamom typo\"\ngit push -q -u origin fix-typo\ncd ~",
+    "scene": "Riya pushed a fix-typo branch to fork.git. Meera's own clone is in meera/chai-recipes.",
+    "code": "cd meera/chai-recipes\ngit pull -q\ngit log --all --format=%s",
+    "options": [
+      "Add masala chai",
+      "Fix cardamom typo\nAdd masala chai",
+      "Add masala chai\nFix cardamom typo"
+    ],
+    "answer": "Add masala chai",
+    "explanation": "Meera pulls from upstream.git, and Riya pushed to her fork. A fork is a separate copy, so nothing reached the original. (-q keeps pull quiet.)",
+    "body": "That's the gap a **pull request** fills. Riya's fix waits on her fork until she asks Meera's project to pull it in, and Meera says yes. Your fork is yours to push to; the original only changes when its owners merge. Next topic, you'll walk the whole road.",
+    "doodle": "game"
+  },
+  {
+    "id": "git-github-013",
+    "type": "syntax",
+    "topic": "github",
+    "level": 1,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: give a project its front page and house rules.",
+    "code": "git init contrib-test\ncd contrib-test\necho \"# Chai recipes\" > README.md\necho \"Be kind.\" > CONTRIBUTING.md\necho \".env\" > .gitignore\ngit add .\ngit commit -m \"Add the docs\"\nls -a",
+    "output": "Initialized empty Git repository in /home/riya/contrib-test/.git/\n[main (root-commit) ●●●●●●●] Add the docs\n 3 files changed, 3 insertions(+)\n create mode 100644 .gitignore\n create mode 100644 CONTRIBUTING.md\n create mode 100644 README.md\n.  ..  .git  .gitignore  CONTRIBUTING.md  README.md",
+    "body": "Open a terminal (Terminal on a Mac, Git Bash on Windows) and type these. Then open any real project on GitHub and look for the same three: the README shown on its front page, a CONTRIBUTING file, and in its Issues tab, a **good first issue** label. (If yours says master, not main, that's fine.)",
+    "doodle": "rocket"
+  }
+]
