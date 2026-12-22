@@ -150,7 +150,14 @@ export interface PackManifest {
   sprinkleEvery?: number;
   /** Multi-part mini projects; their cards say which one they belong to. */
   series?: Series[];
+  /** Switches on mock rounds: this many cards against a clock of this many minutes, scored at the end. */
+  mock?: MockSettings;
   cardFiles: string[];
+}
+
+export interface MockSettings {
+  cards: number;
+  minutes: number;
 }
 
 export interface Pack {

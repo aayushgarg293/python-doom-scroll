@@ -13,10 +13,12 @@ interface Props {
   onToggleSound: () => void;
   /** Back to the pack picker; no button when there's only one pack. */
   onPacks?: () => void;
+  /** A mock round's time left, in place of the streak. */
+  clock?: string;
 }
 
 /** Progress, topic, streak and the sound switch, drawn in each card's own colours. */
-export function CardHeader({ skin, topicTitle, position, total, streak, soundOn, onToggleSound, onPacks }: Props) {
+export function CardHeader({ skin, topicTitle, position, total, streak, soundOn, onToggleSound, onPacks, clock }: Props) {
   const pixel = skin.name === 'arcade';
   return (
     <View>
@@ -31,7 +33,7 @@ export function CardHeader({ skin, topicTitle, position, total, streak, soundOn,
       </View>
       <View style={styles.row}>
         {onPacks ? (
-          <Pressable onPress={onPacks} hitSlop={10} style={styles.packs} accessibilityRole="button" accessibilityLabel="All packs">
+          <Pressable onPress={onPacks} hitSlop={10} style={styles.packs} accessibilityRole="button" accessibilityLabel={clock ? 'End the round' : 'All packs'}>
             <PacksIcon color={pixel ? '#34E6FF' : skin.ink} size={18} />
           </Pressable>
         ) : null}
@@ -41,7 +43,14 @@ export function CardHeader({ skin, topicTitle, position, total, streak, soundOn,
         >
           {`${topicTitle} · ${position}/${total}`.toUpperCase()}
         </Text>
-        {streak > 0 ? (
+        {clock ? (
+          <Text
+            style={[styles.clock, pixel ? { borderWidth: 2, borderColor: '#39FF88', color: '#39FF88' } : { backgroundColor: skin.ink, color: skin.background }]}
+            accessibilityLabel={clock}
+          >
+            {clock}
+          </Text>
+        ) : streak > 0 ? (
           <View
             style={[
               styles.streak,
@@ -75,6 +84,7 @@ const styles = StyleSheet.create({
   topic: { flex: 1, fontFamily: fonts.display, fontSize: 13, letterSpacing: 1 },
   pixel: { fontFamily: fonts.pixel, fontSize: 8, letterSpacing: 0 },
   streak: { flexDirection: 'row', alignItems: 'center', gap: 5, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 4 },
+  clock: { fontFamily: fonts.display, fontSize: 14, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 4, overflow: 'hidden' },
   streakText: { fontFamily: fonts.display, fontSize: 14 },
   sound: { width: 36, height: 36, alignItems: 'center', justifyContent: 'center' },
   packs: { width: 30, height: 36, alignItems: 'flex-start', justifyContent: 'center', marginRight: -2 },

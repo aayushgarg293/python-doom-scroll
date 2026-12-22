@@ -10,6 +10,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { packs } from './content/packs';
 import { FeedScreen } from './src/components/FeedScreen';
+import { MockRound } from './src/components/MockRound';
 import { PackPicker } from './src/components/PackPicker';
 import type { Pack } from './src/engine/types';
 import { colors } from './src/theme';
@@ -33,16 +34,23 @@ export default function App() {
   // The app opens on the pack picker; with a single pack, straight on its feed.
   const single = packs.length === 1 ? packs[0] : undefined;
   const [open, setOpen] = useState<Pack | undefined>(single);
-  const backToPicker = useCallback(() => setOpen(undefined), []);
+  // A mock round of a pack, opened from its poster on the picker.
+  const [round, setRound] = useState<Pack | undefined>(undefined);
+  const backToPicker = useCallback(() => {
+    setOpen(undefined);
+    setRound(undefined);
+  }, []);
 
   return (
     <SafeAreaProvider>
       <View style={{ flex: 1, backgroundColor: colors.background }}>
-        {!fontsLoaded ? null : open ? (
+        {!fontsLoaded ? null : round ? (
+          <MockRound key={round.manifest.id} pack={round} onExit={backToPicker} />
+        ) : open ? (
           // Keyed by pack, so each pack loads its own progress and resume point.
           <FeedScreen key={open.manifest.id} pack={open} onExit={single ? undefined : backToPicker} />
         ) : (
-          <PackPicker packs={packs} onPick={setOpen} />
+          <PackPicker packs={packs} onPick={setOpen} onMock={setRound} />
         )}
       </View>
     </SafeAreaProvider>

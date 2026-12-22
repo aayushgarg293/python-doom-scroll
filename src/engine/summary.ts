@@ -1,4 +1,5 @@
 import { buildFeed } from './feed';
+import { bestRound, type RoundRecord } from './mock';
 import { stats, type PackProgress } from './progress';
 import type { Pack } from './types';
 
@@ -12,9 +13,11 @@ export interface PackSummary {
   resumeAt: number;
   answered: number;
   correct: number;
+  /** The best mock round so far, if the pack has rounds and one was played. */
+  bestRound?: RoundRecord;
 }
 
-export function summarize(pack: Pack, progress: PackProgress): PackSummary {
+export function summarize(pack: Pack, progress: PackProgress, rounds: RoundRecord[] = []): PackSummary {
   const feed = buildFeed(pack);
   const pathTopics = new Set(pack.manifest.topics.map((t) => t.id));
   const topics = new Set(pack.cards.filter((c) => pathTopics.has(c.topic)).map((c) => c.topic)).size;
@@ -23,7 +26,15 @@ export function summarize(pack: Pack, progress: PackProgress): PackSummary {
   // Progress for cards that left the pack doesn't count.
   const inPack = new Set(pack.cards.map((c) => c.id));
   const seen = Object.entries(progress.cards).filter(([id, p]) => p.seen && inPack.has(id)).length;
-  return { total: feed.length, topics, seen, resumeAt: resume + 1, answered: counts.answered, correct: counts.correct };
+  return {
+    total: feed.length,
+    topics,
+    seen,
+    resumeAt: resume + 1,
+    answered: counts.answered,
+    correct: counts.correct,
+    bestRound: bestRound(rounds),
+  };
 }
 
 /** The pack's poster colours: its own, else its first topic's, else the fallback. */

@@ -272,6 +272,10 @@
     }
   ],
   "sprinkleEvery": 5,
+  "mock": {
+    "cards": 6,
+    "minutes": 10
+  },
   "cardFiles": [
     "cards/01-bigo.json",
     "cards/02-arrays.json",

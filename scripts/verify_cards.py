@@ -1219,6 +1219,12 @@ def check_manifest_look(pack: dict, where_pack: str, report: Report) -> None:
         report.error(where_pack, f"'outputFormat' must be one of {sorted(OUTPUT_FORMATS)}")
     if "errorLine" in pack and (not isinstance(pack["errorLine"], str) or "{error}" not in pack["errorLine"]):
         report.error(where_pack, "'errorLine' must be text containing {error}")
+    if "mock" in pack:
+        mock = pack["mock"]
+        ok = isinstance(mock, dict) and set(mock) == {"cards", "minutes"}
+        ok = ok and all(isinstance(mock[k], int) and not isinstance(mock[k], bool) for k in mock)
+        if not ok or not 3 <= mock["cards"] <= 12 or not 1 <= mock["minutes"] <= 60:
+            report.error(where_pack, "'mock' must be {\"cards\": 3 to 12, \"minutes\": 1 to 60}")
     labels = pack.get("labels")
     if labels is not None:
         if not isinstance(labels, dict) or not all(isinstance(v, str) and v.strip() for v in labels.values()):

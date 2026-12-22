@@ -4,6 +4,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { buildFeed } from '../engine/feed';
+import { mockSettings } from '../engine/mock';
 import { tokenizeLine } from '../engine/highlight';
 import { packColors, type PackSummary } from '../engine/summary';
 import type { Pack } from '../engine/types';
@@ -19,7 +20,7 @@ const TILT = ['-1.2deg', '1deg', '-0.8deg', '1.2deg'];
 const textOn = (key: string) => ((palette as Record<string, { text: string }>)[key]?.text === 'dark' ? ink : cream);
 
 /** The first screen when the app has more than one pack: one big poster per pack, in its own colours. */
-export function PackPicker({ packs, onPick }: { packs: Pack[]; onPick: (pack: Pack) => void }) {
+export function PackPicker({ packs, onPick, onMock }: { packs: Pack[]; onPick: (pack: Pack) => void; onMock?: (pack: Pack) => void }) {
   const insets = useSafeAreaInsets();
   const summaries = usePackSummaries(packs);
   return (
@@ -30,14 +31,30 @@ export function PackPicker({ packs, onPick }: { packs: Pack[]; onPick: (pack: Pa
         <Text style={styles.kicker}>pick one, switch any time</Text>
         <Text style={styles.title}>What are we learning today?</Text>
         {packs.map((pack, i) => (
-          <PackPoster key={pack.manifest.id} pack={pack} index={i} summary={summaries[pack.manifest.id]} onPress={() => onPick(pack)} />
+          <PackPoster
+            key={pack.manifest.id}
+            pack={pack}
+            index={i}
+            summary={summaries[pack.manifest.id]}
+            onPress={() => onPick(pack)}
+            onMock={onMock && mockSettings(pack) ? () => onMock(pack) : undefined}
+          />
         ))}
       </ScrollView>
     </View>
   );
 }
 
-function PackPoster({ pack, index, summary, onPress }: { pack: Pack; index: number; summary?: PackSummary; onPress: () => void }) {
+interface PosterProps {
+  pack: Pack;
+  index: number;
+  summary?: PackSummary;
+  onPress: () => void;
+  /** Starts a mock round, for a pack that has them. */
+  onMock?: () => void;
+}
+
+function PackPoster({ pack, index, summary, onPress, onMock }: PosterProps) {
   const [main, second = main, third = second] = packColors(pack, FALLBACK_COLORS);
   const fg = textOn(main!);
   const skin = skinFor(undefined, main!);
@@ -46,6 +63,8 @@ function PackPoster({ pack, index, summary, onPress }: { pack: Pack; index: numb
   const started = !!summary && summary.resumeAt > 0;
   const share = summary && summary.total ? Math.min(1, summary.seen / summary.total) : 0;
   const { name, tagline, runner } = pack.manifest;
+  const mock = mockSettings(pack);
+  const best = summary?.bestRound;
 
   return (
     <Pressable
@@ -100,6 +119,20 @@ function PackPoster({ pack, index, summary, onPress }: { pack: Pack; index: numb
           <Text style={[styles.goText, { color: textOn(third!) }]}>{started ? 'Continue →' : 'Start →'}</Text>
         </View>
       </View>
+      {onMock ? (
+        <Pressable
+          onPress={onMock}
+          hitSlop={6}
+          accessibilityRole="button"
+          accessibilityLabel={`Mock round: ${mock!.cards} cards in ${mock!.minutes} minutes${best ? `, best ${best.correct} of ${best.total}` : ''}`}
+          style={({ pressed }) => [styles.mock, { borderColor: fg }, pressed && styles.mockPressed]}
+        >
+          <Text style={[styles.mockText, { color: fg }]}>Mock round →</Text>
+          <Text style={[styles.mockBest, { color: fg }]}>
+            {best ? `best ${best.correct} of ${best.total}` : `${mock!.cards} cards, ${mock!.minutes} min`}
+          </Text>
+        </Pressable>
+      ) : null}
     </Pressable>
   );
 }
@@ -132,4 +165,19 @@ const styles = StyleSheet.create({
     transform: [{ rotate: '-2deg' }],
   },
   goText: { fontFamily: fonts.display, fontSize: 18 },
+  mock: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 10,
+    marginTop: 16,
+    borderWidth: 2.5,
+    borderStyle: 'dashed',
+    borderRadius: 14,
+    paddingHorizontal: 14,
+    minHeight: 46,
+  },
+  mockPressed: { opacity: 0.7 },
+  mockText: { flexShrink: 1, fontFamily: fonts.display, fontSize: 16 },
+  mockBest: { fontFamily: fonts.hand, fontSize: 17 },
 });

@@ -68,6 +68,13 @@ export interface CardViewProps {
   onAnswer: (card: Card, option: string) => number;
   /** Back to the pack picker (shown in the header when there's more than one pack). */
   onPacks?: () => void;
+  /**
+   * A mock round's card: the answer is taken without a verdict, a right/wrong
+   * sound or a combo, since the score only shows at the end.
+   */
+  blind?: boolean;
+  /** A mock round's time left ("7 min left"), shown in the header in place of the streak. */
+  clock?: string;
 }
 
 /**
@@ -140,7 +147,7 @@ function hookSize(card: Card, skin: Skin, compact: boolean): number {
 }
 
 function CardViewInner(props: CardViewProps) {
-  const { card, language, progress, colorKey, mood, height, insetTop, insetBottom, active, onAnswer } = props;
+  const { card, language, progress, colorKey, mood, height, insetTop, insetBottom, active, onAnswer, blind } = props;
   const { pack } = usePackLook();
   const labels = pack.manifest.labels;
   const skin = useMemo(() => skinFor(mood, colorKey, labels), [mood, colorKey, labels]);
@@ -181,13 +188,17 @@ function CardViewInner(props: CardViewProps) {
     (option: string) => {
       const right = option === answerOf(card);
       playSound(card.type === 'truefalse' ? 'whoosh' : skin.sounds.tap);
+      if (blind) {
+        onAnswer(card, option);
+        return;
+      }
       playSound(right ? skin.sounds.right : skin.sounds.wrong, card.type === 'truefalse' ? 150 : 90);
       // The verdict grows the card; glide everything into its new place instead of jumping.
       LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
       setFreshAnswer(true);
       setCombo(onAnswer(card, option));
     },
-    [card, skin, onAnswer],
+    [card, skin, onAnswer, blind],
   );
 
   const expand = () => {
@@ -225,6 +236,7 @@ function CardViewInner(props: CardViewProps) {
           soundOn={props.soundOn}
           onToggleSound={props.onToggleSound}
           onPacks={props.onPacks}
+          clock={props.clock}
         />
         <ScrollView
           ref={scrollRef}
