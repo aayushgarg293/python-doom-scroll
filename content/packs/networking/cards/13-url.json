@@ -84,9 +84,9 @@
     "tags": [
       "try-it"
     ],
-    "code": "import socket\nhost = \"localhost\"\nip = socket.gethostbyname(host)\nhere = (ip, 0)\nshop = socket.create_server(here)\ntab = socket.socket()\ntab.connect(shop.getsockname())\nkitchen, _ = shop.accept()\nask = \"GET /menu HTTP/1.1\\r\\n\\r\\n\"\ntab.sendall(ask.encode())\ngot = kitchen.recv(1000).decode()\nprint(ip, got.split()[1])",
+    "code": "import socket\nhost = \"localhost\"\nip = socket.gethostbyname(host)\nhere = (ip, 0)\nshop = socket.create_server(here)\ntab = socket.socket()\ntab.connect(shop.getsockname())\nkitchen, _ = shop.accept()\nask = b\"GET /menu HTTP/1.1\"\ntab.sendall(ask + b\"\\r\\n\\r\\n\")\ngot = kitchen.recv(99).decode()\nprint(ip, got.split()[1])",
     "output": "127.0.0.1 /menu",
-    "body": "Type it into a file and run it: it looks up a name, opens a server, connects to it and sends a real HTTP request. It prints the address it found and the path the server received. Then try adding a reply."
+    "body": "Type it into a file and run it: it looks up a name, opens a server, connects to it and sends a real HTTP request. It prints the address it found and the path the server received. The `b` before a string makes bytes, which is what sockets send. Then try adding a reply."
   },
   {
     "id": "net-url-007",
