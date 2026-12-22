@@ -437,11 +437,104 @@ About 270 topic cards + about 55 facts ≈ 325 cards.
 | 4 | 7 Memory | 36 + 7 facts | |
 | 5 | 8 Concurrency, 9 System calls | 48 + 10 facts | |
 | 6 | 10 Boot, 11 Environment, 12 Series | 46 + 10 facts | add the pack to `content/packs/index.ts` |
+| 7 (proposed) | Files on disk, Devices, Save series, VMs & containers | 54 + 6 facts | `sim/disk.py`, refuse inode numbers |
 
 Each wave: one writer per topic, each editing only its own card file
 (`cards/NN-topic.json`, ids `os-<topic>-NNN`); every card reviewed; one commit
 per topic; `python3 scripts/verify_cards.py --pack os` and the whole checker
 green before every push.
+
+## Wave 7 (proposed): files on disk, devices, virtual machines
+
+Status: **plan, waiting for Aayush's OK.** About 60 cards. Networking stays out:
+the Networking pack (another branch) has it, "Type a URL, press Enter" included.
+
+New topics go before the `runpy` series, so it stays the pack's finale. Topic
+`order` becomes: 1–11 as now, **12 Files on disk**, **13 Devices**,
+**14 the save series**, **15 Virtual machines & containers**, 16 `runpy`.
+Progress is keyed on card ids, so reordering topics loses nothing.
+
+### 12. Files on disk: inodes, links, blocks (~22)
+
+Builds on topic 2 (files, permissions) and topic 9 (open, read, write, fds).
+- A disk is a row of same-size **blocks**; a file system decides which blocks
+  hold what (OSTEP ch. 40, picture of a tiny disk: inodes, bitmaps, data).
+- The **inode**: the file's record (size, owner, permissions, where its blocks
+  are), but *not* its name. A folder is a list of name → inode (picture).
+- `ln a.txt b.txt` makes a second name for the same file; `stat -c %h` counts
+  names (2); writing through one name shows through the other; `[ a -ef b ]`.
+- `rm` only removes a name (`unlink`): the file goes when its count hits 0 and
+  no process still has it open. Predict: `ln`, `rm a.txt`, `cat b.txt`.
+- `ln -s`: a **symbolic link** is a small file holding a path; `readlink`;
+  delete the target and it dangles (`cat: link: No such file or directory`).
+- `mv` on the same disk renames: no data is copied (man 2 rename).
+- A folder's link count: `stat -c %h shop` is 2, then 3 with a subfolder.
+- A 3-byte file still takes a whole block (concept, picture; block counts vary
+  by file system, so no `%b`, `du` or `df` on cards).
+- Bug cards (`ln -s` with a path that's wrong from the link's folder), true/false
+  myths ("deleting a file wipes its bytes"), a boss, a try-it.
+- **Checker change:** inode numbers differ on every run, so `oscheck.py` will
+  refuse `stat -c %i` and `ls -i` (test added), like process ids today.
+
+### 13. Devices and I/O (~14, simulated)
+
+- Devices are slow next to the CPU; **polling** (keep asking) vs **interrupts**
+  (the device taps the OS on the shoulder, met in topic 5) (OSTEP ch. 36).
+- **DMA**: the device copies to memory itself, leaving the CPU free.
+- **Device drivers**: the code that speaks one device's language; over 70% of
+  Linux's code is drivers (OSTEP ch. 36).
+- `/dev`: `head -c 5 /dev/zero | wc -c`, `/dev/null` (met in topic 2),
+  `/dev/urandom` (only counted, never shown); character vs block devices.
+- Hard disks: a seek, a wait for the platter to turn, then the transfer. A new
+  simulator `sim/disk.py` (tested in `scripts/test_os_sim.py`) works out
+  rotation and I/O times from RPM and seek time, so every number on a card
+  comes from a proof (OSTEP ch. 37: 7,200 RPM, 8.3 ms a turn).
+- SSDs: no moving parts, but flash wears out with writes (OSTEP ch. 44).
+- A boss and a try-it.
+
+### 14. Series: what happens when you press Save (6 parts)
+
+One `notes.txt`, followed from the editor to the disk:
+1. The editor calls `open` and `write` (a `.py` in `files` that saves a note).
+2. `write` returns before the disk is touched: the bytes wait in memory, in the
+   **page cache** (picture; OSTEP ch. 40).
+3. `fsync` asks the kernel to push them to the disk now (`os.fsync`, man 2 fsync).
+4. The file system picks free blocks and updates the inode and bitmap (picture).
+5. A crash halfway could leave those out of step; a **journal** writes down the
+   plan first, so a crash can be cleaned up (OSTEP ch. 42).
+6. Try-it finale: save to a temporary file, then `mv` it over the old one, so
+   readers see the old note or the new one, never half of each (man 2 rename).
+
+### 15. Virtual machines and containers (~12)
+
+Concept cards with pictures (GitHub's Ubuntu runners limit the tools that make
+containers, so no commands that start one).
+- A **virtual machine**: a whole pretend computer, with its own OS, run by a
+  **hypervisor** (a virtual machine monitor) (OSTEP appendix B).
+- How the hypervisor stays in charge: the guest OS runs in user mode, and its
+  privileged steps trap to the hypervisor (builds on topic 1's user/kernel mode
+  and topic 9's traps).
+- A **container**: programs that share the host's kernel, but each gets its own
+  view of processes, files and network: **namespaces** (man 7 namespaces), and
+  its own limits on CPU and memory: **cgroups** (man 7 cgroups).
+- VM vs container picture; "a container has its own kernel" myth; a boss.
+
+### Facts (~6)
+
+History and world cards, sourced from Wikipedia for dates and names:
+the first hard disk (IBM's RAMAC, 1956), the Unix file system and the Fast
+File System, journaling arriving in Linux's ext3, IBM's VM/370 virtual machines,
+VMware, `chroot` and Docker. Each is kept only if a downloaded source confirms
+it; each lands after the topic it leans on (checked with the feed simulator).
+
+### Before the writers start
+
+- `oscheck.py`: refuse inode numbers (with a test).
+- `sim/disk.py` and its tests.
+- Download the sources: OSTEP ch. 36 (I/O devices), 37 (hard disks),
+  42 (crash consistency), 44 (SSDs), appendix B (virtual machines); man 2 link,
+  unlink, symlink, rename, fsync, stat; man 7 inode, namespaces, cgroups;
+  Wikipedia articles for the facts. (The OSTEP chapters are already fetched.)
 
 ## Decisions (from the open questions)
 
