@@ -33,7 +33,7 @@ jobs:
         with:
           python-version: '3.13'
 
-      - name: Install the card checker's tools (ruff)
+      - name: Install the card checker's tools (ruff, pytest, mypy) and libraries (NumPy, pandas, Matplotlib)
         run: python -m pip install -r requirements-dev.txt
 
       - name: Verify every card with real Python

@@ -160,6 +160,8 @@ function CardViewInner(props: CardViewProps) {
   const doodle = card.doodle ?? (isTryIt ? 'rocket' : DEFAULT_DOODLE[card.type]);
   // The pack's language as readers see it ("python" → "Python"), for the version stamp.
   const languageName = language ? language[0]!.toUpperCase() + language.slice(1) : '';
+  // A bare number ("3.13") is the language's version; a stamp that names a library ("pandas 3.1") stands as it is.
+  const stamp = card.version ? (/^[0-9]/.test(card.version) ? `${languageName} ${card.version}` : card.version) : '';
   const pixel = skin.name === 'arcade';
   // A little above the middle of the screen, counting the space the reveal will need.
   const topPad =
@@ -243,9 +245,9 @@ function CardViewInner(props: CardViewProps) {
                 // What this card prints is true of one version of the language; the stamp says which, in the doodle's corner.
                 <Text
                   style={[styles.versionStamp, { color: skin.ink, borderColor: skin.ink }, pixel && styles.versionStampPixel]}
-                  accessibilityLabel={`Checked on ${languageName} ${card.version}`}
+                  accessibilityLabel={`Checked on ${stamp}`}
                 >
-                  {pixel ? `${languageName.toUpperCase()} ${card.version}` : `on ${languageName} ${card.version}`}
+                  {pixel ? stamp.toUpperCase() : `on ${stamp}`}
                 </Text>
               ) : null}
               {!isFact && !card.version ? <Doodle name={doodle} size={compact ? 40 : 50} color={skin.doodle} play={active} delay={150} /> : null}
