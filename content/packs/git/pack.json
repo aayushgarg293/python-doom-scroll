@@ -394,6 +394,16 @@
         "sindoor",
         "mint"
       ]
+    },
+    {
+      "id": "tags",
+      "title": "Tags",
+      "order": 39,
+      "colors": [
+        "peacock",
+        "haldi",
+        "gulabi"
+      ]
     }
   ],
   "sprinkleTopics": [
@@ -503,6 +513,7 @@
     "cards/36-report.json",
     "cards/37-stash.json",
     "cards/38-show.json",
+    "cards/39-tags.json",
     "cards/history.json",
     "cards/world.json"
   ]
