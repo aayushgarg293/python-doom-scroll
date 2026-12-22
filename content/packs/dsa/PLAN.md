@@ -4,7 +4,7 @@ The map for the DSA pack (data structures and algorithms, in Python), pack #3
 in the same app, beside Python and SQL. The writers work from this file, so
 change it here first.
 
-**Status:** plan and the `trace` card approved by Aayush (open questions: defaults kept, 5 waves, picker name "DSA"). All 5 waves are written: topics 1–17, 463 path cards (43 of them trace cards, 48 in the eight topic 17 series) and 96 facts, 559 cards.
+**Status:** plan and the `trace` card approved by Aayush (open questions: defaults kept, 5 waves, picker name "DSA"). All 5 waves are written: topics 1–17, 463 path cards (43 of them trace cards, 48 in the eight topic 17 series) and 96 facts, 559 cards. Wave 6 (topics 18–21) is planned below, waiting for Aayush's yes.
 
 ## Who it's for
 
@@ -568,6 +568,124 @@ Fact ideas: FizzBuzz became an interview filter after Imran Ghory's and Jeff
 Atwood's 2007 posts; LeetCode-style "patterns" lists; a reminder card that
 interviewers grade talking through your idea, not just the code (as a quiz).
 
+## Wave 6: harder interview patterns (proposed)
+
+Four topics after topic 17, in the same feed: the patterns that come up most
+in placement and interview rounds once the classics are done. About 94 path
+cards and 12 facts, 106 cards, so the pack grows to about 665. No engine work:
+every card uses types and fields that already exist. One new habit: the
+`memory` picture (from the Python pack) shows the most common backtracking
+bug, saving `path` instead of a copy of it.
+
+| Wave | Topics | Path cards | Engine work |
+|---|---|---|---|
+| 6 | 18 Backtracking, 19 DP 2, 20 Bit manipulation, 21 Tries | 94 | none |
+
+### 18. Backtracking (26 cards)
+
+Colours: **sindoor, neel, haldi**. Mix: S 7, P 6, Q 2, TF 2, B 3, O 2, T 4.
+
+- The pattern in three moves: choose, explore, un-choose (`path.append`, recurse, `path.pop()`)
+- Subsets again, built with one shared `path` (review of topic 8)
+- Saving answers: `result.append(path[:])`, not `path` (a memory picture shows every answer pointing at one list)
+- Permutations with a `used` set: n! orders, counted for n = 3, 4, 5
+- Combinations: pick k of n (two openers from four batters), a start index stops repeats
+- Combination sum: coins that add to a target, each coin reusable, level 3
+- Pruning: stop as soon as the total passes the target (count the calls with and without)
+- Repeated items: sort first, then skip an item equal to the one before it
+- Word search on a grid: mark the cell, try four neighbours, unmark (review of topic 12)
+- N-Queens on a 4 × 4 board: two solutions, level 3
+
+Mistakes: saving `path` instead of `path[:]`; forgetting to pop
+(un-choose); a loop that starts at 0 every time (repeats like [1, 2] and
+[2, 1] in combinations).
+Boss: how many calls does pruning save on one combination sum? (arcade trace)
+Try it: every word a phone keypad can make from "23" (letter combinations).
+
+Fact ideas: the eight queens puzzle (Max Bezzel, 1848; 92 solutions);
+Sudoku solvers are backtracking with good pruning; Derrick Lehmer's name
+"backtrack" (1950s). The fact writer checks each before use.
+
+### 19. Dynamic programming 2 (30 cards)
+
+Colours: **peacock, gulabi, cobalt**. Mix: S 8, P 7, Q 3, TF 2, B 3, O 2, T 5.
+
+- The recipe, said in words before any code: what is `dp[i]`, where does it start, what does it build from
+- Coin change, counting the ways (review of topic 15's fewest coins): loop the coins outside, or you count orders twice
+- 0/1 knapsack: a 5 kg bag, the best value; the 2D table (trace), level 3
+- Knapsack in one row: go through the weights backwards, or an item gets used twice
+- Longest increasing subsequence: O(n²) with `dp[i]` = best run ending at i (and a quiz on the O(n log n) idea with `bisect`)
+- Longest common subsequence, the full table (topic 15 was light)
+- Edit distance: fewest edits from "chai" to "chat", the 2D table (review of the Levenshtein fact)
+- Word break: can "chaisamosa" be split into menu words? (a set from topic 4)
+- Grid paths with blocked cells (review of topic 15's grid)
+- Space saving: a 2D table that only ever reads the row above needs just two rows
+
+Mistakes: a table one too short (`n` instead of `n + 1`); the 1-row knapsack
+walking forwards; coin ways with the loops swapped (counts 1 + 2 and 2 + 1 as two).
+Boss: fill the knapsack table (arcade trace).
+Try it: edit distance between two words you type in.
+
+Fact ideas: the knapsack problem's name (Tobias Dantzig, early 1900s, to be
+checked); `diff` was built on LCS (Hunt and McIlroy, 1976); DNA alignment
+runs the edit-distance table (Needleman and Wunsch, 1970). No repeat of the
+Levenshtein or Bellman facts already in the pack.
+
+### 20. Bit manipulation (20 cards)
+
+Colours: **neel, mint, sindoor**. Mix: S 6, P 6, Q 2, TF 2, B 2, O 1, T 1.
+
+- Binary in Python: `bin(13)` is `'0b1101'`, `int("1101", 2)` is 13
+- `&`, `|`, `^` work on the bits of numbers; `and` and `or` work on True/False (the beginner trap)
+- Shifts: `<< 1` doubles, `>> 1` halves and rounds down
+- Odd or even with `n & 1`; a power of two with `n & (n - 1) == 0`, level 3
+- Counting the 1 bits: `bin(n).count("1")` and `n.bit_count()`
+- XOR facts: `a ^ a` is 0 and `a ^ 0` is `a`, so XOR-ing a list finds the one number without a pair
+- Bitmasks: a set of up to 20 things as one number; every subset by counting from 0 to 2ⁿ − 1 (review of topic 18)
+- Python's numbers never overflow, unlike a 32-bit int in C or Java; `~5` is -6 (light)
+
+Mistakes: `2 ^ 3` meant as a power (it's 1); `6 and 3` where `6 & 3` was
+meant (3, not 2). (Unlike C, Python reads `n & 1 == 0` as `(n & 1) == 0`, so
+that famous C trap doesn't apply; a quiz can say so.)
+Boss: find the lonely number in a list with one XOR pass (arcade predict).
+Try it: print the 1-bit count for 0 to 8 beside each number in binary.
+
+Fact ideas: Leibniz's 1703 paper on binary numbers; Claude Shannon's 1937
+master's thesis tied switch circuits to logic; chess engines store the board
+as 64-bit "bitboards". (The Python pack already has Tukey and the word "bit".)
+
+### 21. Tries (18 cards)
+
+Colours: **haldi, peacock, gulabi**. Mix: S 6, P 4, Q 2, TF 1, B 2, O 1, T 2.
+
+- The problem: autocomplete on a menu ("sa" → samosa, sambar)
+- A trie as nested dicts, one letter per level, plus an end mark: `{"t": {"e": {"a": {"$": True}}}}`
+- Inserting a word with `setdefault`, letter by letter
+- Whole word or only a prefix? The end mark decides ("sam" vs "samosa")
+- Every word under a prefix: a DFS from that node (review of topic 12)
+- The cost: insert and search are O(length of the word), however many words are stored
+- Trie, set of words, or a sorted list with `bisect`: which wins for which question (quiz)
+- The class version: `TrieNode` with `children` and `is_end`, level 3
+
+Mistakes: no end mark (every prefix counts as a word); a search that adds
+nodes as it looks.
+Boss: how many nodes do "tea", "ten" and "to" make? (arcade predict)
+Try it: an autocomplete for a list of snacks you type a prefix for.
+
+Fact ideas: the name comes from "retrieval" (Edward Fredkin, 1960; René de la
+Briandais's 1959 paper came first); old phones' T9 predictive text; internet
+routers pick a route by the longest matching address prefix.
+
+### Wave 6 choices
+
+- **Where the topics go:** after topic 17, as a "harder patterns" stretch,
+  so anyone who reached the interview series keeps going. Nobody's progress
+  moves, since cards are keyed by id.
+- **Left for a wave 7:** union-find, interval problems (merge intervals,
+  meeting rooms), segment and Fenwick trees (more for coding contests than
+  placements), and the "mock interview" mode, which needs app work: a timed
+  run of a few mixed cards with a score at the end.
+
 ---
 
 ## Writing style for this pack
@@ -583,8 +701,9 @@ interviewers grade talking through your idea, not just the code (as a quiz).
 
 ## Not in this plan (later, if the pack works)
 
-Tries, union-find, segment trees, bit manipulation, backtracking beyond
-subsets, advanced DP (knapsack, intervals), and a "mock interview" mode.
+Union-find, interval problems, segment and Fenwick trees, and a "mock
+interview" mode (wave 7, if wanted). Tries, bit manipulation, backtracking
+and DP 2 moved into wave 6.
 
 ## Decided
 
