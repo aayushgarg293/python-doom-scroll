@@ -69,6 +69,48 @@
     "body": "Start high (`i = 3`), keep going while `i > 0`, and step with `i--`, which takes 1 away. The step can be any change you like: `i += 2` counts in twos. When i hits 0, `0 > 0` is false, so 0 never prints."
   },
   {
+    "id": "js-loops-038",
+    "type": "trace",
+    "topic": "loops",
+    "level": 2,
+    "hook": "Counting down into a string. What does launch hold after pass 2?",
+    "code": "let launch = '';\nfor (let i = 3; i > 0; i--) {\n  launch += i;\n}\nconsole.log(launch);",
+    "watch": [
+      "i",
+      "launch"
+    ],
+    "rows": [
+      [
+        "–",
+        "''"
+      ],
+      [
+        "3",
+        "'3'"
+      ],
+      [
+        "2",
+        "'32'"
+      ],
+      [
+        "1",
+        "'321'"
+      ]
+    ],
+    "blank": [
+      2,
+      1
+    ],
+    "options": [
+      "'32'",
+      "5",
+      "'5'",
+      "'23'"
+    ],
+    "answer": "'32'",
+    "explanation": "launch starts as text, so += glues the number on instead of adding: '' then '3' then '32'. That's why the table shows it in quotes."
+  },
+  {
     "id": "js-loops-006",
     "type": "predict",
     "topic": "loops",
@@ -147,6 +189,50 @@
     "code": "const bills = [120, 80, 50];\nlet total = 0;\nfor (const bill of bills) {\n  total += bill;\n}\nconsole.log(total);",
     "output": "250",
     "body": "This is a **running total**. Make `total` with `let`, set to 0, *before* the loop. Each round, `total += bill` adds the next one: 120, then 200, then 250. The `console.log` sits after the closing `}`, so it runs once, at the end."
+  },
+  {
+    "id": "js-loops-037",
+    "type": "trace",
+    "topic": "loops",
+    "level": 2,
+    "note": "one row per pass",
+    "hook": "Work it out on paper. What's the total after pass 2?",
+    "code": "const prices = [15, 20, 10];\nlet total = 0;\nfor (const price of prices) {\n  total += price;\n}",
+    "watch": [
+      "price",
+      "total"
+    ],
+    "rows": [
+      [
+        "–",
+        "0"
+      ],
+      [
+        "15",
+        "15"
+      ],
+      [
+        "20",
+        "35"
+      ],
+      [
+        "10",
+        "45"
+      ]
+    ],
+    "blank": [
+      2,
+      1
+    ],
+    "options": [
+      "35",
+      "20",
+      "45",
+      "15"
+    ],
+    "answer": "35",
+    "explanation": "Each pass adds one price. Pass 1: 0 + 15 makes 15. Pass 2: 15 + 20 makes 35. The 10 waits for pass 3.",
+    "body": "This is a **dry run**: running the code by hand, with a table. One column per variable, one row per pass. The first row is *before* the loop starts: `price` doesn't exist yet, so it gets a dash. Programmers do this on paper when a loop surprises them."
   },
   {
     "id": "js-loops-012",
@@ -311,6 +397,48 @@
     "body": "`while` works like an `if` that repeats. It checks the condition; if true, it runs the block, then goes back and checks again. False, and the loop is over. `cups--` is the brake: it moves cups towards 0, so one day `cups > 0` turns false."
   },
   {
+    "id": "js-loops-039",
+    "type": "trace",
+    "topic": "loops",
+    "level": 2,
+    "hook": "A pot of 10, three per cup. What's left at the end?",
+    "code": "let tea = 10;\nlet cups = 0;\nwhile (tea >= 3) {\n  tea -= 3;\n  cups += 1;\n}",
+    "watch": [
+      "tea",
+      "cups"
+    ],
+    "rows": [
+      [
+        "10",
+        "0"
+      ],
+      [
+        "7",
+        "1"
+      ],
+      [
+        "4",
+        "2"
+      ],
+      [
+        "1",
+        "3"
+      ]
+    ],
+    "blank": [
+      3,
+      0
+    ],
+    "options": [
+      "1",
+      "0",
+      "-2",
+      "3"
+    ],
+    "answer": "1",
+    "explanation": "10, then 7, then 4, then 1. With 1 left, tea >= 3 is false, so the loop stops before pouring a cup it can't fill."
+  },
+  {
     "id": "js-loops-024",
     "type": "quiz",
     "topic": "loops",
@@ -384,6 +512,44 @@
     "explanation": "32 is the first mark under 40, so it prints, then break ends the loop. 80 and 20 are never even looked at."
   },
   {
+    "id": "js-loops-040",
+    "type": "trace",
+    "topic": "loops",
+    "level": 2,
+    "hook": "Marks out of 10. Count each one checked, stop at a fail.",
+    "code": "let checked = 0;\nfor (const mark of [7, 3, 9]) {\n  checked += 1;\n  if (mark < 4) {\n    break;\n  }\n}",
+    "watch": [
+      "mark",
+      "checked"
+    ],
+    "rows": [
+      [
+        "–",
+        "0"
+      ],
+      [
+        "7",
+        "1"
+      ],
+      [
+        "3",
+        "2"
+      ]
+    ],
+    "blank": [
+      2,
+      1
+    ],
+    "options": [
+      "2",
+      "1",
+      "3",
+      "0"
+    ],
+    "answer": "2",
+    "explanation": "checked goes up before the if, so the 3 gets counted too. Then break ends the loop: the 9 never gets a pass."
+  },
+  {
     "id": "js-loops-029",
     "type": "syntax",
     "topic": "loops",
@@ -432,6 +598,44 @@
     ],
     "answer": "6",
     "explanation": "The inner loop runs fully, 2 rounds, for each of the 3 outer rounds. 3 × 2 = 6. The inner counter needs its own name, j, so it doesn't clash with i."
+  },
+  {
+    "id": "js-loops-041",
+    "type": "trace",
+    "topic": "loops",
+    "level": 2,
+    "hook": "A loop inside a loop. How many seats after pass 1?",
+    "code": "let seats = 0;\nfor (let i = 1; i <= 2; i++) {\n  for (let j = 1; j <= 3; j++) {\n    seats += 1;\n  }\n}",
+    "watch": [
+      "i",
+      "seats"
+    ],
+    "rows": [
+      [
+        "–",
+        "0"
+      ],
+      [
+        "1",
+        "3"
+      ],
+      [
+        "2",
+        "6"
+      ]
+    ],
+    "blank": [
+      1,
+      1
+    ],
+    "options": [
+      "3",
+      "1",
+      "2",
+      "6"
+    ],
+    "answer": "3",
+    "explanation": "The inner loop runs all 3 of its rounds inside each pass of the outer one. So pass 1 (i is 1) seats 3 people, and the table shows only the outer loop's passes."
   },
   {
     "id": "js-loops-033",

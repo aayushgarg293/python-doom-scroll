@@ -295,6 +295,44 @@
     "body": "Each entry is a little array like `['Dev', 40]`. Writing `const [name, runs]` unpacks it: the first item goes into `name`, the second into `runs`. Square brackets right after `const` mean *take apart*, not *make an array*. So every round hands you one key and its value."
   },
   {
+    "id": "js-objects-035",
+    "type": "trace",
+    "topic": "objects",
+    "level": 2,
+    "hook": "Looping over a box's pairs. What's name in the last pass?",
+    "code": "const box = { chai: 4, bun: 2 };\nconst all = Object.entries(box);\nlet total = 0;\nfor (const [name, n] of all) {\n  total += n;\n}",
+    "watch": [
+      "name",
+      "total"
+    ],
+    "rows": [
+      [
+        "–",
+        "0"
+      ],
+      [
+        "'chai'",
+        "4"
+      ],
+      [
+        "'bun'",
+        "6"
+      ]
+    ],
+    "blank": [
+      2,
+      0
+    ],
+    "options": [
+      "'bun'",
+      "2",
+      "[ 'bun', 2 ]",
+      "'chai'"
+    ],
+    "answer": "'bun'",
+    "explanation": "Each pair is [key, value], and [name, n] splits it in two. So name gets the key, 'bun', and n gets its count, 2."
+  },
+  {
     "id": "js-objects-023",
     "type": "quiz",
     "topic": "objects",
