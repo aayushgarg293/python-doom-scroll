@@ -10,7 +10,7 @@ bulk**, SQL's **sharp corners**, and a look **inside** the database at how a
 query really runs. It ends with mini projects. The writers work from this
 file, so change it here first.
 
-**Status:** approved (open questions answered with the defaults below). Waves 10–12 are written: topics 22–27 (135 cards) and 24 facts, 779 cards in the pack.
+**Status:** approved (open questions answered with the defaults below). Waves 10–12 are written: topics 22–27 (135 cards) and 24 facts, 779 cards in the pack. Wave 13 (topics 28–29) is being written.
 
 ## What stays the same
 
@@ -121,6 +121,10 @@ file, so change it here first.
     Only on a quirk card; depth numbers work everywhere.
   - `IS DISTINCT FROM` (wave 13): MySQL writes `<=>`. Allowed only with a
     quirk.
+  - Text too long for its column (wave 13): SQLite and DuckDB keep
+    `'Mumbai'` whole in a `VARCHAR(3)`, PostgreSQL refuses it and MySQL
+    refuses or cuts it. The cross-check can't see that, so the checker looks
+    at the tables after the run and asks for a quirk.
 
 ## The waves
 

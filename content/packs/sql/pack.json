@@ -294,6 +294,26 @@
         "cobalt",
         "peacock"
       ]
+    },
+    {
+      "id": "corners",
+      "title": "SQL's sharp corners",
+      "order": 28,
+      "colors": [
+        "sindoor",
+        "mint",
+        "cobalt"
+      ]
+    },
+    {
+      "id": "inside",
+      "title": "How a query runs",
+      "order": 29,
+      "colors": [
+        "peacock",
+        "gulabi",
+        "haldi"
+      ]
     }
   ],
   "sprinkleTopics": [
@@ -347,6 +367,8 @@
     "cards/25-streaks.json",
     "cards/26-trees.json",
     "cards/27-bulk.json",
+    "cards/28-corners.json",
+    "cards/29-inside.json",
     "cards/history.json",
     "cards/world.json"
   ],

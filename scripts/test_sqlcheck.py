@@ -188,6 +188,18 @@ class Rules(unittest.TestCase):
                 "SELECT MAX(depth) AS deepest FROM up;")
         self.assertEqual(syntax(code, "deepest\n4"), [])
 
+    def test_is_distinct_from_needs_a_quirk(self):
+        code = "SELECT COUNT(*) AS n FROM students\nWHERE club IS DISTINCT FROM 'Chess';"
+        found = syntax(code, "n\n1")
+        self.assertTrue(has(found, "<=>"), found)
+
+    def test_text_too_long_for_its_column_needs_a_quirk(self):
+        code = "CREATE TABLE t (code VARCHAR(3));\nINSERT INTO t VALUES ('Mumbai');\nSELECT code FROM t;"
+        self.assertTrue(has(syntax(code, "code\nMumbai"), "longer than its column allows"))
+        self.assertEqual(syntax(code, "code\nMumbai", quirk="PostgreSQL refuses it."), [])
+        fits = "CREATE TABLE t (code VARCHAR(3));\nINSERT INTO t VALUES ('PNQ');\nSELECT code FROM t;"
+        self.assertEqual(syntax(fits, "code\nPNQ"), [])
+
     def test_mysql_traps_in_bulk_changes(self):
         same = "DELETE FROM orders\nWHERE qty < (SELECT MAX(qty)\n  FROM orders);\nSELECT COUNT(*) AS n FROM orders;"
         self.assertTrue(has(syntax(same, "n\n1"), "reads the table being changed"))
