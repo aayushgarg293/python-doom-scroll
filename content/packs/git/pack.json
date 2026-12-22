@@ -324,6 +324,16 @@
         "neel",
         "gulabi"
       ]
+    },
+    {
+      "id": "streams",
+      "title": "Output and errors",
+      "order": 32,
+      "colors": [
+        "sindoor",
+        "mint",
+        "cobalt"
+      ]
     }
   ],
   "sprinkleTopics": [
@@ -422,6 +432,7 @@
     "cards/29-grep.json",
     "cards/30-pipes.json",
     "cards/31-sort.json",
+    "cards/32-streams.json",
     "cards/history.json",
     "cards/world.json"
   ]

@@ -34,12 +34,13 @@ import wildcards from './cards/28-wildcards.json';
 import grep from './cards/29-grep.json';
 import pipes from './cards/30-pipes.json';
 import sort from './cards/31-sort.json';
+import streams from './cards/32-streams.json';
 import history from './cards/history.json';
 import world from './cards/world.json';
 
 const gitPack: Pack = {
   manifest: manifest as PackManifest,
-  cards: [...pwd, ...ls, ...cd, ...mkdir, ...touch, ...cat, ...echo, ...cp, ...mv, ...rm, ...paths, ...why, ...init, ...status, ...add, ...commit, ...log, ...diff, ...ignore, ...branches, ...merge, ...conflicts, ...undo, ...remotes, ...prs, ...teamday, ...headtail, ...wildcards, ...grep, ...pipes, ...sort, ...history, ...world] as Card[],
+  cards: [...pwd, ...ls, ...cd, ...mkdir, ...touch, ...cat, ...echo, ...cp, ...mv, ...rm, ...paths, ...why, ...init, ...status, ...add, ...commit, ...log, ...diff, ...ignore, ...branches, ...merge, ...conflicts, ...undo, ...remotes, ...prs, ...teamday, ...headtail, ...wildcards, ...grep, ...pipes, ...sort, ...streams, ...history, ...world] as Card[],
 };
 
 export default gitPack;

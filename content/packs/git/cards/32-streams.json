@@ -1,0 +1,198 @@
+[
+  {
+    "id": "git-streams-001",
+    "type": "syntax",
+    "topic": "streams",
+    "level": 1,
+    "hook": "The arrow saved the menu, yet an error still hit the screen.",
+    "start": "shop-folder",
+    "code": "cat menu.txt nope.txt > all.txt\ncat all.txt",
+    "output": "cat: nope.txt: No such file or directory\nchai\nsamosa",
+    "body": "Every command has two ways out: **the output** for normal results, and **the error stream** for complaints. (Their short names are stdout and stderr.) `>` only catches the output, so the menu went into `all.txt` while the error skipped past the arrow onto the screen. That's on purpose: you still see that something went wrong.",
+    "note": "two doors out",
+    "doodle": "arrow"
+  },
+  {
+    "id": "git-streams-002",
+    "type": "syntax",
+    "topic": "streams",
+    "level": 1,
+    "hook": "Put a 2 in front of the arrow to catch only errors.",
+    "start": "shop-folder",
+    "code": "cat nope.txt 2> err.txt\ncat err.txt",
+    "output": "cat: nope.txt: No such file or directory",
+    "body": "The error stream is number 2 (the normal output is number 1). So `2>` means \"send errors into this file\". The first line shows nothing at all: its only words were an error, and they went into `err.txt`. The second line reads them back. Write the 2 right against the arrow, with no space.",
+    "note": "2 means errors",
+    "doodle": "circle"
+  },
+  {
+    "id": "git-streams-003",
+    "type": "predict",
+    "topic": "streams",
+    "level": 1,
+    "hook": "One good file, one missing file, and a 2> arrow.",
+    "start": "shop-folder",
+    "code": "cat menu.txt nope.txt 2> err.txt",
+    "options": [
+      "chai\nsamosa",
+      "chai\nsamosa\ncat: nope.txt: No such file or directory",
+      "cat: nope.txt: No such file or directory",
+      "chai"
+    ],
+    "answer": "chai\nsamosa",
+    "explanation": "2> only catches the error stream. The menu is normal output, so it still lands on the screen; the complaint about nope.txt went quietly into err.txt.",
+    "body": "It's the mirror image of `>`. Use `>` to save results and still see problems; use `2>` to keep a screen clean of errors you already expect, while saving them to read later."
+  },
+  {
+    "id": "git-streams-004",
+    "type": "bug",
+    "topic": "streams",
+    "level": 1,
+    "hook": "Riya hid the error in a file. Now there are two errors.",
+    "start": "shop-folder",
+    "code": "cat nope.txt 2 > err.txt",
+    "fix": "cat nope.txt 2> err.txt",
+    "output": "cat: nope.txt: No such file or directory\ncat: 2: No such file or directory",
+    "explanation": "With a space, the 2 stops being part of the arrow and becomes one more file name for cat to open. Plain > then catches the output, not the errors. Write 2> as one piece.",
+    "body": "The shell splits a line at spaces, so `2 >` is two separate things: the word `2` and the arrow. Only `2>`, written together, means \"the error stream goes here\". The fixed line shows nothing, because its one error went into `err.txt`.",
+    "note": "no gap after the 2",
+    "doodle": "bug"
+  },
+  {
+    "id": "git-streams-005",
+    "type": "syntax",
+    "topic": "streams",
+    "level": 2,
+    "hook": "Catch the output and the errors in one file.",
+    "start": "shop-folder",
+    "code": "cat menu.txt nope > all.txt 2>&1\ncat all.txt",
+    "output": "chai\nsamosa\ncat: nope: No such file or directory",
+    "body": "Read `2>&1` as \"send 2 where 1 goes\": errors follow the normal output. Since `> all.txt` already sent the output into the file, the errors land there too, and the first line shows nothing. Keep this order: the file arrow first, then `2>&1`. It's handy for saving a full log of what happened.",
+    "note": "2 follows 1",
+    "doodle": "squiggle"
+  },
+  {
+    "id": "git-streams-006",
+    "type": "predict",
+    "topic": "streams",
+    "level": 1,
+    "hook": "A missing file goes into a pipe. What does wc count?",
+    "start": "shop-folder",
+    "code": "cat nope.txt | wc -l",
+    "options": [
+      "cat: nope.txt: No such file or directory\n0",
+      "cat: nope.txt: No such file or directory\n1",
+      "1",
+      "0"
+    ],
+    "answer": "cat: nope.txt: No such file or directory\n0",
+    "explanation": "A pipe carries only the normal output. cat had none, so wc got zero lines and says 0. The error went around the pipe, straight to the screen.",
+    "body": "This is why a long pipe still tells you when its first step fails: the complaint never gets swallowed by the next command. It also means `grep` can't search error messages that come down a pipe, because they never arrive there.",
+    "doodle": "question"
+  },
+  {
+    "id": "git-streams-007",
+    "type": "syntax",
+    "topic": "streams",
+    "level": 1,
+    "hook": "Every command quietly reports a score: zero means it worked.",
+    "start": "shop-folder",
+    "code": "ls menu.txt\necho $?\nls nope\necho $?",
+    "output": "menu.txt\n0\nls: cannot access 'nope': No such file or directory\n2",
+    "body": "When a command finishes, it leaves a number behind called its **exit status**. `echo $?` shows the number from the command just before it. `0` means success; anything else means something failed, and each command picks its own numbers. Scripts and `&&` read this number to decide what to do next.",
+    "quirk": "On a Mac, ls words the error as ls: nope: No such file or directory and fails with 1. Zero still means success.",
+    "note": "0 = all good",
+    "doodle": "tick"
+  },
+  {
+    "id": "git-streams-008",
+    "type": "predict",
+    "topic": "streams",
+    "level": 1,
+    "hook": "grep finds nothing and prints nothing. Did it fail?",
+    "start": "shop-folder",
+    "code": "grep lassi menu.txt\necho $?",
+    "options": [
+      "1",
+      "0",
+      "2"
+    ],
+    "answer": "1",
+    "explanation": "The menu has no lassi, so grep found no match. grep uses 0 for found, 1 for found nothing, and 2 for real trouble like a missing file.",
+    "body": "A quiet screen doesn't always mean success. `grep` treats \"no match\" as a kind of failure, which is useful: a script can ask whether a word is in a file just by checking the number. Try `grep lassi nope.txt` and `echo $?` to see the 2.",
+    "doodle": "samosa"
+  },
+  {
+    "id": "git-streams-009",
+    "type": "syntax",
+    "topic": "streams",
+    "level": 1,
+    "hook": "Two ampersands: do the second part only if the first worked.",
+    "code": "mkdir bills && echo made\nmkdir bills && echo made",
+    "output": "made\nmkdir: cannot create directory ‘bills’: File exists",
+    "body": "`&&` joins two commands on one line. The right side runs only if the left side's exit status was 0. The first time, `mkdir` works, so `echo` says `made`. The second time, the folder already exists, `mkdir` fails, and `echo` never runs. On the keyboard, `&` is **Shift + 7**.",
+    "quirk": "Old Windows PowerShell (version 5) refuses && on one line. Git Bash, a Mac and PowerShell 7 accept it.",
+    "note": "only if it worked",
+    "doodle": "sparkle"
+  },
+  {
+    "id": "git-streams-010",
+    "type": "quiz",
+    "topic": "streams",
+    "level": 1,
+    "hook": "Delete old's text files, never by accident in the wrong folder.",
+    "options": [
+      "cd old && rm *.txt",
+      "rm *.txt && cd old",
+      "cd old | rm *.txt",
+      "cd old > rm *.txt"
+    ],
+    "answer": "cd old && rm *.txt",
+    "explanation": "If cd fails, say from a typo, && stops and rm never runs. Typed as two plain lines, rm would run in the folder you're still in and delete those files instead.",
+    "body": "Put `&&` between steps whenever a later step only makes sense if the earlier one worked. A pipe doesn't help here: `cd` prints nothing to pass on, and `rm` would run anyway. And `>` would just make a file called `rm`.",
+    "note": "safety catch",
+    "doodle": "heart"
+  },
+  {
+    "id": "git-streams-011",
+    "type": "order",
+    "topic": "streams",
+    "level": 1,
+    "hook": "Make a folder, step in, add a bill, list it, ask where.",
+    "code": "mkdir bills && cd bills\necho 40 > chai.txt\nls\npwd",
+    "output": "chai.txt\n/home/riya/bills",
+    "explanation": "mkdir and cd share a line, so cd only runs once the folder exists. Then echo makes the bill inside it, ls lists it, and pwd shows you're in bills."
+  },
+  {
+    "id": "git-streams-012",
+    "type": "predict",
+    "topic": "streams",
+    "level": 2,
+    "mood": "arcade",
+    "hook": "Boss round: a hidden error, then && and a line count.",
+    "start": "shop-folder",
+    "code": "cat nope 2> err.txt && echo ok\nwc -l err.txt",
+    "options": [
+      "1 err.txt",
+      "ok\n1 err.txt",
+      "ok\n0 err.txt",
+      "cat: nope: No such file or directory\n1 err.txt"
+    ],
+    "answer": "1 err.txt",
+    "explanation": "2> hid the error in err.txt, but cat still failed, so && skipped the echo. Hiding an error doesn't make it a success. err.txt holds that one error line."
+  },
+  {
+    "id": "git-streams-013",
+    "type": "syntax",
+    "topic": "streams",
+    "level": 1,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: split the output from the errors, then use &&.",
+    "code": "mkdir err-test\ncd err-test\necho chai > menu.txt\ncat menu.txt nope.txt > all.txt\ncat all.txt\ncat nope.txt 2> err.txt\necho $?\ncat err.txt\nmkdir bills && echo made\nmkdir bills && echo made\ncd ..\nrm -r err-test",
+    "output": "cat: nope.txt: No such file or directory\nchai\n1\ncat: nope.txt: No such file or directory\nmade\nmkdir: cannot create directory ‘bills’: File exists",
+    "body": "Open a terminal (Terminal on a Mac, Git Bash on Windows) and type these one at a time. Watch which messages skip the `>` arrow, which ones `2>` catches, and how `&&` refuses the second `echo`. The last two lines tidy up the practice folder.",
+    "doodle": "idea"
+  }
+]
