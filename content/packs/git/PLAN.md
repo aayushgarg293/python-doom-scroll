@@ -12,11 +12,14 @@ why, init, status, add, commit, log), 18–22 (77 cards: diff,
 .gitignore, branches, merge, conflicts) and 23–26 (63 cards: undo,
 remotes, pull requests, and the 8-part team-day series), and 39 facts:
 394 cards. Stage 2 (topics 27–44: terminal power tools, then Git day to
-day) is planned below; wave 6 is next. The pack is in the app: the picker shows it, cards draw the `$ `
+day) is planned below. Wave 6 is written: topics 27–31 (68 cards: head,
+tail and wc, wildcards, grep, pipes, sort and uniq) and 6 facts, so the
+pack has 468 cards. Wave 7 is next: `2>`, find, scripts, shortcuts and
+the order-report series. The pack is in the app: the picker shows it, cards draw the `$ `
 prompt, the starting point ("STARTING POINT" above the code) and, where a
 card shows ●●●●●●●, the pack's `maskNote`.
 
-Lessons from waves 1–5, for the next writers:
+Lessons from waves 1–6, for the next writers:
 - Check with the Git CI uses (2.56.1 in December 2026). Messages and date
   formats change between versions: 2.43 and 2.56 already differ. The checker
   prints the version it ran with.
@@ -103,6 +106,24 @@ Lessons from waves 1–5, for the next writers:
 - In a series, each part's hidden `setup` replays every earlier part, so
   any part stands alone; keep branch names and commit messages identical
   from part to part.
+- Only `body` is drawn with markdown. Hooks, explanations, notes, scenes,
+  quirks and quiz options are plain text, so the checker refuses a
+  backtick or `**` there (34 terminal cards had shown them as is).
+- A learner sees a setup's `says` line, never its files. `shop-orders`
+  lists its orders there; a card about other contents uses `files` or its
+  own `scene`.
+- The checker runs code with `bash -c`, where `!` is never a history
+  shortcut, but a learner's terminal expands it (`"#!/bin/bash"` gives
+  `event not found`). So a typed `!` outside single quotes is refused.
+- `find` lists files in the disk's order, so a shown `find` ends in
+  `| sort`; inside a repo it also lists `.git`'s object files (refused
+  as ids). `which`, `man`, `ps`, `df` and `du` are refused (they depend on
+  the machine). `history` prints nothing in the checker.
+- GNU pads `wc` without a file name and `uniq -c` counts (7 wide); a Mac
+  pads differently (quirk). `sort` follows the language settings, so
+  sorted words stay lower-case. `sort -rn` puts ties in reverse A to Z.
+- Long pipelines pass 34 characters quickly: split them with in-between
+  files on order cards, or show the one-liner in options and bodies.
 
 ## Who it's for
 
