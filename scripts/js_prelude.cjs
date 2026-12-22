@@ -33,3 +33,8 @@ if (seed !== undefined && seed !== '') {
 if (process.env.CARD_TRACE) {
   require('./js_trace.cjs');
 }
+
+// Browser cards: a page (index.html) in the card's folder means main.js runs on it (scripts/js_browser.cjs).
+if (require('node:fs').existsSync('index.html')) {
+  require('./js_browser.cjs');
+}

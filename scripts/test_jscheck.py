@@ -291,6 +291,94 @@ class Trace(unittest.TestCase):
         self.assertTrue(has(errors, "no Math.random, timers or Date"), errors)
 
 
+PAGE_END = '<script src="main.js"></script>'
+
+
+def browser(code: str, html: str, **extra) -> list[str]:
+    files = {"index.html": html + "\n" + PAGE_END + "\n", **extra.pop("more_files", {})}
+    return check(type="syntax", code=code, body="b", files=files, **extra)
+
+
+@unittest.skipIf(vc.node_path() is None, "Node isn't installed")
+class Browser(unittest.TestCase):
+    COUNTER = (
+        "let cups = 0;\nconst count = document.querySelector('#count');\n"
+        "document.querySelector('#add').addEventListener('click', () => {\n  cups += 1;\n  count.textContent = cups;\n});"
+    )
+    COUNTER_PAGE = '<button id="add">Add</button>\n<p id="count">0</p>'
+
+    def test_the_code_reads_the_page(self):
+        code = "const title = document.querySelector('#title');\nconsole.log(title.textContent);"
+        self.assertEqual(browser(code, '<h1 id="title">Chai menu</h1>', output="Chai menu"), [])
+
+    def test_clicks_and_the_page_afterwards(self):
+        page = '<button id="add">Add</button>\n<p id="count">2</p>'
+        clicks = [{"click": "#add"}, {"click": "#add"}]
+        self.assertEqual(browser(self.COUNTER, self.COUNTER_PAGE, actions=clicks, page=page), [])
+
+    def test_a_wrong_page_shows_the_real_one(self):
+        errors = browser(self.COUNTER, self.COUNTER_PAGE, actions=[{"click": "#add"}], page="<p>nope</p>")
+        self.assertTrue(has(errors, 'which is:\n<button id="add">Add</button>\n<p id="count">1</p>'), errors)
+
+    def test_typing_fires_input(self):
+        code = ("const name = document.querySelector('#name');\nname.addEventListener('input', () => {\n"
+                "  console.log(`Hi ${name.value}`);\n});")
+        html = '<input id="name">'
+        self.assertEqual(browser(code, html, actions=[{"type": "Riya", "into": "#name"}], output="Hi Riya"), [])
+
+    def test_a_list_built_by_the_code_is_laid_out_like_devtools(self):
+        code = ("const menu = document.querySelector('#menu');\nfor (const dish of ['chai', 'vada']) {\n"
+                "  const item = document.createElement('li');\n  item.textContent = dish;\n  menu.append(item);\n}")
+        page = '<h1>Menu</h1>\n<ul id="menu">\n  <li>chai</li>\n  <li>vada</li>\n</ul>'
+        self.assertEqual(browser(code, '<h1>Menu</h1>\n<ul id="menu"></ul>', page=page), [])
+
+    def test_fetch_reads_the_cards_own_files(self):
+        code = ("const res = await fetch('menu.json');\nconst menu = await res.json();\nconsole.log(menu.chai);\n"
+                "const gone = await fetch('old.json');\nconsole.log(gone.ok, gone.status);")
+        menu = {"menu.json": '{"chai": 15}\n'}
+        self.assertEqual(browser(code, "<h1>Menu</h1>", output="15\nfalse 404", more_files=menu), [])
+
+    def test_fetch_never_leaves_the_card(self):
+        code = "await fetch('https://example.com/menu.json');"
+        self.assertEqual(browser(code, "<h1>Menu</h1>", error="TypeError"), [])
+
+    def test_an_error_in_a_click_handler_is_a_crash(self):
+        code = "document.querySelector('#add').addEventListener('click', () => {\n  null.cups;\n});"
+        errors = browser(code, '<button id="add">Add</button>', actions=[{"click": "#add"}], error="TypeError")
+        self.assertEqual(errors, [])
+
+    def test_a_click_crash_reads_like_the_browser_console(self):
+        code = "const add = document.querySelector('#add');\nadd.addEventListener('click', () => {\n  console.log(cups);\n});"
+        card = {"files": {"index.html": '<button id="add">Add</button>\n' + PAGE_END + "\n"}, "actions": [{"click": "#add"}]}
+        self.assertEqual(
+            vc.card_traceback(JS, card, code),
+            "Uncaught ReferenceError: cups is not defined\n    at HTMLButtonElement.<anonymous> (main.js:3:15)",
+        )
+
+    def test_clicking_something_that_isnt_there(self):
+        errors = browser("console.log(1);", "<h1>Menu</h1>", actions=[{"click": "#add"}], output="1")
+        self.assertTrue(has(errors, "nothing on the page matches #add"), errors)
+
+    def test_the_page_must_load_main_js(self):
+        report = Report()
+        vc.check_runner_fields({"files": {"index.html": "<h1>Menu</h1>\n"}}, "t", "javascript", report)
+        self.assertTrue(has(report.errors, "its last line is <script"), report.errors)
+
+    def test_actions_need_a_page_and_a_javascript_pack(self):
+        report = Report()
+        vc.check_runner_fields({"actions": [{"click": "#add"}]}, "t", "javascript", report)
+        self.assertTrue(has(report.errors, "'actions' needs a page"), report.errors)
+        report = Report()
+        vc.check_runner_fields({"page": "<p>1</p>"}, "t", "python", report)
+        self.assertTrue(has(report.errors, "'page' is for browser cards"), report.errors)
+
+    def test_actions_are_simple(self):
+        report = Report()
+        card = {"files": {"index.html": "<h1>Menu</h1>\n" + PAGE_END}, "actions": [{"click": "div > p"}]}
+        vc.check_runner_fields(card, "t", "javascript", report)
+        self.assertTrue(has(report.errors, "with a simple selector"), report.errors)
+
+
 class Blocks(unittest.TestCase):
     def test_a_closing_brace_belongs_to_its_block(self):
         lines = ["if (a) {", "  b();", "}", "if (c) {", "  d();", "}"]

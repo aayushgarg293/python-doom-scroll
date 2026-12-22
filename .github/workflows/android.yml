@@ -40,6 +40,9 @@ jobs:
           node-version: '26'
           cache: npm
 
+      # jsdom (a dev dependency) is the pretend browser JavaScript browser cards run in.
+      - run: npm ci
+
       # ruff checks Python pick cards; DuckDB is the second database SQL cards are cross-checked in.
       - name: Install the card checker's tools
         run: python -m pip install -r requirements-dev.txt -r scripts/requirements.txt
@@ -49,8 +52,6 @@ jobs:
 
       - name: Test the card checker
         run: python -m unittest discover -s scripts -p 'test_*.py'
-
-      - run: npm ci
 
       - name: Type check
         run: npm run typecheck

@@ -93,7 +93,10 @@ For each pack in content/packs/<id>/ this script:
     elsewhere), since console.log's formatting can change between versions.
     A `traceback` is what Node prints as the code crashes (the prelude steps
     aside for that run), compared exactly once the card's folder is trimmed
-    from paths and Node's own frames and version line are left out;
+    from paths and Node's own frames and version line are left out. A card
+    whose files hold an index.html is a browser card: main.js runs on that page,
+    built in jsdom (scripts/js_browser.cjs); its `actions` (clicks, typing) run
+    once the script has settled, and its `page` must be the page afterwards;
   * SQL packs ("runner": "sql"): loads the pack's dataset and runs every
     card's SQL on a fresh in-memory copy of it, with SQLite as the reference
     and cross-checks that the result is the same in the ways PostgreSQL and
@@ -149,9 +152,14 @@ OPTIONAL_FIELDS = {
     "mood", "note", "doodle", "proof", "fix", "files", "series", "added", "seed", "image", "traceback",
     "alt", "rule", "judgement", "before", "pytest", "mypy", "memory", "version",
     "watch", "rows", "blank",  # trace cards only
+    "actions", "page",  # browser cards (JavaScript packs) only
     "setup", "tables", "quirk",  # SQL packs only
 }
 TRACE_ONLY_FIELDS = {"watch", "rows", "blank"}
+BROWSER_FIELDS = {"actions", "page"}
+BROWSER_PAGE = "index.html"
+ACTIONS_MAX = 4
+SELECTOR_MAX_CHARS = 20
 SQL_ONLY_FIELDS = {"setup", "tables", "quirk"}
 PYTHON_ONLY_FIELDS = {"traceback", "alt", "rule", "judgement", "before", "pytest", "mypy", "memory", "version"} | TRACE_ONLY_FIELDS
 QUIRK_MAX_WORDS = 25
@@ -212,6 +220,9 @@ RUNNERS = {
 }
 JS_PRELUDE = Path(__file__).resolve().parent / "js_prelude.cjs"
 JS_ERROR_MARK = re.compile(r"^@@card-error (.+)$", re.M)
+# scripts/js_browser.cjs: the page after a browser card's run, and why a browser card couldn't run.
+JS_PAGE_MARK = re.compile(r"^@@card-page (.+)$", re.M)
+JS_BROWSER_MARK = re.compile(r"^@@card-browser (.+)$", re.M)
 # JavaScript that can print differently from run to run: random numbers, timers, the clock.
 JS_UNSTEADY = re.compile(r"\bMath\.random\b|\bset(?:Timeout|Interval)\b|\bDate\b|\bperformance\b")
 NODE_MAJOR = 26  # CI pins this Node version (.github/workflows); console.log's formatting can change between majors
@@ -347,6 +358,9 @@ def error_name(stderr: str) -> str:
 
 def last_error_line(stderr: str, status: int) -> str:
     """One line saying how code crashed, for messages."""
+    browser = JS_BROWSER_MARK.findall(stderr)
+    if browser:
+        return browser[-1].strip()
     name = error_name(stderr)
     if JS_ERROR_MARK.search(stderr):
         return name
@@ -376,6 +390,22 @@ def node_status() -> tuple[str, str] | None:
         msg = (f"JavaScript cards are checked on Node {NODE_MAJOR}, but this is Node {version}: "
                "console.log may format some values differently")
         return ("error", msg) if os.environ.get("CI") else ("warn", msg)
+    return None
+
+
+def page_after(stderr: str) -> str | None:
+    """A browser card's page after its run, as scripts/js_browser.cjs wrote it."""
+    found = JS_PAGE_MARK.findall(stderr)
+    return json.loads(found[-1]) if found else None
+
+
+def reader_input(card: dict) -> str | None:
+    """What the reader does while the code runs: typing for input() (stdin), or a browser card's
+    clicks and typing (actions), which reach scripts/js_browser.cjs the same way."""
+    if "stdin" in card:
+        return card["stdin"]
+    if isinstance(card.get("actions"), list):
+        return json.dumps(card["actions"])
     return None
 
 
@@ -445,11 +475,11 @@ def clean_node_says(stderr: str) -> str:
 def card_traceback(runner: list[str], card: dict, code: str) -> str:
     """The cleaned traceback of a card's code, or '' if it runs without crashing."""
     if runner is JS_RUNNER:
-        status, _, stderr = run_once(runner, code, None, card.get("files"), card.get("seed"), plain_crash=True)
+        status, _, stderr = run_once(runner, code, reader_input(card), card.get("files"), card.get("seed"), plain_crash=True)
         return clean_node_says(stderr) if status not in (0, -1) else ""
     files = dict(card.get("files") or {})
     files["main.py"] = code
-    status, _, stderr = run_once(runner, TRACEBACK_WRAPPER, card.get("stdin"), files, card.get("seed"))
+    status, _, stderr = run_once(runner, TRACEBACK_WRAPPER, reader_input(card), files, card.get("seed"))
     return clean_traceback(stderr) if status != 0 else ""
 
 
@@ -865,13 +895,13 @@ def check_pick(card: dict, where: str, runner: list[str], report: Report, show: 
     code, alt, answer = card.get("code"), card.get("alt"), card.get("answer")
     if not (isinstance(code, str) and isinstance(alt, str) and answer in ("A", "B")):
         return
-    status, stdout, stderr = run_code(runner, alt, card.get("stdin"), card.get("files"), f"{where} (B)", report)
+    status, stdout, stderr = run_code(runner, alt, reader_input(card), card.get("files"), f"{where} (B)", report)
     if show:
         print(f"--- {where} (B)\n{printed(stdout)}")
     if status != 0:
         last = stderr.strip().splitlines()[-1] if stderr.strip() else "exit " + str(status)
         report.error(where, f"snippet B (alt) crashed: {last}")
-    a_status, a_out, _ = run_code(runner, code, card.get("stdin"), card.get("files"))
+    a_status, a_out, _ = run_code(runner, code, reader_input(card), card.get("files"))
     if status == 0 and a_status == 0 and printed(a_out) != printed(stdout):
         report.error(where, f"A prints {printed(a_out)!r} but B prints {printed(stdout)!r}: a pick is about reading, so both must print the same")
 
@@ -1071,7 +1101,7 @@ def card_memory(runner: list[str], card: dict, code: str) -> dict | None:
     """The picture of memory when a card's code ends (see MEMORY_WRAPPER), or None if it couldn't be taken."""
     files = dict(card.get("files") or {})
     files["main.py"] = code
-    _, _, stderr = run_once(runner, MEMORY_WRAPPER, card.get("stdin"), files, card.get("seed"))
+    _, _, stderr = run_once(runner, MEMORY_WRAPPER, reader_input(card), files, card.get("seed"))
     marker = stderr.rfind("@@MEMORY@@")
     if marker < 0:
         return None
@@ -1140,7 +1170,7 @@ def check_before(card: dict, where: str, runner: list[str], report: Report) -> N
     before, code = card.get("before"), card.get("code")
     if not (isinstance(before, str) and isinstance(code, str)):
         return
-    status, out, err = run_code(runner, before, card.get("stdin"), card.get("files"), f"{where} (before)", report, card.get("seed"))
+    status, out, err = run_code(runner, before, reader_input(card), card.get("files"), f"{where} (before)", report, card.get("seed"))
     if status != 0:
         last = err.strip().splitlines()[-1] if err.strip() else "exit " + str(status)
         report.error(where, f"the 'before' code crashed: {last}")
@@ -1153,10 +1183,12 @@ def check_code(card: dict, where: str, runner: list[str], report: Report, show: 
     if not isinstance(code, str):
         return
     seed = card.get("seed") if isinstance(card.get("seed"), int) else None
-    status, stdout, stderr = run_code(runner, code, card.get("stdin"), card.get("files"), where, report, seed)
+    status, stdout, stderr = run_code(runner, code, reader_input(card), card.get("files"), where, report, seed)
     shown = printed(stdout)
     if show:
         print(f"--- {where}\n{shown}" + (f"\n[crashed: {error_name(stderr)}]" if status != 0 else ""))
+        if page_after(stderr) is not None:
+            print("[page]\n" + str(page_after(stderr)))
         if status > 0:
             print("[traceback]\n" + card_traceback(runner, card, code))
 
@@ -1185,7 +1217,7 @@ def check_code(card: dict, where: str, runner: list[str], report: Report, show: 
     if ctype == "order" and status == 0 and shown == card.get("output"):
         lines = code.split("\n")
         for first, second, swapped in order_swaps(lines):
-            s_status, s_out, _ = run_code(runner, "\n".join(swapped), card.get("stdin"), card.get("files"))
+            s_status, s_out, _ = run_code(runner, "\n".join(swapped), reader_input(card), card.get("files"))
             if s_status == 0 and printed(s_out) == shown:
                 report.error(where, f"{first} and {second} can swap and it still prints the same: two right answers")
     if ctype == "predict" and not expected_error and "pytest" not in card:
@@ -1200,21 +1232,34 @@ def check_code(card: dict, where: str, runner: list[str], report: Report, show: 
     if ctype == "trace" and status == 0:
         if runner is JS_RUNNER:
             def run_trace(code: str, files: dict | None, spec: dict) -> tuple[int, str, str]:
-                return run_once(runner, code, None, files, seed, trace=spec)
+                return run_once(runner, code, reader_input(card), files, seed, trace=spec)
 
             tracecheck.check_run_js(card, where, run_trace, report, show)
         else:
             tracecheck.check_run(card, where, runner, run_once, report, show)
 
+    if isinstance(card.get("page"), str) and ctype != "bug" and status == 0:
+        check_page(card, where, page_after(stderr), report)
+
     fix = card.get("fix")
     if ctype == "bug" and isinstance(fix, str):
-        fix_status, fix_stdout, fix_stderr = run_code(runner, fix, card.get("stdin"), card.get("files"), f"{where} (fix)", report)
+        fix_status, fix_stdout, fix_stderr = run_code(runner, fix, reader_input(card), card.get("files"), f"{where} (fix)", report)
+        if isinstance(card.get("page"), str) and fix_status == 0:
+            check_page(card, where, page_after(fix_stderr), report)
         if show:
             print(f"--- {where} (fixed)\n{printed(fix_stdout)}")
         if fix_status != 0:
             report.error(where, f"the fixed code doesn't work either: {last_error_line(fix_stderr, fix_status)}")
         elif not expected_error and "pytest" not in card and "mypy" not in card and printed(fix_stdout) == shown:
             report.error(where, f"the fixed code prints the same as the broken code ({shown!r}), so there's no visible bug")
+
+
+def check_page(card: dict, where: str, real: str | None, report: "Report") -> None:
+    """A browser card's `page`: exactly the page after the run (on a bug card, after the fix's run)."""
+    if real is None:
+        report.error(where, "the page couldn't be read after the run")
+    elif real != card["page"]:
+        report.error(where, f"the page differs from what it is after the run, which is:\n{real}")
 
 
 def check_series(pack: dict, parts: dict[str, list[tuple[str, int, dict]]], where_pack: str, report: Report) -> None:
@@ -1278,8 +1323,52 @@ def check_manifest_look(pack: dict, where_pack: str, report: Report) -> None:
                     report.error(where_pack, f"'labels': unknown card type {key!r}")
 
 
+SCRIPT_TAG = '<script src="main.js"></script>'
+SELECTOR = re.compile(r"^[#.]?[A-Za-z][\w-]*$")
+
+
+def check_browser_fields(card: dict, where: str, report: Report) -> None:
+    """A browser card's page, actions and page afterwards (scripts/js_browser.cjs runs them)."""
+    page = card["files"][BROWSER_PAGE]
+    if not isinstance(page, str):
+        return
+    lines = [line.strip() for line in page.strip().split("\n")]
+    if lines[-1:] != [SCRIPT_TAG] or page.count("<script") != 1:
+        report.error(where, f"index.html loads its script the way a page does: its last line is {SCRIPT_TAG}, and no other <script>")
+    actions = card.get("actions")
+    if actions is not None:
+        if not isinstance(actions, list) or not 1 <= len(actions) <= ACTIONS_MAX:
+            report.error(where, f"'actions' must be a list of 1 to {ACTIONS_MAX} clicks or typings")
+        else:
+            for action in actions:
+                ok = isinstance(action, dict) and (
+                    (action.keys() == {"click"} and isinstance(action["click"], str) and SELECTOR.match(action["click"]))
+                    or (
+                        action.keys() == {"type", "into"}
+                        and isinstance(action["type"], str)
+                        and isinstance(action["into"], str)
+                        and SELECTOR.match(action["into"])
+                    )
+                )
+                if not ok:
+                    report.error(where, f"action {action!r}: write {{\"click\": \"#add\"}} or {{\"type\": \"Riya\", \"into\": \"#name\"}}, with a simple selector (#id, .class or a tag)")
+                elif len(action.get("click", action.get("into", ""))) > SELECTOR_MAX_CHARS:
+                    report.error(where, f"action {action!r}: keep the selector to {SELECTOR_MAX_CHARS} characters")
+    if "page" in card and (not isinstance(card["page"], str) or not card["page"].strip()):
+        report.error(where, "'page' must be the page's HTML after the run, as text (copy it from the checker's error)")
+
+
 def check_runner_fields(card: dict, where: str, runner_name: str | None, report: Report) -> None:
     """Fields a pack's language can't use."""
+    files = card.get("files") if isinstance(card.get("files"), dict) else {}
+    if runner_name != "javascript":
+        for field in sorted(BROWSER_FIELDS & card.keys()):
+            report.error(where, f"'{field}' is for browser cards, in JavaScript packs")
+    elif BROWSER_PAGE in files:
+        check_browser_fields(card, where, report)
+    else:
+        for field in sorted(BROWSER_FIELDS & card.keys()):
+            report.error(where, f"'{field}' needs a page: put an index.html in the card's 'files'")
     if runner_name == "javascript":
         for field in sorted(NOT_FOR_JS & card.keys()):
             why = {
