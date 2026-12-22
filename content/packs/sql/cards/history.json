@@ -539,5 +539,45 @@
     "note": "one wedge per month",
     "hook": "Florence Nightingale drew soldiers' deaths as wedges, one per month.",
     "body": "In the Crimean War, Florence Nightingale saw far more soldiers die of preventable diseases than of wounds. In 1858 she published charts with one wedge per month, coloured by cause of death, so anyone could see it. That year she became the Statistical Society of London's first woman member. In SQL: GROUP BY month, cause."
+  },
+  {
+    "id": "sql-history-058",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "question",
+    "note": "4 pieces of land, 7 bridges",
+    "hook": "Seven bridges, one walk, and the start of graph maths.",
+    "body": "The city of Königsberg had seven bridges joining two islands and the two river banks. Could you stroll across each bridge exactly once? In 1736 Leonhard Euler proved you can't. Only one thing mattered: which land each bridge joins. That idea started **graph theory**, dots joined by lines. In SQL, a table of (from, to) pairs stores the same picture."
+  },
+  {
+    "id": "sql-history-059",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "book",
+    "note": "every group has one parent",
+    "hook": "In 1735, a Swedish botanist sorted all of nature into a tree.",
+    "body": "Carl Linnaeus's book *Systema Naturae* split nature into three kingdoms: animals, plants and minerals. Each kingdom held classes, each class held orders, and so on down to single kinds. Every group sits inside exactly one bigger group, like a worker with one boss. Give each row its parent's id, and `WITH RECURSIVE` climbs from any group up to its kingdom."
+  },
+  {
+    "id": "sql-history-060",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "train",
+    "note": "who reports to whom",
+    "hook": "In 1855, an American railway drew its staff as a tree.",
+    "body": "Daniel McCallum ran the New York and Erie Railroad's daily work. He had a chart drawn of who reported to whom: one of the earliest known org charts. It looked like a tree, with the board of directors and president at the roots and branches reaching each line's local staff. In a table, each person's `boss_id` draws the same tree."
+  },
+  {
+    "id": "sql-history-061",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "idea",
+    "note": "no pencil, no paper",
+    "hook": "A famous shortest-route method was invented in 20 minutes, at a café.",
+    "body": "In 1956 Edsger Dijkstra was shopping in Amsterdam with his fiancée. Tired, they sat down at a café, and he worked out how to find the shortest route between two cities, without pencil or paper. He later called it a twenty-minute invention. It was published in 1959. In SQL, `WITH RECURSIVE` can follow roads one step at a time."
   }
 ]

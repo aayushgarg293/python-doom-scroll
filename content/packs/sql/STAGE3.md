@@ -330,6 +330,12 @@ wedge charts (057), the 200-day moving average (world-053), WMO climate
 normals (054), WHO growth-chart percentiles (055), Alastair Cook's 159 Tests
 in a row (056).
 
+Told in wave 12: the bridges of Königsberg (history-058), Linnaeus's tree
+of nature (059), McCallum's 1855 railway org chart (060), Dijkstra's
+twenty-minute invention (061), Google's "Did you mean: recursion"
+(world-057), India's PIN codes as a tree (058), Knight Capital's 2012
+deployment (059), Toy Story 2's deleted files (060).
+
 ## Not in stage 3
 
 Stored procedures, triggers, user accounts and permissions (GRANT), JSON

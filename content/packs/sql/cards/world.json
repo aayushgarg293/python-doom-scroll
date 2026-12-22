@@ -534,5 +534,45 @@
     "note": "159 Tests, no gaps",
     "hook": "One England batter never missed a Test for twelve years.",
     "body": "From May 2006 until he retired in September 2018, Alastair Cook played every one of England's Test matches: 159 in a row, the longest run ever. He passed Allan Border, who played 153 in a row for Australia, 1979 to 1994. To count a streak in SQL, `LAG()` checks that each match follows the one before with no gap."
+  },
+  {
+    "id": "sql-world-057",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "squiggle",
+    "note": "see: recursion",
+    "hook": "Search Google for \"recursion\" and it asks if you meant recursion.",
+    "body": "For years, typing *recursion* into Google has brought up a suggestion above the results: \"Did you mean: recursion\". Click it, and you land on the same page again. It's a joke: **recursion** means something defined using itself. A recursive SQL query does it on purpose, feeding its new rows back in until no more turn up."
+  },
+  {
+    "id": "sql-world-058",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "arrow",
+    "note": "starts with 11? Delhi",
+    "hook": "India's six-digit PIN code is a tree, read left to right.",
+    "body": "India Post brought in PIN (Postal Index Number) codes on 15 August 1972. The first digit names a zone: 1 to 8 are regions, 9 is the Army Postal Service. The first two digits pick a postal circle, the first three a sorting district, the last three a post office. Each digit goes one branch deeper, like a recursive query."
+  },
+  {
+    "id": "sql-world-059",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "bug",
+    "note": "try it, then COMMIT",
+    "hook": "One missed server cost a trading firm $440 million in 45 minutes.",
+    "body": "On 1 August 2012, Knight Capital put new trading code on eight servers, but missed one. A reused setting woke forgotten code on that server. In 45 minutes it made over 4 million trades and lost about $440 million. Trades can't be undone. A big UPDATE can: run it after BEGIN, check it with a SELECT, then COMMIT or ROLLBACK."
+  },
+  {
+    "id": "sql-world-060",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "heart",
+    "note": "test the restore",
+    "hook": "Toy Story 2's files were deleted. A copy at home saved them.",
+    "body": "In 1998, a delete command run by mistake on Pixar's computers began wiping the files for Toy Story 2. The backups had been failing, and nobody had noticed. Galyn Susman, working from home after having a baby, had a copy on her home computer. A backup only counts once you've tried restoring it. Database teams practise that."
   }
 ]
