@@ -589,5 +589,34 @@
     "doodle": "arrow",
     "hook": "India's government puts its data online for anyone to download.",
     "body": "data.gov.in, India's open government data platform, launched in 2012. It shares government datasets, collections of facts and figures, that anyone can download. Many come as CSV files: plain text where each line is one row of a table, and commas split it into columns. That's the kind of file you'll soon open with pandas."
+  },
+  {
+    "id": "py-world-066",
+    "type": "fact",
+    "topic": "world",
+    "level": 2,
+    "doodle": "book",
+    "hook": "The rules for JSON fit on a single page.",
+    "body": "A standard is an agreed rulebook, so every program does something the same way. JSON, a plain-text way to write data, became an internet standard in 2006 (RFC 4627) and an ECMA standard in 2013 (ECMA-404). Its grammar, the rules for what counts as valid JSON, fits on one page.",
+    "note": "one page of rules"
+  },
+  {
+    "id": "py-world-067",
+    "type": "fact",
+    "topic": "world",
+    "level": 2,
+    "doodle": "speech",
+    "hook": "Before JSON, programs swapped data wrapped in lots of tags.",
+    "body": "Before JSON took over, programs usually swapped data as XML. XML has been a standard, an agreed rulebook, since 1998, from the W3C, the group behind web standards. It wraps every value in named tags, like `<price>20</price>`. JSON says the same thing shorter: `\"price\": 20`."
+  },
+  {
+    "id": "py-world-068",
+    "type": "fact",
+    "topic": "world",
+    "level": 2,
+    "doodle": "tick",
+    "hook": "A statistician named the three steps behind every groupby.",
+    "body": "In 2011, Hadley Wickham, a statistician (someone who studies data with maths), published a paper: \"The Split-Apply-Combine Strategy for Data Analysis\". Split the rows into groups. Apply a sum or average to each group. Combine the answers. That's exactly what pandas' `groupby` does.",
+    "note": "split, apply, combine"
   }
 ]

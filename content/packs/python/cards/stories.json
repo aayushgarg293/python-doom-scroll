@@ -786,5 +786,24 @@
     "doodle": "squiggle",
     "hook": "CSV files are older than most programming languages used today.",
     "body": "CSV means \"comma-separated values\": plain text where each line is a row, and commas split it into columns. In 1972, IBM's Fortran compiler, the tool that turned Fortran code into steps its OS/360 computers could run, could already read comma-separated data. Yet CSV was only written down as a standard in 2005, in RFC 4180."
+  },
+  {
+    "id": "py-stories-086",
+    "type": "fact",
+    "topic": "stories",
+    "level": 2,
+    "doodle": "question",
+    "mood": "zine",
+    "hook": "JSON files can't hold a single comment. That's on purpose.",
+    "body": "A comment is a note for humans that the program skips, like Python's `# ...`. JSON has none. Douglas Crockford, who made JSON popular, left them out on purpose. He saw people using comments to hide instructions for the program reading the file. That would break the idea of JSON: plain data anyone can share."
+  },
+  {
+    "id": "py-stories-087",
+    "type": "fact",
+    "topic": "stories",
+    "level": 2,
+    "doodle": "squiggle",
+    "hook": "The language for asking databases questions had to change its name.",
+    "body": "A database is a program that stores lots of data in tables. SQL is the language for asking it questions, with GROUP BY and JOIN, like pandas' `groupby` and `merge`. It began at IBM in 1974 as SEQUEL, by Donald Chamberlin and Raymond Boyce. It was renamed because \"SEQUEL\" was already another company's trademark."
   }
 ]
