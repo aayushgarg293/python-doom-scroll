@@ -1,1 +1,513 @@
-[]
+[
+  {
+    "id": "dsa-backtracking-001",
+    "type": "syntax",
+    "topic": "backtracking",
+    "level": 2,
+    "hook": "Choose, explore, take it back: the whole trick in three moves.",
+    "code": "def toss(path, n):\n    if n == 0: return print(path)\n    for side in \"HT\":\n        path.append(side)\n        toss(path, n - 1)\n        path.pop()\ntoss([], 2)",
+    "output": "['H', 'H']\n['H', 'T']\n['T', 'H']\n['T', 'T']",
+    "body": "**Backtracking** builds an answer one choice at a time, here two coin tosses. **Choose**: `append` a side. **Explore**: recurse to make the rest of the choices. **Un-choose**: `pop` it off, so the next side starts clean. `return print(path)` prints a finished answer and ends that call. 2 sides, 2 tosses: 2 × 2 = 4 answers."
+  },
+  {
+    "id": "dsa-backtracking-002",
+    "type": "bug",
+    "topic": "backtracking",
+    "level": 2,
+    "hook": "Four lock codes expected. Why does each one get longer?",
+    "code": "def lock(path, n):\n    if n == 0: return print(*path)\n    for d in \"01\":\n        path.append(d)\n        lock(path, n - 1)\n    path.pop()\nlock([], 2)",
+    "fix": "def lock(path, n):\n    if n == 0: return print(*path)\n    for d in \"01\":\n        path.append(d)\n        lock(path, n - 1)\n        path.pop()\nlock([], 2)",
+    "output": "0 0\n0 0 1\n0 0 1 0\n0 0 1 0 1",
+    "explanation": "The pop sits outside the loop, so it runs once per call, not once per digit. Each new digit lands on top of the last. Un-choose right after every explore."
+  },
+  {
+    "id": "dsa-backtracking-003",
+    "type": "order",
+    "topic": "backtracking",
+    "level": 2,
+    "hook": "Rebuild the lock search so all four codes print.",
+    "code": "def lock(path, n):\n    if n == 0: return print(*path)\n    for d in \"01\":\n        path.append(d)\n        lock(path, n - 1)\n        path.pop()\nlock([], 2)",
+    "output": "0 0\n0 1\n1 0\n1 1",
+    "explanation": "The base case comes before the loop, or n would drop below 0 forever. Inside the loop it's always choose, explore, un-choose, in that order."
+  },
+  {
+    "id": "dsa-backtracking-004",
+    "type": "syntax",
+    "topic": "backtracking",
+    "level": 2,
+    "hook": "Every snack combo again, with one list doing all the work.",
+    "code": "def grow(items, i, path):\n    print(path)\n    for j in range(i, len(items)):\n        path.append(items[j])\n        grow(items, j + 1, path)\n        path.pop()\ngrow([\"tea\", \"bun\", \"jam\"], 0, [])",
+    "output": "[]\n['tea']\n['tea', 'bun']\n['tea', 'bun', 'jam']\n['tea', 'jam']\n['bun']\n['bun', 'jam']\n['jam']",
+    "body": "Subsets from topic 8, the backtracking way. Each call prints `path` as it stands: that's one subset. Then it tries adding each item from `i` on. Passing `j + 1` means deeper calls only look ahead, so bun, tea never shows up after tea, bun. Only one list ever exists, so nothing is copied. Still 2ⁿ subsets: 8 here."
+  },
+  {
+    "id": "dsa-backtracking-005",
+    "type": "predict",
+    "topic": "backtracking",
+    "level": 2,
+    "hook": "Print only the two-snack combos. Which ones come out?",
+    "code": "def grow(items, i, path):\n    if len(path) == 2: print(path)\n    for j in range(i, len(items)):\n        path.append(items[j])\n        grow(items, j + 1, path)\n        path.pop()\ngrow([\"tea\", \"bun\", \"jam\"], 0, [])",
+    "options": [
+      "['tea', 'bun']\n['tea', 'jam']\n['bun', 'jam']",
+      "['tea', 'bun']\n['bun', 'jam']",
+      "['tea', 'bun']\n['tea', 'jam']\n['bun', 'jam']\n['jam', 'tea']",
+      "['tea', 'bun']"
+    ],
+    "answer": "['tea', 'bun']\n['tea', 'jam']\n['bun', 'jam']",
+    "explanation": "The search still visits all 8 subsets; the if only picks which to print. Calls look ahead only, so jam, tea never comes up: 3 pairs."
+  },
+  {
+    "id": "dsa-backtracking-006",
+    "type": "predict",
+    "topic": "backtracking",
+    "level": 2,
+    "note": "one list, four arrows",
+    "hook": "Save each snack combo as you find it. What's saved?",
+    "files": {
+      "search.py": "saved = []\ndef grow(items, i, path):\n    saved.append(path)\n    for j in range(i, len(items)):\n        path.append(items[j])\n        grow(items, j + 1, path)\n        path.pop()\n"
+    },
+    "code": "from search import grow, saved\ngrow([\"tea\", \"bun\"], 0, [])\nprint(saved)",
+    "options": [
+      "[[], [], [], []]",
+      "[[], ['tea'], ['tea', 'bun'], ['bun']]",
+      "[['tea', 'bun']]",
+      "[[]]"
+    ],
+    "answer": "[[], [], [], []]",
+    "explanation": "saved.append(path) stores the list itself, not what's in it right now. All four entries are that one list, and the pops leave it empty.",
+    "memory": {
+      "names": {
+        "saved": 1
+      },
+      "objects": [
+        {
+          "type": "list",
+          "items": [
+            "#2",
+            "#2",
+            "#2",
+            "#2"
+          ]
+        },
+        {
+          "type": "list",
+          "items": []
+        }
+      ]
+    },
+    "body": "The picture shows it: four arrows from `saved`, all to one box. Every later `append` and `pop` changed that same box. To keep an answer, save a copy of it as it is now: `saved.append(path[:])`. A slice from start to end is a new list."
+  },
+  {
+    "id": "dsa-backtracking-007",
+    "type": "bug",
+    "topic": "backtracking",
+    "level": 2,
+    "hook": "Two opening pairs saved. Where did both partners go?",
+    "code": "path, saved = [\"Rohit\"], []\nfor partner in [\"Gill\", \"Virat\"]:\n    path.append(partner)\n    saved.append(path)\n    path.pop()\nprint(saved)",
+    "fix": "path, saved = [\"Rohit\"], []\nfor partner in [\"Gill\", \"Virat\"]:\n    path.append(partner)\n    saved.append(path[:])\n    path.pop()\nprint(saved)",
+    "output": "[['Rohit'], ['Rohit']]",
+    "explanation": "saved holds two arrows to the one path list, and pop() takes each partner back out of it. path[:] saves a copy that later pops can't touch."
+  },
+  {
+    "id": "dsa-backtracking-008",
+    "type": "syntax",
+    "topic": "backtracking",
+    "level": 2,
+    "hook": "eat, tea, ate: every order of three letters, found by trying.",
+    "code": "def perm(items, got, used):\n    if used == items: print(got)\n    for x in sorted(items - used):\n        used.add(x)\n        perm(items, got + x, used)\n        used.remove(x)\nperm(set(\"tea\"), \"\", set())",
+    "output": "aet\nate\neat\neta\ntae\ntea",
+    "body": "A **permutation** is one order of all the items. The set `used` holds the letters already placed; `items - used` is what's still free. Add a letter before going deeper, remove it after, so the next try can place it. Once all are used, `got` is a full order. 3 × 2 × 1 = 6 orders: 3! (*3 factorial*)."
+  },
+  {
+    "id": "dsa-backtracking-009",
+    "type": "trace",
+    "topic": "backtracking",
+    "level": 2,
+    "note": "one tick per order",
+    "hook": "Count every order of 3, 4, then 5 items. Fill the gap.",
+    "files": {
+      "perms.py": "def perm(n, used, tally):\n    if len(used) == n:\n        tally.append(1)\n    for x in set(range(n)) - used:\n        used.add(x)\n        perm(n, used, tally)\n        used.remove(x)\n"
+    },
+    "code": "from perms import perm\nfor n in range(3, 6):\n    tally = []\n    perm(n, set(), tally)\n    c = len(tally)",
+    "watch": [
+      "n",
+      "c"
+    ],
+    "rows": [
+      [
+        "–",
+        "–"
+      ],
+      [
+        "3",
+        "6"
+      ],
+      [
+        "4",
+        "24"
+      ],
+      [
+        "5",
+        "120"
+      ]
+    ],
+    "blank": [
+      3,
+      1
+    ],
+    "options": [
+      "120",
+      "25",
+      "60",
+      "32"
+    ],
+    "answer": "120",
+    "explanation": "Any of the 5 items can go first, then come all 24 orders of the other 4: 5 × 24 = 120. That's n!, and it grows faster than 2ⁿ.",
+    "body": "`perm` is the letter search with numbers 0 to n − 1 and no printing: each full order adds a tick to `tally`. Each row adds one item, and the count multiplies by the new n: 6, then 4 × 6, then 5 × 24. Trying every order is O(n!)."
+  },
+  {
+    "id": "dsa-backtracking-010",
+    "type": "quiz",
+    "topic": "backtracking",
+    "level": 2,
+    "hook": "More work: every order of 10 songs, or every pick from 20?",
+    "options": [
+      "Orders of 10",
+      "Picks from 20",
+      "About the same"
+    ],
+    "answer": "Orders of 10",
+    "explanation": "10! is 3,628,800 orders, but 2²⁰ is only 1,048,576 picks. n! outgrows 2ⁿ so fast that doubling the items doesn't catch up."
+  },
+  {
+    "id": "dsa-backtracking-011",
+    "type": "syntax",
+    "topic": "backtracking",
+    "level": 2,
+    "hook": "Two openers from four batters. Every pair, each one once.",
+    "code": "def pick(team, i, path, k):\n    if k == 0: return print(*path)\n    for j in range(i, len(team)):\n        path.append(team[j])\n        pick(team, j+1, path, k-1)\n        path.pop()\npick(\"RGVK\", 0, [], 2)",
+    "output": "R G\nR V\nR K\nG V\nG K\nV K",
+    "body": "A **combination** is a pick where order doesn't matter: R G and G R are one pair (R, G, V, K: Rohit, Gill, Virat, KL). `k` is how many are left to pick. The **start index** `i` makes each call look only at batters after the last one picked, so no pair comes up twice. 4 batters: 6 pairs."
+  },
+  {
+    "id": "dsa-backtracking-012",
+    "type": "trace",
+    "topic": "backtracking",
+    "level": 2,
+    "hook": "Each first batter brings its own pairs. Fill the gap.",
+    "code": "def picks(n, i, k):\n    if k == 0: return 1\n    ways = 0\n    for j in range(i, n):\n        ways += picks(n, j+1, k-1)\n    return ways\nprint(picks(4, 0, 2))",
+    "watch": [
+      "j",
+      "ways"
+    ],
+    "rows": [
+      [
+        "–",
+        "0"
+      ],
+      [
+        "0",
+        "3"
+      ],
+      [
+        "1",
+        "5"
+      ],
+      [
+        "2",
+        "6"
+      ],
+      [
+        "3",
+        "6"
+      ]
+    ],
+    "blank": [
+      2,
+      1
+    ],
+    "options": [
+      "5",
+      "6",
+      "4",
+      "2"
+    ],
+    "answer": "5",
+    "explanation": "Batter 1 (G) pairs only with those after it, V and K. That adds 2 to the 3 from R: 5. K, last, has nobody after it.",
+    "body": "`picks` counts the pairs instead of printing them: n batters numbered 0 to n − 1, `k` still to pick. The table follows the top call's loop, where `j` is the pair's first batter: R (0) pairs with 3 others, G (1) with 2, V (2) with 1."
+  },
+  {
+    "id": "dsa-backtracking-013",
+    "type": "bug",
+    "topic": "backtracking",
+    "level": 2,
+    "hook": "Four batters make six opening pairs. This counts sixteen.",
+    "code": "def picks(n, i, k):\n    if k == 0: return 1\n    ways = 0\n    for j in range(n):\n        ways += picks(n, j+1, k-1)\n    return ways\nprint(picks(4, 0, 2))",
+    "fix": "def picks(n, i, k):\n    if k == 0: return 1\n    ways = 0\n    for j in range(i, n):\n        ways += picks(n, j+1, k-1)\n    return ways\nprint(picks(4, 0, 2))",
+    "output": "16",
+    "explanation": "range(n) starts at 0 in every call, so the second pick looks back too: G R joins R G, and even R R counts. range(i, n) only looks ahead."
+  },
+  {
+    "id": "dsa-backtracking-014",
+    "type": "predict",
+    "topic": "backtracking",
+    "level": 2,
+    "hook": "Three batters from five. How many different trios?",
+    "code": "def picks(n, i, k):\n    if k == 0: return 1\n    ways = 0\n    for j in range(i, n):\n        ways += picks(n, j+1, k-1)\n    return ways\nprint(picks(5, 0, 3))",
+    "options": [
+      "10",
+      "60",
+      "15",
+      "125"
+    ],
+    "answer": "10",
+    "explanation": "In order, it's 5 × 4 × 3 = 60, but each trio turns up in 3! = 6 orders. Looking ahead keeps one of each: 60 / 6 = 10."
+  },
+  {
+    "id": "dsa-backtracking-015",
+    "type": "syntax",
+    "topic": "backtracking",
+    "level": 3,
+    "hook": "Pay 8 with coins of 2, 3 and 5. Every way.",
+    "code": "def pay(coins, left, path):\n    if left == 0: print(path)\n    if left <= 0: return\n    for j, c in enumerate(coins):\n        pay(coins[j:], left - c,\n            path + [c])\npay([2, 3, 5], 8, [])",
+    "output": "[2, 2, 2, 2]\n[2, 3, 3]\n[3, 5]",
+    "body": "**Combination sum**: which coins add up to a target, each usable again and again? `coins[j:]` keeps this coin and the ones after it: pick it again, but never an earlier one, so 2 3 3 can't return as 3 2 3. Past 0, a try just stops. `path + [c]` is a new list, so there's nothing to pop."
+  },
+  {
+    "id": "dsa-backtracking-016",
+    "type": "order",
+    "topic": "backtracking",
+    "level": 3,
+    "hook": "Rebuild the coin search so it finds every way to pay 6.",
+    "code": "def pay(coins, left, path):\n    if left == 0: print(path)\n    if left <= 0: return\n    for j, c in enumerate(coins):\n        pay(coins[j:], left - c,\n            path + [c])\npay([2, 3, 4], 6, [])",
+    "output": "[2, 2, 2]\n[2, 4]\n[3, 3]",
+    "explanation": "Print a hit before the stop check, or the return would come first and nothing would ever print. The stop check comes before the loop, or left would sink below 0 forever."
+  },
+  {
+    "id": "dsa-backtracking-017",
+    "type": "quiz",
+    "topic": "backtracking",
+    "level": 2,
+    "hook": "Target 8, and your coins already add up to 9. Keep going?",
+    "options": [
+      "No: coins only add, so back up",
+      "Yes: a later coin might fix it",
+      "Only if a 1 coin is left",
+      "Start again from zero"
+    ],
+    "answer": "No: coins only add, so back up",
+    "explanation": "No coin is negative, so a total past 8 can only grow. Stopping now is called pruning: cutting off a whole branch that can't hold an answer."
+  },
+  {
+    "id": "dsa-backtracking-018",
+    "type": "predict",
+    "topic": "backtracking",
+    "level": 3,
+    "hook": "Same coins, same answers. How many calls does each search make?",
+    "files": {
+      "plain.py": "def plain(coins, left):\n    n = 1  # this call\n    if left <= 0: return n\n    for j, c in enumerate(coins):\n        rest = coins[j:]\n        n += plain(rest, left - c)\n    return n\n",
+      "prune.py": "def prune(coins, left):\n    n = 1  # this call\n    for j, c in enumerate(coins):\n        if c > left: break\n        rest = coins[j:]\n        n += prune(rest, left - c)\n    return n\n"
+    },
+    "code": "from plain import plain\nfrom prune import prune\ncoins = [2, 3, 5]\nprint(plain(coins, 8))\nprint(prune(coins, 8))",
+    "options": [
+      "23\n13",
+      "13\n13",
+      "23\n23",
+      "8\n3"
+    ],
+    "answer": "23\n13",
+    "explanation": "plain makes a call for each of its 10 overshoots, and each one just returns. prune never makes them: 13 calls, the same 3 answers.",
+    "body": "Both count the calls of the coin search for 8. `plain` steps past the target and only then stops. `prune` needs the coins in order: as soon as a coin is bigger than what's left, `break`, since every coin after it is bigger too. It never makes a call that's already lost."
+  },
+  {
+    "id": "dsa-backtracking-019",
+    "type": "truefalse",
+    "topic": "backtracking",
+    "level": 2,
+    "hook": "Stopping once the total passes the target can lose an answer.",
+    "answer": "False",
+    "explanation": "With coins above 0, a total past the target never comes back down, so nothing beyond that point is an answer. Pruning only skips dead branches.",
+    "proof": "def pay(coins, left, cut):\n    if left < 0:\n        return []\n    if left == 0:\n        return [[]]\n    out = []\n    for j, c in enumerate(coins):\n        if cut and c > left:\n            break\n        for rest in pay(coins[j:], left - c, cut):\n            out.append([c] + rest)\n    return out\ncoins = [2, 3, 5, 7]\nprint(any(pay(coins, t, True) != pay(coins, t, False)\n          for t in range(1, 30)))"
+  },
+  {
+    "id": "dsa-backtracking-020",
+    "type": "syntax",
+    "topic": "backtracking",
+    "level": 2,
+    "hook": "Two 2s in the list, yet no subset shows up twice.",
+    "code": "def grow(a, path):\n    print(path)\n    for j, x in enumerate(a):\n        if j > 0 and x == a[j-1]:\n            continue\n        grow(a[j+1:], path + [x])\ngrow(sorted([2, 1, 2]), [])",
+    "output": "[]\n[1]\n[1, 2]\n[1, 2, 2]\n[2]\n[2, 2]",
+    "body": "Repeated items make repeated answers: [1, 2] would come once per 2. The fix: **sort** first, so equal items sit side by side. Then each call skips an item equal to the one just before it. The first 2 still gets tried; the second is only reached through it. 6 subsets instead of 8."
+  },
+  {
+    "id": "dsa-backtracking-021",
+    "type": "predict",
+    "topic": "backtracking",
+    "level": 2,
+    "hook": "Three identical coins. How many different handfuls can you grab?",
+    "code": "def grow(a, path):\n    print(path)\n    for j, x in enumerate(a):\n        if j > 0 and x == a[j-1]:\n            continue\n        grow(a[j+1:], path + [x])\ngrow([5, 5, 5], [])",
+    "options": [
+      "[]\n[5]\n[5, 5]\n[5, 5, 5]",
+      "[]\n[5]\n[5]\n[5]",
+      "[]\n[5, 5, 5]",
+      "[5]\n[5, 5]\n[5, 5, 5]"
+    ],
+    "answer": "[]\n[5]\n[5, 5]\n[5, 5, 5]",
+    "explanation": "In each call only the first 5 is tried; the others equal the one before. So it's none, one, two or three fives: 4 handfuls, not 2³ = 8."
+  },
+  {
+    "id": "dsa-backtracking-022",
+    "type": "truefalse",
+    "topic": "backtracking",
+    "level": 2,
+    "hook": "Word search may step on the same grid letter twice.",
+    "answer": "False",
+    "explanation": "Each cell is marked while the word runs through it, so the path can't step back onto it. CAC needs the one C twice, so it isn't found.",
+    "body": "**Word search**: start on a letter, then step up, down, left or right to the next one, like topic 12's grid. Mark the cell (`#`) before trying its four neighbours, and unmark it when you back out, so another path can still use it later.",
+    "proof": "g = {(0, 0): \"C\", (0, 1): \"A\",\n     (1, 0): \"S\", (1, 1): \"T\"}\nsteps = [(-1, 0), (1, 0), (0, -1), (0, 1)]\ndef find(word, r, c):\n    if g.get((r, c)) != word[0]:\n        return False\n    if len(word) == 1:\n        return True\n    g[r, c] = \"#\"\n    ok = any(find(word[1:], r + dr, c + dc)\n             for dr, dc in steps)\n    g[r, c] = word[0]\n    return ok\nassert find(\"CATS\", 0, 0)\nprint(find(\"CAC\", 0, 0))"
+  },
+  {
+    "id": "dsa-backtracking-023",
+    "type": "trace",
+    "topic": "backtracking",
+    "level": 3,
+    "note": "qs[row] = column",
+    "hook": "Four queens, none attacking another. Which first moves work?",
+    "files": {
+      "queens.py": "def safe(qs, c):\n    r = len(qs)  # the new row\n    for i, q in enumerate(qs):\n        d = r - i  # rows apart\n        if q in (c - d, c, c + d):\n            return False\n    return True\n",
+      "solver.py": "from queens import safe\ndef solve(qs, n):\n    if len(qs) == n: return 1\n    return sum(solve(qs + [c], n)\n               for c in range(n)\n               if safe(qs, c))\n"
+    },
+    "code": "from solver import solve\ntotal = 0\nfor c in range(4):\n    ways = solve([c], 4)\n    total += ways",
+    "watch": [
+      "c",
+      "ways",
+      "total"
+    ],
+    "rows": [
+      [
+        "–",
+        "–",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "1",
+        "1",
+        "1"
+      ],
+      [
+        "2",
+        "1",
+        "2"
+      ],
+      [
+        "3",
+        "0",
+        "2"
+      ]
+    ],
+    "blank": [
+      3,
+      1
+    ],
+    "options": [
+      "1",
+      "0",
+      "2",
+      "3"
+    ],
+    "answer": "1",
+    "explanation": "The board is the same in a mirror: a queen in column 2 mirrors one in column 1, which had exactly 1 way. 2 solutions in all.",
+    "body": "**N-Queens**: put n queens on an n × n board so no two share a row, column or diagonal. `qs` holds one column per row. `safe` checks the new queen against every queen above it. `solve` tries each safe column and backs out when a row has none. Here, the queen in row 0 goes in column `c`."
+  },
+  {
+    "id": "dsa-backtracking-024",
+    "type": "predict",
+    "topic": "backtracking",
+    "level": 3,
+    "hook": "Now a real chessboard: 8 queens. How many ways?",
+    "files": {
+      "queens.py": "def safe(qs, c):\n    r = len(qs)  # the new row\n    for i, q in enumerate(qs):\n        d = r - i  # rows apart\n        if q in (c - d, c, c + d):\n            return False\n    return True\n"
+    },
+    "code": "from queens import safe\ndef solve(qs, n):\n    if len(qs) == n: return 1\n    return sum(solve(qs + [c], n)\n               for c in range(n)\n               if safe(qs, c))\nprint(solve([], 8))",
+    "options": [
+      "92",
+      "8",
+      "64",
+      "4"
+    ],
+    "answer": "92",
+    "explanation": "One queen per row allows 8⁸, about 16.7 million boards, but safe drops a choice the moment it clashes. Only 92 boards make it all the way.",
+    "body": "The same search as the 4 × 4 board, with only n changed: this is the famous **eight queens puzzle**. Testing every board one by one would be slow. Backtracking drops a queen as soon as it clashes, so every board that starts that way is never built at all."
+  },
+  {
+    "id": "dsa-backtracking-025",
+    "type": "trace",
+    "topic": "backtracking",
+    "level": 3,
+    "mood": "arcade",
+    "hook": "Boss level: how many calls does pruning save?",
+    "files": {
+      "plain.py": "def plain(coins, left):\n    n = 1  # this call\n    if left <= 0: return n\n    for j, c in enumerate(coins):\n        rest = coins[j:]\n        n += plain(rest, left - c)\n    return n\n",
+      "prune.py": "def prune(coins, left):\n    n = 1  # this call\n    for j, c in enumerate(coins):\n        if c > left: break\n        rest = coins[j:]\n        n += prune(rest, left - c)\n    return n\n"
+    },
+    "code": "from plain import plain\nfrom prune import prune\ncoins = [2, 3, 5]\nfor target in [4, 8, 12]:\n    a = plain(coins, target)\n    b = prune(coins, target)",
+    "watch": [
+      "target",
+      "a",
+      "b"
+    ],
+    "rows": [
+      [
+        "–",
+        "–",
+        "–"
+      ],
+      [
+        "4",
+        "9",
+        "4"
+      ],
+      [
+        "8",
+        "23",
+        "13"
+      ],
+      [
+        "12",
+        "47",
+        "29"
+      ]
+    ],
+    "blank": [
+      1,
+      2
+    ],
+    "options": [
+      "4",
+      "9",
+      "5",
+      "3"
+    ],
+    "answer": "4",
+    "explanation": "prune(4) makes 4 calls: 4, then 2 and 0 (two 2s), then 1 (after a 3). plain also calls every overshoot, and the savings grow: 5, then 10, then 18.",
+    "body": "The two coin searches from before, on bigger targets: `a` counts plain's calls, `b` prune's. Follow `prune` for 4 by hand: at each step, which coins still fit? Every call that `plain` makes past the target, `prune` skips."
+  },
+  {
+    "id": "dsa-backtracking-026",
+    "type": "syntax",
+    "topic": "backtracking",
+    "level": 2,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: every word a phone keypad can spell from 23.",
+    "code": "keys = {\"2\": \"abc\", \"3\": \"def\"}\nout, path = [], []\ndef spell(digits, i):\n    if i == len(digits):\n        out.append(\"\".join(path))\n        return\n    for ch in keys[digits[i]]:\n        path.append(ch)\n        spell(digits, i + 1)\n        path.pop()\nspell(\"23\", 0)\nprint(out)",
+    "output": "['ad', 'ae', 'af', 'bd', 'be', 'bf', 'cd', 'ce', 'cf']",
+    "body": "Now type it into a real file. Digit `i` picks one of its letters, then the next call does the next digit. `\"\".join(path)` builds a new string, so it's a copy, safe from later pops. 3 letters a digit gives 3ⁿ words. Then add the rest of the keypad (`\"7\": \"pqrs\"`, `\"9\": \"wxyz\"` …) and try \"79\"."
+  }
+]
