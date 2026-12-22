@@ -312,6 +312,12 @@ Told in wave 10 (don't repeat): Lotus Improv and the PivotTable
 year 2038 problem (050), USS Yorktown's divide by zero (051), Excel's 29
 February 1900 (052).
 
+Told in wave 11: DiMaggio's 56-game streak (history-054), Gehrig and
+Ripken's games in a row (055), Galton and the percentile (056), Nightingale's
+wedge charts (057), the 200-day moving average (world-053), WMO climate
+normals (054), WHO growth-chart percentiles (055), Alastair Cook's 159 Tests
+in a row (056).
+
 ## Not in stage 3
 
 Stored procedures, triggers, user accounts and permissions (GRANT), JSON

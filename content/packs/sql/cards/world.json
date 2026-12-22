@@ -494,5 +494,45 @@
     "note": "1900 was no leap year",
     "hook": "Excel thinks 29 February 1900 happened. It didn't.",
     "body": "Excel stores each date as a day number: 1 January 1900 is day 1. It counts 29 February 1900 as day 60, though 1900 wasn't a leap year. Lotus 1-2-3, the leading spreadsheet of the 1980s, had this bug, and Microsoft copied it on purpose so day numbers matched. Databases get it right: after 28 February 1900 comes 1 March."
+  },
+  {
+    "id": "sql-world-053",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "arrow",
+    "note": "one wild day barely counts",
+    "hook": "Traders watch one smoothed line: the 200-day moving average.",
+    "body": "A share price jumps about every day. So many stock charts add a **moving average**: for each day, the average closing price over the last 200 trading days. One wild day barely moves it, so the trend shows through. In SQL: `AVG(price) OVER (ORDER BY day ROWS BETWEEN 199 PRECEDING AND CURRENT ROW)`, this row plus 199 before."
+  },
+  {
+    "id": "sql-world-054",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "sparkle",
+    "note": "normal moves every ten years",
+    "hook": "What counts as \"normal\" weather? A 30-year average, swapped each decade.",
+    "body": "\"Hotter than normal\" means hotter than a **climate normal**: a 30-year average, under World Meteorological Organization rules. Since 2021 the standard one is 1991 to 2020. After 2030 it moves to 2001 to 2030: a moving average stepping a decade at a time. For long-term warming, scientists also keep 1961 to 1990 as a fixed yardstick."
+  },
+  {
+    "id": "sql-world-055",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "heart",
+    "note": "not a score out of 100",
+    "hook": "A baby on the 75th percentile isn't scoring 75 out of 100.",
+    "body": "Doctors check a young child's height and weight against curves called percentiles. A child on the 75th is bigger than about 75 in 100 children of the same age and sex. The WHO charts for under-fives, released in 2006, came from about 8,500 children in six countries, Delhi among the sites. SQL's `NTILE(100)` sorts rows into 100 groups like these."
+  },
+  {
+    "id": "sql-world-056",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "cricket",
+    "note": "159 Tests, no gaps",
+    "hook": "One England batter never missed a Test for twelve years.",
+    "body": "From May 2006 until he retired in September 2018, Alastair Cook played every one of England's Test matches: 159 in a row, the longest run ever. He passed Allan Border, who played 153 in a row for Australia, 1979 to 1994. To count a streak in SQL, `LAG()` checks that each match follows the one before with no gap."
   }
 ]

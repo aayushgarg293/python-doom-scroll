@@ -499,5 +499,45 @@
     "note": "time zero: 1970",
     "hook": "Many computers count time as seconds since 1 January 1970.",
     "body": "Unix, a system built at Bell Labs, keeps time as one number: seconds since midnight on 1 January 1970, in **UTC**, the world's reference time. The first Unix manual, in 1971, counted sixtieths of a second, a counter that would fill up in just over two years. So Unix switched. Most databases can turn that number back into a date."
+  },
+  {
+    "id": "sql-history-054",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "star",
+    "note": "56, then it stopped",
+    "hook": "In 1941, one baseball player got a hit 56 games running.",
+    "body": "From 15 May to 16 July 1941, Joe DiMaggio of the New York Yankees got at least one hit in every game: 56 in a row. On 17 July, in Cleveland, the run ended. More than 80 years later, it's still the major league record. In SQL, `ROW_NUMBER()` helps find where each run starts and stops."
+  },
+  {
+    "id": "sql-history-055",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "tick",
+    "note": "one missed game ends it",
+    "hook": "Cal Ripken Jr. played 2,632 baseball games in a row.",
+    "body": "Lou Gehrig played 2,130 games in a row for the New York Yankees, a streak that ended in 1939. Many thought nobody would pass it. Cal Ripken Jr. of the Baltimore Orioles did, on 6 September 1995. His streak had begun on 30 May 1982. It reached 2,632 before he chose to sit out a game in September 1998."
+  },
+  {
+    "id": "sql-history-056",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "question",
+    "note": "90% fall below it",
+    "hook": "In 1884, visitors in London paid threepence to be measured.",
+    "body": "At London's International Health Exhibition in 1884, Francis Galton's laboratory measured the height, strength and eyesight of over 9,000 visitors. His 1885 report explained a new word: **percentile**. Line everyone up by one measure: the 90th percentile is the point 90% fall below. SQL's `NTILE(4)` lines rows up too, then splits them into quarters."
+  },
+  {
+    "id": "sql-history-057",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "heart",
+    "note": "one wedge per month",
+    "hook": "Florence Nightingale drew soldiers' deaths as wedges, one per month.",
+    "body": "In the Crimean War, Florence Nightingale saw far more soldiers die of preventable diseases than of wounds. In 1858 she published charts with one wedge per month, coloured by cause of death, so anyone could see it. That year she became the Statistical Society of London's first woman member. In SQL: GROUP BY month, cause."
   }
 ]
