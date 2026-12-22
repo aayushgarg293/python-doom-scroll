@@ -294,6 +294,16 @@
         "cobalt",
         "gulabi"
       ]
+    },
+    {
+      "id": "grep",
+      "title": "grep",
+      "order": 29,
+      "colors": [
+        "peacock",
+        "haldi",
+        "sindoor"
+      ]
     }
   ],
   "sprinkleTopics": [
@@ -389,6 +399,7 @@
     "cards/26-teamday.json",
     "cards/27-headtail.json",
     "cards/28-wildcards.json",
+    "cards/29-grep.json",
     "cards/history.json",
     "cards/world.json"
   ]

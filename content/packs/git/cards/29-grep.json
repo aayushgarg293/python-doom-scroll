@@ -1,0 +1,238 @@
+[
+  {
+    "id": "git-grep-001",
+    "type": "syntax",
+    "topic": "grep",
+    "level": 1,
+    "hook": "Ask a file one question: which lines say chai?",
+    "start": "shop-orders",
+    "code": "grep chai orders.txt",
+    "output": "chai\nchai\nchai\nchai",
+    "body": "`grep` searches a file for a word and prints every line that contains it, in the file's order. The other lines stay hidden. Here four of the eight orders were chai. Many terminals also colour the matching word, so it jumps out.",
+    "quirk": "Windows PowerShell has no grep (its cousin is Select-String). Use Git Bash, which has the real thing.",
+    "note": "only the chai lines",
+    "doodle": "chai"
+  },
+  {
+    "id": "git-grep-002",
+    "type": "predict",
+    "topic": "grep",
+    "level": 1,
+    "hook": "Search the price list for pav. What comes back?",
+    "files": {
+      "prices.txt": "chai 15\nsamosa 20\nvada pav 25\nlassi 40\n"
+    },
+    "code": "grep pav prices.txt",
+    "options": [
+      "vada pav 25",
+      "pav",
+      "vada pav",
+      "grep: pav: No such file or directory"
+    ],
+    "answer": "vada pav 25",
+    "explanation": "The word can sit anywhere in the line: start, middle or end. And grep always prints the whole line it found, so the price comes along too.",
+    "doodle": "samosa"
+  },
+  {
+    "id": "git-grep-003",
+    "type": "truefalse",
+    "topic": "grep",
+    "level": 1,
+    "hook": "grep Chai, with a capital C, finds the chai orders too.",
+    "start": "shop-orders",
+    "answer": "False",
+    "explanation": "To grep, C and c are different letters. No line says Chai, so it finds nothing and prints nothing at all: not even a message.",
+    "proof": "grep -q Chai orders.txt && echo True || echo False",
+    "note": "capitals count",
+    "doodle": "question"
+  },
+  {
+    "id": "git-grep-004",
+    "type": "syntax",
+    "topic": "grep",
+    "level": 1,
+    "hook": "One drink, three spellings. Add -i to catch them all.",
+    "files": {
+      "notes.txt": "Chai for table 2\nchai for table 4\nCHAI for table 6\n"
+    },
+    "code": "grep chai notes.txt\ngrep -i chai notes.txt",
+    "output": "chai for table 4\nChai for table 2\nchai for table 4\nCHAI for table 6",
+    "body": "Plain `grep chai` only matches small letters, so it finds one line. `-i` means **ignore case**: capitals and small letters count as the same, so `Chai`, `chai` and `CHAI` all match. Reach for it whenever you're not sure how something was typed.",
+    "note": "-i = ignore case"
+  },
+  {
+    "id": "git-grep-005",
+    "type": "quiz",
+    "topic": "grep",
+    "level": 1,
+    "mood": "zine",
+    "hook": "Where does a name as odd as grep come from?",
+    "options": [
+      "An old editor command, g/re/p: search and print",
+      "It's short for \"get right entries, please\"",
+      "It copies the sound of an old printer",
+      "Its inventor's surname was Grep"
+    ],
+    "answer": "An old editor command, g/re/p: search and print",
+    "explanation": "In ed, an early text editor, typing g/re/p meant \"globally search for a pattern and print the matching lines\". It was so handy that it became a command of its own in the early 1970s.",
+    "body": "The *re* stands for **regular expression**: a pattern that can be fancier than one word, like \"any line that starts with s\" or \"any line ending in a number\". Plain words take you a long way, so they're all you need for now.",
+    "doodle": "book"
+  },
+  {
+    "id": "git-grep-006",
+    "type": "predict",
+    "topic": "grep",
+    "level": 1,
+    "hook": "Add -c to grep. What does it show now?",
+    "start": "shop-orders",
+    "code": "grep -c samosa orders.txt",
+    "options": [
+      "2",
+      "samosa\nsamosa",
+      "orders.txt:2",
+      "8"
+    ],
+    "answer": "2",
+    "explanation": "-c means count: instead of printing the matching lines, grep prints how many there are. Two orders were samosa. With one file, it skips the file name.",
+    "doodle": "samosa"
+  },
+  {
+    "id": "git-grep-007",
+    "type": "predict",
+    "topic": "grep",
+    "level": 1,
+    "hook": "Nobody ordered coffee today. What does grep say about it?",
+    "start": "shop-orders",
+    "code": "grep coffee orders.txt\ngrep -c coffee orders.txt",
+    "options": [
+      "0",
+      "No lines match coffee\n0",
+      "orders.txt:0",
+      "grep: coffee: No such file or directory"
+    ],
+    "answer": "0",
+    "explanation": "When nothing matches, plain grep prints nothing: no message, no blank line. Silence is the answer. Only the -c line says it out loud: 0.",
+    "note": "silence means no match",
+    "doodle": "speech"
+  },
+  {
+    "id": "git-grep-008",
+    "type": "predict",
+    "topic": "grep",
+    "level": 1,
+    "hook": "Flip the search with -v. Which orders show up?",
+    "start": "shop-orders",
+    "code": "grep -v chai orders.txt",
+    "options": [
+      "samosa\nlassi\nvada pav\nsamosa",
+      "samosa\nlassi\nvada pav",
+      "chai\nchai\nchai\nchai",
+      "grep: invalid option -- 'v'"
+    ],
+    "answer": "samosa\nlassi\nvada pav\nsamosa",
+    "explanation": "-v keeps the lines that DON'T match: every order that isn't chai. grep never skips repeats, so both samosas appear, in the file's order.",
+    "note": "-v = everything else",
+    "doodle": "arrow"
+  },
+  {
+    "id": "git-grep-009",
+    "type": "bug",
+    "topic": "grep",
+    "level": 1,
+    "hook": "Two samosa orders, but the count says zero. Which line slipped?",
+    "start": "shop-orders",
+    "code": "grep -c chai orders.txt\ngrep -c Samosa orders.txt",
+    "fix": "grep -c chai orders.txt\ngrep -c samosa orders.txt",
+    "output": "4\n0",
+    "explanation": "The file says samosa, all small letters. Samosa with a capital S is a different word to grep, so it counts 0. Match the case, or add -i.",
+    "doodle": "bug"
+  },
+  {
+    "id": "git-grep-010",
+    "type": "syntax",
+    "topic": "grep",
+    "level": 1,
+    "hook": "Search every file at once, and grep says where it looked.",
+    "start": "shop-orders",
+    "code": "grep pav *.txt",
+    "output": "menu.txt:vada pav\norders.txt:vada pav\nprices.txt:vada pav 25",
+    "body": "The shell turns `*.txt` into all three file names, so grep searches each one. With more than one file, grep starts every line with the file's name and a colon, so you know which file each match came from.",
+    "note": "file name, colon, line",
+    "doodle": "star"
+  },
+  {
+    "id": "git-grep-011",
+    "type": "bug",
+    "topic": "grep",
+    "level": 1,
+    "hook": "Why is grep hunting for a file called pav?",
+    "start": "shop-orders",
+    "code": "grep chai prices.txt\ngrep vada pav prices.txt",
+    "fix": "grep chai prices.txt\ngrep \"vada pav\" prices.txt",
+    "output": "chai 15\ngrep: pav: No such file or directory\nprices.txt:vada pav 25",
+    "explanation": "A space splits words, so grep searched for vada in two files: pav and prices.txt. Quotes keep \"vada pav\" together as one thing to search for.",
+    "body": "grep takes the first word as what to look for and every word after it as a file. Unquoted, `vada pav` became a search for `vada` plus a missing file. That's also why the price line got a file name in front: grep thought it had two files."
+  },
+  {
+    "id": "git-grep-012",
+    "type": "syntax",
+    "topic": "grep",
+    "level": 1,
+    "hook": "Which line was that on? -n tells you.",
+    "start": "shop-orders",
+    "code": "grep -n samosa orders.txt",
+    "output": "2:samosa\n7:samosa",
+    "body": "`-n` puts each match's **line number** in front, then a colon. In a file with hundreds of lines, that tells you exactly where to look. Here the samosas were the 2nd and 7th orders of the day.",
+    "note": "line 2, line 7",
+    "doodle": "circle"
+  },
+  {
+    "id": "git-grep-013",
+    "type": "order",
+    "topic": "grep",
+    "level": 1,
+    "hook": "Into the shop, then lassi on the menu, its price, its orders.",
+    "start": "shop-orders",
+    "setup": "cd ..",
+    "scene": "You're in your home folder; chai-shop holds menu.txt, prices.txt and orders.txt.",
+    "code": "cd chai-shop\ngrep lassi menu.txt\ngrep lassi prices.txt\ngrep -c lassi orders.txt",
+    "output": "lassi\nlassi 40\n1",
+    "explanation": "cd comes first, or grep can't find the files. Then the menu line, the price line, and a count: lassi was ordered once.",
+    "doodle": "squiggle"
+  },
+  {
+    "id": "git-grep-014",
+    "type": "predict",
+    "topic": "grep",
+    "level": 2,
+    "mood": "arcade",
+    "hook": "Boss round: count the lines with the letter a in both files.",
+    "files": {
+      "menu.txt": "chai\nsamosa\nvada pav\nlassi\n",
+      "prices.txt": "chai 15\nsamosa 20\nvada pav 25\nlassi 40\n"
+    },
+    "code": "grep -c a *.txt",
+    "options": [
+      "menu.txt:4\nprices.txt:4",
+      "menu.txt:7\nprices.txt:7",
+      "8",
+      "menu.txt:0\nprices.txt:0"
+    ],
+    "answer": "menu.txt:4\nprices.txt:4",
+    "explanation": "A match can hide inside any word, and every item has an a. -c counts matching lines, not letters, so samosa's two a's still count once. Two files, so each count gets its file name."
+  },
+  {
+    "id": "git-grep-015",
+    "type": "syntax",
+    "topic": "grep",
+    "level": 1,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: make grep find, ignore case, count and flip.",
+    "code": "mkdir grep-test\ncd grep-test\necho chai > orders.txt\necho samosa >> orders.txt\necho Chai >> orders.txt\ngrep chai orders.txt\ngrep -i chai orders.txt\ngrep -c -i chai orders.txt\ngrep -n samosa orders.txt\ngrep -v chai orders.txt\ncd ..\nrm -r grep-test",
+    "output": "chai\nchai\nChai\n2\n2:samosa\nsamosa\nChai",
+    "body": "Open a terminal (Terminal on a Mac, Git Bash on Windows) and type these one at a time. Watch the capital-C `Chai` hide from plain grep, show up with `-i`, and sneak back in with `-v`. Then try a word that isn't there and enjoy the silence.",
+    "doodle": "idea"
+  }
+]
