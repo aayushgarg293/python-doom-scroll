@@ -423,6 +423,26 @@
         "neel",
         "sindoor"
       ]
+    },
+    {
+      "id": "numpy",
+      "title": "NumPy arrays",
+      "order": 43,
+      "colors": [
+        "mint",
+        "cobalt",
+        "gulabi"
+      ]
+    },
+    {
+      "id": "masks",
+      "title": "Shapes, masks & views",
+      "order": 44,
+      "colors": [
+        "sindoor",
+        "peacock",
+        "haldi"
+      ]
     }
   ],
   "sprinkleTopics": [
@@ -585,6 +605,8 @@
     "cards/42-projects4-2-money.json",
     "cards/42-projects4-3-myrange.json",
     "cards/42-projects4-4-logreader.json",
+    "cards/43-numpy.json",
+    "cards/44-masks.json",
     "cards/history.json",
     "cards/world.json",
     "cards/stories.json"
