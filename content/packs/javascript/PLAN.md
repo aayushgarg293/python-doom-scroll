@@ -543,10 +543,80 @@ pack picker with wave 1.
   `"sprinkleEvery": 5`), `index.ts`, and the pack in `content/packs/index.ts`.
 - **CLAUDE.md:** a short paragraph on JavaScript packs, as the SQL pack added.
 
-## Later: the browser
+## Stage 2: the browser (topics 17–22)
 
-A stage 2 for the web, once the beginner path feels good: the DOM
-(`document.querySelector`, `textContent`, events like a button click),
-`fetch` (light), and how a web page loads its script. The checker would run
-those cards in **jsdom**, a pretend browser for Node, so they stay "never
-wrong". Not in this version.
+Where JavaScript was born: a web page. After topic 16 the reader knows the
+language; now it moves things on a page. Same pace, mix and style as stage 1,
+with the page itself on the card.
+
+### How a browser card works
+
+- **The page:** a card whose `files` hold an `index.html` is a browser card.
+  The app shows the HTML as a labelled code block, then `main.js` under it.
+  Pages stay tiny (≤ 6 lines, a heading, a button, a list), and end with
+  `<script src="main.js"></script>`, the way a real page loads its script.
+- **Running it:** the checker builds the page in **jsdom**, a pretend browser
+  for Node, so `document` and `window` exist, then runs `main.js` with Node as
+  usual. Everything from stage 1 still works (Node says, traces, `seed`).
+- **Clicks and typing:** `actions`, run in order after the script: `{"click":
+  "#add"}` clicks the element, `{"type": "Riya", "into": "#name"}` sets an
+  input's value and fires its `input` event. Shown like `stdin`: "You type
+  Riya into #name, then click #add". At most 4.
+- **The page afterwards:** `page`, the body's HTML once the script and the
+  actions have run (the `<script>` tag left out), checked exactly. Shown as
+  "THE PAGE NOW" under the code (after the answer on predict cards). Answers
+  are still what `console.log` prints, so every card is checked the same way.
+- **fetch:** `fetch('menu.json')` gets the card's own file, the way a small
+  web server would; a missing file is a 404. Nothing goes out to the internet,
+  so no API keys and no surprises.
+- Not in this stage: CSS layout, `alert()`, page loads and `DOMContentLoaded`
+  (the script sits at the end of the body), frameworks.
+
+### 17. Meet the page (~20)
+
+HTML in two minutes: tags, `id`, `class`; the `<script>` tag at the end of
+the body; `document` is the page; `document.title`; DevTools' console as the
+`console.log` they already know. Facts: Tim Berners-Lee's first page, Netscape.
+
+### 18. Find things (~24)
+
+`document.querySelector('#bill')`, by tag, by class; `null` when nothing
+matches (and the TypeError after it); `querySelectorAll` and looping over it;
+`textContent` to read; `.value` of an input; ids are unique.
+
+### 19. Change the page (~26)
+
+Set `textContent`; `classList.add/remove/toggle`; `style.color`;
+`createElement`, `append`, `remove`; `innerHTML` and why `textContent` is
+safer for user text; building a list from an array (stage 1's loops pay off).
+
+### 20. Events (~28)
+
+`addEventListener('click', …)`; the handler runs later, not now; a counter;
+the event object, `event.target`; `input` events and live text; forms:
+`submit` and `preventDefault()`; one handler for many buttons. Bugs: calling
+the handler (`onClick()`) instead of passing it, a listener on `null`.
+
+### 21. fetch & JSON (~22)
+
+`fetch` returns a promise (stage 1's `async` pays off); `await res.json()`;
+`res.ok` and a 404; showing "Loading…" then the result; `try`/`catch` around
+it; `localStorage` to remember a value between visits.
+
+### 22. Mini projects (3 series, ~20)
+
+A tip calculator page, a to-do list, and a chai menu that loads from
+`menu.json`. Each ends with a try-it card: make `index.html` and `main.js`,
+open the page in a browser.
+
+### Waves
+
+| Wave | Topics | Cards (approx.) |
+|---|---|---|
+| 6 | 17 Meet the page, 18 Find things, 19 Change the page | 70 + 14 facts |
+| 7 | 20 Events, 21 fetch & JSON | 50 + 10 facts |
+| 8 | 22 Mini projects | 20 + 4 facts |
+
+Engine work first: jsdom in the checker (a dev dependency, so CI installs it
+before the card checks), `actions` and `page`, the fetch stand-in, and in the
+app the page's files shown as code, the actions line and "THE PAGE NOW".
