@@ -284,6 +284,16 @@
         "sindoor",
         "neel"
       ]
+    },
+    {
+      "id": "wildcards",
+      "title": "Wildcards",
+      "order": 28,
+      "colors": [
+        "haldi",
+        "cobalt",
+        "gulabi"
+      ]
     }
   ],
   "sprinkleTopics": [
@@ -378,6 +388,7 @@
     "cards/25-prs.json",
     "cards/26-teamday.json",
     "cards/27-headtail.json",
+    "cards/28-wildcards.json",
     "cards/history.json",
     "cards/world.json"
   ]

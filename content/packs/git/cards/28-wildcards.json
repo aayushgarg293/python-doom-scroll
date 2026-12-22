@@ -1,0 +1,197 @@
+[
+  {
+    "id": "git-wildcards-001",
+    "type": "syntax",
+    "topic": "wildcards",
+    "level": 1,
+    "hook": "One star, and ls shows only the text files.",
+    "start": "shop-orders",
+    "setup": "touch logo.png",
+    "scene": "In chai-shop: menu.txt, orders.txt, prices.txt and a picture, logo.png.",
+    "code": "ls\nls *.txt",
+    "output": "logo.png  menu.txt  orders.txt  prices.txt\nmenu.txt  orders.txt  prices.txt",
+    "body": "`*` is a **wildcard**: it stands for any characters at all. So `*.txt` means \"every name that ends in `.txt`\", and `logo.png` is left out. You don't have to type each name: one short pattern picks them all.",
+    "note": "* = anything",
+    "doodle": "star"
+  },
+  {
+    "id": "git-wildcards-002",
+    "type": "truefalse",
+    "topic": "wildcards",
+    "level": 1,
+    "hook": "In day*.txt, the star can stand for no letters at all.",
+    "answer": "True",
+    "proof": "touch day.txt\n[ \"$(echo day*.txt)\" = \"day.txt\" ] && echo True || echo False",
+    "explanation": "The star means any characters, and zero characters counts. So day*.txt matches day.txt as well as day1.txt and day10.txt.",
+    "body": "That's why `*.txt` finds `menu.txt`: the star covers `menu`. And `menu*` finds `menu.txt`, `menu-old.txt` and a file called just `menu`.",
+    "doodle": "sparkle"
+  },
+  {
+    "id": "git-wildcards-003",
+    "type": "syntax",
+    "topic": "wildcards",
+    "level": 1,
+    "hook": "echo shows the trick: the star becomes file names first.",
+    "start": "shop-orders",
+    "code": "echo *.txt",
+    "output": "menu.txt orders.txt prices.txt",
+    "body": "`echo` just prints the words it gets. It got three file names, not a star: the **shell** (the program reading what you type) swapped `*.txt` for the matching names, in A to Z order, before `echo` ran. With `ls *.txt` the same happens: `ls` never sees the star.",
+    "quirk": "In Windows PowerShell, echo *.txt prints *.txt: PowerShell leaves stars to each command. Git Bash expands them like here.",
+    "note": "the shell does it",
+    "doodle": "idea"
+  },
+  {
+    "id": "git-wildcards-004",
+    "type": "quiz",
+    "topic": "wildcards",
+    "level": 1,
+    "hook": "You type ls *.txt. Who turns the star into names?",
+    "options": [
+      "The shell, before ls even starts",
+      "ls, once it's running",
+      "Git, using its .gitignore rules",
+      "The file names themselves"
+    ],
+    "answer": "The shell, before ls even starts",
+    "explanation": "The shell expands the pattern first, then runs ls with the names it found. ls only ever gets menu.txt orders.txt prices.txt.",
+    "body": "That's why stars work with every command: `cat`, `cp`, `rm`, all of them. The `*.log` you met in `.gitignore` looks the same, but there it's Git that reads the pattern; on the command line, it's the shell.",
+    "doodle": "question"
+  },
+  {
+    "id": "git-wildcards-005",
+    "type": "predict",
+    "topic": "wildcards",
+    "level": 1,
+    "hook": "A question mark is a wildcard too. Which logs does it pick?",
+    "setup": "touch day1.log day2.log day10.log",
+    "scene": "Three files here: day1.log, day2.log and day10.log.",
+    "code": "ls day?.log",
+    "options": [
+      "day1.log  day2.log",
+      "day1.log  day10.log  day2.log",
+      "day10.log",
+      "ls: cannot access 'day?.log': No such file or directory"
+    ],
+    "answer": "day1.log  day2.log",
+    "explanation": "? stands for exactly one character. 1 and 2 are one character each; 10 is two, so day10.log doesn't fit.",
+    "body": "So `?` is the strict one and `*` the relaxed one. `day??.log` would find only `day10.log`, and `day*.log` would find all three.",
+    "note": "? = exactly one",
+    "doodle": "circle"
+  },
+  {
+    "id": "git-wildcards-006",
+    "type": "predict",
+    "topic": "wildcards",
+    "level": 1,
+    "hook": "Ask for files that aren't there. What does ls say?",
+    "start": "shop-orders",
+    "code": "ls *.csv",
+    "options": [
+      "ls: cannot access '*.csv': No such file or directory",
+      "ls: cannot access 'csv': No such file or directory",
+      "menu.txt  orders.txt  prices.txt"
+    ],
+    "answer": "ls: cannot access '*.csv': No such file or directory",
+    "explanation": "No name ends in .csv, so the shell had nothing to swap in. It handed ls the pattern as it was, and ls looked for a file really called *.csv.",
+    "body": "So a star in an error message is a clue: your pattern matched nothing. Check the spelling, or run `ls` to see what's really there.",
+    "quirk": "On a Mac, zsh refuses before ls runs: \"zsh: no matches found: *.csv\".",
+    "doodle": "squiggle"
+  },
+  {
+    "id": "git-wildcards-007",
+    "type": "syntax",
+    "topic": "wildcards",
+    "level": 1,
+    "hook": "Back up every text file with one short cp.",
+    "start": "shop-orders",
+    "code": "mkdir backup\ncp *.txt backup\nls backup",
+    "output": "menu.txt  orders.txt  prices.txt",
+    "body": "The shell turns the line into `cp menu.txt orders.txt prices.txt backup`: three files, copied into the folder named last. Stars work the same with `mv` and `rm`. Make the folder first: given several files, `cp` needs a folder to put them in.",
+    "doodle": "arrow"
+  },
+  {
+    "id": "git-wildcards-008",
+    "type": "bug",
+    "topic": "wildcards",
+    "level": 1,
+    "hook": "Riya only meant to delete her two drafts.",
+    "setup": "touch draft1.txt draft2.txt menu.txt logo.png",
+    "scene": "Here: draft1.txt, draft2.txt, menu.txt and logo.png.",
+    "code": "rm *.txt\nls",
+    "fix": "rm draft*.txt\nls",
+    "output": "logo.png",
+    "explanation": "*.txt matched every text file, menu.txt included, and rm deleted them all. draft*.txt matches only names starting with draft.",
+    "body": "A pattern picks everything it fits, not what you had in mind. `rm` never asks, and there's no bin to dig in. Before an `rm` with a star, run `ls` with the same pattern to see exactly what it will take.",
+    "note": "menu.txt gone too!",
+    "doodle": "bug"
+  },
+  {
+    "id": "git-wildcards-009",
+    "type": "order",
+    "topic": "wildcards",
+    "level": 1,
+    "hook": "See what the pattern catches, delete those, then look again.",
+    "setup": "touch mon.log tue.log menu.txt",
+    "scene": "Here: mon.log, tue.log and menu.txt.",
+    "code": "ls *.log\nrm *.log\nls",
+    "output": "mon.log  tue.log\nmenu.txt",
+    "explanation": "ls *.log shows exactly the files rm *.log will take. Happy with the list? Then delete, and ls again to check menu.txt is safe.",
+    "body": "This is the habit for stars: **`ls` the pattern first, then swap `ls` for `rm`**. Press the up arrow to bring the `ls` line back and change only the command, so the pattern stays exactly the one you checked.",
+    "note": "ls first, always",
+    "doodle": "tick"
+  },
+  {
+    "id": "git-wildcards-010",
+    "type": "predict",
+    "topic": "wildcards",
+    "level": 1,
+    "hook": "Put the star inside quotes. What does echo print now?",
+    "start": "shop-orders",
+    "code": "echo \"*.txt\"",
+    "options": [
+      "*.txt",
+      "menu.txt orders.txt prices.txt",
+      "\"*.txt\""
+    ],
+    "answer": "*.txt",
+    "explanation": "Quotes tell the shell to leave the text alone, so the star stays a star. echo gets *.txt and prints it; the quotes themselves aren't printed.",
+    "body": "Single quotes (`'*.txt'`) do the same. Quotes come in handy whenever a command should get the pattern itself instead of a list of names.",
+    "doodle": "speech"
+  },
+  {
+    "id": "git-wildcards-011",
+    "type": "predict",
+    "topic": "wildcards",
+    "level": 2,
+    "mood": "arcade",
+    "hook": "Boss round: move the one-digit day logs into old.",
+    "setup": "touch day1.log day2.log day10.log",
+    "scene": "Three files here: day1.log, day2.log and day10.log.",
+    "code": "mkdir old\nmv day?.log old\nls",
+    "options": [
+      "day10.log  old",
+      "old",
+      "day1.log  day2.log  old",
+      "day10.log"
+    ],
+    "answer": "day10.log  old",
+    "explanation": "day?.log became day1.log day2.log, so mv moved those two into old. day10.log has two digits, so it stays, next to the new old folder.",
+    "body": "The shell turned the line into `mv day1.log day2.log old`. `ls old` would now show `day1.log  day2.log`.",
+    "note": "count the digits"
+  },
+  {
+    "id": "git-wildcards-012",
+    "type": "syntax",
+    "topic": "wildcards",
+    "level": 1,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: catch files with stars, then tidy up the logs.",
+    "code": "mkdir practice\ncd practice\ntouch mon.log tue.log menu.txt\necho *.log\necho \"*.log\"\nls *.csv\nls *.log\nrm *.log\nls",
+    "output": "mon.log tue.log\n*.log\nls: cannot access '*.csv': No such file or directory\nmon.log  tue.log\nmenu.txt",
+    "body": "Open a terminal (Terminal on a Mac, Git Bash on Windows) and type these one at a time. It all happens in a new `practice` folder, so your own files are safe. See how `ls *.log` shows what `rm *.log` is about to take? Keep that habit.",
+    "quirk": "On a Mac, zsh answers ls *.csv with \"zsh: no matches found: *.csv\" instead.",
+    "doodle": "rocket"
+  }
+]
