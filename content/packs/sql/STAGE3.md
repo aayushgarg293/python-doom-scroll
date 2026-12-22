@@ -10,7 +10,7 @@ bulk**, SQL's **sharp corners**, and a look **inside** the database at how a
 query really runs. It ends with mini projects. The writers work from this
 file, so change it here first.
 
-**Status:** approved (open questions answered with the defaults below). Waves 10–12 are written: topics 22–27 (135 cards) and 24 facts, 779 cards in the pack. Wave 13 (topics 28–29) is being written.
+**Status:** approved (open questions answered with the defaults below). Waves 10–13 are written: topics 22–29 (184 cards) and 32 facts, 836 cards in the pack. Wave 14 (the projects) is next.
 
 ## What stays the same
 
