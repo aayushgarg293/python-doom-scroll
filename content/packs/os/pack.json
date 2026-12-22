@@ -154,7 +154,7 @@
     },
     {
       "id": "run",
-      "title": "Running python main.py",
+      "title": "Running python3 main.py",
       "order": 12,
       "colors": [
         "ink",

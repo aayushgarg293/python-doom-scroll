@@ -3,14 +3,13 @@
 The map for the OS pack, a pack of its own in the same app. The writers work
 from this file, so change it here first.
 
-**Status:** plan approved by Aayush (the `picture` field and merging the Git
-branch's shell runner too; tagline and size kept). Wave 0 is done: the
-simulators (`sim/`, tested by `scripts/test_os_sim.py`), the OS command runner
-(`scripts/oscheck.py`), `proof` on any card, the `source` and `simulated`
-rules, and `picture` in the app. Wave 1 (topics 1–2 and the first facts) is
-being written. The pack isn't in `content/packs/index.ts` yet, so the app
-doesn't show it; it also needs the Git chat's app work for shell packs (the
-`$ ` prompt and `scene` line).
+**Status:** all six waves are written and the pack is in the app (it's in
+`content/packs/index.ts`, so the pack picker shows it). A polish pass followed:
+four reviewers read the whole pack for wrong claims, terms used before they're
+taught, repeats and giveaways; their fixes are in, and five repeated cards were
+dropped. Options were also spread so the right answer sits evenly in each slot
+(the app shows options in stored order; 152 of 166 had it first). Pictures now
+shrink to fit their box on narrow phones.
 
 ## Who it's for
 
