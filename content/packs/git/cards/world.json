@@ -230,5 +230,34 @@
     "doodle": "speech",
     "hook": "Pro Git's rule for rebasing comes with a joke about family.",
     "body": "A rebase copies your commits as new ones, with new ids. So **Pro Git**, the free Git book, gives one rule: \"Do not rebase commits that exist outside your repository and that people may have based work on.\" Ignore it, the book jokes, and people will hate you, and friends and family will scorn you."
+  },
+  {
+    "id": "git-world-026",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "bug",
+    "hook": "Your GitHub password can't push code. It stopped working in 2021.",
+    "body": "On 13 August 2021, GitHub stopped accepting account passwords when Git talks to it. Instead, you use a **personal access token** (a long, random password made for one job, which you can cancel any time) or an **SSH key**. Type your normal password when `git push` asks, and GitHub replies that password support was removed."
+  },
+  {
+    "id": "git-world-027",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "note": "quality over quantity",
+    "doodle": "star",
+    "hook": "Every October, thousands send their first open-source pull request.",
+    "body": "**Hacktoberfest** began in 2014 as a small event run by DigitalOcean, a cloud company: send pull requests to open projects during October and earn a reward, for years a T-shirt. In 2020, a flood of junk pull requests annoyed project owners, so the rules changed. Projects now choose to join, and only pull requests their owners accept count."
+  },
+  {
+    "id": "git-world-028",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "note": "start here",
+    "doodle": "arrow",
+    "hook": "Not sure where to start helping a project? Look for this label.",
+    "body": "On GitHub, an **issue** is a note about a bug or an idea, and owners tag issues with **labels**. One label means *start here*: `good first issue`, a small job picked out for newcomers. GitHub uses it to suggest issues to beginners. It's polite to comment first that you'd like to try, so two people don't do the same job."
   }
 ]

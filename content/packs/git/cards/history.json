@@ -294,5 +294,34 @@
     "doodle": "question",
     "hook": "Linux 4.0 got its number from a vote, not big changes.",
     "body": "In February 2015, Linux had reached 3.19, and Linus Torvalds joked that he was close to running out of fingers and toes. So he asked people online: 3.20 or 4.0 next? Most voted for 4.0, which came out on 12 April 2015. He said the number meant little. Each Linux release has a Git tag, like `v4.0`."
+  },
+  {
+    "id": "git-history-033",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "note": "scrambled on the way",
+    "doodle": "speech",
+    "hook": "SSH keys exist because someone snooped on passwords in 1995.",
+    "body": "In 1995, someone on the network at Helsinki University of Technology in Finland was secretly collecting passwords as they travelled between computers. A researcher there, Tatu Ylönen, wrote **SSH**, the *Secure Shell*, which scrambles everything two computers send each other. He gave it away free that July. Today an SSH key is one way to let `git push` reach GitHub."
+  },
+  {
+    "id": "git-history-034",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "The name open source was picked at a meeting in 1998.",
+    "body": "People shared code long before this name. In February 1998, after Netscape said it would publish its web browser's code, a group met in California to find a friendlier label than *free software*. Christine Peterson, who wasn't a programmer herself, suggested **open source**. It stuck, and that month the Open Source Initiative was set up to look after the name."
+  },
+  {
+    "id": "git-history-035",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "note": "a promise, not a password",
+    "doodle": "tick",
+    "hook": "Some commits end with a signature. A lawsuit is the reason.",
+    "body": "In 2003, a company, SCO, claimed Linux held code copied from its own. So in May 2004, Linus Torvalds proposed a promise, the **Developer's Certificate of Origin**. Ending a change with a line like `Signed-off-by: Riya Sharma <riya@example.com>` says: I have the right to share this. Git and Linux still ask for it; `git commit -s` adds it for you."
   }
 ]
