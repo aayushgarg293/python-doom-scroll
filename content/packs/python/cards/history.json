@@ -691,5 +691,35 @@
     "hook": "`async` and `await` grew out of Python's pause button, `yield`.",
     "body": "The `async` and `await` keywords arrived in Python 3.5, in 2015, through PEP 492, by Yury Selivanov. An async function can pause, say while it waits for a download, and be resumed later. That idea grew out of generators: functions that pause at each `yield` and carry on when asked.",
     "note": "pause now, carry on later"
+  },
+  {
+    "id": "py-history-077",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "idea",
+    "hook": "Python's number crunching began with a student's project in 1995.",
+    "body": "In 1995, Jim Hugunin, then a student at MIT, wrote Numeric: Python's first big library for arrays of numbers. A library is ready-made code you can import. An array is a row, or grid, of numbers worked on all at once. Hugunin later created Jython and IronPython, versions of Python that run on Java and .NET."
+  },
+  {
+    "id": "py-history-078",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "heart",
+    "mood": "zine",
+    "hook": "Two rival libraries split Python's scientists. Then one person joined them.",
+    "body": "In the early 2000s, Python had two rival libraries for arrays (rows of numbers worked on together): Numeric and Numarray. The community was split between them. Travis Oliphant merged the two into one library, and called it NumPy. NumPy 1.0 came out in October 2006.",
+    "note": "two became one"
+  },
+  {
+    "id": "py-history-079",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "sparkle",
+    "hook": "NumPy waited eighteen years to reach version 2.",
+    "body": "NumPy 1.0 came out in 2006, and NumPy 2.0 only in June 2024. A big version number means some old code may need small changes. One you'll see on these cards: NumPy 2 shows its numbers inside a list as `np.int64(30)`, not just `30`, so you can tell them from Python's own.",
+    "note": "version 2, at last"
   }
 ]

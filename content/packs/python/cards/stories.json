@@ -746,5 +746,25 @@
     "hook": "A famous art museum collects 176 tiny phone pictures.",
     "body": "In 1999, Shigetaka Kurita designed 176 emoji for NTT DoCoMo, a Japanese phone company. They became one of the earliest and most famous emoji sets. In 2016, New York's Museum of Modern Art, known as MoMA, added the whole set to its collection.",
     "note": "emoji in a museum"
+  },
+  {
+    "id": "py-stories-082",
+    "type": "fact",
+    "topic": "stories",
+    "level": 2,
+    "doodle": "arrow",
+    "mood": "zine",
+    "hook": "Python got a slicing trick for scientists years before lists could.",
+    "body": "In `marks[::2]`, the `2` is the slice's step: take every second item. That step, and `...` (called Ellipsis), arrived in Python 1.4, in 1996, because the people building Numeric asked for them. Numeric was an early library for arrays: rows of numbers. Python's own lists only learned to slice with a step in Python 2.3, in 2003.",
+    "note": "lists waited seven years"
+  },
+  {
+    "id": "py-stories-083",
+    "type": "fact",
+    "topic": "stories",
+    "level": 2,
+    "doodle": "snake",
+    "hook": "NumPy's creator helped start a company now named after a snake.",
+    "body": "Travis Oliphant, who created NumPy, co-founded Continuum Analytics in 2012 with Peter Wang. It made the Anaconda distribution: one download that bundles Python with NumPy and friends. In 2017, the company itself was renamed Anaconda."
   }
 ]
