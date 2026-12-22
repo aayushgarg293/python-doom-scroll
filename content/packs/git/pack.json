@@ -414,6 +414,16 @@
         "cobalt",
         "sindoor"
       ]
+    },
+    {
+      "id": "rebase",
+      "title": "Rebase, gently",
+      "order": 41,
+      "colors": [
+        "sindoor",
+        "peacock",
+        "neel"
+      ]
     }
   ],
   "sprinkleTopics": [
@@ -482,6 +492,10 @@
     {
       "id": "shop-orders",
       "says": "In chai-shop, orders.txt reads chai, samosa, chai, lassi, chai, vada pav, samosa, chai. Also menu.txt, prices.txt."
+    },
+    {
+      "id": "shop-diverged",
+      "says": "main got \"Add prices\" after the menu branch added vada pav"
     }
   ],
   "cardFiles": [
@@ -525,6 +539,7 @@
     "cards/38-show.json",
     "cards/39-tags.json",
     "cards/40-fetch.json",
+    "cards/41-rebase.json",
     "cards/history.json",
     "cards/world.json"
   ]
