@@ -9,7 +9,7 @@ step**, and building databases that stay **correct** (good design,
 transactions) and **fast** (indexes). It ends with mini projects. The
 writers work from this file, so change it here first.
 
-**Status:** approved (open questions answered with the defaults below). Waves 5–8 are written: topics 13–20 (195 cards) and 32 facts, 582 cards in all. Wave 9 (topic 21, the projects) is next.
+**Status:** approved (open questions answered with the defaults below). Stage 2 is written: waves 5–9, topics 13–21 (225 cards, the four project series included) and 40 facts, 620 cards in the pack. Only the stage cover's picture is still to come (prompt in `art/BRIEF.md`).
 
 ## What stays the same
 
@@ -235,7 +235,8 @@ BEGIN, a mistake, ROLLBACK. Boss: which statements survive a ROLLBACK?
 | 4 | Data health check | finding NULLs, unmatched rows and repeats, then one UNION report |
 
 Each part's query stands alone and adds one step (marked as new lines, as in
-the Python pack's series); the finale is the whole query.
+the Python pack's series); the finale is the whole query, as a try-it card that
+makes its own small table (a learner's database doesn't have the dataset).
 
 ---
 
@@ -269,6 +270,12 @@ Bible concordance as an index (043), the shared Social Security number and
 surrogate keys (044), the two generals problem (045), the RBI's failed-ATM
 rule (world-041), Atlassian's 2022 deletion outage (042), ISBN-10 to ISBN-13
 (043), MyISAM ignoring foreign keys (044).
+
+Told in wave 9: Babbage's "wrong figures" (history-046), Hollerith's punched
+cards for the 1890 census (047), Wisden since 1864 (048), the Mars Climate
+Orbiter's mixed units (049), England's COVID cases lost to the XLS row limit
+(world-045), dbt's data tests (046), umpires and scorers agreeing the totals
+(047), the Reinhart–Rogoff spreadsheet's missing rows (048).
 
 ## Not in stage 2
 

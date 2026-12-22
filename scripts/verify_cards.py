@@ -150,7 +150,7 @@ OPTIONAL_FIELDS = {
 }
 TRACE_ONLY_FIELDS = {"watch", "rows", "blank"}
 SQL_ONLY_FIELDS = {"setup", "tables", "quirk"}
-PYTHON_ONLY_FIELDS = {"traceback", "alt", "rule", "judgement", "before", "pytest", "mypy", "memory", "version"}
+PYTHON_ONLY_FIELDS = {"traceback", "alt", "rule", "judgement", "before", "pytest", "mypy", "memory", "version"} | TRACE_ONLY_FIELDS
 QUIRK_MAX_WORDS = 25
 OUTPUT_FORMATS = {"text", "table"}
 # Timings change from run to run (and phone to phone), so no card may rest on one.
@@ -1374,6 +1374,8 @@ def check_pack(pack_dir: Path, seen_ids: dict[str, str], report: Report, show: b
                     report.error(where, f"'{field}' is only for Python packs")
                 if card.get("type") == "pick":
                     report.error(where, "pick cards are checked with ruff, so they're only for Python packs")
+                if card.get("type") == "trace":
+                    report.error(where, "trace cards record Python variables as the code runs, so they're only for Python packs")
             check_runner_fields(card, where, runner_name, report)
             if is_sql and card.get("type") in CARD_TYPES:
                 if dataset is not None:

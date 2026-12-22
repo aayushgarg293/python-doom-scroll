@@ -19,7 +19,9 @@
     "data/menu.sql",
     "data/orders.sql",
     "data/matches.sql",
-    "data/exams.sql"
+    "data/exams.sql",
+    "data/practice.sql",
+    "data/topups.sql"
   ],
   "topics": [
     {
@@ -221,6 +223,36 @@
         "neel",
         "sindoor"
       ]
+    },
+    {
+      "id": "projects",
+      "title": "Stage 2 projects",
+      "order": 21,
+      "colors": [
+        "sindoor",
+        "mint",
+        "cobalt"
+      ]
+    },
+    {
+      "id": "pivot",
+      "title": "Reports that pivot",
+      "order": 22,
+      "colors": [
+        "peacock",
+        "haldi",
+        "gulabi"
+      ]
+    },
+    {
+      "id": "dates",
+      "title": "Dates",
+      "order": 23,
+      "colors": [
+        "neel",
+        "mint",
+        "sindoor"
+      ]
     }
   ],
   "sprinkleTopics": [
@@ -264,7 +296,31 @@
     "cards/18-text.json",
     "cards/19-design.json",
     "cards/20-transactions.json",
+    "cards/21-projects-1-results.json",
+    "cards/21-projects-2-bill.json",
+    "cards/21-projects-3-league.json",
+    "cards/21-projects-4-health.json",
+    "cards/22-pivot.json",
+    "cards/23-dates.json",
     "cards/history.json",
     "cards/world.json"
+  ],
+  "series": [
+    {
+      "id": "results",
+      "title": "Exam result sheet"
+    },
+    {
+      "id": "bill",
+      "title": "Canteen bill report"
+    },
+    {
+      "id": "league",
+      "title": "League table"
+    },
+    {
+      "id": "health",
+      "title": "Data health check"
+    }
   ]
 }
