@@ -444,6 +444,16 @@
         "gulabi",
         "haldi"
       ]
+    },
+    {
+      "id": "contrib",
+      "title": "Your first contribution",
+      "order": 44,
+      "colors": [
+        "peacock",
+        "sindoor",
+        "mint"
+      ]
     }
   ],
   "sprinkleTopics": [
@@ -474,6 +484,10 @@
     {
       "id": "report",
       "title": "Count the day's orders"
+    },
+    {
+      "id": "contrib",
+      "title": "A fix for someone else's project"
     }
   ],
   "setups": [
@@ -520,6 +534,10 @@
     {
       "id": "open-project",
       "says": "Meera's project is on a server (upstream.git); your fork of it is fork.git"
+    },
+    {
+      "id": "my-fork",
+      "says": "You cloned your fork of Meera's chai-recipes project; you're in it"
     }
   ],
   "cardFiles": [
@@ -566,6 +584,7 @@
     "cards/41-rebase.json",
     "cards/42-habits.json",
     "cards/43-github.json",
+    "cards/44-contrib.json",
     "cards/history.json",
     "cards/world.json"
   ]
