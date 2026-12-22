@@ -1,1 +1,296 @@
-[]
+[
+  {
+    "id": "sql-trees-001",
+    "type": "syntax",
+    "topic": "trees",
+    "level": 3,
+    "doodle": "arrow",
+    "note": "NULL boss: the very top",
+    "hook": "Seven staff, and one column that points back into the table.",
+    "code": "SELECT id, name, boss_id\nFROM staff\nORDER BY id;",
+    "output": "id | name | boss_id\n1 | Mrs Iyer | NULL\n2 | Mr Khan | 1\n3 | Ms Rao | 1\n4 | Mr Bose | 2\n5 | Ms Pillai | 2\n6 | Mr Das | 4\n7 | Ms Gill | 3",
+    "body": "`staff` lists the people who work at the college: an `id`, a `name`, a `role`, and `boss_id`, the id of the person they report to. Mr Das's boss_id is 4, so his boss is Mr Bose. Mrs Iyer, the Principal, reports to nobody: NULL. Drawn out, it's a **tree**: one person at the top, branches below."
+  },
+  {
+    "id": "sql-trees-002",
+    "type": "predict",
+    "topic": "trees",
+    "level": 3,
+    "hook": "Who reports straight to Mr Khan, id 2?",
+    "code": "SELECT name\nFROM staff\nWHERE boss_id = 2\nORDER BY name;",
+    "options": [
+      "name\nMr Bose\nMs Pillai",
+      "name\nMr Bose\nMr Das\nMs Pillai",
+      "name\nMrs Iyer",
+      "name\nMr Khan"
+    ],
+    "answer": "name\nMr Bose\nMs Pillai",
+    "explanation": "Only rows with boss_id 2 count: Mr Bose and Ms Pillai. Mr Das works under Mr Bose, so his boss_id is 4, not 2."
+  },
+  {
+    "id": "sql-trees-003",
+    "type": "syntax",
+    "topic": "trees",
+    "level": 3,
+    "doodle": "squiggle",
+    "note": "s for staff, b for boss",
+    "hook": "Put every staff member beside their boss's name.",
+    "code": "SELECT s.name, b.name AS boss\nFROM staff AS s\nJOIN staff AS b\nON s.boss_id = b.id\nORDER BY s.id;",
+    "output": "name | boss\nMr Khan | Mrs Iyer\nMs Rao | Mrs Iyer\nMr Bose | Mr Khan\nMs Pillai | Mr Khan\nMr Das | Mr Bose\nMs Gill | Ms Rao",
+    "body": "The self join again: one table under two nicknames. `s` is the staff member, `b` the boss. `ON` matches a person's boss_id with the boss's id, so Mr Das lands beside Mr Bose. Now count the rows: six, not seven. Someone went missing."
+  },
+  {
+    "id": "sql-trees-004",
+    "type": "predict",
+    "topic": "trees",
+    "level": 3,
+    "hook": "Switch to LEFT JOIN. Who is the Principal's boss?",
+    "code": "SELECT s.name, b.name AS boss\nFROM staff AS s\nLEFT JOIN staff AS b\nON s.boss_id = b.id\nWHERE s.id = 1;",
+    "options": [
+      "name | boss\nMrs Iyer | NULL",
+      "name | boss\nMrs Iyer | Mrs Iyer",
+      "name | boss\nMr Khan | Mrs Iyer",
+      "Error"
+    ],
+    "answer": "name | boss\nMrs Iyer | NULL",
+    "explanation": "Mrs Iyer's boss_id is NULL, which matches nobody. A plain JOIN drops her; LEFT JOIN keeps her and fills in the boss as NULL."
+  },
+  {
+    "id": "sql-trees-005",
+    "type": "predict",
+    "topic": "trees",
+    "level": 3,
+    "doodle": "arrow",
+    "note": "one join, one step up",
+    "hook": "Two self joins in a row. Whose name comes out?",
+    "code": "SELECT bb.name AS grand_boss\nFROM staff AS s\nJOIN staff AS b\n  ON s.boss_id = b.id\nJOIN staff AS bb\n  ON b.boss_id = bb.id\nWHERE s.name = 'Mr Das';",
+    "options": [
+      "grand_boss\nMr Khan",
+      "grand_boss\nMr Bose",
+      "grand_boss\nMrs Iyer",
+      "Error"
+    ],
+    "answer": "grand_boss\nMr Khan",
+    "explanation": "The first join climbs from Mr Das to his boss, Mr Bose. The second climbs once more, to Mr Bose's boss: Mr Khan. Each self join goes up one level."
+  },
+  {
+    "id": "sql-trees-006",
+    "type": "truefalse",
+    "topic": "trees",
+    "level": 3,
+    "hook": "Three plain self joins up the chain keep all seven staff.",
+    "answer": "False",
+    "explanation": "Each JOIN needs one more boss above. Only Mr Das has three bosses over him, so only his row survives. Joining more times \"just in case\" makes it worse, not better.",
+    "proof": "SELECT COUNT(*) = 7\nFROM staff AS s\nJOIN staff AS b ON s.boss_id = b.id\nJOIN staff AS c ON b.boss_id = c.id\nJOIN staff AS d ON c.boss_id = d.id;"
+  },
+  {
+    "id": "sql-trees-007",
+    "type": "quiz",
+    "topic": "trees",
+    "level": 3,
+    "doodle": "question",
+    "hook": "A chain of bosses can be any length. What can follow it?",
+    "options": [
+      "A step that repeats until no new rows turn up",
+      "One self join per level, as many as fit",
+      "GROUP BY boss_id",
+      "ORDER BY boss_id"
+    ],
+    "answer": "A step that repeats until no new rows turn up",
+    "explanation": "Nobody can say in advance how many joins a chain needs. A step that runs again on its own new rows climbs as far as the chain goes, then stops."
+  },
+  {
+    "id": "sql-trees-008",
+    "type": "syntax",
+    "topic": "trees",
+    "level": 3,
+    "doodle": "squiggle",
+    "note": "-- is a note for humans",
+    "hook": "Start, repeat, stop: the three parts of every recursive query.",
+    "code": "WITH RECURSIVE nums (n) AS (\n  SELECT 1      -- start\n  UNION ALL\n  SELECT n + 1  -- repeat\n  FROM nums\n  WHERE n < 3)  -- stop\nSELECT n FROM nums ORDER BY n;",
+    "output": "n\n1\n2\n3",
+    "body": "**Recursive** means \"uses itself\": `nums` reads its own rows. The **start** part runs once and makes 1. The **repeat** part runs on the rows the last round made: 1 gives 2, then 2 gives 3. The **stop**: once n is 3, `WHERE n < 3` lets nothing through, and a round that adds no rows ends it."
+  },
+  {
+    "id": "sql-trees-009",
+    "type": "truefalse",
+    "topic": "trees",
+    "level": 4,
+    "hook": "Each round, the repeat part sees only the last round's rows.",
+    "answer": "True",
+    "explanation": "Round 2 works on 1 alone, round 3 on 2 alone. If it re-read every row so far, 1 would make 2 a second time. The counter gives exactly three rows.",
+    "proof": "WITH RECURSIVE nums (n) AS (\n  SELECT 1 UNION ALL\n  SELECT n + 1 FROM nums\n  WHERE n < 3)\nSELECT COUNT(*) = 3 FROM nums;"
+  },
+  {
+    "id": "sql-trees-010",
+    "type": "syntax",
+    "topic": "trees",
+    "level": 3,
+    "doodle": "train",
+    "hook": "Start at the Principal, then keep finding each new person's team.",
+    "code": "WITH RECURSIVE t (id, name) AS (\n  SELECT id, name FROM staff\n  WHERE boss_id IS NULL UNION ALL\n  SELECT s.id, s.name\n  FROM staff AS s JOIN t\n  ON s.boss_id = t.id)\nSELECT name FROM t ORDER BY name;",
+    "output": "name\nMr Bose\nMr Das\nMr Khan\nMrs Iyer\nMs Gill\nMs Pillai\nMs Rao",
+    "body": "`t` is the step's name: t for tree. **Start**: the person with no boss, Mrs Iyer. **Repeat**: join `staff` to the rows just found, keeping anyone whose boss_id is one of their ids. Round 2 finds Mr Khan and Ms Rao, round 3 their teams, and round 4 Mr Das."
+  },
+  {
+    "id": "sql-trees-011",
+    "type": "syntax",
+    "topic": "trees",
+    "level": 3,
+    "doodle": "star",
+    "note": "lvl + 1 every round",
+    "hook": "Count the rounds, and everyone gets a level in the tree.",
+    "code": "WITH RECURSIVE t (id, name, lvl)\nAS (SELECT id, name, 1 FROM staff\n  WHERE boss_id IS NULL UNION ALL\n  SELECT s.id, s.name, lvl + 1\n  FROM staff AS s JOIN t\n  ON s.boss_id = t.id)\nSELECT * FROM t ORDER BY lvl, id;",
+    "output": "id | name | lvl\n1 | Mrs Iyer | 1\n2 | Mr Khan | 2\n3 | Ms Rao | 2\n4 | Mr Bose | 3\n5 | Ms Pillai | 3\n7 | Ms Gill | 3\n6 | Mr Das | 4",
+    "body": "A third column, `lvl` (level), rides along. The start row gets 1, and the repeat part writes `lvl + 1`: one more than the boss it came from. Mrs Iyer is level 1, the two heads level 2, their teams 3, Mr Das 4. Sorting by lvl, then id, lists the tree top down."
+  },
+  {
+    "id": "sql-trees-012",
+    "type": "quiz",
+    "topic": "trees",
+    "level": 3,
+    "doodle": "question",
+    "hook": "Walking down from Mrs Iyer, which round finds Mr Das?",
+    "options": [
+      "Round 4",
+      "Round 2",
+      "Round 3",
+      "Round 7"
+    ],
+    "answer": "Round 4",
+    "explanation": "Round 1 is Mrs Iyer; 2, Mr Khan and Ms Rao; 3, Mr Bose, Ms Pillai and Ms Gill; 4, Mr Das. His level, 4, is the round he turned up in."
+  },
+  {
+    "id": "sql-trees-013",
+    "type": "truefalse",
+    "topic": "trees",
+    "level": 3,
+    "hook": "With no WHERE at all, the walk down the tree still stops.",
+    "answer": "True",
+    "explanation": "Round 5 looks for anyone whose boss is Mr Das. Nobody is, so the round adds no rows, and an empty round ends the query. The bottom of the tree is the stop.",
+    "proof": "WITH RECURSIVE t (id) AS (\n  SELECT id FROM staff\n  WHERE boss_id IS NULL UNION ALL\n  SELECT s.id FROM staff AS s\n  JOIN t ON s.boss_id = t.id)\nSELECT COUNT(*) = 7 FROM t;"
+  },
+  {
+    "id": "sql-trees-014",
+    "type": "bug",
+    "topic": "trees",
+    "level": 3,
+    "note": "NULL needs IS, never =",
+    "hook": "This walk down the tree comes back completely empty.",
+    "code": "WITH RECURSIVE t (id, name) AS (\n  SELECT id, name FROM staff\n  WHERE boss_id = NULL UNION ALL\n  SELECT s.id, s.name\n  FROM staff AS s JOIN t\n  ON s.boss_id = t.id)\nSELECT name FROM t ORDER BY name;",
+    "fix": "WITH RECURSIVE t (id, name) AS (\n  SELECT id, name FROM staff\n  WHERE boss_id IS NULL UNION ALL\n  SELECT s.id, s.name\n  FROM staff AS s JOIN t\n  ON s.boss_id = t.id)\nSELECT name FROM t ORDER BY name;",
+    "output": "name",
+    "explanation": "`= NULL` is never true, not even for Mrs Iyer, so the start part finds nobody. With no first row, the repeat part has nothing to build on. `IS NULL` finds her."
+  },
+  {
+    "id": "sql-trees-015",
+    "type": "predict",
+    "topic": "trees",
+    "level": 3,
+    "hook": "Everyone in the Science branch, under Mr Khan. Who's in?",
+    "code": "WITH RECURSIVE t (id, name) AS (\n  SELECT id, name FROM staff\n  WHERE boss_id = 2 UNION ALL\n  SELECT s.id, s.name\n  FROM staff AS s JOIN t\n  ON s.boss_id = t.id)\nSELECT name FROM t ORDER BY name;",
+    "options": [
+      "name\nMr Bose\nMs Pillai",
+      "name\nMr Bose\nMr Das\nMs Pillai",
+      "name\nMr Bose\nMr Das\nMr Khan\nMs Pillai",
+      "Error"
+    ],
+    "answer": "name\nMr Bose\nMr Das\nMs Pillai",
+    "explanation": "The start finds Mr Khan's own team, Mr Bose and Ms Pillai. The repeat finds Mr Das under Mr Bose. Mr Khan isn't listed: the start asked for people whose boss is 2."
+  },
+  {
+    "id": "sql-trees-016",
+    "type": "syntax",
+    "topic": "trees",
+    "level": 3,
+    "doodle": "rocket",
+    "hook": "Flip the join and climb from Mr Das to the top.",
+    "code": "WITH RECURSIVE t (name, boss) AS (\n  SELECT name, boss_id FROM staff\n  WHERE name = 'Mr Das' UNION ALL\n  SELECT s.name, s.boss_id\n  FROM staff AS s JOIN t\n  ON s.id = t.boss)\nSELECT name FROM t ORDER BY name;",
+    "output": "name\nMr Bose\nMr Das\nMr Khan\nMrs Iyer",
+    "body": "Each row now carries its own boss's id, `boss`. The repeat part finds the one person whose id is that boss: `s.id = t.boss`. Mr Das leads to Mr Bose, then Mr Khan, then Mrs Iyer. Her boss is NULL, which matches nobody, so the climb stops at the top."
+  },
+  {
+    "id": "sql-trees-017",
+    "type": "bug",
+    "topic": "trees",
+    "level": 4,
+    "hook": "Climb from Mr Bose to the top. Why did it go down?",
+    "code": "WITH RECURSIVE t (id, boss) AS (\n  SELECT id, boss_id FROM staff\n  WHERE name = 'Mr Bose' UNION ALL\n  SELECT s.id, s.boss_id\n  FROM staff AS s JOIN t\n  ON s.boss_id = t.id)\nSELECT id FROM t ORDER BY id;",
+    "fix": "WITH RECURSIVE t (id, boss) AS (\n  SELECT id, boss_id FROM staff\n  WHERE name = 'Mr Bose' UNION ALL\n  SELECT s.id, s.boss_id\n  FROM staff AS s JOIN t\n  ON s.id = t.boss)\nSELECT id FROM t ORDER BY id;",
+    "output": "id\n4\n6",
+    "explanation": "`s.boss_id = t.id` finds people whose boss is Mr Bose: his team, Mr Das (6). To climb, find the person whose id is his boss: `s.id = t.boss` gives 2, then 1."
+  },
+  {
+    "id": "sql-trees-018",
+    "type": "syntax",
+    "topic": "trees",
+    "level": 4,
+    "doodle": "arrow",
+    "hook": "Let every row remember its whole way down, as text.",
+    "code": "WITH RECURSIVE t (id, path) AS (\n  SELECT id, name FROM staff\n  WHERE boss_id IS NULL UNION ALL\n  SELECT s.id, CONCAT(path,\n  ' > ', s.name) FROM staff AS s\n  JOIN t ON s.boss_id = t.id)\nSELECT path FROM t WHERE id = 5;",
+    "output": "path\nMrs Iyer > Mr Khan > Ms Pillai",
+    "quirk": "PostgreSQL and MySQL take the path's type from the start part's short name, so there you widen it first, with CAST.",
+    "body": "`path` starts as Mrs Iyer's name. Each round, CONCAT glues the boss's path, an arrow and the new name, so every row remembers the whole way down from the top. Why CONCAT and not `||`? In MySQL, `||` means OR."
+  },
+  {
+    "id": "sql-trees-019",
+    "type": "quiz",
+    "topic": "trees",
+    "level": 4,
+    "doodle": "bug",
+    "hook": "Someone sets Mrs Iyer's boss to Mr Das. Now climb from him.",
+    "options": [
+      "It goes round and round, never reaching the top",
+      "It stops at Mrs Iyer, as before",
+      "It finds nobody at all",
+      "It finds Mr Das and stops"
+    ],
+    "answer": "It goes round and round, never reaching the top",
+    "explanation": "Mr Das, Mr Bose, Mr Khan, Mrs Iyer, then Mr Das again: the chain is now a loop, with no NULL to stop on. PostgreSQL and SQLite keep going until cancelled; MySQL gives up after about 1,000 rounds.",
+    "body": "A guard keeps a wobbly tree safe: carry a counter (`lvl + 1`) and add `WHERE lvl < 20` to the repeat part. Even if the data loops, the walk ends after 20 rounds."
+  },
+  {
+    "id": "sql-trees-020",
+    "type": "predict",
+    "topic": "trees",
+    "level": 3,
+    "doodle": "idea",
+    "hook": "Build camp days 1 to 6 from nothing. Which did Meera miss?",
+    "code": "WITH RECURSIVE d (day) AS (\n  SELECT 1 UNION ALL\n  SELECT day + 1 FROM d\n  WHERE day < 6)\nSELECT day FROM d EXCEPT\nSELECT day FROM practice\nWHERE student_id = 3 ORDER BY day;",
+    "options": [
+      "day\n1\n4\n5\n6",
+      "day\n2\n3",
+      "day\n4\n5\n6",
+      "day\n1\n4"
+    ],
+    "answer": "day\n1\n4\n5\n6",
+    "explanation": "d counts out camp days 1 to 6. EXCEPT takes away the days Meera (student 3) came: 2 and 3. That leaves 1, 4, 5 and 6.",
+    "body": "Recursion isn't only for trees. It can build a list to check against, like the little table of months the dates topic filled in by hand. Change the stop, and it makes any range you like."
+  },
+  {
+    "id": "sql-trees-021",
+    "type": "order",
+    "topic": "trees",
+    "level": 4,
+    "mood": "arcade",
+    "doodle": "game",
+    "hook": "Boss round: how many people work under each head?",
+    "code": "WITH RECURSIVE t (id, head) AS (\n  SELECT id, name FROM staff\n  WHERE boss_id = 1 UNION ALL\n  SELECT s.id, t.head FROM staff\n  AS s JOIN t ON s.boss_id = t.id)\nSELECT head, COUNT(*) - 1 AS team\nFROM t GROUP BY head ORDER BY head",
+    "output": "head | team\nMr Khan | 3\nMs Rao | 1",
+    "explanation": "Start with the two heads, each carrying their own name as head. Every round hands that name down to the new people. Group by head and count, minus 1 for the head: Mr Khan 3, Ms Rao 1."
+  },
+  {
+    "id": "sql-trees-022",
+    "type": "syntax",
+    "topic": "trees",
+    "level": 3,
+    "tags": [
+      "try-it"
+    ],
+    "doodle": "rocket",
+    "hook": "Walk your own family tree, top down, in a real database.",
+    "code": "CREATE TABLE family (id INTEGER,\nname VARCHAR(30), parent INTEGER);\nINSERT INTO family VALUES\n(1, 'Asha', NULL), (2, 'Ravi', 1),\n(3, 'Sunil', 1), (4, 'Anu', 2);\nWITH RECURSIVE t (id, name, gen)\nAS (SELECT id, name, 1 FROM family\n  WHERE parent IS NULL UNION ALL\n  SELECT f.id, f.name, gen + 1\n  FROM family AS f JOIN t\n  ON f.parent = t.id)\nSELECT * FROM t ORDER BY gen, id;",
+    "output": "id | name | gen\n1 | Asha | 1\n2 | Ravi | 2\n3 | Sunil | 2\n4 | Anu | 3",
+    "body": "Paste this into the free `sqlite3` program on a computer, or any online SQL playground. `parent` points at each person's parent, and `gen` counts generations. Then make it yours: add your own family, or flip the join to climb from the youngest up to the top."
+  }
+]
