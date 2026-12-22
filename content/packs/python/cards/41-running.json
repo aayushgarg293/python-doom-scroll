@@ -1,0 +1,378 @@
+[
+  {
+    "id": "py-running-001",
+    "type": "syntax",
+    "topic": "running",
+    "level": 2,
+    "note": "two jobs, done by hand",
+    "hook": "Pressing Run does two jobs. You can do them by hand.",
+    "code": "src = 'print(\"chai is ready\")'\nsteps = compile(src, \"\", \"exec\")\nprint(\"compiled, not run yet\")\nexec(steps)",
+    "output": "compiled, not run yet\nchai is ready",
+    "body": "Python never runs your text directly. First it **compiles** it: reads it all and turns it into **bytecode**, a list of tiny, simple steps. Then the **interpreter**, the part of Python that carries out steps one by one, runs them. Here `compile()` does job one on `src` (your source text; `\"exec\"` means a whole program) and `exec()` does job two."
+  },
+  {
+    "id": "py-running-002",
+    "type": "quiz",
+    "topic": "running",
+    "level": 2,
+    "hook": "You press Run. What does Python do before line 1?",
+    "options": [
+      "Reads the whole file and turns it into bytecode",
+      "Nothing: it reads line 1 and runs it straight away",
+      "Checks every line for crashes, like dividing by zero",
+      "Turns it into an app file your phone can open"
+    ],
+    "answer": "Reads the whole file and turns it into bytecode",
+    "explanation": "Compiling comes first: all of your text becomes bytecode. Only then does running start, at line 1. Crashes like dividing by zero can only show up later, while running."
+  },
+  {
+    "id": "py-running-003",
+    "type": "truefalse",
+    "topic": "running",
+    "level": 2,
+    "hook": "Bytecode is the same machine code your laptop's chip runs.",
+    "answer": "False",
+    "explanation": "Bytecode is made for Python's interpreter, not for the chip. The interpreter is a program that reads each bytecode step and carries it out, so the same bytecode works on Windows, a Mac or Linux.",
+    "body": "**Machine code** is the 0s and 1s a computer's chip understands directly, and it's different for different chips. Bytecode sits one level up: simple steps that only Python's interpreter understands."
+  },
+  {
+    "id": "py-running-004",
+    "type": "syntax",
+    "topic": "running",
+    "level": 2,
+    "version": "3.13",
+    "hook": "dis shows you the bytecode Python made from your function.",
+    "code": "import dis\ndef total(a, b):\n    return a + b\nops = dis.get_instructions(total)\nfor op in ops:\n    print(op.opname)",
+    "output": "RESUME\nLOAD_FAST_LOAD_FAST\nBINARY_OP\nRETURN_VALUE",
+    "body": "`dis` (short for *disassemble*) lists a function's bytecode steps by name. `RESUME` is housekeeping at the start of every function. `LOAD_FAST_LOAD_FAST` fetches a and b, `BINARY_OP` adds them, `RETURN_VALUE` hands the answer back. The exact names change between Python versions (that double load is new in 3.13), but the idea stays: small steps, load, add, return."
+  },
+  {
+    "id": "py-running-005",
+    "type": "trace",
+    "topic": "running",
+    "level": 2,
+    "hook": "Bytecode steps share one pile of values. Fill the gap.",
+    "code": "todo, stack = [20, 3, \"ADD\"], []\nfor step in todo:\n    if step == \"ADD\":\n        step = sum(stack)\n        stack = []\n    stack.append(step)",
+    "watch": [
+      "step",
+      "stack"
+    ],
+    "rows": [
+      [
+        "–",
+        "[]"
+      ],
+      [
+        "20",
+        "[20]"
+      ],
+      [
+        "3",
+        "[20, 3]"
+      ],
+      [
+        "23",
+        "[23]"
+      ]
+    ],
+    "blank": [
+      3,
+      0
+    ],
+    "options": [
+      "23",
+      "'ADD'",
+      "3",
+      "60"
+    ],
+    "answer": "23",
+    "explanation": "On the ADD pass, step became sum(stack), 20 + 3 = 23. The pile was emptied and 23 went on: two values off, one answer back, just like BINARY_OP.",
+    "body": "The interpreter keeps a **stack**: a pile you add to and take from at the top. Load steps put values on it; an add takes two off and puts their sum back. This little loop plays interpreter, one step per pass: fetch a step, do it, repeat. That's the **interpreter loop**."
+  },
+  {
+    "id": "py-running-006",
+    "type": "predict",
+    "topic": "running",
+    "level": 3,
+    "version": "3.13",
+    "note": "maths done early!",
+    "hook": "Does Python multiply 20 * 3 each time bill runs?",
+    "code": "import dis\ndef bill():\n    return 20 * 3\nops = dis.get_instructions(bill)\nnames = [op.opname for op in ops]\nprint(\"BINARY_OP\" in names)",
+    "options": [
+      "True",
+      "False",
+      "Error"
+    ],
+    "answer": "False",
+    "explanation": "The compiler saw two fixed numbers and worked out 60 itself, while compiling. The bytecode just returns 60 (RETURN_CONST), so no maths is left for running time."
+  },
+  {
+    "id": "py-running-007",
+    "type": "bug",
+    "topic": "running",
+    "level": 2,
+    "version": "3.13",
+    "hook": "We wanted tip's bytecode. dis was handed something else.",
+    "code": "import dis\ndef tip(bill):\n    return bill // 10\nops = dis.get_instructions(tip(5))\nfor op in ops:\n    print(op.opname)",
+    "fix": "import dis\ndef tip(bill):\n    return bill // 10\nops = dis.get_instructions(tip)\nfor op in ops:\n    print(op.opname)",
+    "error": "TypeError",
+    "explanation": "tip(5) runs tip and hands dis its answer, the number 0. A number has no bytecode. Pass the function itself, tip with no brackets, and dis can read its steps."
+  },
+  {
+    "id": "py-running-008",
+    "type": "order",
+    "topic": "running",
+    "level": 2,
+    "hook": "Turn text into bytecode, check what you got, then run it.",
+    "code": "src = \"print(6 * 7)\"\nsteps = compile(src, \"\", \"exec\")\nprint(type(steps).__name__)\nexec(steps)",
+    "output": "code\n42",
+    "explanation": "compile() needs src, so src comes first. type() can only look at steps once compile made them: a code object. exec() runs the bytecode last, so code prints before 42."
+  },
+  {
+    "id": "py-running-009",
+    "type": "syntax",
+    "topic": "running",
+    "level": 2,
+    "hook": "A SyntaxError is caught while compiling, before anything runs.",
+    "code": "src = 'print(\"one\")\\nprint(\"two\"'\ntry:\n    compile(src, \"\", \"exec\")\nexcept SyntaxError as err:\n    print(err.lineno, err.msg)",
+    "output": "2 '(' was never closed",
+    "body": "Here Python only compiles: nothing runs, so \"one\" never prints. Still, it finds the unclosed bracket on line 2 (`\\n` starts a new line). That's why a file with a SyntaxError prints nothing at all, not even line 1: pressing Run compiles the whole file first, and broken grammar anywhere stops it there."
+  },
+  {
+    "id": "py-running-010",
+    "type": "predict",
+    "topic": "running",
+    "level": 2,
+    "note": "never runs, never crashes",
+    "hook": "This function would crash. Nobody calls it. What prints?",
+    "code": "def broken():\n    return 10 / 0\nprint(\"ready\")",
+    "options": [
+      "ready",
+      "Error",
+      "Nothing"
+    ],
+    "answer": "ready",
+    "explanation": "Compiling only checks the grammar, and 10 / 0 is good grammar. Dividing by zero is a running problem, and that line never runs, because nothing calls broken()."
+  },
+  {
+    "id": "py-running-011",
+    "type": "bug",
+    "topic": "running",
+    "level": 2,
+    "hook": "We never even call old_bill. So why does nothing run?",
+    "code": "def bill(cups):\n    return cups * 20\ndef old_bill(cups):\n    return (cups * 15\nprint(bill(3))",
+    "fix": "def bill(cups):\n    return cups * 20\ndef old_bill(cups):\n    return cups * 15\nprint(bill(3))",
+    "error": "SyntaxError",
+    "traceback": "  File \"main.py\", line 4\n    return (cups * 15\n           ^\nSyntaxError: '(' was never closed",
+    "explanation": "The whole file is compiled before line 1 runs, functions nobody calls included. The unclosed bracket on line 4 stops it all. A crash like 10 / 0 would wait its turn; broken grammar can't."
+  },
+  {
+    "id": "py-running-012",
+    "type": "predict",
+    "topic": "running",
+    "level": 2,
+    "hook": "Python reads the whole file first. So can line 2 call bill?",
+    "code": "print(\"start\")\nprint(bill(2))\ndef bill(cups):\n    return cups * 20",
+    "options": [
+      "start\n40",
+      "40",
+      "Error"
+    ],
+    "answer": "Error",
+    "error": "NameError",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 2, in <module>\n    print(bill(2))\nNameError: name 'bill' is not defined",
+    "explanation": "Compiling only builds bytecode. Running still goes top to bottom, and def is a line that runs: it makes bill. So start prints, then line 2 asks for a bill that doesn't exist yet."
+  },
+  {
+    "id": "py-running-013",
+    "type": "syntax",
+    "topic": "running",
+    "level": 2,
+    "version": "3.13",
+    "hook": "Import a module, and Python saves its bytecode for next time.",
+    "files": {
+      "menu.py": "price = 20\n"
+    },
+    "code": "import os\nimport menu\nprint(sorted(os.listdir(\".\")))\ncache = os.listdir(\"__pycache__\")\nprint(sorted(cache))",
+    "output": "['__pycache__', 'menu.py']\n['menu.cpython-313.pyc']",
+    "body": "Importing menu compiled it and saved the bytecode in a **.pyc** file, inside a new `__pycache__` folder. Next time, if menu.py hasn't changed, Python loads the .pyc and skips compiling. `cpython-313` names the Python that made it, CPython 3.13: another version saves its own file, so the name may differ on yours."
+  },
+  {
+    "id": "py-running-014",
+    "type": "quiz",
+    "topic": "running",
+    "level": 2,
+    "version": "3.13",
+    "hook": "Two module files, one import. Which gets saved bytecode?",
+    "files": {
+      "menu.py": "price = 20\n",
+      "bill.py": "tax = 2\n"
+    },
+    "code": "import os\nimport menu\ncache = os.listdir(\"__pycache__\")\nprint(sorted(cache))",
+    "options": [
+      "menu",
+      "bill",
+      "Both",
+      "Neither"
+    ],
+    "explanation": "Python compiles a module only when something imports it. bill.py was never imported, so it has no saved bytecode. Files just sitting in the folder are left alone.",
+    "output": "['menu.cpython-313.pyc']",
+    "answer": "menu"
+  },
+  {
+    "id": "py-running-015",
+    "type": "truefalse",
+    "topic": "running",
+    "level": 2,
+    "version": "3.13",
+    "hook": "Run shop.py, and shop.py gets its own .pyc saved too.",
+    "files": {
+      "shop.py": "import menu\n",
+      "menu.py": "price = 20\n"
+    },
+    "proof": "import os, subprocess, sys\nsubprocess.run([sys.executable, \"shop.py\"])\ncache = os.listdir(\"__pycache__\")\nprint(\"shop.cpython-313.pyc\" in cache)",
+    "answer": "False",
+    "explanation": "Only imported modules get a .pyc. The file you run is compiled fresh every time and never saved, so __pycache__ holds menu's bytecode and nothing for shop."
+  },
+  {
+    "id": "py-running-016",
+    "type": "syntax",
+    "topic": "running",
+    "level": 2,
+    "version": "3.13",
+    "hook": "Python is a language. Which program is running yours right now?",
+    "code": "import sys\nprint(sys.implementation.name)\nprint(sys.version_info[:2])",
+    "output": "cpython\n(3, 13)",
+    "body": "A language is a set of rules, and a program has to carry them out. The usual one, from python.org, is **CPython**, written in the C language. **PyPy** runs the same Python code, and **MicroPython** is a small one for tiny boards. Here it's CPython, version 3.13."
+  },
+  {
+    "id": "py-running-017",
+    "type": "quiz",
+    "topic": "running",
+    "level": 2,
+    "hook": "Three Pythons. Which one runs on a tiny board with little memory?",
+    "options": [
+      "MicroPython",
+      "PyPy",
+      "CPython"
+    ],
+    "answer": "MicroPython",
+    "explanation": "MicroPython is a cut-down Python built for tiny boards with very little memory, like the Raspberry Pi Pico. CPython and PyPy expect a full computer.",
+    "body": "PyPy's trick is a **just-in-time compiler** (JIT): while your program runs, it spots loops that run again and again and turns them into machine code. Python 3.13 added an experimental JIT to CPython too, switched off by default."
+  },
+  {
+    "id": "py-running-018",
+    "type": "syntax",
+    "topic": "running",
+    "level": 2,
+    "version": "3.13",
+    "note": "one mic, many singers",
+    "hook": "Two workers, one microphone. Meet the GIL.",
+    "code": "import sys\nprint(sys._is_gil_enabled())",
+    "output": "True",
+    "body": "A **thread** is a second line of work inside one program. In standard CPython the **GIL** (global interpreter lock) lets only one thread run Python bytecode at a time, like one microphone passed around. Python 3.13 added an optional build without it (free-threaded): there, this prints False. The `_` at the start marks an inside detail."
+  },
+  {
+    "id": "py-running-019",
+    "type": "quiz",
+    "topic": "running",
+    "level": 2,
+    "hook": "Four threads crunch numbers. Is standard CPython four times faster?",
+    "options": [
+      "No: only one thread runs Python at a time",
+      "Yes: each thread gets its own part of the chip",
+      "Only if you write four separate files",
+      "Yes, as long as each thread has its own list"
+    ],
+    "answer": "No: only one thread runs Python at a time",
+    "explanation": "The GIL passes the microphone around, so number crunching takes about as long. Threads still help when a program waits on files or the network: while one waits, another runs."
+  },
+  {
+    "id": "py-running-020",
+    "type": "truefalse",
+    "topic": "running",
+    "level": 2,
+    "version": "3.13",
+    "hook": "In standard CPython, two threads run bytecode at the same moment.",
+    "proof": "import sys\ngil_off = not sys._is_gil_enabled()\nprint(gil_off)",
+    "answer": "False",
+    "explanation": "The GIL is on, so one thread runs bytecode at a time while the others wait their turn. Only the optional free-threaded build of Python 3.13 drops it."
+  },
+  {
+    "id": "py-running-021",
+    "type": "syntax",
+    "topic": "running",
+    "level": 2,
+    "hook": "Python files away every module it loads. Yours is there too.",
+    "files": {
+      "menu.py": "price = 20\n"
+    },
+    "code": "import sys\nprint(\"menu\" in sys.modules)\nimport menu\nprint(\"menu\" in sys.modules)\nprint(__name__ in sys.modules)",
+    "output": "False\nTrue\nTrue",
+    "body": "`sys.modules` is a dict of every module loaded so far, filed by name. Importing menu runs menu.py once, as `\"menu\"`, and files it; a second import just finds it here. The file you run is filed as `\"__main__\"`. Python sets `__name__` before a file's first line runs: that's why the `__main__` check works."
+  },
+  {
+    "id": "py-running-022",
+    "type": "predict",
+    "topic": "running",
+    "level": 2,
+    "hook": "Imported as m. So what does the module call itself now?",
+    "files": {
+      "menu.py": "price = 20\n"
+    },
+    "code": "import menu as m\nprint(m.__name__)",
+    "options": [
+      "m",
+      "menu",
+      "__main__",
+      "Error"
+    ],
+    "answer": "menu",
+    "explanation": "as m only gives your file a shorter tag for the module. The module was loaded from menu.py, so Python named it \"menu\" before its first line ran, and that's what __name__ says."
+  },
+  {
+    "id": "py-running-023",
+    "type": "pick",
+    "topic": "running",
+    "level": 2,
+    "hook": "Two versions of a module. Which is safer to import?",
+    "code": "def bill(cups):\n    return cups * 20\nif __name__ == \"__main__\":\n    print(bill(3))",
+    "alt": "def bill(cups):\n    return cups * 20\nprint(bill(3))",
+    "answer": "A",
+    "judgement": true,
+    "output": "60",
+    "explanation": "Run directly, both print 60. But importing runs the whole file, so importing B prints 60 too. A's demo only runs when its __name__ is \"__main__\": when you run it yourself."
+  },
+  {
+    "id": "py-running-024",
+    "type": "quiz",
+    "topic": "running",
+    "level": 3,
+    "mood": "arcade",
+    "hook": "Boss: line 1 prints, line 5 is broken. What shows first?",
+    "code": "print(\"Chai is ready\")\nmenu = {\"chai\": 20, \"vada\": 15}\nfor item in menu:\n    print(item, menu[item])\nprint(\"Bill:\", sum(menu.values())",
+    "options": [
+      "Nothing: just the error",
+      "Chai is ready",
+      "Chai is ready, then the menu",
+      "Every line, then the error"
+    ],
+    "answer": "Nothing: just the error",
+    "error": "SyntaxError",
+    "explanation": "Compiling comes first, and it reads all five lines. The missing bracket on line 5 is found before line 1 runs, so not even Chai is ready prints."
+  },
+  {
+    "id": "py-running-025",
+    "type": "syntax",
+    "topic": "running",
+    "level": 2,
+    "version": "3.13",
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: x-ray a function you wrote yourself.",
+    "code": "import dis\n\ndef tip(bill):\n    extra = bill // 10\n    return bill + extra\n\nops = dis.get_instructions(tip)\nfor op in ops:\n    what = op.argrepr or \"-\"\n    print(op.opname, what)\n\nprint(tip(200))",
+    "output": "RESUME -\nLOAD_FAST bill\nLOAD_CONST 10\nBINARY_OP //\nSTORE_FAST extra\nLOAD_FAST_LOAD_FAST bill, extra\nBINARY_OP +\nRETURN_VALUE -\n220",
+    "body": "Type this into `xray.py` and run it. `op.argrepr` says what each step works on (`-` for nothing): `LOAD_FAST bill` fetches bill, `BINARY_OP //` divides, `STORE_FAST extra` saves the answer. Now change tip: add a line or an `if`, and watch the steps change. Your Python may name some steps differently."
+  }
+]

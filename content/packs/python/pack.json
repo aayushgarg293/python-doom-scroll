@@ -393,6 +393,26 @@
         "mint",
         "neel"
       ]
+    },
+    {
+      "id": "numtext",
+      "title": "Numbers & text inside",
+      "order": 40,
+      "colors": [
+        "peacock",
+        "sindoor",
+        "haldi"
+      ]
+    },
+    {
+      "id": "running",
+      "title": "From source to running",
+      "order": 41,
+      "colors": [
+        "cobalt",
+        "gulabi",
+        "mint"
+      ]
     }
   ],
   "sprinkleTopics": [
@@ -533,6 +553,8 @@
     "cards/37-memory.json",
     "cards/38-iterators.json",
     "cards/39-magicmethods.json",
+    "cards/40-numtext.json",
+    "cards/41-running.json",
     "cards/history.json",
     "cards/world.json",
     "cards/stories.json"
