@@ -499,5 +499,125 @@
     "note": "time zero: 1970",
     "hook": "Many computers count time as seconds since 1 January 1970.",
     "body": "Unix, a system built at Bell Labs, keeps time as one number: seconds since midnight on 1 January 1970, in **UTC**, the world's reference time. The first Unix manual, in 1971, counted sixtieths of a second, a counter that would fill up in just over two years. So Unix switched. Most databases can turn that number back into a date."
+  },
+  {
+    "id": "sql-history-054",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "star",
+    "note": "56, then it stopped",
+    "hook": "In 1941, one baseball player got a hit 56 games running.",
+    "body": "From 15 May to 16 July 1941, Joe DiMaggio of the New York Yankees got at least one hit in every game: 56 in a row. On 17 July, in Cleveland, the run ended. More than 80 years later, it's still the major league record. In SQL, `ROW_NUMBER()` helps find where each run starts and stops."
+  },
+  {
+    "id": "sql-history-055",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "tick",
+    "note": "one missed game ends it",
+    "hook": "Cal Ripken Jr. played 2,632 baseball games in a row.",
+    "body": "Lou Gehrig played 2,130 games in a row for the New York Yankees, a streak that ended in 1939. Many thought nobody would pass it. Cal Ripken Jr. of the Baltimore Orioles did, on 6 September 1995. His streak had begun on 30 May 1982. It reached 2,632 before he chose to sit out a game in September 1998."
+  },
+  {
+    "id": "sql-history-056",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "question",
+    "note": "90% fall below it",
+    "hook": "In 1884, visitors in London paid threepence to be measured.",
+    "body": "At London's International Health Exhibition in 1884, Francis Galton's laboratory measured the height, strength and eyesight of over 9,000 visitors. His 1885 report explained a new word: **percentile**. Line everyone up by one measure: the 90th percentile is the point 90% fall below. SQL's `NTILE(4)` lines rows up too, then splits them into quarters."
+  },
+  {
+    "id": "sql-history-057",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "heart",
+    "note": "one wedge per month",
+    "hook": "Florence Nightingale drew soldiers' deaths as wedges, one per month.",
+    "body": "In the Crimean War, Florence Nightingale saw far more soldiers die of preventable diseases than of wounds. In 1858 she published charts with one wedge per month, coloured by cause of death, so anyone could see it. That year she became the Statistical Society of London's first woman member. In SQL: GROUP BY month, cause."
+  },
+  {
+    "id": "sql-history-058",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "question",
+    "note": "4 pieces of land, 7 bridges",
+    "hook": "Seven bridges, one walk, and the start of graph maths.",
+    "body": "The city of Königsberg had seven bridges joining two islands and the two river banks. Could you stroll across each bridge exactly once? In 1736 Leonhard Euler proved you can't. Only one thing mattered: which land each bridge joins. That idea started **graph theory**, dots joined by lines. In SQL, a table of (from, to) pairs stores the same picture."
+  },
+  {
+    "id": "sql-history-059",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "book",
+    "note": "every group has one parent",
+    "hook": "In 1735, a Swedish botanist sorted all of nature into a tree.",
+    "body": "Carl Linnaeus's book *Systema Naturae* split nature into three kingdoms: animals, plants and minerals. Each kingdom held classes, each class held orders, and so on down to single kinds. Every group sits inside exactly one bigger group, like a worker with one boss. Give each row its parent's id, and `WITH RECURSIVE` climbs from any group up to its kingdom."
+  },
+  {
+    "id": "sql-history-060",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "train",
+    "note": "who reports to whom",
+    "hook": "In 1855, an American railway drew its staff as a tree.",
+    "body": "Daniel McCallum ran the New York and Erie Railroad's daily work. He had a chart drawn of who reported to whom: one of the earliest known org charts. It looked like a tree, with the board of directors and president at the roots and branches reaching each line's local staff. In a table, each person's `boss_id` draws the same tree."
+  },
+  {
+    "id": "sql-history-061",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "idea",
+    "note": "no pencil, no paper",
+    "hook": "A famous shortest-route method was invented in 20 minutes, at a café.",
+    "body": "In 1956 Edsger Dijkstra was shopping in Amsterdam with his fiancée. Tired, they sat down at a café, and he worked out how to find the shortest route between two cities, without pencil or paper. He later called it a twenty-minute invention. It was published in 1959. In SQL, `WITH RECURSIVE` can follow roads one step at a time."
+  },
+  {
+    "id": "sql-history-062",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "question",
+    "note": "check IS NULL first",
+    "hook": "The inventor of null called it his billion-dollar mistake.",
+    "body": "In 1965 Tony Hoare was designing a programming language, ALGOL W. He added the **null reference**, an arrow that points at nothing, \"simply because it was so easy to implement\". In a 2009 talk he called it his billion-dollar mistake, for all the crashes since. SQL's NULL is a separate idea, from Codd, but just as easy to forget."
+  },
+  {
+    "id": "sql-history-063",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "book",
+    "note": "four levels, many surprises",
+    "hook": "Many users at once? In 1995, experts found holes in SQL's rules.",
+    "body": "When many people use one database at once, **isolation levels** say how much of each other's unfinished work they may see. The 1992 SQL standard defined four. In 1995, six researchers, Jim Gray among them, showed its wording missed some problems. Their paper also described **snapshot isolation**: each transaction reads the data as it stood when it began."
+  },
+  {
+    "id": "sql-history-064",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "rocket",
+    "note": "32,767 and no further",
+    "hook": "A number too big for its box blew up a rocket.",
+    "body": "On 4 June 1996, Europe's new Ariane 5 rocket broke apart about 40 seconds into its first flight. Nobody was on board. Its guidance code, reused from the smaller Ariane 4, squeezed a value tied to its sideways speed into a 16-bit whole number, which tops out at 32,767. The faster rocket overflowed it. Most databases' SMALLINT stops there too."
+  },
+  {
+    "id": "sql-history-065",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "idea",
+    "note": "old row stays for readers",
+    "hook": "In 1999, PostgreSQL stopped making readers wait for writers.",
+    "body": "Before version 6.5, a change in PostgreSQL locked the whole table, so everyone else waited. Version 6.5, in 1999, brought **MVCC**, multiversion concurrency control. A change writes a new version of the row and keeps the old one until nobody needs it. Readers see the last committed version, so reading and writing go on side by side."
   }
 ]

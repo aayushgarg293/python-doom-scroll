@@ -1,0 +1,352 @@
+[
+  {
+    "id": "sql-inside-001",
+    "type": "syntax",
+    "topic": "inside",
+    "level": 3,
+    "doodle": "arrow",
+    "note": "written order isn't worked order",
+    "hook": "You write SELECT first. The database gets to it nearly last.",
+    "code": "SELECT city, COUNT(*) AS total\nFROM students\nWHERE marks > 60\nGROUP BY city\nHAVING COUNT(*) = 2\nORDER BY city;",
+    "output": "city | total\nDelhi | 2\nPune | 2",
+    "body": "A query is worked out in a different order from how it's written: **FROM** (which table), **WHERE** (drop rows), **GROUP BY** (make piles), **HAVING** (drop piles), then **SELECT** (pick and name columns), **ORDER BY**, and **LIMIT** last. The database may take shortcuts, but the answer always comes out as if it went in this order."
+  },
+  {
+    "id": "sql-inside-002",
+    "type": "predict",
+    "topic": "inside",
+    "level": 3,
+    "doodle": "cricket",
+    "hook": "Innings over 150 first, then teams with two of them. Who's left?",
+    "code": "SELECT team, COUNT(*) AS games\nFROM matches\nWHERE runs > 150\nGROUP BY team\nHAVING COUNT(*) >= 2\nORDER BY team;",
+    "options": [
+      "team | games\nTigers | 2",
+      "team | games\nTigers | 3",
+      "team | games\nKings | 1\nRiders | 1\nTigers | 2",
+      "team | games\nKings | 2\nRiders | 2\nTigers | 3"
+    ],
+    "answer": "team | games\nTigers | 2",
+    "explanation": "WHERE goes first and drops every innings of 150 or less, the Tigers' 149 included. Then the piles: Tigers 2, Riders 1, Kings 1. HAVING keeps the Tigers alone."
+  },
+  {
+    "id": "sql-inside-003",
+    "type": "quiz",
+    "topic": "inside",
+    "level": 3,
+    "doodle": "question",
+    "hook": "WHERE two_plates > 50: why do PostgreSQL and MySQL refuse it?",
+    "code": "SELECT item,\n  price * 2 AS two_plates\nFROM menu\nWHERE two_plates > 50;",
+    "options": [
+      "WHERE runs before SELECT, so two_plates doesn't exist yet",
+      "A name made with AS can never be used again",
+      "WHERE can't do maths on prices"
+    ],
+    "answer": "WHERE runs before SELECT, so two_plates doesn't exist yet",
+    "explanation": "SELECT hands out the name two_plates, and WHERE was worked out before it. Spell the sum out instead: WHERE price * 2 > 50.",
+    "quirk": "SQLite and DuckDB quietly allow this shortcut. PostgreSQL and MySQL refuse it: unknown column."
+  },
+  {
+    "id": "sql-inside-004",
+    "type": "order",
+    "topic": "inside",
+    "level": 3,
+    "doodle": "samosa",
+    "hook": "Spell the sum out in WHERE, but sort by its new name.",
+    "code": "SELECT item,\n  price * 2 AS two_plates\nFROM menu\nWHERE price * 2 > 50\nORDER BY two_plates DESC",
+    "output": "item | two_plates\nMasala Dosa | 120\nLassi | 80\nGulab Jamun | 60",
+    "explanation": "WHERE comes before SELECT, so it needs price * 2 written out. ORDER BY comes after, so two_plates exists by then. Vada Pav's 50 isn't more than 50."
+  },
+  {
+    "id": "sql-inside-005",
+    "type": "quiz",
+    "topic": "inside",
+    "level": 3,
+    "doodle": "idea",
+    "hook": "Your query never says how to find the rows. Who decides?",
+    "options": [
+      "The optimiser: it plans the how for you",
+      "The order you typed the clauses in",
+      "Nobody: every query reads every row"
+    ],
+    "answer": "The optimiser: it plans the how for you",
+    "explanation": "SQL says what you want, not how to get it. The query optimiser (Pat Selinger's idea, from the history cards) picks the steps: which index to use, which table to read first."
+  },
+  {
+    "id": "sql-inside-006",
+    "type": "truefalse",
+    "topic": "inside",
+    "level": 3,
+    "hook": "Swap the two conditions in a WHERE, and the answer can change.",
+    "answer": "False",
+    "explanation": "AND doesn't care about order: city = 'Pune' AND marks > 80 finds Riya alone, either way round. The database is free to check them in whichever order it likes.",
+    "proof": "SELECT (SELECT COUNT(*) FROM students WHERE city = 'Pune' AND marks > 80) <> (SELECT COUNT(*) FROM students WHERE marks > 80 AND city = 'Pune');"
+  },
+  {
+    "id": "sql-inside-007",
+    "type": "quiz",
+    "topic": "inside",
+    "level": 3,
+    "hook": "Two ways to find the same rows. How does the optimiser choose?",
+    "options": [
+      "It estimates what each would cost and picks the cheaper",
+      "It runs both and keeps whichever finished first",
+      "It always takes the first way it thinks of"
+    ],
+    "answer": "It estimates what each would cost and picks the cheaper",
+    "explanation": "It guesses from what it knows about the tables: how many rows each has, which indexes exist, how the values spread out. A good guess finds a fast plan without trying any of them."
+  },
+  {
+    "id": "sql-inside-008",
+    "type": "quiz",
+    "topic": "inside",
+    "level": 3,
+    "doodle": "book",
+    "hook": "An index on marks: only for exact matches, or more?",
+    "options": [
+      "Exact marks, ranges like > 80, and ORDER BY marks",
+      "Only exact matches, like marks = 82",
+      "Nothing, until the table has a million rows"
+    ],
+    "answer": "Exact marks, ranges like > 80, and ORDER BY marks",
+    "explanation": "The index is a sorted list. For marks > 80, jump to 80 and read along to the end; for ORDER BY marks, the rows are already in order.",
+    "body": "Reading a whole table row by row is called a **full scan**. With an index, the database jumps to the first row it needs and stops after the last. On six students you'd never notice the difference. On a table with millions of rows, it's the difference between reading them all and reading a handful."
+  },
+  {
+    "id": "sql-inside-009",
+    "type": "syntax",
+    "topic": "inside",
+    "level": 3,
+    "note": "wrap a column, lose its index",
+    "hook": "Same rows either way, but UPPER hides city from its index.",
+    "code": "CREATE INDEX idx_city\nON students (city);\nSELECT name FROM students\nWHERE UPPER(city) = 'PUNE'\nORDER BY name;",
+    "output": "name\nKabir\nRiya",
+    "body": "The index keeps the cities sorted as they're stored: Chennai, Delhi, Mumbai, Pune. It knows nothing about `UPPER(city)`, so the database must work out UPPER for every row: a full scan. `WHERE city = 'Pune'` can jump straight in. Some databases let you index `UPPER(city)` itself, for searches like this one."
+  },
+  {
+    "id": "sql-inside-010",
+    "type": "quiz",
+    "topic": "inside",
+    "level": 4,
+    "hook": "There's an index on marks. Which WHERE can jump straight in?",
+    "options": [
+      "WHERE marks > 85",
+      "WHERE marks + 5 > 90",
+      "WHERE marks - 85 > 0"
+    ],
+    "answer": "WHERE marks > 85",
+    "explanation": "All three find Meera (91) and Dev (88). But the index is sorted by marks itself, not marks + 5, so the other two get worked out row by row. Keep the column bare; move the maths across."
+  },
+  {
+    "id": "sql-inside-011",
+    "type": "predict",
+    "topic": "inside",
+    "level": 3,
+    "doodle": "circle",
+    "hook": "Every order meets every student: 42 pairs. How many does ON keep?",
+    "code": "SELECT COUNT(*) AS pairs\nFROM orders AS o\nJOIN students AS s\n  ON s.id = o.student_id;",
+    "options": [
+      "pairs\n7",
+      "pairs\n42",
+      "pairs\n6",
+      "pairs\n4"
+    ],
+    "answer": "pairs\n7",
+    "explanation": "Each order has exactly one student, so ON keeps one pair per order: 7 out of 42. Four students ordered, but Riya, Meera and Kabir each have two orders.",
+    "body": "The simplest way to do a join is a **loop inside a loop** (a nested loop): for each order, walk through every student, checking whether the ids match. That's all 42 pairs looked at to keep 7. Fine for tiny tables; for big ones, the database reaches for something smarter."
+  },
+  {
+    "id": "sql-inside-012",
+    "type": "syntax",
+    "topic": "inside",
+    "level": 3,
+    "doodle": "chai",
+    "hook": "The other way to join: make a lookup list first.",
+    "code": "SELECT o.id, m.item\nFROM orders AS o\nJOIN menu AS m\n  ON m.id = o.item_id\nWHERE o.qty >= 2\nORDER BY o.id;",
+    "output": "id | item\n1 | Chai\n5 | Lassi\n6 | Samosa\n7 | Vada Pav",
+    "body": "A **hash join** works like a coat check. First it reads one table, usually the smaller, and hangs every row on a numbered hook: menu's dishes, by id. Then each order goes straight to hook `item_id`, instead of walking past every dish. The database picks this or the loop by itself; your query stays exactly the same."
+  },
+  {
+    "id": "sql-inside-013",
+    "type": "quiz",
+    "topic": "inside",
+    "level": 3,
+    "hook": "Each order looks up its student by id. Why is that quick?",
+    "options": [
+      "students.id has an index, so each order jumps to its row",
+      "The database remembers the last student it found",
+      "Ids are numbers, and numbers are always quick"
+    ],
+    "answer": "students.id has an index, so each order jumps to its row",
+    "explanation": "Every primary key gets an index of its own. So the inner loop isn't a walk through all of students: each order jumps straight to its student. Joining on a key is the easy case."
+  },
+  {
+    "id": "sql-inside-014",
+    "type": "truefalse",
+    "topic": "inside",
+    "level": 3,
+    "hook": "SQLite does every join as a loop inside a loop.",
+    "answer": "True",
+    "explanation": "SQLite's own guide says so: it joins with nested loops, using an index to make the inner loop a quick jump. PostgreSQL can also pick a hash join, and MySQL can since version 8.0.18."
+  },
+  {
+    "id": "sql-inside-015",
+    "type": "syntax",
+    "topic": "inside",
+    "level": 3,
+    "doodle": "samosa",
+    "hook": "Who ordered samosa? Ask with IN, or ask with a JOIN.",
+    "code": "SELECT name FROM students\nWHERE id IN (\n  SELECT student_id\n  FROM orders\n  WHERE item_id = 2)\nORDER BY name;",
+    "output": "name\nMeera\nRiya",
+    "body": "The JOIN way, `students JOIN orders` on the student's id with `WHERE o.item_id = 2`, finds the same two names. Optimisers often run the two the same way, so pick the one that reads clearest. One catch, from the subqueries topic: if Riya had two samosa orders, the JOIN would list her twice, while IN never repeats a row."
+  },
+  {
+    "id": "sql-inside-016",
+    "type": "truefalse",
+    "topic": "inside",
+    "level": 3,
+    "hook": "Breaking a query into WITH steps makes it run slower.",
+    "answer": "False",
+    "explanation": "The database plans the whole statement at once, and a WITH step used once is usually folded in just like a subquery. A longer query isn't a slower one: write the version that reads best.",
+    "quirk": "PostgreSQL before version 12 always worked each WITH step out on its own first; newer versions fold it in."
+  },
+  {
+    "id": "sql-inside-017",
+    "type": "predict",
+    "topic": "inside",
+    "level": 3,
+    "note": "* means every column, today",
+    "hook": "SELECT * showed three columns yesterday. Then a pin column arrived.",
+    "setup": "CREATE TABLE wallets (id INTEGER PRIMARY KEY, name VARCHAR(30) NOT NULL, cash INTEGER NOT NULL);\nINSERT INTO wallets (id, name, cash) VALUES (1, 'Riya', 100);",
+    "tables": {
+      "wallets": "id | name | cash\n1 | Riya | 100"
+    },
+    "code": "ALTER TABLE wallets\nADD COLUMN pin INTEGER;\nSELECT * FROM wallets;",
+    "options": [
+      "id | name | cash\n1 | Riya | 100",
+      "id | name | cash | pin\n1 | Riya | 100 | NULL",
+      "pin\nNULL",
+      "Error"
+    ],
+    "answer": "id | name | cash | pin\n1 | Riya | 100 | NULL",
+    "explanation": "* means every column the table has right now, so the new pin comes along too, even to a screen that only shows the balance. Name the columns you need, and nothing extra slips out."
+  },
+  {
+    "id": "sql-inside-018",
+    "type": "bug",
+    "topic": "inside",
+    "level": 3,
+    "doodle": "bug",
+    "hook": "Copy the cheap dishes into a two-column table. Refused.",
+    "setup": "CREATE TABLE cheap (id INTEGER PRIMARY KEY, item VARCHAR(30) NOT NULL);",
+    "tables": {
+      "cheap": "id | item"
+    },
+    "code": "INSERT INTO cheap\nSELECT * FROM menu\nWHERE price < 25;\nSELECT item FROM cheap\nORDER BY id;",
+    "fix": "INSERT INTO cheap\nSELECT id, item FROM menu\nWHERE price < 25;\nSELECT item FROM cheap\nORDER BY id;",
+    "error": "wrong number of values",
+    "explanation": "SELECT * sends all four of menu's columns, but cheap has room for two. Name just the two you need, id and item, and Chai (15) and Samosa (20) go in."
+  },
+  {
+    "id": "sql-inside-019",
+    "type": "quiz",
+    "topic": "inside",
+    "level": 3,
+    "doodle": "speech",
+    "hook": "Dev is changing prices, not yet committed. Riya opens the menu.",
+    "options": [
+      "She sees the old prices, straight away",
+      "She sees Dev's new prices, half done",
+      "She waits until Dev commits"
+    ],
+    "answer": "She sees the old prices, straight away",
+    "explanation": "Until COMMIT, Dev's changes are his alone. PostgreSQL and MySQL hand Riya the last saved version of each row without making her wait: readers don't hold up writers, and writers don't hold up readers.",
+    "quirk": "SQLite lets many people read at once, but only one can be writing at a time."
+  },
+  {
+    "id": "sql-inside-020",
+    "type": "truefalse",
+    "topic": "inside",
+    "level": 3,
+    "doodle": "sparkle",
+    "hook": "A long SELECT never sees rows change halfway through it.",
+    "answer": "True",
+    "explanation": "At the usual settings, it reads from a **snapshot**: a photo of the data, taken as it starts. Rows others change midway don't sneak in, so its totals add up. Databases keep old versions of changed rows for this."
+  },
+  {
+    "id": "sql-inside-021",
+    "type": "quiz",
+    "topic": "inside",
+    "level": 3,
+    "note": "the lost update",
+    "hook": "Two top-ups of 50 land at once. What's Riya's balance?",
+    "setup": "CREATE TABLE wallets (id INTEGER PRIMARY KEY, name VARCHAR(30) NOT NULL, cash INTEGER NOT NULL);\nINSERT INTO wallets (id, name, cash) VALUES (1, 'Riya', 100);",
+    "tables": {
+      "wallets": "id | name | cash\n1 | Riya | 100"
+    },
+    "code": "-- app A read 100, adds 50:\nUPDATE wallets SET cash = 150\nWHERE id = 1;\n-- app B also read 100:\nUPDATE wallets SET cash = 150\nWHERE id = 1;",
+    "options": [
+      "150: one top-up is lost",
+      "200: both top-ups count",
+      "Error: two changes at once"
+    ],
+    "answer": "150: one top-up is lost",
+    "explanation": "Each app worked out 100 + 50 from the same old reading, so B wrote 150 over A's 150. That's a **lost update**: 100 rupees paid in, only 50 to show for it."
+  },
+  {
+    "id": "sql-inside-022",
+    "type": "quiz",
+    "topic": "inside",
+    "level": 3,
+    "doodle": "tick",
+    "hook": "How should each app send its top-up, so none gets lost?",
+    "options": [
+      "SET cash = cash + 50",
+      "SET cash = 150",
+      "Read the balance twice, then write"
+    ],
+    "answer": "SET cash = cash + 50",
+    "explanation": "Now the database does the adding, on the value it holds at that moment. In PostgreSQL and MySQL, a second UPDATE on the same row waits for the first to finish, then adds its 50 too: 200."
+  },
+  {
+    "id": "sql-inside-023",
+    "type": "truefalse",
+    "topic": "inside",
+    "level": 4,
+    "hook": "Read, then write, inside BEGIN and COMMIT: no update gets lost.",
+    "answer": "False",
+    "explanation": "Not on its own: at the usual settings, both apps can still read 100 before either writes. SELECT ... FOR UPDATE locks Riya's row as it reads, so the second app waits for the COMMIT, then reads 150.",
+    "quirk": "SQLite has no FOR UPDATE. There, BEGIN IMMEDIATE takes the one write lock at the start."
+  },
+  {
+    "id": "sql-inside-024",
+    "type": "quiz",
+    "topic": "inside",
+    "level": 4,
+    "mood": "arcade",
+    "doodle": "game",
+    "hook": "Boss round: seven clauses. In what order are they worked out?",
+    "code": "SELECT team, MAX(runs) AS best\nFROM matches\nWHERE runs > 140\nGROUP BY team\nHAVING COUNT(*) >= 2\nORDER BY best DESC\nLIMIT 1;",
+    "options": [
+      "FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY, LIMIT",
+      "SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY, LIMIT",
+      "FROM, WHERE, SELECT, GROUP BY, HAVING, ORDER BY, LIMIT",
+      "FROM, GROUP BY, WHERE, HAVING, SELECT, LIMIT, ORDER BY"
+    ],
+    "answer": "FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY, LIMIT",
+    "explanation": "Rows first: FROM, then WHERE drops the Riders' 133. Piles next: GROUP BY, then HAVING drops the Riders. SELECT names best, ORDER BY sorts by it, LIMIT keeps the Kings (201)."
+  },
+  {
+    "id": "sql-inside-025",
+    "type": "syntax",
+    "topic": "inside",
+    "level": 3,
+    "tags": [
+      "try-it"
+    ],
+    "doodle": "rocket",
+    "hook": "Ask one question two ways in a real database. Same answer?",
+    "code": "CREATE TABLE fans (\n  name VARCHAR(30),\n  team VARCHAR(30));\nINSERT INTO fans VALUES\n('Asha', 'Tigers'),\n('Ravi', 'Kings');\nCREATE TABLE wins (\n  team VARCHAR(30));\nINSERT INTO wins VALUES ('Kings');\nSELECT name FROM fans\nWHERE team IN (\n  SELECT team FROM wins);",
+    "output": "name\nRavi",
+    "body": "Paste this into the free `sqlite3` program on a computer, or any online SQL playground. Then ask the same thing as a JOIN: `SELECT f.name FROM fans AS f JOIN wins AS w ON w.team = f.team;` Same answer. Add a few fans of your own and compare again."
+  }
+]

@@ -45,7 +45,7 @@ jobs:
 
       # ruff, pytest and mypy check Python cards, which also use NumPy, pandas and Matplotlib;
       # DuckDB is the second database SQL cards are cross-checked in.
-      - name: Install the card checker's tools and libraries
+      - name: Install the card checker's tools (ruff, pytest, mypy, DuckDB) and libraries (NumPy, pandas, Matplotlib)
         run: python -m pip install -r requirements-dev.txt -r scripts/requirements.txt
 
       - name: Verify every card (real Python and Node; SQL in SQLite, cross-checked in DuckDB)

@@ -24,7 +24,8 @@ Foreign keys with ON DELETE CASCADE (or SET NULL, SET DEFAULT) work the same
 in PostgreSQL, MySQL and SQLite, but DuckDB doesn't support them, so cards
 using them skip the two DuckDB runs (see FK_ACTION).
 Today's date (CURRENT_DATE, NOW()) is refused on every card, quirk or not:
-its answer changes every day.
+its answer changes every day. A query that never finishes (a WITH RECURSIVE
+with no stop) is cut off and fails the card, without running in DuckDB.
 
 Results use one text form everywhere (card JSON, data/tables.json, the app):
 a header line of column names, then one line per row, cells joined by " | ".
@@ -87,6 +88,16 @@ LINTS: list[tuple[re.Pattern[str], str]] = [
                 r"\b(DATE|TIME|TIMESTAMP)\s+'|\bINTERVAL\b", re.I),
      "date functions and date literals differ in every database (SQLite has no EXTRACT): keep dates as "
      "'YYYY-MM-DD' text and use SUBSTRING, or explain it in a quirk"),
+    (re.compile(r"\bGROUPS\s+(BETWEEN|UNBOUNDED|CURRENT|\d)|\bEXCLUDE\s+(CURRENT|GROUP|TIES|NO\s+OTHERS)\b", re.I),
+     "GROUPS frames and EXCLUDE aren't in MySQL: use a ROWS frame, or explain it in a quirk"),
+    (re.compile(r"\bIS\s+(NOT\s+)?DISTINCT\s+FROM\b", re.I),
+     "IS DISTINCT FROM works in PostgreSQL and SQLite, but MySQL writes <=> instead: explain it in a quirk"),
+    (re.compile(r"<=>"), "<=> is MySQL-only (PostgreSQL and SQLite write IS NOT DISTINCT FROM)"),
+    (re.compile(r"\bON\s+CONFLICT\b", re.I),
+     "ON CONFLICT (an upsert) works in PostgreSQL and SQLite, but MySQL writes ON DUPLICATE KEY UPDATE: explain it in a quirk"),
+    (re.compile(r"\bON\s+DUPLICATE\s+KEY\b", re.I), "ON DUPLICATE KEY UPDATE is MySQL-only (PostgreSQL and SQLite write ON CONFLICT)"),
+    (re.compile(r"\bRETURNING\b", re.I), "RETURNING works in PostgreSQL and SQLite but not MySQL: end with a SELECT, or explain it in a quirk"),
+    (re.compile(r"\bMERGE\s+INTO\b", re.I), "MERGE isn't in SQLite or MySQL: use an upsert (ON CONFLICT, with a quirk) or an UPDATE and an INSERT"),
     (re.compile(r"\bFILTER\s*\(\s*WHERE\b", re.I),
      "FILTER (WHERE ...) isn't in MySQL: use SUM(CASE WHEN ... THEN 1 ELSE 0 END), or explain it in a quirk"),
     (re.compile(r"\bEXPLAIN\b", re.I), "EXPLAIN prints a different plan in every database: teach it in a quiz, not in code"),
@@ -111,6 +122,8 @@ class Outcome:
     failed_in: str = ""
     # The tables after the run, for checking a card's `tables`.
     snapshot: dict[str, tuple[list[str], list[tuple]]] = field(default_factory=dict)
+    # Text longer than its column's VARCHAR(n) or CHAR(n), as "table.column 'value'".
+    too_long: list[str] = field(default_factory=list)
 
 
 # ---------- text helpers ----------
@@ -276,10 +289,58 @@ def lint(sql: str) -> list[str]:
             problems.append(message)
     if whole_number_division(masked):
         problems.append(DIVISION_MESSAGE)
+    if changes_what_it_reads(sql):
+        problems.append("MySQL refuses an UPDATE or DELETE whose subquery reads the table being changed: "
+                        "read another table in the subquery, or explain it in a quirk")
+    if recursive_text_path(sql):
+        problems.append("text built up in a WITH RECURSIVE fails in PostgreSQL (the start part's type must be cast) and "
+                        "MySQL (cut to the start part's length): explain it in a quirk, or count levels with numbers")
+    if update_from(sql):
+        problems.append("UPDATE ... FROM works in PostgreSQL and SQLite, but MySQL joins instead (UPDATE a JOIN b ...): "
+                        "set the column from a subquery, or explain it in a quirk")
     if commit_without_begin(sql):
         problems.append("COMMIT or ROLLBACK with no BEGIN before it: SQLite refuses it, PostgreSQL only warns "
                         "and MySQL does nothing, so start the transaction with BEGIN")
     return problems
+
+
+def changes_what_it_reads(sql: str) -> bool:
+    """UPDATE t ... (SELECT ... FROM t) or DELETE FROM t WHERE ... (SELECT ... FROM t)."""
+    for statement in split_statements(sql):
+        masked = mask(statement)
+        m = re.match(r"\s*(?:UPDATE|DELETE\s+FROM)\s+([A-Za-z_][A-Za-z0-9_]*)", masked, re.I)
+        if not m:
+            continue
+        inner, depth = [], 0
+        for c in masked[m.end():]:
+            depth += c == "("
+            inner.append(c if depth > 0 else " ")
+            depth -= c == ")"
+        if re.search(rf"\b(FROM|JOIN)\s+{m.group(1)}\b", "".join(inner), re.I):
+            return True
+    return False
+
+
+def recursive_text_path(sql: str) -> bool:
+    """WITH RECURSIVE building text with CONCAT: only SQLite and DuckDB take it as written."""
+    masked = mask(sql)
+    return bool(re.search(r"\bWITH\s+RECURSIVE\b", masked, re.I) and re.search(r"\bCONCAT\s*\(", masked, re.I))
+
+
+def update_from(sql: str) -> bool:
+    """An UPDATE with its own FROM (outside brackets): PostgreSQL and SQLite only."""
+    for statement in split_statements(sql):
+        masked = mask(statement)
+        if not re.match(r"\s*UPDATE\b", masked, re.I):
+            continue
+        flat, depth = [], 0
+        for c in masked:
+            depth += c == "("
+            flat.append(c if depth == 0 else " ")
+            depth -= c == ")"
+        if re.search(r"\bFROM\b", "".join(flat), re.I):
+            return True
+    return False
 
 
 def commit_without_begin(sql: str) -> bool:
@@ -313,13 +374,25 @@ def with_nocase(statement: str) -> str:
 
 
 def reverse_inserts(statements: list[str]) -> list[str]:
-    """Reverses each run of INSERTs into the same table, so rows are stored the other way round."""
+    """Reverses each run of INSERTs into the same table, so rows are stored the other way round.
+    A table whose foreign key points at itself (staff.boss_id) keeps its order: a row can only
+    be added once the row it points at exists."""
+    self_ref = set()
+    for s in statements:
+        made = re.match(r"\s*CREATE\s+TABLE\s+([A-Za-z_][A-Za-z0-9_]*)", s, re.I)
+        if made and re.search(rf"\bREFERENCES\s+{made.group(1)}\b", s, re.I):
+            self_ref.add(made.group(1).lower())
     out: list[str] = []
     run: list[str] = []
     run_table = None
     for s in statements + [""]:
         m = re.match(r"\s*INSERT\s+INTO\s+([A-Za-z_][A-Za-z0-9_]*)", s, re.I)
         table = m.group(1).lower() if m else None
+        if table in self_ref:
+            out.extend(reversed(run))
+            run, run_table = [], None
+            out.append(s)
+            continue
         if table is not None and table == run_table:
             run.append(s)
             continue
@@ -342,8 +415,37 @@ def _snapshot_sqlite(con: sqlite3.Connection) -> dict[str, tuple[list[str], list
     return snap
 
 
+# A query that never stops (WITH RECURSIVE with no stop condition) is cut off after this many
+# thousand SQLite steps, a second or so, and the card fails with RUNAWAY instead of hanging.
+MAX_STEPS_THOUSANDS = 20_000
+RUNAWAY = ("runs on and on without finishing (a WITH RECURSIVE with no stop condition?): "
+           "add a WHERE to its repeating part, or teach the endless loop in a quiz")
+
+
+def _too_long_sqlite(con: sqlite3.Connection) -> list[str]:
+    """SQLite and DuckDB store text of any length in a VARCHAR(n); PostgreSQL refuses it and MySQL
+    refuses or cuts it. Lists every value longer than its column allows."""
+    out = []
+    for (name,) in con.execute("SELECT name FROM sqlite_master WHERE type = 'table' ORDER BY rowid"):
+        for _cid, col, decl, *_ in con.execute(f'PRAGMA table_info("{name}")'):
+            m = re.fullmatch(r"\s*(?:VAR)?CHAR(?:ACTER)?(?:\s+VARYING)?\s*\(\s*(\d+)\s*\)\s*", decl or "", re.I)
+            if not m:
+                continue
+            for (v,) in con.execute(f'SELECT "{col}" FROM "{name}"'):
+                if isinstance(v, str) and len(v) > int(m.group(1)):
+                    out.append(f"{name}.{col} {v!r}")
+    return out
+
+
 def run_sqlite(dataset: list[str], setup: list[str], code: list[str], nocase: bool = False, snapshot: bool = False) -> Outcome:
     con = sqlite3.connect(":memory:", isolation_level=None)
+    steps = [0]
+
+    def guard() -> int:
+        steps[0] += 1
+        return 1 if steps[0] > MAX_STEPS_THOUSANDS else 0
+
+    con.set_progress_handler(guard, 1000)
     try:
         # PostgreSQL and MySQL always enforce foreign keys; SQLite only when asked.
         con.execute("PRAGMA foreign_keys = ON")
@@ -357,13 +459,15 @@ def run_sqlite(dataset: list[str], setup: list[str], code: list[str], nocase: bo
         for s in code:
             try:
                 cur = con.execute(with_nocase(s) if nocase else s)
+                if cur.description:
+                    header, rows = [d[0] for d in cur.description], cur.fetchall()
+                else:
+                    header = rows = None
             except sqlite3.Error as exc:
-                return Outcome(False, error=str(exc), failed_in="code")
-            if cur.description:
-                header, rows = [d[0] for d in cur.description], cur.fetchall()
-            else:
-                header = rows = None
-        return Outcome(True, header, rows, snapshot=_snapshot_sqlite(con) if snapshot else {})
+                return Outcome(False, error=RUNAWAY if steps[0] > MAX_STEPS_THOUSANDS else str(exc), failed_in="code")
+        if not snapshot:
+            return Outcome(True, header, rows)
+        return Outcome(True, header, rows, snapshot=_snapshot_sqlite(con), too_long=_too_long_sqlite(con))
     finally:
         con.close()
 
@@ -516,6 +620,10 @@ def run_card_sql(
     if not ref.ok and ref.failed_in != "code":
         report.error(w, f"the card's setup fails: {ref.error}")
         return ref, None
+    if ref.error == RUNAWAY:
+        # Don't hand it to DuckDB, which would loop for ever.
+        report.error(w, RUNAWAY)
+        return ref, None
 
     # Only the last statement may return rows: a card shows one result.
     if ref.ok:
@@ -548,6 +656,10 @@ def run_card_sql(
             r"\b(GROUP\s+BY|JOIN|DISTINCT|UNION|INTERSECT|EXCEPT|OVER)\b", last, re.I
         ):
             report.error(w, "add ORDER BY: grouped, joined, combined (UNION ...), windowed (OVER) or DISTINCT rows can come back in any order")
+
+    if ref.ok and ref.too_long and not card.get("quirk"):
+        report.error(w, f"stores {ref.too_long[0]}, longer than its column allows: SQLite keeps it whole, "
+                        "but PostgreSQL refuses it and MySQL refuses or cuts it. Make it fit, or explain it in a quirk")
 
     if card.get("quirk") or not cross:
         return ref, text
