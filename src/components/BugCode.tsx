@@ -2,10 +2,11 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { bugLine } from '../engine/answer';
 import { tokenizeLine } from '../engine/highlight';
+import { actionsText, isBrowserCard } from '../engine/page';
 import { typedLines } from '../engine/typed';
 import type { Card } from '../engine/types';
 import { fonts, type Skin } from '../theme';
-import { MypyBlock, OutputBlock, PytestBlock, TracebackBlock } from './CodeBlock';
+import { MypyBlock, OutputBlock, PageBlock, PytestBlock, TracebackBlock } from './CodeBlock';
 import { MemoryBlock } from './MemoryBlock';
 
 interface Props {
@@ -92,6 +93,11 @@ export function BugCode({ card, skin, language, chosen, onAnswer, compact, note 
               You type: <Text style={{ color: c.colors.number }}>{typedLines(card.stdin).join(', then ')}</Text>
             </Text>
           ) : null}
+          {card.actions?.length ? (
+            <Text style={[styles.stdin, { color: c.colors.comment }]}>
+              Then you <Text style={{ color: c.colors.number }}>{actionsText(card.actions)}</Text>
+            </Text>
+          ) : null}
         </View>
       </View>
       {note}
@@ -101,7 +107,12 @@ export function BugCode({ card, skin, language, chosen, onAnswer, compact, note 
       ) : card.mypy ? (
         <MypyBlock report={card.mypy} skin={skin} compact={compact} />
       ) : card.traceback ? (
-        <TracebackBlock traceback={card.traceback} skin={skin} compact={compact} />
+        <TracebackBlock
+          traceback={card.traceback}
+          skin={skin}
+          compact={compact}
+          says={isBrowserCard(card) ? 'The console says' : undefined}
+        />
       ) : (
         <OutputBlock label="WHAT HAPPENS" output={card.error ? undefined : card.output} error={card.error} skin={skin} compact={compact} />
       )}
@@ -122,6 +133,7 @@ export function BugCode({ card, skin, language, chosen, onAnswer, compact, note 
         </View>
       ) : null}
       {answered && card.memory ? <MemoryBlock picture={card.memory} skin={skin} language={language} compact={compact} /> : null}
+      {answered && card.page ? <PageBlock page={card.page} skin={skin} compact={compact} /> : null}
       {!answered ? (
         <Text style={[styles.hint, { color: skin.inkSoft }, pixel && styles.hintPixel]}>
           {pixel ? 'TAP THE BUGGY LINE ↑' : 'tap the line with the bug ↑'}

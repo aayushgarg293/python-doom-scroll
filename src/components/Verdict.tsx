@@ -3,7 +3,7 @@ import { Animated, Easing, LayoutAnimation, Pressable, StyleSheet, Text, View } 
 
 import type { MemoryPicture } from '../engine/memory';
 import { fonts, pickFor, type Skin } from '../theme';
-import { MypyBlock, PytestBlock, TracebackBlock } from './CodeBlock';
+import { MypyBlock, PageBlock, PytestBlock, TracebackBlock } from './CodeBlock';
 import { Doodle } from './Doodle';
 import { MemoryBlock } from './MemoryBlock';
 import { usePackLook } from './PackContext';
@@ -25,6 +25,10 @@ interface Props {
   mypy?: string;
   /** What memory holds when the code ends, for a predict card about names and objects (shown once answered). */
   memory?: MemoryPicture;
+  /** A browser card's page after its script ran, for a predict card (shown once answered). */
+  page?: string;
+  /** Who printed the crash message, when not the pack's runner: "The console says" on a browser card. */
+  says?: string;
   language?: string;
   body?: string;
   /** Right answers in a row, shown from 2 up. */
@@ -36,7 +40,26 @@ interface Props {
 }
 
 /** The stamp, the one-line why, and "tell me more" after an answer. */
-export function Verdict({ cardId, skin, correct, answer, explanation, error, traceback, pytest, mypy, memory, language, body, combo, fresh, compact, onOpen }: Props) {
+export function Verdict({
+  cardId,
+  skin,
+  correct,
+  answer,
+  explanation,
+  error,
+  traceback,
+  pytest,
+  mypy,
+  memory,
+  page,
+  says,
+  language,
+  body,
+  combo,
+  fresh,
+  compact,
+  onOpen,
+}: Props) {
   const { words: packWords } = usePackLook();
   const [open, setOpen] = useState(false);
   const [stamp] = useState(() => new Animated.Value(fresh ? 0 : 1));
@@ -82,8 +105,9 @@ export function Verdict({ cardId, skin, correct, answer, explanation, error, tra
       {pytest ? <PytestBlock report={pytest} skin={skin} compact={compact} /> : null}
       {mypy ? <MypyBlock report={mypy} skin={skin} compact={compact} /> : null}
       {memory ? <MemoryBlock picture={memory} skin={skin} language={language} compact={compact} /> : null}
+      {page ? <PageBlock page={page} skin={skin} compact={compact} /> : null}
       {traceback ? (
-        <TracebackBlock traceback={traceback} skin={skin} compact={compact} />
+        <TracebackBlock traceback={traceback} skin={skin} compact={compact} says={says} />
       ) : error ? (
         <Text style={[styles.error, { color: skin.ink, fontFamily: skin.textFont }]}>{packWords.errorSentence(error)}</Text>
       ) : null}

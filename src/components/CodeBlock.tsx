@@ -1,9 +1,11 @@
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { crashLineRoles } from '../engine/crash';
-import { showTabs, tokenizeLine } from '../engine/highlight';
+import { languageOfFile, showTabs, tokenizeLine } from '../engine/highlight';
+import { actionsText } from '../engine/page';
 import { parseTable } from '../engine/table';
 import { typedLines } from '../engine/typed';
+import type { PageAction } from '../engine/types';
 import { cream, fonts, ink, type Skin } from '../theme';
 import { usePackLook } from './PackContext';
 import { ResultTable } from './ResultTable';
@@ -14,12 +16,14 @@ interface Props {
   language?: string;
   /** Typed-in text for code that calls input(). */
   stdin?: string;
+  /** A browser card's clicks and typing on its page. */
+  actions?: PageAction[];
   /** Lines (1-based) that are new in this part of a series: marked with a +, the rest dimmed a little. */
   added?: number[];
   compact?: boolean;
 }
 
-export function CodeBlock({ code, skin, language, stdin, added, compact }: Props) {
+export function CodeBlock({ code, skin, language, stdin, actions, added, compact }: Props) {
   const lines = code.split('\n');
   const c = skin.code;
   const fresh = new Set(added ?? []);
@@ -69,6 +73,11 @@ export function CodeBlock({ code, skin, language, stdin, added, compact }: Props
             ))}
           </Text>
         ) : null}
+        {actions?.length ? (
+          <Text style={[styles.stdin, { color: c.colors.comment }]} accessibilityLabel={`Then you ${actionsText(actions)}`}>
+            Then you <Text style={{ color: c.colors.number }}>{actionsText(actions)}</Text>
+          </Text>
+        ) : null}
       </View>
     </View>
   );
@@ -81,9 +90,9 @@ interface FilesProps {
   compact?: boolean;
 }
 
-/** True when a card brings its own module: a .py file its code imports. */
+/** True when a card brings code files of its own (a module its code imports, a page it runs on), so its code needs a name too. */
 export function hasModule(files: Record<string, string> | undefined): boolean {
-  return files !== undefined && Object.keys(files).some((name) => name.endsWith('.py'));
+  return files !== undefined && Object.keys(files).some((name) => languageOfFile(name) !== undefined);
 }
 
 /** A file's name tag, as on the pinned notes; also names the program you run beside a module. */
@@ -106,13 +115,14 @@ export function FilesBlock({ files, skin, language, compact }: FilesProps) {
   return (
     <View style={[styles.files, compact && styles.filesCompact]}>
       {Object.entries(files).map(([name, text], i) => {
-        if (name.endsWith('.py')) {
-          // A module is code, so it looks like code: a labelled code block across the card.
+        const fileLanguage = languageOfFile(name);
+        if (fileLanguage) {
+          // A module or a page is code, so it looks like code: a labelled code block across the card.
           const code = text.endsWith('\n') ? text.slice(0, -1) : text;
           return (
             <View key={name} style={styles.module}>
               <FileLabel name={name} skin={skin} />
-              <CodeBlock code={code} skin={skin} language={language} compact />
+              <CodeBlock code={code} skin={skin} language={fileLanguage} compact />
             </View>
           );
         }
@@ -190,6 +200,19 @@ export function OutputBlock({ output, error, skin, compact, label }: OutputProps
   );
 }
 
+/** A browser card's page once its script, and the reader's clicks and typing, have run: as DevTools shows it. */
+export function PageBlock({ page, skin, compact }: { page: string; skin: Skin; compact?: boolean }) {
+  return (
+    <View style={[styles.module, styles.page, compact && styles.pageCompact]} accessibilityLabel={`The page now: ${page}`}>
+      <Text style={[styles.moduleLabel, { color: skin.ink }]}>
+        THE PAGE NOW
+        <Text style={styles.moduleExtra}>{'  after it all ran'}</Text>
+      </Text>
+      <CodeBlock code={page} skin={skin} language="html" compact />
+    </View>
+  );
+}
+
 interface ReportProps {
   report: string;
   skin: Skin;
@@ -254,11 +277,14 @@ interface TracebackProps {
   traceback: string;
   skin: Skin;
   compact?: boolean;
+  /** Who printed it, when not the pack's usual runner: "The console says" on a browser card. */
+  says?: string;
 }
 
 /** The lines the language prints when the code crashes, as a little terminal: the error line stands out. */
-export function TracebackBlock({ traceback, skin, compact }: TracebackProps) {
-  const { words } = usePackLook();
+export function TracebackBlock({ traceback, skin, compact, says: saysHere }: TracebackProps) {
+  const { words: packWords } = usePackLook();
+  const words = { ...packWords, says: saysHere ?? packWords.says };
   const look =
     skin.name === 'arcade'
       ? { bg: '#07070C', edge: '#FF3EA5', text: '#C9FFE0', dim: 'rgba(201,255,224,0.55)', error: '#FF3EA5', label: '> ERROR LOG' }
@@ -309,6 +335,8 @@ export function TracebackBlock({ traceback, skin, compact }: TracebackProps) {
 }
 
 const styles = StyleSheet.create({
+  page: { marginTop: 12 },
+  pageCompact: { marginTop: 8 },
   paperWrap: { paddingTop: 10 },
   tape: {
     position: 'absolute',

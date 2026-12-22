@@ -3,7 +3,9 @@ import { Image, LayoutAnimation, Pressable, ScrollView, StyleSheet, Text, useWin
 
 import { answerOf, bugLine } from '../engine/answer';
 import type { SeriesPlace } from '../engine/feed';
+import { mainFileName } from '../engine/highlight';
 import { memoryHeight } from '../engine/memory';
+import { isBrowserCard } from '../engine/page';
 import type { CardProgress } from '../engine/progress';
 import { tablesFor } from '../engine/table';
 import type { Card, CardType, Mood } from '../engine/types';
@@ -16,7 +18,7 @@ import { usePackLook } from './PackContext';
 import { PickCode } from './PickCode';
 import { TablesBlock } from './ResultTable';
 import { CardHeader } from './CardHeader';
-import { CodeBlock, FileLabel, FilesBlock, hasModule, MypyBlock, OutputBlock, PytestBlock, TracebackBlock } from './CodeBlock';
+import { CodeBlock, FileLabel, FilesBlock, hasModule, MypyBlock, OutputBlock, PageBlock, PytestBlock, TracebackBlock } from './CodeBlock';
 import { Doodle } from './Doodle';
 import { MemoryBlock } from './MemoryBlock';
 import { RichText } from './RichText';
@@ -109,7 +111,8 @@ function revealSpace(card: Card, answered: boolean, expanded: boolean, width: nu
     const shown = card.type === 'predict' ? [card.traceback, card.pytest, card.mypy].filter((r): r is string => !!r) : [];
     const traceback =
       shown.reduce((h, r) => h + tracebackHeight(r, width, compact), 0) +
-      (card.type === 'predict' && card.memory ? memoryHeight(card.memory, width, compact) : 0);
+      (card.type === 'predict' && card.memory ? memoryHeight(card.memory, width, compact) : 0) +
+      (card.type === 'predict' && card.page ? pageHeight(card.page, compact) : 0);
     // The traceback replaces the "Python stops with…" line.
     if (traceback) return verdict - (card.error && card.traceback ? 30 : 0) + traceback;
     // A true/false card drops its buttons and hint when answered, which frees some room.
@@ -120,6 +123,11 @@ function revealSpace(card: Card, answered: boolean, expanded: boolean, width: nu
     return Math.max(0, body - 74);
   }
   return 0;
+}
+
+/** Roughly how tall a browser card's "the page now" block is: its label, then its lines of HTML. */
+function pageHeight(page: string, compact: boolean): number {
+  return 12 + 20 + 28 + page.split('\n').length * (compact ? 20 : 24);
 }
 
 /** Roughly how tall a card's traceback block is, its long lines wrapped. */
@@ -168,6 +176,9 @@ function CardViewInner(props: CardViewProps) {
   const correct = answered && chosen === answerOf(card);
   const size = hookSize(card, skin, compact);
   const doodle = card.doodle ?? (isTryIt ? 'rocket' : DEFAULT_DOODLE[card.type]);
+  // A browser card's code runs on a page, so its crash messages are the browser console's.
+  const browser = isBrowserCard(card);
+  const consoleSays = browser ? 'The console says' : undefined;
   // The pack's language as readers see it ("python" → "Python"), for the version stamp.
   const languageName = language ? language[0]!.toUpperCase() + language.slice(1) : '';
   const pixel = skin.name === 'arcade';
@@ -320,7 +331,11 @@ function CardViewInner(props: CardViewProps) {
                 {card.files ? <FilesBlock files={card.files} skin={skin} language={language} compact={compact} /> : null}
                 {tablesBlock}
                 {hasModule(card.files) ? (
-                  <FileLabel name="main.py" skin={skin} extra={card.pytest ? 'the code the tests check' : 'the one you run'} />
+                  <FileLabel
+                    name={mainFileName(language)}
+                    skin={skin}
+                    extra={card.pytest ? 'the code the tests check' : browser ? "the page's script" : 'the one you run'}
+                  />
                 ) : null}
                 {card.before ? (
                   // A refactor: the old code, dimmed, above the new one. Both print the same.
@@ -332,14 +347,22 @@ function CardViewInner(props: CardViewProps) {
                     <Text style={[styles.stepLabel, styles.afterLabel, { color: skin.ink }]}>AFTER: SAME OUTPUT, CLEANER</Text>
                   </>
                 ) : null}
-                <CodeBlock code={card.code} skin={skin} language={language} stdin={card.stdin} added={card.added} compact={compact} />
+                <CodeBlock
+                  code={card.code}
+                  skin={skin}
+                  language={language}
+                  stdin={card.stdin}
+                  actions={card.actions}
+                  added={card.added}
+                  compact={compact}
+                />
                 {note}
                 {card.type === 'trace' ? <TraceTable card={card} skin={skin} chosen={chosen} compact={compact} /> : null}
                 {card.type === 'syntax' && card.traceback ? (
                   <>
                     {/* Whatever printed before the crash, then Python's message, as in a terminal. */}
                     {card.output ? <OutputBlock output={card.output} skin={skin} compact={compact} /> : null}
-                    <TracebackBlock traceback={card.traceback} skin={skin} compact={compact} />
+                    <TracebackBlock traceback={card.traceback} skin={skin} compact={compact} says={consoleSays} />
                   </>
                 ) : card.type === 'syntax' && !((card.pytest || card.mypy) && card.output === undefined) ? (
                   <OutputBlock
@@ -357,7 +380,10 @@ function CardViewInner(props: CardViewProps) {
                   <MypyBlock report={card.mypy} skin={skin} compact={compact} />
                 ) : null}
                 {card.traceback && (card.type === 'quiz' || card.type === 'truefalse') ? (
-                  <TracebackBlock traceback={card.traceback} skin={skin} compact={compact} />
+                  <TracebackBlock traceback={card.traceback} skin={skin} compact={compact} says={consoleSays} />
+                ) : null}
+                {card.page && (card.type === 'syntax' || card.type === 'quiz' || card.type === 'truefalse') ? (
+                  <PageBlock page={card.page} skin={skin} compact={compact} />
                 ) : null}
                 {card.memory && (card.type === 'syntax' || card.type === 'quiz' || card.type === 'truefalse') ? (
                   <MemoryBlock picture={card.memory} skin={skin} language={language} compact={compact} />
@@ -391,6 +417,8 @@ function CardViewInner(props: CardViewProps) {
                 explanation={card.explanation}
                 error={card.type === 'bug' || card.type === 'order' || card.type === 'pick' ? undefined : card.error}
                 traceback={card.type === 'predict' ? card.traceback : undefined}
+                says={consoleSays}
+                page={card.type === 'predict' ? card.page : undefined}
                 pytest={card.type === 'predict' ? card.pytest : undefined}
                 mypy={card.type === 'predict' ? card.mypy : undefined}
                 memory={card.type === 'predict' ? card.memory : undefined}

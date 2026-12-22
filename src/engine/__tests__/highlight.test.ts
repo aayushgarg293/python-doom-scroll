@@ -1,4 +1,4 @@
-import { tokenizeLine } from '../highlight';
+import { languageOfFile, mainFileName, tokenizeLine } from '../highlight';
 
 describe('python highlighting', () => {
   it('colours builtins, strings, numbers and comments', () => {
@@ -50,5 +50,27 @@ describe('tabs', () => {
       .map((t) => t.text)
       .join('');
     expect(text).toBe('→   return total');
+  });
+});
+
+describe('html and file names', () => {
+  it('colours tags, attribute names and values', () => {
+    expect(tokenizeLine('<p id="bill">Total</p>', 'html')).toEqual([
+      { text: '<p', kind: 'keyword' },
+      { text: ' ', kind: 'plain' },
+      { text: 'id', kind: 'builtin' },
+      { text: '=', kind: 'plain' },
+      { text: '"bill"', kind: 'string' },
+      { text: '>', kind: 'keyword' },
+      { text: 'Total', kind: 'plain' },
+      { text: '</p>', kind: 'keyword' },
+    ]);
+  });
+
+  it('knows code files from data files', () => {
+    expect(languageOfFile('index.html')).toBe('html');
+    expect(languageOfFile('menu.js')).toBe('javascript');
+    expect(languageOfFile('menu.json')).toBeUndefined();
+    expect(mainFileName('javascript')).toBe('main.js');
   });
 });

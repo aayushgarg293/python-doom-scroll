@@ -17,6 +17,9 @@ export type Mood = 'arcade' | 'zine';
 
 export type CardTag = 'try-it';
 
+/** One thing the reader does on a browser card's page: click an element, or type into one. */
+export type PageAction = { click: string } | { type: string; into: string };
+
 export interface Card {
   /** Stable id; progress is saved against it, so never change or reuse one. */
   id: string;
@@ -71,6 +74,10 @@ export interface Card {
   fix?: string;
   /** Pretend typing for code that asks the user for input. */
   stdin?: string;
+  /** Browser cards (files hold an index.html): the reader's clicks and typing, in order, once the script has run. */
+  actions?: PageAction[];
+  /** Browser cards: the page afterwards, as DevTools shows it (one element a line, indented, no <script>). */
+  page?: string;
   /** The mini-project series this card is a part of (an id from the pack's `series`). Parts sit together, in order. */
   series?: string;
   /** Series parts: the code lines (1-based) that are new in this part, marked with a + on the card. */

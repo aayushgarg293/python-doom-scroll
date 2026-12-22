@@ -1,3 +1,4 @@
+import { tokenizeHtml } from './html';
 import { tokenizeJavascript } from './javascript';
 import { tokenizePython } from './python';
 import { tokenizeSql } from './sql';
@@ -16,7 +17,23 @@ const TOKENIZERS: Record<string, Tokenizer> = {
   python: tokenizePython,
   sql: tokenizeSql,
   javascript: tokenizeJavascript,
+  html: tokenizeHtml,
 };
+
+/** The language a card's own file is written in, from its name; undefined for data (text, JSON), shown as a note. */
+const FILE_LANGUAGES: Record<string, string> = { '.py': 'python', '.js': 'javascript', '.html': 'html' };
+
+export function languageOfFile(name: string): string | undefined {
+  const dot = name.lastIndexOf('.');
+  return dot < 0 ? undefined : FILE_LANGUAGES[name.slice(dot)];
+}
+
+/** What a card's own code is called beside its files, the file you run: "main.py", "main.js". */
+const MAIN_FILES: Record<string, string> = { python: 'main.py', javascript: 'main.js' };
+
+export function mainFileName(language: string | undefined): string {
+  return (language && MAIN_FILES[language]) || 'main';
+}
 
 /**
  * A tab, made visible: an arrow filling 4 columns, the way editors that show
