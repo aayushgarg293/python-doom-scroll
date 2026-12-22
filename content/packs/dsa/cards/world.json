@@ -448,5 +448,66 @@
     "doodle": "squiggle",
     "hook": "A paint app's bucket tool runs this topic's island search.",
     "body": "Click the bucket on a white patch, and the colour spreads to every touching pixel of the same white, stopping at the edges. That's **flood fill**: the same spread-to-neighbours search that sinks one island in Number of Islands. Minesweeper does it too: click a square with no mines around it, and a whole empty patch opens at once."
+  },
+  {
+    "id": "dsa-world-047",
+    "type": "fact",
+    "topic": "world",
+    "level": 2,
+    "doodle": "bug",
+    "note": "try, fail, back up, repeat",
+    "hook": "One text pattern knocked websites offline worldwide for 27 minutes.",
+    "body": "On 2 July 2019, Cloudflare, a company many websites run behind, added a rule with a **regular expression**, a pattern for matching text. Its matcher works by backtracking: try one way to match, fail, back up, try another. This pattern gave it so many ways to try that its machines ran out of CPU worldwide. Python's `re` backtracks too."
+  },
+  {
+    "id": "dsa-world-048",
+    "type": "fact",
+    "topic": "world",
+    "level": 2,
+    "doodle": "star",
+    "hook": "A card game quietly finds the longest increasing subsequence.",
+    "body": "Deal cards one at a time. Put each on the leftmost pile whose top card is higher, or start a new pile on the right. The number of piles you end with is the length of the longest increasing run you can pick out. It's called **patience sorting**, and it's the O(n log n) trick: `bisect` finds each card's pile."
+  },
+  {
+    "id": "dsa-world-049",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "game",
+    "note": "a1 is bit 0",
+    "hook": "A chessboard has 64 squares. A number can hold 64 bits.",
+    "body": "So chess engines like Stockfish store the board as **bitboards**: numbers whose 64 bits stand for the 64 squares, a 1 wherever, say, a white rook stands. One `&` between two bitboards then checks all 64 squares in one step, which helps an engine look at millions of positions a second.",
+    "code": "rooks = (1 << 0) | (1 << 7)\nprint(rooks)\nprint(bin(rooks))",
+    "output": "129\n0b10000001"
+  },
+  {
+    "id": "dsa-world-050",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "tick",
+    "hook": "That mysterious 755 in Linux file settings is nine bits.",
+    "body": "Each file on Linux or a Mac says who may read (r), write (w) or run (x) it: its owner, its group, then everyone else. That's three yes-or-no bits per person, so each is a digit from 0 to 7. In `chmod 755`, 7 is `111` (rwx) for the owner and 5 is `101` (r-x) for the rest.",
+    "code": "print(int(\"111\", 2))\nprint(int(\"101\", 2))",
+    "output": "7\n5"
+  },
+  {
+    "id": "dsa-world-051",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "speech",
+    "note": "4663: good or home?",
+    "hook": "Old phones guessed each word from one key press per letter.",
+    "body": "On keypad phones, each key from 2 to 9 held three or four letters. **T9** let you press each key once: 4, 6, 6, 3 could mean good, home or gone. It looked the presses up in a dictionary and offered the most common word first. A trie with digits in place of letters can do that lookup."
+  },
+  {
+    "id": "dsa-world-052",
+    "type": "fact",
+    "topic": "world",
+    "level": 2,
+    "doodle": "arrow",
+    "hook": "Every router picks your data's next stop with a prefix match.",
+    "body": "A router keeps a table of address **prefixes**, the starting bits of internet addresses, each with a way out. For every packet it picks the longest prefix that matches, the most specific route. Linux keeps its table for IPv4 addresses in an LC-trie, a compact trie it walks a few bits at a time."
   }
 ]

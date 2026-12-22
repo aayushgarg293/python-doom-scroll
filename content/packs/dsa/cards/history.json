@@ -470,5 +470,65 @@
     "note": "plan first, then type",
     "hook": "Three students, one keyboard: a famous coding contest's rule.",
     "body": "The ICPC, the International Collegiate Programming Contest, grew from a 1970 contest at Texas A&M University. Today each team is three university students sharing a single computer for about five hours, racing through a set of problems. With one keyboard, teammates plan on paper and talk ideas through before typing. Interviewers love that habit too."
+  },
+  {
+    "id": "dsa-history-051",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "star",
+    "note": "92 ways, zero fights",
+    "hook": "Eight queens, one chessboard, no queen attacking another. Possible?",
+    "body": "A chess puzzle maker, Max Bezzel, asked that in 1848. Franz Nauck published answers in 1850, and the great mathematician Carl Friedrich Gauss worked on it too. There are 92 answers. Computers find them all the way this topic does: place a queen, check, undo if stuck. D. H. Lehmer named that method **backtrack** in the 1950s."
+  },
+  {
+    "id": "dsa-history-052",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "squiggle",
+    "hook": "Biologists compare proteins with a table you've just filled in.",
+    "body": "A protein is a chain of building blocks, which biologists write as letters. In 1970 Saul Needleman and Christian Wunsch published a way to line two chains up, letting either skip a spot. It fills a 2D table, each cell built from its neighbours, a close cousin of edit distance. It's often called the first use of DP in biology."
+  },
+  {
+    "id": "dsa-history-053",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "question",
+    "note": "hard problem, easy shortcut",
+    "hook": "A secret code was built on the knapsack problem. It cracked.",
+    "body": "In 1978 Ralph Merkle and Martin Hellman published one of the first **public-key** codes: anyone can lock a message, only one person can unlock it. Locking meant adding up a secret pick of numbers. Undoing that is a knapsack-style puzzle, hard to solve. But their numbers hid a pattern, and a few years later Adi Shamir found a way in."
+  },
+  {
+    "id": "dsa-history-054",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "book",
+    "hook": "Counting with only 0 and 1 was written up in 1703.",
+    "body": "The German thinker Gottfried Leibniz wrote a paper on **binary**, counting with only 0 and 1, and sent it to the Paris Academy of Sciences in 1703. A friend in China, the priest Joachim Bouvet, had pointed out that the 64 symbols of the ancient I Ching, each six broken or solid lines, could be read as binary numbers.",
+    "code": "print(bin(6))\nprint(bin(63))",
+    "output": "0b110\n0b111111"
+  },
+  {
+    "id": "dsa-history-055",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "idea",
+    "note": "every chip starts here",
+    "hook": "A student's 1937 thesis turned on-off switches into logic.",
+    "body": "Claude Shannon wrote his MIT master's thesis on circuits of switches in 1937. He showed they follow the true-or-false algebra George Boole had worked out in the 1800s. Two switches in a row act like AND: current flows only if both are on. Side by side, they act like OR. Python's `&` and `|` work the same way on bits."
+  },
+  {
+    "id": "dsa-history-056",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "speech",
+    "note": "say tree? or try?",
+    "hook": "Its inventor said \"tree\". Most coders now say \"try\".",
+    "body": "In 1959 René de la Briandais described a way to store words one letter per level. In 1960 Edward Fredkin wrote about the same idea and named it **trie**, the middle of *retrieval*, said like \"tree\". Many people say \"try\" instead, so nobody mixes it up with an ordinary tree."
   }
 ]
