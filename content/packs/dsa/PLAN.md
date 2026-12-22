@@ -4,7 +4,7 @@ The map for the DSA pack (data structures and algorithms, in Python), pack #3
 in the same app, beside Python and SQL. The writers work from this file, so
 change it here first.
 
-**Status:** plan and the `trace` card approved by Aayush (open questions: defaults kept, 5 waves, picker name "DSA"). All 5 waves are written: topics 1–17, 463 path cards (43 of them trace cards, 48 in the eight topic 17 series) and 96 facts, 559 cards. Wave 6 (topics 18–21) is planned below, waiting for Aayush's yes.
+**Status:** plan and the `trace` card approved by Aayush (open questions: defaults kept, 5 waves, picker name "DSA"). All 6 waves are written: topics 1–21, 557 path cards (55 of them trace cards, 48 in the eight topic 17 series) and 108 facts, 665 cards. Wave 6 (topics 18–21) was approved by Aayush and written.
 
 ## Who it's for
 
@@ -568,7 +568,7 @@ Fact ideas: FizzBuzz became an interview filter after Imran Ghory's and Jeff
 Atwood's 2007 posts; LeetCode-style "patterns" lists; a reminder card that
 interviewers grade talking through your idea, not just the code (as a quiz).
 
-## Wave 6: harder interview patterns (proposed)
+## Wave 6: harder interview patterns (approved, written)
 
 Four topics after topic 17, in the same feed: the patterns that come up most
 in placement and interview rounds once the classics are done. About 94 path
