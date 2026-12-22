@@ -156,6 +156,14 @@ class Lint(unittest.TestCase):
         self.assertRefused("echo $PATH", "PATH")
         self.assertRefused('echo "${PATH}"', "PATH")
 
+    def test_syntax_errors_as_a_terminal_shows_them(self) -> None:
+        unfinished = termcheck.run(GIT_PACK, {}, "if [ -f menu.txt ]; then echo found")
+        self.assertTrue(any("> prompt" in p for p in unfinished.problems), unfinished.problems)
+        early = termcheck.run(GIT_PACK, {}, "for day in mon; echo $day; done\necho after")
+        self.assertTrue(any("put the broken line last" in p for p in early.problems), early.problems)
+        last = termcheck.run(GIT_PACK, {}, "echo before\nfor day in mon; echo $day; done")
+        self.assertEqual(last.problems, [], last.output)
+
     def test_hidden_code_may_drop_output(self) -> None:
         for code in ("git log >/dev/null 2>&1", "git log 2> /dev/null"):
             self.assertEqual(termcheck.lint_code(code, typed=False), [], code)

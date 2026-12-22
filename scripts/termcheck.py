@@ -449,6 +449,13 @@ def run(pack_dir: Path, card: dict, code: str) -> Run:
             problems.append("the output shows the checker's temporary folder")
         if status == TIMED_OUT:
             problems.append(f"timed out after {RUN_TIMEOUT_SECONDS}s (waiting for typing, or an editor?)")
+        if "syntax error: unexpected end of file" in text:
+            problems.append("an unfinished if, for or while: a real terminal shows a > prompt and waits "
+                            "for the rest, it never prints this error")
+        lines = code.split("\n")
+        if "syntax error" in text and len(lines) > 1 and "syntax error" in run(pack_dir, card, "\n".join(lines[:-1])).output:
+            problems.append("a syntax error stops every line after it here, but a real terminal would carry "
+                            "on with the next line: put the broken line last")
         return Run(status, text, problems)
 
 
