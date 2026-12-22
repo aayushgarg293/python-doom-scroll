@@ -87,6 +87,8 @@ LINTS: list[tuple[re.Pattern[str], str]] = [
                 r"\b(DATE|TIME|TIMESTAMP)\s+'|\bINTERVAL\b", re.I),
      "date functions and date literals differ in every database (SQLite has no EXTRACT): keep dates as "
      "'YYYY-MM-DD' text and use SUBSTRING, or explain it in a quirk"),
+    (re.compile(r"\bGROUPS\s+(BETWEEN|UNBOUNDED|CURRENT|\d)|\bEXCLUDE\s+(CURRENT|GROUP|TIES|NO\s+OTHERS)\b", re.I),
+     "GROUPS frames and EXCLUDE aren't in MySQL: use a ROWS frame, or explain it in a quirk"),
     (re.compile(r"\bFILTER\s*\(\s*WHERE\b", re.I),
      "FILTER (WHERE ...) isn't in MySQL: use SUM(CASE WHEN ... THEN 1 ELSE 0 END), or explain it in a quirk"),
     (re.compile(r"\bEXPLAIN\b", re.I), "EXPLAIN prints a different plan in every database: teach it in a quiz, not in code"),

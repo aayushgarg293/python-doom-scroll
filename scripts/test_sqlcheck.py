@@ -172,6 +172,12 @@ class Rules(unittest.TestCase):
         errors = syntax("SELECT CURRENT_DATE AS today;", "", quirk="Each database has its own.")
         self.assertTrue(has(errors, "changes every day"), errors)
 
+    def test_groups_frames_need_a_quirk(self):
+        code = "SELECT id, SUM(runs) OVER (\n  ORDER BY id GROUPS BETWEEN\n  1 PRECEDING AND CURRENT ROW) AS s\nFROM matches\nWHERE id < 3\nORDER BY id;"
+        self.assertTrue(has(syntax(code, "id | s\n1 | 172\n2 | 317"), "GROUPS"))
+        rows = code.replace("GROUPS", "ROWS")
+        self.assertEqual(syntax(rows, "id | s\n1 | 172\n2 | 317"), [])
+
     def test_filter_needs_a_quirk(self):
         code = "SELECT COUNT(*) FILTER (\n  WHERE city = 'Pune') AS pune\nFROM students;"
         self.assertTrue(has(syntax(code, "pune\n2"), "FILTER"), "FILTER")

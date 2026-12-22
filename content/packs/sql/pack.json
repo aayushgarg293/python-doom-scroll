@@ -253,6 +253,26 @@
         "mint",
         "sindoor"
       ]
+    },
+    {
+      "id": "moving",
+      "title": "Moving windows",
+      "order": 24,
+      "colors": [
+        "cobalt",
+        "haldi",
+        "mint"
+      ]
+    },
+    {
+      "id": "streaks",
+      "title": "Streaks",
+      "order": 25,
+      "colors": [
+        "sindoor",
+        "peacock",
+        "gulabi"
+      ]
     }
   ],
   "sprinkleTopics": [
@@ -302,6 +322,8 @@
     "cards/21-projects-4-health.json",
     "cards/22-pivot.json",
     "cards/23-dates.json",
+    "cards/24-moving.json",
+    "cards/25-streaks.json",
     "cards/history.json",
     "cards/world.json"
   ],
