@@ -151,7 +151,7 @@ class OtherCards(unittest.TestCase):
     def test_python_only_fields_are_refused(self):
         errors = syntax("console.log(1);", "1", stdin="5")
         self.assertTrue(has(errors, "'stdin' isn't for JavaScript cards"))
-        for field in ("pytest", "mypy", "memory", "python"):
+        for field in ("pytest", "mypy", "memory", "version"):
             errors = syntax("console.log(1);", "1", **{field: "x"})
             self.assertTrue(has(errors, f"'{field}' isn't for JavaScript cards"), errors)
 
@@ -159,6 +159,11 @@ class OtherCards(unittest.TestCase):
         report = Report()
         vc.check_runner_fields({"type": "pick"}, "t", "javascript", report)
         self.assertTrue(has(report.errors, "pick cards are checked with ruff"))
+
+    def test_trace_cards_are_refused(self):
+        report = Report()
+        vc.check_runner_fields({"type": "trace"}, "t", "javascript", report)
+        self.assertTrue(has(report.errors, "trace cards are checked by tracing a Python run"))
 
 
 class Blocks(unittest.TestCase):

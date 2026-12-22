@@ -21,6 +21,7 @@ import { Doodle } from './Doodle';
 import { MemoryBlock } from './MemoryBlock';
 import { RichText } from './RichText';
 import { Texture } from './Texture';
+import { TraceTable } from './TraceTable';
 import { TrueFalse } from './TrueFalse';
 import { Verdict } from './Verdict';
 
@@ -37,6 +38,7 @@ const DEFAULT_DOODLE: Record<CardType, string> = {
   order: 'arrow',
   pick: 'tick',
   cover: 'sparkle',
+  trace: 'squiggle',
 };
 
 export interface CardViewProps {
@@ -99,7 +101,7 @@ function revealSpace(card: Card, answered: boolean, expanded: boolean, width: nu
     const verdict = 18 + 40 + 8 + lines(card.explanation) * lineHeight + (card.body ? 36 : 0);
     return Math.max(0, verdict + (card.output !== undefined ? 8 + 23 * card.output.split('\n').length : 0) - 34);
   }
-  const answerable = card.type === 'predict' || card.type === 'quiz' || card.type === 'truefalse';
+  const answerable = card.type === 'predict' || card.type === 'quiz' || card.type === 'truefalse' || card.type === 'trace';
   if (answerable) {
     if (answered) return 0;
     const verdict = 18 + 40 + 8 + lines(card.explanation) * lineHeight + (card.error ? 30 : 0) + (card.body ? 36 : 0);
@@ -166,6 +168,8 @@ function CardViewInner(props: CardViewProps) {
   const correct = answered && chosen === answerOf(card);
   const size = hookSize(card, skin, compact);
   const doodle = card.doodle ?? (isTryIt ? 'rocket' : DEFAULT_DOODLE[card.type]);
+  // The pack's language as readers see it ("python" → "Python"), for the version stamp.
+  const languageName = language ? language[0]!.toUpperCase() + language.slice(1) : '';
   const pixel = skin.name === 'arcade';
   // A little above the middle of the screen, counting the space the reveal will need.
   const topPad =
@@ -256,16 +260,16 @@ function CardViewInner(props: CardViewProps) {
 
             <View style={styles.labelRow}>
               <Label skin={skin} text={isTryIt ? skin.labels['try-it'] : skin.labels[card.type]} />
-              {card.python ? (
+              {card.version ? (
                 // What this card prints is true of one version of the language; the stamp says which, in the doodle's corner.
                 <Text
                   style={[styles.versionStamp, { color: skin.ink, borderColor: skin.ink }, pixel && styles.versionStampPixel]}
-                  accessibilityLabel={`Checked on ${pack.manifest.name} ${card.python}`}
+                  accessibilityLabel={`Checked on ${languageName} ${card.version}`}
                 >
-                  {pixel ? `${pack.manifest.name.slice(0, 2).toUpperCase()} ${card.python}` : `on ${pack.manifest.name} ${card.python}`}
+                  {pixel ? `${languageName.toUpperCase()} ${card.version}` : `on ${languageName} ${card.version}`}
                 </Text>
               ) : null}
-              {!isFact && !card.python ? <Doodle name={doodle} size={compact ? 40 : 50} color={skin.doodle} play={active} delay={150} /> : null}
+              {!isFact && !card.version ? <Doodle name={doodle} size={compact ? 40 : 50} color={skin.doodle} play={active} delay={150} /> : null}
             </View>
 
             {card.type !== 'truefalse' ? (
@@ -330,6 +334,7 @@ function CardViewInner(props: CardViewProps) {
                 ) : null}
                 <CodeBlock code={card.code} skin={skin} language={language} stdin={card.stdin} added={card.added} compact={compact} />
                 {note}
+                {card.type === 'trace' ? <TraceTable card={card} skin={skin} chosen={chosen} compact={compact} /> : null}
                 {card.type === 'syntax' && card.traceback ? (
                   <>
                     {/* Whatever printed before the crash, then Python's message, as in a terminal. */}
@@ -370,14 +375,14 @@ function CardViewInner(props: CardViewProps) {
               </View>
             ) : null}
 
-            {card.type === 'predict' || card.type === 'quiz' ? (
+            {card.type === 'predict' || card.type === 'quiz' || card.type === 'trace' ? (
               <View style={[styles.block, compact && styles.blockCompact]}>
                 {!card.code ? note : null}
                 <AnswerOptions card={card} skin={skin} chosen={chosen} onAnswer={answer} compact={compact} />
               </View>
             ) : null}
 
-            {answered && (card.type === 'predict' || card.type === 'quiz' || card.type === 'truefalse' || card.type === 'bug' || card.type === 'order' || card.type === 'pick') ? (
+            {answered && (card.type === 'predict' || card.type === 'quiz' || card.type === 'truefalse' || card.type === 'bug' || card.type === 'order' || card.type === 'pick' || card.type === 'trace') ? (
               <Verdict
                 cardId={card.id}
                 skin={skin}

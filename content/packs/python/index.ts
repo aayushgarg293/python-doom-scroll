@@ -52,6 +52,10 @@ import objects from './cards/34-objects.json';
 import mutability from './cards/35-mutability.json';
 import copies from './cards/36-copies.json';
 import memory from './cards/37-memory.json';
+import iterators from './cards/38-iterators.json';
+import magicmethods from './cards/39-magicmethods.json';
+import numtext from './cards/40-numtext.json';
+import running from './cards/41-running.json';
 import history from './cards/history.json';
 import stories from './cards/stories.json';
 import world from './cards/world.json';
@@ -107,6 +111,10 @@ const pythonPack: Pack = {
     ...mutability,
     ...copies,
     ...memory,
+    ...iterators,
+    ...magicmethods,
+    ...numtext,
+    ...running,
     ...history,
     ...world,
     ...stories,

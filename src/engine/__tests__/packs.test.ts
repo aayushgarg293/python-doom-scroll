@@ -132,9 +132,7 @@ describe('the engine', () => {
     const offenders = files.filter((f) => {
       const code = readFileSync(f, 'utf8')
         .replace(/\/\*[\s\S]*?\*\//g, '')
-        .replace(/\/\/.*$/gm, '')
-        // The Python pack's version stamp is a card field named `python` (types.ts); its name is data, not a subject in the engine.
-        .replace(/\bcard\.python\b|^\s*python\?: string;$/gm, '');
+        .replace(/\/\/.*$/gm, '');
       return /python|javascript|\bsql\b/i.test(code);
     });
     expect(offenders).toEqual([]);

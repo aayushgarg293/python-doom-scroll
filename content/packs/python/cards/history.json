@@ -594,5 +594,73 @@
     "hook": "Since Python 3.12, some objects can never be thrown away.",
     "body": "Python usually frees an object once nothing points at it. But PEP 683, a proposal that arrived in Python 3.12, made some objects immortal: `None`, `True`, `False` and small numbers. Python never changes their count and never frees them. On Python 3.13, `sys.getrefcount(None)` gives 4294967295.",
     "note": "they live forever"
+  },
+  {
+    "id": "py-history-067",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "idea",
+    "mood": "zine",
+    "hook": "`yield` came to Python with ideas from two older languages.",
+    "body": "Generators, functions that hand back values one at a time with `yield`, arrived in Python 2.2, in 2001. The proposal, PEP 255, was written by Neil Schemenauer, Tim Peters and Magnus Lie Hetland. It credits ideas from Icon and CLU, two earlier programming languages.",
+    "note": "ideas travel between languages"
+  },
+  {
+    "id": "py-history-068",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "arrow",
+    "hook": "Your `for` loop has used the same hidden plan since 2001.",
+    "body": "A `for` loop first calls `iter()` to get an iterator, an object that hands out items one by one. Then it asks for each next item with `__next__`, until none are left. This agreed plan, the iterator protocol, came in Python 2.1, in 2001, from PEP 234 by Ka-Ping Yee and Guido van Rossum."
+  },
+  {
+    "id": "py-history-069",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "sparkle",
+    "hook": "Comprehensions without square brackets only arrived in 2004.",
+    "body": "`sum(price * 2 for price in prices)` uses a generator expression: like a list comprehension in round brackets, it hands out values one at a time instead of building a whole list first. Raymond Hettinger proposed them in PEP 289, and they arrived in Python 2.4, in 2004."
+  },
+  {
+    "id": "py-history-070",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "bug",
+    "hook": "A hidden stop signal once ended loops early, without a word.",
+    "body": "When an iterator runs out, it raises `StopIteration`, the signal that tells a `for` loop to stop. If one leaked out by mistake inside a generator, the loop just quietly ended, hiding the bug. PEP 479, accepted in 2014, turns it into a `RuntimeError` instead. That's the default since Python 3.7.",
+    "note": "errors should never pass silently"
+  },
+  {
+    "id": "py-history-071",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "speech",
+    "hook": "In Python 2, `\"chai\"` and `u\"chai\"` were different kinds of text.",
+    "body": "Unicode is the giant list that gives every letter and emoji in the world its own number. In Python 2, a plain string was a string of bytes, small chunks of memory, and Unicode text needed a `u` before the quotes: `u\"chai\"`. Python 3, in 2008, made every string Unicode text by default.",
+    "note": "goodbye, little u"
+  },
+  {
+    "id": "py-history-072",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "rocket",
+    "hook": "Since Python 3.13, a hidden option turns busy code into machine code.",
+    "body": "Python first turns your code into bytecode: simple steps for its own engine to follow. Machine code is what the computer's chip understands directly. Python 3.13, out in October 2024, added an experimental JIT (\"just-in-time\") compiler, from PEP 744. It can turn often-run bytecode into machine code while your program runs. It's off by default.",
+    "note": "still an experiment"
+  },
+  {
+    "id": "py-history-073",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "book",
+    "hook": "That `__pycache__` folder in your project only appeared in 2011.",
+    "body": "A `.pyc` file holds bytecode: your code already translated into simple steps for Python's engine. Since Python 3.2, in 2011, those files go into a `__pycache__` folder. That came from PEP 3147, by Barry Warsaw. Before that, `.pyc` files sat right next to your `.py` files."
   }
 ]
