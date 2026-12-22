@@ -294,6 +294,36 @@
         "cobalt",
         "peacock"
       ]
+    },
+    {
+      "id": "corners",
+      "title": "SQL's sharp corners",
+      "order": 28,
+      "colors": [
+        "sindoor",
+        "mint",
+        "cobalt"
+      ]
+    },
+    {
+      "id": "inside",
+      "title": "How a query runs",
+      "order": 29,
+      "colors": [
+        "peacock",
+        "gulabi",
+        "haldi"
+      ]
+    },
+    {
+      "id": "projects3",
+      "title": "Stage 3 projects",
+      "order": 30,
+      "colors": [
+        "neel",
+        "gulabi",
+        "haldi"
+      ]
     }
   ],
   "sprinkleTopics": [
@@ -347,6 +377,12 @@
     "cards/25-streaks.json",
     "cards/26-trees.json",
     "cards/27-bulk.json",
+    "cards/28-corners.json",
+    "cards/29-inside.json",
+    "cards/30-projects-1-camp.json",
+    "cards/30-projects-2-wallet.json",
+    "cards/30-projects-3-orgchart.json",
+    "cards/30-projects-4-cleanup.json",
     "cards/history.json",
     "cards/world.json"
   ],
@@ -366,6 +402,22 @@
     {
       "id": "health",
       "title": "Data health check"
+    },
+    {
+      "id": "camp",
+      "title": "Camp streaks"
+    },
+    {
+      "id": "wallet",
+      "title": "Monthly wallet report"
+    },
+    {
+      "id": "orgchart",
+      "title": "Org chart"
+    },
+    {
+      "id": "cleanup",
+      "title": "Clean import"
     }
   ]
 }

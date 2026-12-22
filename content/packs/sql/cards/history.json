@@ -579,5 +579,85 @@
     "note": "no pencil, no paper",
     "hook": "A famous shortest-route method was invented in 20 minutes, at a café.",
     "body": "In 1956 Edsger Dijkstra was shopping in Amsterdam with his fiancée. Tired, they sat down at a café, and he worked out how to find the shortest route between two cities, without pencil or paper. He later called it a twenty-minute invention. It was published in 1959. In SQL, `WITH RECURSIVE` can follow roads one step at a time."
+  },
+  {
+    "id": "sql-history-062",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "question",
+    "note": "check IS NULL first",
+    "hook": "The inventor of null called it his billion-dollar mistake.",
+    "body": "In 1965 Tony Hoare was designing a programming language, ALGOL W. He added the **null reference**, an arrow that points at nothing, \"simply because it was so easy to implement\". In a 2009 talk he called it his billion-dollar mistake, for all the crashes since. SQL's NULL is a separate idea, from Codd, but just as easy to forget."
+  },
+  {
+    "id": "sql-history-063",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "book",
+    "note": "four levels, many surprises",
+    "hook": "Many users at once? In 1995, experts found holes in SQL's rules.",
+    "body": "When many people use one database at once, **isolation levels** say how much of each other's unfinished work they may see. The 1992 SQL standard defined four. In 1995, six researchers, Jim Gray among them, showed its wording missed some problems. Their paper also described **snapshot isolation**: each transaction reads the data as it stood when it began."
+  },
+  {
+    "id": "sql-history-064",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "rocket",
+    "note": "32,767 and no further",
+    "hook": "A number too big for its box blew up a rocket.",
+    "body": "On 4 June 1996, Europe's new Ariane 5 rocket broke apart about 40 seconds into its first flight. Nobody was on board. Its guidance code, reused from the smaller Ariane 4, squeezed a value tied to its sideways speed into a 16-bit whole number, which tops out at 32,767. The faster rocket overflowed it. Most databases' SMALLINT stops there too."
+  },
+  {
+    "id": "sql-history-065",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "idea",
+    "note": "old row stays for readers",
+    "hook": "In 1999, PostgreSQL stopped making readers wait for writers.",
+    "body": "Before version 6.5, a change in PostgreSQL locked the whole table, so everyone else waited. Version 6.5, in 1999, brought **MVCC**, multiversion concurrency control. A change writes a new version of the row and keeps the old one until nobody needs it. Readers see the last committed version, so reading and writing go on side by side."
+  },
+  {
+    "id": "sql-history-066",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "book",
+    "note": "both sides must match",
+    "hook": "In 1494, a friar's maths book explained bookkeeping that checks itself.",
+    "body": "Luca Pacioli, a Franciscan friar, printed his big maths book in Venice in 1494. One part set out the merchants' method of Venice: **double-entry bookkeeping**. Every amount is written twice, as money out of one account and into another, so the two sides must balance. He didn't invent it; he wrote it down. SQL check: `SUM(debit) = SUM(credit)`."
+  },
+  {
+    "id": "sql-history-067",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "speech",
+    "note": "sounds alike, codes alike",
+    "hook": "Smith or Smyth? A 1918 patent filed names by how they sound.",
+    "body": "In 1918 Robert C. Russell patented **Soundex**: keep a name's first letter, skip vowels, h, w and y, turn the rest into three digits. Smith and Smyth both become S530; Robert and Rupert, R163. In the 1930s, US government workers indexed old census records this way, to help people prove their age. MySQL, Oracle and SQL Server still have `SOUNDEX()`."
+  },
+  {
+    "id": "sql-history-068",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "question",
+    "note": "match, no match, or maybe",
+    "hook": "Same person, two spellings: in 1969, a formula for spotting duplicates.",
+    "body": "Is 'R. Sharma, 12 MG Road' the same person as 'Ravi Sharma, 12 M.G. Rd'? In 1969 Ivan Fellegi and Alan Sunter, at Canada's statistics office, published a way to decide. Score how well each field agrees, then call it a match, no match, or ask a person. Census offices still use it. SQL starts with `TRIM` and `LOWER`."
+  },
+  {
+    "id": "sql-history-069",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "arrow",
+    "note": "how many levels up?",
+    "hook": "A 1969 book: people get promoted until they're bad at it.",
+    "body": "In *The Peter Principle*, Laurence J. Peter and Raymond Hull wrote, half joking: \"In a hierarchy every employee tends to rise to his level of incompetence.\" Do well and you're promoted, again and again, until you land a job you don't do well. There you stay. In a table, each worker's `boss_id` builds the tree; `WITH RECURSIVE` counts its levels."
   }
 ]

@@ -1,0 +1,124 @@
+[
+  {
+    "id": "sql-wallet-001",
+    "type": "syntax",
+    "topic": "projects3",
+    "series": "wallet",
+    "level": 3,
+    "doodle": "book",
+    "hook": "The canteen wants a wallet report. Line one: each month.",
+    "code": "SELECT\n  SUBSTRING(day, 1, 7) AS month,\n  COUNT(DISTINCT student_id)\n    AS payers,\n  SUM(amount) AS total\nFROM topups GROUP BY month\nORDER BY month;",
+    "output": "month | payers | total\n2026-07 | 3 | 500\n2026-08 | 3 | 260\n2026-09 | 1 | 70",
+    "body": "This series builds the canteen's monthly wallet report, one step at a time. Cutting `day` to seven characters gives the month, and GROUP BY makes one row each. July had four top-ups but only three payers: Riya paid twice. `COUNT(DISTINCT ...)` counts each student once."
+  },
+  {
+    "id": "sql-wallet-002",
+    "type": "predict",
+    "topic": "projects3",
+    "series": "wallet",
+    "level": 3,
+    "hook": "How much had come in by the end of each month?",
+    "code": "WITH m AS (SELECT\n  SUBSTRING(day, 1, 7) AS month,\n  SUM(amount) AS total\n  FROM topups GROUP BY month)\nSELECT month,\n  SUM(total) OVER (ORDER BY month)\n  AS so_far FROM m ORDER BY month;",
+    "added": [
+      1,
+      4,
+      5,
+      6,
+      7
+    ],
+    "options": [
+      "month | so_far\n2026-07 | 500\n2026-08 | 760\n2026-09 | 830",
+      "month | so_far\n2026-07 | 830\n2026-08 | 830\n2026-09 | 830",
+      "month | so_far\n2026-07 | 500\n2026-08 | 260\n2026-09 | 70",
+      "Error"
+    ],
+    "answer": "month | so_far\n2026-07 | 500\n2026-08 | 760\n2026-09 | 830",
+    "explanation": "The WITH step makes one row per month: 500, 260, 70. The running SUM then adds each month to the ones before it: 500, then 760, then all 830."
+  },
+  {
+    "id": "sql-wallet-003",
+    "type": "order",
+    "topic": "projects3",
+    "series": "wallet",
+    "level": 3,
+    "note": "month totals first",
+    "hook": "Each month's slice of all the wallet money. Build the query.",
+    "code": "WITH m AS (SELECT\nSUBSTRING(day, 1, 7) AS month,\nSUM(amount) AS total\nFROM topups GROUP BY month)\nSELECT month, ROUND(100.0 * total\n/ SUM(total) OVER (), 1) AS pct\nFROM m ORDER BY month",
+    "output": "month | pct\n2026-07 | 60.2\n2026-08 | 31.3\n2026-09 | 8.4",
+    "explanation": "The WITH step adds up each month first. Then `SUM(total) OVER ()` is all 830, and July's 500 of it is 60.2%. The 100.0 keeps the decimals."
+  },
+  {
+    "id": "sql-wallet-004",
+    "type": "truefalse",
+    "topic": "projects3",
+    "series": "wallet",
+    "level": 3,
+    "doodle": "question",
+    "hook": "July, August and September's shares add up to exactly 100.",
+    "answer": "False",
+    "explanation": "Each share was rounded on its own: 60.2 + 31.3 + 8.4 is 99.9. Real reports often add a small line: \"may not add up to 100 because of rounding\".",
+    "proof": "WITH m AS (SELECT SUBSTRING(day, 1, 7) AS month, SUM(amount) AS total FROM topups GROUP BY month), s AS (SELECT ROUND(100.0 * total / SUM(total) OVER (), 1) AS pct FROM m) SELECT CASE WHEN SUM(pct) = 100 THEN 1 ELSE 0 END FROM s;"
+  },
+  {
+    "id": "sql-wallet-005",
+    "type": "syntax",
+    "topic": "projects3",
+    "series": "wallet",
+    "level": 3,
+    "hook": "July against August, side by side for every student.",
+    "code": "SELECT student_id,\n SUM(CASE WHEN day LIKE '2026-07%'\n  THEN amount ELSE 0 END) AS jul,\n SUM(CASE WHEN day LIKE '2026-08%'\n  THEN amount ELSE 0 END) AS aug\nFROM topups GROUP BY student_id\nORDER BY student_id;",
+    "output": "student_id | jul | aug\n1 | 250 | 0\n2 | 0 | 60\n3 | 200 | 80\n6 | 50 | 120",
+    "body": "Now a pivot: one row per student, one column per month. Each CASE keeps only its month's amounts, and `ELSE 0` makes an empty cell a 0, not NULL. Riya (1) paid 100 + 150 in July. Her 70 came in September, so it sits outside both columns."
+  },
+  {
+    "id": "sql-wallet-006",
+    "type": "bug",
+    "topic": "projects3",
+    "series": "wallet",
+    "level": 4,
+    "doodle": "bug",
+    "hook": "Nobody topped up in October, yet the report counts one.",
+    "code": "WITH cal (month) AS (\n  SELECT '2026-09' UNION ALL\n  SELECT '2026-10')\nSELECT month, COUNT(*) AS ups\nFROM cal LEFT JOIN topups AS t ON\n  month = SUBSTRING(t.day, 1, 7)\nGROUP BY month ORDER BY month;",
+    "fix": "WITH cal (month) AS (\n  SELECT '2026-09' UNION ALL\n  SELECT '2026-10')\nSELECT month, COUNT(t.id) AS ups\nFROM cal LEFT JOIN topups AS t ON\n  month = SUBSTRING(t.day, 1, 7)\nGROUP BY month ORDER BY month;",
+    "output": "month | ups\n2026-09 | 1\n2026-10 | 1",
+    "explanation": "The LEFT JOIN keeps October as one row full of NULLs, and COUNT(*) counts that row. COUNT(t.id) skips the NULL: October 0, September 1."
+  },
+  {
+    "id": "sql-wallet-007",
+    "type": "predict",
+    "topic": "projects3",
+    "series": "wallet",
+    "level": 4,
+    "mood": "arcade",
+    "hook": "Boss round: up or down on last month, and by how much?",
+    "code": "WITH m AS (SELECT\n  SUBSTRING(day, 1, 7) AS month,\n  SUM(amount) AS total\n  FROM topups GROUP BY month)\nSELECT month, total - LAG(total)\n  OVER (ORDER BY month) AS diff\nFROM m ORDER BY month;",
+    "added": [
+      5,
+      6,
+      7
+    ],
+    "options": [
+      "month | diff\n2026-07 | NULL\n2026-08 | -240\n2026-09 | -190",
+      "month | diff\n2026-07 | 500\n2026-08 | -240\n2026-09 | -190",
+      "month | diff\n2026-07 | NULL\n2026-08 | 240\n2026-09 | 190",
+      "month | diff\n2026-07 | -240\n2026-08 | -190\n2026-09 | NULL"
+    ],
+    "answer": "month | diff\n2026-07 | NULL\n2026-08 | -240\n2026-09 | -190",
+    "explanation": "LAG hands each month the total before it. July has no June, so NULL. August: 260 - 500 = -240. September: 70 - 260 = -190. Money in is falling."
+  },
+  {
+    "id": "sql-wallet-008",
+    "type": "syntax",
+    "topic": "projects3",
+    "series": "wallet",
+    "level": 3,
+    "tags": [
+      "try-it"
+    ],
+    "doodle": "rocket",
+    "hook": "Track your own pocket money, month by month, with shares.",
+    "code": "CREATE TABLE pocket (\n  day VARCHAR(10), amt INTEGER);\nINSERT INTO pocket VALUES\n  ('2026-01-04', 300),\n  ('2026-01-19', 100),\n  ('2026-02-02', 600);\nSELECT SUBSTRING(day, 1, 7)\n    AS month, SUM(amt) AS total,\n  ROUND(100.0 * SUM(amt) /\n  SUM(SUM(amt)) OVER (), 1) AS pct\nFROM pocket GROUP BY month\nORDER BY month;",
+    "output": "month | total | pct\n2026-01 | 400 | 40\n2026-02 | 600 | 60",
+    "body": "Type this into the free `sqlite3` program, or any online SQL playground. `SUM(SUM(amt)) OVER ()` adds up the month totals: the whole 1,000. Then add a March row, or a running total column, and watch the report grow."
+  }
+]

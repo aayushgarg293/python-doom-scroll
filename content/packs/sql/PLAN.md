@@ -5,7 +5,7 @@ SQL on the pack picker; each pack keeps its own progress. The writers work from
 this file, so change it here first.
 
 **Status:** plan approved by Aayush (answers to the open questions: defaults kept).
-All four waves are written: the whole beginner path, topics 1–12, and 57 facts. Stage 2 (STAGE2.md) is written too: waves 5–9, topics 13–21. Stage 3 (STAGE3.md) is under way: waves 10–12, topics 22–27, are written.
+All four waves are written: the whole beginner path, topics 1–12, and 57 facts. Stage 2 (STAGE2.md) is written too: waves 5–9, topics 13–21. Stage 3 (STAGE3.md) is written too: waves 10–14, topics 22–30.
 Convention from wave 1: a try-it card's code is self-contained (it
 creates and fills a tiny table of its own), since a learner's database doesn't
 have our dataset.

@@ -1,0 +1,129 @@
+[
+  {
+    "id": "sql-orgchart-001",
+    "type": "syntax",
+    "topic": "projects3",
+    "series": "orgchart",
+    "level": 3,
+    "mood": "arcade",
+    "doodle": "sparkle",
+    "hook": "Start the org chart: count the people on each level.",
+    "code": "WITH RECURSIVE t (id, lvl) AS (\n  SELECT id, 1 FROM staff\n  WHERE boss_id IS NULL UNION ALL\n  SELECT s.id, lvl + 1 FROM staff\n  AS s JOIN t ON s.boss_id = t.id)\nSELECT lvl, COUNT(*) AS people\nFROM t GROUP BY lvl ORDER BY lvl;",
+    "output": "lvl | people\n1 | 1\n2 | 2\n3 | 3\n4 | 1",
+    "body": "Time to draw the college's org chart: a box for each person, a line up to their boss. The walk down the tree gives everyone a level, `lvl`. `GROUP BY lvl` then counts each row of the chart: one Principal, two heads, three teachers, one lab assistant. Each part of this series adds a piece."
+  },
+  {
+    "id": "sql-orgchart-002",
+    "type": "predict",
+    "topic": "projects3",
+    "series": "orgchart",
+    "level": 3,
+    "mood": "arcade",
+    "doodle": "question",
+    "hook": "Who sits deepest in the chart? Read t twice to find out.",
+    "code": "WITH RECURSIVE t (id, lvl) AS (\n  SELECT id, 1 FROM staff\n  WHERE boss_id IS NULL UNION ALL\n  SELECT s.id, lvl + 1 FROM staff\n  AS s JOIN t ON s.boss_id = t.id)\nSELECT * FROM t WHERE lvl =\n  (SELECT MAX(lvl) FROM t);",
+    "added": [
+      6,
+      7
+    ],
+    "options": [
+      "id | lvl\n6 | 4",
+      "id | lvl\n1 | 1",
+      "id | lvl\n4 | 3\n5 | 3\n7 | 3",
+      "Error"
+    ],
+    "answer": "id | lvl\n6 | 4",
+    "explanation": "The inner SELECT reads t and finds the biggest level, 4. The outer one reads t again and keeps that level: id 6, Mr Das. A WITH step can be read as often as you like."
+  },
+  {
+    "id": "sql-orgchart-003",
+    "type": "bug",
+    "topic": "projects3",
+    "series": "orgchart",
+    "level": 3,
+    "mood": "arcade",
+    "doodle": "bug",
+    "note": "a guard: stop after N rounds",
+    "hook": "A safety guard went in, and someone fell off the chart.",
+    "code": "WITH RECURSIVE t (id, lvl) AS (\n  SELECT id, 1 FROM staff\n  WHERE boss_id IS NULL UNION ALL\n  SELECT s.id, lvl + 1 FROM staff\n  AS s JOIN t ON s.boss_id = t.id\n  WHERE lvl < 3)\nSELECT COUNT(*) AS found FROM t;",
+    "fix": "WITH RECURSIVE t (id, lvl) AS (\n  SELECT id, 1 FROM staff\n  WHERE boss_id IS NULL UNION ALL\n  SELECT s.id, lvl + 1 FROM staff\n  AS s JOIN t ON s.boss_id = t.id\n  WHERE lvl < 10)\nSELECT COUNT(*) AS found FROM t;",
+    "output": "found\n6",
+    "explanation": "The guard stops the repeat part building on level 3 rows, so level 4, Mr Das, is never made. With lvl < 10 all seven come through, and a looping chart would still stop."
+  },
+  {
+    "id": "sql-orgchart-004",
+    "type": "truefalse",
+    "topic": "projects3",
+    "series": "orgchart",
+    "level": 4,
+    "mood": "arcade",
+    "hook": "Guard at lvl < 4, and Mr Das (level 4) still appears.",
+    "answer": "True",
+    "explanation": "The guard checks the row being built on, not the new one. Mr Bose, on level 3, passes lvl < 4, so the round after him still makes Mr Das, on level 4.",
+    "proof": "WITH RECURSIVE t (id, lvl) AS (\n  SELECT id, 1 FROM staff\n  WHERE boss_id IS NULL UNION ALL\n  SELECT s.id, lvl + 1 FROM staff\n  AS s JOIN t ON s.boss_id = t.id\n  WHERE lvl < 4)\nSELECT COUNT(*) = 1 FROM t\nWHERE id = 6;"
+  },
+  {
+    "id": "sql-orgchart-005",
+    "type": "syntax",
+    "topic": "projects3",
+    "series": "orgchart",
+    "level": 3,
+    "mood": "arcade",
+    "doodle": "rocket",
+    "note": "your own row counts too",
+    "hook": "Now climb from all seven at once: everyone's chain to the top.",
+    "code": "WITH RECURSIVE up (who, boss) AS (\n  SELECT name, boss_id FROM staff\n  UNION ALL SELECT who, s.boss_id\n  FROM staff AS s JOIN up\n  ON s.id = up.boss)\nSELECT who, COUNT(*) AS chain\nFROM up GROUP BY who ORDER BY who;",
+    "output": "who | chain\nMr Bose | 3\nMr Das | 4\nMr Khan | 2\nMrs Iyer | 1\nMs Gill | 3\nMs Pillai | 3\nMs Rao | 2",
+    "body": "Now the start part takes all seven staff. Each row keeps `who`, where its climb began, while `boss` climbs a step each round. Every row is one person on the way up, so a person's rows make their chain: Mr Das, Mr Bose, Mr Khan, Mrs Iyer is 4. The same numbers as the levels, found from the bottom."
+  },
+  {
+    "id": "sql-orgchart-006",
+    "type": "order",
+    "topic": "projects3",
+    "series": "orgchart",
+    "level": 3,
+    "mood": "arcade",
+    "hook": "Whose chain to the top is three people long? Order the lines.",
+    "code": "WITH RECURSIVE up (who, boss) AS (\n  SELECT name, boss_id FROM staff\n  UNION ALL SELECT who, s.boss_id\n  FROM staff AS s JOIN up\n  ON s.id = up.boss)\nSELECT who FROM up GROUP BY who\nHAVING COUNT(*) = 3 ORDER BY who",
+    "output": "who\nMr Bose\nMs Gill\nMs Pillai",
+    "explanation": "The WITH step comes first, start before repeat. Then the outer query groups each person's rows, and HAVING keeps chains of three: the teachers, each with a head and Mrs Iyer above them."
+  },
+  {
+    "id": "sql-orgchart-007",
+    "type": "predict",
+    "topic": "projects3",
+    "series": "orgchart",
+    "level": 4,
+    "mood": "arcade",
+    "doodle": "game",
+    "hook": "Boss round: count every row the big climb makes.",
+    "code": "WITH RECURSIVE up (who, boss) AS (\n  SELECT name, boss_id FROM staff\n  UNION ALL SELECT who, s.boss_id\n  FROM staff AS s JOIN up\n  ON s.id = up.boss)\nSELECT COUNT(*) AS total FROM up;",
+    "added": [
+      6
+    ],
+    "options": [
+      "total\n7",
+      "total\n11",
+      "total\n18",
+      "total\n4"
+    ],
+    "answer": "total\n18",
+    "explanation": "Each person adds one row per person in their chain, themselves included: Mrs Iyer 1, the two heads 2 each, three teachers 3 each, Mr Das 4. 1 + 4 + 9 + 4 = 18."
+  },
+  {
+    "id": "sql-orgchart-008",
+    "type": "syntax",
+    "topic": "projects3",
+    "series": "orgchart",
+    "level": 3,
+    "mood": "arcade",
+    "doodle": "idea",
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Climb your own team's org chart in a real database.",
+    "code": "CREATE TABLE crew (id INTEGER,\nname VARCHAR(30), boss INTEGER);\nINSERT INTO crew VALUES\n(1, 'Anu', NULL), (2, 'Raj', 1),\n(3, 'Om', 1), (4, 'Ira', 2);\nWITH RECURSIVE up (who, boss) AS (\n  SELECT name, boss FROM crew\n  UNION ALL SELECT who, c.boss\n  FROM crew AS c JOIN up\n  ON c.id = up.boss)\nSELECT who, COUNT(*) AS chain\nFROM up GROUP BY who ORDER BY who;",
+    "output": "who | chain\nAnu | 1\nIra | 3\nOm | 2\nRaj | 2",
+    "body": "Paste this into the free `sqlite3` program on a computer, or any online SQL playground. Every climb starts from one person, so Ira's chain is 3: Ira, Raj, Anu. Then make it yours: add people under Ira, or carry a counter with a guard (`WHERE n < 10`) so a looping chart still stops."
+  }
+]

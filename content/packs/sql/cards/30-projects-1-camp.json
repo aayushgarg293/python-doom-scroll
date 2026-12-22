@@ -1,0 +1,146 @@
+[
+  {
+    "id": "sql-camp-001",
+    "type": "syntax",
+    "topic": "projects3",
+    "series": "camp",
+    "level": 3,
+    "doodle": "book",
+    "hook": "Camp report, step one: label everyone's days and keep them.",
+    "code": "CREATE TABLE camp AS\nSELECT p.*, day - ROW_NUMBER()\n  OVER (PARTITION BY student_id\n  ORDER BY day) AS grp\nFROM practice AS p;\nSELECT student_id, grp FROM camp\nWHERE day = 3 ORDER BY student_id;",
+    "output": "student_id | grp\n1 | 0\n3 | 1",
+    "body": "This series builds a streak report for the whole camp. Step one copies `practice` into a new table, `camp`, adding each day's streak label `grp` (day minus visit number). `PARTITION BY` counts every camper's visits on their own, so on day 3 Riya gets 0 and Meera 1. Later steps group by `grp`, which a window can't do directly."
+  },
+  {
+    "id": "sql-camp-002",
+    "type": "syntax",
+    "topic": "projects3",
+    "series": "camp",
+    "level": 3,
+    "doodle": "train",
+    "note": "camper AND label",
+    "hook": "One row per streak, for every camper at once.",
+    "setup": "CREATE TABLE camp AS SELECT p.*, day - ROW_NUMBER() OVER (PARTITION BY student_id ORDER BY day) AS grp FROM practice AS p ORDER BY student_id, day;",
+    "tables": {
+      "camp": "student_id | day | grp\n1 | 1 | 0\n1 | 2 | 0\n1 | 3 | 0\n1 | 5 | 1\n1 | 6 | 1\n3 | 2 | 1\n3 | 3 | 1\n6 | 4 | 3"
+    },
+    "code": "SELECT student_id,\n  MIN(day) AS start_day,\n  COUNT(*) AS days\nFROM camp\nGROUP BY student_id, grp\nORDER BY start_day;",
+    "output": "student_id | start_day | days\n1 | 1 | 3\n3 | 2 | 2\n6 | 4 | 1\n1 | 5 | 2",
+    "body": "`camp` is the table from part 1. Every day of one streak shares a camper and a label, so grouping by both folds each streak into one row: `MIN(day)` is where it began, `COUNT(*)` how long it ran. Sorted by start day, it reads like the camp's diary: four streaks, with Meera's and Dev's between Riya's two."
+  },
+  {
+    "id": "sql-camp-003",
+    "type": "bug",
+    "topic": "projects3",
+    "series": "camp",
+    "level": 3,
+    "doodle": "bug",
+    "hook": "A four-day streak? Nobody at camp came four days running.",
+    "setup": "CREATE TABLE camp AS SELECT p.*, day - ROW_NUMBER() OVER (PARTITION BY student_id ORDER BY day) AS grp FROM practice AS p ORDER BY student_id, day;",
+    "tables": {
+      "camp": "student_id | day | grp\n1 | 1 | 0\n1 | 2 | 0\n1 | 3 | 0\n1 | 5 | 1\n1 | 6 | 1\n3 | 2 | 1\n3 | 3 | 1\n6 | 4 | 3"
+    },
+    "code": "SELECT MIN(day) AS start_day,\n  COUNT(*) AS days\nFROM camp\nGROUP BY grp\nORDER BY start_day;",
+    "fix": "SELECT MIN(day) AS start_day,\n  COUNT(*) AS days\nFROM camp\nGROUP BY student_id, grp\nORDER BY start_day;",
+    "output": "start_day | days\n1 | 3\n2 | 4\n4 | 1",
+    "explanation": "Label 1 belongs to Riya's days 5 and 6 and to Meera's 2 and 3, so GROUP BY grp alone glues them into one four-day streak. Group by student_id too."
+  },
+  {
+    "id": "sql-camp-004",
+    "type": "predict",
+    "topic": "projects3",
+    "series": "camp",
+    "level": 3,
+    "doodle": "chai",
+    "hook": "Minutes per day in each streak. Does the longest one win?",
+    "setup": "CREATE TABLE camp AS SELECT p.*, day - ROW_NUMBER() OVER (PARTITION BY student_id ORDER BY day) AS grp FROM practice AS p ORDER BY student_id, day;",
+    "tables": {
+      "camp": "student_id | day | minutes | grp\n1 | 1 | 30 | 0\n1 | 2 | 45 | 0\n1 | 3 | 20 | 0\n1 | 5 | 40 | 1\n1 | 6 | 50 | 1\n3 | 2 | 60 | 1\n3 | 3 | 25 | 1\n6 | 4 | 35 | 3"
+    },
+    "code": "SELECT student_id,\n  ROUND(AVG(minutes), 1) AS daily\nFROM camp\nGROUP BY student_id, grp\nORDER BY daily DESC;",
+    "added": [
+      2,
+      5
+    ],
+    "options": [
+      "student_id | daily\n1 | 45\n3 | 42.5\n6 | 35\n1 | 31.7",
+      "student_id | daily\n1 | 95\n1 | 90\n3 | 85\n6 | 35",
+      "student_id | daily\n3 | 42.5\n1 | 37\n6 | 35",
+      "Error"
+    ],
+    "answer": "student_id | daily\n1 | 45\n3 | 42.5\n6 | 35\n1 | 31.7",
+    "explanation": "Riya's days 5 and 6 average 45 minutes (40 and 50), just ahead of Meera's 42.5. Her three-day streak, the longest at camp, averages only 31.7."
+  },
+  {
+    "id": "sql-camp-005",
+    "type": "syntax",
+    "topic": "projects3",
+    "series": "camp",
+    "level": 3,
+    "doodle": "arrow",
+    "note": "the gap resets it",
+    "hook": "A minutes tally that starts over whenever a streak breaks.",
+    "setup": "CREATE TABLE camp AS SELECT p.*, day - ROW_NUMBER() OVER (PARTITION BY student_id ORDER BY day) AS grp FROM practice AS p ORDER BY student_id, day;",
+    "tables": {
+      "camp": "student_id | day | minutes | grp\n1 | 1 | 30 | 0\n1 | 2 | 45 | 0\n1 | 3 | 20 | 0\n1 | 5 | 40 | 1\n1 | 6 | 50 | 1\n3 | 2 | 60 | 1\n3 | 3 | 25 | 1\n6 | 4 | 35 | 3"
+    },
+    "code": "SELECT student_id, day,\n  SUM(minutes) OVER (PARTITION BY\n  student_id, grp ORDER BY day)\n  AS so_far\nFROM camp\nORDER BY student_id, day;",
+    "output": "student_id | day | so_far\n1 | 1 | 30\n1 | 2 | 75\n1 | 3 | 95\n1 | 5 | 40\n1 | 6 | 90\n3 | 2 | 60\n3 | 3 | 85\n6 | 4 | 35",
+    "body": "A running total, but `PARTITION BY` now names two columns: camper and label. Each streak gets a window of its own, so the tally climbs inside it and starts again at the next streak. Riya reaches 95 on day 3, then restarts at 40 on day 5. Over all her days, it would have said 135."
+  },
+  {
+    "id": "sql-camp-006",
+    "type": "order",
+    "topic": "projects3",
+    "series": "camp",
+    "level": 4,
+    "doodle": "star",
+    "hook": "Each camper's best streak takes two steps. Put them in order.",
+    "setup": "CREATE TABLE camp AS SELECT p.*, day - ROW_NUMBER() OVER (PARTITION BY student_id ORDER BY day) AS grp FROM practice AS p ORDER BY student_id, day;",
+    "tables": {
+      "camp": "student_id | day | grp\n1 | 1 | 0\n1 | 2 | 0\n1 | 3 | 0\n1 | 5 | 1\n1 | 6 | 1\n3 | 2 | 1\n3 | 3 | 1\n6 | 4 | 3"
+    },
+    "code": "WITH t AS (SELECT student_id,\n  COUNT(*) AS days FROM camp\n  GROUP BY student_id, grp)\nSELECT student_id, MAX(days)\n  AS best FROM t\nGROUP BY student_id\nORDER BY student_id",
+    "output": "student_id | best\n1 | 3\n3 | 2\n6 | 1",
+    "explanation": "The WITH counts each streak's days, grouped by camper and label. Then the outer query groups again, by camper alone, and keeps the MAX: Riya's 3 and 2 give 3, Meera 2, Dev 1."
+  },
+  {
+    "id": "sql-camp-007",
+    "type": "predict",
+    "topic": "projects3",
+    "series": "camp",
+    "level": 4,
+    "mood": "arcade",
+    "doodle": "game",
+    "hook": "Boss round: the camp's top two streaks. Who takes second?",
+    "setup": "CREATE TABLE camp AS SELECT p.*, day - ROW_NUMBER() OVER (PARTITION BY student_id ORDER BY day) AS grp FROM practice AS p ORDER BY student_id, day;",
+    "tables": {
+      "camp": "student_id | day | minutes | grp\n1 | 1 | 30 | 0\n1 | 2 | 45 | 0\n1 | 3 | 20 | 0\n1 | 5 | 40 | 1\n1 | 6 | 50 | 1\n3 | 2 | 60 | 1\n3 | 3 | 25 | 1\n6 | 4 | 35 | 3",
+      "students": "id | name\n1 | Riya\n2 | Arjun\n3 | Meera\n4 | Kabir\n5 | Zoya\n6 | Dev"
+    },
+    "code": "SELECT name, COUNT(*) AS days,\n  SUM(minutes) AS mins\nFROM camp JOIN students AS s\n  ON s.id = student_id\nGROUP BY name, grp\nORDER BY days DESC, mins DESC\nLIMIT 2;",
+    "options": [
+      "name | days | mins\nRiya | 3 | 95\nRiya | 2 | 90",
+      "name | days | mins\nRiya | 3 | 95\nMeera | 2 | 85",
+      "name | days | mins\nRiya | 5 | 185\nMeera | 2 | 85",
+      "Error"
+    ],
+    "answer": "name | days | mins\nRiya | 3 | 95\nRiya | 2 | 90",
+    "explanation": "Riya's three days lead. Her days 5 to 6 and Meera's 2 to 3 tie at two days, so minutes decide: 90 beats 85. Grouping by name and grp keeps Riya's streaks apart."
+  },
+  {
+    "id": "sql-camp-008",
+    "type": "syntax",
+    "topic": "projects3",
+    "series": "camp",
+    "level": 3,
+    "tags": [
+      "try-it"
+    ],
+    "doodle": "rocket",
+    "hook": "Find everyone's best streak in a gym log of your own.",
+    "code": "CREATE TABLE gym (who VARCHAR(30),\n  day INTEGER);\nINSERT INTO gym VALUES ('Om', 1),\n('Om', 2), ('Ira', 2), ('Om', 4);\nWITH s AS (SELECT who, day -\n  ROW_NUMBER() OVER (PARTITION BY\n  who ORDER BY day) AS grp\n  FROM gym), t AS (SELECT who,\n  COUNT(*) AS days FROM s\n  GROUP BY who, grp)\nSELECT who, MAX(days) AS best\nFROM t GROUP BY who ORDER BY who;",
+    "output": "who | best\nIra | 1\nOm | 2",
+    "body": "Paste this into the free `sqlite3` program on a computer, or any online SQL playground. It's the whole camp report in one go: label, count each streak, keep the best. Then make it yours: give Ira days 3 and 4 so she overtakes Om, or add a minutes column and `SUM` it per streak."
+  }
+]

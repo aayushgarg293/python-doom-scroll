@@ -10,7 +10,7 @@ bulk**, SQL's **sharp corners**, and a look **inside** the database at how a
 query really runs. It ends with mini projects. The writers work from this
 file, so change it here first.
 
-**Status:** approved (open questions answered with the defaults below). Waves 10–12 are written: topics 22–27 (135 cards) and 24 facts, 779 cards in the pack.
+**Status:** approved (open questions answered with the defaults below). Stage 3 is written: waves 10–14, topics 22–30 (216 cards, the projects as four series of 8 parts) and 40 facts, 876 cards in the pack. Only the cover card waits, on its picture.
 
 ## What stays the same
 
@@ -121,6 +121,10 @@ file, so change it here first.
     Only on a quirk card; depth numbers work everywhere.
   - `IS DISTINCT FROM` (wave 13): MySQL writes `<=>`. Allowed only with a
     quirk.
+  - Text too long for its column (wave 13): SQLite and DuckDB keep
+    `'Mumbai'` whole in a `VARCHAR(3)`, PostgreSQL refuses it and MySQL
+    refuses or cuts it. The cross-check can't see that, so the checker looks
+    at the tables after the run and asks for a quirk.
 
 ## The waves
 
@@ -342,6 +346,17 @@ of nature (059), McCallum's 1855 railway org chart (060), Dijkstra's
 twenty-minute invention (061), Google's "Did you mean: recursion"
 (world-057), India's PIN codes as a tree (058), Knight Capital's 2012
 deployment (059), Toy Story 2's deleted files (060).
+
+Told in wave 13: Hoare's billion-dollar mistake (history-062), the 1995
+critique of isolation levels (063), Ariane 5's overflow (064), PostgreSQL
+6.5 and MVCC (065), Oracle's '' as NULL (world-061), the NULL number plate
+(062), MySQL's quiet cut and strict mode (063), PostgreSQL's genetic join
+planner (064).
+
+Told in wave 14: Pacioli's double-entry bookkeeping (history-066), Soundex
+(067), Fellegi and Sunter's record linkage (068), the Peter Principle (069),
+GitHub's streak counters (world-065), India's April financial year (066),
+Aadhaar's biometric duplicate check (067), Null Island (068).
 
 ## Not in stage 3
 

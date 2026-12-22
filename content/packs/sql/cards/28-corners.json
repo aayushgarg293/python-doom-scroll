@@ -1,0 +1,359 @@
+[
+  {
+    "id": "sql-corners-001",
+    "type": "predict",
+    "topic": "corners",
+    "level": 3,
+    "note": "AND goes first",
+    "doodle": "arrow",
+    "hook": "Snacks or drinks, under 20 rupees. What does SQL hear?",
+    "code": "SELECT item, price\nFROM menu\nWHERE category = 'Snack'\nOR category = 'Drink'\nAND price < 20;",
+    "options": [
+      "item | price\nChai | 15",
+      "item | price\nChai | 15\nSamosa | 20\nVada Pav | 25",
+      "item | price\nChai | 15\nSamosa | 20\nVada Pav | 25\nLassi | 40"
+    ],
+    "answer": "item | price\nChai | 15\nSamosa | 20\nVada Pav | 25",
+    "explanation": "AND is worked out before OR, like times before plus in maths. So SQL reads: any snack, or a drink under 20. Samosa (20) and Vada Pav (25) get in just for being snacks."
+  },
+  {
+    "id": "sql-corners-002",
+    "type": "bug",
+    "topic": "corners",
+    "level": 3,
+    "hook": "Pune students outside the 70s. Why are Meera and Dev here?",
+    "code": "SELECT name, marks\nFROM students\nWHERE city = 'Pune'\nAND marks < 70 OR marks > 80;",
+    "fix": "SELECT name, marks\nFROM students\nWHERE city = 'Pune'\nAND (marks < 70 OR marks > 80);",
+    "output": "name | marks\nRiya | 82\nMeera | 91\nDev | 88",
+    "explanation": "Without brackets, SQL reads (Pune and under 70) or over 80, so anyone over 80 gets in from any city. Brackets keep both marks tests under the Pune rule: just Riya."
+  },
+  {
+    "id": "sql-corners-003",
+    "type": "predict",
+    "topic": "corners",
+    "level": 3,
+    "note": "Mrs Iyer's NULL strikes",
+    "hook": "Who on the staff is nobody's boss? Ask with NOT IN.",
+    "code": "SELECT name\nFROM staff\nWHERE id NOT IN (\n  SELECT boss_id FROM staff\n);",
+    "options": [
+      "name",
+      "name\nMs Pillai\nMr Das\nMs Gill",
+      "name\nMrs Iyer",
+      "Error"
+    ],
+    "answer": "name",
+    "explanation": "The boss_id list is 1, 1, 2, 2, 4, 3 and Mrs Iyer's NULL. Is 6 different from an unknown? Nobody can say, so every row drops out, even Mr Das."
+  },
+  {
+    "id": "sql-corners-004",
+    "type": "syntax",
+    "topic": "corners",
+    "level": 3,
+    "doodle": "tick",
+    "hook": "NOT EXISTS asks a plain yes-or-no question, so NULLs can't spoil it.",
+    "code": "SELECT s.name\nFROM staff AS s\nWHERE NOT EXISTS (\n  SELECT 1 FROM staff AS t\n  WHERE t.boss_id = s.id\n)\nORDER BY s.name;",
+    "output": "name\nMr Das\nMs Gill\nMs Pillai",
+    "body": "For each person, the inner query looks for anyone whose `boss_id` is their id. NOT EXISTS only asks \"did it find a row?\", which is always a clear yes or no. Nobody reports to Mr Das, Ms Gill or Ms Pillai, so they come back. Mrs Iyer's NULL simply matches nobody and does no harm."
+  },
+  {
+    "id": "sql-corners-005",
+    "type": "truefalse",
+    "topic": "corners",
+    "level": 3,
+    "hook": "Add WHERE boss_id IS NOT NULL inside, and NOT IN works again.",
+    "answer": "True",
+    "explanation": "With the NULL kept out, the list is just 1, 2, 3 and 4 (some twice), so Ms Pillai, Mr Das and Ms Gill come back: the same three as NOT EXISTS.",
+    "proof": "SELECT COUNT(*) = 3 FROM staff WHERE id NOT IN (SELECT boss_id FROM staff WHERE boss_id IS NOT NULL);"
+  },
+  {
+    "id": "sql-corners-006",
+    "type": "predict",
+    "topic": "corners",
+    "level": 3,
+    "doodle": "question",
+    "hook": "Two blanks walk into a CASE. Same or different?",
+    "code": "SELECT CASE\n  WHEN NULL = NULL THEN 'same'\n  ELSE 'different'\nEND AS verdict;",
+    "options": [
+      "verdict\nsame",
+      "verdict\ndifferent",
+      "verdict\nNULL",
+      "Error"
+    ],
+    "answer": "verdict\ndifferent",
+    "explanation": "NULL = NULL is unknown, not true, and CASE only takes a WHEN that is surely true. Unknown falls through to ELSE, so the two blanks get called different."
+  },
+  {
+    "id": "sql-corners-007",
+    "type": "syntax",
+    "topic": "corners",
+    "level": 3,
+    "hook": "Everyone outside the Music club, blanks included, in one comparison.",
+    "code": "SELECT name, club\nFROM students\nWHERE club\n  IS DISTINCT FROM 'Music'\nORDER BY name;",
+    "output": "name | club\nArjun | NULL\nKabir | Coding\nMeera | Coding\nZoya | NULL",
+    "body": "`IS DISTINCT FROM` is a `<>` that treats NULL as a value of its own: NULL against 'Music' counts as different, and NULL against NULL as the same. So Arjun and Zoya stay, where `club <> 'Music'` quietly dropped them. `IS NOT DISTINCT FROM` is the matching \"equals\".",
+    "quirk": "MySQL writes it with <=>, its NULL-safe equals: NOT (club <=> 'Music'). PostgreSQL and SQLite (3.39 and later) understand IS DISTINCT FROM."
+  },
+  {
+    "id": "sql-corners-008",
+    "type": "predict",
+    "topic": "corners",
+    "level": 4,
+    "hook": "Twelve plates shared by six students. AVG says what?",
+    "code": "WITH p AS (\n  SELECT SUM(o.qty) AS plates\n  FROM students AS s\n  LEFT JOIN orders AS o\n  ON o.student_id = s.id\n  GROUP BY s.id)\nSELECT AVG(plates) AS mean FROM p;",
+    "options": [
+      "mean\n2",
+      "mean\n3",
+      "mean\nNULL",
+      "Error"
+    ],
+    "answer": "mean\n3",
+    "explanation": "Arjun and Zoya ordered nothing, so their plates are NULL, not 0. AVG skips them: 12 plates over 4 students is 3. Shared by all six, it's really 2."
+  },
+  {
+    "id": "sql-corners-009",
+    "type": "quiz",
+    "topic": "corners",
+    "level": 3,
+    "hook": "Arjun and Zoya's NULL plates should count as 0. Which fixes AVG?",
+    "options": [
+      "AVG(COALESCE(plates, 0))",
+      "COALESCE(AVG(plates), 0)",
+      "AVG(DISTINCT plates)"
+    ],
+    "answer": "AVG(COALESCE(plates, 0))",
+    "explanation": "COALESCE inside turns each NULL into 0 before AVG sees it, so all six count: 12 over 6 is 2. Outside, it only replaces a NULL average, and this one is 3."
+  },
+  {
+    "id": "sql-corners-010",
+    "type": "predict",
+    "topic": "corners",
+    "level": 3,
+    "hook": "Eight top-ups in the wallet log. On how many different days?",
+    "code": "SELECT COUNT(day) AS entries,\n  COUNT(DISTINCT day) AS days\nFROM topups;",
+    "options": [
+      "entries | days\n8 | 8",
+      "entries | days\n8 | 6",
+      "entries | days\n8 | 4",
+      "entries | days\n6 | 6"
+    ],
+    "answer": "entries | days\n8 | 6",
+    "explanation": "COUNT(day) counts every filled cell: 8. DISTINCT counts each date once, and 3 July and 2 August had two top-ups each, so 8 entries fall on 6 days."
+  },
+  {
+    "id": "sql-corners-011",
+    "type": "predict",
+    "topic": "corners",
+    "level": 3,
+    "hook": "3 July to 2 August, both busy days. How many top-ups?",
+    "code": "SELECT COUNT(*) AS inside\nFROM topups\nWHERE day BETWEEN '2026-07-03'\n  AND '2026-08-02';",
+    "options": [
+      "inside\n2",
+      "inside\n4",
+      "inside\n6",
+      "inside\n8"
+    ],
+    "answer": "inside\n6",
+    "explanation": "BETWEEN keeps both ends: the two top-ups on 3 July and the two on 2 August all count, plus 15 and 28 July. Only 19 August and 1 September are outside."
+  },
+  {
+    "id": "sql-corners-012",
+    "type": "predict",
+    "topic": "corners",
+    "level": 3,
+    "note": "M is just M",
+    "hook": "Names from A to M, both ends included. Is Meera in?",
+    "code": "SELECT name\nFROM students\nWHERE name BETWEEN 'A' AND 'M';",
+    "options": [
+      "name\nArjun\nKabir\nDev",
+      "name\nArjun\nMeera\nKabir\nDev",
+      "name\nArjun\nDev",
+      "Error"
+    ],
+    "answer": "name\nArjun\nKabir\nDev",
+    "explanation": "Text is compared like a dictionary, and 'Meera' comes after plain 'M', the way 'Ma' does. The end is the single letter M, so only Arjun, Kabir and Dev fit. name < 'N' takes all of M."
+  },
+  {
+    "id": "sql-corners-013",
+    "type": "predict",
+    "topic": "corners",
+    "level": 3,
+    "doodle": "squiggle",
+    "hook": "Any first letter, then an a. How much of the menu answers?",
+    "code": "SELECT item\nFROM menu\nWHERE item LIKE '_a%'\nORDER BY item;",
+    "options": [
+      "item\nLassi\nMasala Dosa\nSamosa\nVada Pav",
+      "item\nChai\nGulab Jamun\nLassi\nMasala Dosa\nSamosa\nVada Pav",
+      "item"
+    ],
+    "answer": "item\nLassi\nMasala Dosa\nSamosa\nVada Pav",
+    "explanation": "_ stands for exactly one character, any character, then % for the rest. Samosa, Vada Pav, Masala Dosa and Lassi all have an a second. Chai (h) and Gulab Jamun (u) don't."
+  },
+  {
+    "id": "sql-corners-014",
+    "type": "bug",
+    "topic": "corners",
+    "level": 3,
+    "note": "_ is a wildcard",
+    "hook": "Only the two-word dishes, please. So why is Chai here?",
+    "code": "SELECT item\nFROM menu\nWHERE item LIKE '%_%'\nORDER BY item;",
+    "fix": "SELECT item\nFROM menu\nWHERE item LIKE '% %'\nORDER BY item;",
+    "output": "item\nChai\nGulab Jamun\nLassi\nMasala Dosa\nSamosa\nVada Pav",
+    "explanation": "In LIKE, _ isn't a gap or an underscore: it means any one character, so '%_%' matches every name with a letter in it. A real space, '% %', finds Vada Pav, Masala Dosa and Gulab Jamun."
+  },
+  {
+    "id": "sql-corners-015",
+    "type": "predict",
+    "topic": "corners",
+    "level": 3,
+    "doodle": "question",
+    "hook": "Locker numbers saved as text. Which one is the biggest?",
+    "setup": "CREATE TABLE lockers (id INTEGER, locker VARCHAR(5));\nINSERT INTO lockers (id, locker) VALUES (1, '9'), (2, '10'), (3, '25'), (4, '100');",
+    "tables": {
+      "lockers": "id | locker\n1 | 9\n2 | 10\n3 | 25\n4 | 100"
+    },
+    "code": "SELECT MAX(locker) AS biggest\nFROM lockers;",
+    "options": [
+      "biggest\n100",
+      "biggest\n9",
+      "biggest\n25",
+      "Error"
+    ],
+    "answer": "biggest\n9",
+    "explanation": "Text is compared character by character, like a dictionary. The first characters are 9, 1, 2 and 1, and 9 beats them all, so '9' wins. In an INTEGER column, 100 would."
+  },
+  {
+    "id": "sql-corners-016",
+    "type": "bug",
+    "topic": "corners",
+    "level": 3,
+    "hook": "Lockers in number order, please. Why is 100 second?",
+    "setup": "CREATE TABLE lockers (id INTEGER, locker VARCHAR(5));\nINSERT INTO lockers (id, locker) VALUES (1, '9'), (2, '10'), (3, '25'), (4, '100');",
+    "tables": {
+      "lockers": "id | locker\n1 | 9\n2 | 10\n3 | 25\n4 | 100"
+    },
+    "code": "SELECT locker\nFROM lockers\nORDER BY locker;",
+    "fix": "SELECT locker\nFROM lockers\nORDER BY LENGTH(locker), locker;",
+    "output": "locker\n10\n100\n25\n9",
+    "explanation": "As text, '100' sorts straight after '10', and '9' goes last. A whole number with fewer digits is smaller, so sort by LENGTH first. Better still: keep numbers in an INTEGER column."
+  },
+  {
+    "id": "sql-corners-017",
+    "type": "predict",
+    "topic": "corners",
+    "level": 3,
+    "hook": "Arjun's box is empty, Zoya's is NULL. Who does IS NULL find?",
+    "setup": "CREATE TABLE signups (id INTEGER, name VARCHAR(30), nickname VARCHAR(30));\nINSERT INTO signups (id, name, nickname) VALUES (1, 'Riya', 'Ri'), (2, 'Arjun', ''), (3, 'Zoya', NULL);",
+    "tables": {
+      "signups": "id | name | nickname\n1 | Riya | Ri\n2 | Arjun | \n3 | Zoya | NULL"
+    },
+    "code": "SELECT name\nFROM signups\nWHERE nickname IS NULL;",
+    "options": [
+      "name\nZoya",
+      "name\nArjun\nZoya",
+      "name\nArjun",
+      "name"
+    ],
+    "answer": "name\nZoya",
+    "explanation": "Arjun left the box empty, so he saved '': real text with no letters, like an empty envelope. Zoya's NULL means no value at all. Only hers is NULL.",
+    "body": "To catch both, write `WHERE nickname IS NULL OR nickname = ''`. PostgreSQL, MySQL and SQLite all keep `''` and NULL apart. Oracle is the odd one out: it stores empty text as NULL."
+  },
+  {
+    "id": "sql-corners-018",
+    "type": "truefalse",
+    "topic": "corners",
+    "level": 3,
+    "hook": "LENGTH('') gives NULL, just like LENGTH(NULL) does.",
+    "answer": "False",
+    "explanation": "Empty text is still text, with zero characters, so LENGTH('') is 0 in PostgreSQL, MySQL and SQLite. Only LENGTH(NULL) is NULL: there's no text there to measure.",
+    "proof": "SELECT CASE WHEN LENGTH('') IS NULL THEN 1 ELSE 0 END;"
+  },
+  {
+    "id": "sql-corners-019",
+    "type": "predict",
+    "topic": "corners",
+    "level": 4,
+    "note": "rows multiply, sums grow",
+    "hook": "The class's marks add up to 460. Then comes a join.",
+    "code": "SELECT SUM(s.marks) AS total\nFROM students AS s\nLEFT JOIN exams AS e\n  ON e.student_id = s.id;",
+    "options": [
+      "total\n460",
+      "total\n656",
+      "total\n788",
+      "total\n920"
+    ],
+    "answer": "total\n788",
+    "explanation": "Riya, Arjun, Meera and Dev sat two exams each, so each appears twice and their marks count twice. Kabir and Zoya appear once, with NULL exams: 460 + 328 = 788."
+  },
+  {
+    "id": "sql-corners-020",
+    "type": "bug",
+    "topic": "corners",
+    "level": 3,
+    "hook": "Riya topped up three times. Why does her report say six?",
+    "code": "SELECT\n  COUNT(t.id) AS ups,\n  MAX(o.qty) AS biggest\nFROM topups AS t\nJOIN orders AS o\n  ON o.student_id = t.student_id\nWHERE t.student_id = 1;",
+    "fix": "SELECT\n  COUNT(DISTINCT t.id) AS ups,\n  MAX(o.qty) AS biggest\nFROM topups AS t\nJOIN orders AS o\n  ON o.student_id = t.student_id\nWHERE t.student_id = 1;",
+    "output": "ups | biggest\n6 | 2",
+    "explanation": "Each of Riya's 3 top-ups meets each of her 2 orders: 3 times 2 is 6 rows. COUNT(DISTINCT t.id) counts each top-up once. MAX doesn't mind repeats, so 2 was right."
+  },
+  {
+    "id": "sql-corners-021",
+    "type": "syntax",
+    "topic": "corners",
+    "level": 3,
+    "doodle": "idea",
+    "hook": "Total each table on its own, and nothing gets counted twice.",
+    "code": "SELECT\n  (SELECT SUM(amount) FROM topups\n  WHERE student_id = 1) AS paid,\n  (SELECT SUM(qty) FROM orders\n  WHERE student_id = 1) AS plates;",
+    "output": "paid | plates\n320 | 3",
+    "body": "Join Riya's 3 top-ups to her 2 orders and you get 3 times 2 = 6 rows, so every sum swells. Instead, add up each table in its own little query, then set the answers side by side: 320 rupees, 3 plates. A WITH step per table works the same way."
+  },
+  {
+    "id": "sql-corners-022",
+    "type": "predict",
+    "topic": "corners",
+    "level": 3,
+    "hook": "A column for three letters, and Mumbai has six.",
+    "code": "CREATE TABLE codes\n  (city VARCHAR(3));\nINSERT INTO codes (city)\nVALUES ('Mumbai');\nSELECT city FROM codes;",
+    "options": [
+      "city\nMumbai",
+      "city\nMum",
+      "city",
+      "Error"
+    ],
+    "answer": "city\nMumbai",
+    "explanation": "SQLite treats VARCHAR(3) as plain text and ignores the 3, so all six letters stay. Don't count on that: other databases hold you to the limit.",
+    "quirk": "This is SQLite. PostgreSQL refuses the INSERT. MySQL refuses it too in strict mode, its default, or cuts it to Mum."
+  },
+  {
+    "id": "sql-corners-023",
+    "type": "predict",
+    "topic": "corners",
+    "level": 4,
+    "mood": "arcade",
+    "doodle": "game",
+    "hook": "Boss round: one OR, two ANDs, zero brackets. Who's in?",
+    "code": "SELECT name\nFROM students\nWHERE club = 'Music'\nOR club = 'Coding'\nAND city <> 'Pune'\nAND marks > 80;",
+    "options": [
+      "name\nRiya\nMeera\nDev",
+      "name\nMeera\nDev",
+      "name\nMeera",
+      "name\nRiya\nMeera\nKabir\nDev"
+    ],
+    "answer": "name\nRiya\nMeera\nDev",
+    "explanation": "The ANDs bind first: Music, or (Coding and not Pune and over 80). Riya and Dev pass as Music, Pune or not. Meera passes the long half; Kabir lives in Pune.",
+    "body": "Put brackets round the two clubs, `(club = 'Music' OR club = 'Coding')`, and the city and marks tests cover everyone: just Meera and Dev. When a WHERE mixes AND with OR, add brackets even where they change nothing, so the next reader doesn't have to guess."
+  },
+  {
+    "id": "sql-corners-024",
+    "type": "syntax",
+    "topic": "corners",
+    "level": 3,
+    "tags": [
+      "try-it"
+    ],
+    "doodle": "rocket",
+    "hook": "Make a tiny friends list and trap NOT IN yourself.",
+    "code": "CREATE TABLE pals (\n  name VARCHAR(30),\n  buddy VARCHAR(30)\n);\nINSERT INTO pals (name, buddy)\nVALUES ('Asha', 'Ravi'),\n  ('Ravi', NULL),\n  ('Tara', 'Asha');\nSELECT p.name FROM pals AS p\nWHERE NOT EXISTS (SELECT 1\n  FROM pals AS q\n  WHERE q.buddy = p.name);",
+    "output": "name\nTara",
+    "body": "Paste it into the free `sqlite3` program on a computer, or any online SQL playground. Tara is nobody's buddy, so she comes back. Now swap the last three lines for `WHERE p.name NOT IN (SELECT buddy FROM pals);` and watch her vanish: Ravi's NULL did it. Change that NULL to 'Asha' and run it again."
+  }
+]

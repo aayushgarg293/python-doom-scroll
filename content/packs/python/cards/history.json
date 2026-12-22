@@ -721,5 +721,64 @@
     "hook": "NumPy waited eighteen years to reach version 2.",
     "body": "NumPy 1.0 came out in 2006, and NumPy 2.0 only in June 2024. A big version number means some old code may need small changes. One you'll see on these cards: NumPy 2 shows its numbers inside a list as `np.int64(30)`, not just `30`, so you can tell them from Python's own.",
     "note": "version 2, at last"
+  },
+  {
+    "id": "py-history-080",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "idea",
+    "hook": "pandas began at an investment firm, not a university.",
+    "body": "pandas is a Python library for tables of data: rows and columns, like a spreadsheet. A library is ready-made code you can import. Wes McKinney started it in 2008, while working at AQR Capital, an investment firm. He wanted better tools for data in Python, so he built them.",
+    "note": "built the tool he needed"
+  },
+  {
+    "id": "py-history-081",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "star",
+    "mood": "zine",
+    "hook": "Python's favourite table tool first arrived on Christmas Day.",
+    "body": "PyPI, the Python Package Index, is the online shelf where free Python libraries wait, ready to install. pandas, the library for tables of data, put its very first release there, version 0.1, on 25 December 2009.",
+    "note": "a Christmas present for data"
+  },
+  {
+    "id": "py-history-082",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "sparkle",
+    "hook": "pandas took more than ten years to reach version 1.0.",
+    "body": "pandas, Python's library for tables of data, reached version 1.0 in January 2020. pandas 3.0, in January 2026, made two big changes. Text columns got their own type. And copying got safer by default, called \"copy-on-write\": a filtered table never changes the table it came from."
+  },
+  {
+    "id": "py-history-083",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "idea",
+    "mood": "zine",
+    "hook": "JSON's most famous champion says he found it, not invented it.",
+    "body": "JSON is a plain-text way to write data, like `{\"price\": 20}`, that any program can read. Douglas Crockford made it popular in the early 2000s and set up the website json.org in 2002. But he says he \"discovered\" JSON: it was already a piece of JavaScript, the language of web pages.",
+    "note": "found, not invented"
+  },
+  {
+    "id": "py-history-084",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "snake",
+    "hook": "Python's json module started life as somebody else's library.",
+    "body": "JSON is a plain-text way to write data that any program can read. Python's `json` module, for reading and writing it, arrived in Python 2.6, in 2008. It was based on simplejson, a library by Bob Ippolito. A library is ready-made code you can import."
+  },
+  {
+    "id": "py-history-085",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "arrow",
+    "hook": "Joining two tables is an idea from 1970.",
+    "body": "In 1970, Edgar F. Codd, at IBM, described the \"relational model\". Data lives in tables: rows and columns, like a spreadsheet. Tables link to each other through shared values, like the same customer name in both. When pandas' `merge` joins two tables on a shared column, it's using Codd's idea."
   }
 ]

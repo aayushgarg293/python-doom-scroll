@@ -90,6 +90,9 @@ LINTS: list[tuple[re.Pattern[str], str]] = [
      "'YYYY-MM-DD' text and use SUBSTRING, or explain it in a quirk"),
     (re.compile(r"\bGROUPS\s+(BETWEEN|UNBOUNDED|CURRENT|\d)|\bEXCLUDE\s+(CURRENT|GROUP|TIES|NO\s+OTHERS)\b", re.I),
      "GROUPS frames and EXCLUDE aren't in MySQL: use a ROWS frame, or explain it in a quirk"),
+    (re.compile(r"\bIS\s+(NOT\s+)?DISTINCT\s+FROM\b", re.I),
+     "IS DISTINCT FROM works in PostgreSQL and SQLite, but MySQL writes <=> instead: explain it in a quirk"),
+    (re.compile(r"<=>"), "<=> is MySQL-only (PostgreSQL and SQLite write IS NOT DISTINCT FROM)"),
     (re.compile(r"\bON\s+CONFLICT\b", re.I),
      "ON CONFLICT (an upsert) works in PostgreSQL and SQLite, but MySQL writes ON DUPLICATE KEY UPDATE: explain it in a quirk"),
     (re.compile(r"\bON\s+DUPLICATE\s+KEY\b", re.I), "ON DUPLICATE KEY UPDATE is MySQL-only (PostgreSQL and SQLite write ON CONFLICT)"),
@@ -119,6 +122,8 @@ class Outcome:
     failed_in: str = ""
     # The tables after the run, for checking a card's `tables`.
     snapshot: dict[str, tuple[list[str], list[tuple]]] = field(default_factory=dict)
+    # Text longer than its column's VARCHAR(n) or CHAR(n), as "table.column 'value'".
+    too_long: list[str] = field(default_factory=list)
 
 
 # ---------- text helpers ----------
@@ -417,6 +422,21 @@ RUNAWAY = ("runs on and on without finishing (a WITH RECURSIVE with no stop cond
            "add a WHERE to its repeating part, or teach the endless loop in a quiz")
 
 
+def _too_long_sqlite(con: sqlite3.Connection) -> list[str]:
+    """SQLite and DuckDB store text of any length in a VARCHAR(n); PostgreSQL refuses it and MySQL
+    refuses or cuts it. Lists every value longer than its column allows."""
+    out = []
+    for (name,) in con.execute("SELECT name FROM sqlite_master WHERE type = 'table' ORDER BY rowid"):
+        for _cid, col, decl, *_ in con.execute(f'PRAGMA table_info("{name}")'):
+            m = re.fullmatch(r"\s*(?:VAR)?CHAR(?:ACTER)?(?:\s+VARYING)?\s*\(\s*(\d+)\s*\)\s*", decl or "", re.I)
+            if not m:
+                continue
+            for (v,) in con.execute(f'SELECT "{col}" FROM "{name}"'):
+                if isinstance(v, str) and len(v) > int(m.group(1)):
+                    out.append(f"{name}.{col} {v!r}")
+    return out
+
+
 def run_sqlite(dataset: list[str], setup: list[str], code: list[str], nocase: bool = False, snapshot: bool = False) -> Outcome:
     con = sqlite3.connect(":memory:", isolation_level=None)
     steps = [0]
@@ -445,7 +465,9 @@ def run_sqlite(dataset: list[str], setup: list[str], code: list[str], nocase: bo
                     header = rows = None
             except sqlite3.Error as exc:
                 return Outcome(False, error=RUNAWAY if steps[0] > MAX_STEPS_THOUSANDS else str(exc), failed_in="code")
-        return Outcome(True, header, rows, snapshot=_snapshot_sqlite(con) if snapshot else {})
+        if not snapshot:
+            return Outcome(True, header, rows)
+        return Outcome(True, header, rows, snapshot=_snapshot_sqlite(con), too_long=_too_long_sqlite(con))
     finally:
         con.close()
 
@@ -634,6 +656,10 @@ def run_card_sql(
             r"\b(GROUP\s+BY|JOIN|DISTINCT|UNION|INTERSECT|EXCEPT|OVER)\b", last, re.I
         ):
             report.error(w, "add ORDER BY: grouped, joined, combined (UNION ...), windowed (OVER) or DISTINCT rows can come back in any order")
+
+    if ref.ok and ref.too_long and not card.get("quirk"):
+        report.error(w, f"stores {ref.too_long[0]}, longer than its column allows: SQLite keeps it whole, "
+                        "but PostgreSQL refuses it and MySQL refuses or cuts it. Make it fit, or explain it in a quirk")
 
     if card.get("quirk") or not cross:
         return ref, text
