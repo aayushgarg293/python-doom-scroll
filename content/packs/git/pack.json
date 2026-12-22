@@ -334,6 +334,16 @@
         "mint",
         "cobalt"
       ]
+    },
+    {
+      "id": "find",
+      "title": "find",
+      "order": 33,
+      "colors": [
+        "gulabi",
+        "neel",
+        "haldi"
+      ]
     }
   ],
   "sprinkleTopics": [
@@ -433,6 +443,7 @@
     "cards/30-pipes.json",
     "cards/31-sort.json",
     "cards/32-streams.json",
+    "cards/33-find.json",
     "cards/history.json",
     "cards/world.json"
   ]

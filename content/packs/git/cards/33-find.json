@@ -1,0 +1,183 @@
+[
+  {
+    "id": "git-find-001",
+    "type": "syntax",
+    "topic": "find",
+    "level": 1,
+    "hook": "One command digs through every folder for your .txt files.",
+    "code": "find . -name \"*.txt\" | sort",
+    "output": "./bills/march.txt\n./menu.txt\n./old/2025/jan.txt\n./prices.txt",
+    "body": "`find` searches the folder you name and every folder inside it, all the way down. `.` means \"here\", and `-name \"*.txt\"` keeps names ending in `.txt`. Each result is a path from where you started, so `./old/2025/jan.txt` is three folders deep. The `| sort` at the end just puts the list in A to Z order.",
+    "quirk": "Git Bash has this same find. Windows' own Command Prompt has a different find command, which searches text instead.",
+    "note": "every folder, all the way down",
+    "doodle": "circle",
+    "setup": "mkdir -p chai-shop/old/2025 chai-shop/bills\ncd chai-shop\necho chai > menu.txt\necho chai 15 > prices.txt\necho 100 > bills/march.txt\necho 'lassi is back' > old/notes.md\necho chai > old/2025/jan.txt",
+    "scene": "In chai-shop: menu.txt, prices.txt, bills/march.txt, old/notes.md and old/2025/jan.txt."
+  },
+  {
+    "id": "git-find-002",
+    "type": "predict",
+    "topic": "find",
+    "level": 1,
+    "hook": "The only .md file hides one folder down. What does find print?",
+    "code": "find . -name \"*.md\" | sort",
+    "options": [
+      "./old/notes.md",
+      "notes.md",
+      "./notes.md",
+      "find: ‘*.md’: No such file or directory"
+    ],
+    "answer": "./old/notes.md",
+    "explanation": "find walked into old and found notes.md there. It prints the whole path from where it started: the dot (here), then old, then the name.",
+    "doodle": "arrow",
+    "setup": "mkdir -p chai-shop/old/2025 chai-shop/bills\ncd chai-shop\necho chai > menu.txt\necho chai 15 > prices.txt\necho 100 > bills/march.txt\necho 'lassi is back' > old/notes.md\necho chai > old/2025/jan.txt",
+    "scene": "In chai-shop: menu.txt, prices.txt, bills/march.txt, old/notes.md and old/2025/jan.txt."
+  },
+  {
+    "id": "git-find-003",
+    "type": "quiz",
+    "topic": "find",
+    "level": 1,
+    "hook": "Why do these cards put sort after find?",
+    "options": [
+      "find lists files in the disk's own order, not A to Z",
+      "find stops after the first file unless you sort",
+      "Without sort, find only searches the folder you're in",
+      "sort removes the ./ from the front of each path"
+    ],
+    "answer": "find lists files in the disk's own order, not A to Z",
+    "explanation": "find prints files in whatever order the disk keeps them, which can differ between two computers with the same files. sort makes the list tidy and the same everywhere.",
+    "body": "Without `sort`, find still finds everything; only the order is a lucky dip. On your own computer you can leave it off. These cards keep it on so the output you see matches the output you'll get. A count with `wc -l` needs no sort: it's the same in any order.",
+    "note": "same list, any computer",
+    "doodle": "question"
+  },
+  {
+    "id": "git-find-004",
+    "type": "truefalse",
+    "topic": "find",
+    "level": 1,
+    "hook": "find . -name menu finds the file menu.txt.",
+    "answer": "False",
+    "explanation": "The -name test matches the whole file name, not a piece of it the way grep does. The name is menu.txt, so menu matches nothing. Use \"menu*\" to catch anything starting with menu.",
+    "proof": "[ -z \"$(find . -name menu | sort)\" ] && echo False || echo True",
+    "note": "whole name, not a piece",
+    "doodle": "tick",
+    "setup": "mkdir -p chai-shop/old/2025 chai-shop/bills\ncd chai-shop\necho chai > menu.txt\necho chai 15 > prices.txt\necho 100 > bills/march.txt\necho 'lassi is back' > old/notes.md\necho chai > old/2025/jan.txt",
+    "scene": "In chai-shop: menu.txt, prices.txt, bills/march.txt, old/notes.md and old/2025/jan.txt."
+  },
+  {
+    "id": "git-find-005",
+    "type": "bug",
+    "topic": "find",
+    "level": 1,
+    "hook": "No quotes round the pattern, and find starts complaining about paths.",
+    "code": "find . -name *.txt | sort",
+    "fix": "find . -name \"*.txt\" | sort",
+    "output": "find: paths must precede expression: `prices.txt'\nfind: possible unquoted pattern after predicate `-name'?",
+    "explanation": "The shell fills in a bare *.txt before find runs. Here it became menu.txt prices.txt, and find doesn't know what to do with the extra name. Quotes hand find the pattern itself.",
+    "body": "Wildcards are the shell's job: it swaps `*.txt` for the matching names in *this* folder, then starts the command. Quotes tell the shell to leave the star alone, so find gets `*.txt` and checks it in every folder. find even guesses the mistake in its second line.",
+    "quirk": "A Mac words it differently (find: prices.txt: unknown primary or operator). The fix is the same: quote the pattern.",
+    "doodle": "bug",
+    "setup": "mkdir -p chai-shop/old/2025 chai-shop/bills\ncd chai-shop\necho chai > menu.txt\necho chai 15 > prices.txt\necho 100 > bills/march.txt\necho 'lassi is back' > old/notes.md\necho chai > old/2025/jan.txt",
+    "scene": "In chai-shop: menu.txt, prices.txt, bills/march.txt, old/notes.md and old/2025/jan.txt."
+  },
+  {
+    "id": "git-find-006",
+    "type": "syntax",
+    "topic": "find",
+    "level": 1,
+    "hook": "Ask find for folders only, and the files drop away.",
+    "code": "find . -type d | sort",
+    "output": ".\n./bills\n./old\n./old/2025",
+    "body": "`-type d` keeps only folders (d for directory, the old word for folder). The lone `.` is the folder you started in, which counts too. `-type f` does the opposite: files only. You can mix tests: `find . -type f -name \"*.txt\"`.",
+    "note": "d = folder, f = file",
+    "doodle": "squiggle",
+    "setup": "mkdir -p chai-shop/old/2025 chai-shop/bills\ncd chai-shop\necho chai > menu.txt\necho chai 15 > prices.txt\necho 100 > bills/march.txt\necho 'lassi is back' > old/notes.md\necho chai > old/2025/jan.txt",
+    "scene": "In chai-shop: menu.txt, prices.txt, bills/march.txt, old/notes.md and old/2025/jan.txt."
+  },
+  {
+    "id": "git-find-007",
+    "type": "predict",
+    "topic": "find",
+    "level": 1,
+    "hook": "Start find in old, ask for files only. What prints?",
+    "code": "find old -type f | sort",
+    "options": [
+      "old/2025/jan.txt\nold/notes.md",
+      "./old/2025/jan.txt\n./old/notes.md",
+      "old/notes.md",
+      "old/2025\nold/2025/jan.txt\nold/notes.md"
+    ],
+    "answer": "old/2025/jan.txt\nold/notes.md",
+    "explanation": "find searched old and everything in it, including the 2025 folder. -type f left the 2025 folder itself out. Each path starts with old, the place you told find to begin, so no dot.",
+    "doodle": "book",
+    "setup": "mkdir -p chai-shop/old/2025 chai-shop/bills\ncd chai-shop\necho chai > menu.txt\necho chai 15 > prices.txt\necho 100 > bills/march.txt\necho 'lassi is back' > old/notes.md\necho chai > old/2025/jan.txt",
+    "scene": "In chai-shop: menu.txt, prices.txt, bills/march.txt, old/notes.md and old/2025/jan.txt."
+  },
+  {
+    "id": "git-find-008",
+    "type": "predict",
+    "topic": "find",
+    "level": 1,
+    "hook": "ls shows four names here. How many files does find count?",
+    "code": "find . -type f | wc -l",
+    "options": [
+      "5",
+      "4",
+      "2",
+      "3"
+    ],
+    "answer": "5",
+    "explanation": "Two of the four names ls shows, bills and old, are folders. find -type f skips folders but digs into them: menu.txt, prices.txt, march.txt, notes.md and jan.txt make 5 lines for wc -l.",
+    "body": "Piping into `wc -l` answers any \"how many?\" question, and a count is the same in any order, so no `sort` needed. `find . -name \"*.txt\" | wc -l` counts the .txt files in every folder.",
+    "note": "one line per file",
+    "doodle": "star",
+    "setup": "mkdir -p chai-shop/old/2025 chai-shop/bills\ncd chai-shop\necho chai > menu.txt\necho chai 15 > prices.txt\necho 100 > bills/march.txt\necho 'lassi is back' > old/notes.md\necho chai > old/2025/jan.txt",
+    "scene": "In chai-shop: menu.txt, prices.txt, bills/march.txt, old/notes.md and old/2025/jan.txt."
+  },
+  {
+    "id": "git-find-009",
+    "type": "order",
+    "topic": "find",
+    "level": 1,
+    "hook": "Make bills, put a bill inside, step in, then find it.",
+    "code": "mkdir bills\necho 100 > bills/march.txt\ncd bills\nfind . -name \"*.txt\" | sort",
+    "output": "./march.txt",
+    "explanation": "The folder has to exist before a file can go in it, and you step in before searching. Since find started inside bills, the dot now means bills, so the path is just ./march.txt.",
+    "doodle": "train"
+  },
+  {
+    "id": "git-find-010",
+    "type": "predict",
+    "topic": "find",
+    "level": 2,
+    "mood": "arcade",
+    "setup": "mkdir -p chai-shop/old/2025 chai-shop/bills\ncd chai-shop\necho chai > menu.txt\necho 100 > bills/march.txt\necho chai > old/2025/jan.txt",
+    "scene": "In chai-shop: menu.txt, bills/march.txt and old/2025/jan.txt. Nothing else.",
+    "hook": "Boss round: no quotes, and just one .txt file sits here.",
+    "code": "find . -name *.txt | sort",
+    "options": [
+      "./menu.txt",
+      "./bills/march.txt\n./menu.txt\n./old/2025/jan.txt",
+      "find: paths must precede expression: `menu.txt'",
+      "menu.txt"
+    ],
+    "answer": "./menu.txt",
+    "explanation": "The shell swapped *.txt for the only match in this folder, menu.txt, before find ran. So find hunted for that exact name, and the other two .txt files went missing with no error at all.",
+    "body": "This is the sneaky version of the missing-quotes bug: no complaint, just a short list. Quote the pattern every time and it can't happen."
+  },
+  {
+    "id": "git-find-011",
+    "type": "syntax",
+    "topic": "find",
+    "level": 1,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: build some folders, then make find hunt through them.",
+    "code": "mkdir find-test\ncd find-test\nmkdir old\necho chai > menu.txt\necho chai > old/jan.txt\necho hi > old/notes.md\nfind . -name \"*.txt\" | sort\nfind . -type d | sort\nfind . -type f | wc -l\ncd ..\nrm -r find-test",
+    "output": "./menu.txt\n./old/jan.txt\n.\n./old\n3",
+    "body": "Open a terminal (Terminal on a Mac, Git Bash on Windows) and type these one at a time. Then try the pattern without quotes and see what your shell does with it. Search a big folder of your own too, outside any Git repo.",
+    "doodle": "idea"
+  }
+]
