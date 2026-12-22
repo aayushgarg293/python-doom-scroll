@@ -662,5 +662,94 @@
     "doodle": "book",
     "hook": "That `__pycache__` folder in your project only appeared in 2011.",
     "body": "A `.pyc` file holds bytecode: your code already translated into simple steps for Python's engine. Since Python 3.2, in 2011, those files go into a `__pycache__` folder. That came from PEP 3147, by Barry Warsaw. Before that, `.pyc` files sat right next to your `.py` files."
+  },
+  {
+    "id": "py-history-074",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "sparkle",
+    "hook": "Python 2 had two kinds of whole numbers. Python 3 kept one.",
+    "body": "In Python 2, a whole number was an `int`, but big ones were a `long`, written with an L at the end: `10L`. PEP 237, a proposal, began merging the two. In Python 3.0, in 2008, there is just one `int`, with no size limit. So `2 ** 100` simply works.",
+    "note": "goodbye, little L"
+  },
+  {
+    "id": "py-history-075",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "arrow",
+    "hook": "Since 2012, one generator can hand its work to another.",
+    "body": "A generator is a function that hands back values one at a time with `yield`. Since Python 3.3, in 2012, `yield from` lets one generator hand over to another: every value the other one gives is passed along, then the first carries on. It came from PEP 380, by Greg Ewing."
+  },
+  {
+    "id": "py-history-076",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "idea",
+    "hook": "`async` and `await` grew out of Python's pause button, `yield`.",
+    "body": "The `async` and `await` keywords arrived in Python 3.5, in 2015, through PEP 492, by Yury Selivanov. An async function can pause, say while it waits for a download, and be resumed later. That idea grew out of generators: functions that pause at each `yield` and carry on when asked.",
+    "note": "pause now, carry on later"
+  },
+  {
+    "id": "py-history-077",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "idea",
+    "hook": "Python's number crunching began with a student's project in 1995.",
+    "body": "In 1995, Jim Hugunin, then a student at MIT, wrote Numeric: Python's first big library for arrays of numbers. A library is ready-made code you can import. An array is a row, or grid, of numbers worked on all at once. Hugunin later created Jython and IronPython, versions of Python that run on Java and .NET."
+  },
+  {
+    "id": "py-history-078",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "heart",
+    "mood": "zine",
+    "hook": "Two rival libraries split Python's scientists. Then one person joined them.",
+    "body": "In the early 2000s, Python had two rival libraries for arrays (rows of numbers worked on together): Numeric and Numarray. The community was split between them. Travis Oliphant merged the two into one library, and called it NumPy. NumPy 1.0 came out in October 2006.",
+    "note": "two became one"
+  },
+  {
+    "id": "py-history-079",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "sparkle",
+    "hook": "NumPy waited eighteen years to reach version 2.",
+    "body": "NumPy 1.0 came out in 2006, and NumPy 2.0 only in June 2024. A big version number means some old code may need small changes. One you'll see on these cards: NumPy 2 shows its numbers inside a list as `np.int64(30)`, not just `30`, so you can tell them from Python's own.",
+    "note": "version 2, at last"
+  },
+  {
+    "id": "py-history-080",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "idea",
+    "hook": "pandas began at an investment firm, not a university.",
+    "body": "pandas is a Python library for tables of data: rows and columns, like a spreadsheet. A library is ready-made code you can import. Wes McKinney started it in 2008, while working at AQR Capital, an investment firm. He wanted better tools for data in Python, so he built them.",
+    "note": "built the tool he needed"
+  },
+  {
+    "id": "py-history-081",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "star",
+    "mood": "zine",
+    "hook": "Python's favourite table tool first arrived on Christmas Day.",
+    "body": "PyPI, the Python Package Index, is the online shelf where free Python libraries wait, ready to install. pandas, the library for tables of data, put its very first release there, version 0.1, on 25 December 2009.",
+    "note": "a Christmas present for data"
+  },
+  {
+    "id": "py-history-082",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "sparkle",
+    "hook": "pandas took more than ten years to reach version 1.0.",
+    "body": "pandas, Python's library for tables of data, reached version 1.0 in January 2020. pandas 3.0, in January 2026, made two big changes. Text columns got their own type. And copying got safer by default, called \"copy-on-write\": a filtered table never changes the table it came from."
   }
 ]

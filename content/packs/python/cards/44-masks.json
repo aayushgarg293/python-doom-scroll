@@ -1,0 +1,349 @@
+[
+  {
+    "id": "py-masks-001",
+    "type": "syntax",
+    "topic": "masks",
+    "level": 2,
+    "note": "rows first, then columns",
+    "hook": "Two rows of train seats. NumPy holds them as one grid.",
+    "code": "import numpy as np\nseats = np.array([[1, 0, 1],\n                  [0, 0, 1]])\nprint(seats)\nprint(seats.shape)\nprint(seats[1, 2])",
+    "output": "[[1 0 1]\n [0 0 1]]\n(2, 3)\n1",
+    "body": "Give `np.array` a list of lists and you get a **2-D array**: a grid of rows and columns (here 1 is a booked seat). `.shape` says (rows, columns). `seats[1, 2]` is row 1, column 2, counting from 0: one seat. `seats[1][2]` works too, but it cuts out the whole row first; one pair of brackets is NumPy's way."
+  },
+  {
+    "id": "py-masks-002",
+    "type": "quiz",
+    "topic": "masks",
+    "level": 2,
+    "hook": "Four students, two marks each. What shape is the grid?",
+    "code": "import numpy as np\nmarks = np.array([[70, 35],\n                  [90, 60],\n                  [40, 80],\n                  [55, 65]])",
+    "options": [
+      "(4, 2)",
+      "(2, 4)",
+      "8",
+      "(8,)"
+    ],
+    "answer": "(4, 2)",
+    "explanation": ".shape lists rows first, then columns. Each inner list is one row, a student, so it's 4 rows of 2 marks. 8 is marks.size, every mark counted."
+  },
+  {
+    "id": "py-masks-003",
+    "type": "syntax",
+    "topic": "masks",
+    "level": 2,
+    "hook": "Twelve seat numbers in a line. Fold them into a coach.",
+    "code": "import numpy as np\nseat_no = np.arange(12)\ncoach = seat_no.reshape(3, 4)\nprint(coach)\nprint(coach.shape)",
+    "output": "[[ 0  1  2  3]\n [ 4  5  6  7]\n [ 8  9 10 11]]\n(3, 4)",
+    "body": "`.reshape(3, 4)` pours the same twelve numbers, in reading order, into a grid of 3 rows and 4 columns. Nothing is added or lost, so the sizes must match: 3 × 4 is 12. `seat_no` itself stays flat; `reshape` hands back the grid. Notice how NumPy pads the small numbers with spaces so the columns line up."
+  },
+  {
+    "id": "py-masks-004",
+    "type": "predict",
+    "topic": "masks",
+    "level": 2,
+    "hook": "Ten seats, folded into rows of three. What happens?",
+    "code": "import numpy as np\nseat_no = np.arange(10)\nprint(seat_no.reshape(3, 3))",
+    "options": [
+      "Error",
+      "[[0 1 2]\n [3 4 5]\n [6 7 8]]",
+      "[[0 1 2]\n [3 4 5]\n [6 7 8]\n [9]]"
+    ],
+    "answer": "Error",
+    "error": "ValueError",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 3, in <module>\n    print(seat_no.reshape(3, 3))\nValueError: cannot reshape array of size 10 into shape (3,3)",
+    "explanation": "3 × 3 makes room for 9 seats, but there are 10. reshape never drops a number or leaves a gap, so it refuses with a ValueError rather than guess.",
+    "body": "A NumPy grid is always a full rectangle: every row the same length. That's what lets it do maths on whole columns at once. `reshape(2, 5)` or `reshape(5, 2)` would fit ten seats exactly."
+  },
+  {
+    "id": "py-masks-005",
+    "type": "syntax",
+    "topic": "masks",
+    "level": 2,
+    "hook": "One colon means every row. Now grab a whole column.",
+    "code": "import numpy as np\nmarks = np.array([[70, 35, 90],\n                  [60, 40, 80]])\nprint(marks[:, 0])\nprint(marks[1])",
+    "output": "[70 60]\n[60 40 80]",
+    "body": "Each row is a student, each column a subject. In `marks[:, 0]` the `:` before the comma means \"every row\" (a slice with no ends), and `0` picks column 0: everyone's first subject. One number alone, `marks[1]`, gives a whole row: the second student. A plain list of lists has no quick way to cut out a column."
+  },
+  {
+    "id": "py-masks-006",
+    "type": "predict",
+    "topic": "masks",
+    "level": 2,
+    "hook": "Ask a whole array \"50 or more?\" What comes back?",
+    "code": "import numpy as np\nruns = np.array([45, 82, 50, 12])\nprint(runs >= 50)",
+    "options": [
+      "[False  True  True False]",
+      "[82 50]",
+      "True",
+      "Error"
+    ],
+    "answer": "[False  True  True False]",
+    "explanation": "A comparison works item by item, like maths does: each score gets its own True or False, in a new array the same length. True gets an extra space so the columns line up."
+  },
+  {
+    "id": "py-masks-007",
+    "type": "syntax",
+    "topic": "masks",
+    "level": 2,
+    "note": "a stencil for numbers",
+    "hook": "Hand an array its own True/False answers. It keeps the Trues.",
+    "code": "import numpy as np\nruns = np.array([45, 82, 50, 12])\nfifty_up = runs >= 50\nprint(runs[fifty_up])\nprint(fifty_up.sum())",
+    "output": "[82 50]\n2",
+    "body": "A True/False array used to pick items is a **mask**: like a stencil, only the True spots show through. `runs[fifty_up]` keeps the scores where the mask says True. And since True counts as 1 and False as 0, `.sum()` counts the fifties. No loop, no `if`. Usually it's written in one go: `runs[runs >= 50]`."
+  },
+  {
+    "id": "py-masks-008",
+    "type": "predict",
+    "topic": "masks",
+    "level": 2,
+    "hook": "Only the wet days count. How much rain fell on them?",
+    "code": "import numpy as np\nrain = np.array([0, 12, 3, 40, 8])\nprint(rain[rain > 5].sum())",
+    "options": [
+      "60",
+      "63",
+      "3",
+      "[12 40  8]"
+    ],
+    "answer": "60",
+    "explanation": "rain > 5 is the mask, rain[...] keeps 12, 40 and 8, and .sum() adds those: 60. 3 is how many days passed the test, which (rain > 5).sum() would give."
+  },
+  {
+    "id": "py-masks-009",
+    "type": "pick",
+    "topic": "masks",
+    "level": 2,
+    "hook": "Both count Virat's fifties. Which would you rather read?",
+    "code": "import numpy as np\nruns = np.array([45, 82, 50, 12])\nbig = [r for r in runs if r >= 50]\nprint(len(big))",
+    "alt": "import numpy as np\nruns = np.array([45, 82, 50, 12])\nprint((runs >= 50).sum())",
+    "answer": "B",
+    "output": "2",
+    "judgement": true,
+    "explanation": "B says the whole idea at once: compare every score, count the Trues. A walks the array one item at a time in Python, which hides the question and is much slower on a big array."
+  },
+  {
+    "id": "py-masks-010",
+    "type": "syntax",
+    "topic": "masks",
+    "level": 2,
+    "note": "brackets round every test!",
+    "hook": "Two questions at once? Join them with & or |.",
+    "code": "import numpy as np\nruns = np.array([45, 82, 0, 120])\nhalf = (runs >= 50) & (runs < 100)\nprint(runs[half])\nrare = (runs >= 100) | (runs == 0)\nprint(runs[rare])",
+    "output": "[82]\n[  0 120]",
+    "body": "`&` means *and*, item by item: True only where both masks are True. `|` (the bar key) means *or*: True where either one is. Here: a fifty that isn't a hundred, then a hundred or a duck. The brackets matter: `&` and `|` grab their neighbours before `>=` does, so always bracket each comparison."
+  },
+  {
+    "id": "py-masks-011",
+    "type": "bug",
+    "topic": "masks",
+    "level": 2,
+    "hook": "Plain English says and. The array says no.",
+    "code": "import numpy as np\nruns = np.array([45, 82, 50, 120])\nok = (runs >= 50) and (runs < 100)\nprint(runs[ok])",
+    "fix": "import numpy as np\nruns = np.array([45, 82, 50, 120])\nok = (runs >= 50) & (runs < 100)\nprint(runs[ok])",
+    "error": "ValueError",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 3, in <module>\n    ok = (runs >= 50) and (runs < 100)\nValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()",
+    "explanation": "and asks its left side \"are you True?\", and a whole array of Trues and Falses has no single answer, so NumPy refuses. & joins the two masks item by item instead.",
+    "body": "The message suggests `a.any()` (is *any* item True?) or `a.all()` (are *all* True?). Those are for when you really want one answer. Here you want one answer per score, so `&` it is."
+  },
+  {
+    "id": "py-masks-012",
+    "type": "quiz",
+    "topic": "masks",
+    "level": 2,
+    "hook": "Which mask keeps the marks from 40 up to 59?",
+    "code": "import numpy as np\nmarks = np.array([72, 45, 38, 59])",
+    "options": [
+      "(marks >= 40) & (marks < 60)",
+      "(marks >= 40) and (marks < 60)",
+      "marks >= 40 & marks < 60",
+      "marks >= 40 and marks < 60"
+    ],
+    "answer": "(marks >= 40) & (marks < 60)",
+    "explanation": "and wants a single True or False, not a whole array: ValueError. Without brackets, & runs first, on 40 & marks, and that line ends in the same ValueError. Bracket each test, then join with &."
+  },
+  {
+    "id": "py-masks-013",
+    "type": "syntax",
+    "topic": "masks",
+    "level": 2,
+    "hook": "Pass or fail for the whole class, in one line.",
+    "code": "import numpy as np\nmarks = np.array([72, 35, 40, 18])\nok = marks >= 40\ntag = np.where(ok, \"pass\", \"fail\")\nprint(tag)",
+    "output": "['pass' 'fail' 'pass' 'fail']",
+    "body": "`np.where(mask, a, b)` builds a new array: where the mask is True it takes `a`, where it's False it takes `b`. It's an `if`/`else` for every item at once. A text array prints each item in quotes, still with no commas. 40 passes, since the test is `>= 40`."
+  },
+  {
+    "id": "py-masks-014",
+    "type": "predict",
+    "topic": "masks",
+    "level": 2,
+    "hook": "Five rupees off any tea over 20. What's the new menu?",
+    "code": "import numpy as np\ntea = np.array([20, 25, 15, 30])\nbig = tea > 20\nnew = np.where(big, tea - 5, tea)\nprint(new)",
+    "options": [
+      "[20 20 15 25]",
+      "[15 20 10 25]",
+      "[20 25]",
+      "[20 25 15 30]"
+    ],
+    "answer": "[20 20 15 25]",
+    "explanation": "Where the mask big is True (25 and 30), np.where takes tea - 5; everywhere else it keeps tea. 20 isn't over 20, so it stays. Every item gets an answer, so the length stays 4."
+  },
+  {
+    "id": "py-masks-015",
+    "type": "predict",
+    "topic": "masks",
+    "level": 2,
+    "note": "not a copy!",
+    "hook": "A slice of the seats gets a 99. Is the row safe?",
+    "code": "import numpy as np\nseats = np.array([1, 2, 3, 4])\nfront = seats[:2]\nfront[0] = 99\nprint(seats)",
+    "options": [
+      "[1 2 3 4]",
+      "[99  2  3  4]",
+      "[99  2]",
+      "Error"
+    ],
+    "answer": "[99  2  3  4]",
+    "explanation": "An array's slice is a view: a window onto the same numbers, not a copy. Writing through front writes into seats itself.",
+    "body": "Back in stage 4, a list's `seats[:2]` built a new list, so the original stayed `[1, 2, 3, 4]`. NumPy does the opposite on purpose: slicing a million numbers copies none of them, so it costs nothing. Handy, until you forget."
+  },
+  {
+    "id": "py-masks-016",
+    "type": "bug",
+    "topic": "masks",
+    "level": 2,
+    "hook": "A sale on two items. Why did the real menu change?",
+    "code": "import numpy as np\nmenu = np.array([20, 15, 30])\nsale = menu[:2]\nsale -= 5\nprint(menu)",
+    "fix": "import numpy as np\nmenu = np.array([20, 15, 30])\nsale = menu[:2].copy()\nsale -= 5\nprint(menu)",
+    "output": "[15 10 30]",
+    "explanation": "menu[:2] is a view, so sale -= 5 wrote into menu's own numbers. .copy() gives sale numbers of its own, and the menu keeps its prices.",
+    "body": "`sale = sale - 5` would also have spared the menu: it builds a new array and moves the name onto it. `-=` changes the numbers in place, right through the window."
+  },
+  {
+    "id": "py-masks-017",
+    "type": "truefalse",
+    "topic": "masks",
+    "level": 2,
+    "hook": "A mask's result is a view too, just like a slice.",
+    "answer": "False",
+    "proof": "import numpy as np\nseats = np.array([1, 2, 3, 4])\nbig = seats[seats > 2]\nbig[0] = 0\nprint(seats[2] == 0)",
+    "explanation": "A mask picks scattered items, which can't be one neat window, so NumPy copies them. Changing the result leaves the original alone. Plain slices like [:2] are the views."
+  },
+  {
+    "id": "py-masks-018",
+    "type": "syntax",
+    "topic": "masks",
+    "level": 2,
+    "note": "0 goes down, 1 across",
+    "hook": "Total each subject or each student? Tell NumPy which way.",
+    "code": "import numpy as np\nmarks = np.array([[70, 35],\n                  [90, 60],\n                  [40, 80]])\nprint(marks.sum(axis=0))\nprint(marks.sum(axis=1))",
+    "output": "[200 175]\n[105 150 120]",
+    "body": "Rows are students, columns are subjects. An **axis** is a direction in the grid. `axis=0` points down, from row to row, so `sum(axis=0)` squashes each column into one total: one per subject. `axis=1` runs along each row: one total per student. A tip: the axis you name is the one that disappears."
+  },
+  {
+    "id": "py-masks-019",
+    "type": "predict",
+    "topic": "masks",
+    "level": 2,
+    "hook": "The biggest mark along axis 1. One answer, two or three?",
+    "code": "import numpy as np\nmarks = np.array([[70, 35],\n                  [90, 60],\n                  [40, 80]])\nprint(marks.max(axis=1))",
+    "options": [
+      "[70 90 80]",
+      "[90 80]",
+      "90",
+      "[35 60 40]"
+    ],
+    "answer": "[70 90 80]",
+    "explanation": "axis=1 runs along each row, so every student's row shrinks to its biggest mark: three answers, one per student. [90 80] is axis=0, the best in each subject."
+  },
+  {
+    "id": "py-masks-020",
+    "type": "quiz",
+    "topic": "masks",
+    "level": 2,
+    "hook": "Columns are subjects. Which line gives each subject's average?",
+    "code": "import numpy as np\nmarks = np.array([[70, 35],\n                  [90, 60],\n                  [40, 80]])",
+    "options": [
+      "marks.mean(axis=0)",
+      "marks.mean(axis=1)",
+      "marks.mean()",
+      "marks[:, 0].mean()"
+    ],
+    "answer": "marks.mean(axis=0)",
+    "explanation": "axis=0 runs down each column, giving one average per subject. axis=1 averages each student's row, no axis averages all six marks, and [:, 0] is the first subject only."
+  },
+  {
+    "id": "py-masks-021",
+    "type": "syntax",
+    "topic": "masks",
+    "level": 2,
+    "hook": "A row plus a column. Out comes a whole grid.",
+    "code": "import numpy as np\nchai = np.array([10, 20, 30])\nextra = np.array([[0], [5]])\nprint(chai + extra)",
+    "output": "[[10 20 30]\n [15 25 35]]",
+    "body": "**Broadcasting** is NumPy stretching a smaller array to fit a bigger one. `chai` is one row (small, medium, large); `extra` is one column (plain, with ginger). Each is repeated across the other, so every size meets every add-on: a 2 × 3 price grid. Even `prices * 2` was broadcasting: the 2 stretched over every item."
+  },
+  {
+    "id": "py-masks-022",
+    "type": "predict",
+    "topic": "masks",
+    "level": 3,
+    "hook": "Five bonus marks in the first subject, for every student.",
+    "code": "import numpy as np\nmarks = np.array([[70, 35],\n                  [90, 60]])\nbonus = np.array([5, 0])\nprint(marks + bonus)",
+    "options": [
+      "[[75 35]\n [95 60]]",
+      "[[75 40]\n [95 65]]",
+      "[[75 35]\n [90 60]]",
+      "Error"
+    ],
+    "answer": "[[75 35]\n [95 60]]",
+    "explanation": "bonus is one row of two, as wide as each student's row, so NumPy repeats it down both rows: +5 to the first column, +0 to the second.",
+    "body": "Broadcasting lines shapes up from the right. A row of 2 fits a (2, 2) grid, or a (3, 2) one; a row of 3 wouldn't, and that's the ValueError that says the shapes \"could not be broadcast together\"."
+  },
+  {
+    "id": "py-masks-023",
+    "type": "syntax",
+    "topic": "masks",
+    "level": 2,
+    "hook": "Random, but the same every run. That's what a seed does.",
+    "code": "import numpy as np\nrng = np.random.default_rng(7)\ndice = rng.integers(1, 7, size=3)\nprint(dice)",
+    "output": "[6 4 5]",
+    "body": "`default_rng` makes a random-number maker (`rng` for *random number generator*). Its **seed**, the 7, is the starting point it mixes from. Same seed, same numbers, every run, so you, a test or a friend can repeat a result. `integers(1, 7)` stops before 7, like `range`. Leave the seed out and every run differs."
+  },
+  {
+    "id": "py-masks-024",
+    "type": "truefalse",
+    "topic": "masks",
+    "level": 2,
+    "hook": "Two random makers with the same seed roll the same dice.",
+    "answer": "True",
+    "proof": "import numpy as np\none = np.random.default_rng(7)\ntwo = np.random.default_rng(7)\na = one.integers(1, 7, size=3)\nb = two.integers(1, 7, size=3)\nprint(a.tolist() == b.tolist())",
+    "explanation": "A seed fixes the whole run of numbers. Two makers started from the same seed hand out the same numbers in the same order. That's how a random program stays repeatable."
+  },
+  {
+    "id": "py-masks-025",
+    "type": "predict",
+    "topic": "masks",
+    "level": 3,
+    "mood": "arcade",
+    "hook": "Boss: did each student clear every subject? Yes or no.",
+    "code": "import numpy as np\nmarks = np.array([[80, 35],\n                  [45, 90],\n                  [30, 20]])\nfails = (marks < 40).sum(axis=1)\nok = fails == 0\nprint(np.where(ok, \"yes\", \"no\"))",
+    "options": [
+      "['no' 'yes' 'no']",
+      "['no' 'no']",
+      "['yes' 'yes' 'no']",
+      "['no' 'yes' 'yes']"
+    ],
+    "answer": "['no' 'yes' 'no']",
+    "explanation": "marks < 40 flags each fail; sum(axis=1) counts them per student: [1 0 2]. Only the middle student has none, so np.where stamps yes there and no for the other two."
+  },
+  {
+    "id": "py-masks-026",
+    "type": "syntax",
+    "topic": "masks",
+    "level": 2,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: a class report card for three students.",
+    "code": "import numpy as np\n# rows: students, cols: subjects\nmarks = np.array([[78, 45, 62],\n                  [35, 88, 71],\n                  [90, 52, 39]])\navg = marks.mean(axis=0).round(1)\nprint(\"Subject averages:\", avg)\nok = marks >= 40\nprint(np.where(ok, \"P\", \"F\"))\npasses = ok.sum(axis=1)\nall_ok = passes == 3\nprint(\"Passed all:\", all_ok.sum())",
+    "output": "Subject averages: [67.7 61.7 57.3]\n[['P' 'P' 'P']\n ['F' 'P' 'P']\n ['P' 'P' 'F']]\nPassed all: 1",
+    "body": "Type it into `report.py` and run it. The rows are Riya, Arjun and Meera; the columns maths, science and English. Now add `names = np.array([\"Riya\", \"Arjun\", \"Meera\"])` and print `names[all_ok]` to see who passed everything. Then give everyone 5 grace marks in science with a row of three and broadcasting."
+  }
+]

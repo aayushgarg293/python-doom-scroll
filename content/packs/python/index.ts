@@ -56,6 +56,14 @@ import iterators from './cards/38-iterators.json';
 import magicmethods from './cards/39-magicmethods.json';
 import numtext from './cards/40-numtext.json';
 import running from './cards/41-running.json';
+import seatchart from './cards/42-projects4-1-seatchart.json';
+import money from './cards/42-projects4-2-money.json';
+import myrange from './cards/42-projects4-3-myrange.json';
+import logreader from './cards/42-projects4-4-logreader.json';
+import numpy from './cards/43-numpy.json';
+import masks from './cards/44-masks.json';
+import pandas from './cards/45-pandas.json';
+import cleaning from './cards/46-cleaning.json';
 import history from './cards/history.json';
 import stories from './cards/stories.json';
 import world from './cards/world.json';
@@ -115,6 +123,14 @@ const pythonPack: Pack = {
     ...magicmethods,
     ...numtext,
     ...running,
+    ...seatchart,
+    ...money,
+    ...myrange,
+    ...logreader,
+    ...numpy,
+    ...masks,
+    ...pandas,
+    ...cleaning,
     ...history,
     ...world,
     ...stories,

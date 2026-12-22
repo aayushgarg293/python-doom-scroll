@@ -413,6 +413,56 @@
         "gulabi",
         "mint"
       ]
+    },
+    {
+      "id": "projects4",
+      "title": "Stage 4 projects",
+      "order": 42,
+      "colors": [
+        "haldi",
+        "neel",
+        "sindoor"
+      ]
+    },
+    {
+      "id": "numpy",
+      "title": "NumPy arrays",
+      "order": 43,
+      "colors": [
+        "mint",
+        "cobalt",
+        "gulabi"
+      ]
+    },
+    {
+      "id": "masks",
+      "title": "Shapes, masks & views",
+      "order": 44,
+      "colors": [
+        "sindoor",
+        "peacock",
+        "haldi"
+      ]
+    },
+    {
+      "id": "pandas",
+      "title": "pandas: tables",
+      "order": 45,
+      "colors": [
+        "neel",
+        "haldi",
+        "mint"
+      ]
+    },
+    {
+      "id": "cleaning",
+      "title": "Reading & cleaning data",
+      "order": 46,
+      "colors": [
+        "gulabi",
+        "cobalt",
+        "peacock"
+      ]
     }
   ],
   "sprinkleTopics": [
@@ -500,6 +550,22 @@
     {
       "id": "asknumber",
       "title": "A safe number asker"
+    },
+    {
+      "id": "seatchart",
+      "title": "The shared seat chart"
+    },
+    {
+      "id": "money",
+      "title": "A Money class"
+    },
+    {
+      "id": "myrange",
+      "title": "Your own range"
+    },
+    {
+      "id": "logreader",
+      "title": "A lazy log reader"
     }
   ],
   "cardFiles": [
@@ -555,6 +621,14 @@
     "cards/39-magicmethods.json",
     "cards/40-numtext.json",
     "cards/41-running.json",
+    "cards/42-projects4-1-seatchart.json",
+    "cards/42-projects4-2-money.json",
+    "cards/42-projects4-3-myrange.json",
+    "cards/42-projects4-4-logreader.json",
+    "cards/43-numpy.json",
+    "cards/44-masks.json",
+    "cards/45-pandas.json",
+    "cards/46-cleaning.json",
     "cards/history.json",
     "cards/world.json",
     "cards/stories.json"
