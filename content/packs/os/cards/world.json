@@ -4,10 +4,10 @@
     "type": "fact",
     "topic": "world",
     "level": 1,
-    "hook": "Your Android phone and a supercomputer share the same core.",
-    "body": "Android runs on the **Linux kernel**: the core of the OS that drives the hardware and shares it out between apps. Supercomputers run on it too. Android leaves out many of the usual Linux extras, but underneath it's the same kernel. Counting Android, Linux was the most installed general-purpose OS in the world by 2022.",
+    "hook": "Nearly every big website you visit runs on Linux.",
+    "body": "Linux is the leading operating system on **servers**, the computers that send out web pages and apps. Over 96% of the top one million web servers run it. It's free and can be changed to fit, so companies like Google and Amazon chose it.",
     "doodle": "sparkle",
-    "source": "Wikipedia Linux"
+    "source": "Wikipedia Linux; OSTEP ch. 2, Introduction to Operating Systems"
   },
   {
     "id": "os-world-002",
@@ -104,7 +104,7 @@
       "About 6 seconds"
     ],
     "answer": "About 6 microseconds",
-    "explanation": "A microsecond is a millionth of a second. On a 200 MHz chip, Linux 1.3.37 switched processes in about 6. Today's machines do it in under one.",
+    "explanation": "A microsecond is a millionth of a second. On a 1996 PC, Linux 1.3.37 switched processes in about 6. Today's machines do it in under one.",
     "body": "Switching programs is a **context switch**: the OS saves one process's place and loads another's. It happens many times a second, so it must be quick. The same 1996 test timed a system call at about 4 microseconds. Things got faster with faster chips, but not always as much: many OS jobs lean on memory, which sped up less.",
     "source": "OSTEP ch. 6, Limited Direct Execution"
   },
@@ -120,15 +120,15 @@
     "source": "OSTEP ch. 5, Process API"
   },
   {
-    "id": "os-world-011",
+    "id": "os-world-016",
     "type": "fact",
     "topic": "world",
     "level": 1,
-    "hook": "Why one broken website can't crash all your Chrome tabs.",
-    "body": "Google Chrome, launched in September 2008, gives each site its own **process** by default: a running program, walled off from the others. If one crashes, only its tab shows a \"Sad Tab\" page, and the rest carry on. An attacker who breaks into one site's process gets no others. Safari and Firefox later adopted the same design.",
-    "picture": "news site  ->  process 1   ok\nmaps site  ->  process 2   :(\nmail site  ->  process 3   ok",
-    "doodle": "sparkle",
-    "source": "Wikipedia Google Chrome"
+    "hook": "When memory fills up, your computer borrows the disk.",
+    "body": "Full memory? The OS parks some of it on the disk, in same-size blocks called **pages**. Windows keeps them in **pagefile.sys**. Linux uses **swap**: a part of the disk set aside, or a file. macOS uses several swap files. Disk is far slower than memory, so if everything waits on swap, the machine grinds to a halt: **swap death**.",
+    "picture": "memory full\n    |  parks idle pages\n    v\nWindows: pagefile.sys\nLinux:   swap\nmacOS:   swap files",
+    "doodle": "arrow",
+    "source": "Wikipedia Memory paging; OSTEP ch. 21, Beyond Physical Memory: Mechanisms"
   },
   {
     "id": "os-world-012",
@@ -153,7 +153,7 @@
     "topic": "world",
     "level": 1,
     "hook": "More cores won't make your one program any faster.",
-    "body": "Making one CPU much faster took far too much power, so chip makers packed several **cores** (CPUs) onto one chip instead. Intel and AMD brought out dual-core desktop chips in 2005. But a typical program uses just one core. To spread out, it must split its work into **threads** that run on different cores at once.",
+    "body": "Making one CPU much faster took far too much power, so chip makers packed several **cores** (CPUs) onto one chip instead. Intel and AMD brought out dual-core desktop chips in 2005. But a typical program uses just one core. To spread out, it must split its work into **threads** (workers inside one program) that run on different cores at once.",
     "picture": "core 1: [ your script ]\ncore 2: [    idle     ]\ncore 3: [    idle     ]\ncore 4: [    idle     ]",
     "note": "three cores napping",
     "doodle": "idea",
@@ -161,14 +161,13 @@
   },
   {
     "id": "os-world-014",
-    "type": "truefalse",
+    "type": "fact",
     "topic": "world",
     "level": 1,
-    "hook": "One crashing thread can take its whole app down with it.",
-    "picture": "      one process\n thread A  thread B  thread C\n     \\        |        /\n      [ shared memory ]",
-    "answer": "True",
-    "explanation": "Threads of one process share its memory. So one thread doing something illegal can crash the whole process, every thread with it. Separate processes, like Chrome's, are walled off from each other instead.",
-    "source": "Wikipedia Thread (computing); OSTEP ch. 26, Concurrency: An Introduction"
+    "hook": "In 2002, a single core learned to run threads side by side.",
+    "picture": "  before: one core, one at a time\n  [ core ] <- A, then B, then A\n\n  2002: hyper-threading\n  [ core ] <- A and B together",
+    "source": "Wikipedia Thread (computing)",
+    "body": "Until the early 2000s, most desktop PCs had one CPU with a single core, so threads took turns on it. In 2002, Intel gave its Pentium 4 chip **hyper-threading**: a core with **hardware threads**, so several threads can run on that one core at the same moment."
   },
   {
     "id": "os-world-015",
@@ -176,22 +175,22 @@
     "topic": "world",
     "level": 1,
     "hook": "When memory runs out, Linux picks one program to kill.",
-    "body": "If memory is used up and the kernel can't free enough, it calls the **OOM killer** (out of memory). It picks one task, usually a memory-hungry one, and kills it, hoping the freed memory lets everything else carry on. Blunt, but it saves the system. Pick badly, though, and it might kill the program that draws your screen.",
+    "body": "If memory is used up and the kernel can't free enough, it calls the **OOM killer** (out of memory). It picks one process, usually a memory-hungry one, and kills it, hoping the freed memory lets everything else carry on. Blunt, but it saves the system. Pick badly, though, and it might kill the program that draws your screen.",
     "picture": "memory: [browser][game][notes]\n                full!\nOOM killer picks: game\nmemory: [browser][free][notes]",
     "note": "sorry, game",
     "doodle": "bug",
     "source": "kernel.org Concepts overview; OSTEP ch. 22, Beyond Physical Memory: Policies"
   },
   {
-    "id": "os-world-016",
+    "id": "os-world-011",
     "type": "fact",
     "topic": "world",
     "level": 1,
-    "hook": "When memory fills up, your computer borrows the disk.",
-    "body": "When memory fills up, the OS parks some pages on the disk. Windows keeps them in a file called **pagefile.sys**. Linux calls it **swap**: a swap partition or a swap file. macOS uses several swap files. Disk is far slower than memory, so if everything waits on swap, the machine can grind to a halt: **swap death**.",
-    "picture": "memory full\n    |  parks idle pages\n    v\nWindows: pagefile.sys\nLinux:   swap\nmacOS:   swap files",
-    "doodle": "arrow",
-    "source": "Wikipedia Memory paging; OSTEP ch. 21, Beyond Physical Memory: Mechanisms"
+    "hook": "Why one broken website can't crash all your Chrome tabs.",
+    "body": "Google Chrome, launched in September 2008, gives each site its own **process** by default: a running program, walled off from the others. If one crashes, only its tab shows a \"Sad Tab\" page, and the rest carry on. An attacker who breaks into one site's process gets no others. Safari and Firefox later adopted the same design.",
+    "picture": "news site  ->  process 1   ok\nmaps site  ->  process 2   :(\nmail site  ->  process 3   ok",
+    "doodle": "sparkle",
+    "source": "Wikipedia Google Chrome"
   },
   {
     "id": "os-world-017",
@@ -223,64 +222,12 @@
     "source": "OSTEP ch. 23, Complete Virtual Memory Systems"
   },
   {
-    "id": "os-world-019",
-    "type": "quiz",
-    "topic": "world",
-    "level": 1,
-    "hook": "Of 105 real concurrency bugs, which kind was most common?",
-    "options": [
-      "Deadlocks: 74 of 105",
-      "About half of each",
-      "Not deadlocks: 74 of 105",
-      "Deadlocks: all 105"
-    ],
-    "answer": "Not deadlocks: 74 of 105",
-    "explanation": "The other 31 were deadlocks. The two big kinds of the rest: steps meant to run as one got split up, or one thread ran before another was ready.",
-    "body": "A study by Lu and colleagues went through concurrency bugs found and fixed in four big open-source programs: the MySQL database, the Apache web server, the Mozilla web browser and the OpenOffice office suite. Mozilla had nearly 60 of them.",
-    "proof": "non_deadlock = {'MySQL': 14, 'Apache': 13, 'Mozilla': 41, 'OpenOffice': 6}\ndeadlock = {'MySQL': 9, 'Apache': 4, 'Mozilla': 16, 'OpenOffice': 2}\nnd, d = sum(non_deadlock.values()), sum(deadlock.values())\nassert (nd + d, d) == (105, 31)\nassert non_deadlock['Mozilla'] + deadlock['Mozilla'] == 57\nprint(f'Not deadlocks: {nd} of {nd + d}' if nd > d else 'Deadlocks')",
-    "doodle": "bug",
-    "source": "OSTEP ch. 32, Common Concurrency Problems"
-  },
-  {
-    "id": "os-world-020",
-    "type": "fact",
-    "topic": "world",
-    "level": 2,
-    "hook": "Many databases let deadlocks happen, then clean up after them.",
-    "picture": " A --waits for--> B\n ^                |\n +---waits for----+\n a cycle: deadlock!",
-    "body": "Avoiding every deadlock can cost speed. So many database systems run a **deadlock detector** now and then instead. It draws who is waiting for whom as a graph and looks for a cycle, like A waiting for B while B waits for A. Found one? The system is restarted, sometimes with a person helping to repair the data.",
-    "doodle": "circle",
-    "source": "OSTEP ch. 32, Common Concurrency Problems"
-  },
-  {
-    "id": "os-world-021",
-    "type": "truefalse",
-    "topic": "world",
-    "level": 2,
-    "hook": "Linux's own code keeps a written list of lock orders.",
-    "answer": "True",
-    "explanation": "Threads that always take locks in the same order can't end up waiting in a circle. A comment at the top of Linux's memory-mapping code (version 5.2) lists ten groups of lock orders to follow.",
-    "doodle": "tick",
-    "source": "OSTEP ch. 32, Common Concurrency Problems"
-  },
-  {
-    "id": "os-world-022",
-    "type": "fact",
-    "topic": "world",
-    "level": 1,
-    "hook": "Some bugs vanish the moment you try to watch them.",
-    "body": "A race condition's result depends on the exact timing of threads. Run the program in a debugger, or add extra logging, and the timing shifts, so the bug may disappear. Programmers call a bug like that a **Heisenbug**. That's why it's better to avoid races by careful design than to hope to catch them later.",
-    "note": "now you see it",
-    "doodle": "question",
-    "source": "Wikipedia Race condition"
-  },
-  {
     "id": "os-world-023",
     "type": "fact",
     "topic": "world",
     "level": 1,
     "hook": "On a Mac, Terminal's default shell hasn't been bash since 2019.",
-    "body": "Bash was a Mac's default shell from OS X 10.3 Panther, in 2003. Newer bash versions use version 3 of the GPL license, which Apple declined to accept, so Apple stopped updating bash at 3.2. Then, with macOS Catalina in 2019, Apple made **zsh** the default shell.",
+    "body": "Bash was a Mac's default shell from OS X 10.3 Panther, in 2003. Newer bash versions come under version 3 of the GPL, a free-software license Apple declined to accept, so Apple stopped updating bash at 3.2. Then, with macOS Catalina in 2019, Apple made **zsh** the default shell.",
     "doodle": "heart",
     "source": "Wikipedia Bash (Unix shell)"
   },
@@ -297,30 +244,82 @@
       "%USERPROFILE%"
     ],
     "answer": "%USERPROFILE%",
-    "explanation": "Windows' command prompt wraps a variable's name in % signs, and the home folder lives in USERPROFILE. Unlike Linux, Windows ignores upper and lower case in the name.",
-    "body": "**Environment variables** came to Unix in their modern form in 1979, with Version 7, and to Microsoft's systems with PC DOS 2.0 in 1982. Windows has a PATH too, listing folders to search for programs, but it separates them with semicolons (`;`) where Unix uses colons (`:`).",
+    "explanation": "Windows' command prompt wraps a variable's name in % signs, and the home folder lives in USERPROFILE. HOME is the Unix name.",
+    "body": "Every program carries **environment variables**: named settings such as HOME, your home folder, which a Linux shell reads when you write `$HOME`. They came to Unix in their modern form in 1979, and to Microsoft's systems in 1982. Windows has a PATH too, a list of folders to search for programs, separated by `;` where Unix uses `:`.",
     "picture": "Linux PATH:\n  /usr/local/bin:/usr/bin:/bin\nWindows PATH:\n  C:\\Windows\\system32;C:\\Apps",
     "doodle": "question",
     "source": "Wikipedia Environment variable; Wikipedia PATH (variable)"
   },
   {
-    "id": "os-world-025",
+    "id": "os-world-022",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "hook": "Some bugs vanish the moment you try to watch them.",
+    "body": "A race condition's result depends on the exact timing of threads. Run the program in a debugger, or add extra logging, and the timing shifts, so the bug may disappear. Programmers call a bug like that a **Heisenbug**. That's why it's better to avoid races by careful design than to hope to catch them later.",
+    "note": "now you see it",
+    "doodle": "question",
+    "source": "Wikipedia Race condition"
+  },
+  {
+    "id": "os-world-019",
+    "type": "quiz",
+    "topic": "world",
+    "level": 1,
+    "hook": "Of 105 real concurrency bugs, which kind was most common?",
+    "options": [
+      "Deadlocks: 74 of 105",
+      "About half of each",
+      "Not deadlocks: 74 of 105",
+      "Deadlocks: all 105"
+    ],
+    "answer": "Not deadlocks: 74 of 105",
+    "explanation": "The other 31 were deadlocks. The two big kinds of the rest: steps meant to run as one got split up, or one thread ran before another was ready.",
+    "body": "A **deadlock** is threads stuck for good, each waiting for another to let go. A study by Lu and colleagues went through concurrency bugs found and fixed in four big open-source programs: the MySQL database, the Apache web server, the Mozilla web browser and the OpenOffice office suite. Mozilla had nearly 60.",
+    "proof": "non_deadlock = {'MySQL': 14, 'Apache': 13, 'Mozilla': 41, 'OpenOffice': 6}\ndeadlock = {'MySQL': 9, 'Apache': 4, 'Mozilla': 16, 'OpenOffice': 2}\nnd, d = sum(non_deadlock.values()), sum(deadlock.values())\nassert (nd + d, d) == (105, 31)\nassert non_deadlock['Mozilla'] + deadlock['Mozilla'] == 57\nprint(f'Not deadlocks: {nd} of {nd + d}' if nd > d else 'Deadlocks')",
+    "doodle": "bug",
+    "source": "OSTEP ch. 32, Common Concurrency Problems"
+  },
+  {
+    "id": "os-world-020",
     "type": "fact",
     "topic": "world",
     "level": 2,
-    "hook": "Your PC can refuse to start a boot loader it doesn't trust.",
-    "body": "Newer PCs use **UEFI**, the firmware that replaced the BIOS. With **Secure Boot** on, it loads only boot loaders and drivers carrying an accepted **digital signature**, a seal proving who made the code and that nobody changed it. Windows has supported it since Windows 8. Linux versions such as Fedora and Ubuntu start with **shim**, a small signed boot loader.",
+    "hook": "Many databases let deadlocks happen, then clean up after them.",
+    "picture": " A --waits for--> B\n ^                |\n +---waits for----+\n a cycle: deadlock!",
+    "body": "Avoiding every **deadlock** (threads stuck for good, each waiting for another) can cost speed. So many database systems run a **deadlock detector** now and then instead. It draws who is waiting for whom as a graph and looks for a cycle, like A waiting for B while B waits for A. Found one? The system is restarted.",
     "doodle": "circle",
-    "source": "Wikipedia UEFI"
+    "source": "OSTEP ch. 32, Common Concurrency Problems"
+  },
+  {
+    "id": "os-world-021",
+    "type": "truefalse",
+    "topic": "world",
+    "level": 2,
+    "hook": "Linux's own code keeps a written list of lock orders.",
+    "answer": "True",
+    "explanation": "Threads that always take locks in the same order can't end up waiting in a circle. A comment at the top of Linux's memory-mapping code (version 5.2) lists ten groups of lock orders to follow.",
+    "doodle": "tick",
+    "source": "OSTEP ch. 32, Common Concurrency Problems"
   },
   {
     "id": "os-world-026",
     "type": "fact",
     "topic": "world",
     "level": 2,
-    "hook": "A hole hid in bash's environment variables for 25 years.",
-    "body": "In September 2014, people discovered **Shellshock**: a bug in how bash passed function definitions to the programs it starts, through **environment variables**. It let attackers run their own code through some web server scripts, and attacks across the internet quickly followed. The bug had been in bash's code since August 1989. Patches arrived soon after.",
+    "hook": "A security hole sat unnoticed in bash for 25 years.",
+    "body": "In September 2014, people found **Shellshock**: a bug in how bash passed function definitions to subshells (copies of bash it starts) through **environment variables**, the named settings every program hands down to the ones it starts. Attackers could use it to run their own code through some web server scripts. The bug had been in bash since August 1989.",
     "doodle": "bug",
     "source": "Wikipedia Bash (Unix shell)"
+  },
+  {
+    "id": "os-world-025",
+    "type": "fact",
+    "topic": "world",
+    "level": 2,
+    "hook": "Your PC can refuse to start a bootloader it doesn't trust.",
+    "body": "Newer PCs use **UEFI**, the firmware that replaced the BIOS. With **Secure Boot** on, it loads only bootloaders and drivers carrying an accepted **digital signature**, a seal proving who made the code and that nobody changed it. Windows has supported it since Windows 8. Linux versions such as Fedora and Ubuntu start with **shim**, a small signed bootloader.",
+    "doodle": "circle",
+    "source": "Wikipedia UEFI"
   }
 ]

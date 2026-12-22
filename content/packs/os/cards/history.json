@@ -5,7 +5,7 @@
     "topic": "history",
     "level": 1,
     "hook": "The first job scheduler was a person you could sweet-talk.",
-    "body": "On old mainframes, one program ran at a time. A human **operator** chose which job went next, so smart programmers were nice to them, hoping to jump the queue. Jobs ran one after another, in a **batch**. Letting people sit and use the computer live cost too much: it would mostly sit idle.",
+    "body": "On old mainframes, big computers a whole organisation shared, one program ran at a time. A human **operator** chose which job went next, so smart programmers were nice to them, hoping to jump the queue. Jobs ran one after another, in a **batch**. Letting people sit and use the computer live cost too much: it would mostly sit idle.",
     "doodle": "chai",
     "source": "OSTEP ch. 2, Introduction to Operating Systems"
   },
@@ -37,9 +37,9 @@
     "level": 1,
     "hook": "In 1973, Unix was rewritten in a new language. Which one?",
     "options": [
-      "Python",
+      "B",
       "C",
-      "Java",
+      "Fortran",
       "Assembly"
     ],
     "answer": "C",
@@ -183,7 +183,7 @@
     "type": "quiz",
     "topic": "history",
     "level": 1,
-    "hook": "CTSS, the shared MIT computer, was the first system with what?",
+    "hook": "CTSS, MIT's time-sharing system, was the first with what?",
     "options": [
       "A mouse",
       "Passwords",
@@ -214,7 +214,6 @@
     "picture": "top     [chat] [typing]\nmiddle  [music]\nbottom  [video export]\n\nused your whole turn? move down\ngave the CPU back early? stay",
     "answer": "True",
     "explanation": "The multi-level feedback queue was first described by Corbató's team in 1962, for CTSS. Windows NT and later Windows, Solaris and BSD Unix systems all use a form of it as their base scheduler.",
-    "body": "A **scheduler** picks which program runs next. This one keeps a queue for each priority level. A new job starts at the top. Use up your whole turn and you drop a level; hand the CPU back early (say, to wait for a key press) and you stay. So quick, interactive jobs stay on top, and long number-crunchers sink.",
     "source": "OSTEP ch. 8, Scheduling: The Multi-Level Feedback Queue"
   },
   {
@@ -240,17 +239,6 @@
     "source": "OSTEP ch. 9, Scheduling: Proportional Share; Wikipedia Completely Fair Scheduler"
   },
   {
-    "id": "os-history-022",
-    "type": "fact",
-    "topic": "history",
-    "level": 1,
-    "hook": "The first virtual memory was called a \"one-level store\".",
-    "body": "Tom Kilburn's team at the University of Manchester, with Ferranti and Plessey, built **Atlas**, the first computer with **virtual memory**. Programs saw one big store. Behind the scenes, the machine moved 512-word **pages** between small, fast core memory and a big, slow magnetic drum. Paging prototypes worked by 1959, and Atlas was commissioned on 7 December 1962.",
-    "picture": "what a program saw:\n[      one big store       ]\n\nwhat was really there:\n[ core ] [      drum       ]\n  fast      big, slow",
-    "doodle": "star",
-    "source": "Wikipedia Atlas (computer); Wikipedia Virtual memory; Wikipedia Tom Kilburn"
-  },
-  {
     "id": "os-history-023",
     "type": "fact",
     "topic": "history",
@@ -261,6 +249,17 @@
     "note": "memory you could hold",
     "doodle": "circle",
     "source": "Wikipedia Magnetic-core memory; man 5 core"
+  },
+  {
+    "id": "os-history-022",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "The first virtual memory was called a \"one-level store\".",
+    "body": "Tom Kilburn's team at the University of Manchester, with Ferranti and Plessey, built **Atlas**, the first computer with **virtual memory**. Programs saw one big store. Behind the scenes, the machine moved 512-word **pages** between small, fast core memory and a big, slow magnetic drum. Paging prototypes worked by 1959, and Atlas was commissioned on 7 December 1962.",
+    "picture": "what a program saw:\n[      one big store       ]\n\nwhat was really there:\n[ core ] [      drum       ]\n  fast      big, slow",
+    "doodle": "star",
+    "source": "Wikipedia Atlas (computer); Wikipedia Virtual memory; Wikipedia Tom Kilburn"
   },
   {
     "id": "os-history-024",
@@ -346,7 +345,7 @@
     "topic": "history",
     "level": 2,
     "hook": "A way to dodge deadlock, named after a careful bank.",
-    "body": "Dijkstra's **banker's algorithm** came from the design of THE and was written up in Dutch, in his note EWD108. Each program declares the most it could ever need. Like a bank that never lends so much it can't serve every customer, the OS grants a request only if everyone can still finish. One textbook says it suits only limited settings.",
+    "body": "Dijkstra worked out the **banker's algorithm** while designing THE, his team's operating system, and first wrote it up in Dutch, in a note called EWD108. The name comes from a careful bank: it never lends its money in a way that leaves it unable to meet every customer's needs.",
     "doodle": "star",
     "source": "Wikipedia Banker's algorithm; Wikipedia Edsger W. Dijkstra; OSTEP ch. 32, Common Concurrency Problems"
   },
@@ -356,7 +355,7 @@
     "topic": "history",
     "level": 2,
     "hook": "A race condition in a radiation machine hurt real patients.",
-    "body": "Between 1985 and 1987, the **Therac-25**, a computer-controlled radiation therapy machine, gave at least six overdoses. Some patients died; others were seriously hurt. One fault: if an operator picked X-ray mode, then quickly switched to electron mode within 8 seconds, the beam could stay set for X-rays. Older models had hardware safety locks; this one relied on software checks.",
+    "body": "Between 1985 and 1987, the **Therac-25**, a computer-controlled radiation therapy machine, gave at least six overdoses. Some patients died. One fault: if an operator picked X-ray mode, then switched to electron mode within 8 seconds, the beam could fire at X-ray strength without its target in place. Older models had hardware safety locks; this one relied on software.",
     "source": "Wikipedia Therac-25; Wikipedia Race condition"
   },
   {
@@ -395,7 +394,7 @@
     "level": 1,
     "hook": "Why do we say a computer boots? Blame some boots.",
     "body": "**Booting** is short for **bootstrapping**, from the old saying \"pull yourself up by your bootstraps\", once a way to describe an impossible task. A starting computer seems to do just that: a tiny program loads a bigger one, and so on, until the whole OS runs. The technique was first described in the 1950s; plain \"boot\" is recorded from 1975.",
-    "picture": "tiny start-up program\n  loads -> boot loader\n    loads -> kernel\n      starts -> everything else",
+    "picture": "tiny start-up program\n  loads -> bootloader\n    loads -> kernel\n      starts -> everything else",
     "doodle": "arrow",
     "source": "Wikipedia Booting; Wikipedia Bootstrapping"
   },
@@ -415,7 +414,7 @@
     "topic": "history",
     "level": 1,
     "hook": "A Linux boot menu borrowed its name from physics.",
-    "body": "**GRUB**, a **boot loader** (the program that loads the kernel) used by most Linux versions, stands for GRand Unified Bootloader: a play on physics' Grand Unified Theory. Erich Boleyn wrote it, released in 1995, to boot GNU Hurd, the Free Software Foundation's own OS. It became a GNU package in 1999. Its rewrite, GRUB 2, began as PUPA.",
+    "body": "**GRUB**, a **bootloader** (the program that loads the kernel) used by most Linux versions, stands for GRand Unified Bootloader: a play on physics' Grand Unified Theory. Erich Boleyn wrote it, released in 1995, to boot GNU Hurd, the Free Software Foundation's own OS. It became a GNU package in 1999. Its rewrite, GRUB 2, began as PUPA.",
     "doodle": "sparkle",
     "source": "Wikipedia GNU GRUB"
   },
@@ -452,7 +451,7 @@
     "type": "quiz",
     "topic": "history",
     "level": 1,
-    "hook": "Why does a shell's if block end with fi?",
+    "hook": "Bash ends an if block with fi. Why that word?",
     "picture": "if   ...  fi\ncase ...  esac\ndo   ...  done   (ALGOL: od)",
     "options": [
       "Short for \"finish\"",
@@ -484,7 +483,7 @@
     "type": "fact",
     "topic": "history",
     "level": 1,
-    "hook": "The #! line atop scripts was announced in a 1980 email.",
+    "hook": "A 1980 email let scripts name the program that runs them.",
     "body": "In January 1980, Dennis Ritchie announced a change: if a file being run begins with `#!`, the rest of the line names the program to run it. Before, only the shell could run scripts. His advice: start with `#! /bin/sh`, a full path, as no search is done. At first, the whole line could hold just 16 characters.",
     "note": "he never named it",
     "doodle": "star",
