@@ -59,6 +59,7 @@ Types live in `src/engine/types.ts`; `scripts/verify_cards.py` enforces them.
 ```
 
 - `answer` is the correct option **written out as text**, not an index. For `predict` it must equal what Python really prints.
+- Options can be written in any order: the app shows them in its own (`shownOptions` in `src/engine/answer.ts`): the right answer's place is picked from the card's id, numbers go smallest first, and a catch-all like `Error` or `Nothing…` goes last. So never refer to an option by its position ("the last option").
 - `output` (syntax cards): what the code prints, shown under the code. Verified.
 - `error`: the code is meant to crash with this exception (e.g. `"NameError"`). A predict card's answer is then `"Error"`. Verified.
 - `traceback` (added in wave 9, needs `error`): the whole message Python prints as the code crashes, shown as a little terminal ("PYTHON SAYS"). The checker saves the code as `main.py`, runs it and compares exactly, after trimming folders and the `^^^` marks under runtime errors (a syntax error keeps its `^`). `--show` prints it, so copy it from there. Predict cards show it after the answer (it would give it away); quiz, true/false and syntax cards show it under the code; bug cards show it in place of the symptom. Keep predict cards with a traceback short, since the card grows after answering.

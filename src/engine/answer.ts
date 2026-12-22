@@ -28,14 +28,43 @@ export function answerOf(card: Card): string | undefined {
   return card.answer;
 }
 
+/** A seed from a card's id (FNV-1a), so a card's jumble is the same on every phone and every visit. */
+function idSeed(id: string): number {
+  let seed = 2166136261;
+  for (const ch of id) seed = Math.imul(seed ^ ch.charCodeAt(0), 16777619);
+  return seed >>> 0;
+}
+
+const NUMBER = /^-?\d+(\.\d+)?$/;
+/** Options that read as a last resort ("Error", "Nothing at all"): they always go last. */
+const CATCH_ALL = /^(Error|Nothing|Neither|None of|All three|All of them)\b/;
+
+/**
+ * A question's options in the order they're shown. Writers tend to put the
+ * right answer first, so where it sits is picked by the card's id instead: the
+ * same place every visit, but spread evenly over a pack. Numbers are shown
+ * smallest first, and a catch-all like "Error" always comes last, whether
+ * it's the answer or not. The other options keep the order they're written in.
+ */
+export function shownOptions(card: Card): string[] {
+  const options = card.options ?? [];
+  const answer = card.answer;
+  if (answer === undefined || !options.includes(answer)) return options;
+  if (options.every((o) => NUMBER.test(o))) return [...options].sort((a, b) => Number(a) - Number(b));
+  const last = options.filter((o) => CATCH_ALL.test(o));
+  const rest = options.filter((o) => o !== answer && !last.includes(o));
+  if (last.includes(answer)) return [...rest, ...last];
+  const slot = idSeed(card.id) % (rest.length + 1);
+  return [...rest.slice(0, slot), answer, ...rest.slice(slot), ...last];
+}
+
 /**
  * An order card's lines, jumbled: the same jumble every time for the same card
  * (seeded by its id), and never already in the right order.
  */
 export function shuffledLines(card: Card): string[] {
   const lines = (card.code ?? '').split('\n');
-  let seed = 2166136261;
-  for (const ch of card.id) seed = Math.imul(seed ^ ch.charCodeAt(0), 16777619);
+  let seed = idSeed(card.id) | 0;
   const next = () => {
     // mulberry32: small, fast and good enough to jumble a few lines
     seed = (seed + 0x6d2b79f5) | 0;

@@ -1,4 +1,5 @@
-import { answerOf, bugLine, shuffledLines } from '../answer';
+import { packs } from '../../../content/packs';
+import { answerOf, bugLine, shownOptions, shuffledLines } from '../answer';
 import type { Card } from '../types';
 
 const bug: Card = {
@@ -47,5 +48,58 @@ describe('order cards', () => {
   it('still jumbles a two-line program', () => {
     const two = { ...order, id: 'py-x-002', code: 'a = 1\nprint(a)' };
     expect(shuffledLines(two)).toEqual(['print(a)', 'a = 1']);
+  });
+});
+
+describe('shownOptions', () => {
+  const quiz = (id: string, options: string[], answer: string): Card => ({
+    id,
+    type: 'quiz',
+    topic: 't',
+    level: 1,
+    hook: 'h',
+    options,
+    answer,
+    explanation: 'e',
+  });
+
+  it('keeps every option, and the same order on every visit', () => {
+    const card = quiz('py-x-001', ['right', 'b', 'c', 'd'], 'right');
+    expect([...shownOptions(card)].sort()).toEqual(['b', 'c', 'd', 'right']);
+    expect(shownOptions(card)).toEqual(shownOptions(card));
+  });
+
+  it('keeps the wrong options in their written order', () => {
+    const shown = shownOptions(quiz('py-x-002', ['right', 'b', 'c', 'd'], 'right'));
+    expect(shown.filter((o) => o !== 'right')).toEqual(['b', 'c', 'd']);
+  });
+
+  it('shows numbers smallest first', () => {
+    expect(shownOptions(quiz('n', ['8', '-2', '10', '3.5'], '8'))).toEqual(['-2', '3.5', '8', '10']);
+  });
+
+  it('always puts a catch-all like Error last, right or wrong', () => {
+    expect(shownOptions(quiz('e1', ['Error', 'a', 'b', 'c'], 'Error'))).toEqual(['a', 'b', 'c', 'Error']);
+    expect(shownOptions(quiz('e2', ['a', 'Nothing at all', 'b', 'c'], 'a')).at(-1)).toBe('Nothing at all');
+  });
+
+  it('leaves cards without a matching answer alone', () => {
+    expect(shownOptions(quiz('z', ['a', 'b'], 'c'))).toEqual(['a', 'b']);
+  });
+
+  it('spreads right answers evenly over every shipped pack', () => {
+    for (const pack of packs) {
+      const slots = [0, 0, 0, 0];
+      let n = 0;
+      for (const card of pack.cards) {
+        if (card.options?.length !== 4 || card.answer === undefined) continue;
+        const shown = shownOptions(card);
+        if (shown.every((o) => /^-?\d/.test(o)) || /^(Error|Nothing|Neither|None of|All)/.test(shown[3]!)) continue;
+        slots[shown.indexOf(card.answer)]! += 1;
+        n += 1;
+      }
+      // Free to move: none of the four slots may hold the answer much more than a quarter of the time.
+      for (const s of slots) expect(s / n).toBeLessThan(0.35);
+    }
   });
 });

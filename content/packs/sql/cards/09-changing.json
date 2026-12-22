@@ -257,7 +257,7 @@
       "DELETE FROM students WHERE name = 'Riya'"
     ],
     "answer": "UPDATE students SET club = NULL WHERE name = 'Riya'",
-    "explanation": "DELETE removes whole rows, never single cells: the last option tries to remove Riya herself. To empty one cell, UPDATE it to NULL."
+    "explanation": "DELETE removes whole rows, never single cells: plain DELETE FROM would remove Riya herself. To empty one cell, UPDATE it to NULL."
   },
   {
     "id": "sql-changing-021",

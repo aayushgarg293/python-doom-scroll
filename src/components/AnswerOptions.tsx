@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Animated, Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { shownOptions } from '../engine/answer';
 import { parseTable, type Table } from '../engine/table';
 import type { Card } from '../engine/types';
 import { fonts, type Skin } from '../theme';
@@ -25,7 +26,7 @@ const GRID_MAX_TABLE_LINES = 4;
 /** Tap-to-answer stickers for predict and quiz cards. */
 export function AnswerOptions({ card, skin, chosen, onAnswer, compact }: Props) {
   const { words } = usePackLook();
-  const options = card.options ?? [];
+  const options = shownOptions(card);
   const answered = chosen !== undefined;
   // Predict options are what the code gives back: in a table pack, small result tables.
   const tables = new Map<string, Table>();
