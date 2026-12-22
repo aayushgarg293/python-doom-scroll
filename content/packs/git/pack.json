@@ -484,6 +484,16 @@
         "haldi",
         "mint"
       ]
+    },
+    {
+      "id": "text",
+      "title": "cut, tr and sed",
+      "order": 48,
+      "colors": [
+        "sindoor",
+        "neel",
+        "gulabi"
+      ]
     }
   ],
   "sprinkleTopics": [
@@ -622,6 +632,7 @@
     "cards/45-loops.json",
     "cards/46-tests.json",
     "cards/47-while.json",
+    "cards/48-text.json",
     "cards/history.json",
     "cards/world.json"
   ]
