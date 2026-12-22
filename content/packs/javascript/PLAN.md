@@ -4,14 +4,13 @@ The map for the JavaScript pack, pack #3 in the same app, beside Python and
 SQL on the pack picker. Each pack keeps its own progress. The writers work from
 this file, so change it here first.
 
-**Status:** plan approved by Aayush. All five waves are written: topics
-1–16 (483 cards, including the five project series, 33 parts) and 93 facts,
-576 cards in all, every one run on Node 26. The pack is on the pack picker.
-After wave 5: "Node says" (rule 11), the crash message Node prints, on 30
-cards, with four new topic-13 cards on reading it (the `at` trail,
-`Object.<anonymous>`, why a SyntaxError has no trail); and six trace cards
-(rule 12), five in loops and one in objects. Next, once it has been used for
-a while: the browser stage (see the end).
+**Status:** plan approved by Aayush. Stage 1 (waves 1–5) is written: topics
+1–16 (483 cards, including the five project series, 33 parts), with "Node
+says" (rule 11) on 30 cards and six trace cards (rule 12). Stage 2, the
+browser, is under way: waves 6 and 7 are written, topics 17–21 (131 cards:
+Meet the page 24, Find things 27, Change the page 28, Events 28, fetch &
+JSON 24), every one run on a page in jsdom. With 117 facts, the pack has
+731 cards. Next: wave 8, the browser mini projects (topic 22).
 
 ## Who it's for
 
@@ -559,8 +558,8 @@ with the page itself on the card.
   for Node, so `document` and `window` exist, then runs `main.js` with Node as
   usual. Everything from stage 1 still works (Node says, traces, `seed`).
 - **Clicks and typing:** `actions`, run in order after the script: `{"click":
-  "#add"}` clicks the element, `{"type": "Riya", "into": "#name"}` sets an
-  input's value and fires its `input` event. Shown under the code: "Then you
+  "#add"}` clicks the element, `{"type": "Riya", "into": "#name"}` types over
+  the box's text a letter at a time, firing `input` per letter. Shown under the code: "Then you
   type Riya into #name, then click #add". At most 4. An error in a handler
   is a crash, as in stage 1.
 - **The page afterwards:** `page`, the body's HTML once the script and the

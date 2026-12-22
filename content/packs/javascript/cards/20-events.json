@@ -1,1 +1,601 @@
-[]
+[
+  {
+    "id": "js-events-001",
+    "type": "syntax",
+    "topic": "events",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "Tell a button what to do when someone clicks it.",
+    "files": {
+      "index.html": "<button id=\"pour\">Pour</button>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const pour =\n  document.querySelector('#pour');\nfunction sayDone() {\n  console.log('Chai poured!');\n}\npour.addEventListener(\n  'click', sayDone);",
+    "actions": [
+      {
+        "click": "#pour"
+      }
+    ],
+    "output": "Chai poured!",
+    "body": "A click is an **event**: something that happens on the page. `addEventListener` means *when this happens, run that*: the event's name in quotes, then a function, the **handler**. The line under the code is what you do once the script has run: here, one click. Each click runs `sayDone`."
+  },
+  {
+    "id": "js-events-002",
+    "type": "syntax",
+    "topic": "events",
+    "level": 1,
+    "doodle": "squiggle",
+    "note": "same trick as after =",
+    "hook": "Why does the last line break right after the bracket?",
+    "files": {
+      "index.html": "<button id=\"buy\">Order</button>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const buy =\n  document.querySelector('#buy');\nfunction done() {\n  buy.textContent = 'Ordered!';\n}\nbuy.addEventListener(\n  'click', done);",
+    "actions": [
+      {
+        "click": "#buy"
+      }
+    ],
+    "page": "<button id=\"buy\">Ordered!</button>",
+    "body": "`buy.addEventListener('click', done);` is too wide for a phone. After an open bracket, JavaScript knows the call isn't finished, so it reads on to the closing `)`, as it did after `=`. And look at THE PAGE NOW: your click ran `done`, so the button's text changed."
+  },
+  {
+    "id": "js-events-003",
+    "type": "predict",
+    "topic": "events",
+    "level": 1,
+    "hook": "The script logs Ready. You click. Which line comes first?",
+    "files": {
+      "index.html": "<button id=\"bell\">Ring</button>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const bell =\n  document.querySelector('#bell');\nbell.addEventListener(\n  'click', () => {\n    console.log('Ding!');\n  });\nconsole.log('Ready');",
+    "actions": [
+      {
+        "click": "#bell"
+      }
+    ],
+    "options": [
+      "Ready\nDing!",
+      "Ding!\nReady",
+      "Ding!",
+      "Ready"
+    ],
+    "answer": "Ready\nDing!",
+    "explanation": "addEventListener only stores the handler, and the script carries on to log Ready. Ding! waits for your click, which comes after the script has finished.",
+    "body": "This handler is an arrow function written right inside the call: `() => { ... }`. Handy when it's short. Named or not, a handler is code for *later*: the browser keeps it and runs it when the event happens, once per click."
+  },
+  {
+    "id": "js-events-004",
+    "type": "quiz",
+    "topic": "events",
+    "level": 1,
+    "doodle": "question",
+    "hook": "Which line makes each click run addCup?",
+    "options": [
+      "add.addEventListener('click', addCup);",
+      "add.addEventListener('click', addCup());",
+      "add.addEventListener('click', 'addCup');",
+      "add.addEventListener(addCup, 'click');"
+    ],
+    "answer": "add.addEventListener('click', addCup);",
+    "explanation": "Hand over the function itself, no brackets, and the browser calls it on each click. addCup() would run it right now; 'addCup' is only text; and the event's name comes first."
+  },
+  {
+    "id": "js-events-005",
+    "type": "bug",
+    "topic": "events",
+    "level": 1,
+    "doodle": "bug",
+    "note": "brackets mean run it now",
+    "hook": "Two clicks should ring twice. It rang once, before any click.",
+    "files": {
+      "index.html": "<button id=\"bell\">Ring</button>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const bell =\n  document.querySelector('#bell');\nfunction ring() {\n  console.log('Ding!');\n}\nbell.addEventListener(\n  'click', ring());",
+    "fix": "const bell =\n  document.querySelector('#bell');\nfunction ring() {\n  console.log('Ding!');\n}\nbell.addEventListener(\n  'click', ring);",
+    "actions": [
+      {
+        "click": "#bell"
+      },
+      {
+        "click": "#bell"
+      }
+    ],
+    "output": "Ding!",
+    "explanation": "ring() runs ring right away, as the line is read, and hands over what it returns: undefined. So nothing listens for clicks. Write ring, no brackets, to hand over the function itself."
+  },
+  {
+    "id": "js-events-006",
+    "type": "truefalse",
+    "topic": "events",
+    "level": 1,
+    "hook": "Nobody clicks the button, so its handler never runs.",
+    "files": {
+      "index.html": "<button id=\"bell\">Ring</button>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const bell =\n  document.querySelector('#bell');\nbell.addEventListener(\n  'click', () => {\n    console.log('Ding!');\n  });",
+    "answer": "True",
+    "explanation": "addEventListener stores the handler for later. It runs once per click, so no click means no run: this page prints nothing at all.",
+    "proof": "let ran = false;\nconst bell =\n  document.querySelector('#bell');\nbell.addEventListener(\n  'click', () => {\n    ran = true;\n  });\nsetTimeout(() => console.log(!ran), 100);"
+  },
+  {
+    "id": "js-events-007",
+    "type": "predict",
+    "topic": "events",
+    "level": 2,
+    "hook": "Click the page three times. What does the last line print?",
+    "files": {
+      "index.html": "<h1>Corner Chai</h1>\n<script src=\"main.js\"></script>"
+    },
+    "code": "let clicks = 0;\ndocument.addEventListener(\n  'click', () => {\n    clicks++;\n  });\nconsole.log(clicks);",
+    "actions": [
+      {
+        "click": "h1"
+      },
+      {
+        "click": "h1"
+      },
+      {
+        "click": "h1"
+      }
+    ],
+    "options": [
+      "0",
+      "3",
+      "1",
+      "Error"
+    ],
+    "answer": "0",
+    "explanation": "Each click does add 1, so clicks ends up 3. But the last line ran once, as the script finished, before your first click. To see the count, log it inside the handler.",
+    "body": "`document` is the whole page, so a listener on it hears a click anywhere: the heading, a button, an empty spot. The script runs top to bottom once; only the handler runs again, on each click."
+  },
+  {
+    "id": "js-events-008",
+    "type": "syntax",
+    "topic": "events",
+    "level": 1,
+    "doodle": "star",
+    "hook": "A counter: every click adds one to the button's number.",
+    "files": {
+      "index.html": "<button id=\"add\">0</button>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const add =\n  document.querySelector('#add');\nadd.addEventListener(\n  'click', () => {\n    add.textContent =\n      Number(add.textContent) + 1;\n  });",
+    "actions": [
+      {
+        "click": "#add"
+      },
+      {
+        "click": "#add"
+      },
+      {
+        "click": "#add"
+      }
+    ],
+    "page": "<button id=\"add\">3</button>",
+    "body": "Each click runs the handler once: read the number on the button, add 1, write it back. `Number()` is there because the page holds text: without it, `'0' + 1` would join into `01`. Three clicks, three runs, and the button says 3."
+  },
+  {
+    "id": "js-events-009",
+    "type": "predict",
+    "topic": "events",
+    "level": 2,
+    "doodle": "chai",
+    "hook": "The count starts inside the handler. Click three times?",
+    "files": {
+      "index.html": "<button>Add cup</button>\n<script src=\"main.js\"></script>"
+    },
+    "code": "document.addEventListener(\n  'click', () => {\n    let cups = 0;\n    cups++;\n    console.log(cups);\n  });",
+    "actions": [
+      {
+        "click": "button"
+      },
+      {
+        "click": "button"
+      },
+      {
+        "click": "button"
+      }
+    ],
+    "options": [
+      "1\n2\n3",
+      "1\n1\n1",
+      "3",
+      "0\n0\n0"
+    ],
+    "answer": "1\n1\n1",
+    "explanation": "Each click runs the handler from the top, making a fresh cups set to 0, then adding 1. To count across clicks, make cups once, outside the handler."
+  },
+  {
+    "id": "js-events-010",
+    "type": "syntax",
+    "topic": "events",
+    "level": 1,
+    "doodle": "book",
+    "hook": "Old code often says onclick. Same idea, older way.",
+    "files": {
+      "index.html": "<button id=\"pay\">Pay 45</button>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const pay =\n  document.querySelector('#pay');\nfunction paid() {\n  pay.textContent = 'Paid';\n}\npay.onclick = paid;",
+    "actions": [
+      {
+        "click": "#pay"
+      }
+    ],
+    "page": "<button id=\"pay\">Paid</button>",
+    "body": "`onclick` is a spot on the element that holds a click handler. Put a function in it, no brackets, and clicks run it. You'll meet it in older pages. But it holds just **one** handler, while `addEventListener` can add more beside it, so these cards stick to `addEventListener`."
+  },
+  {
+    "id": "js-events-011",
+    "type": "truefalse",
+    "topic": "events",
+    "level": 2,
+    "hook": "Set onclick twice, and one click runs both handlers.",
+    "files": {
+      "index.html": "<button id=\"pay\">Pay 45</button>\n<script src=\"main.js\"></script>"
+    },
+    "answer": "False",
+    "explanation": "onclick holds one function, so the second replaces the first and a click runs only the last. addEventListener adds a handler beside the ones already there.",
+    "proof": "let runs = 0;\nconst pay =\n  document.querySelector('#pay');\npay.onclick = () => { runs++; };\npay.onclick = () => { runs++; };\npay.click();\nconsole.log(runs === 2);"
+  },
+  {
+    "id": "js-events-012",
+    "type": "predict",
+    "topic": "events",
+    "level": 2,
+    "hook": "This bell listens just once. Three clicks?",
+    "files": {
+      "index.html": "<button id=\"bell\">Ring</button>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const bell =\n  document.querySelector('#bell');\nfunction ring() {\n  console.log('Ding!');\n}\nbell.addEventListener(\n  'click', ring, { once: true });",
+    "actions": [
+      {
+        "click": "#bell"
+      },
+      {
+        "click": "#bell"
+      },
+      {
+        "click": "#bell"
+      }
+    ],
+    "options": [
+      "Ding!",
+      "Ding!\nDing!\nDing!",
+      "Ding!\nDing!",
+      "Error"
+    ],
+    "answer": "Ding!",
+    "explanation": "{ once: true } tells the browser to remove the listener after its first run. The second and third clicks find nobody listening."
+  },
+  {
+    "id": "js-events-013",
+    "type": "syntax",
+    "topic": "events",
+    "level": 1,
+    "doodle": "speech",
+    "hook": "The browser hands your handler a note about each click.",
+    "files": {
+      "index.html": "<button id=\"pour\">Pour</button>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const pour =\n  document.querySelector('#pour');\npour.addEventListener(\n  'click', (event) => {\n    console.log(event.type);\n    console.log(event.target.id);\n  });",
+    "actions": [
+      {
+        "click": "#pour"
+      }
+    ],
+    "output": "click\npour",
+    "body": "Give the handler a parameter, here `event`, and the browser fills it with an **event object**: facts about what just happened. `event.type` is which event, `'click'`. `event.target` is the element it happened to, here the button, so `event.target.id` is `pour`."
+  },
+  {
+    "id": "js-events-014",
+    "type": "predict",
+    "topic": "events",
+    "level": 2,
+    "note": "the click lands on the 45",
+    "hook": "Click the bold 45 inside the button. Whose id prints?",
+    "files": {
+      "index.html": "<button id=\"pay\">\n  Pay <b id=\"sum\">45</b>\n</button>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const pay =\n  document.querySelector('#pay');\npay.addEventListener(\n  'click', (event) => {\n    console.log(event.target.id);\n  });",
+    "actions": [
+      {
+        "click": "#sum"
+      }
+    ],
+    "options": [
+      "sum",
+      "pay",
+      "pay\nsum",
+      "Error"
+    ],
+    "answer": "sum",
+    "explanation": "event.target is the exact element clicked: the <b> inside. The button's listener still hears it, since a click on something inside the button is a click on the button too.",
+    "body": "For the element the listener is on, there's `event.currentTarget`: here, always the button. Most of the time the two are the same element. They differ when a button has tags inside it, like this bold price."
+  },
+  {
+    "id": "js-events-015",
+    "type": "bug",
+    "topic": "events",
+    "level": 1,
+    "hook": "Click Pay and nothing happens. Not even an error.",
+    "files": {
+      "index.html": "<button id=\"pay\">Pay 45</button>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const pay =\n  document.querySelector('#pay');\npay.addEventListener(\n  'Click', () => {\n    console.log('Paid!');\n  });",
+    "fix": "const pay =\n  document.querySelector('#pay');\npay.addEventListener(\n  'click', () => {\n    console.log('Paid!');\n  });",
+    "actions": [
+      {
+        "click": "#pay"
+      }
+    ],
+    "output": "",
+    "explanation": "Event names are lowercase, and JavaScript cares about capitals. 'Click' names an event that never happens, so the handler waits forever, with no error to warn you."
+  },
+  {
+    "id": "js-events-016",
+    "type": "syntax",
+    "topic": "events",
+    "level": 1,
+    "doodle": "sparkle",
+    "hook": "Type in a box and the page repeats it as you type.",
+    "files": {
+      "index.html": "<input id=\"name\">\n<p id=\"hi\">Hi!</p>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const hi =\n  document.querySelector('#hi');\ndocument.addEventListener(\n  'input', (event) => {\n    hi.textContent =\n      `Hi ${event.target.value}`;\n  });",
+    "actions": [
+      {
+        "type": "Riya",
+        "into": "#name"
+      }
+    ],
+    "page": "<input id=\"name\">\n<p id=\"hi\">Hi Riya</p>",
+    "body": "The `input` event fires each time the text in a box changes: in a browser, every letter (R, Ri, Riy, Riya), so the page keeps up as you type. `event.target` is the box, and its `.value` is the text in it right now. Like clicks, typing anywhere on the page reaches `document`."
+  },
+  {
+    "id": "js-events-017",
+    "type": "predict",
+    "topic": "events",
+    "level": 2,
+    "hook": "Type 3 into the cups box. What does the bill print?",
+    "files": {
+      "index.html": "<input id=\"cups\">\n<script src=\"main.js\"></script>"
+    },
+    "code": "const box =\n  document.querySelector('#cups');\nconst cups = Number(box.value);\nbox.addEventListener(\n  'input', () => {\n    console.log(cups * 15);\n  });",
+    "actions": [
+      {
+        "type": "3",
+        "into": "#cups"
+      }
+    ],
+    "options": [
+      "45",
+      "0",
+      "NaN",
+      "15"
+    ],
+    "answer": "0",
+    "explanation": "cups was read once, when the script ran and the box was still empty: Number('') is 0. Typing changes box.value, not cups. Read the box inside the handler to get what's there now."
+  },
+  {
+    "id": "js-events-018",
+    "type": "truefalse",
+    "topic": "events",
+    "level": 1,
+    "hook": "Type chai into a box, and input fires just once.",
+    "answer": "False",
+    "explanation": "It fires on every change: c, ch, cha, chai, four times, once per letter. That's how live text keeps up while you type."
+  },
+  {
+    "id": "js-events-019",
+    "type": "truefalse",
+    "topic": "events",
+    "level": 2,
+    "hook": "Code that sets box.value fires the input event too.",
+    "files": {
+      "index.html": "<input id=\"dish\">\n<script src=\"main.js\"></script>"
+    },
+    "code": "const box =\n  document.querySelector('#dish');\nbox.addEventListener(\n  'input', () => {\n    console.log('Typed!');\n  });\nbox.value = 'Chai';",
+    "answer": "False",
+    "explanation": "input is for a person changing the box. Your own code setting value is quiet: no event, so no handler runs, and this page prints nothing.",
+    "proof": "let fired = false;\nconst box =\n  document.querySelector('#dish');\nbox.addEventListener(\n  'input', () => {\n    fired = true;\n  });\nbox.value = 'Chai';\nsetTimeout(() => console.log(fired), 100);"
+  },
+  {
+    "id": "js-events-020",
+    "type": "syntax",
+    "topic": "events",
+    "level": 1,
+    "doodle": "tick",
+    "hook": "A form sends itself. One line keeps your page on screen.",
+    "files": {
+      "index.html": "<form id=\"order\">\n  <input id=\"dish\">\n  <button id=\"send\">Order</button>\n</form>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const form =\n  document.querySelector('form');\nform.addEventListener(\n  'submit', (event) => {\n    event.preventDefault();\n    form.textContent = 'Thanks!';\n  });",
+    "actions": [
+      {
+        "type": "Dosa",
+        "into": "#dish"
+      },
+      {
+        "click": "#send"
+      }
+    ],
+    "page": "<form id=\"order\">Thanks!</form>",
+    "body": "A **form** groups boxes with a button. Clicking the button **submits** (sends) the form: the `submit` event, on the form. The browser's usual next move is to load a new page, wiping yours. `event.preventDefault()` means *skip your usual move*, so your handler decides what happens: here, a thank-you."
+  },
+  {
+    "id": "js-events-021",
+    "type": "quiz",
+    "topic": "events",
+    "level": 1,
+    "doodle": "question",
+    "hook": "The submit handler forgot preventDefault. What do you see?",
+    "options": [
+      "The page reloads and your change is gone",
+      "Thanks! shows, just the same",
+      "A TypeError in the console",
+      "The button can't be clicked"
+    ],
+    "answer": "The page reloads and your change is gone",
+    "explanation": "Without preventDefault the browser sends the form its usual way and loads the page fresh. Your handler did run, but its change vanishes with the old page."
+  },
+  {
+    "id": "js-events-022",
+    "type": "predict",
+    "topic": "events",
+    "level": 2,
+    "hook": "You clicked Order. Whose id does the submit handler log?",
+    "files": {
+      "index.html": "<form id=\"order\">\n  <input id=\"dish\">\n  <button id=\"send\">Order</button>\n</form>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const form =\n  document.querySelector('form');\nform.addEventListener(\n  'submit', (event) => {\n    event.preventDefault();\n    console.log(event.target.id);\n  });",
+    "actions": [
+      {
+        "click": "#send"
+      }
+    ],
+    "options": [
+      "order",
+      "send",
+      "dish",
+      "undefined"
+    ],
+    "answer": "order",
+    "explanation": "Your click was on the button, but submit happens to the form: the click made the form send itself. So the submit event's target is the form, whose id is order."
+  },
+  {
+    "id": "js-events-023",
+    "type": "quiz",
+    "topic": "events",
+    "level": 1,
+    "hook": "event.preventDefault(): what exactly does it stop?",
+    "options": [
+      "The browser's usual move, like sending the form",
+      "Your own handler from running",
+      "Every other listener from hearing it",
+      "The click on the button"
+    ],
+    "answer": "The browser's usual move, like sending the form",
+    "explanation": "It cancels what the browser would do by itself for this event: for submit, sending the form and loading a new page. Your handler, and any other listeners, still run."
+  },
+  {
+    "id": "js-events-024",
+    "type": "syntax",
+    "topic": "events",
+    "level": 1,
+    "doodle": "heart",
+    "hook": "Many buttons, one listener: put it on what holds them.",
+    "files": {
+      "index.html": "<div id=\"menu\">\n  <button id=\"chai\">Chai</button>\n  <button id=\"dosa\">Dosa</button>\n</div>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const menu =\n  document.querySelector('#menu');\nmenu.addEventListener(\n  'click', (event) => {\n    console.log(event.target.id);\n  });",
+    "actions": [
+      {
+        "click": "#dosa"
+      },
+      {
+        "click": "#chai"
+      }
+    ],
+    "output": "dosa\nchai",
+    "body": "A click on a button is also a click on what it sits in, here the `<div>`, and on the page around that. So one listener on the `<div>` hears every button in it, even ones added later. `event.target` says which button it was. One handler instead of one per button."
+  },
+  {
+    "id": "js-events-025",
+    "type": "order",
+    "topic": "events",
+    "level": 1,
+    "hook": "Show the tip, change it, show it again, all on click.",
+    "files": {
+      "index.html": "<button id=\"tip\">Tip?</button>\n<script src=\"main.js\"></script>"
+    },
+    "code": "document.addEventListener(\n  'click', (event) => {\n    const tip = event.target;\n    console.log(tip.textContent);\n    tip.textContent = '10%';\n    console.log(tip.textContent);\n  });",
+    "actions": [
+      {
+        "click": "#tip"
+      }
+    ],
+    "output": "Tip?\n10%",
+    "page": "<button id=\"tip\">10%</button>",
+    "explanation": "The listener goes on first, then the handler's lines run on the click: name what was clicked, read its old text, set 10%, read it again."
+  },
+  {
+    "id": "js-events-026",
+    "type": "bug",
+    "topic": "events",
+    "level": 1,
+    "note": "crash on 3, slip on 2",
+    "hook": "The Pay button does nothing, and the console has a red line.",
+    "files": {
+      "index.html": "<button class=\"pay\">Pay</button>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const pay =\n  document.querySelector('#pay');\npay.addEventListener(\n  'click', () => {\n    pay.textContent = 'Paid';\n  });",
+    "fix": "const pay =\n  document.querySelector('.pay');\npay.addEventListener(\n  'click', () => {\n    pay.textContent = 'Paid';\n  });",
+    "actions": [
+      {
+        "click": ".pay"
+      }
+    ],
+    "error": "TypeError",
+    "traceback": "Uncaught TypeError: Cannot read properties of null (reading 'addEventListener')\n    at main.js:3:5",
+    "page": "<button class=\"pay\">Paid</button>",
+    "explanation": "pay is a class, so it needs '.pay'. '#pay' finds nothing, pay is null, and line 3 asks null to listen. The script stops there, so clicks do nothing.",
+    "body": "The console says `Cannot read properties of null (reading 'addEventListener')`: you asked `null` for `addEventListener`. Same cause as before, a selector that found nothing, but a sneakier effect: the page looks fine, and only the button is dead."
+  },
+  {
+    "id": "js-events-027",
+    "type": "predict",
+    "topic": "events",
+    "level": 2,
+    "mood": "arcade",
+    "doodle": "game",
+    "hook": "Boss level: a poll, two dishes, three votes. Every log?",
+    "files": {
+      "index.html": "<button id=\"chai\">Chai</button>\n<button id=\"dosa\">Dosa</button>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const poll = { chai: 0, dosa: 0 };\ndocument.addEventListener(\n  'click', (event) => {\n    poll[event.target.id]++;\n    console.log(poll.chai);\n  });\nconsole.log(poll.chai);",
+    "actions": [
+      {
+        "click": "#chai"
+      },
+      {
+        "click": "#dosa"
+      },
+      {
+        "click": "#chai"
+      }
+    ],
+    "options": [
+      "0\n1\n1\n2",
+      "1\n1\n2\n0",
+      "0\n1\n2\n3",
+      "1\n2\n3"
+    ],
+    "answer": "0\n1\n1\n2",
+    "explanation": "The script's own log runs first: 0. Then each click: chai makes it 1, dosa leaves chai at 1, chai again makes 2. event.target.id picks which count goes up."
+  },
+  {
+    "id": "js-events-028",
+    "type": "syntax",
+    "topic": "events",
+    "level": 1,
+    "doodle": "rocket",
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: a chai counter page that adds up the bill.",
+    "files": {
+      "index.html": "<h1>Corner Chai</h1>\n<button id=\"add\">Add cup</button>\n<p>Bill: <b id=\"bill\">0</b></p>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const add =\n  document.querySelector('#add');\nconst bill =\n  document.querySelector('#bill');\nlet cups = 0;\nfunction addCup() {\n  cups++;\n  bill.textContent = cups * 15;\n  console.log('Cups:', cups);\n}\nadd.addEventListener(\n  'click', addCup);",
+    "actions": [
+      {
+        "click": "#add"
+      },
+      {
+        "click": "#add"
+      }
+    ],
+    "output": "Cups: 1\nCups: 2",
+    "page": "<h1>Corner Chai</h1>\n<button id=\"add\">Add cup</button>\n<p>\n  Bill:\n  <b id=\"bill\">30</b>\n</p>",
+    "body": "Make a folder `chai-counter/` with `index.html` (the page above) and `main.js` (this code). Double-click `index.html`, click the button a few times, and watch the bill and the console (right-click, Inspect, Console). Then add a Reset button that sets `cups` back to 0."
+  }
+]
