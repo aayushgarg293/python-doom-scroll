@@ -141,7 +141,7 @@ function hookSize(card: Card, skin: Skin, compact: boolean): number {
 
 function CardViewInner(props: CardViewProps) {
   const { card, language, progress, colorKey, mood, height, insetTop, insetBottom, active, onAnswer } = props;
-  const { pack, words } = usePackLook();
+  const { pack } = usePackLook();
   const labels = pack.manifest.labels;
   const skin = useMemo(() => skinFor(mood, colorKey, labels), [mood, colorKey, labels]);
   // A dataset pack's tables that this card's code works on, shown above the code.
@@ -168,6 +168,8 @@ function CardViewInner(props: CardViewProps) {
   const correct = answered && chosen === answerOf(card);
   const size = hookSize(card, skin, compact);
   const doodle = card.doodle ?? (isTryIt ? 'rocket' : DEFAULT_DOODLE[card.type]);
+  // The pack's language as readers see it ("python" → "Python"), for the version stamp.
+  const languageName = language ? language[0]!.toUpperCase() + language.slice(1) : '';
   const pixel = skin.name === 'arcade';
   // A little above the middle of the screen, counting the space the reveal will need.
   const topPad =
@@ -257,19 +259,17 @@ function CardViewInner(props: CardViewProps) {
             {props.series ? <SeriesStrip place={props.series} skin={skin} /> : null}
 
             <View style={styles.labelRow}>
-              <View style={styles.labels}>
-                <Label skin={skin} text={isTryIt ? skin.labels['try-it'] : skin.labels[card.type]} />
-                {card.version ? (
-                  // What this card prints is true of one version of the language; say which.
-                  <Text
-                    style={[styles.versionStamp, { color: skin.ink, borderColor: skin.ink }, pixel && { fontFamily: fonts.pixel, fontSize: 8, transform: [] }]}
-                    accessibilityLabel={`Checked on ${words.language} ${card.version}`}
-                  >
-                    {pixel ? `${words.language.toUpperCase()} ${card.version}` : `on ${words.language} ${card.version}`}
-                  </Text>
-                ) : null}
-              </View>
-              {!isFact ? <Doodle name={doodle} size={compact ? 40 : 50} color={skin.doodle} play={active} delay={150} /> : null}
+              <Label skin={skin} text={isTryIt ? skin.labels['try-it'] : skin.labels[card.type]} />
+              {card.version ? (
+                // What this card prints is true of one version of the language; the stamp says which, in the doodle's corner.
+                <Text
+                  style={[styles.versionStamp, { color: skin.ink, borderColor: skin.ink }, pixel && styles.versionStampPixel]}
+                  accessibilityLabel={`Checked on ${languageName} ${card.version}`}
+                >
+                  {pixel ? `${languageName.toUpperCase()} ${card.version}` : `on ${languageName} ${card.version}`}
+                </Text>
+              ) : null}
+              {!isFact && !card.version ? <Doodle name={doodle} size={compact ? 40 : 50} color={skin.doodle} play={active} delay={150} /> : null}
             </View>
 
             {card.type !== 'truefalse' ? (
@@ -382,14 +382,7 @@ function CardViewInner(props: CardViewProps) {
               </View>
             ) : null}
 
-            {answered &&
-            (card.type === 'predict' ||
-              card.type === 'quiz' ||
-              card.type === 'truefalse' ||
-              card.type === 'bug' ||
-              card.type === 'order' ||
-              card.type === 'pick' ||
-              card.type === 'trace') ? (
+            {answered && (card.type === 'predict' || card.type === 'quiz' || card.type === 'truefalse' || card.type === 'bug' || card.type === 'order' || card.type === 'pick' || card.type === 'trace') ? (
               <Verdict
                 cardId={card.id}
                 skin={skin}
@@ -513,8 +506,8 @@ const styles = StyleSheet.create({
   seriesPixel: { fontSize: 9, lineHeight: 14 },
   dots: { flexDirection: 'row', gap: 5 },
   dot: { width: 9, height: 9, borderRadius: 5, borderWidth: 1.5 },
-  labels: { flexDirection: 'row', alignItems: 'center', gap: 10, flexShrink: 1 },
-  versionStamp: { fontFamily: fonts.hand, fontSize: 14, borderWidth: 1.5, borderRadius: 999, paddingHorizontal: 9, paddingTop: 1, transform: [{ rotate: '-3deg' }] },
+  versionStamp: { fontFamily: fonts.hand, fontSize: 15, borderWidth: 1.5, borderRadius: 999, paddingHorizontal: 10, paddingTop: 1, transform: [{ rotate: '-3deg' }] },
+  versionStampPixel: { fontFamily: fonts.pixel, fontSize: 8, paddingTop: 4, paddingBottom: 3, transform: [] },
   labelRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 14, minHeight: 40 },
   chip: { fontSize: 13, letterSpacing: 1, paddingHorizontal: 12, paddingVertical: 6, borderRadius: 8, overflow: 'hidden' },
   chipOutlined: { fontSize: 18, borderWidth: 2.5, borderRadius: 999, paddingHorizontal: 14, paddingTop: 2, transform: [{ rotate: '-4deg' }] },

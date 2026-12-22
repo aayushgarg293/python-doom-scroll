@@ -1,0 +1,303 @@
+[
+  {
+    "id": "sql-pivot-001",
+    "type": "syntax",
+    "topic": "pivot",
+    "level": 3,
+    "doodle": "arrow",
+    "note": "no ELSE on purpose",
+    "hook": "Turn rows into columns: one line per student, both scores.",
+    "code": "SELECT student_id,\n MAX(CASE WHEN subject = 'Maths'\n  THEN score END) AS maths,\n MAX(CASE WHEN subject = 'Science'\n  THEN score END) AS science\nFROM exams GROUP BY student_id\nORDER BY student_id;",
+    "output": "student_id | maths | science\n1 | 78 | 88\n2 | 70 | 81\n3 | 92 | 81\n6 | 92 | 75",
+    "body": "A **pivot** turns rows into columns. Each CASE keeps a score only on its own subject's rows; every other row gives NULL, since there's no ELSE. GROUP BY squeezes each student's two rows into one, and MAX picks the one real score out of the pile, skipping the NULLs. Eight rows in, four rows out."
+  },
+  {
+    "id": "sql-pivot-002",
+    "type": "predict",
+    "topic": "pivot",
+    "level": 3,
+    "hook": "Before MAX squeezes them: what do Riya's two rows hold?",
+    "code": "SELECT subject,\n  CASE WHEN subject = 'Maths'\n    THEN score END AS maths\nFROM exams\nWHERE student_id = 1\nORDER BY subject;",
+    "options": [
+      "subject | maths\nMaths | 78\nScience | NULL",
+      "subject | maths\nMaths | 78\nScience | 0",
+      "subject | maths\nMaths | 78\nScience | 88",
+      "subject | maths\nMaths | 78"
+    ],
+    "answer": "subject | maths\nMaths | 78\nScience | NULL",
+    "explanation": "Riya's Maths row passes the WHEN and keeps 78. Her Science row matches no WHEN, and with no ELSE it gets NULL. That's why MAX comes next: out of 78 and NULL, it picks 78."
+  },
+  {
+    "id": "sql-pivot-003",
+    "type": "truefalse",
+    "topic": "pivot",
+    "level": 3,
+    "hook": "Swap MAX for MIN, and the score pivot comes out the same.",
+    "answer": "True",
+    "explanation": "Each student has one score per subject, so each pile holds one number and some NULLs. MIN and MAX both skip the NULLs, and the smallest of one number is also the biggest.",
+    "proof": "SELECT COUNT(*) = 0 FROM (\n  SELECT student_id,\n    MAX(CASE WHEN subject = 'Maths' THEN score END) AS m,\n    MAX(CASE WHEN subject = 'Science' THEN score END) AS s\n  FROM exams GROUP BY student_id\n  EXCEPT\n  SELECT student_id,\n    MIN(CASE WHEN subject = 'Maths' THEN score END),\n    MIN(CASE WHEN subject = 'Science' THEN score END)\n  FROM exams GROUP BY student_id) AS t;"
+  },
+  {
+    "id": "sql-pivot-004",
+    "type": "predict",
+    "topic": "pivot",
+    "level": 3,
+    "doodle": "question",
+    "hook": "Top scores side by side, then a WHERE sneaks in.",
+    "code": "SELECT\n MAX(CASE WHEN subject = 'Maths'\n  THEN score END) AS maths,\n MAX(CASE WHEN subject = 'Science'\n  THEN score END) AS science\nFROM exams\nWHERE subject = 'Maths';",
+    "options": [
+      "maths | science\n92 | NULL",
+      "maths | science\n92 | 88",
+      "maths | science\n92 | 0",
+      "Error"
+    ],
+    "answer": "maths | science\n92 | NULL",
+    "explanation": "WHERE runs first and throws away every Science row, so the Science CASE only ever sees Maths rows: all NULL. A pivot needs all the rows; let each CASE do the picking."
+  },
+  {
+    "id": "sql-pivot-005",
+    "type": "predict",
+    "topic": "pivot",
+    "level": 3,
+    "doodle": "idea",
+    "hook": "Early camp days or late ones? Count each student's sessions.",
+    "code": "SELECT student_id,\n  SUM(CASE WHEN day <= 3\n    THEN 1 ELSE 0 END) AS early,\n  SUM(CASE WHEN day > 3\n    THEN 1 ELSE 0 END) AS late\nFROM practice GROUP BY student_id\nORDER BY student_id;",
+    "options": [
+      "student_id | early | late\n1 | 3 | 2\n3 | 2 | 0\n6 | 0 | 1",
+      "student_id | early | late\n1 | 95 | 90\n3 | 85 | 0\n6 | 0 | 35",
+      "student_id | early | late\n1 | 1 | 1\n3 | 1 | 0\n6 | 0 | 1",
+      "student_id | early | late\n1 | 5 | 5\n3 | 2 | 2\n6 | 1 | 1"
+    ],
+    "answer": "student_id | early | late\n1 | 3 | 2\n3 | 2 | 0\n6 | 0 | 1",
+    "explanation": "practice logs each coding-camp session. Each CASE turns a session into 1 or 0, and SUM adds them per student. Riya came on days 1, 2, 3 and 5, 6. ELSE 0 gives Meera a late 0, not NULL."
+  },
+  {
+    "id": "sql-pivot-006",
+    "type": "predict",
+    "topic": "pivot",
+    "level": 3,
+    "doodle": "chai",
+    "hook": "Plates of drinks against plates of snacks, in one row.",
+    "code": "SELECT\n SUM(CASE WHEN category = 'Drink'\n   THEN qty ELSE 0 END) AS drinks,\n SUM(CASE WHEN category = 'Snack'\n   THEN qty ELSE 0 END) AS snacks\nFROM orders\nJOIN menu ON item_id = menu.id;",
+    "options": [
+      "drinks | snacks\n5 | 6",
+      "drinks | snacks\n3 | 3",
+      "drinks | snacks\n2 | 2",
+      "drinks | snacks\n55 | 45"
+    ],
+    "answer": "drinks | snacks\n5 | 6",
+    "explanation": "THEN qty hands SUM the plates, not a 1 per order. Drinks: Chai 2 + Chai 1 + Lassi 2 = 5. Snacks: Samosa 1 + Samosa 2 + Vada Pav 3 = 6."
+  },
+  {
+    "id": "sql-pivot-007",
+    "type": "syntax",
+    "topic": "pivot",
+    "level": 3,
+    "doodle": "tick",
+    "hook": "COUNT skips NULLs, so a CASE without ELSE can count too.",
+    "code": "SELECT city,\n  COUNT(CASE WHEN club = 'Music'\n    THEN 1 END) AS music,\n  COUNT(CASE WHEN club = 'Coding'\n    THEN 1 END) AS coding\nFROM students GROUP BY city\nORDER BY city;",
+    "output": "city | music | coding\nChennai | 0 | 1\nDelhi | 1 | 0\nMumbai | 0 | 0\nPune | 1 | 1",
+    "body": "`COUNT(x)` counts the values that aren't NULL. With no ELSE, the CASE gives 1 on a match and NULL on every other row, so COUNT counts just the matches. Zoya has no club, so her NULL matches no WHEN and Mumbai shows 0 and 0. Same answer as `SUM(CASE ... ELSE 0 END)`, just shorter."
+  },
+  {
+    "id": "sql-pivot-008",
+    "type": "bug",
+    "topic": "pivot",
+    "level": 3,
+    "note": "0 is not NULL!",
+    "hook": "Two drinks on the menu, yet this counts six.",
+    "code": "SELECT COUNT(CASE\n  WHEN category = 'Drink'\n  THEN 1 ELSE 0 END) AS drinks\nFROM menu;",
+    "fix": "SELECT COUNT(CASE\n  WHEN category = 'Drink'\n  THEN 1 END) AS drinks\nFROM menu;",
+    "output": "drinks\n6",
+    "explanation": "ELSE 0 gives every other dish a 0, and 0 isn't NULL, so COUNT counts it. Drop the ELSE and the four non-drinks become NULL: only Chai and Lassi count, 2."
+  },
+  {
+    "id": "sql-pivot-009",
+    "type": "truefalse",
+    "topic": "pivot",
+    "level": 4,
+    "hook": "COUNT(CASE WHEN ... THEN 0 END) still counts the matches.",
+    "answer": "True",
+    "explanation": "COUNT only asks whether a value is NULL, never how big it is. A 0 is a real value, so Chai and Lassi still count: 2. THEN 1 just reads more clearly.",
+    "proof": "SELECT COUNT(CASE WHEN category = 'Drink' THEN 0 END) = 2 FROM menu;"
+  },
+  {
+    "id": "sql-pivot-010",
+    "type": "syntax",
+    "topic": "pivot",
+    "level": 3,
+    "doodle": "sparkle",
+    "hook": "A shorter way to count some rows, if your database has it.",
+    "code": "SELECT\n  COUNT(*) FILTER (\n    WHERE category = 'Drink')\n    AS drinks,\n  COUNT(*) AS dishes\nFROM menu;",
+    "output": "drinks | dishes\n2 | 6",
+    "quirk": "PostgreSQL and SQLite have FILTER; MySQL doesn't. There, write SUM(CASE WHEN ... THEN 1 ELSE 0 END).",
+    "body": "`FILTER (WHERE ...)` goes right after an aggregate and hands it only the rows that pass: the two drinks. The plain `COUNT(*)` beside it still sees all six dishes. It reads better than a CASE, but not every database has it, so CASE stays the one that works everywhere."
+  },
+  {
+    "id": "sql-pivot-011",
+    "type": "order",
+    "topic": "pivot",
+    "level": 3,
+    "hook": "Each student's Science score, best first. Put the pivot in order.",
+    "code": "SELECT student_id,\nMAX(CASE WHEN subject = 'Science'\nTHEN score END) AS science\nFROM exams\nGROUP BY student_id\nORDER BY science DESC, student_id",
+    "output": "student_id | science\n1 | 88\n2 | 81\n3 | 81\n6 | 75",
+    "explanation": "The CASE sits in SELECT like any column, WHEN first, then THEN and END. FROM, GROUP BY and ORDER BY follow as usual; student_id breaks the tie between the two 81s."
+  },
+  {
+    "id": "sql-pivot-012",
+    "type": "quiz",
+    "topic": "pivot",
+    "level": 3,
+    "doodle": "question",
+    "hook": "A new subject, Art, arrives. Why won't the pivot show it?",
+    "options": [
+      "Its columns come from the query, not the data",
+      "Art scores are too low to count",
+      "MAX can only handle two subjects",
+      "GROUP BY drops new rows"
+    ],
+    "answer": "Its columns come from the query, not the data",
+    "explanation": "A query's columns are fixed by its text before any row is read. Each pivot column is a CASE you wrote, so Art needs a MAX(CASE ...) of its own. Spreadsheet pivot tables make columns for you."
+  },
+  {
+    "id": "sql-pivot-013",
+    "type": "predict",
+    "topic": "pivot",
+    "level": 3,
+    "note": "WHERE goes first",
+    "hook": "Each drink's share of the drinks' total price. Chai's slice?",
+    "code": "SELECT item,\n  ROUND(100.0 * price /\n    SUM(price) OVER (), 1) AS pct\nFROM menu\nWHERE category = 'Drink'\nORDER BY item;",
+    "options": [
+      "item | pct\nChai | 27.3\nLassi | 72.7",
+      "item | pct\nChai | 7.9\nLassi | 21.1",
+      "item | pct\nChai | 15\nLassi | 40",
+      "item | pct\nChai | 50\nLassi | 50"
+    ],
+    "answer": "item | pct\nChai | 27.3\nLassi | 72.7",
+    "explanation": "WHERE runs before the window, so SUM(price) OVER () adds only the drinks: 15 + 40 = 55. Chai is 15 out of 55, 27.3%. The two shares add up to 100."
+  },
+  {
+    "id": "sql-pivot-014",
+    "type": "bug",
+    "topic": "pivot",
+    "level": 3,
+    "hook": "The two shares add up to 99. Where did a percent go?",
+    "code": "SELECT item,\n  ROUND(price * 100 /\n    SUM(price) OVER (), 1) AS pct\nFROM menu\nWHERE category = 'Drink'\nORDER BY item;",
+    "fix": "SELECT item,\n  ROUND(price * 100.0 /\n    SUM(price) OVER (), 1) AS pct\nFROM menu\nWHERE category = 'Drink'\nORDER BY item;",
+    "output": "item | pct\nChai | 27\nLassi | 72",
+    "quirk": "SQLite and PostgreSQL cut 1500 / 55 down to a whole 27; MySQL keeps the decimals and gives 27.3 already.",
+    "explanation": "price * 100 and the total are both whole numbers, so the division drops the decimals: 27 and 72, only 99 in all. Make it 100.0 and you get 27.3 and 72.7."
+  },
+  {
+    "id": "sql-pivot-015",
+    "type": "syntax",
+    "topic": "pivot",
+    "level": 3,
+    "doodle": "samosa",
+    "hook": "Who put the most into the canteen wallets? Shares of 830.",
+    "code": "WITH t AS (SELECT student_id,\n  SUM(amount) AS total\n  FROM topups GROUP BY student_id)\nSELECT student_id, total,\n  ROUND(100.0 * total /\n    SUM(total) OVER (), 1) AS pct\nFROM t ORDER BY total DESC;",
+    "output": "student_id | total | pct\n1 | 320 | 38.6\n3 | 280 | 33.7\n6 | 170 | 20.5\n2 | 60 | 7.2",
+    "body": "`topups` lists money added to canteen wallets. The WITH adds up each student's top-ups. Then `SUM(total) OVER ()` writes the grand total, 830 rupees, beside every row, and each total is divided by it. Riya's 320 is 38.6% of all the money. The four shares add up to 100."
+  },
+  {
+    "id": "sql-pivot-016",
+    "type": "syntax",
+    "topic": "pivot",
+    "level": 3,
+    "doodle": "cricket",
+    "hook": "Every team's runs, then a grand total row underneath.",
+    "code": "SELECT team,\n  SUM(runs) AS runs\nFROM matches GROUP BY team\nUNION ALL\nSELECT 'Total', SUM(runs)\nFROM matches\nORDER BY team;",
+    "output": "team | runs\nKings | 346\nRiders | 321\nTigers | 481\nTotal | 1148",
+    "body": "The top half gives one row per team. `UNION ALL` stacks a second query under it: one row, the label 'Total' and the sum of every innings. ORDER BY sorts the whole stack, and Total happens to come after Tigers (o comes after i), so it lands at the bottom. Next card: a label that doesn't."
+  },
+  {
+    "id": "sql-pivot-017",
+    "type": "predict",
+    "topic": "pivot",
+    "level": 3,
+    "hook": "Label the total row 'All' instead. Where does it land?",
+    "code": "SELECT team,\n  SUM(runs) AS runs\nFROM matches GROUP BY team\nUNION ALL\nSELECT 'All', SUM(runs)\nFROM matches\nORDER BY team;",
+    "options": [
+      "team | runs\nAll | 1148\nKings | 346\nRiders | 321\nTigers | 481",
+      "team | runs\nKings | 346\nRiders | 321\nTigers | 481\nAll | 1148",
+      "team | runs\nKings | 346\nRiders | 321\nTigers | 481",
+      "Error"
+    ],
+    "answer": "team | runs\nAll | 1148\nKings | 346\nRiders | 321\nTigers | 481",
+    "explanation": "ORDER BY sorts the whole stack, total row too, and All comes first A to Z. To pin it last, give each half a sort column (1 AS part, 2 AS part) and ORDER BY part first."
+  },
+  {
+    "id": "sql-pivot-018",
+    "type": "predict",
+    "topic": "pivot",
+    "level": 3,
+    "hook": "Meet NULLIF. What does it do to a zero?",
+    "code": "SELECT NULLIF(7, 0) AS a,\n  NULLIF(0, 0) AS b;",
+    "options": [
+      "a | b\n7 | NULL",
+      "a | b\n7 | 0",
+      "a | b\nNULL | 0",
+      "Error"
+    ],
+    "answer": "a | b\n7 | NULL",
+    "explanation": "NULLIF(x, y) gives NULL when x equals y, and x otherwise. 7 isn't 0, so a is 7; 0 is 0, so b is NULL. Handy for turning a 0 into NULL before you divide."
+  },
+  {
+    "id": "sql-pivot-019",
+    "type": "syntax",
+    "topic": "pivot",
+    "level": 4,
+    "note": "NULL beats a crash",
+    "doodle": "bug",
+    "hook": "Zoya tried no puzzles. Her success rate shouldn't crash the report.",
+    "setup": "CREATE TABLE puzzles (id INTEGER PRIMARY KEY, name VARCHAR(30), tried INTEGER, solved INTEGER);\nINSERT INTO puzzles (id, name, tried, solved) VALUES (1, 'Riya', 8, 6), (2, 'Kabir', 4, 1), (3, 'Zoya', 0, 0);",
+    "tables": {
+      "puzzles": "name | tried | solved\nRiya | 8 | 6\nKabir | 4 | 1\nZoya | 0 | 0"
+    },
+    "code": "SELECT name,\n  100.0 * solved\n  / NULLIF(tried, 0) AS rate\nFROM puzzles\nORDER BY name;",
+    "output": "name | rate\nKabir | 25\nRiya | 75\nZoya | NULL",
+    "body": "Zoya's rate would be 0 / 0, and some databases stop the whole query with a divide-by-zero error. `NULLIF(tried, 0)` swaps her 0 for NULL first, and anything divided by NULL is NULL. No crash, an honest \"no answer\" for Zoya, and real rates for everyone else: Riya solved 6 of 8, 75%."
+  },
+  {
+    "id": "sql-pivot-020",
+    "type": "truefalse",
+    "topic": "pivot",
+    "level": 4,
+    "hook": "Divide by zero, and every database quietly gives NULL.",
+    "answer": "False",
+    "quirk": "In a SELECT, SQLite and MySQL give NULL for 10 / 0; PostgreSQL stops with a division by zero error.",
+    "explanation": "Not all of them: PostgreSQL refuses with an error, while SQLite and MySQL shrug and give NULL. Divide by NULLIF(x, 0) and all three give NULL."
+  },
+  {
+    "id": "sql-pivot-021",
+    "type": "predict",
+    "topic": "pivot",
+    "level": 4,
+    "mood": "arcade",
+    "doodle": "game",
+    "hook": "Boss round: the Music share of each city's club members.",
+    "code": "SELECT city,\n  COUNT(CASE WHEN club = 'Music'\n    THEN 1 END) * 100.0\n  / NULLIF(COUNT(club), 0) AS pct\nFROM students GROUP BY city\nORDER BY city;",
+    "options": [
+      "city | pct\nChennai | 0\nDelhi | 100\nMumbai | NULL\nPune | 50",
+      "city | pct\nChennai | 0\nDelhi | 50\nMumbai | 0\nPune | 50",
+      "city | pct\nChennai | 0\nDelhi | 100\nPune | 50",
+      "Error"
+    ],
+    "answer": "city | pct\nChennai | 0\nDelhi | 100\nMumbai | NULL\nPune | 50",
+    "explanation": "COUNT(club) skips NULLs, so Delhi's only member is Dev, in Music: 100. Mumbai's Zoya has no club, so 0 / 0, and NULLIF makes it NULL instead of a crash. Pune: Riya, 1 of 2."
+  },
+  {
+    "id": "sql-pivot-022",
+    "type": "syntax",
+    "topic": "pivot",
+    "level": 3,
+    "tags": [
+      "try-it"
+    ],
+    "doodle": "rocket",
+    "hook": "Count who came and who didn't, in a real database.",
+    "code": "CREATE TABLE roll(kid VARCHAR(30),\n  mark VARCHAR(30));\nINSERT INTO roll VALUES\n  ('Asha', 'P'), ('Asha', 'P'),\n  ('Ravi', 'P'), ('Ravi', 'A');\nSELECT kid,\n  COUNT(CASE WHEN mark = 'P'\n    THEN 1 END) AS present,\n  COUNT(CASE WHEN mark = 'A'\n    THEN 1 END) AS absent\nFROM roll GROUP BY kid\nORDER BY kid;",
+    "output": "kid | present | absent\nAsha | 2 | 0\nRavi | 1 | 1",
+    "body": "Paste this into the free `sqlite3` program on a computer, or any online SQL playground. It makes a tiny register (P for present, A for absent) and pivots it: one row per kid, one column per mark. Then play: add more days, a third mark like L for late with its own column, or each kid's share of days present."
+  }
+]

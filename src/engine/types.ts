@@ -57,6 +57,16 @@ export interface Card {
   memory?: MemoryPicture;
   /** The version of the pack's language the card's output was checked on ("3.13"), for code whose output changes between versions: sizes, reference counts, bytecode. Shown as a small stamp. */
   version?: string;
+  /** Trace cards: the variables shown as the table's columns. */
+  watch?: string[];
+  /**
+   * Trace cards: the table, as each value's repr() text. The first row is the
+   * values just before the loop starts, then a row per pass ("\u2013" for a
+   * variable that doesn't exist yet). Recorded by running the code.
+   */
+  rows?: string[][];
+  /** Trace cards: the cell the reader fills in, [row, column] counted from 0. Its text is the answer. */
+  blank?: [number, number];
   /** Bug cards: `code` with exactly one line corrected. The changed line is the bug the reader taps. */
   fix?: string;
   /** Pretend typing for code that asks the user for input. */
@@ -72,16 +82,6 @@ export interface Card {
   tags?: CardTag[];
   /** Overrides the topic's mood for this one card. */
   mood?: Mood;
-  /** Trace cards: the variables shown as the table's columns. */
-  watch?: string[];
-  /**
-   * Trace cards: the table, as each value's repr() text. The first row is the
-   * values just before the loop starts, then a row per pass ("\u2013" for a
-   * variable that doesn't exist yet). Recorded by running the code.
-   */
-  rows?: string[][];
-  /** Trace cards: the cell the reader fills in, [row, column] counted from 0. Its text is the answer. */
-  blank?: [number, number];
   /** A short handwritten aside, like a note in the margin ("look at the P!"). */
   note?: string;
   /** Cover cards: the name of an illustration the pack registers in its `images` (from its `art/` folder). */

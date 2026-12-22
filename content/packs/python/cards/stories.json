@@ -646,5 +646,45 @@
     "doodle": "question",
     "hook": "Instagram once switched off a piece of Python on purpose.",
     "body": "Python's garbage collector finds objects stuck pointing at each other in a loop, and frees them. In 2017, Instagram's engineers wrote that turning it off on their servers made them about 10% more efficient. That was their measurement, for their servers. In your own code, leave it on."
+  },
+  {
+    "id": "py-stories-072",
+    "type": "fact",
+    "topic": "stories",
+    "level": 2,
+    "doodle": "question",
+    "mood": "zine",
+    "hook": "This surprise trips up so many people, Python answers it officially.",
+    "body": "Write `def add(item, bag=[])` and that empty list is made once, when the function is defined. Every call without a bag shares the same list, so items pile up. Python's official Programming FAQ (frequently asked questions) has an entry for it: \"Why are default values shared between objects?\"",
+    "note": "you're not alone"
+  },
+  {
+    "id": "py-stories-073",
+    "type": "fact",
+    "topic": "stories",
+    "level": 2,
+    "doodle": "sparkle",
+    "hook": "Python keeps small numbers ready-made, from -5 up to 256.",
+    "body": "CPython, the usual Python you download, keeps one ready-made object for each whole number from -5 to 256, and reuses it. That's why two names set to `7` often point at the very same object. Python's C API docs (for people extending Python in C) describe this. So compare numbers with `==`, not `is`."
+  },
+  {
+    "id": "py-stories-074",
+    "type": "fact",
+    "topic": "stories",
+    "level": 2,
+    "doodle": "squiggle",
+    "mood": "zine",
+    "hook": "In Python 2, `range(1000000)` built a million numbers at once.",
+    "body": "Python 2's `range()` made a whole list, every number stored in memory. For numbers handed out one at a time, you used `xrange()`. `map()`, `zip()` and `filter()` built whole lists too. Python 3.0, in 2008, made them all lazy: each value is made only when it's needed.",
+    "note": "lazy is good here"
+  },
+  {
+    "id": "py-stories-075",
+    "type": "fact",
+    "topic": "stories",
+    "level": 2,
+    "doodle": "tick",
+    "hook": "Python 3 gave one magic method a much clearer name.",
+    "body": "A magic method is a special name, wrapped in double underscores, that Python calls for you. When Python checks whether an object counts as true, like in `if basket:`, it looks for the object's `__bool__` method. In Python 2, that one was called `__nonzero__`. Python 3 renamed it `__bool__`."
   }
 ]

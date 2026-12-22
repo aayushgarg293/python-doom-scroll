@@ -27,12 +27,18 @@ import running from './cards/17-running.json';
 import text from './cards/18-text.json';
 import design from './cards/19-design.json';
 import transactions from './cards/20-transactions.json';
+import results from './cards/21-projects-1-results.json';
+import bill from './cards/21-projects-2-bill.json';
+import league from './cards/21-projects-3-league.json';
+import health from './cards/21-projects-4-health.json';
+import pivot from './cards/22-pivot.json';
+import dates from './cards/23-dates.json';
 import history from './cards/history.json';
 import world from './cards/world.json';
 
 const sqlPack: Pack = {
   manifest: manifest as PackManifest,
-  cards: [...meet, ...select, ...where, ...orderby, ...aggregates, ...groupby, ...nullCards, ...joins, ...changing, ...create, ...subqueries, ...caseCards, ...combining, ...morejoins, ...withCards, ...ranking, ...running, ...text, ...design, ...transactions, ...history, ...world] as Card[],
+  cards: [...meet, ...select, ...where, ...orderby, ...aggregates, ...groupby, ...nullCards, ...joins, ...changing, ...create, ...subqueries, ...caseCards, ...combining, ...morejoins, ...withCards, ...ranking, ...running, ...text, ...design, ...transactions, ...results, ...bill, ...league, ...health, ...pivot, ...dates, ...history, ...world] as Card[],
   tables,
 };
 

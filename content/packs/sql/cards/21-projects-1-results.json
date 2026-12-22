@@ -1,0 +1,115 @@
+[
+  {
+    "id": "sql-projects-results-01",
+    "type": "syntax",
+    "topic": "projects",
+    "series": "results",
+    "level": 2,
+    "doodle": "book",
+    "note": "two tests each",
+    "hook": "Results day! First job: add up everyone's marks.",
+    "code": "SELECT student_id,\n  SUM(score) AS total\nFROM exams\nGROUP BY student_id\nORDER BY student_id;",
+    "output": "student_id | total\n1 | 166\n2 | 151\n3 | 173\n6 | 167",
+    "body": "This series builds a whole result sheet, one step at a time. Everyone sat Maths and Science, so `GROUP BY student_id` squeezes each student's two rows into one, and `SUM(score)` adds them up. Students 4 and 5 (Kabir and Zoya) have no exam rows, so they're missing. We'll come back for them."
+  },
+  {
+    "id": "sql-projects-results-02",
+    "type": "predict",
+    "topic": "projects",
+    "series": "results",
+    "level": 2,
+    "hook": "Names instead of numbers now. Who tops the sheet?",
+    "code": "SELECT name,\n  SUM(score) AS total\nFROM exams\nJOIN students AS s\n  ON s.id = student_id\nGROUP BY name\nORDER BY total DESC;",
+    "added": [
+      1,
+      4,
+      5,
+      6,
+      7
+    ],
+    "options": [
+      "name | total\nMeera | 173\nDev | 167\nRiya | 166\nArjun | 151",
+      "name | total\nMeera | 173\nRiya | 166\nDev | 167\nArjun | 151",
+      "name | total\nArjun | 151\nRiya | 166\nDev | 167\nMeera | 173",
+      "Error"
+    ],
+    "answer": "name | total\nMeera | 173\nDev | 167\nRiya | 166\nArjun | 151",
+    "explanation": "The JOIN puts a name on every score, GROUP BY name adds each student's two, and DESC puts the biggest first: Meera 173, then Dev 167, one mark ahead of Riya."
+  },
+  {
+    "id": "sql-projects-results-03",
+    "type": "syntax",
+    "topic": "projects",
+    "series": "results",
+    "level": 2,
+    "hook": "Every sheet needs places: first, second, third...",
+    "code": "SELECT name,\n  SUM(score) AS total,\n  RANK() OVER (ORDER BY\n    SUM(score) DESC) AS place\nFROM exams JOIN students AS s\n  ON s.id = student_id\nGROUP BY name ORDER BY place;",
+    "added": [
+      2,
+      3,
+      4,
+      5,
+      7
+    ],
+    "output": "name | total | place\nMeera | 173 | 1\nDev | 167 | 2\nRiya | 166 | 3\nArjun | 151 | 4",
+    "body": "Window functions run after `GROUP BY`, so RANK sees one row per student and can sort them by `SUM(score)`. Two equal totals would share a place, like a tie in a race. Here all four differ, so the places are 1, 2, 3, 4."
+  },
+  {
+    "id": "sql-projects-results-04",
+    "type": "bug",
+    "topic": "projects",
+    "series": "results",
+    "level": 3,
+    "note": "new names come last",
+    "hook": "The total is right there, yet the grade can't find it.",
+    "code": "SELECT name,\n  SUM(score) AS total,\n  CASE WHEN total >= 160\n    THEN 'A' ELSE 'B' END AS grade\nFROM exams JOIN students AS s\n  ON s.id = student_id\nGROUP BY name ORDER BY name;",
+    "fix": "SELECT name,\n  SUM(score) AS total,\n  CASE WHEN SUM(score) >= 160\n    THEN 'A' ELSE 'B' END AS grade\nFROM exams JOIN students AS s\n  ON s.id = student_id\nGROUP BY name ORDER BY name;",
+    "error": "unknown column",
+    "explanation": "All of a SELECT's columns are worked out together, so the name total doesn't exist yet while CASE runs. Repeat SUM(score) inside the CASE. Arjun's 151 gets a B, the rest an A.",
+    "quirk": "DuckDB and a few newer databases do allow this. PostgreSQL, MySQL and SQLite all refuse it."
+  },
+  {
+    "id": "sql-projects-results-05",
+    "type": "predict",
+    "topic": "projects",
+    "series": "results",
+    "level": 2,
+    "doodle": "question",
+    "hook": "Who missed both tests? Let a LEFT JOIN catch them.",
+    "code": "SELECT name\nFROM students AS s\nLEFT JOIN exams\n  ON student_id = s.id\nWHERE score IS NULL\nORDER BY name;",
+    "options": [
+      "name\nKabir\nZoya",
+      "name\nArjun\nZoya",
+      "name\nArjun",
+      "Error"
+    ],
+    "answer": "name\nKabir\nZoya",
+    "explanation": "LEFT JOIN keeps every student. Kabir and Zoya have no exam rows, so their score comes back NULL, and IS NULL keeps just them. Arjun and Zoya are the ones with no club."
+  },
+  {
+    "id": "sql-projects-results-06",
+    "type": "order",
+    "topic": "projects",
+    "series": "results",
+    "level": 3,
+    "hook": "Absent students belong on the sheet too. Build it.",
+    "code": "SELECT name,\n  COALESCE(SUM(score), 0) AS total\nFROM students AS s\nLEFT JOIN exams\n  ON student_id = s.id\nGROUP BY name\nORDER BY total DESC, name",
+    "output": "name | total\nMeera | 173\nDev | 167\nRiya | 166\nArjun | 151\nKabir | 0\nZoya | 0",
+    "explanation": "Start from students so the LEFT JOIN keeps all six. Kabir and Zoya's SUM is NULL, and COALESCE turns it into 0. Then GROUP BY, then ORDER BY, as always."
+  },
+  {
+    "id": "sql-projects-results-07",
+    "type": "syntax",
+    "topic": "projects",
+    "series": "results",
+    "level": 2,
+    "tags": [
+      "try-it"
+    ],
+    "doodle": "rocket",
+    "hook": "Your own result sheet, ranked and graded, in a real database.",
+    "code": "CREATE TABLE my_scores\n(name VARCHAR(30), score INTEGER);\nINSERT INTO my_scores VALUES\n  ('Asha', 80), ('Asha', 95),\n  ('Ravi', 85), ('Om', 90);\nSELECT name, SUM(score) AS total,\n  RANK() OVER (ORDER BY\n    SUM(score) DESC) AS place,\n  CASE WHEN SUM(score) >= 160\n    THEN 'A' ELSE 'B' END AS grade\nFROM my_scores GROUP BY name\nORDER BY place;",
+    "output": "name | total | place | grade\nAsha | 175 | 1 | A\nOm | 90 | 2 | B\nRavi | 85 | 3 | B",
+    "body": "Paste this into the free `sqlite3` program on a computer, or any online SQL playground. Ravi and Om sat only one test each, so their totals trail. Add their second scores and run it again: does anyone catch Asha? Then try a C grade with one more WHEN."
+  }
+]

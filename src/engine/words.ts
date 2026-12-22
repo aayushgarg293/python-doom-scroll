@@ -16,8 +16,6 @@ export interface PackWords {
   errorSentence: (error: string) => string;
   /** Label over the error message the language itself prints when the code crashes: "PYTHON SAYS". */
   says: string;
-  /** The language's name as readers see it: "on Python 3.13" in a card's version stamp. */
-  language: string;
 }
 
 const DEFAULT_ERROR_LINE = '{language} stops with a {error}.';
@@ -39,6 +37,5 @@ export function packWords(manifest: PackManifest): PackWords {
         .replace(' a {error}', /^[AEIOU]/i.test(error) ? ' an {error}' : ' a {error}')
         .replace('{error}', error),
     says: `${language} says`,
-    language,
   };
 }

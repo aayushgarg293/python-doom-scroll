@@ -419,5 +419,85 @@
     "note": "promise first, then commit",
     "hook": "Two generals, one risky messenger, and a puzzle with no perfect fix.",
     "body": "Two armies must attack together, but messengers can be caught. A sends \"dawn\". Did it arrive? B replies \"got it\". Did *that* arrive? Each message needs another to confirm it, forever. In 1978 Jim Gray named this the two generals problem. Databases spread over many computers face it, using careful rules like **two-phase commit**: all promise first, then all commit."
+  },
+  {
+    "id": "sql-history-046",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "question",
+    "note": "wrong in, wrong out",
+    "hook": "Babbage was asked: put in wrong numbers, get right answers?",
+    "body": "Charles Babbage designed mechanical calculating engines in the 1800s. In his 1864 memoir he wrote that, twice, members of Parliament asked him: \"if you put into the machine wrong figures, will the right answers come out?\" He couldn't understand the muddle behind the question. A query is the same: run it on messy rows, and the report is wrong too."
+  },
+  {
+    "id": "sql-history-047",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "tick",
+    "note": "one card, one row",
+    "hook": "The 1890 US census was counted with holes punched in cards.",
+    "body": "Counting the 1880 US census by hand took years. For 1890, Herman Hollerith built machines that read **punched cards**: one card per person, holes for facts like age. The machine counted the holes, a bit like GROUP BY with COUNT. The count finished far faster. His company later merged into the one renamed IBM in 1924, where SQL was born."
+  },
+  {
+    "id": "sql-history-048",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "cricket",
+    "note": "every score, every year",
+    "hook": "Cricket's record book, Wisden, has come out every year since 1864.",
+    "body": "John Wisden, a well-known English bowler, first published *Wisden Cricketers' Almanack* in 1864. Every year since, it has printed the season's scorecards and records, so fans can look up old matches and averages. Its 150th edition came out in 2013. Cricket stats websites do the same job now, with tables you can sort and filter."
+  },
+  {
+    "id": "sql-history-049",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "rocket",
+    "note": "write the unit down",
+    "hook": "A Mars probe was lost because two teams used different units.",
+    "body": "In 1999 NASA's Mars Climate Orbiter flew too close to Mars and was lost. One team's software gave thruster numbers in pound-force seconds, an American unit; the navigation software read them as newton-seconds, the metric unit. Same column, two meanings. Data checkers still ask what unit each column holds, and often put it in the name, like `price_paise`."
+  },
+  {
+    "id": "sql-history-050",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "idea",
+    "note": "drag rows into columns",
+    "hook": "The pivot table was born on Steve Jobs's other computer.",
+    "body": "In 1991 Lotus released Improv for the NeXT, the computer Jobs's company built after he left Apple. Its big idea, credited to Pito Salas: drag a category to the rows or the columns, and the totals rearrange themselves. Excel 5 took the idea to millions and called it a **PivotTable**. In SQL, you write each column yourself: `SUM(CASE WHEN ...)`."
+  },
+  {
+    "id": "sql-history-051",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "question",
+    "note": "2 September, then the 14th",
+    "hook": "In September 1752, Britain simply skipped eleven days.",
+    "body": "Britain and its colonies used the old Julian calendar, eleven days behind the Gregorian one most of Europe used. Under a 1750 law, Wednesday 2 September 1752 was followed by Thursday 14 September. Databases use today's calendar all the way back: ask one for the day after 2 September 1752, and you get the 3rd, a day Britain never had."
+  },
+  {
+    "id": "sql-history-052",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "star",
+    "note": "a date as one number",
+    "hook": "Astronomers count days with one big number, starting in 4713 BC.",
+    "body": "In 1583 the scholar Joseph Scaliger set out a long cycle of years starting in 4713 BC, before all recorded history. Astronomers later counted days from its start: one number per day, no months or leap years. Noon on 1 January 2000 is day 2,451,545. SQLite's `julianday()` gives this number, so the gap between two dates is a subtraction."
+  },
+  {
+    "id": "sql-history-053",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "idea",
+    "note": "time zero: 1970",
+    "hook": "Many computers count time as seconds since 1 January 1970.",
+    "body": "Unix, a system built at Bell Labs, keeps time as one number: seconds since midnight on 1 January 1970, in **UTC**, the world's reference time. The first Unix manual, in 1971, counted sixtieths of a second, a counter that would fill up in just over two years. So Unix switched. Most databases can turn that number back into a date."
   }
 ]

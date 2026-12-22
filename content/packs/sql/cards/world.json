@@ -414,5 +414,85 @@
     "note": "check which engine",
     "hook": "For years, MySQL quietly ignored the foreign keys you wrote.",
     "body": "Until 2010, MySQL stored tables with an engine called MyISAM by default. It accepted FOREIGN KEY in CREATE TABLE, then simply ignored it, so orders could point at students who didn't exist. It had no transactions either: no ROLLBACK. MySQL 5.5 switched the default to InnoDB, which keeps both promises. Old tutorials can still catch you out."
+  },
+  {
+    "id": "sql-world-045",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "bug",
+    "note": "old format, row limit",
+    "hook": "England's COVID figures once missed thousands of cases: a full spreadsheet.",
+    "body": "In October 2020, nearly 16,000 positive tests went missing from England's daily figures. Public Health England had loaded lab results into Excel's old XLS format, which holds only 65,536 rows a sheet. Rows past that were simply cut off, and contact tracing for those people was delayed. A quick health check, counting rows in and rows out, catches this."
+  },
+  {
+    "id": "sql-world-046",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "tick",
+    "note": "no rows means pass",
+    "hook": "Data teams test their tables with checks called unique and not_null.",
+    "body": "Many data analysts build their tables with a tool called **dbt**, writing each one as a SELECT. It comes with four ready-made tests: `unique`, `not_null`, `accepted_values` and `relationships` (every key points at a real row). Each test is a query that hunts for bad rows. No rows back means the test passes. It's a data health check, often run daily."
+  },
+  {
+    "id": "sql-world-047",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "cricket",
+    "note": "two records must agree",
+    "hook": "Cricket's laws make umpires check the scorers' sums at each interval.",
+    "body": "The Laws of Cricket say scorers must acknowledge every umpire's signal. The umpires must also agree the runs, wickets and overs with the scorers at least at every interval except drinks breaks, and at the end of the match. Two records, checked against each other. In SQL, a total that matches a second count is a good sign."
+  },
+  {
+    "id": "sql-world-048",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "question",
+    "note": "count your rows",
+    "hook": "A student checked two famous economists' spreadsheet and found missing rows.",
+    "body": "In 2010, Harvard economists Carmen Reinhart and Kenneth Rogoff published a much-quoted study of government debt. In 2013 Thomas Herndon, a student at UMass Amherst, tried to repeat it for a class. He found one average in their spreadsheet left out five countries' rows. The authors admitted it. An average is only as good as the rows it covers."
+  },
+  {
+    "id": "sql-world-049",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "sparkle",
+    "note": "store UTC, show IST",
+    "hook": "India is nearly 3,000 km wide, yet runs on one clock.",
+    "body": "Indian Standard Time is UTC+5:30: five and a half hours ahead of the world's reference time. It's set by a line of longitude passing near Mirzapur, in Uttar Pradesh. So by the same clock, the sun rises about two hours earlier in Arunachal Pradesh than in Gujarat. Databases often store times in UTC and add 5:30 only when showing them."
+  },
+  {
+    "id": "sql-world-050",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "bug",
+    "note": "the next Y2K",
+    "hook": "In January 2038, some computers' clocks could jump back to 1901.",
+    "body": "Many older systems store Unix time, seconds since 1970, in a **32-bit** whole number, whose largest value is 2,147,483,647. The count reaches it at 03:14:07 UTC on 19 January 2038. One second later, the number wraps round to its most negative value, which reads as December 1901. Newer systems use 64-bit numbers, as SQLite does, which last billions of years."
+  },
+  {
+    "id": "sql-world-051",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "bug",
+    "note": "check before you divide",
+    "hook": "One zero typed into a database stopped a US Navy warship.",
+    "body": "In September 1997 the cruiser USS Yorktown was testing computers meant to run it with a smaller crew. Off Virginia, a crew member entered a zero into a database field. The software divided by it and crashed, taking the ship's network down. The ship sat stopped for nearly three hours. In SQL, `NULLIF(total, 0)` keeps zeros out of divisions."
+  },
+  {
+    "id": "sql-world-052",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "question",
+    "note": "1900 was no leap year",
+    "hook": "Excel thinks 29 February 1900 happened. It didn't.",
+    "body": "Excel stores each date as a day number: 1 January 1900 is day 1. It counts 29 February 1900 as day 60, though 1900 wasn't a leap year. Lotus 1-2-3, the leading spreadsheet of the 1980s, had this bug, and Microsoft copied it on purpose so day numbers matched. Databases get it right: after 28 February 1900 comes 1 March."
   }
 ]

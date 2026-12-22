@@ -70,7 +70,7 @@ For each pack in content/packs/<id>/ this script:
         and after each pass, must be exactly what Python records (see
         scripts/tracecheck.py), and the blank cell must hold the answer;
       - code that imports time or timeit is refused: a timing changes from
-        run to run, so speed is shown by counting steps instead;
+        run to run, so speed is shown by counting steps instead.
   * checks series (multi-part mini projects): every part names a series
     listed in pack.json, a series' parts sit together in one file, and its
     last part is a try-it card holding the whole program (up to
@@ -131,16 +131,16 @@ OPTIONAL_FIELDS = {
     "body", "code", "output", "options", "answer", "explanation", "error", "stdin", "tags",
     "mood", "note", "doodle", "proof", "fix", "files", "series", "added", "seed", "image", "traceback",
     "alt", "rule", "judgement", "before", "pytest", "mypy", "memory", "version",
-    "setup", "tables", "quirk",  # SQL packs only
     "watch", "rows", "blank",  # trace cards only
+    "setup", "tables", "quirk",  # SQL packs only
 }
 TRACE_ONLY_FIELDS = {"watch", "rows", "blank"}
-# Timings change from run to run (and phone to phone), so no card may rest on one.
-TIMING = re.compile(r"^\s*(?:import\s+(?:time|timeit)\b|from\s+(?:time|timeit)\s+import\b)", re.M)
 SQL_ONLY_FIELDS = {"setup", "tables", "quirk"}
-PYTHON_ONLY_FIELDS = {"traceback", "alt", "rule", "judgement", "before", "pytest", "mypy", "memory"}
+PYTHON_ONLY_FIELDS = {"traceback", "alt", "rule", "judgement", "before", "pytest", "mypy", "memory", "version"} | TRACE_ONLY_FIELDS
 QUIRK_MAX_WORDS = 25
 OUTPUT_FORMATS = {"text", "table"}
+# Timings change from run to run (and phone to phone), so no card may rest on one.
+TIMING = re.compile(r"^\s*(?:import\s+(?:time|timeit)\b|from\s+(?:time|timeit)\s+import\b)", re.M)
 ALLOWED_TAGS = {"try-it"}
 
 HOOK_MAX_WORDS = 12
@@ -1277,6 +1277,8 @@ def check_pack(pack_dir: Path, seen_ids: dict[str, str], report: Report, show: b
                     report.error(where, f"'{field}' is only for Python packs")
                 if card.get("type") == "pick":
                     report.error(where, "pick cards are checked with ruff, so they're only for Python packs")
+                if card.get("type") == "trace":
+                    report.error(where, "trace cards record Python variables as the code runs, so they're only for Python packs")
             if is_sql and card.get("type") in CARD_TYPES:
                 if dataset is not None:
                     sqlcheck.check_card(card, where, dataset, report, show)
