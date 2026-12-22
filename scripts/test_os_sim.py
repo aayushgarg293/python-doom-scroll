@@ -3,7 +3,7 @@
 Every scheduling, paging, deadlock and race answer on an OS card comes from these
 simulators, so they must agree with the books first.
 Sources: OSTEP (Arpaci-Dusseau) chapters 7 and 22; Silberschatz, Galvin and Gagne,
-Operating System Concepts, chapters on CPU scheduling, deadlocks and virtual memory.
+Operating System Concepts, chapters on CPU scheduling, deadlocks, virtual memory and disks.
 """
 
 import sys
@@ -16,6 +16,7 @@ import addresses
 import banker
 import bits
 import cpu
+import disk
 import paging
 import races
 
@@ -128,3 +129,29 @@ class Bits(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Disk(unittest.TestCase):
+    def test_ostep_drives(self):
+        # OSTEP ch. 37, Figure 37.5/37.6: random 4 KB reads.
+        cheetah = disk.io_ms(4, 15_000, 4, 125)
+        barracuda = disk.io_ms(9, 7_200, 4, 105)
+        self.assertEqual(disk.rotation_ms(15_000), 4)
+        self.assertAlmostEqual(cheetah, 6.03, places=2)
+        self.assertAlmostEqual(barracuda, 13.2, places=1)
+        self.assertAlmostEqual(disk.avg_rotation_ms(7_200), 4.17, places=2)
+        # OSTEP's aside: 512 KB at 100 MB/s takes 5 ms.
+        self.assertEqual(disk.transfer_ms(512, 100), 5)
+        # Random 4 KB reads crawl; one big sequential read runs near the peak rate.
+        self.assertLess(disk.rate_mb_s(4, cheetah), 1)
+        self.assertGreater(disk.rate_mb_s(100 * 1024, disk.io_ms(4, 15_000, 100 * 1024, 125)), 120)
+
+    def test_silberschatz_queue(self):
+        # Head at 53, queue 98 183 37 122 14 124 65 67: FCFS 640 cylinders, SSTF 236.
+        q = [98, 183, 37, 122, 14, 124, 65, 67]
+        self.assertEqual(disk.distance(53, disk.fcfs(53, q)), 640)
+        self.assertEqual(disk.sstf(53, q), [65, 67, 37, 14, 98, 122, 124, 183])
+        self.assertEqual(disk.distance(53, disk.sstf(53, q)), 236)
+        self.assertEqual(disk.elevator(53, q, up=False), [37, 14, 65, 67, 98, 122, 124, 183])
+        self.assertEqual(disk.distance(53, disk.elevator(53, q, up=False)), 39 + 169)
+        self.assertEqual(disk.elevator(53, q), [65, 67, 98, 122, 124, 183, 37, 14])

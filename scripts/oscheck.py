@@ -16,7 +16,7 @@ a fresh home for Riya at /home/riya, the same cleaning of the output) and adds:
       - refused commands: date, uptime, top, free, df, du, id, who, nproc, ulimit,
         pgrep, pidof, jobs, pkill, killall and more (OS_BANNED); `ps` except with a
         safe column list (`ps -o comm=`); `stat` except with a format of %A %a %n
-        %N %s %F; `kill` except on $!, $$ or a job (%1), or with -l;
+        %N %s %F %h (no inode numbers: they differ on every run); `ls -i`; `kill` except on $!, $$ or a job (%1), or with -l;
       - refused variables, except as what kill or wait act on: $$, $!, $PPID,
         $BASHPID, $RANDOM, $SECONDS, $UID, $HOSTNAME and friends;
       - /proc only as /proc/self/comm, cmdline, status or fd; /dev/null is fine;
@@ -95,7 +95,7 @@ VOLATILE_VAR = re.compile(
     r"HOSTNAME|HOSTTYPE|MACHTYPE|OSTYPE|BASH_VERSION|BASH_VERSINFO)\b\}?)"
 )
 PS_SAFE_COLUMNS = {"comm", "args", "cmd", "command", "ucomm"}
-STAT_SAFE = set("AanNsF%")
+STAT_SAFE = set("AanNsFh%")
 SEGMENT_SPLIT = re.compile(r"&&|\|\||[;&|()]")
 
 # Output that would change between runs or machines.
@@ -162,11 +162,13 @@ def lint_code(code: str, *, typed: bool = True) -> list[str]:
                 formats = [w for i, w in enumerate(words) if i and words[i - 1] in ("-c", "--printf")]
                 formats += [w.split("=", 1)[1] for w in words if w.startswith(("--format=", "--printf="))]
                 if not formats:
-                    problems.append(f"line {n}: plain stat shows dates, owners and disk numbers; use stat -c %A (or %a %n %s %F)")
+                    problems.append(f"line {n}: plain stat shows dates, owners and disk numbers; use stat -c %A (or %a %n %s %F %h)")
                 for fmt in formats:
                     bad = {d for d in re.findall(r"%(.)", fmt.strip("'\"")) if d not in STAT_SAFE}
                     if bad:
-                        problems.append(f"line {n}: stat %{', %'.join(sorted(bad))} shows owners, dates or disk numbers")
+                        problems.append(f"line {n}: stat %{', %'.join(sorted(bad))} shows owners, dates, inode or disk numbers")
+            if cmd == "ls" and any(w == "--inode" or re.fullmatch(r"-[a-zA-Z]*i[a-zA-Z]*", w) for w in words[1:]):
+                problems.append(f"line {n}: ls -i shows inode numbers, which differ on every run; compare files with [ a -ef b ]")
             if cmd == "kill":
                 rest = words[1:]
                 if "-l" in rest or "-L" in rest:

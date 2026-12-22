@@ -42,6 +42,10 @@ class Running(unittest.TestCase):
         self.assertEqual(shows("cat /proc/self/comm"), "cat")
         self.assertEqual(shows("echo $PATH"), "/usr/local/bin:/usr/bin:/bin")
 
+    def test_links(self):
+        self.assertEqual(shows("echo chai > a.txt\nln a.txt b.txt\nstat -c %h a.txt\nrm a.txt\ncat b.txt"), "2\nchai")
+        self.assertEqual(shows("echo chai > a.txt\nln -s a.txt link\nrm a.txt\ncat link"), "cat: link: No such file or directory")
+
     def test_the_shell_stays_as_in_a_terminal(self):
         self.assertEqual(shows("ps -o comm="), "bash\nps")
 
@@ -61,7 +65,7 @@ class Lint(unittest.TestCase):
     def test_allowed(self):
         for code in ["stat -c %A notes.txt", "stat -c '%a %n' notes.txt", "kill -l 9", "kill -TERM $!",
                      "(sleep 30 & kill $!; wait $!; echo $?)", "cat /proc/self/comm", "grep Threads /proc/self/status",
-                     "ls nowhere 2> /dev/null", "ps -o comm=", "echo $?", "type -t cd"]:
+                     "ls nowhere 2> /dev/null", "ps -o comm=", "echo $?", "type -t cd", "stat -c %h shop", "ls -a", "[ a -ef b ]"]:
             self.ok(code)
 
     def test_refused(self):
@@ -74,6 +78,10 @@ class Lint(unittest.TestCase):
         self.refused("kill -9 -1", "kill only")
         self.refused("stat notes.txt", "plain stat")
         self.refused("stat -c %y notes.txt", "%y")
+        self.refused("stat -c %i notes.txt", "inode")
+        self.refused("ls -i", "ls -i")
+        self.refused("ls -ai shop", "ls -i")
+        self.refused("ls --inode", "ls -i")
         self.refused("free -h", "free")
         self.refused("uptime", "uptime")
         self.refused("cat /proc/1/status", "/proc/1/status")
