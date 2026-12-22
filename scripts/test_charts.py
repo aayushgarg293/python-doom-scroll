@@ -52,6 +52,11 @@ class ReadBack(unittest.TestCase):
         self.assertEqual(drawn(df + 'df["cups"].plot(kind="hist", bins=2)')[0]["marks"][0]["kind"], "hist")
 
 
+    def test_show_ends_a_chart_as_on_screen(self):
+        code = PLT + "plt.plot([1, 2], [3, 4])\nplt.show()\nplt.plot([1, 2], [5, 6])\nplt.show()"
+        self.assertEqual([c["marks"][0]["y"] for c in drawn(code)], [[3, 4], [5, 6]])
+
+
 class Checks(unittest.TestCase):
     def test_exact_match_passes(self):
         code = PLT + "plt.scatter([160, 175], [30, 82])"

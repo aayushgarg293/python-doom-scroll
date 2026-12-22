@@ -17,6 +17,8 @@ Matplotlib's off-screen backend, so `plt.show()` opens nothing, then reads back 
   "misleading axis" cards.
 
 On a bug card the chart is the broken code's: the symptom. The fix must draw a different one.
+
+`plt.show()` ends a chart, as it does on screen: when its window closes, the next plot starts a new chart.
 """
 
 from __future__ import annotations
@@ -48,6 +50,103 @@ def _hist(self, *args, **kwargs):
         _hists.add(id(bars))
     return out
 _Axes.hist = _hist
+from matplotlib.collections import PathCollection as _Dots
+from matplotlib.lines import Line2D as _Line
+from matplotlib.patches import Rectangle as _Rect
+
+def _num(v):
+    try:
+        v = float(v)
+    except (TypeError, ValueError):
+        return str(v)
+    if v != v:
+        return None
+    return int(round(v)) if abs(v - round(v)) < 1e-9 else round(v, 3)
+
+def _names(ax):
+    # Where text categories went: Matplotlib's own category axis, or the fixed ticks pandas labels.
+    mapping = getattr(getattr(ax.xaxis, 'units', None), '_mapping', None)
+    if mapping:
+        return {float(v): str(k) for k, v in mapping.items()}
+    # pandas keeps a table of tick → label behind its formatter. Its keys can be off by a rounding
+    # slip (1.0000000000000002), which hides a label in pandas' own picture; read it rounded.
+    table = getattr(getattr(ax.xaxis.get_major_formatter(), 'func', None), 'args', None)
+    if table and isinstance(table[0], dict):
+        return {round(float(k), 6): str(v) for k, v in table[0].items() if v}
+    if type(ax.xaxis.get_major_locator()).__name__ == 'FixedLocator':
+        ax.figure.canvas.draw()
+        return {round(float(t), 6): l.get_text() for t, l in zip(ax.get_xticks(), ax.get_xticklabels()) if l.get_text()}
+    return None
+
+def _xs(values, names):
+    values = list(values)
+    if values and all(isinstance(v, str) for v in values):
+        return [str(v) for v in values]
+    if names is not None:
+        try:
+            keys = [round(float(v), 6) for v in values]
+        except (TypeError, ValueError):
+            keys = []
+        if keys and all(k in names for k in keys):
+            return [names[k] for k in keys]
+    return [_num(v) for v in values]
+
+def _chart(ax):
+    names = _names(ax)
+    legend = ax.get_legend()
+    shown = [t.get_text() for t in legend.get_texts()] if legend is not None else []
+    owner = {}
+    for bars in ax.containers:
+        for patch in getattr(bars, 'patches', []):
+            owner[id(patch)] = bars
+    marks, done = [], set()
+    for child in list(getattr(ax, '_children', ax.get_children())):
+        if isinstance(child, _Line):
+            mark = {'kind': 'line', 'x': _xs(child.get_xdata(orig=True), names), 'y': [_num(v) for v in child.get_ydata(orig=True)]}
+            label = child.get_label()
+        elif isinstance(child, _Rect) and id(child) in owner:
+            bars = owner[id(child)]
+            if id(bars) in done:
+                continue
+            done.add(id(bars))
+            patches = list(bars.patches)
+            heights = [_num(p.get_height()) for p in patches]
+            if id(bars) in _hists:
+                edges = [p.get_x() for p in patches] + ([patches[-1].get_x() + patches[-1].get_width()] if patches else [])
+                mark = {'kind': 'hist', 'x': [_num(e) for e in edges], 'y': heights}
+            else:
+                mark = {'kind': 'bar', 'x': _xs([p.get_x() + p.get_width() / 2 for p in patches], names), 'y': heights}
+            label = bars.get_label()
+        elif isinstance(child, _Dots):
+            offsets = child.get_offsets()
+            mark = {'kind': 'scatter', 'x': _xs([o[0] for o in offsets], names), 'y': [_num(o[1]) for o in offsets]}
+            label = child.get_label()
+        else:
+            marks.append({'kind': type(child).__name__})
+            continue
+        if label and not str(label).startswith('_') and str(label) in shown:
+            mark['label'] = str(label)
+        marks.append(mark)
+    chart = {}
+    for key, text in (('title', ax.get_title()), ('x', ax.get_xlabel()), ('y', ax.get_ylabel())):
+        if text:
+            chart[key] = text
+    if not ax.get_autoscaley_on():
+        chart['ylim'] = [_num(v) for v in ax.get_ylim()]
+    chart['marks'] = marks
+    return chart
+
+_charts = []
+def _collect():
+    for n in _plt.get_fignums():
+        for ax in _plt.figure(n).axes:
+            if getattr(ax, '_children', None) or ax.get_title():
+                _charts.append(_chart(ax))
+    _plt.close('all')
+# A real plt.show() opens a window and waits; when it's closed, the next plot starts a new chart.
+def _show(*args, **kwargs):
+    _collect()
+_plt.show = _show
 _g = {'__name__': '__main__', '__builtins__': _bi}
 try:
     exec(compile(open('main.py', encoding='utf-8').read(), 'main.py', 'exec'), _g)
@@ -56,97 +155,7 @@ except BaseException:
     _tb.print_exc()
 finally:
     _sys.stdout.flush()
-    from matplotlib.collections import PathCollection as _Dots
-    from matplotlib.lines import Line2D as _Line
-    from matplotlib.patches import Rectangle as _Rect
-
-    def _num(v):
-        try:
-            v = float(v)
-        except (TypeError, ValueError):
-            return str(v)
-        if v != v:
-            return None
-        return int(round(v)) if abs(v - round(v)) < 1e-9 else round(v, 3)
-
-    def _names(ax):
-        # Where text categories went: Matplotlib's own category axis, or the fixed ticks pandas labels.
-        mapping = getattr(getattr(ax.xaxis, 'units', None), '_mapping', None)
-        if mapping:
-            return {float(v): str(k) for k, v in mapping.items()}
-        # pandas keeps a table of tick → label behind its formatter. Its keys can be off by a rounding
-        # slip (1.0000000000000002), which hides a label in pandas' own picture; read it rounded.
-        table = getattr(getattr(ax.xaxis.get_major_formatter(), 'func', None), 'args', None)
-        if table and isinstance(table[0], dict):
-            return {round(float(k), 6): str(v) for k, v in table[0].items() if v}
-        if type(ax.xaxis.get_major_locator()).__name__ == 'FixedLocator':
-            ax.figure.canvas.draw()
-            return {round(float(t), 6): l.get_text() for t, l in zip(ax.get_xticks(), ax.get_xticklabels()) if l.get_text()}
-        return None
-
-    def _xs(values, names):
-        values = list(values)
-        if values and all(isinstance(v, str) for v in values):
-            return [str(v) for v in values]
-        if names is not None:
-            try:
-                keys = [round(float(v), 6) for v in values]
-            except (TypeError, ValueError):
-                keys = []
-            if keys and all(k in names for k in keys):
-                return [names[k] for k in keys]
-        return [_num(v) for v in values]
-
-    def _chart(ax):
-        names = _names(ax)
-        legend = ax.get_legend()
-        shown = [t.get_text() for t in legend.get_texts()] if legend is not None else []
-        owner = {}
-        for bars in ax.containers:
-            for patch in getattr(bars, 'patches', []):
-                owner[id(patch)] = bars
-        marks, done = [], set()
-        for child in list(getattr(ax, '_children', ax.get_children())):
-            if isinstance(child, _Line):
-                mark = {'kind': 'line', 'x': _xs(child.get_xdata(orig=True), names), 'y': [_num(v) for v in child.get_ydata(orig=True)]}
-                label = child.get_label()
-            elif isinstance(child, _Rect) and id(child) in owner:
-                bars = owner[id(child)]
-                if id(bars) in done:
-                    continue
-                done.add(id(bars))
-                patches = list(bars.patches)
-                heights = [_num(p.get_height()) for p in patches]
-                if id(bars) in _hists:
-                    edges = [p.get_x() for p in patches] + ([patches[-1].get_x() + patches[-1].get_width()] if patches else [])
-                    mark = {'kind': 'hist', 'x': [_num(e) for e in edges], 'y': heights}
-                else:
-                    mark = {'kind': 'bar', 'x': _xs([p.get_x() + p.get_width() / 2 for p in patches], names), 'y': heights}
-                label = bars.get_label()
-            elif isinstance(child, _Dots):
-                offsets = child.get_offsets()
-                mark = {'kind': 'scatter', 'x': _xs([o[0] for o in offsets], names), 'y': [_num(o[1]) for o in offsets]}
-                label = child.get_label()
-            else:
-                marks.append({'kind': type(child).__name__})
-                continue
-            if label and not str(label).startswith('_') and str(label) in shown:
-                mark['label'] = str(label)
-            marks.append(mark)
-        chart = {}
-        for key, text in (('title', ax.get_title()), ('x', ax.get_xlabel()), ('y', ax.get_ylabel())):
-            if text:
-                chart[key] = text
-        if not ax.get_autoscaley_on():
-            chart['ylim'] = [_num(v) for v in ax.get_ylim()]
-        chart['marks'] = marks
-        return chart
-
-    _charts = []
-    for _n in _plt.get_fignums():
-        for _ax in _plt.figure(_n).axes:
-            if getattr(_ax, '_children', None) or _ax.get_title():
-                _charts.append(_chart(_ax))
+    _collect()
     _sys.__stderr__.write('\n@@CHART@@' + _json.dumps(_charts) + '\n')
 """
 
