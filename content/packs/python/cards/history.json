@@ -662,5 +662,34 @@
     "doodle": "book",
     "hook": "That `__pycache__` folder in your project only appeared in 2011.",
     "body": "A `.pyc` file holds bytecode: your code already translated into simple steps for Python's engine. Since Python 3.2, in 2011, those files go into a `__pycache__` folder. That came from PEP 3147, by Barry Warsaw. Before that, `.pyc` files sat right next to your `.py` files."
+  },
+  {
+    "id": "py-history-074",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "sparkle",
+    "hook": "Python 2 had two kinds of whole numbers. Python 3 kept one.",
+    "body": "In Python 2, a whole number was an `int`, but big ones were a `long`, written with an L at the end: `10L`. PEP 237, a proposal, began merging the two. In Python 3.0, in 2008, there is just one `int`, with no size limit. So `2 ** 100` simply works.",
+    "note": "goodbye, little L"
+  },
+  {
+    "id": "py-history-075",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "arrow",
+    "hook": "Since 2012, one generator can hand its work to another.",
+    "body": "A generator is a function that hands back values one at a time with `yield`. Since Python 3.3, in 2012, `yield from` lets one generator hand over to another: every value the other one gives is passed along, then the first carries on. It came from PEP 380, by Greg Ewing."
+  },
+  {
+    "id": "py-history-076",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "idea",
+    "hook": "`async` and `await` grew out of Python's pause button, `yield`.",
+    "body": "The `async` and `await` keywords arrived in Python 3.5, in 2015, through PEP 492, by Yury Selivanov. An async function can pause, say while it waits for a download, and be resumed later. That idea grew out of generators: functions that pause at each `yield` and carry on when asked.",
+    "note": "pause now, carry on later"
   }
 ]
