@@ -1,0 +1,251 @@
+[
+  {
+    "id": "git-scripts-001",
+    "type": "syntax",
+    "topic": "scripts",
+    "level": 1,
+    "files": {
+      "open.sh": "echo \"Shop open\"\necho \"Kettle on\"\n"
+    },
+    "hook": "Type two commands once, then replay them with one word.",
+    "code": "bash open.sh",
+    "output": "Shop open\nKettle on",
+    "body": "A **script** is a plain text file of commands, one per line. `bash open.sh` hands it to bash, the program that reads what you type, and bash runs each line in order. In real life you'd write a script in a text editor (VS Code, nano...) and save it; cards build theirs with `echo` or show it as a note.",
+    "note": ".sh = shell script",
+    "doodle": "book"
+  },
+  {
+    "id": "git-scripts-002",
+    "type": "predict",
+    "topic": "scripts",
+    "level": 1,
+    "start": "shop-folder",
+    "hook": "A script whose last line is ls. Does it see itself?",
+    "code": "echo 'echo \"Kettle on\"' > open.sh\necho 'ls' >> open.sh\nbash open.sh",
+    "options": [
+      "Kettle on\nmenu.txt  open.sh  prices.txt",
+      "Kettle on\nmenu.txt  prices.txt",
+      "echo \"Kettle on\"\nls",
+      "bash: open.sh: No such file or directory"
+    ],
+    "answer": "Kettle on\nmenu.txt  open.sh  prices.txt",
+    "explanation": "The two echo lines wrote a two-line script into open.sh. bash then ran it: first echo, then ls, which lists the folder, and open.sh now lives there too.",
+    "body": "Notice the single quotes around each script line. They write the line into the file exactly as typed, inner double quotes and all, so the command runs later, when bash reads the script, not now.",
+    "doodle": "squiggle"
+  },
+  {
+    "id": "git-scripts-003",
+    "type": "truefalse",
+    "topic": "scripts",
+    "level": 1,
+    "hook": "A script stops at the first line that fails.",
+    "answer": "False",
+    "explanation": "Bash shows the error and carries on with the next line, like you typing the lines one by one. To stop on a failure, join the commands with && instead.",
+    "proof": "echo 'cat nope.txt' > s.sh\necho 'echo done' >> s.sh\n[ \"$(bash s.sh 2> /dev/null)\" = done ] && echo False || echo True",
+    "note": "it keeps going",
+    "doodle": "train"
+  },
+  {
+    "id": "git-scripts-004",
+    "type": "predict",
+    "topic": "scripts",
+    "level": 1,
+    "files": {
+      "open.sh": "echo \"Shop open\"\n"
+    },
+    "hook": "Riya skips the word bash and runs her script directly.",
+    "code": "./open.sh",
+    "options": [
+      "bash: ./open.sh: Permission denied",
+      "Shop open",
+      "bash: ./open.sh: command not found",
+      "echo \"Shop open\""
+    ],
+    "answer": "bash: ./open.sh: Permission denied",
+    "explanation": "A new file is only allowed to be read and written, not run as a program. bash open.sh worked because bash was the program, merely reading the file.",
+    "quirk": "A Mac's zsh words it the other way round: zsh: permission denied: ./open.sh.",
+    "note": "not allowed... yet",
+    "doodle": "question"
+  },
+  {
+    "id": "git-scripts-005",
+    "type": "syntax",
+    "topic": "scripts",
+    "level": 1,
+    "files": {
+      "open.sh": "echo \"Shop open\"\n"
+    },
+    "hook": "chmod +x: the permission slip that lets a file run.",
+    "code": "chmod +x open.sh\n./open.sh",
+    "output": "Shop open",
+    "body": "`chmod` changes a file's permissions (what may be done with it). `+x` adds **x** for \"execute\": allowed to run as a program. You do it once per script; from then on `./open.sh` runs it, no `bash` needed. `chmod` itself prints nothing when it works.",
+    "quirk": "In Git Bash on Windows, chmod +x does little: a script whose first line is #!/bin/bash runs with ./ anyway.",
+    "note": "x = execute",
+    "doodle": "tick"
+  },
+  {
+    "id": "git-scripts-006",
+    "type": "bug",
+    "topic": "scripts",
+    "level": 1,
+    "files": {
+      "open.sh": "echo \"Shop open\"\n"
+    },
+    "hook": "The script is right there, allowed to run. Bash can't find it.",
+    "code": "chmod +x open.sh\nopen.sh",
+    "fix": "chmod +x open.sh\n./open.sh",
+    "output": "bash: open.sh: command not found",
+    "explanation": "A bare name like open.sh makes the terminal search its usual command folders, and this folder isn't one of them. The ./ in front says: in this folder.",
+    "body": "Commands such as `ls` and `grep` live in a short list of folders the terminal always searches. Your own folder isn't on that list, on purpose: a stray file called `ls` in a download can't pretend to be the real one. So your scripts always need a path, and `./` (this folder) is the shortest.",
+    "quirk": "A Mac's zsh puts it the other way round: zsh: command not found: open.sh.",
+    "note": "./ = right here",
+    "doodle": "arrow"
+  },
+  {
+    "id": "git-scripts-007",
+    "type": "syntax",
+    "topic": "scripts",
+    "level": 1,
+    "hook": "The odd first line every bash script starts with.",
+    "code": "echo '#!/bin/bash' > open.sh\necho 'echo \"Shop open\"' >> open.sh\nchmod +x open.sh\n./open.sh",
+    "output": "Shop open",
+    "body": "`#!/bin/bash` (people say \"shebang\") tells the computer which program should read the rest: bash, kept in the `/bin` folder. Without it, `./open.sh` leaves the choice to whatever shell you're in. Type it in **single** quotes: inside double quotes, a real terminal reads `!` as a shortcut to an old command.",
+    "note": "#! = read me with...",
+    "doodle": "star"
+  },
+  {
+    "id": "git-scripts-008",
+    "type": "quiz",
+    "topic": "scripts",
+    "level": 1,
+    "hook": "Three ways to write the shebang line. Only one works.",
+    "options": [
+      "echo '#!/bin/bash' > open.sh",
+      "echo \"#!/bin/bash\" > open.sh",
+      "echo #!/bin/bash > open.sh"
+    ],
+    "answer": "echo '#!/bin/bash' > open.sh",
+    "explanation": "Single quotes keep every character. In double quotes, a real terminal reads ! as a history shortcut and says event not found. With no quotes, # starts a comment, so bash ignores the rest of the line.",
+    "body": "`#` begins a **comment**: bash skips everything after it on that line. Comments are handy inside scripts, for notes to yourself. The shebang is the one special first line where `#!` means something."
+  },
+  {
+    "id": "git-scripts-009",
+    "type": "syntax",
+    "topic": "scripts",
+    "level": 1,
+    "hook": "Give a word a name once, then reuse it anywhere.",
+    "code": "shop=chai-shop\necho $shop\nmkdir $shop\nls",
+    "output": "chai-shop\nchai-shop",
+    "body": "`shop=chai-shop` makes a **variable**: a name holding a value. A `$` in front reads it back, so `$shop` turns into `chai-shop` before the command runs: `echo` prints it and `mkdir` makes a folder with that name. Write the `=` with no spaces around it.",
+    "note": "$ = read it back",
+    "doodle": "idea"
+  },
+  {
+    "id": "git-scripts-010",
+    "type": "bug",
+    "topic": "scripts",
+    "level": 1,
+    "hook": "Neat spaces around the equals sign. Bash hates them.",
+    "code": "shop = chai\necho $shop",
+    "fix": "shop=chai\necho $shop",
+    "output": "bash: shop: command not found",
+    "explanation": "With spaces, bash reads shop as a command name and = and chai as its words. No such command exists, the variable is never made, and echo prints an empty line.",
+    "body": "Most languages don't mind spaces around `=`; bash does. `shop=chai`, squeezed together, is the only way it knows you mean a variable.",
+    "note": "no spaces!",
+    "doodle": "bug"
+  },
+  {
+    "id": "git-scripts-011",
+    "type": "predict",
+    "topic": "scripts",
+    "level": 1,
+    "hook": "Same words, single quotes then double. Spot the difference.",
+    "code": "item=chai\necho 'One $item'\necho \"One $item\"",
+    "options": [
+      "One $item\nOne chai",
+      "One chai\nOne chai",
+      "One $item\nOne $item",
+      "One chai\nOne $item"
+    ],
+    "answer": "One $item\nOne chai",
+    "explanation": "Single quotes keep everything as plain text, $item included. Double quotes still group the words, but fill in variables first, so $item becomes chai.",
+    "note": "single = as is",
+    "doodle": "speech"
+  },
+  {
+    "id": "git-scripts-012",
+    "type": "syntax",
+    "topic": "scripts",
+    "level": 1,
+    "hook": "One script, any name: the word you type after it.",
+    "code": "echo 'echo \"Hello, $1\"' > hi.sh\nbash hi.sh Riya\nbash hi.sh Arjun",
+    "output": "Hello, Riya\nHello, Arjun",
+    "body": "Inside a script, `$1` is the first word typed after the script's name. Run `bash hi.sh Riya` and `$1` is `Riya`; run it with `Arjun` and it's `Arjun`. The single quotes around the `echo` line matter: they write `$1` into the file as is, to be filled in each time the script runs.",
+    "note": "$1 = first word",
+    "doodle": "heart"
+  },
+  {
+    "id": "git-scripts-013",
+    "type": "predict",
+    "topic": "scripts",
+    "level": 1,
+    "files": {
+      "hi.sh": "echo \"Hello, $1\"\n"
+    },
+    "hook": "Two names after the script, one $1 inside it.",
+    "code": "bash hi.sh Riya Arjun",
+    "options": [
+      "Hello, Riya",
+      "Hello, Riya Arjun",
+      "Hello, Arjun",
+      "Hello,"
+    ],
+    "answer": "Hello, Riya",
+    "explanation": "$1 is only the first word, Riya. Arjun went into $2, which this script never uses. Type no name at all and $1 is empty, so it says just Hello, with nothing after.",
+    "body": "Words after a script's name are numbered: `$1`, `$2`, `$3`... To pass a name with a space as one word, quote it: `bash hi.sh \"Riya Sharma\"`.",
+    "doodle": "speech"
+  },
+  {
+    "id": "git-scripts-014",
+    "type": "order",
+    "topic": "scripts",
+    "level": 1,
+    "hook": "Write a script, get refused, allow it, then run it.",
+    "code": "echo 'echo \"Shop open\"' > open.sh\n./open.sh\nchmod +x open.sh\n./open.sh",
+    "output": "bash: ./open.sh: Permission denied\nShop open",
+    "explanation": "The file must exist before anything can run it. The first ./open.sh is refused, since a new file isn't allowed to run. chmod +x gives that permission, so the second try works.",
+    "doodle": "rocket"
+  },
+  {
+    "id": "git-scripts-015",
+    "type": "predict",
+    "topic": "scripts",
+    "level": 2,
+    "mood": "arcade",
+    "hook": "Boss round: the hello script, written with double quotes.",
+    "code": "echo \"echo Hello, $1\" > hi.sh\nbash hi.sh Riya",
+    "options": [
+      "Hello,",
+      "Hello, Riya",
+      "Hello, $1",
+      "bash: hi.sh: Permission denied"
+    ],
+    "answer": "Hello,",
+    "explanation": "Double quotes filled in $1 while the file was being written. Your terminal itself has no first word, so $1 became nothing: hi.sh holds just echo Hello, and never sees Riya.",
+    "body": "Run `cat hi.sh` and you'd see `echo Hello,`: the `$1` is gone. Writing a script line with `echo`, use single quotes, so `$` and `!` reach the file untouched."
+  },
+  {
+    "id": "git-scripts-016",
+    "type": "syntax",
+    "topic": "scripts",
+    "level": 1,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: a script that greets you and counts orders.",
+    "code": "mkdir script-test\ncd script-test\necho chai > orders.txt\necho samosa >> orders.txt\necho chai >> orders.txt\necho '#!/bin/bash' > shop.sh\necho 'echo \"Hello, $1\"' >> shop.sh\necho 'wc -l orders.txt' >> shop.sh\nchmod +x shop.sh\n./shop.sh Riya\ncd ..\nrm -r script-test",
+    "output": "Hello, Riya\n3 orders.txt",
+    "body": "Open a terminal (Terminal on a Mac, Git Bash on Windows) and type these one at a time, with your own name after `./shop.sh`. Before the last two lines, open `shop.sh` in a text editor, add a line such as `grep -c chai orders.txt`, save, and run it again.",
+    "doodle": "idea"
+  }
+]

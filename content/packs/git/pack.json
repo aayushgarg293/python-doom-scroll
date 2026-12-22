@@ -344,6 +344,16 @@
         "neel",
         "haldi"
       ]
+    },
+    {
+      "id": "scripts",
+      "title": "Scripts",
+      "order": 34,
+      "colors": [
+        "mint",
+        "peacock",
+        "sindoor"
+      ]
     }
   ],
   "sprinkleTopics": [
@@ -444,6 +454,7 @@
     "cards/31-sort.json",
     "cards/32-streams.json",
     "cards/33-find.json",
+    "cards/34-scripts.json",
     "cards/history.json",
     "cards/world.json"
   ]
