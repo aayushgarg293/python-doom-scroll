@@ -4,7 +4,7 @@ The map for the DSA pack (data structures and algorithms, in Python), pack #3
 in the same app, beside Python and SQL. The writers work from this file, so
 change it here first.
 
-**Status:** plan and the `trace` card approved by Aayush (open questions: defaults kept, 5 waves, picker name "DSA"). All 7 waves are written: topics 1–24, 615 path cards (62 of them trace cards, 48 in the eight topic 17 series) and 118 facts, 733 cards, plus the mock round. Waves 6 (topics 18–21) and 7 (topics 22–24 and the mock round) were approved by Aayush and written.
+**Status:** plan and the `trace` card approved by Aayush (open questions: defaults kept, 5 waves, picker name "DSA"). All 7 waves are written: topics 1–24, 615 path cards (62 of them trace cards, 48 in the eight topic 17 series) and 118 facts, 733 cards, plus the mock round. Waves 6 (topics 18–21) and 7 (topics 22–24 and the mock round) were approved by Aayush and written. Wave 8 (topics 25–28 and the mistakes round) is planned below, waiting for Aayush's yes.
 
 ## Who it's for
 
@@ -790,6 +790,129 @@ switch it on too; only the DSA pack does for now.
 - **Mock round feedback:** only at the end (the default above), or a verdict after each card.
 - **Order of work:** the three topics' writers work while I build the mock round; each lands as its own commits, and the APK gets the round once its tests and checks pass.
 
+## Wave 8: placement-test maths, grids, string search, design questions, and a mistakes round (proposed)
+
+Waves 1–7 cover the patterns interviews name. Wave 8 fills the gaps that
+placement tests and real rounds keep hitting: the maths questions in online
+coding tests, 2D grids, finding a word in a long text, and "design a class"
+questions. About 80 path cards and 12 facts, 92 cards, so the pack grows to
+about 825. Plus one small piece of app work: a **mistakes round**.
+
+| Wave | Topics | Path cards | Engine work |
+|---|---|---|---|
+| 8 | 25 Maths for coding tests, 26 Grids, 27 Finding text, 28 Design questions | 80 | the mistakes round (any pack with rounds) |
+
+### 25. Maths for coding tests (22 cards)
+
+Colours: **sindoor, mint, cobalt**. Mix: S 6, P 5, Q 2, TF 2, B 3, O 1, T 3.
+
+Online placement tests (the first round at most companies) ask these more
+than anything in topics 18–24.
+
+- Digits: `n % 10` and `n // 10` to take a number apart (sum of digits, reverse a number, palindrome number)
+- Is it prime? Try divisors only up to √n: `i * i <= n`, O(√n) (count the steps for n = 97 and 10007)
+- The **sieve of Eratosthenes**: every prime up to n at once, crossing out multiples from `i * i`
+- GCD by Euclid's remainders (`a, b = b, a % b`), then `math.gcd`; LCM from GCD
+- "Print the answer modulo 10**9 + 7": why tests say it (the number would be huge), and taking `%` at every step
+- Fast power: `pow(base, exp, mod)`, and why squaring makes it O(log n) (review of topic 8)
+- Counting without listing: n choose k with `math.comb`, and when a formula beats a loop (sum 1 to n), level 3
+
+Mistakes: `range(2, n)` for primes (O(n), times out); 1 counted as prime;
+`%` only at the end, after the number got huge (shown by digit count, never by timing).
+Boss: the sieve up to 30, trace the crossed-out list (arcade).
+Try it: print every prime under 100, and how many there are.
+
+Fact ideas: Eratosthenes measured the Earth too (about 240 BCE); Euclid's
+algorithm in the *Elements* is one of the oldest still in use; Aryabhata's
+*kuttaka* (around 499 CE) solved remainder puzzles in India; why 10**9 + 7
+(a prime that fits in 32 bits, and two of them multiply inside 64).
+
+### 26. Grids (20 cards)
+
+Colours: **peacock, haldi, neel**. Mix: S 6, P 4, Q 2, TF 2, B 2, O 2, T 2.
+
+Topic 2 showed one cinema hall as a list of rows, and topics 12 and 17
+walked grids with BFS. This topic is the grid questions themselves.
+
+- A grid as a list of lists: `grid[row][col]`, rows first; `len(grid)` and `len(grid[0])`
+- The trap: `[[0] * 3] * 3` makes three names for one row (a memory picture), and the fix
+- Walking a grid: two loops, O(rows × cols); the four neighbours with a list of moves and a bounds check
+- Transpose with `zip(*grid)`, then rotate 90° (transpose, then reverse each row)
+- Spiral order: peel the top row, then turn (level 3)
+- Search a grid sorted by rows and columns: start top-right, O(rows + cols) (level 3)
+- 2D prefix sums for any rectangle's total (review of topic 24), level 3
+
+Mistakes: `grid[col][row]`; a bounds check that lets -1 through (Python
+reads it as the last row); the shared-row list.
+Boss: spiral order of a 3×3 grid (arcade trace).
+Try it: rotate a small "image" of `#` and `.` and print it before and after.
+
+Fact ideas: Conway's Game of Life (1970) runs on a grid with neighbour
+counts; spreadsheets are grids (VisiCalc is already in the Python pack: skip
+it); how a phone camera stores a photo as a grid of numbers.
+
+### 27. Finding text in text (18 cards)
+
+Colours: **gulabi, cobalt, haldi**. Mix: S 5, P 4, Q 2, TF 2, B 1, O 1, T 3.
+
+The pack's "Still out" list had string matching; this is the part interviews
+ask, all level 3 after the first few cards.
+
+- `"chai" in text`, `text.find`, `text.count`: Python already does it, and saying so is fine in a round
+- The plain way by hand: try every start, compare up to m letters, O(n × m) in the worst case (count the comparisons on "aaaa…ab")
+- A **rolling hash** (Rabin–Karp): turn a window of letters into one number, slide it by removing the first letter and adding the next, O(1) a step; check the letters on a match
+- Why a matching hash still needs a check (two windows can share a number)
+- KMP's idea, lightly: when a match fails, the pattern's own prefix table says how far to jump; the table for "abab" and "aabaa" (trace), never the whole search
+- Which to say in an interview: `in` for real code, rolling hash for "many patterns" or "repeated substring" questions
+
+Mistakes: forgetting the last window (`range(n - m)` instead of `n - m + 1`);
+trusting a hash match without checking; recomputing each window's hash from scratch (O(n × m) again).
+Boss: slide a rolling hash across "chaichai" for "ai" (arcade trace).
+Try it: find every place a word appears in a sentence, by hand, and check against `text.find`.
+
+Fact ideas: Knuth, Morris and Pratt published together in 1977, having
+found it separately; grep and Ctrl+F; Boyer–Moore (1977) jumps ahead by
+reading the pattern backwards (check it isn't the pack's Boyer–Moore voting card).
+
+### 28. Design questions (20 cards, one 5-part series)
+
+Colours: **neel, sindoor, mint**. Mix: S 6, P 4, Q 2, TF 2, B 2, O 2, T 2.
+
+"Design a class that…" questions, with the classes from topic 7. Each one is
+a small class whose methods must all be fast.
+
+- What these questions want: the methods, each method's Big O, then the code
+- A stack that knows its smallest: a second stack of minimums, every method O(1)
+- A queue from two stacks: amortised O(1), said plainly ("most calls are cheap; the rare slow one is paid for by the cheap ones")
+- A hit counter for the last 5 minutes with a deque (review of topic 6)
+- **Series: LRU cache, 5 parts**: what "least recently used" means; a dict alone can't tell the oldest; `OrderedDict` and `move_to_end`; evicting with `popitem(last=False)`; the whole class as a try-it. Interviewers may then ask for a hand-made linked list version: one card says what it would look like, no code
+- `functools.lru_cache` as the everyday version (review of topic 15's memo)
+
+Mistakes: a min stack that forgets to pop its minimums too; `get` that
+doesn't count as a use; evicting the newest item.
+Boss: an LRU cache of size 2 through five calls, trace which key is evicted (arcade).
+Try it: the LRU cache series' last part.
+
+Fact ideas: CPU caches and LRU; László Bélády's 1966 paper on the best
+possible eviction (evict what's needed furthest in the future, which no real
+cache can know); Python's own `lru_cache` arrived in Python 3.2 (check).
+
+### The mistakes round (app work, for any pack with rounds)
+
+The mock round asks cards you haven't got right yet, mixed with new ones.
+The mistakes round asks only the cards you got wrong, as practice.
+
+- **Where:** a second button on the score page and on the pack's poster, "Redo my mistakes (5)", shown once the pack has at least 3 wrong answers.
+- **How it differs from a mock round:** no clock, and a verdict right after each card (it's practice, not a test). Up to 10 cards, oldest mistake first.
+- **Progress:** today a card keeps its first answer for good. A right answer in a mistakes round will add a `fixedAt` time to that card, so it leaves the list; its first answer and the pack's "answers right" count stay as they are.
+- **Engine:** the draw goes in `src/engine/mock.ts` beside the mock round's, with tests; it switches on with the pack's `mock` setting, so it needs no new pack.json field.
+
+### Wave 8 choices
+
+- **Topic 27 (finding text):** in, as a mostly level-3 topic. It could be dropped, as topic 24 could have been.
+- **The mistakes round:** in by default. It is the first piece of the roadmap's "cards answered wrong come back", so it could instead wait for whichever lane builds spaced repetition for every pack.
+- **The LRU cache series:** 5 of topic 28's 20 cards, like topic 17's series.
+
 ---
 
 ## Writing style for this pack
@@ -806,9 +929,10 @@ switch it on too; only the DSA pack does for now.
 ## Not in this plan (later, if the pack works)
 
 Tries, bit manipulation, backtracking and DP 2 moved into wave 6; union-find,
-intervals, range queries and the mock round into wave 7. Still out: string
-matching (KMP, rolling hash), sparse tables, network flow, and anything
-past what placement and interview rounds ask.
+intervals, range queries and the mock round into wave 7; maths, grids,
+string search (rolling hash, KMP's idea) and design questions into wave 8.
+Still out: sparse tables, network flow, suffix arrays, full KMP code, and
+anything past what placement and interview rounds ask.
 
 ## Decided
 
