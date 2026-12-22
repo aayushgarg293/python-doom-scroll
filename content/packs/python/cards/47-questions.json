@@ -1,0 +1,417 @@
+[
+  {
+    "id": "py-questions-001",
+    "type": "syntax",
+    "topic": "questions",
+    "level": 2,
+    "note": "a mask, like NumPy's",
+    "hook": "Which orders cost more than 18? Ask the table.",
+    "files": {
+      "orders.csv": "item,price,qty\nchai,20,3\nvada,15,5\nchai,20,2\ndosa,40,1\n"
+    },
+    "code": "import pandas as pd\ndf = pd.read_csv(\"orders.csv\")\nhot = df[\"price\"] > 18\nprint(hot.tolist())\nprint(df[hot])",
+    "output": "[True, False, True, True]\n   item  price  qty\n0  chai     20    3\n2  chai     20    2\n3  dosa     40    1",
+    "body": "A day of orders at the chai stall. `df[\"price\"] > 18` asks every row one yes/no question, giving a **mask**: a True or False per row. `df[hot]` keeps the True rows. That's a **filter**: a smaller table holding only the rows that pass. Naming the mask (`hot`) keeps the line short and says what it means."
+  },
+  {
+    "id": "py-questions-002",
+    "type": "truefalse",
+    "topic": "questions",
+    "level": 2,
+    "hook": "Filtering with df[hot] throws the other rows out of df.",
+    "files": {
+      "orders.csv": "item,price,qty\nchai,20,3\nvada,15,5\nchai,20,2\ndosa,40,1\n"
+    },
+    "answer": "False",
+    "proof": "import pandas as pd\ndf = pd.read_csv(\"orders.csv\")\nhot = df[df[\"price\"] > 18]\nprint(len(df) < 4)",
+    "explanation": "A filter hands back a new, smaller table. df still has all 4 rows. Keep the answer by storing it: pricey = df[df[\"price\"] > 18]."
+  },
+  {
+    "id": "py-questions-003",
+    "type": "predict",
+    "topic": "questions",
+    "level": 2,
+    "hook": "Only the chai orders. How many rows, how many cups?",
+    "files": {
+      "orders.csv": "item,price,qty\nchai,20,3\nvada,15,5\nchai,20,2\ndosa,40,1\n"
+    },
+    "code": "import pandas as pd\ndf = pd.read_csv(\"orders.csv\")\nchai = df[df[\"item\"] == \"chai\"]\nprint(len(chai))\nprint(chai[\"qty\"].sum())",
+    "options": [
+      "2\n5",
+      "2\n2",
+      "1\n3",
+      "4\n11"
+    ],
+    "answer": "2\n5",
+    "explanation": "Rows 0 and 2 say chai, so the filtered table has 2 rows. Their qtys are 3 and 2: 5 cups. The sum only sees the rows that passed."
+  },
+  {
+    "id": "py-questions-004",
+    "type": "syntax",
+    "topic": "questions",
+    "level": 2,
+    "note": "& means and, | means or",
+    "hook": "Two questions at once: chai, or a big order?",
+    "files": {
+      "orders.csv": "item,price,qty\nchai,20,3\nvada,15,5\nchai,20,2\ndosa,40,1\n"
+    },
+    "code": "import pandas as pd\ndf = pd.read_csv(\"orders.csv\")\nchai = df[\"item\"] == \"chai\"\nmany = df[\"qty\"] > 2\nprint(df[chai & many])\nprint(df[chai | many])",
+    "output": "   item  price  qty\n0  chai     20    3\n   item  price  qty\n0  chai     20    3\n1  vada     15    5\n2  chai     20    2",
+    "body": "Join two masks with `&` (both must be True) or `|` (either one will do), as with NumPy arrays. Written in one line, each test needs its own brackets: `df[(df[\"qty\"] > 2) & (df[\"price\"] > 18)]`. Named masks need none, which is one more reason to name them."
+  },
+  {
+    "id": "py-questions-005",
+    "type": "predict",
+    "topic": "questions",
+    "level": 3,
+    "hook": "Join two masks with the word and. What happens?",
+    "files": {
+      "orders.csv": "item,price,qty\nchai,20,3\nvada,15,5\nchai,20,2\ndosa,40,1\n"
+    },
+    "code": "import pandas as pd\ndf = pd.read_csv(\"orders.csv\")\nhot = df[\"price\"] > 18\nmany = df[\"qty\"] > 1\nboth = hot and many\nprint(len(df[both]))",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "Error"
+    ],
+    "answer": "Error",
+    "error": "ValueError",
+    "explanation": "and wants one True or False, but a mask holds four. pandas won't guess: The truth value of a Series is ambiguous. Use & between masks."
+  },
+  {
+    "id": "py-questions-006",
+    "type": "bug",
+    "topic": "questions",
+    "level": 3,
+    "hook": "No and in sight, and still the truth is ambiguous.",
+    "files": {
+      "orders.csv": "item,price,qty\nchai,20,3\nvada,15,5\nchai,20,2\ndosa,40,1\n"
+    },
+    "code": "import pandas as pd\ndf = pd.read_csv(\"orders.csv\")\nprice = df[\"price\"]\nqty = df[\"qty\"]\nboth = price > 18 & qty > 1\nprint(df[both])",
+    "fix": "import pandas as pd\ndf = pd.read_csv(\"orders.csv\")\nprice = df[\"price\"]\nqty = df[\"qty\"]\nboth = (price > 18) & (qty > 1)\nprint(df[both])",
+    "error": "ValueError",
+    "explanation": "& runs before >, so Python reads price > (18 & qty) > 1. A chain like that hides an and, which can't handle a mask. Brackets make each test run first."
+  },
+  {
+    "id": "py-questions-007",
+    "type": "syntax",
+    "topic": "questions",
+    "level": 2,
+    "hook": "Chai or vada orders? Hand pandas a whole list to match.",
+    "files": {
+      "orders.csv": "item,price,qty\nchai,20,3\nvada,15,5\nchai,20,2\ndosa,40,1\n"
+    },
+    "code": "import pandas as pd\ndf = pd.read_csv(\"orders.csv\")\nwant = [\"chai\", \"vada\"]\nkeep = df[\"item\"].isin(want)\nprint(keep.tolist())\nprint(df[keep][\"qty\"].tolist())",
+    "output": "[True, True, True, False]\n[3, 5, 2]",
+    "body": "`.isin(want)` asks each cell \"are you one of these?\", giving a mask. It's a short way to write `(df[\"item\"] == \"chai\") | (df[\"item\"] == \"vada\")`, and with five items it saves a lot more. Dosa isn't in the list, so its row drops out."
+  },
+  {
+    "id": "py-questions-008",
+    "type": "quiz",
+    "topic": "questions",
+    "level": 2,
+    "hook": "Which line keeps every chai and every vada order?",
+    "files": {
+      "orders.csv": "item,price,qty\nchai,20,3\nvada,15,5\nchai,20,2\ndosa,40,1\n"
+    },
+    "code": "import pandas as pd\ndf = pd.read_csv(\"orders.csv\")",
+    "options": [
+      "df[df[\"item\"].isin([\"chai\", \"vada\"])]",
+      "df[df[\"item\"] == \"chai\" or \"vada\"]",
+      "df[df[\"item\"] == [\"chai\", \"vada\"]]",
+      "df[df[\"item\"] in [\"chai\", \"vada\"]]"
+    ],
+    "answer": "df[df[\"item\"].isin([\"chai\", \"vada\"])]",
+    "explanation": "isin checks each cell against the list. The others crash: or and in want one yes or no for the whole column, and == can't line up four cells with two items."
+  },
+  {
+    "id": "py-questions-009",
+    "type": "syntax",
+    "topic": "questions",
+    "level": 2,
+    "note": "split, apply, combine",
+    "hook": "Cups sold per dish, in one line. Meet groupby.",
+    "files": {
+      "orders.csv": "item,price,qty\nchai,20,3\nvada,15,5\nchai,20,2\ndosa,40,1\n"
+    },
+    "code": "import pandas as pd\ndf = pd.read_csv(\"orders.csv\")\ng = df.groupby(\"item\")\nprint(g[\"qty\"].sum())",
+    "output": "item\nchai    5\ndosa    1\nvada    5\nName: qty, dtype: int64",
+    "body": "`groupby(\"item\")` **splits** the rows into **groups**, one per dish. `[\"qty\"].sum()` **applies** a total to each group, then pandas **combines** the answers into one Series, the items as its labels. Boiling many values down to one, like a sum or mean, is called **aggregating**. Chai's two orders, 3 and 2, become 5."
+  },
+  {
+    "id": "py-questions-010",
+    "type": "predict",
+    "topic": "questions",
+    "level": 2,
+    "hook": "Rohit batted first in the file. Who comes first after groupby?",
+    "files": {
+      "scores.csv": "player,runs\nRohit,12\nVirat,82\nGill,55\nVirat,64\nRohit,61\n"
+    },
+    "code": "import pandas as pd\ndf = pd.read_csv(\"scores.csv\")\ng = df.groupby(\"player\")\ntotals = g[\"runs\"].sum()\nprint(totals.index[0])",
+    "options": [
+      "Gill",
+      "Rohit",
+      "Virat",
+      "Error"
+    ],
+    "answer": "Gill",
+    "explanation": "groupby sorts the groups by their key, here A to Z, not by who appeared first or who scored most. Gill comes first, though he batted third."
+  },
+  {
+    "id": "py-questions-011",
+    "type": "quiz",
+    "topic": "questions",
+    "level": 2,
+    "hook": "Seats booked in each coach. Which line adds them up?",
+    "files": {
+      "bookings.csv": "coach,seats\nS1,40\nB1,20\nS1,32\nB1,18\n"
+    },
+    "code": "import pandas as pd\ndf = pd.read_csv(\"bookings.csv\")",
+    "options": [
+      "df.groupby(\"coach\")[\"seats\"].sum()",
+      "df.groupby(\"seats\")[\"coach\"].sum()",
+      "df[\"seats\"].sum()",
+      "df.groupby(\"coach\").size()"
+    ],
+    "answer": "df.groupby(\"coach\")[\"seats\"].sum()",
+    "explanation": "Group by the thing you want one answer per (coach), then total the column you're adding (seats). size() counts bookings, not seats; the plain sum lumps every coach together."
+  },
+  {
+    "id": "py-questions-012",
+    "type": "predict",
+    "topic": "questions",
+    "level": 2,
+    "hook": "size or sum: chai's orders, or chai's cups?",
+    "files": {
+      "orders.csv": "item,price,qty\nchai,20,3\nvada,15,5\nchai,20,2\ndosa,40,1\n"
+    },
+    "code": "import pandas as pd\ndf = pd.read_csv(\"orders.csv\")\ng = df.groupby(\"item\")\nprint(g.size()[\"chai\"])\nprint(g[\"qty\"].sum()[\"chai\"])",
+    "options": [
+      "2\n5",
+      "5\n2",
+      "2\n2",
+      "5\n5"
+    ],
+    "answer": "2\n5",
+    "explanation": "size() counts rows in each group: chai has 2 orders. sum() adds their qty: 3 + 2 = 5 cups. The answer is labelled by item, so [\"chai\"] picks chai's."
+  },
+  {
+    "id": "py-questions-013",
+    "type": "order",
+    "topic": "questions",
+    "level": 2,
+    "hook": "Group the innings, total the runs, name the top scorer.",
+    "files": {
+      "scores.csv": "player,runs\nRohit,12\nVirat,82\nGill,55\nVirat,64\nRohit,61\n"
+    },
+    "code": "import pandas as pd\ndf = pd.read_csv(\"scores.csv\")\ng = df.groupby(\"player\")\ntotals = g[\"runs\"].sum()\nbest = totals.idxmax()\nprint(best)",
+    "output": "Virat",
+    "explanation": "Read the file into df, group its rows, total each group's runs, then ask which label holds the biggest total. Each line needs the name the line before it made."
+  },
+  {
+    "id": "py-questions-014",
+    "type": "syntax",
+    "topic": "questions",
+    "level": 2,
+    "hook": "Total and average for every dish, side by side.",
+    "files": {
+      "orders.csv": "item,price,qty\nchai,20,3\nvada,15,5\nchai,20,2\ndosa,40,1\n"
+    },
+    "code": "import pandas as pd\ndf = pd.read_csv(\"orders.csv\")\ng = df.groupby(\"item\")\nstats = g[\"qty\"].agg(\n    [\"sum\", \"mean\"])\nprint(stats)",
+    "output": "      sum  mean\nitem           \nchai    5   2.5\ndosa    1   1.0\nvada    5   5.0",
+    "body": "`.agg` takes a list of answers to work out for each group, and gives back a table with a column for each. Its two-line header holds the column names, then `item`, the name of the labels down the left. Try adding `\"max\"` or `\"count\"` to the list."
+  },
+  {
+    "id": "py-questions-015",
+    "type": "syntax",
+    "topic": "questions",
+    "level": 2,
+    "hook": "Fix one wrong number, then raise every chai price.",
+    "files": {
+      "orders.csv": "item,price,qty\nchai,20,3\nvada,15,5\nchai,20,2\ndosa,40,1\n"
+    },
+    "code": "import pandas as pd\ndf = pd.read_csv(\"orders.csv\")\ndf.loc[3, \"qty\"] = 2\nchai = df[\"item\"] == \"chai\"\ndf.loc[chai, \"price\"] = 25\nprint(df)",
+    "output": "   item  price  qty\n0  chai     25    3\n1  vada     15    5\n2  chai     25    2\n3  dosa     40    2",
+    "body": "`df.loc[row, column] = value` changes the table itself: row label 3, column qty. Hand `.loc` a mask instead of a label and it changes every matching row at once. Always change values through `.loc`, with the row and the column inside one pair of brackets."
+  },
+  {
+    "id": "py-questions-016",
+    "type": "bug",
+    "topic": "questions",
+    "level": 2,
+    "note": "one pair of brackets",
+    "hook": "Chai went up to 25. The table never heard about it.",
+    "files": {
+      "orders.csv": "item,price,qty\nchai,20,3\nvada,15,5\nchai,20,2\ndosa,40,1\n"
+    },
+    "code": "import pandas as pd\ndf = pd.read_csv(\"orders.csv\")\ndf[\"price\"][0] = 25\nprint(df[\"price\"].tolist())",
+    "fix": "import pandas as pd\ndf = pd.read_csv(\"orders.csv\")\ndf.loc[0, \"price\"] = 25\nprint(df[\"price\"].tolist())",
+    "output": "[20, 15, 20, 40]",
+    "explanation": "df[\"price\"] hands back a column, and [0] = 25 changes that, never df. One step, .loc[0, \"price\"], changes the table itself.",
+    "body": "Two bracket steps in a row is called **chained** assignment. Newer pandas never lets it reach the table, and in a real terminal it prints a warning: ChainedAssignmentError. Older pandas sometimes changed the table and sometimes didn't, which was worse. `.loc` with the row and column together always works."
+  },
+  {
+    "id": "py-questions-017",
+    "type": "predict",
+    "topic": "questions",
+    "level": 2,
+    "hook": "Change the filtered table. Does the original notice?",
+    "files": {
+      "orders.csv": "item,price,qty\nchai,20,3\nvada,15,5\nchai,20,2\ndosa,40,1\n"
+    },
+    "code": "import pandas as pd\ndf = pd.read_csv(\"orders.csv\")\nbig = df[df[\"price\"] > 18]\nbig.loc[0, \"qty\"] = 99\nprint(df[\"qty\"].tolist())",
+    "options": [
+      "[3, 5, 2, 1]",
+      "[99, 5, 2, 1]",
+      "[99, 2, 1]"
+    ],
+    "answer": "[3, 5, 2, 1]",
+    "explanation": "A filter makes a separate table. Changing big changes big only (its qty becomes [99, 2, 1]), so df keeps its 3. To fix df, use df.loc on df itself."
+  },
+  {
+    "id": "py-questions-018",
+    "type": "truefalse",
+    "topic": "questions",
+    "level": 2,
+    "hook": "A filtered table and its original share one set of values.",
+    "files": {
+      "orders.csv": "item,price,qty\nchai,20,3\nvada,15,5\nchai,20,2\ndosa,40,1\n"
+    },
+    "answer": "False",
+    "proof": "import pandas as pd\ndf = pd.read_csv(\"orders.csv\")\nbig = df[df[\"qty\"] > 1]\nbig.loc[1, \"qty\"] = 0\nprint(df.loc[1, \"qty\"] == 0)",
+    "explanation": "Unlike a NumPy slice, which is a view, a pandas filter gives a table of its own. Change one and the other stays as it was."
+  },
+  {
+    "id": "py-questions-019",
+    "type": "quiz",
+    "topic": "questions",
+    "level": 2,
+    "hook": "Ask the groupby answer for label 0, and it says KeyError. Why?",
+    "files": {
+      "orders.csv": "item,price,qty\nchai,20,3\nvada,15,5\nchai,20,2\ndosa,40,1\n"
+    },
+    "code": "import pandas as pd\ndf = pd.read_csv(\"orders.csv\")\ng = df.groupby(\"item\")\ntotals = g[\"qty\"].sum()",
+    "options": [
+      "Its labels are the item names, not 0, 1, 2",
+      "groupby drops the first row",
+      "A groupby answer can't use .loc",
+      "Label 0 is the header line"
+    ],
+    "answer": "Its labels are the item names, not 0, 1, 2",
+    "explanation": "The groups became the labels: chai, dosa, vada. totals.loc[\"chai\"] works; totals.loc[0] asks for a label that isn't there."
+  },
+  {
+    "id": "py-questions-020",
+    "type": "syntax",
+    "topic": "questions",
+    "level": 2,
+    "hook": "Turn a groupby answer back into an ordinary table.",
+    "files": {
+      "orders.csv": "item,price,qty\nchai,20,3\nvada,15,5\nchai,20,2\ndosa,40,1\n"
+    },
+    "code": "import pandas as pd\ndf = pd.read_csv(\"orders.csv\")\ng = df.groupby(\"item\")\ntotals = g[\"qty\"].sum()\ntable = totals.reset_index()\nprint(table)\nprint(list(table.columns))",
+    "output": "   item  qty\n0  chai    5\n1  dosa    1\n2  vada    5\n['item', 'qty']",
+    "body": "`.reset_index()` moves the labels out into a column of their own and numbers the rows 0, 1, 2 again. Now it's a plain table: filter it, sort it, merge it or save it with `to_csv`, like any other."
+  },
+  {
+    "id": "py-questions-021",
+    "type": "syntax",
+    "topic": "questions",
+    "level": 2,
+    "hook": "A rule too fiddly for maths? Run a function on every cell.",
+    "files": {
+      "orders.csv": "item,price,qty\nchai,20,3\nvada,15,5\nchai,20,2\ndosa,40,1\n"
+    },
+    "code": "import pandas as pd\ndf = pd.read_csv(\"orders.csv\")\ndef size(q):\n    if q >= 3:\n        return \"big\"\n    return \"small\"\nprint(list(df[\"qty\"].apply(size)))",
+    "output": "['big', 'big', 'small', 'small']",
+    "body": "`.apply(size)` calls your function once for each value in the column and collects the answers, like a loop. Use it for if/else rules. For plain maths, skip it: `df[\"price\"] + 2` gives the same as `df[\"price\"].apply(lambda p: p + 2)`, and reads better and runs faster."
+  },
+  {
+    "id": "py-questions-022",
+    "type": "pick",
+    "topic": "questions",
+    "level": 2,
+    "hook": "Both add 2 to every price. Which one thinks in columns?",
+    "files": {
+      "orders.csv": "item,price,qty\nchai,20,3\nvada,15,5\nchai,20,2\ndosa,40,1\n"
+    },
+    "code": "import pandas as pd\ndf = pd.read_csv(\"orders.csv\")\nnew = [p + 2 for p in df[\"price\"]]\nprint(new)",
+    "alt": "import pandas as pd\ndf = pd.read_csv(\"orders.csv\")\nnew = df[\"price\"] + 2\nprint(new.tolist())",
+    "answer": "B",
+    "output": "[22, 17, 22, 42]",
+    "judgement": true,
+    "explanation": "B says it in one step: add 2 to the column. A loops value by value and leaves the table behind as a plain list, slower on big data."
+  },
+  {
+    "id": "py-questions-023",
+    "type": "syntax",
+    "topic": "questions",
+    "level": 2,
+    "note": "matched on item",
+    "hook": "Orders in one file, prices in another. Join them up.",
+    "files": {
+      "menu.csv": "item,price\nchai,20\nvada,15\ndosa,40\n",
+      "sales.csv": "item,qty\nvada,2\nchai,1\nchai,3\n"
+    },
+    "code": "import pandas as pd\nmenu = pd.read_csv(\"menu.csv\")\nsold = pd.read_csv(\"sales.csv\")\nboth = sold.merge(menu, on=\"item\")\nprint(both)",
+    "output": "   item  qty  price\n0  vada    2     15\n1  chai    1     20\n2  chai    3     20",
+    "body": "`merge` **joins** two tables: for each order, pandas finds the menu row with the same `item` and adds its price alongside. `on=\"item\"` names the column they share. Now `both[\"qty\"] * both[\"price\"]` gives every order's bill."
+  },
+  {
+    "id": "py-questions-024",
+    "type": "predict",
+    "topic": "questions",
+    "level": 2,
+    "hook": "Dosa is on the menu, but nobody ordered it. Rows after merge?",
+    "files": {
+      "menu.csv": "item,price\nchai,20\nvada,15\ndosa,40\n",
+      "sales.csv": "item,qty\nvada,2\nchai,1\nchai,3\n"
+    },
+    "code": "import pandas as pd\nmenu = pd.read_csv(\"menu.csv\")\nsold = pd.read_csv(\"sales.csv\")\nboth = sold.merge(menu, on=\"item\")\nprint(len(both))",
+    "options": [
+      "3",
+      "4",
+      "6",
+      "Error"
+    ],
+    "answer": "3",
+    "explanation": "merge keeps the rows that match in both tables: one row per order, 3 in all. Dosa matches no order, so it's left out."
+  },
+  {
+    "id": "py-questions-025",
+    "type": "predict",
+    "topic": "questions",
+    "level": 3,
+    "mood": "arcade",
+    "hook": "Boss: keep the fifties, then total Rohit and Virat.",
+    "files": {
+      "scores.csv": "player,runs\nRohit,12\nVirat,82\nGill,55\nVirat,64\nRohit,61\n"
+    },
+    "code": "import pandas as pd\ndf = pd.read_csv(\"scores.csv\")\ngood = df[df[\"runs\"] >= 50]\ng = good.groupby(\"player\")\nt = g[\"runs\"].sum()\nprint(t[\"Rohit\"], t[\"Virat\"])",
+    "options": [
+      "61 146",
+      "73 146",
+      "61 82",
+      "73 82"
+    ],
+    "answer": "61 146",
+    "explanation": "The filter drops Rohit's 12 before grouping, so his total is just 61, not 73. Both of Virat's innings pass: 82 + 64 = 146."
+  },
+  {
+    "id": "py-questions-026",
+    "type": "syntax",
+    "topic": "questions",
+    "level": 2,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: question a day of chai stall orders.",
+    "files": {
+      "orders.csv": "item,price,qty\nchai,20,3\nvada,15,5\nchai,20,2\ndosa,40,1\n"
+    },
+    "code": "import pandas as pd\ndf = pd.read_csv(\"orders.csv\")\ndf.loc[3, \"qty\"] = 2\ncost = df[\"price\"] * df[\"qty\"]\ndf[\"total\"] = cost\nbig = df[df[\"qty\"] >= 2]\nprint(big)\ng = df.groupby(\"item\")\ntotals = g[\"total\"].sum()\nprint(totals)\nprint(\"Best:\", totals.idxmax())",
+    "output": "   item  price  qty  total\n0  chai     20    3     60\n1  vada     15    5     75\n2  chai     20    2     40\n3  dosa     40    2     80\nitem\nchai    100\ndosa     80\nvada     75\nName: total, dtype: int64\nBest: chai",
+    "body": "Make `orders.csv` with these five lines, then type this into `stall.py` beside it and run it. Add a few more orders to the file. Then try `g[\"qty\"].agg([\"sum\", \"mean\"])`, or keep only chai and vada with `.isin`. Which dish brings in the most money?"
+  }
+]
