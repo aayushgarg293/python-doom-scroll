@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
 import { Animated, Easing, LayoutAnimation, Pressable, StyleSheet, Text, View } from 'react-native';
 
+import type { Chart } from '../engine/chart';
 import type { MemoryPicture } from '../engine/memory';
 import { fonts, pickFor, type Skin } from '../theme';
+import { ChartBlock } from './ChartBlock';
 import { MypyBlock, PytestBlock, TracebackBlock } from './CodeBlock';
 import { Doodle } from './Doodle';
 import { MemoryBlock } from './MemoryBlock';
@@ -24,6 +26,8 @@ interface Props {
   mypy?: string;
   /** What memory holds when the code ends, for a predict card about names and objects (shown once answered). */
   memory?: MemoryPicture;
+  /** The chart the code draws, for a predict card about a chart (shown once answered). */
+  chart?: Chart;
   language?: string;
   body?: string;
   /** Right answers in a row, shown from 2 up. */
@@ -35,7 +39,7 @@ interface Props {
 }
 
 /** The stamp, the one-line why, and "tell me more" after an answer. */
-export function Verdict({ cardId, skin, correct, answer, explanation, error, traceback, pytest, mypy, memory, language, body, combo, fresh, compact, onOpen }: Props) {
+export function Verdict({ cardId, skin, correct, answer, explanation, error, traceback, pytest, mypy, memory, chart, language, body, combo, fresh, compact, onOpen }: Props) {
   const [open, setOpen] = useState(false);
   const [stamp] = useState(() => new Animated.Value(fresh ? 0 : 1));
   useEffect(() => {
@@ -80,6 +84,7 @@ export function Verdict({ cardId, skin, correct, answer, explanation, error, tra
       {pytest ? <PytestBlock report={pytest} skin={skin} compact={compact} /> : null}
       {mypy ? <MypyBlock report={mypy} skin={skin} compact={compact} /> : null}
       {memory ? <MemoryBlock picture={memory} skin={skin} language={language} compact={compact} /> : null}
+      {chart ? <ChartBlock chart={chart} skin={skin} compact={compact} /> : null}
       {traceback ? (
         <TracebackBlock traceback={traceback} skin={skin} compact={compact} />
       ) : error ? (

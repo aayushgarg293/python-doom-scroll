@@ -3,6 +3,7 @@ import { Image, LayoutAnimation, Pressable, ScrollView, StyleSheet, Text, useWin
 
 import { answerOf, bugLine } from '../engine/answer';
 import type { SeriesPlace } from '../engine/feed';
+import { chartHeight } from '../engine/chart';
 import { memoryHeight } from '../engine/memory';
 import type { CardProgress } from '../engine/progress';
 import type { Card, CardType, Mood } from '../engine/types';
@@ -10,6 +11,7 @@ import { playSound } from '../sound';
 import { fonts, skinFor, type Skin } from '../theme';
 import { AnswerOptions } from './AnswerOptions';
 import { BugCode } from './BugCode';
+import { ChartBlock } from './ChartBlock';
 import { OrderLines } from './OrderLines';
 import { PickCode } from './PickCode';
 import { CardHeader } from './CardHeader';
@@ -103,7 +105,8 @@ function revealSpace(card: Card, answered: boolean, expanded: boolean, width: nu
     const shown = card.type === 'predict' ? [card.traceback, card.pytest, card.mypy].filter((r): r is string => !!r) : [];
     const traceback =
       shown.reduce((h, r) => h + tracebackHeight(r, width, compact), 0) +
-      (card.type === 'predict' && card.memory ? memoryHeight(card.memory, width, compact) : 0);
+      (card.type === 'predict' && card.memory ? memoryHeight(card.memory, width, compact) : 0) +
+      (card.type === 'predict' && card.chart ? chartHeight(card.chart, compact) : 0);
     // The traceback replaces the "Python stops with…" line.
     if (traceback) return verdict - (card.error && card.traceback ? 30 : 0) + traceback;
     // A true/false card drops its buttons and hint when answered, which frees some room.
@@ -290,7 +293,7 @@ function CardViewInner(props: CardViewProps) {
             ) : card.type === 'bug' ? (
               <View style={[styles.block, compact && styles.blockCompact]}>
                 {card.files ? <FilesBlock files={card.files} skin={skin} language={language} compact={compact} /> : null}
-                <BugCode card={card} skin={skin} language={language} chosen={chosen} onAnswer={answer} compact={compact} note={note} />
+                <BugCode card={card} skin={skin} language={language} chosen={chosen} onAnswer={answer} compact={compact} note={note} active={active} />
               </View>
             ) : card.code ? (
               <View style={[styles.block, compact && styles.blockCompact]}>
@@ -317,7 +320,7 @@ function CardViewInner(props: CardViewProps) {
                     {card.output ? <OutputBlock output={card.output} skin={skin} compact={compact} /> : null}
                     <TracebackBlock traceback={card.traceback} skin={skin} compact={compact} />
                   </>
-                ) : card.type === 'syntax' && !((card.pytest || card.mypy) && card.output === undefined) ? (
+                ) : card.type === 'syntax' && !((card.pytest || card.mypy || card.chart) && card.output === undefined) ? (
                   <OutputBlock
                     output={card.output}
                     error={card.error}
@@ -337,6 +340,9 @@ function CardViewInner(props: CardViewProps) {
                 ) : null}
                 {card.memory && (card.type === 'syntax' || card.type === 'quiz' || card.type === 'truefalse') ? (
                   <MemoryBlock picture={card.memory} skin={skin} language={language} compact={compact} />
+                ) : null}
+                {card.chart && (card.type === 'syntax' || card.type === 'quiz' || card.type === 'truefalse') ? (
+                  <ChartBlock chart={card.chart} skin={skin} compact={compact} play={active} />
                 ) : null}
               </View>
             ) : null}
@@ -368,6 +374,7 @@ function CardViewInner(props: CardViewProps) {
                 pytest={card.type === 'predict' ? card.pytest : undefined}
                 mypy={card.type === 'predict' ? card.mypy : undefined}
                 memory={card.type === 'predict' ? card.memory : undefined}
+                chart={card.type === 'predict' ? card.chart : undefined}
                 language={language}
                 body={card.body}
                 combo={freshAnswer ? combo : undefined}

@@ -1,3 +1,4 @@
+import type { Chart } from './chart';
 import type { MemoryPicture } from './memory';
 
 /**
@@ -55,6 +56,8 @@ export interface Card {
   mypy?: string;
   /** A picture of memory when the code ends (the fix's, on a bug card): names, arrows, boxes. Taken by the checker from a real run. */
   memory?: MemoryPicture;
+  /** The chart the code draws (the broken code's, on a bug card), read back from Matplotlib by the checker. The app draws it. */
+  chart?: Chart;
   /** The version the card's output was checked on, for output that changes between versions: the pack's language ("3.13": sizes, reference counts, bytecode) or a library it imports ("pandas 3.1"). Shown as a small stamp. */
   version?: string;
   /** Trace cards: the variables shown as the table's columns. */
