@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { codeTokens, showTabs } from '../engine/highlight';
@@ -204,16 +205,20 @@ export function PictureBlock({ picture, skin, compact }: PictureProps) {
     ? { bg: '#07070C', edge: '#39FF88', text: '#C9FFE0', label: '#39FF88', shadow: '0 0 12px rgba(57,255,136,0.35)' }
     : { bg: '#FFF9EE', edge: ink, text: ink, label: 'rgba(28,20,16,0.6)', shadow: `4px 4px 0px ${ink}` };
   const lines = picture.replace(/\n+$/, '').split('\n');
+  const [width, setWidth] = useState(0);
+  // A drawing only reads if it's whole: shrink the font until the longest line fits.
+  const fit = pictureFont(Math.max(...lines.map((l) => l.length)), width, compact ? styles.codeCompact : styles.code);
   return (
     <View
       style={[styles.picture, { backgroundColor: look.bg, borderColor: look.edge, boxShadow: look.shadow }, compact && styles.pictureCompact]}
       accessibilityLabel={`Picture: ${picture}`}
+      onLayout={(e) => setWidth(e.nativeEvent.layout.width)}
     >
       <Text style={[styles.outputLabel, { color: look.label }]}>PICTURE</Text>
       <ScrollView horizontal showsHorizontalScrollIndicator={false} nestedScrollEnabled>
         <View>
           {lines.map((line, i) => (
-            <Text key={i} style={[styles.code, compact && styles.codeCompact, { color: look.text }]}>
+            <Text key={i} style={[styles.code, compact && styles.codeCompact, fit, { color: look.text }]}>
               {line === '' ? ' ' : line}
             </Text>
           ))}
@@ -221,6 +226,25 @@ export function PictureBlock({ picture, skin, compact }: PictureProps) {
       </ScrollView>
     </View>
   );
+}
+
+const PICTURE_BORDER = 2;
+const PICTURE_PAD = 14;
+
+/** JetBrains Mono's letters are 0.6 of the font size wide. */
+const MONO_ADVANCE = 0.6;
+const PICTURE_MIN_FONT = 12;
+
+/**
+ * The font size (and line height) that fits `chars` letters into a picture box `boxWidth` wide,
+ * no larger than the code font and no smaller than PICTURE_MIN_FONT. Undefined while the box is unmeasured
+ * or when the code font already fits.
+ */
+export function pictureFont(chars: number, boxWidth: number, base: { fontSize: number; lineHeight: number }) {
+  const inner = boxWidth - 2 * (PICTURE_BORDER + PICTURE_PAD);
+  if (boxWidth <= 0 || chars <= 0 || chars * base.fontSize * MONO_ADVANCE <= inner) return undefined;
+  const fontSize = Math.max(PICTURE_MIN_FONT, Math.floor((inner / (chars * MONO_ADVANCE)) * 10) / 10);
+  return { fontSize, lineHeight: Math.round((fontSize * base.lineHeight) / base.fontSize) };
 }
 
 interface TracebackProps {
@@ -312,7 +336,7 @@ const styles = StyleSheet.create({
     transform: [{ rotate: '-1.5deg' }],
   },
   outputCompact: { marginTop: 10, paddingVertical: 6 },
-  picture: { borderWidth: 2, borderStyle: 'dashed', borderRadius: 12, paddingHorizontal: 14, paddingVertical: 10, marginBottom: 14 },
+  picture: { borderWidth: PICTURE_BORDER, borderStyle: 'dashed', borderRadius: 12, paddingHorizontal: PICTURE_PAD, paddingVertical: 10, marginBottom: 14 },
   pictureCompact: { paddingVertical: 6, marginBottom: 10 },
   outputLabel: { fontFamily: fonts.display, fontSize: 11, letterSpacing: 1.2, marginBottom: 2 },
   outputText: { fontFamily: fonts.monoBold, fontSize: 18, lineHeight: 26 },
