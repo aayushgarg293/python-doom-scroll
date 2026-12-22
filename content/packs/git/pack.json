@@ -464,6 +464,16 @@
         "peacock",
         "sindoor"
       ]
+    },
+    {
+      "id": "tests",
+      "title": "if and tests",
+      "order": 46,
+      "colors": [
+        "gulabi",
+        "mint",
+        "neel"
+      ]
     }
   ],
   "sprinkleTopics": [
@@ -600,6 +610,7 @@
     "cards/43-github.json",
     "cards/44-contrib.json",
     "cards/45-loops.json",
+    "cards/46-tests.json",
     "cards/history.json",
     "cards/world.json"
   ]

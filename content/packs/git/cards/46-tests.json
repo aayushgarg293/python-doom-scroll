@@ -1,0 +1,247 @@
+[
+  {
+    "id": "git-tests-001",
+    "type": "syntax",
+    "topic": "tests",
+    "level": 1,
+    "start": "shop-week",
+    "hook": "A square bracket that is secretly a command.",
+    "code": "[ -f menu.txt ]\necho $?\n[ -f thu.txt ]\necho $?",
+    "output": "0\n1",
+    "body": "`[` is a command, just like `ls`. It checks what's between it and `]`, prints nothing, and answers with its exit status, the score `echo $?` shows: **0** for yes, **1** for no. `-f menu.txt` asks \"is there a file called menu.txt?\" Since `[` and `]` are words of their own, spaces go around them.",
+    "note": "0 means yes",
+    "doodle": "question"
+  },
+  {
+    "id": "git-tests-002",
+    "type": "syntax",
+    "topic": "tests",
+    "level": 1,
+    "files": {
+      "menu.txt": "chai\nsamosa\n",
+      "open.sh": "if [ -f menu.txt ]; then\n  echo \"Menu found\"\nfi\nif [ -f thu.txt ]; then\n  echo \"Thursday found\"\nfi\n"
+    },
+    "hook": "if, then, fi: a script that speaks only when a file exists.",
+    "code": "bash open.sh",
+    "output": "Menu found",
+    "body": "`if` runs a test. When it passes (score 0), the lines after `then` run; `fi` (if backwards) closes the if. There's no thu.txt, so the second message stays quiet. Typed straight into the terminal, an if fits on one line, with semicolons: `if [ -f menu.txt ]; then ls; fi`. The indent is for people; bash ignores it.",
+    "note": "fi = if, backwards",
+    "doodle": "idea"
+  },
+  {
+    "id": "git-tests-003",
+    "type": "predict",
+    "topic": "tests",
+    "level": 1,
+    "start": "shop-week",
+    "hook": "Riya squeezes the bracket right up against the -f.",
+    "code": "if [-f mon.txt ]; then ls; fi",
+    "options": [
+      "bash: [-f: command not found",
+      "menu.txt  mon.txt  prices.txt  tue.txt  wed.txt",
+      "bash: -f: command not found"
+    ],
+    "answer": "bash: [-f: command not found",
+    "explanation": "Bash splits a line into words at the spaces, so [-f is one word, and no command has that name. The command is [ on its own, so it needs a space after it.",
+    "quirk": "On a Mac, zsh words it the other way round: zsh: command not found: [-f.",
+    "doodle": "bug"
+  },
+  {
+    "id": "git-tests-004",
+    "type": "bug",
+    "topic": "tests",
+    "level": 1,
+    "start": "shop-week",
+    "hook": "One missing space, and the bracket can't find its other half.",
+    "code": "if [ -f mon.txt]; then ls; fi",
+    "fix": "if [ -f mon.txt ]; then ls; fi",
+    "output": "bash: [: missing `]'",
+    "explanation": "Without the space, mon.txt] is one word, so [ never gets its own last word, a lone ]. A space goes after [ and before ].",
+    "note": "spaces on both sides",
+    "doodle": "circle"
+  },
+  {
+    "id": "git-tests-005",
+    "type": "predict",
+    "topic": "tests",
+    "level": 1,
+    "files": {
+      "price.sh": "if [ \"$1\" = chai ]; then\n  echo 15\nelif [ \"$1\" = lassi ]; then\n  echo 40\nelse echo \"Not sold here\"\nfi\n"
+    },
+    "hook": "A price script asked about lassi, then about Chai with a capital.",
+    "code": "bash price.sh lassi\nbash price.sh Chai",
+    "options": [
+      "40\nNot sold here",
+      "40\n15",
+      "Not sold here\nNot sold here",
+      "40"
+    ],
+    "answer": "40\nNot sold here",
+    "explanation": "Bash tries the tests from the top and runs the first branch that passes. lassi matches the elif. Chai with a capital C isn't the word chai, so it falls through to else.",
+    "body": "`elif` means \"else, if\": another test, tried only when the ones above failed. `else` catches everything left over. `=` compares words, letter for letter. Put quotes around `\"$1\"`: a two-word item like `vada pav` then stays one word, where bare `$1` would give `[` too many words and an error.",
+    "note": "first match wins",
+    "doodle": "chai"
+  },
+  {
+    "id": "git-tests-006",
+    "type": "syntax",
+    "topic": "tests",
+    "level": 1,
+    "hook": "Comparing numbers takes letters: -gt, -lt and -eq.",
+    "code": "cups=5\n[ $cups -gt 3 ] && echo busy\n[ $cups -lt 3 ] && echo quiet\n[ $cups -eq 5 ] && echo five",
+    "output": "busy\nfive",
+    "body": "For numbers, `[` uses short words: `-gt` greater than, `-lt` less than, `-eq` equal. A test followed by `&&` is a short if: `[ $cups -gt 3 ] && echo busy` does what `if [ $cups -gt 3 ]; then echo busy; fi` does. Why not `>`? On a command line, `>` still means \"save into a file\".",
+    "note": "gt = greater than",
+    "doodle": "star"
+  },
+  {
+    "id": "git-tests-007",
+    "type": "bug",
+    "topic": "tests",
+    "level": 1,
+    "start": "shop-week",
+    "hook": "Two cups count as busy, and a file called 3 appears.",
+    "code": "cups=2\n[ $cups > 3 ] && echo busy\nls",
+    "fix": "cups=2\n[ $cups -gt 3 ] && echo busy\nls",
+    "output": "busy\n3  menu.txt  mon.txt  prices.txt  tue.txt  wed.txt",
+    "explanation": "Inside [ ], > still saves into a file: bash made an empty file named 3 and left [ testing just 2. A test of one non-empty word counts as true. Numbers need -gt.",
+    "body": "No error, no warning: the worst kind of bug. Clean up the stray file with `rm 3`.",
+    "note": "> is still an arrow",
+    "doodle": "bug"
+  },
+  {
+    "id": "git-tests-008",
+    "type": "syntax",
+    "topic": "tests",
+    "level": 1,
+    "files": {
+      "wed.txt": "chai\nvada pav\nlassi\nsamosa\nchai\n",
+      "has.sh": "if grep -q \"$1\" wed.txt; then\n  echo \"$1: sold on Wednesday\"\nelse\n  echo \"$1: not sold\"\nfi\n"
+    },
+    "hook": "No brackets at all: grep itself can be the test.",
+    "code": "bash has.sh lassi\nbash has.sh dosa",
+    "output": "lassi: sold on Wednesday\ndosa: not sold",
+    "body": "`if` runs any command and checks its exit status: 0 means yes. `grep -q` (quiet) prints nothing; it only answers with its score, 0 when it finds a match and 1 when it doesn't. `[` is just the command most often used for the job. So anything that reports success or failure can steer an if.",
+    "note": "-q = keep quiet",
+    "doodle": "arrow"
+  },
+  {
+    "id": "git-tests-009",
+    "type": "predict",
+    "topic": "tests",
+    "level": 1,
+    "start": "shop-week",
+    "hook": "An exclamation mark flips a test inside the brackets.",
+    "code": "[ -f mon.txt ] && echo mon\n[ ! -f thu.txt ] && echo no thu",
+    "options": [
+      "mon\nno thu",
+      "mon",
+      "no thu",
+      "mon\nbash: !: event not found"
+    ],
+    "answer": "mon\nno thu",
+    "explanation": "! turns a yes into a no and a no into a yes. There's no thu.txt, so -f fails, ! makes the test pass, and echo runs.",
+    "body": "Keep a space after `!`. Glued to a word, like `!thu`, a real terminal reads it as a shortcut to an old command and answers `event not found`. With the space, `[ ! -f thu.txt ]` simply means \"there is no file called thu.txt\".",
+    "note": "! = not",
+    "doodle": "sparkle"
+  },
+  {
+    "id": "git-tests-010",
+    "type": "quiz",
+    "topic": "tests",
+    "level": 1,
+    "hook": "Print both only when mon.txt and tue.txt are both there.",
+    "options": [
+      "[ -f mon.txt ] && [ -f tue.txt ] && echo both",
+      "[ -f mon.txt && -f tue.txt ] && echo both",
+      "[ -f mon.txt ] || [ -f tue.txt ] && echo both"
+    ],
+    "answer": "[ -f mon.txt ] && [ -f tue.txt ] && echo both",
+    "explanation": "Each test is its own [ ] command, joined with &&. Inside one pair of brackets, && cuts the [ command short, so it complains about a missing ]. With ||, either file alone would be enough.",
+    "body": "`&&` means \"and then, only if that worked\", `||` means \"or else, only if that failed\". Both work between whole commands, so they go between `[ ]` tests, never inside one. The same goes for `if`: `if [ -f mon.txt ] && [ -f tue.txt ]; then`.",
+    "doodle": "tick"
+  },
+  {
+    "id": "git-tests-011",
+    "type": "quiz",
+    "topic": "tests",
+    "level": 1,
+    "hook": "Riya typed an if with no fi. Now a lone > waits.",
+    "options": [
+      "The rest of the if: type fi and press Enter",
+      "A file name to save the output into",
+      "Nothing: bash crashed, so close the window"
+    ],
+    "answer": "The rest of the if: type fi and press Enter",
+    "explanation": "An if isn't over until fi, so bash shows > (\"go on, I'm listening\") and waits for more. Type fi and Enter to finish it, or press Ctrl+C to give up on it.",
+    "body": "She typed `if [ -f menu.txt ]; then echo ok` and pressed Enter. The same `>` turns up after a `for` with no `done`, or a quote that was never closed. It's not the saving arrow, just a prompt for the next line.",
+    "note": "still listening",
+    "doodle": "speech",
+    "quirk": "On a Mac, zsh says what it's waiting for: then> instead of a plain >."
+  },
+  {
+    "id": "git-tests-012",
+    "type": "syntax",
+    "topic": "tests",
+    "level": 1,
+    "files": {
+      "mon.txt": "chai\nsamosa\nchai\nlassi\n",
+      "count.sh": "if [ -z \"$1\" ]; then\n  echo \"Usage: bash count.sh day\"\n  exit 1\nfi\nwc -l \"$1\"\n"
+    },
+    "hook": "A script that stops politely when you forget the file name.",
+    "code": "bash count.sh\necho $?\nbash count.sh mon.txt",
+    "output": "Usage: bash count.sh day\n1\n4 mon.txt",
+    "body": "`-z` asks \"is this empty?\" With nothing typed after the script, `$1` is empty, so it prints a **usage line** (how to run it) and `exit 1` stops the script right there, with a failing score. Given a day, the test fails and the script goes on to `wc -l`. Always quote `\"$1\"` in tests.",
+    "note": "-z = zero length",
+    "doodle": "train"
+  },
+  {
+    "id": "git-tests-013",
+    "type": "order",
+    "topic": "tests",
+    "level": 1,
+    "start": "shop-week",
+    "hook": "Miss thu.txt, make it, find it, then list the folder.",
+    "code": "[ -f thu.txt ] || echo missing\ntouch thu.txt\n[ -f thu.txt ] && echo found\nls",
+    "output": "missing\nfound\nmenu.txt  mon.txt  prices.txt  thu.txt  tue.txt  wed.txt",
+    "explanation": "|| runs echo only when the test fails, && only when it passes. touch makes the empty file in between, so the same test flips from failing to passing.",
+    "doodle": "squiggle"
+  },
+  {
+    "id": "git-tests-014",
+    "type": "predict",
+    "topic": "tests",
+    "level": 2,
+    "mood": "arcade",
+    "files": {
+      "tue.txt": "chai\nvada pav\nchai\nsamosa\nchai\n",
+      "has.sh": "if [ -z \"$1\" ]; then\n  echo \"Which item?\"\n  exit 1\nfi\ngrep -q \"$1\" tue.txt && echo yes\n"
+    },
+    "hook": "Boss round: one script, three runs, a sneaky || at the end.",
+    "code": "bash has.sh\nbash has.sh lassi || echo no\nbash has.sh vada",
+    "options": [
+      "Which item?\nno\nyes",
+      "Which item?\nyes",
+      "no\nyes",
+      "Which item?\nno\nno"
+    ],
+    "answer": "Which item?\nno\nyes",
+    "explanation": "No word: the usage line, then exit 1. No lassi on Tuesday, so grep fails, echo yes is skipped, and the script's score is grep's 1: || echo no runs. vada matches vada pav.",
+    "body": "A script's exit status is that of the last command it ran (or the number after `exit`). That's why `bash has.sh lassi || echo no` can react to what happened inside the script.",
+    "doodle": "game"
+  },
+  {
+    "id": "git-tests-015",
+    "type": "syntax",
+    "topic": "tests",
+    "level": 1,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: test for files, words and numbers.",
+    "code": "mkdir if-test\ncd if-test\n[ -f menu.txt ] || echo \"no menu\"\necho chai > menu.txt\nif [ -f menu.txt ]; then ls; fi\ngrep -q chai menu.txt && echo yes\nitem=chai\n[ \"$item\" = chai ] && echo 15\ncups=5\n[ $cups -gt 3 ] && echo busy\n[ ! -f thu.txt ] && echo \"no thu\"",
+    "output": "no menu\nmenu.txt\nyes\n15\nbusy\nno thu",
+    "body": "Open a terminal (Terminal on a Mac, Git Bash on Windows) and type these. Then change things and watch the answers flip: set `cups=2`, swap `chai` for `lassi`, `touch thu.txt`. Every test is a command that scores 0 or 1, and `if`, `&&` and `||` decide what runs next.",
+    "doodle": "rocket"
+  }
+]
