@@ -13,13 +13,14 @@ why, init, status, add, commit, log), 18–22 (77 cards: diff,
 remotes, pull requests, and the 8-part team-day series), and 39 facts:
 394 cards. Stage 2 (topics 27–44: terminal power tools, then Git day to
 day) is planned below. Wave 6 is written: topics 27–31 (68 cards: head,
-tail and wc, wildcards, grep, pipes, sort and uniq) and 6 facts, so the
-pack has 468 cards. Wave 7 is next: `2>`, find, scripts, shortcuts and
-the order-report series. The pack is in the app: the picker shows it, cards draw the `$ `
+tail and wc, wildcards, grep, pipes, sort and uniq) and 6 facts; wave 7
+is written: topics 32–36 (56 cards: output and errors, find, scripts,
+shortcuts, and the 6-part order-report series) and 6 facts. The pack has
+530 cards. Wave 8 is next: stash, looking back, tags, fetch, rebase. The pack is in the app: the picker shows it, cards draw the `$ `
 prompt, the starting point ("STARTING POINT" above the code) and, where a
 card shows ●●●●●●●, the pack's `maskNote`.
 
-Lessons from waves 1–6, for the next writers:
+Lessons from waves 1–7, for the next writers:
 - Check with the Git CI uses (2.56.1 in December 2026). Messages and date
   formats change between versions: 2.43 and 2.56 already differ. The checker
   prints the version it ran with.
@@ -116,7 +117,7 @@ Lessons from waves 1–6, for the next writers:
   shortcut, but a learner's terminal expands it (`"#!/bin/bash"` gives
   `event not found`). So a typed `!` outside single quotes is refused.
 - `find` lists files in the disk's order, so a shown `find` ends in
-  `| sort`; inside a repo it also lists `.git`'s object files (refused
+  `| sort` (or `| wc`, for a count); inside a repo it also lists `.git`'s object files (refused
   as ids). `which`, `man`, `ps`, `df` and `du` are refused (they depend on
   the machine). `history` prints nothing in the checker.
 - GNU pads `wc` without a file name and `uniq -c` counts (7 wide); a Mac
@@ -124,6 +125,15 @@ Lessons from waves 1–6, for the next writers:
   sorted words stay lower-case. `sort -rn` puts ties in reverse A to Z.
 - Long pipelines pass 34 characters quickly: split them with in-between
   files on order cards, or show the one-liner in options and bodies.
+- Writing a script with `echo '...' >> name.sh` eats most of a line;
+  `r=report.sh` then `>> $r` buys room. Script lines go in single quotes,
+  so `$1` and `!` reach the file untouched.
+- `--help` output is safe only for its usage line and one-line summary
+  (GNU coreutils and grep); Git's `-h` wording changes between versions.
+  `type cd` is fine, `type ls` names a machine-dependent folder.
+- Keys (Tab, arrows, Ctrl+C, q in `man`) can't run on a card: teach them
+  with quizzes and true/false cards, and claim only what holds on every
+  terminal (Windows Terminal does copy with Ctrl+C when text is selected).
 
 ## Who it's for
 
