@@ -1216,9 +1216,10 @@ def check_code(card: dict, where: str, runner: list[str], report: Report, show: 
     ctype = card["type"]
     if ctype == "order" and status == 0 and shown == card.get("output"):
         lines = code.split("\n")
+        page = page_after(stderr)  # on a browser card, a swap that leaves another page is a different program
         for first, second, swapped in order_swaps(lines):
-            s_status, s_out, _ = run_code(runner, "\n".join(swapped), reader_input(card), card.get("files"))
-            if s_status == 0 and printed(s_out) == shown:
+            s_status, s_out, s_err = run_code(runner, "\n".join(swapped), reader_input(card), card.get("files"))
+            if s_status == 0 and printed(s_out) == shown and page_after(s_err) == page:
                 report.error(where, f"{first} and {second} can swap and it still prints the same: two right answers")
     if ctype == "predict" and not expected_error and "pytest" not in card:
         if shown != card.get("answer"):

@@ -355,6 +355,14 @@ class Browser(unittest.TestCase):
             "Uncaught ReferenceError: cups is not defined\n    at HTMLButtonElement.<anonymous> (main.js:3:15)",
         )
 
+    def test_an_order_swap_that_changes_the_page_is_another_program(self):
+        # Swapping the two lines that write the page prints the same ("done") but leaves "Paid" in place of "Paid!".
+        code = "console.log('done');\nconst bill = document.querySelector('#bill');\nbill.textContent = 'Paid';\nbill.textContent += '!';"
+        html = '<p id="bill">Due</p>\n' + PAGE_END + "\n"
+        errors = check(type="order", hook="h", code=code, output="done", explanation="e", files={"index.html": html})
+        self.assertTrue(has(errors, "lines 1 and 2 can swap"), errors)
+        self.assertFalse(has(errors, "lines 3 and 4 can swap"), errors)
+
     def test_clicking_something_that_isnt_there(self):
         errors = browser("console.log(1);", "<h1>Menu</h1>", actions=[{"click": "#add"}], output="1")
         self.assertTrue(has(errors, "nothing on the page matches #add"), errors)
