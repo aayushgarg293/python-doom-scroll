@@ -356,5 +356,51 @@
     "doodle": "star",
     "hook": "querySelector copied a trick coders loved in their libraries.",
     "body": "Libraries like **jQuery** let coders find parts of a page with CSS's way of naming them, like `#bill` or `.done`, instead of long, clumsy lookups. Browser makers took the hint. By 2009, Safari, Chrome, Internet Explorer 8 and Firefox 3.5 had `querySelector` built in. Mozilla's developers said the libraries were much of the inspiration."
+  },
+  {
+    "id": "js-history-040",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "arrow",
+    "hook": "From day one, JavaScript could answer a click.",
+    "body": "When JavaScript arrived in Netscape Navigator 2.0 in 1995, one of its main jobs was reacting: checking a form before it was sent, answering a click. Event handlers like `onClick` and `onMouseOver` sat right inside the HTML tags: `<button onclick=\"…\">`. You'll still find that style on old pages today."
+  },
+  {
+    "id": "js-history-041",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "squiggle",
+    "note": "twice the work",
+    "hook": "For ten years, one browser listened to clicks its own way.",
+    "body": "On November 13, 2000, the W3C published **DOM Level 2 Events**, the rulebook that gave us `addEventListener`. Internet Explorer had its own version, `attachEvent`, and kept it. Coders often wrote each listener twice, or used a library to hide the difference, until Internet Explorer 9 finally added `addEventListener` in 2011."
+  },
+  {
+    "id": "js-history-042",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "rocket",
+    "hook": "fetch only arrived in browsers in 2015.",
+    "body": "Before it, pages loaded data with `XMLHttpRequest`, a clumsy tool from 1999 that used callbacks, not promises. Anne van Kesteren wrote the **Fetch Standard** to replace it. Chrome 42 shipped `fetch` in April 2015 and Firefox 39 that July. Built on promises, it fits `await` perfectly, which came two years later."
+  },
+  {
+    "id": "js-history-043",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "tick",
+    "hook": "Before JSON.parse, coders read data by running it as code.",
+    "body": "JSON looks like JavaScript, so early code often fed it to `eval`, which runs any text as JavaScript. That worked, but a bad server could slip real code in, and it would run. Douglas Crockford wrote a safer reader, json2.js. In 2009, the ES5 edition built `JSON.parse` and `JSON.stringify` into the language."
+  },
+  {
+    "id": "js-history-044",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "chai",
+    "hook": "Websites learned to remember you because of a shopping cart.",
+    "body": "In June 1994, Netscape was building an online shop for MCI, a phone company that didn't want its servers to remember every half-finished order. Lou Montulli's answer: let the site store a small name and value in your browser, sent back on each visit. He called it a **cookie**. `localStorage` is a newer, roomier way to keep things."
   }
 ]

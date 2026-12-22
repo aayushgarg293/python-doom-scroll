@@ -302,5 +302,34 @@
     "doodle": "book",
     "hook": "Rival browser makers write their help pages together.",
     "body": "**MDN**, short for MDN Web Docs, is where many coders look up HTML, CSS and JavaScript. It started at Mozilla, which makes Firefox. In October 2017, Microsoft, Google, Samsung and the W3C agreed to work on it together, and Microsoft pointed almost 8,000 of its own help pages to MDN instead."
+  },
+  {
+    "id": "js-world-034",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "chai",
+    "note": "short and stout",
+    "hook": "One web error code says: I'm a teapot.",
+    "body": "On April 1, 1998, as an April Fools' joke, an internet standards document described a protocol for controlling coffee pots. Ask a teapot to brew coffee, it said, and it answers **418 I'm a teapot**. In 2017, an expert asked Node.js and others to drop 418. Coders protested, it stayed, and it's now reserved forever."
+  },
+  {
+    "id": "js-world-035",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "question",
+    "note": "myth busted",
+    "hook": "The 404 error isn't named after a room at CERN.",
+    "body": "A popular story says the web's first files sat in room 404 at CERN, and a missing one meant \"Room 404: not found\". It isn't true. Robert Cailliau, who built the web with Tim Berners-Lee, has said the number wasn't a room. 404 is simply the code the web's rules give to \"Not Found\"."
+  },
+  {
+    "id": "js-world-036",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "heart",
+    "hook": "Browsers stop pages from reading other sites, on purpose.",
+    "body": "Since Netscape Navigator 2 in 1995, browsers follow the **same-origin policy**: a page's script can read data only from its own site. Otherwise any page you visit could read your email from a site where you're logged in. A site can let others in, with a rule called **CORS**, which is why `fetch` works for some sites and not others."
   }
 ]

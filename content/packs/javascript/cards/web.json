@@ -323,5 +323,24 @@
     "doodle": "train",
     "hook": "Old versions of websites live on in a giant library.",
     "body": "The **Internet Archive**, a non-profit library started by Brewster Kahle in 1996, began saving copies of web pages that year. In October 2001 it opened the **Wayback Machine**: type a website's address and pick a date to see the page as it looked then. Many early sites survive only there."
+  },
+  {
+    "id": "js-web-036",
+    "type": "fact",
+    "topic": "web",
+    "level": 1,
+    "doodle": "sparkle",
+    "hook": "Google's search box started guessing in December 2004.",
+    "body": "Kevin Gibbs, an engineer at Google, built **Google Suggest** in his 20% time, the part of the week Google let engineers spend on their own ideas. It launched on December 10, 2004: each letter you typed set off a quiet request in the background, and guesses dropped down below the box. Today it's called Autocomplete."
+  },
+  {
+    "id": "js-web-037",
+    "type": "fact",
+    "topic": "web",
+    "level": 1,
+    "doodle": "train",
+    "note": "scroll with purpose",
+    "hook": "The man who invented infinite scroll wishes he'd thought harder.",
+    "body": "In 2006, designer Aza Raskin came up with **infinite scroll**: when you near the bottom, more loads, so you never click \"next page\". It made browsing easier, and spread everywhere. He later said he regrets not thinking more about how it would be used. This app scrolls too, but it ends every swipe with something learned."
   }
 ]
