@@ -30,6 +30,6 @@ export function packWords(manifest: PackManifest): PackWords {
     nothing: table ? 'returns no table' : 'prints nothing',
     errorShort: table ? 'refused' : 'crashes',
     errorSentence: (error) => line.replace('{name}', manifest.name).replace('{error}', error),
-    says: `${manifest.name} says`,
+    says: manifest.says ?? `${manifest.name} says`,
   };
 }

@@ -135,6 +135,8 @@ export interface PackManifest {
   outputFormat?: 'text' | 'table';
   /** The sentence under a wrong answer when the code fails; {name} is the pack's name. Default "{name} stops with a {error}." */
   errorLine?: string;
+  /** Over a crash message as the code's runner prints it, when that isn't the pack's name: "Node says". Default "{name} says". */
+  says?: string;
   /** Card labels this pack words differently, e.g. { "predict": "What does this return?" }. */
   labels?: Partial<Record<LabelKey, string>>;
   /** The .sql files that build the tables every card's code runs on (SQL packs). */

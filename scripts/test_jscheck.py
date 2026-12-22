@@ -150,6 +150,7 @@ class OtherCards(unittest.TestCase):
 
     def test_python_only_fields_are_refused(self):
         errors = syntax("console.log(1);", "1", stdin="5")
+        self.assertTrue(has(errors, "Node has no input()"))
         self.assertTrue(has(errors, "'stdin' isn't for JavaScript cards"))
         for field in ("pytest", "mypy", "memory", "version"):
             errors = syntax("console.log(1);", "1", **{field: "x"})
@@ -164,6 +165,57 @@ class OtherCards(unittest.TestCase):
         report = Report()
         vc.check_runner_fields({"type": "trace"}, "t", "javascript", report)
         self.assertTrue(has(report.errors, "trace cards are checked by tracing a Python run"))
+
+
+@unittest.skipIf(vc.node_path() is None, "Node isn't installed")
+class NodeSays(unittest.TestCase):
+    CODE = "function total(cups) {\n  return cup * 15;\n}\nconsole.log(total(2));"
+    SAYS = (
+        "main.js:2\n"
+        "  return cup * 15;\n"
+        "  ^\n"
+        "\n"
+        "ReferenceError: cup is not defined\n"
+        "    at total (main.js:2:3)\n"
+        "    at Object.<anonymous> (main.js:4:13)"
+    )
+
+    def crash(self, traceback: str, code: str | None = None) -> list[str]:
+        return predict(code or self.CODE, "Error", error="ReferenceError", traceback=traceback)
+
+    def test_what_node_prints_passes(self):
+        self.assertEqual(self.crash(self.SAYS), [])
+
+    def test_node_own_frames_folders_and_version_are_trimmed(self):
+        real = vc.card_traceback(JS, {}, self.CODE)
+        self.assertEqual(real, self.SAYS)
+        self.assertNotIn("node:internal", real)
+        self.assertNotIn("Node.js v", real)
+        self.assertNotIn("card-", real)
+
+    def test_a_wrong_traceback_shows_the_real_one(self):
+        errors = self.crash(self.SAYS.replace("main.js:2:3", "main.js:9:9"))
+        self.assertTrue(has(errors, "differs from what Node prints"), errors)
+        self.assertTrue(has(errors, "at total (main.js:2:3)"), errors)
+
+    def test_a_crash_inside_a_promise(self):
+        code = "async function load() {\n  throw new Error('No chai left');\n}\nload();"
+        real = vc.card_traceback(JS, {}, code)
+        self.assertIn("Error: No chai left\n    at load (main.js:2:9)", real)
+        self.assertEqual(check(type="predict", code=code, options=["Error", "x"], answer="Error",
+                               explanation="e", error="Error", traceback=real), [])
+
+    def test_a_module_file_keeps_its_name(self):
+        files = {"menu.js": "module.exports = { price: (item) => item.cost };\n"}
+        code = "const { price } = require('./menu.js');\nconsole.log(price(null));"
+        real = vc.card_traceback(JS, {"files": files}, code)
+        self.assertIn("at price (menu.js:1:42)", real)
+
+    def test_the_error_line_must_be_there(self):
+        report = Report()
+        card = {"type": "predict", "code": self.CODE, "error": "TypeError", "traceback": self.SAYS}
+        vc.check_fields(card, "t", {"basics"}, report)
+        self.assertTrue(has(report.errors, "must hold the TypeError line"), report.errors)
 
 
 class Blocks(unittest.TestCase):

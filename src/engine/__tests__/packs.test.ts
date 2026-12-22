@@ -85,6 +85,11 @@ describe('packWords', () => {
     expect(table.errorSentence('unknown column')).toBe('The database refuses: unknown column.');
   });
 
+  it('names who prints a crash: the pack, unless it says otherwise', () => {
+    expect(packWords(pack().manifest).says).toBe('Pack says');
+    expect(packWords(pack({ says: 'Node says' }).manifest).says).toBe('Node says');
+  });
+
   it("lets a pack rename a card label, in each look's own style", () => {
     const labels = { predict: 'What does this return?' };
     expect(skinFor(undefined, 'haldi', labels).labels.predict).toBe('WHAT DOES THIS RETURN?');

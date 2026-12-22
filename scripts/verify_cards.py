@@ -90,7 +90,10 @@ For each pack in content/packs/<id>/ this script:
     using Math.random, setTimeout, setInterval or Date runs several times and
     must print the same each time. A true/false proof prints true or false.
     Node's major version must be NODE_MAJOR (an error in CI, a warning
-    elsewhere), since console.log's formatting can change between versions;
+    elsewhere), since console.log's formatting can change between versions.
+    A `traceback` is what Node prints as the code crashes (the prelude steps
+    aside for that run), compared exactly once the card's folder is trimmed
+    from paths and Node's own frames and version line are left out;
   * SQL packs ("runner": "sql"): loads the pack's dataset and runs every
     card's SQL on a fresh in-memory copy of it, with SQLite as the reference
     and cross-checks that the result is the same in the ways PostgreSQL and
@@ -212,8 +215,8 @@ JS_ERROR_MARK = re.compile(r"^@@card-error (.+)$", re.M)
 # JavaScript that can print differently from run to run: random numbers, timers, the clock.
 JS_UNSTEADY = re.compile(r"\bMath\.random\b|\bset(?:Timeout|Interval)\b|\bDate\b|\bperformance\b")
 NODE_MAJOR = 26  # CI pins this Node version (.github/workflows); console.log's formatting can change between majors
-# Fields a JavaScript card can't use: Node has no input(), and tracebacks are Python's.
-NOT_FOR_JS = {"stdin", "traceback", "pytest", "mypy", "memory", "version"}
+# Fields a JavaScript card can't use: Node has no input(), and the rest are Python tools.
+NOT_FOR_JS = {"stdin", "pytest", "mypy", "memory", "version"}
 # Runners checked by their own module instead of a command line.
 SQL_RUNNER = "sql"
 
@@ -255,10 +258,16 @@ ECHO_PRELUDE = (
 
 
 def run_once(
-    runner: list[str], code: str, stdin: str | None, files: dict | None, seed: int | None = None
+    runner: list[str],
+    code: str,
+    stdin: str | None,
+    files: dict | None,
+    seed: int | None = None,
+    plain_crash: bool = False,
 ) -> tuple[int, str, str]:
     """Run code in a fresh temporary folder holding the card's files.
-    Returns (exit code, stdout, stderr); exit code -1 means it timed out."""
+    Returns (exit code, stdout, stderr); exit code -1 means it timed out.
+    plain_crash (JavaScript): let Node print a crash its own way, as a learner sees it."""
     if seed is not None and runner == RUNNERS["python"]:
         code = f"import random as _r\n_r.seed({int(seed)})\ndel _r\n" + code
     if stdin is not None and runner == RUNNERS["python"]:
@@ -270,8 +279,10 @@ def run_once(
     command, env = [*runner, code], None
     if runner is JS_RUNNER:
         command = [node_path() or "node", "--require", str(JS_PRELUDE), "main.js"]
-        env = {k: v for k, v in os.environ.items() if k not in ("FORCE_COLOR", "NODE_OPTIONS", "CARD_SEED")}
+        env = {k: v for k, v in os.environ.items() if k not in ("FORCE_COLOR", "NODE_OPTIONS", "CARD_SEED", "CARD_PLAIN_CRASH")}
         env.update({"NO_COLOR": "1", "TZ": "UTC"})
+        if plain_crash:
+            env["CARD_PLAIN_CRASH"] = "1"
         if seed is not None:
             env["CARD_SEED"] = str(int(seed))
     with tempfile.TemporaryDirectory(prefix="card-") as folder:
@@ -407,8 +418,28 @@ def clean_traceback(stderr: str) -> str:
     return "\n".join(out)
 
 
+# Node's crash report names files by where they are; a card's folder is a temporary card-… one.
+CARD_FOLDER = re.compile(r"(?:file://)?(?:/[^/\s()]+)*/card-[^/\s()]+/")
+NODE_OWN_FRAME = re.compile(r"^\s+at (?:.*\()?node:")
+NODE_VERSION_LINE = re.compile(r"^Node\.js v[0-9.]+$")
+
+
+def clean_node_says(stderr: str) -> str:
+    """What Node prints as code crashes, as a learner sees it after `node main.js`: plain file names,
+    and none of Node's own frames (node:internal/…) or its closing version line, which change with Node."""
+    out = []
+    for line in stderr.rstrip("\n").split("\n"):
+        if NODE_OWN_FRAME.match(line) or NODE_VERSION_LINE.match(line):
+            continue
+        out.append(CARD_FOLDER.sub("", line))
+    return "\n".join(out).strip("\n")
+
+
 def card_traceback(runner: list[str], card: dict, code: str) -> str:
     """The cleaned traceback of a card's code, or '' if it runs without crashing."""
+    if runner is JS_RUNNER:
+        status, _, stderr = run_once(runner, code, None, card.get("files"), card.get("seed"), plain_crash=True)
+        return clean_node_says(stderr) if status not in (0, -1) else ""
     files = dict(card.get("files") or {})
     files["main.py"] = code
     status, _, stderr = run_once(runner, TRACEBACK_WRAPPER, card.get("stdin"), files, card.get("seed"))
@@ -620,11 +651,12 @@ def check_fields(card: dict, where: str, topic_ids: set[str], report: Report) ->
     if "traceback" in card:
         tb = card["traceback"]
         if not isinstance(tb, str) or not tb.strip():
-            report.error(where, "'traceback' must be the error message Python prints, as text")
+            report.error(where, "'traceback' must be the error message the language prints, as text")
         elif not isinstance(card.get("code"), str) or not card.get("error"):
             report.error(where, "'traceback' needs 'code' and the 'error' it ends in")
-        elif not tb.rstrip().split("\n")[-1].startswith(str(card["error"])):
-            report.error(where, f"'traceback' must end with the {card['error']} line")
+        elif not any(line.startswith(str(card["error"])) for line in tb.split("\n")):
+            # Python ends with the error line; Node puts it above the "at …" lines saying where it happened.
+            report.error(where, f"'traceback' must hold the {card['error']} line")
         if ctype in {"order", "cover", "fact"}:
             report.error(where, f"a {ctype} card can't show a traceback")
         if "main.py" in (card.get("files") or {}):
@@ -1118,7 +1150,7 @@ def check_code(card: dict, where: str, runner: list[str], report: Report, show: 
     shown = printed(stdout)
     if show:
         print(f"--- {where}\n{shown}" + (f"\n[crashed: {error_name(stderr)}]" if status != 0 else ""))
-        if status > 0 and runner is not JS_RUNNER:
+        if status > 0:
             print("[traceback]\n" + card_traceback(runner, card, code))
 
     if status == -1:
@@ -1131,10 +1163,10 @@ def check_code(card: dict, where: str, runner: list[str], report: Report, show: 
             report.error(where, f"code was meant to crash with {expected_error}, but it ran fine and printed {shown!r}")
         elif error_name(stderr) != expected_error:
             report.error(where, f"code crashed with {error_name(stderr) or 'unknown error'}, not {expected_error}")
-        elif isinstance(card.get("traceback"), str) and runner is not JS_RUNNER:
+        elif isinstance(card.get("traceback"), str):
             real = card_traceback(runner, card, code)
             if real != card["traceback"].rstrip("\n"):
-                report.error(where, f"the traceback differs from what Python prints, which is:\n{real}")
+                report.error(where, f"the traceback differs from what {language(runner)} prints, which is:\n{real}")
     elif status != 0:
         report.error(where, f"code crashed: {last_error_line(stderr, status)}")
         return
@@ -1221,6 +1253,8 @@ def check_manifest_look(pack: dict, where_pack: str, report: Report) -> None:
         report.error(where_pack, f"'outputFormat' must be one of {sorted(OUTPUT_FORMATS)}")
     if "errorLine" in pack and (not isinstance(pack["errorLine"], str) or "{error}" not in pack["errorLine"]):
         report.error(where_pack, "'errorLine' must be text containing {error}")
+    if "says" in pack and (not isinstance(pack["says"], str) or not 1 <= word_count(pack["says"]) <= 3):
+        report.error(where_pack, "'says' (over a crash message, e.g. \"Node says\") must be text of 1 to 3 words")
     labels = pack.get("labels")
     if labels is not None:
         if not isinstance(labels, dict) or not all(isinstance(v, str) and v.strip() for v in labels.values()):
@@ -1241,7 +1275,7 @@ def check_runner_fields(card: dict, where: str, runner_name: str | None, report:
                 "mypy": "mypy checks Python types",
                 "memory": "memory pictures are drawn from a Python run",
                 "version": "the version stamp is for Python's version-bound output",
-            }.get(field, "tracebacks are Python's")
+            }.get(field, "it's for Python cards")
             report.error(where, f"'{field}' isn't for JavaScript cards: {why}")
         if card.get("type") == "pick":
             report.error(where, "pick cards are checked with ruff, a Python tool: not for JavaScript cards yet")

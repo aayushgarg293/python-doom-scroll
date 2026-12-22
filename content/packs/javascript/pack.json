@@ -8,6 +8,7 @@
     "gulabi"
   ],
   "runner": "javascript",
+  "says": "Node says",
   "idPrefix": "js-",
   "topics": [
     {

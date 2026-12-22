@@ -82,10 +82,13 @@ for the browser (a later stage) or Node.
    `console.log`'s formatting can change between major versions. The checker
    refuses to vouch for JavaScript cards on another major: an error in CI, a
    warning on a laptop.
-10. Python-only fields are refused in a JavaScript pack: `stdin`,
-    `traceback`, `pytest`, `mypy`, `memory` and the `version` stamp, along
-    with pick and trace cards (a JavaScript version of the "PYTHON SAYS"
-    terminal can come with topic 13 if it earns its place).
+10. Python-only fields are refused in a JavaScript pack: `stdin`, `pytest`,
+    `mypy`, `memory` and the `version` stamp, along with pick and trace cards.
+11. **"NODE SAYS"** (added after wave 5): a card's `traceback` is what Node
+    prints as the code crashes, shown as a little terminal like the Python
+    pack's. The checker runs the code again without the prelude's crash
+    report, trims the card's folder from paths, drops Node's own
+    `node:internal` frames and its `Node.js v26…` line, and compares exactly.
 
 All the existing checks still apply: ids, required fields, duplicate hooks,
 word limits, **34 characters a line, 7 lines** (try-it cards 12), options

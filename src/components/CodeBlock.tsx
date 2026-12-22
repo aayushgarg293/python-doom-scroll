@@ -1,5 +1,6 @@
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
+import { crashLineRoles } from '../engine/crash';
 import { showTabs, tokenizeLine } from '../engine/highlight';
 import { parseTable } from '../engine/table';
 import { typedLines } from '../engine/typed';
@@ -255,7 +256,7 @@ interface TracebackProps {
   compact?: boolean;
 }
 
-/** The lines the language prints when the code crashes, as a little terminal: the last line (the error) stands out. */
+/** The lines the language prints when the code crashes, as a little terminal: the error line stands out. */
 export function TracebackBlock({ traceback, skin, compact }: TracebackProps) {
   const { words } = usePackLook();
   const look =
@@ -265,6 +266,7 @@ export function TracebackBlock({ traceback, skin, compact }: TracebackProps) {
         ? { bg: '#FFF9EA', edge: '#C8372D', text: '#1F1A16', dim: 'rgba(31,26,22,0.55)', error: '#C8372D', label: 'The error' }
         : { bg: ink, edge: '#FF6B57', text: cream, dim: 'rgba(246,235,214,0.55)', error: '#FF9C85', label: words.says.toUpperCase() };
   const lines = traceback.replace(/\n+$/, '').split('\n');
+  const roles = crashLineRoles(lines);
   return (
     <View
       style={[
@@ -286,17 +288,16 @@ export function TracebackBlock({ traceback, skin, compact }: TracebackProps) {
         {look.label}
       </Text>
       {lines.map((line, i) => {
-        const last = i === lines.length - 1;
-        // "Traceback (most recent call last):" and the File lines are signposts; the code lines and the error are the story.
-        const signpost = line.startsWith('Traceback') || line.startsWith('  File ');
+        // Where it happened (signposts) dims; the code lines and the error are the story.
+        const role = roles[i];
         return (
           <Text
             key={i}
             style={[
               styles.tracebackText,
               compact && styles.tracebackTextCompact,
-              { color: last ? look.error : signpost ? look.dim : look.text },
-              last && styles.tracebackLast,
+              { color: role === 'error' ? look.error : role === 'signpost' ? look.dim : look.text },
+              role === 'error' && styles.tracebackLast,
             ]}
           >
             {line === '' ? ' ' : showTabs(line)}

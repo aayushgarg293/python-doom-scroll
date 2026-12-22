@@ -9,8 +9,12 @@ function report(error) {
   process.stderr.write(`\n@@card-error ${name}\n`);
   process.exit(70);
 }
-process.on('uncaughtException', report);
-process.on('unhandledRejection', report);
+// For a card's `traceback` the checker runs the code again with CARD_PLAIN_CRASH set, and Node
+// prints the crash its own way, as a learner sees it.
+if (process.env.CARD_PLAIN_CRASH !== '1') {
+  process.on('uncaughtException', report);
+  process.on('unhandledRejection', report);
+}
 
 // Cards with a `seed`: Math.random gives one fixed sample run (mulberry32).
 const seed = process.env.CARD_SEED;
