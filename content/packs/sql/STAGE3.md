@@ -10,7 +10,7 @@ bulk**, SQL's **sharp corners**, and a look **inside** the database at how a
 query really runs. It ends with mini projects. The writers work from this
 file, so change it here first.
 
-**Status:** approved (open questions answered with the defaults below). Waves 10–11 are written: topics 22–25 (89 cards) and 16 facts, 725 cards in the pack. Wave 12 (topics 26–27) is being written.
+**Status:** approved (open questions answered with the defaults below). Waves 10–12 are written: topics 22–27 (135 cards) and 24 facts, 779 cards in the pack.
 
 ## What stays the same
 
@@ -299,6 +299,13 @@ explained the label as "camp days missed so far", showed Meera and Riya both
 getting label 1 (its boss), Riya's 95 and 90 minutes per streak, and her
 longest streak with LIMIT 1. Every student's longest streak (two GROUP BY
 steps) was only a quiz there, so the series can build it for real.
+
+Org chart must build on topic 26 the same way: topic 26 already walked down
+from Mrs Iyer with a level (`lvl`), listed everyone under Mr Khan, climbed
+from Mr Das (and from Mr Bose, as a bug), showed Ms Pillai's text path (the
+one quirk card), and counted each head's team (its boss: Mr Khan 3, Ms Rao
+1). Left for the series: everyone's chain to the top, each level's
+headcount, the deepest person, and a guard counter on real data.
 
 ---
 
