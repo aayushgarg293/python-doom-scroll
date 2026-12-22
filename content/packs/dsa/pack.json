@@ -220,6 +220,36 @@
         "peacock",
         "gulabi"
       ]
+    },
+    {
+      "id": "intervals",
+      "title": "Intervals",
+      "order": 22,
+      "colors": [
+        "mint",
+        "sindoor",
+        "neel"
+      ]
+    },
+    {
+      "id": "unionfind",
+      "title": "Union-find",
+      "order": 23,
+      "colors": [
+        "gulabi",
+        "cobalt",
+        "mint"
+      ]
+    },
+    {
+      "id": "ranges",
+      "title": "Range queries",
+      "order": 24,
+      "colors": [
+        "haldi",
+        "neel",
+        "gulabi"
+      ]
     }
   ],
   "sprinkleTopics": [
@@ -271,6 +301,9 @@
     "cards/19-dp2.json",
     "cards/20-bits.json",
     "cards/21-tries.json",
+    "cards/22-intervals.json",
+    "cards/23-unionfind.json",
+    "cards/24-ranges.json",
     "cards/history.json",
     "cards/world.json"
   ],
