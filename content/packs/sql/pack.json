@@ -21,7 +21,8 @@
     "data/matches.sql",
     "data/exams.sql",
     "data/practice.sql",
-    "data/topups.sql"
+    "data/topups.sql",
+    "data/staff.sql"
   ],
   "topics": [
     {
@@ -253,6 +254,46 @@
         "mint",
         "sindoor"
       ]
+    },
+    {
+      "id": "moving",
+      "title": "Moving windows",
+      "order": 24,
+      "colors": [
+        "cobalt",
+        "haldi",
+        "mint"
+      ]
+    },
+    {
+      "id": "streaks",
+      "title": "Streaks",
+      "order": 25,
+      "colors": [
+        "sindoor",
+        "peacock",
+        "gulabi"
+      ]
+    },
+    {
+      "id": "trees",
+      "title": "Trees and recursive queries",
+      "order": 26,
+      "colors": [
+        "mint",
+        "neel",
+        "haldi"
+      ]
+    },
+    {
+      "id": "bulk",
+      "title": "Changing data in bulk",
+      "order": 27,
+      "colors": [
+        "gulabi",
+        "cobalt",
+        "peacock"
+      ]
     }
   ],
   "sprinkleTopics": [
@@ -302,6 +343,10 @@
     "cards/21-projects-4-health.json",
     "cards/22-pivot.json",
     "cards/23-dates.json",
+    "cards/24-moving.json",
+    "cards/25-streaks.json",
+    "cards/26-trees.json",
+    "cards/27-bulk.json",
     "cards/history.json",
     "cards/world.json"
   ],

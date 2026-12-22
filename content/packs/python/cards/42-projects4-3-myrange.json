@@ -1,0 +1,145 @@
+[
+  {
+    "id": "py-projects4-myrange-01",
+    "type": "quiz",
+    "topic": "projects4",
+    "series": "myrange",
+    "level": 2,
+    "doodle": "idea",
+    "hook": "Upto(3) should stop after 2. What does a 4th next() give?",
+    "code": "from upto import Upto\nseats = Upto(3)\nprint(next(seats), next(seats))\nprint(next(seats), next(seats))",
+    "files": {
+      "upto.py": "class Upto:\n    def __init__(self, end):\n        self.at, self.end = 0, end\n    def __next__(self):\n        seat = self.at\n        self.at += 1\n        return seat\n"
+    },
+    "options": [
+      "3",
+      "Error",
+      "None",
+      "0"
+    ],
+    "explanation": "__next__ never looks at end, so the fourth call hands out 3, and more calls would go on forever. An iterator must say \"no more\" itself, by raising StopIteration.",
+    "body": "This series builds `range` by hand. `Upto` is a bookmark: `__init__` stores where it stands (`at`) and where to stop (`end`). `next(seats)` calls its `__next__`, which notes the seat, steps on and hands the seat back.",
+    "output": "0 1\n2 3",
+    "answer": "3"
+  },
+  {
+    "id": "py-projects4-myrange-02",
+    "type": "truefalse",
+    "topic": "projects4",
+    "series": "myrange",
+    "level": 3,
+    "note": "two things missing",
+    "hook": "Add an __iter__ that returns self, and this prints 0, 1, 2.",
+    "code": "from upto import Upto\nfor seat in Upto(3):\n    print(seat)",
+    "files": {
+      "upto.py": "class Upto:\n    def __init__(self, end):\n        self.at, self.end = 0, end\n    def __next__(self):\n        seat = self.at\n        self.at += 1\n        return seat\n"
+    },
+    "error": "TypeError",
+    "answer": "False",
+    "proof": "from upto import Upto\nclass Looped(Upto):\n    def __iter__(self):\n        return self\nseen = []\nfor seat in Looped(3):\n    seen.append(seat)\n    if len(seen) > 10:\n        break\nprint(seen == [0, 1, 2])\n",
+    "explanation": "__iter__ fixes the crash: for gets its bookmark. But __next__ never checks end, so the loop would print 0, 1, 2, 3… forever. __next__ must also raise StopIteration once at reaches end.",
+    "body": "A `for` loop calls `iter()` on what you give it, then `next()` again and again until `StopIteration` comes. Upto has no `__iter__`, so the loop stops before it starts. An iterator's `__iter__` is one line, `return self`: it is its own bookmark."
+  },
+  {
+    "id": "py-projects4-myrange-03",
+    "type": "syntax",
+    "topic": "projects4",
+    "series": "myrange",
+    "level": 2,
+    "hook": "Everything Upto still needs, done in five lines with yield.",
+    "code": "def upto(end):\n    at = 0\n    while at < end:\n        yield at\n        at += 1\nfor seat in upto(3):\n    print(seat)",
+    "output": "0\n1\n2",
+    "body": "Finished, the class would need `__iter__` returning `self` and a stop check raising StopIteration: eleven lines in all. A generator does the lot. The paused function keeps `at` between calls, no `self` needed; `for` works straight away; and when the function ends, Python raises StopIteration for you."
+  },
+  {
+    "id": "py-projects4-myrange-04",
+    "type": "trace",
+    "topic": "projects4",
+    "series": "myrange",
+    "level": 2,
+    "hook": "Start 0, stop 10, step 3. How far does at get?",
+    "code": "def my_range(at, stop, step):\n    while at < stop:\n        yield at\n        at += step\nseats = list(my_range(0, 10, 3))",
+    "watch": [
+      "at"
+    ],
+    "rows": [
+      [
+        "0"
+      ],
+      [
+        "3"
+      ],
+      [
+        "6"
+      ],
+      [
+        "9"
+      ],
+      [
+        "12"
+      ]
+    ],
+    "blank": [
+      4,
+      0
+    ],
+    "options": [
+      "9",
+      "10",
+      "12",
+      "15"
+    ],
+    "answer": "12",
+    "explanation": "at goes 0, 3, 6, 9, then 12. The check 12 < 10 fails, so the generator ends right there: 12 is never handed out, and seats is [0, 3, 6, 9].",
+    "body": "Now it takes all three numbers, like the real one, so it's called `my_range`. The first number goes straight into `at`: where it starts is where it stands. `at += step` makes each jump. The table shows `at` at the end of each pass of the `while`."
+  },
+  {
+    "id": "py-projects4-myrange-05",
+    "type": "bug",
+    "topic": "projects4",
+    "series": "myrange",
+    "level": 2,
+    "note": "islice stops the runaway",
+    "hook": "my_range(0, 10, 3) should stop at 9. It never stops.",
+    "code": "from itertools import islice\ndef my_range(at, stop, step):\n    while at != stop:\n        yield at\n        at += step\nseats = my_range(0, 10, 3)\nprint(list(islice(seats, 6)))",
+    "fix": "from itertools import islice\ndef my_range(at, stop, step):\n    while at < stop:\n        yield at\n        at += step\nseats = my_range(0, 10, 3)\nprint(list(islice(seats, 6)))",
+    "output": "[0, 3, 6, 9, 12, 15]",
+    "explanation": "at jumps from 9 straight to 12, so it is never exactly 10 and != never turns False. < stops at anything 10 or past. Here islice takes just 6 numbers, so the card can end."
+  },
+  {
+    "id": "py-projects4-myrange-06",
+    "type": "predict",
+    "topic": "projects4",
+    "series": "myrange",
+    "level": 2,
+    "hook": "Yours against the real range: add each one up twice.",
+    "code": "from myrange import my_range\nreal = range(0, 9, 3)\nmine = my_range(0, 9, 3)\nprint(sum(real), sum(real))\nprint(sum(mine), sum(mine))",
+    "files": {
+      "myrange.py": "def my_range(at, stop, step):\n    while at < stop:\n        yield at\n        at += step\n"
+    },
+    "options": [
+      "9 9\n9 9",
+      "9 9\n9 0",
+      "9 0\n9 0",
+      "9 9\nError"
+    ],
+    "answer": "9 9\n9 0",
+    "explanation": "A range is a recipe: every loop over it gets a fresh iterator, starting again at 0. Yours is a generator, one bookmark, used up after one trip, so the second sum gets nothing: 0.",
+    "body": "The real `range` does more without making a single number: `len(real)` is 3 and `real[1]` is 3, both worked out from start, stop and step. `len(mine)` is a TypeError: a generator can't know how many until it has run."
+  },
+  {
+    "id": "py-projects4-myrange-07",
+    "type": "syntax",
+    "topic": "projects4",
+    "series": "myrange",
+    "level": 2,
+    "doodle": "rocket",
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your own range, finished. Type it and check it against range.",
+    "code": "def my_range(at, stop, step=1):\n    while at < stop:\n        yield at\n        at += step\n\nfor seat in my_range(1, 10, 4):\n    print(\"seat\", seat)\n\nprint(list(my_range(0, 3)))\nprint(list(range(0, 3)))",
+    "output": "seat 1\nseat 5\nseat 9\n[0, 1, 2]\n[0, 1, 2]",
+    "body": "Save it as `my_range.py` and run it. `step=1` is a default, so two numbers work too. Then play: compare it with `range` on new numbers. Try `my_range(5, 0, -1)`: the real `range(5, 0, -1)` counts down, but yours gives `[]`. Can you fix the check for negative steps?"
+  }
+]

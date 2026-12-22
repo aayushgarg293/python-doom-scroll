@@ -10,7 +10,7 @@ bulk**, SQL's **sharp corners**, and a look **inside** the database at how a
 query really runs. It ends with mini projects. The writers work from this
 file, so change it here first.
 
-**Status:** approved (open questions answered with the defaults below). Wave 10 is written: topics 22–23 (44 cards) and 8 facts, 672 cards in the pack.
+**Status:** approved (open questions answered with the defaults below). Waves 10–12 are written: topics 22–27 (135 cards) and 24 facts, 779 cards in the pack.
 
 ## What stays the same
 
@@ -113,6 +113,12 @@ file, so change it here first.
     SQLite and DuckDB; MySQL writes `ON DUPLICATE KEY UPDATE`. Allowed only
     with a quirk. `UPDATE ... FROM` likewise (MySQL joins instead); an UPDATE
     with a subquery works everywhere.
+    MySQL also refuses an UPDATE or DELETE whose subquery reads the table
+    being changed, and `RETURNING` and `MERGE`; the checker flags all three.
+  - Text paths in a recursive query (wave 12): `CONCAT(path, ' > ', name)`
+    inside `WITH RECURSIVE` runs in SQLite and DuckDB, but PostgreSQL wants the
+    start part's type cast and MySQL cuts the text to the start part's length.
+    Only on a quirk card; depth numbers work everywhere.
   - `IS DISTINCT FROM` (wave 13): MySQL writes `<=>`. Allowed only with a
     quirk.
 
@@ -288,6 +294,19 @@ result. Boss: put a query's clauses in the order the database works them out.
 As in stage 2: each part stands alone and adds one step (`added` marks new
 lines); the finale is a try-it that makes its own small table.
 
+Camp streaks must build on topic 25 without repeating it: topic 25 already
+explained the label as "camp days missed so far", showed Meera and Riya both
+getting label 1 (its boss), Riya's 95 and 90 minutes per streak, and her
+longest streak with LIMIT 1. Every student's longest streak (two GROUP BY
+steps) was only a quiz there, so the series can build it for real.
+
+Org chart must build on topic 26 the same way: topic 26 already walked down
+from Mrs Iyer with a level (`lvl`), listed everyone under Mr Khan, climbed
+from Mr Das (and from Mr Bose, as a bug), showed Ms Pillai's text path (the
+one quirk card), and counted each head's team (its boss: Mr Khan 3, Ms Rao
+1). Left for the series: everyone's chain to the top, each level's
+headcount, the deepest person, and a guard counter on real data.
+
 ---
 
 ## Facts for stage 3
@@ -311,6 +330,18 @@ Told in wave 10 (don't repeat): Lotus Improv and the PivotTable
 (052), Unix time from 1970 (053), India's one time zone (world-049), the
 year 2038 problem (050), USS Yorktown's divide by zero (051), Excel's 29
 February 1900 (052).
+
+Told in wave 11: DiMaggio's 56-game streak (history-054), Gehrig and
+Ripken's games in a row (055), Galton and the percentile (056), Nightingale's
+wedge charts (057), the 200-day moving average (world-053), WMO climate
+normals (054), WHO growth-chart percentiles (055), Alastair Cook's 159 Tests
+in a row (056).
+
+Told in wave 12: the bridges of Königsberg (history-058), Linnaeus's tree
+of nature (059), McCallum's 1855 railway org chart (060), Dijkstra's
+twenty-minute invention (061), Google's "Did you mean: recursion"
+(world-057), India's PIN codes as a tree (058), Knight Capital's 2012
+deployment (059), Toy Story 2's deleted files (060).
 
 ## Not in stage 3
 

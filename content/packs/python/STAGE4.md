@@ -6,7 +6,7 @@ By now the reader writes, tests and tidies real programs. Stage 4 opens the bonn
 
 These are the questions that turn "it works, somehow" into "I know *why* it works", and they're asked in every interview that goes past the basics. The writers work from this file, so make changes here first.
 
-**Status:** approved by Aayush (the full nine topics, with memory pictures). Wave 13 (memory pictures, topics 34–35, 7 facts), wave 14 (version stamps, topics 36–37, 8 facts), wave 15 (trace cards, topics 38–39, 8 facts) and wave 16 (topics 40–41, 8 facts) bring the pack to 1,331 cards.
+**Status:** approved by Aayush (the full nine topics, with memory pictures). Wave 13 (memory pictures, topics 34–35, 7 facts), wave 14 (version stamps, topics 36–37, 8 facts), wave 15 (trace cards, topics 38–39, 8 facts), wave 16 (topics 40–41, 8 facts) and wave 17 (topic 42's four project series, 8 facts) bring the pack to 1,367 cards. **Stage 4 is done**, except its cover illustration, which waits on a Codex image (prompt in `art/BRIEF.md`).
 
 ## What stays the same
 
