@@ -331,5 +331,15 @@
     "doodle": "heart",
     "hook": "Browsers stop pages from reading other sites, on purpose.",
     "body": "Since Netscape Navigator 2 in 1995, browsers follow the **same-origin policy**: a page's script can read data only from its own site. Otherwise any page you visit could read your email from a site where you're logged in. A site can let others in, with a rule called **CORS**, which is why `fetch` works for some sites and not others."
+  },
+  {
+    "id": "js-world-037",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "heart",
+    "note": "no place like it",
+    "hook": "localhost means this computer, wherever you are.",
+    "body": "When `npx serve` prints `http://localhost:3000`, your browser is visiting a server on your own machine. Behind the name is **127.0.0.1**, an address the internet's rules have kept for \"this computer\" since the 1980s: nothing sent there leaves it. The `3000` is a **port**, a numbered door, so several servers can run at once."
   }
 ]

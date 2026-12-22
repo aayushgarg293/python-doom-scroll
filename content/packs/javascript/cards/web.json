@@ -342,5 +342,24 @@
     "note": "scroll with purpose",
     "hook": "The man who invented infinite scroll wishes he'd thought harder.",
     "body": "In 2006, designer Aza Raskin came up with **infinite scroll**: when you near the bottom, more loads, so you never click \"next page\". It made browsing easier, and spread everywhere. He later said he regrets not thinking more about how it would be used. This app scrolls too, but it ends every swipe with something learned."
+  },
+  {
+    "id": "js-web-038",
+    "type": "fact",
+    "topic": "web",
+    "level": 1,
+    "doodle": "tick",
+    "note": "yours counts too",
+    "hook": "The same to-do list has been built in dozens of ways.",
+    "body": "In 2011, Addy Osmani started **TodoMVC**: one small to-do app, built again and again with each popular JavaScript tool, so coders could compare them side by side. It became the web's practice project. Browser makers now time it to test their speed: Speedometer, a test every major browser uses, runs TodoMVC apps."
+  },
+  {
+    "id": "js-web-039",
+    "type": "fact",
+    "topic": "web",
+    "level": 1,
+    "doodle": "sparkle",
+    "hook": "You can build a page without making a single file.",
+    "body": "In 2010, **JSFiddle** put three boxes in one browser tab, for HTML, CSS and JavaScript, with the page they make beside them. Piotr Zalewa had started it in 2009 as MooShell. **CodePen**, from 2012, made it social: people share tiny pages there to show off a trick. Real projects still live in files, like yours."
   }
 ]

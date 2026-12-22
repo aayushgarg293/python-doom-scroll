@@ -402,5 +402,15 @@
     "doodle": "chai",
     "hook": "Websites learned to remember you because of a shopping cart.",
     "body": "In June 1994, Netscape was building an online shop for MCI, a phone company that didn't want its servers to remember every half-finished order. Lou Montulli's answer: let the site store a small name and value in your browser, sent back on each visit. He called it a **cookie**. `localStorage` is a newer, roomier way to keep things."
+  },
+  {
+    "id": "js-history-045",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "book",
+    "note": "read and write",
+    "hook": "The first web browser could also edit the page.",
+    "body": "Tim Berners-Lee's first browser, **WorldWideWeb**, ran on a NeXT computer at CERN in December 1990. You could read a page and change it in the same window, like a document. Later browsers only showed pages, so building one meant a separate editor. Your `index.html` and `main.js` are that split: write in one place, open in another."
   }
 ]
