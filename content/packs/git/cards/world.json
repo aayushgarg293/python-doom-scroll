@@ -162,5 +162,24 @@
     "doodle": "tick",
     "hook": "Since 2019, GitHub can test your code every time you push.",
     "body": "**GitHub Actions** runs small jobs on GitHub's computers when something happens in a project, like a push or a new pull request. In August 2019 it learned to build and test code, free for public projects, and on 13 November 2019 it opened to everyone. A green tick or a red cross beside a commit shows whether the tests passed."
+  },
+  {
+    "id": "git-world-019",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "note": "it skips ahead",
+    "doodle": "rocket",
+    "hook": "Why is grep so fast? It skips most of your file.",
+    "body": "In 2010, Mike Haertel, GNU grep's first author, explained its speed in an email: \"GNU grep is fast because it AVOIDS LOOKING AT EVERY INPUT BYTE.\" Looking for `chai`, it first checks the spot where the word's last letter would sit. If the letter there isn't in `chai` at all, grep leaps four letters ahead without reading the ones between."
+  },
+  {
+    "id": "git-world-020",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "book",
+    "hook": "grep got so popular that it's now in the dictionary.",
+    "body": "Programmers say \"I grepped the files\" the way other people say \"I searched them\". In December 2003, the online Oxford English Dictionary added *grep* as both a noun and a verb. Some people now use it for any search, even reading a page by eye to find one word."
   }
 ]

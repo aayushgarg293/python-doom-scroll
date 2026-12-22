@@ -186,5 +186,44 @@
     "doodle": "arrow",
     "hook": "Merging a little, many times a day, was once a radical idea.",
     "body": "Joining everyone's work often, not in one scary lump, has a name: **continuous integration**, or **CI**. Grady Booch used the phrase in the early 1990s. Later that decade, Kent Beck's **Extreme Programming** made it a rule: merge small changes several times a day, and run the tests each time. The automatic checks on a pull request are CI at work."
+  },
+  {
+    "id": "git-history-022",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "note": "g, re, p",
+    "doodle": "book",
+    "hook": "grep is named after a command in a 1970s text editor.",
+    "body": "Early Unix had a text editor called **ed**. In it, `g/re/p` meant: go through the whole file (*global*), find a pattern (a *regular expression*), and *print* every line that matches. Ken Thompson made that trick its own program, named after the command. The story goes that Doug McIlroy asked for one, and Thompson handed it over the next day."
+  },
+  {
+    "id": "git-history-023",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "note": "screw in another piece",
+    "doodle": "squiggle",
+    "hook": "In 1964, someone wanted programs joined like garden hoses.",
+    "body": "In a memo from October 1964, Doug McIlroy wrote that there should be ways of connecting programs \"like garden hose\": screw in another piece whenever the data needs reshaping. Unix got pipes in 1973. McIlroy remembered Ken Thompson adding it to Unix and to the shell \"all in one night\". By the next morning, everyone was writing one-line pipelines."
+  },
+  {
+    "id": "git-history-024",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "star",
+    "hook": "Why are wildcards called globbing? Thank a tiny old program.",
+    "body": "Swapping `*.txt` for every matching file name is called **globbing**. In the first versions of Unix, the shell couldn't do it alone. It handed the pattern to a separate little program called `glob`, said to be short for *global*, which did the swapping. In 1979, Version 7 Unix's new Bourne shell took over the job, but the name stuck."
+  },
+  {
+    "id": "git-history-025",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "note": "six commands, one pipe",
+    "doodle": "idea",
+    "hook": "Pages of careful code, answered with six commands in a row.",
+    "body": "In 1986, Jon Bentley's magazine column asked Donald Knuth, a famous computer scientist, for a program that lists a text's most common words. Knuth wrote a careful one, pages long. Doug McIlroy reviewed it and answered with six commands joined by pipes, including `sort`, `uniq -c` and `sort -rn`. Years later, he admitted his review was a little unfair."
   }
 ]
