@@ -443,6 +443,26 @@
         "peacock",
         "haldi"
       ]
+    },
+    {
+      "id": "pandas",
+      "title": "pandas: tables",
+      "order": 45,
+      "colors": [
+        "neel",
+        "haldi",
+        "mint"
+      ]
+    },
+    {
+      "id": "cleaning",
+      "title": "Reading & cleaning data",
+      "order": 46,
+      "colors": [
+        "gulabi",
+        "cobalt",
+        "peacock"
+      ]
     }
   ],
   "sprinkleTopics": [
@@ -607,6 +627,8 @@
     "cards/42-projects4-4-logreader.json",
     "cards/43-numpy.json",
     "cards/44-masks.json",
+    "cards/45-pandas.json",
+    "cards/46-cleaning.json",
     "cards/history.json",
     "cards/world.json",
     "cards/stories.json"

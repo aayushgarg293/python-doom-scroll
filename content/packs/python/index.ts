@@ -62,6 +62,8 @@ import myrange from './cards/42-projects4-3-myrange.json';
 import logreader from './cards/42-projects4-4-logreader.json';
 import numpy from './cards/43-numpy.json';
 import masks from './cards/44-masks.json';
+import pandas from './cards/45-pandas.json';
+import cleaning from './cards/46-cleaning.json';
 import history from './cards/history.json';
 import stories from './cards/stories.json';
 import world from './cards/world.json';
@@ -127,6 +129,8 @@ const pythonPack: Pack = {
     ...logreader,
     ...numpy,
     ...masks,
+    ...pandas,
+    ...cleaning,
     ...history,
     ...world,
     ...stories,
