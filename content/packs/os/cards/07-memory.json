@@ -173,7 +173,6 @@
     "files": {
       "plates.py": "def pour(): print(\"pour\")\ndef make():\n    pour()\n    print(\"make\")\nmake()\nprint(\"main\")\n"
     },
-    "picture": " the stack, mid-run\n +----------+\n | pour()   |  <- on top\n +----------+\n | make()   |\n +----------+\n | main     |",
     "code": "python3 plates.py",
     "options": [
       "main\nmake\npour",
