@@ -109,7 +109,7 @@
       "No such file or directory"
     ],
     "answer": "character special file",
-    "explanation": "The folder /dev holds device files: names for devices, not stored text. Programs open them like files. Here `hi` went in and nothing came out on screen.",
+    "explanation": "The folder /dev holds device files: names for devices, not stored text. Programs open them like files. Here > sent hi into /dev/null, and nothing came out on screen.",
     "source": "man 7 hier",
     "doodle": "idea"
   },
@@ -156,7 +156,7 @@
     },
     "code": "stat -c %A notes.txt",
     "output": "-rw-r--r--",
-    "body": "`%A` shows a file's **permissions**: who may do what. Skip the first `-` (it means a plain file). Then come three groups of three, for the **owner**, the file's **group** and **others**. Each slot is `r` read, `w` write, `x` execute (run it as a program), or `-` for no.",
+    "body": "`%A` shows a file's **permissions**: who may do what. Skip the first `-` (it means a plain file). Then come three sets of three, for the **owner**, the file's **group** (users it's shared with) and **others** (everyone else). Each slot is `r` read, `w` write, `x` execute (run it as a program), or `-` for no.",
     "quirk": "On a Mac, stat uses -f instead of -c: stat -f %Sp notes.txt",
     "source": "OSTEP ch. 39, Files and Directories",
     "note": "owner, group, others",
@@ -210,7 +210,7 @@
     "code": "stat -c %a notes.txt",
     "output": "644",
     "picture": "rw-    r--    r--\n4+2+0  4+0+0  4+0+0\n 6      4      4",
-    "body": "Small `%a` shows the same permissions as digits, one per group. Each letter has a value: `r` = 4, `w` = 2, `x` = 1. Add them up: `rw-` is 4 + 2 = **6**, and `r--` is **4**. So `rw-r--r--` is **644**.",
+    "body": "Lowercase `%a` shows the same permissions as digits, one per set of three. Each letter has a value: `r` = 4, `w` = 2, `x` = 1. Add them up: `rw-` is 4 + 2 = **6**, and `r--` is **4**. So `rw-r--r--` is **644**.",
     "quirk": "On a Mac, stat uses -f instead of -c: stat -f %Lp notes.txt",
     "source": "man 1 chmod",
     "note": "r=4 w=2 x=1",
@@ -276,7 +276,7 @@
     "type": "predict",
     "topic": "files",
     "level": 1,
-    "hook": "Hide your notes from everyone but you.",
+    "hook": "What does go-r take away, and from whom?",
     "files": {
       "notes.txt": "Buy milk\n"
     },
@@ -358,7 +358,7 @@
     },
     "code": "chmod 000 notes.txt\ncat notes.txt",
     "output": "cat: notes.txt: Permission denied",
-    "body": "`000` switches off all nine: no read, write or run for anyone. `cat` asks the kernel to open the file, the kernel checks the permissions and says no. Riya can still unlock it, though: a file's owner (or root) may always change its permissions.",
+    "body": "`000` switches off all nine: no read, write or run for anyone. `cat` asks the kernel to open the file, the kernel checks the permissions and says no. Riya can still unlock it, though: a file's owner may always change its permissions.",
     "source": "man 2 chmod",
     "note": "even the owner",
     "doodle": "bug"
@@ -380,9 +380,9 @@
       "Nothing at all"
     ],
     "answer": "cat: notes.txt: Permission denied",
-    "explanation": "The kernel checks just one group. Riya owns the file, so only the owner's slots count, and they're `---`. The rwx for others doesn't help her.",
+    "explanation": "The kernel checks just one set of three. Riya owns the file, so only the owner's slots count, and they're `---`. The rwx for others doesn't help her.",
     "source": "man 7 path_resolution",
-    "note": "only one group counts",
+    "note": "only one set counts",
     "doodle": "question"
   },
   {
@@ -460,7 +460,7 @@
     "code": "umask\ntouch todo.txt\nstat -c %a todo.txt",
     "output": "0022\n644",
     "picture": "asked for  rw- rw- rw-   666\numask      --- -w- -w-   022\nyou get    rw- r-- r--   644",
-    "body": "Programs usually ask for a new file as `666`: read and write for all. The **umask** is a list of permissions to take away from every new file. The usual one is `022`: w for the group and w for others. What's left is `644`.",
+    "body": "Programs usually ask for a new file as `666`: read and write for all. The **umask** lists permissions to take away from every new file. The usual one is `022` (bash prints it as `0022`): w for the group and w for others. What's left is `644`.",
     "source": "man 2 umask",
     "note": "umask takes away",
     "doodle": "sparkle"
@@ -491,7 +491,7 @@
     "hook": "Root can read a file even after chmod 000.",
     "picture": "notes.txt   ----------\nriya: cat -> Permission denied\nroot: cat -> Buy milk",
     "answer": "True",
-    "explanation": "root, user number 0, is the superuser and skips the usual permission checks on files. That's what makes root risky: whoever gets in as root can read everything.",
+    "explanation": "root is the superuser: user number 0, nothing to do with the / root folder. It skips the usual permission checks on files, which makes it risky: whoever gets in as root can read everything.",
     "source": "man 7 path_resolution; OSTEP ch. 39, Files and Directories",
     "doodle": "idea"
   },

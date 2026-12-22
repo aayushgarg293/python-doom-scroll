@@ -52,12 +52,12 @@
     "hook": "The OS pauses a process. What must it note down?",
     "picture": "  a process, paused mid-step\n +--------------------------+\n | its memory        (kept) |\n | its open files    (kept) |\n | where it was up to:  ??? |\n +--------------------------+",
     "options": [
-      "Its registers, which say where it was up to",
-      "Only its name",
-      "The colour of its window",
+      "Its registers: the CPU's scratch slots",
+      "The size and place of its window",
+      "A fresh copy of its program file",
       "Nothing: it starts again from the top"
     ],
-    "answer": "Its registers, which say where it was up to",
+    "answer": "Its registers: the CPU's scratch slots",
     "explanation": "Registers are the CPU's tiny scratch slots. One holds which instruction runs next. The OS saves them when it pauses a process and puts them back to carry on.",
     "source": "OSTEP ch. 4, The Abstraction: The Process (4.1 and 4.5)",
     "doodle": "idea"

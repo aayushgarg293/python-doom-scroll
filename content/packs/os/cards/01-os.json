@@ -60,7 +60,7 @@
     "level": 1,
     "hook": "Your CPU has a locked room that apps can't enter.",
     "picture": " +-------------+-------------+\n |  user mode  | kernel mode |\n |             |             |\n |  your apps  | the kernel  |\n |  limited    | can do      |\n |  powers     | anything    |\n +-------------+-------------+",
-    "body": "The CPU itself has two modes. Apps run in **user mode**: the hardware stops them from touching the disk, the network or another program's memory. The kernel runs in **kernel mode**, where it can do anything. You'll also hear them called **user space** and **kernel space**.",
+    "body": "The CPU (the chip that runs every program's instructions) has two modes. Apps run in **user mode**: the hardware stops them from touching the disk, the network or another program's memory. The kernel runs in **kernel mode**, where it can do anything. You'll also hear them called **user space** and **kernel space**.",
     "source": "OSTEP ch. 2, Introduction to Operating Systems (Beyond Libraries: Protection)",
     "doodle": "star"
   },
@@ -124,10 +124,10 @@
     "type": "truefalse",
     "topic": "os",
     "level": 1,
-    "hook": "If the OS crashes, every app goes down with it.",
-    "picture": "  chat  music  game  shell\n  ------------------------\n    the OS:   CRASH!\n  ------------------------\n        ...then what?",
+    "hook": "If the kernel crashes, every app goes down with it.",
+    "picture": "  chat  music  game  shell\n  ------------------------\n    the kernel: CRASH!\n  ------------------------\n        ...then what?",
     "answer": "True",
-    "explanation": "Every app depends on the OS to run at all, so when it fails, they all fail. That's why OS makers work so hard to make it reliable.",
+    "explanation": "Every app depends on the kernel to run at all, so when it fails, they all fail. That's why OS makers work so hard to make it reliable.",
     "source": "OSTEP ch. 2, Introduction to Operating Systems (Design Goals)",
     "doodle": "rocket"
   },
@@ -157,7 +157,7 @@
       "kernel"
     ],
     "answer": "file",
-    "explanation": "ls isn't built into bash. It's a separate program file: bash searches a list of folders for it, then starts it as a program of its own.",
+    "explanation": "`-t` makes type answer in one word. ls isn't built into bash: it's a separate program file, which bash finds in a list of folders and starts.",
     "source": "man 1 bash (COMMAND EXECUTION)",
     "doodle": "question"
   },
@@ -190,7 +190,7 @@
     ],
     "answer": "Fixing typos in your essay",
     "explanation": "Spell-checking is an app's job. The OS shares the CPU and memory between programs, juggles many things at once, and keeps files safe for the long run.",
-    "body": "The book *Operating Systems: Three Easy Pieces* calls these **virtualization**, **concurrency** and **persistence**. Big words, simple ideas, and each gets its own topic later.",
+    "body": "The book *Operating Systems: Three Easy Pieces* calls these **virtualization** (sharing out the CPU and memory), **concurrency** (many things at once) and **persistence** (keeping files safe). Big words, simple ideas.",
     "source": "OSTEP ch. 2, Introduction to Operating Systems",
     "doodle": "sparkle"
   },
@@ -217,7 +217,7 @@
     "type": "predict",
     "topic": "os",
     "level": 1,
-    "hook": "This file always names the program reading it.",
+    "hook": "A file inside a folder that isn't really there. What's in it?",
     "code": "cat /proc/self/comm",
     "options": [
       "bash",
@@ -226,7 +226,7 @@
       "cat"
     ],
     "answer": "cat",
-    "explanation": "/proc isn't a normal folder: it's a window the kernel opens onto its own records. /proc/self always points at the program doing the reading, here cat.",
+    "explanation": "/proc isn't a normal folder: it's a window the kernel opens onto its own records. /proc/self means whichever program is reading, and comm holds its name. Here that's cat.",
     "quirk": "A Mac has no /proc folder, so this one needs Linux.",
     "source": "man 5 proc",
     "doodle": "sparkle"
@@ -286,10 +286,10 @@
     "type": "truefalse",
     "topic": "os",
     "level": 1,
-    "hook": "Deep inside every Mac sits Unix.",
+    "hook": "Deep inside today's Macs sits Unix.",
     "picture": "  macOS\n    desktop and apps\n      ...peel back...\n        what's inside?",
     "answer": "True",
-    "explanation": "macOS has Unix at its core. Steve Jobs brought his Unix-based NeXTStep system with him to Apple. Many Mac users never notice.",
+    "explanation": "macOS has Unix at its core: Steve Jobs brought his Unix-based NeXTStep system with him to Apple. Unix is the famous Bell Labs system whose ideas Linux borrowed too.",
     "source": "OSTEP ch. 2, Introduction to Operating Systems (Aside: And Then Came Linux)",
     "doodle": "chai"
   },
@@ -303,12 +303,12 @@
     "picture": "  +--------+      +--------+\n  | KERNEL |  vs  |  APPS  |\n  +--------+      +--------+\n     sort the jobs!",
     "options": [
       "Drawing a chat bubble",
-      "Deciding which app runs next",
+      "Checking an app's request to save a file",
       "Checking your spelling",
       "Picking the next song"
     ],
-    "answer": "Deciding which app runs next",
-    "explanation": "Sharing the CPU between apps is the kernel's call. The other three are an app's own work: apps only ask the kernel when they need the hardware.",
+    "answer": "Checking an app's request to save a file",
+    "explanation": "Saving goes through a system call, and the kernel checks each one before touching the disk. The other three are an app's own work: apps only ask the kernel when they need the hardware.",
     "source": "OSTEP ch. 2, Introduction to Operating Systems",
     "doodle": "game"
   },

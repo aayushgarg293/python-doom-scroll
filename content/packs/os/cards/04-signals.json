@@ -67,7 +67,7 @@
     "hook": "Plain kill, no signal named. What goes out?",
     "code": "(sleep 30 &\nkill $!\nwait $!\necho $?)",
     "output": "143",
-    "body": "`sleep 30 &` starts a process in the background, and `$!` is its id. With no signal named, `kill` sends **SIGTERM** (15), which ends sleep. `wait` waits for it to finish, and `echo $?` shows its exit code: 143. The `( )` keep the job inside a little shell of its own.",
+    "body": "`sleep 30 &` starts a process in the background, and `$!` is its PID. With no signal named, `kill` sends **SIGTERM** (15), which ends sleep. `wait` waits for it to finish, and `echo $?` shows its exit code: 143. The `( )` keep the job inside a little shell of its own.",
     "source": "man 1 kill; man 1 bash (kill)",
     "doodle": "circle"
   },
@@ -131,7 +131,7 @@
     "type": "predict",
     "topic": "signals",
     "level": 2,
-    "hook": "A program ended with code 143. Who stopped it?",
+    "hook": "A program ended with code 143. Which signal stopped it?",
     "code": "kill -l 143",
     "options": [
       "KILL",
@@ -167,7 +167,7 @@
     "options": [
       "kill -9 only works on Linux",
       "SIGTERM is faster than SIGKILL",
-      "kill -9 restarts the computer",
+      "kill -9 also ends the shell you typed it in",
       "SIGTERM lets the program clean up first"
     ],
     "answer": "SIGTERM lets the program clean up first",
@@ -180,10 +180,10 @@
     "type": "syntax",
     "topic": "signals",
     "level": 1,
-    "hook": "A shell can catch a signal and carry on.",
+    "hook": "A shell can catch a signal and run code of its own.",
     "code": "trap 'echo bye' TERM\nkill -TERM $$\necho still here",
     "output": "bye\nstill here",
-    "body": "`trap` sets a command to run when a signal arrives. `$$` is this shell's own id, so line 2 sends SIGTERM to the shell itself. Instead of its default action, the shell runs `echo bye` and goes on. Other programs can catch signals too, with handler code of their own.",
+    "body": "`trap` sets a command to run when a signal arrives. `$$` is this shell's own PID, so line 2 sends SIGTERM to the shell itself. The shell runs `echo bye`, then goes on. (A terminal's shell shrugs off SIGTERM anyway; the trap is what says bye.) Other programs can catch signals too, with handler code of their own.",
     "source": "man 1 bash (trap); man 7 signal",
     "doodle": "cricket"
   },
@@ -204,7 +204,7 @@
       "143"
     ],
     "answer": "saving\n1",
-    "explanation": "In a script, $$ is the script's own id, so it sends SIGTERM to itself. The trap prints saving, then exit 1 ends the script before line 3 runs.",
+    "explanation": "In a script, $$ is the script's own PID, so it sends SIGTERM to itself. The trap prints saving, then exit 1 ends the script before line 3 runs.",
     "source": "man 1 bash (trap)",
     "doodle": "book"
   },
@@ -217,23 +217,10 @@
     "code": "trap echo bye TERM\nkill -TERM $$\necho still here",
     "fix": "trap 'echo bye' TERM\nkill -TERM $$\necho still here",
     "output": "bash: trap: bye: invalid signal specification\n\nstill here",
-    "explanation": "Without quotes, trap took echo as the command and bye as a signal name. So the trap printed an empty line. Quote the whole command: trap 'echo bye' TERM.",
+    "explanation": "Without quotes, trap took echo as the command, and bye and TERM as signal names. bye isn't one, hence the error. On TERM, the bare echo printed an empty line.",
     "source": "man 1 bash (trap)",
     "doodle": "bug",
     "note": "quote the command"
-  },
-  {
-    "id": "os-signals-015",
-    "type": "bug",
-    "topic": "signals",
-    "level": 2,
-    "hook": "Riya wanted sleep to get a chance to tidy up.",
-    "code": "(sleep 30 &\nkill -9 $!\nwait $!\necho $?)",
-    "fix": "(sleep 30 &\nkill $!\nwait $!\necho $?)",
-    "output": "137",
-    "explanation": "kill -9 sends SIGKILL, which can't be caught, so there's no time to tidy up. Plain kill sends SIGTERM, which a program can catch to clean up first. Exit code: 143.",
-    "source": "man 1 kill",
-    "doodle": "bug"
   },
   {
     "id": "os-signals-016",
@@ -249,7 +236,7 @@
       "Pauses it, and fg lets it carry on"
     ],
     "answer": "Pauses it, and fg lets it carry on",
-    "explanation": "Ctrl+Z sends SIGTSTP, a stop signal typed at the terminal. The program freezes where it is until you type fg, which continues it in the front.",
+    "explanation": "Ctrl+Z sends SIGTSTP, a stop signal typed at the terminal. The program freezes where it is until you type fg (foreground), which lets it carry on with the terminal again.",
     "source": "OSTEP ch. 5, Process API; man 7 signal; man 1 bash (JOB CONTROL)",
     "doodle": "train"
   },
