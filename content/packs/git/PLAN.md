@@ -17,12 +17,14 @@ tail and wc, wildcards, grep, pipes, sort and uniq) and 6 facts; wave 7
 is written: topics 32–36 (56 cards: output and errors, find, scripts,
 shortcuts, and the 6-part order-report series) and 6 facts; wave 8 is
 written: topics 37–41 (70 cards: stash, looking back, tags, fetch and
-remote branches, rebase) and 6 facts. The pack has 606 cards. Wave 9 is
-next: good habits, GitHub around Git, and the fork series. The pack is in the app: the picker shows it, cards draw the `$ `
+remote branches, rebase) and 6 facts; wave 9 is written: topics 42–44
+(33 cards: good habits, GitHub around Git, and the 8-part fork series)
+and 6 facts. **Stage 2 is done: the pack has 645 cards.** Next: Aayush
+reviews the cards in the app before stage 3 is planned. The pack is in the app: the picker shows it, cards draw the `$ `
 prompt, the starting point ("STARTING POINT" above the code) and, where a
 card shows ●●●●●●●, the pack's `maskNote`.
 
-Lessons from waves 1–8, for the next writers:
+Lessons from waves 1–9, for the next writers:
 - Check with the Git CI uses (2.56.1 in December 2026). Messages and date
   formats change between versions: 2.43 and 2.56 already differ. The checker
   prints the version it ran with.
@@ -142,6 +144,14 @@ Lessons from waves 1–8, for the next writers:
   onto; `git rebase --abort` lands on your own branch; a plain `git fetch`
   keeps deleted branches until `--prune`; `git pull` only brings tags whose
   commits it brings; `git tag` sorts as text (v1.10 before v1.8).
+- Fork stories use `open-project` (Meera's upstream.git and Riya's
+  fork.git) and `my-fork` (already cloned). Rewriting a file with echo
+  takes 40+ characters a line: do the edit in a hidden setup and show the
+  echo lines in the body. `git remote add upstream ../upstream.git` is
+  39 characters, kept on purpose with its warning.
+- The checker refuses `ed25519` (it looks like a hash), so SSH cards don't
+  name the key file. GitHub facts stay general: no URLs, usernames or
+  real tokens.
 - Keys (Tab, arrows, Ctrl+C, q in `man`) can't run on a card: teach them
   with quizzes and true/false cards, and claim only what holds on every
   terminal (Windows Terminal does copy with Ctrl+C when text is selected).
