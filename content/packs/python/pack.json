@@ -463,6 +463,26 @@
         "cobalt",
         "peacock"
       ]
+    },
+    {
+      "id": "questions",
+      "title": "Asking a table questions",
+      "order": 47,
+      "colors": [
+        "haldi",
+        "sindoor",
+        "mint"
+      ]
+    },
+    {
+      "id": "json",
+      "title": "JSON: data from apps and the web",
+      "order": 48,
+      "colors": [
+        "neel",
+        "gulabi",
+        "peacock"
+      ]
     }
   ],
   "sprinkleTopics": [
@@ -629,6 +649,8 @@
     "cards/44-masks.json",
     "cards/45-pandas.json",
     "cards/46-cleaning.json",
+    "cards/47-questions.json",
+    "cards/48-json.json",
     "cards/history.json",
     "cards/world.json",
     "cards/stories.json"

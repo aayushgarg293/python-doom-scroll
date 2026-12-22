@@ -64,6 +64,8 @@ import numpy from './cards/43-numpy.json';
 import masks from './cards/44-masks.json';
 import pandas from './cards/45-pandas.json';
 import cleaning from './cards/46-cleaning.json';
+import questions from './cards/47-questions.json';
+import jsonCards from './cards/48-json.json';
 import history from './cards/history.json';
 import stories from './cards/stories.json';
 import world from './cards/world.json';
@@ -131,6 +133,8 @@ const pythonPack: Pack = {
     ...masks,
     ...pandas,
     ...cleaning,
+    ...questions,
+    ...jsonCards,
     ...history,
     ...world,
     ...stories,

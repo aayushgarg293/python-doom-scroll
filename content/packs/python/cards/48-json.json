@@ -1,0 +1,415 @@
+[
+  {
+    "id": "py-json-001",
+    "type": "syntax",
+    "topic": "json",
+    "level": 2,
+    "note": "JSON = text in disguise",
+    "hook": "Apps send data as text that looks like a dict.",
+    "code": "import json\ntext = '{\"temp\": 31, \"rain\": 0}'\nprint(type(text).__name__)\nweather = json.loads(text)\nprint(type(weather).__name__)\nprint(weather[\"temp\"])",
+    "output": "str\ndict\n31",
+    "body": "A weather or train-status app gets its data from the internet, and only text can travel there. **JSON** (JavaScript Object Notation) is the shape most of that text takes: it looks just like dicts and lists. `json.loads` (load from a string) reads the text and builds a real dict you can look things up in."
+  },
+  {
+    "id": "py-json-002",
+    "type": "predict",
+    "topic": "json",
+    "level": 2,
+    "hook": "Same data, two lengths. Text or dict?",
+    "code": "import json\ntext = '{\"chai\": 20}'\nmenu = json.loads(text)\nprint(len(text), len(menu))",
+    "options": [
+      "12 1",
+      "1 1",
+      "12 12",
+      "2 1"
+    ],
+    "answer": "12 1",
+    "explanation": "Before loading, it's a string: len counts its 12 characters, braces and quotes included. After json.loads it's a dict with one key, so len gives 1."
+  },
+  {
+    "id": "py-json-003",
+    "type": "bug",
+    "topic": "json",
+    "level": 2,
+    "hook": "The order arrived. Why won't it look up chai?",
+    "code": "import json\ntext = '{\"chai\": 2, \"vada\": 1}'\norder = json.loads(text)\nprint(text[\"chai\"])",
+    "fix": "import json\ntext = '{\"chai\": 2, \"vada\": 1}'\norder = json.loads(text)\nprint(order[\"chai\"])",
+    "error": "TypeError",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 4, in <module>\n    print(text[\"chai\"])\nTypeError: string indices must be integers, not 'str'",
+    "explanation": "text is still the string; json.loads gave back a new dict, stored in order. A string can only be indexed by position, so text[\"chai\"] crashes. Look things up in order."
+  },
+  {
+    "id": "py-json-004",
+    "type": "syntax",
+    "topic": "json",
+    "level": 2,
+    "note": "True becomes true",
+    "hook": "Going the other way: a dict turned into JSON text.",
+    "code": "import json\norder = {\"item\": \"chai\",\n         \"hot\": True,\n         \"note\": None}\ntext = json.dumps(order)\nprint(text)\nprint(type(text).__name__)",
+    "output": "{\"item\": \"chai\", \"hot\": true, \"note\": null}\nstr",
+    "body": "`json.dumps` (dump to a string) writes a dict out as JSON text, ready to save or send. Turning data into text like this is called **serializing**. JSON has its own spelling: always double quotes, `true` and `false` in lower case, and `null` where Python says `None`."
+  },
+  {
+    "id": "py-json-005",
+    "type": "predict",
+    "topic": "json",
+    "level": 2,
+    "hook": "The JSON says true and null. What does Python show?",
+    "code": "import json\nraw = '{\"hot\": true, \"tip\": null}'\nprint(json.loads(raw))",
+    "options": [
+      "{'hot': True, 'tip': None}",
+      "{'hot': true, 'tip': null}",
+      "{\"hot\": true, \"tip\": null}",
+      "Error"
+    ],
+    "answer": "{'hot': True, 'tip': None}",
+    "explanation": "json.loads translates as it reads: true becomes True, null becomes None. The result is a Python dict, so print shows it Python's way, with single quotes."
+  },
+  {
+    "id": "py-json-006",
+    "type": "truefalse",
+    "topic": "json",
+    "level": 2,
+    "hook": "json.dumps can turn any Python value into JSON text.",
+    "answer": "False",
+    "proof": "import json\ntry:\n    json.dumps({\"veg\": {1, 2}})\n    print(True)\nexcept TypeError:\n    print(False)",
+    "explanation": "JSON only knows dicts, lists, text, numbers, true/false and null. A set has no JSON spelling, so json.dumps raises TypeError: Object of type set is not JSON serializable."
+  },
+  {
+    "id": "py-json-007",
+    "type": "quiz",
+    "topic": "json",
+    "level": 2,
+    "hook": "Only one of these is real JSON. Which?",
+    "options": [
+      "{\"item\": \"chai\", \"hot\": true}",
+      "{'item': 'chai', 'hot': true}",
+      "{\"item\": \"chai\", \"hot\": True}",
+      "{item: \"chai\", hot: true}"
+    ],
+    "answer": "{\"item\": \"chai\", \"hot\": true}",
+    "explanation": "JSON is stricter than Python: every key and text needs double quotes, and true is lower case. Single quotes, True and bare names all fail."
+  },
+  {
+    "id": "py-json-008",
+    "type": "predict",
+    "topic": "json",
+    "level": 2,
+    "hook": "One extra comma at the end. Does JSON forgive it?",
+    "code": "import json\ntext = '{\"item\": \"chai\",}'\nprint(json.loads(text))",
+    "options": [
+      "{'item': 'chai'}",
+      "{'item': 'chai', }",
+      "Error",
+      "{}"
+    ],
+    "answer": "Error",
+    "error": "json.decoder.JSONDecodeError",
+    "explanation": "Python lists and dicts allow a trailing comma, JSON doesn't. json.loads stops with: Illegal trailing comma before end of object: line 1 column 16 (char 15)."
+  },
+  {
+    "id": "py-json-009",
+    "type": "syntax",
+    "topic": "json",
+    "level": 2,
+    "hook": "Read a .json file straight into a dict.",
+    "files": {
+      "menu.json": "{\"stall\": \"Chai Point\",\n \"open\": true,\n \"items\": [\"chai\", \"vada\"]}\n"
+    },
+    "code": "import json\nwith open(\"menu.json\") as f:\n    menu = json.load(f)\nprint(menu[\"stall\"])\nprint(menu[\"open\"])\nprint(menu[\"items\"])",
+    "output": "Chai Point\nTrue\n['chai', 'vada']",
+    "body": "Apps often keep settings and data in a `.json` file. Open it with `with`, as with any text file, then `json.load(f)` (no s) reads the open file and builds the dict. The s in `json.loads` stands for **string**: use that one when the JSON is already in a variable."
+  },
+  {
+    "id": "py-json-010",
+    "type": "bug",
+    "topic": "json",
+    "level": 2,
+    "hook": "The file is fine. One letter breaks the reading.",
+    "files": {
+      "menu.json": "{\"stall\": \"Chai Point\",\n \"open\": true,\n \"items\": [\"chai\", \"vada\"]}\n"
+    },
+    "code": "import json\nwith open(\"menu.json\") as f:\n    menu = json.loads(f)\nprint(menu[\"stall\"])",
+    "fix": "import json\nwith open(\"menu.json\") as f:\n    menu = json.load(f)\nprint(menu[\"stall\"])",
+    "error": "TypeError",
+    "explanation": "json.loads wants a string, but f is an open file. The message says so: the JSON object must be str, bytes or bytearray, not TextIOWrapper. json.load reads files."
+  },
+  {
+    "id": "py-json-011",
+    "type": "pick",
+    "topic": "json",
+    "level": 2,
+    "hook": "Both read the menu. Which one says it plainly?",
+    "files": {
+      "menu.json": "{\"stall\": \"Chai Point\",\n \"open\": true,\n \"items\": [\"chai\", \"vada\"]}\n"
+    },
+    "code": "import json\nwith open(\"menu.json\") as f:\n    menu = json.loads(f.read())\nprint(menu[\"stall\"])",
+    "alt": "import json\nwith open(\"menu.json\") as f:\n    menu = json.load(f)\nprint(menu[\"stall\"])",
+    "answer": "B",
+    "output": "Chai Point",
+    "judgement": true,
+    "explanation": "json.load(f) is made for an open file: one call, nothing extra to read. A reads the whole file into a string first, just to hand it to loads."
+  },
+  {
+    "id": "py-json-012",
+    "type": "syntax",
+    "topic": "json",
+    "level": 2,
+    "note": "one bracket per level",
+    "hook": "Boxes inside boxes. Dig in level by level.",
+    "code": "data = {\"orders\": [\n  {\"item\": \"chai\"},\n  {\"item\": \"vada\"}]}\nprint(data[\"orders\"][0][\"item\"])",
+    "output": "chai",
+    "memory": {
+      "names": {
+        "data": 1
+      },
+      "objects": [
+        {
+          "type": "dict",
+          "items": [
+            "'orders': #2"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "#3",
+            "#4"
+          ]
+        },
+        {
+          "type": "dict",
+          "items": [
+            "'item': 'chai'"
+          ]
+        },
+        {
+          "type": "dict",
+          "items": [
+            "'item': 'vada'"
+          ]
+        }
+      ]
+    },
+    "body": "Real JSON is **nested**: boxes inside boxes, just like this. Read the path left to right, one step per bracket: `data[\"orders\"]` is the list, `[0]` its first order (a dict), `[\"item\"]` that order's item. `json.load` builds exactly this picture: one dict, one list, two small dicts."
+  },
+  {
+    "id": "py-json-013",
+    "type": "predict",
+    "topic": "json",
+    "level": 2,
+    "hook": "Stop one bracket early. What comes out?",
+    "files": {
+      "day.json": "{\"orders\": [{\"item\": \"chai\"},\n  {\"item\": \"vada\"}]}\n"
+    },
+    "code": "import json\nwith open(\"day.json\") as f:\n    data = json.load(f)\nprint(data[\"orders\"][1])",
+    "options": [
+      "vada",
+      "{'item': 'vada'}",
+      "{\"item\": \"vada\"}",
+      "Error"
+    ],
+    "answer": "{'item': 'vada'}",
+    "explanation": "data[\"orders\"][1] is the second order, a whole dict. To get just vada you'd need one more step: [\"item\"]. Python prints the dict with single quotes."
+  },
+  {
+    "id": "py-json-014",
+    "type": "quiz",
+    "topic": "json",
+    "level": 2,
+    "hook": "A train app's reply. How many seats are free in B2?",
+    "code": "status = {\"train\": \"Rajdhani\",\n  \"coaches\": [\n    {\"name\": \"B1\", \"free\": 5},\n    {\"name\": \"B2\", \"free\": 9}]}",
+    "options": [
+      "status[\"coaches\"][1][\"free\"]",
+      "status[\"coaches\"][\"free\"]",
+      "status[1][\"free\"]",
+      "status[\"free\"][1]"
+    ],
+    "answer": "status[\"coaches\"][1][\"free\"]",
+    "explanation": "Three levels, three steps: the coaches list, then position 1 (B2, since counting starts at 0), then its free key. Skip the [1] and you ask a list for a key."
+  },
+  {
+    "id": "py-json-015",
+    "type": "syntax",
+    "topic": "json",
+    "level": 2,
+    "note": "brackets crash, get shrugs",
+    "hook": "Some replies leave a field out. .get() doesn't panic.",
+    "code": "import json\ntext = '{\"item\": \"vada\"}'\norder = json.loads(text)\nprint(order.get(\"note\"))\nprint(order.get(\"note\", \"-\"))\nprint(order[\"note\"])",
+    "output": "None\n-",
+    "error": "KeyError",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 6, in <module>\n    print(order[\"note\"])\nKeyError: 'note'",
+    "body": "APIs often skip optional fields: no note, no discount. Square brackets crash with KeyError when the key is missing. `.get(\"note\")` gives `None` instead, and `.get(\"note\", \"-\")` gives your own stand-in. Use brackets for keys that must be there, `.get` for ones that might not be."
+  },
+  {
+    "id": "py-json-016",
+    "type": "predict",
+    "topic": "json",
+    "level": 2,
+    "hook": "The vada order forgot its qty. What gets printed?",
+    "files": {
+      "day.json": "{\"orders\": [\n  {\"item\": \"chai\", \"qty\": 2},\n  {\"item\": \"vada\"},\n  {\"item\": \"dosa\", \"qty\": 3}\n]}\n"
+    },
+    "code": "import json\nwith open(\"day.json\") as f:\n    data = json.load(f)\nvada = data[\"orders\"][1]\nprint(vada.get(\"qty\", 0))\nprint(vada.get(\"qty\"))",
+    "options": [
+      "0\nNone",
+      "0\n0",
+      "None\nNone",
+      "Error"
+    ],
+    "answer": "0\nNone",
+    "explanation": "The vada dict has no qty key. .get with a second value hands that back (0); .get with no second value hands back None. Neither crashes."
+  },
+  {
+    "id": "py-json-017",
+    "type": "trace",
+    "topic": "json",
+    "level": 2,
+    "hook": "Add up the day's orders, one dict per pass.",
+    "code": "orders = [\n  {\"item\": \"chai\", \"qty\": 2},\n  {\"item\": \"vada\"},\n  {\"item\": \"dosa\", \"qty\": 3}]\ntotal = 0\nfor o in orders:\n    total += o.get(\"qty\", 1)",
+    "watch": [
+      "total"
+    ],
+    "rows": [
+      [
+        "0"
+      ],
+      [
+        "2"
+      ],
+      [
+        "3"
+      ],
+      [
+        "6"
+      ]
+    ],
+    "blank": [
+      2,
+      0
+    ],
+    "options": [
+      "3",
+      "2",
+      "None",
+      "5"
+    ],
+    "answer": "3",
+    "explanation": "The vada order has no qty, so .get hands back the stand-in 1: 2 + 1 = 3. Square brackets would have crashed on that pass with KeyError."
+  },
+  {
+    "id": "py-json-018",
+    "type": "syntax",
+    "topic": "json",
+    "level": 2,
+    "hook": "Save a dict as a .json file people can read.",
+    "code": "import json\norder = {\"item\": \"chai\", \"qty\": 2}\nwith open(\"order.json\", \"w\") as f:\n    json.dump(order, f, indent=2)\nwith open(\"order.json\") as f:\n    print(f.read())",
+    "output": "{\n  \"item\": \"chai\",\n  \"qty\": 2\n}",
+    "body": "`json.dump` (no s) writes JSON into an open file; `json.dumps` hands back a string. Without `indent`, everything lands on one line. `indent=2` puts each key on its own line, pushed in by 2 spaces, so a person can read and edit the file too."
+  },
+  {
+    "id": "py-json-019",
+    "type": "predict",
+    "topic": "json",
+    "level": 2,
+    "note": "== vs is again",
+    "hook": "Save it, load it back. Same dict?",
+    "code": "import json\norder = {\"item\": \"chai\", \"qty\": 2}\nwith open(\"o.json\", \"w\") as f:\n    json.dump(order, f)\nwith open(\"o.json\") as f:\n    new = json.load(f)\nprint(new == order, new is order)",
+    "options": [
+      "True False",
+      "True True",
+      "False False",
+      "False True"
+    ],
+    "answer": "True False",
+    "explanation": "json.load builds a brand new dict from the file, so it's a different object (is gives False). But it holds the same keys and values, so == gives True."
+  },
+  {
+    "id": "py-json-020",
+    "type": "predict",
+    "topic": "json",
+    "level": 3,
+    "hook": "Seat numbers go in as numbers. How do they come back?",
+    "code": "import json\nseats = {1: \"Riya\", 2: \"Aman\"}\ntext = json.dumps(seats)\nprint(json.loads(text))",
+    "options": [
+      "{1: 'Riya', 2: 'Aman'}",
+      "{'1': 'Riya', '2': 'Aman'}",
+      "{\"1\": \"Riya\", \"2\": \"Aman\"}",
+      "Error"
+    ],
+    "answer": "{'1': 'Riya', '2': 'Aman'}",
+    "explanation": "JSON keys are always text. json.dumps quietly wrote the keys 1 and 2 as \"1\" and \"2\", and json.loads brings back what the text says: string keys."
+  },
+  {
+    "id": "py-json-021",
+    "type": "truefalse",
+    "topic": "json",
+    "level": 2,
+    "hook": "Save a tuple as JSON, load it, and you get a tuple.",
+    "answer": "False",
+    "proof": "import json\nspot = (\"chai\", 2)\nback = json.loads(json.dumps(spot))\nprint(type(back) is tuple)",
+    "explanation": "JSON has lists but no tuples, so json.dumps writes a tuple as a list, [\"chai\", 2]. Loading it back gives a list. A round trip through JSON isn't perfect."
+  },
+  {
+    "id": "py-json-022",
+    "type": "syntax",
+    "topic": "json",
+    "level": 2,
+    "hook": "A list of dicts is a table waiting to happen.",
+    "files": {
+      "day.json": "{\"orders\": [\n  {\"item\": \"chai\", \"qty\": 2},\n  {\"item\": \"vada\", \"qty\": 1}\n]}\n"
+    },
+    "code": "import json\nimport pandas as pd\nwith open(\"day.json\") as f:\n    data = json.load(f)\ndf = pd.DataFrame(data[\"orders\"])\nprint(df)\nprint(df[\"qty\"].sum())",
+    "output": "   item  qty\n0  chai    2\n1  vada    1\n3",
+    "body": "Hand `pd.DataFrame` a list of dicts and each dict becomes a row, each key a column. That's the usual path from an app's JSON to a table: load it, find the list, build the DataFrame. Then everything from the pandas topics works: filters, sums, groupby."
+  },
+  {
+    "id": "py-json-023",
+    "type": "quiz",
+    "topic": "json",
+    "level": 2,
+    "hook": "A weather app asks a website for today's rain. What answers?",
+    "options": [
+      "A web address that replies with JSON text",
+      "A Python dict sent down the wire",
+      "A CSV file emailed each morning",
+      "Nothing: apps guess the weather"
+    ],
+    "answer": "A web address that replies with JSON text",
+    "explanation": "That web address is an API: programs ask it questions and it answers in JSON text. Only text travels, so the app runs json.loads, or its library does, to get a dict.",
+    "body": "**API** stands for Application Programming Interface: a door one program opens for others. Weather, cricket scores, train status, maps: all have APIs. In Python, the `requests` library (installed with pip) asks one with `requests.get(url).json()`, which fetches the text and loads it in one go."
+  },
+  {
+    "id": "py-json-024",
+    "type": "predict",
+    "topic": "json",
+    "level": 3,
+    "mood": "arcade",
+    "hook": "Boss: a seat chart goes through JSON and back. Who's in 7?",
+    "code": "import json\nchart = {\"B1\": {7: \"Riya\"}}\ntext = json.dumps(chart)\nback = json.loads(text)\nb1 = back[\"B1\"]\nprint(b1.get(7, \"empty\"))\nprint(b1.get(\"7\", \"empty\"))",
+    "options": [
+      "empty\nRiya",
+      "Riya\nRiya",
+      "Riya\nempty",
+      "Error"
+    ],
+    "answer": "empty\nRiya",
+    "explanation": "Every key comes back as text, even one level down: seat 7 is now \"7\". get(7) looks for the number, finds nothing and gives \"empty\"; get(\"7\") finds Riya. No crash either way."
+  },
+  {
+    "id": "py-json-025",
+    "type": "syntax",
+    "topic": "json",
+    "level": 2,
+    "hook": "Your turn: add a dish to a real menu file.",
+    "tags": [
+      "try-it"
+    ],
+    "files": {
+      "menu.json": "{\"stall\": \"Chai Point\",\n \"prices\": {\"chai\": 20,\n            \"vada\": 15}}\n"
+    },
+    "code": "import json\nwith open(\"menu.json\") as f:\n    menu = json.load(f)\nmenu[\"prices\"][\"dosa\"] = 40\nwith open(\"menu.json\", \"w\") as f:\n    json.dump(menu, f, indent=2)\nwith open(\"menu.json\") as f:\n    print(f.read())\nidli = menu[\"prices\"].get(\"idli\")\nprint(\"idli:\", idli)",
+    "output": "{\n  \"stall\": \"Chai Point\",\n  \"prices\": {\n    \"chai\": 20,\n    \"vada\": 15,\n    \"dosa\": 40\n  }\n}\nidli: None",
+    "body": "Make `menu.json` with these three lines, then type this into `menu.py` beside it and run it. Open the file afterwards: dosa is saved, neatly indented. Then add a `\"hours\"` key, give vada a new price, or try `json.dumps(menu)` and see it all on one line."
+  }
+]
