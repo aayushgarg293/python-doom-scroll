@@ -1,0 +1,227 @@
+[
+  {
+    "id": "git-pipes-001",
+    "type": "syntax",
+    "topic": "pipes",
+    "level": 1,
+    "hook": "Meet the pipe: one command's output feeds the next command.",
+    "start": "shop-orders",
+    "code": "cat menu.txt | wc -l",
+    "output": "4",
+    "body": "The `|` is called a pipe. `cat` prints the menu, but instead of landing on the screen, its lines flow into `wc -l`, which counts them. Only the last command prints. On the keyboard, `|` is **Shift + backslash** (the `\\` key, usually above Enter).",
+    "quirk": "A Mac's wc pads the number with spaces, so it shows \"       4\" instead of \"4\".",
+    "note": "Shift + \\ makes |",
+    "doodle": "arrow"
+  },
+  {
+    "id": "git-pipes-002",
+    "type": "predict",
+    "topic": "pipes",
+    "level": 1,
+    "hook": "grep finds the chai, wc counts them. What shows?",
+    "start": "shop-orders",
+    "code": "grep chai orders.txt | wc -l",
+    "options": [
+      "4",
+      "4 orders.txt",
+      "8",
+      "chai\nchai\nchai\nchai"
+    ],
+    "answer": "4",
+    "explanation": "grep's four chai lines go into wc instead of onto the screen, and wc counts them. No file name: wc read from the pipe, not from a file.",
+    "body": "Compare `wc -l orders.txt`, which says `8 orders.txt`. Given a file, wc names it. Fed by a pipe, it only knows the lines that arrived, so it prints just the number.",
+    "doodle": "chai"
+  },
+  {
+    "id": "git-pipes-003",
+    "type": "truefalse",
+    "topic": "pipes",
+    "level": 1,
+    "hook": "cat orders.txt | head -3 shows the same as head -3 orders.txt.",
+    "start": "shop-orders",
+    "answer": "True",
+    "proof": "[ \"$(cat orders.txt | head -3)\" = \"$(head -3 orders.txt)\" ] && echo True || echo False",
+    "explanation": "Both show chai, samosa, chai. Given a file name, head opens the file itself. Without one, it reads whatever the pipe hands it.",
+    "body": "Most commands that take a file (`head`, `tail`, `wc`, `grep`) can read from a pipe instead. Starting a chain with `cat` is a little extra typing, but it's a fine way to begin: the file goes in at the left, and each step works on it.",
+    "note": "two roads, same place"
+  },
+  {
+    "id": "git-pipes-004",
+    "type": "predict",
+    "topic": "pipes",
+    "level": 1,
+    "hook": "Count the chai, but only in the first three orders.",
+    "start": "shop-orders",
+    "code": "head -3 orders.txt | grep -c chai",
+    "options": [
+      "2",
+      "4",
+      "3",
+      "1"
+    ],
+    "answer": "2",
+    "explanation": "grep never sees the whole file, only the three lines head passed on: chai, samosa, chai. Two of those are chai.",
+    "body": "Each step in a pipe only sees what the step before it printed. The other five orders never reach grep at all. Read a pipe left to right: what comes out of this step is all the next one gets.",
+    "doodle": "circle"
+  },
+  {
+    "id": "git-pipes-005",
+    "type": "syntax",
+    "topic": "pipes",
+    "level": 1,
+    "hook": "Three commands, two pipes: count the menu, minus one item.",
+    "start": "shop-orders",
+    "code": "cat menu.txt | grep -v pav | wc -l",
+    "output": "3",
+    "body": "Follow it left to right. `cat` prints the four items on the menu. `grep -v pav` drops `vada pav` and passes on the other three. Then `wc -l` counts them. You can chain as many steps as you like, each one handing its lines to the next.",
+    "note": "print, filter, count",
+    "doodle": "train"
+  },
+  {
+    "id": "git-pipes-006",
+    "type": "predict",
+    "topic": "pipes",
+    "level": 1,
+    "hook": "The last four orders, then the first of those. Which one?",
+    "start": "shop-orders",
+    "code": "cat orders.txt | tail -4 | head -1",
+    "options": [
+      "chai",
+      "vada pav",
+      "samosa",
+      "lassi"
+    ],
+    "answer": "chai",
+    "explanation": "tail -4 passes on the last four orders: chai, vada pav, samosa, chai. head -1 only sees those four, so it keeps their first: chai.",
+    "doodle": "question"
+  },
+  {
+    "id": "git-pipes-007",
+    "type": "bug",
+    "topic": "pipes",
+    "level": 1,
+    "hook": "Riya counts the chai orders twice and gets 1.",
+    "start": "shop-orders",
+    "code": "grep -c chai orders.txt | wc -l",
+    "fix": "grep chai orders.txt | wc -l",
+    "output": "1",
+    "explanation": "grep -c already counts, so it sends one line, 4, down the pipe. wc then counts that single line. Drop the -c, so wc gets the four chai lines.",
+    "body": "When a pipe gives a strange answer, ask what the left side really printed. Run it on its own first: `grep -c chai orders.txt` shows just `4`. Then add the next step.",
+    "note": "it counted the count!",
+    "doodle": "bug"
+  },
+  {
+    "id": "git-pipes-008",
+    "type": "predict",
+    "topic": "pipes",
+    "level": 1,
+    "hook": "Riya types an arrow where the pipe should go. Then ls.",
+    "start": "shop-orders",
+    "code": "grep chai orders.txt > wc\nls",
+    "options": [
+      "menu.txt  orders.txt  prices.txt  wc",
+      "4\nmenu.txt  orders.txt  prices.txt",
+      "menu.txt  orders.txt  prices.txt",
+      "bash: wc: No such file or directory"
+    ],
+    "answer": "menu.txt  orders.txt  prices.txt  wc",
+    "explanation": "The > arrow always means \"into a file\". So the chai lines went into a new file named wc, the wc command never ran, and nothing printed. ls shows the stray file.",
+    "body": "Remember it this way: `|` sends output to a **command**, `>` sends it to a **file**. If a pipe prints nothing and a strange new file appears, look for an arrow that should be a bar. Tidy up with `rm wc`.",
+    "note": "| command, > file",
+    "doodle": "squiggle"
+  },
+  {
+    "id": "git-pipes-009",
+    "type": "quiz",
+    "topic": "pipes",
+    "level": 1,
+    "hook": "Which line sends grep's chai lines into wc to be counted?",
+    "options": [
+      "grep chai orders.txt | wc -l",
+      "grep chai orders.txt > wc -l",
+      "grep chai orders.txt wc -l",
+      "wc -l | grep chai orders.txt"
+    ],
+    "answer": "grep chai orders.txt | wc -l",
+    "explanation": "The command that makes the lines goes first, then the | bar, then the one that takes them. The > arrow writes to a file, and with no bar at all, grep reads wc as one more file name.",
+    "doodle": "idea"
+  },
+  {
+    "id": "git-pipes-010",
+    "type": "order",
+    "topic": "pipes",
+    "level": 1,
+    "hook": "Look around, count the chai, then count every order.",
+    "start": "shop-orders",
+    "code": "ls\ngrep chai orders.txt | wc -l\ncat orders.txt | wc -l",
+    "output": "menu.txt  orders.txt  prices.txt\n4\n8",
+    "explanation": "ls shows the three files first. Then the chai lines go to wc (4), and finally every line of the orders does (8)."
+  },
+  {
+    "id": "git-pipes-011",
+    "type": "syntax",
+    "topic": "pipes",
+    "level": 1,
+    "hook": "How many commits does this repo have? Pipe git log into wc.",
+    "start": "shop-two-commits",
+    "code": "git log --oneline | wc -l",
+    "output": "2",
+    "body": "Pipes work with any command that prints lines, Git included. `git log --oneline` prints one line per commit, so counting the lines counts the commits. On a big project with thousands of commits, that beats scrolling.",
+    "quirk": "A Mac's wc pads the number with spaces: \"       2\".",
+    "doodle": "sparkle"
+  },
+  {
+    "id": "git-pipes-012",
+    "type": "predict",
+    "topic": "pipes",
+    "level": 1,
+    "hook": "grep through the commit messages. Which come out, in what order?",
+    "start": "shop-two-commits",
+    "code": "git log --format=%s | grep Add",
+    "options": [
+      "Add samosa\nAdd menu",
+      "Add menu\nAdd samosa",
+      "Add samosa",
+      "2"
+    ],
+    "answer": "Add samosa\nAdd menu",
+    "explanation": "Both messages contain Add, so grep keeps both. It never reorders anything: git log lists the newest commit first, so Add samosa comes first.",
+    "body": "Searching messages with grep is handy once a repo grows: `git log --format=%s | grep lassi` finds every commit that mentions lassi. A real terminal may colour the matching word.",
+    "note": "newest on top",
+    "doodle": "book"
+  },
+  {
+    "id": "git-pipes-013",
+    "type": "predict",
+    "topic": "pipes",
+    "level": 2,
+    "mood": "arcade",
+    "hook": "Boss round: an arrow, then a pipe. Which order is left?",
+    "start": "shop-orders",
+    "code": "grep -v chai orders.txt > rest.txt\nhead -3 rest.txt | tail -1",
+    "options": [
+      "vada pav",
+      "lassi",
+      "samosa",
+      "chai"
+    ],
+    "answer": "vada pav",
+    "explanation": "The arrow saves the four orders that aren't chai in rest.txt: samosa, lassi, vada pav, samosa. head -3 keeps the first three, tail -1 the last of those.",
+    "doodle": "game"
+  },
+  {
+    "id": "git-pipes-014",
+    "type": "syntax",
+    "topic": "pipes",
+    "level": 1,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: build a little order list and pipe it around.",
+    "code": "mkdir pipe-test\ncd pipe-test\necho chai > orders.txt\necho samosa >> orders.txt\necho chai >> orders.txt\necho lassi >> orders.txt\ncat orders.txt | wc -l\ngrep chai orders.txt | wc -l\ngrep -v chai orders.txt | head -1\nls | wc -l\ncd ..\nrm -r pipe-test",
+    "output": "4\n2\nsamosa\n1",
+    "body": "Open a terminal (Terminal on a Mac, Git Bash on Windows) and type these. Then try your own chains: run the left side alone first, then add one `| step` at a time and watch the output shrink. The last line tidies up.",
+    "quirk": "On a Mac, wc pads its numbers with spaces, like \"       4\".",
+    "doodle": "rocket"
+  }
+]

@@ -304,6 +304,16 @@
         "haldi",
         "sindoor"
       ]
+    },
+    {
+      "id": "pipes",
+      "title": "Pipes",
+      "order": 30,
+      "colors": [
+        "neel",
+        "gulabi",
+        "mint"
+      ]
     }
   ],
   "sprinkleTopics": [
@@ -400,6 +410,7 @@
     "cards/27-headtail.json",
     "cards/28-wildcards.json",
     "cards/29-grep.json",
+    "cards/30-pipes.json",
     "cards/history.json",
     "cards/world.json"
   ]
