@@ -264,5 +264,35 @@
     "doodle": "book",
     "hook": "find was born with a twin that packed files away.",
     "body": "The first `find` was written by Dick Haight for the **Programmer's Workbench**, a version of Unix made at Bell Labs in the 1970s. He also wrote `cpio`, and the two were designed as a team: `find` listed file names, and `cpio` copied those files into one **archive**, a single file holding many. Most Linux computers now run GNU's rewrite."
+  },
+  {
+    "id": "git-history-030",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "note": "a drawer for half-done work",
+    "doodle": "book",
+    "hook": "git stash turned up two years after Git itself.",
+    "body": "Git was born in 2005, but `git stash` came later. Nanako Shiraishi wrote it, and it first shipped in Git 1.5.3, in September 2007. The release notes promised it would let you \"quickly save away your work in progress and replay it later\". The same release gave `git rebase` a new mode for picking and reordering commits."
+  },
+  {
+    "id": "git-history-031",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "note": "same command, kinder name",
+    "doodle": "heart",
+    "hook": "An older tool's blame command also answers to praise.",
+    "body": "`git blame` shows who last changed each line. **Subversion**, an older tool for tracking code, has the same command: `svn blame`. In 2002, Subversion developer Branko Čibej suggested a second name for it, `svn praise`, for the rare days when things go well. It was added, along with `svn annotate`. Git has a gentler name too: `git annotate`."
+  },
+  {
+    "id": "git-history-032",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "note": "running out of fingers",
+    "doodle": "question",
+    "hook": "Linux 4.0 got its number from a vote, not big changes.",
+    "body": "In February 2015, Linux had reached 3.19, and Linus Torvalds joked that he was close to running out of fingers and toes. So he asked people online: 3.20 or 4.0 next? Most voted for 4.0, which came out on 12 April 2015. He said the number meant little. Each Linux release has a Git tag, like `v4.0`."
   }
 ]

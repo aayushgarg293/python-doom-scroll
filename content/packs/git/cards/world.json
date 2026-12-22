@@ -200,5 +200,35 @@
     "doodle": "tick",
     "hook": "An exit status of 127 means the command doesn't exist.",
     "body": "After `echo $?`, `0` means the last command worked, and any other number means trouble. Some numbers have set meanings in bash. Type a command that doesn't exist, like `chia`, and the status is **127**: command not found. Try to run a file that isn't allowed to run, like `./open.sh` before `chmod +x`, and it's **126**."
+  },
+  {
+    "id": "git-world-023",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "note": "break, add, fix",
+    "doodle": "star",
+    "hook": "A GitHub co-founder wrote the rulebook for version numbers.",
+    "body": "Many projects follow **Semantic Versioning**, a rulebook written around 2009 by Tom Preston-Werner, a GitHub co-founder. A version is MAJOR.MINOR.PATCH. Fix a bug, and 2.4.1 becomes 2.4.2. Add something new that keeps old code working: 2.5.0. Break something people relied on: 3.0.0. A Git tag like `v2.4.1` is where that number usually lives."
+  },
+  {
+    "id": "git-world-024",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "note": "cut it in half, again",
+    "doodle": "bug",
+    "hook": "Twenty thousand commits, one bug, about fifteen tests.",
+    "body": "`git bisect` finds the commit that broke something by halving. You name one good commit and one bad one. Git jumps to the middle, you test it, and it throws away the half that can't hold the culprit. Halving 20,000 commits takes only about 15 tests. Linux developer Ingo Molnar once said he used it roughly once a day."
+  },
+  {
+    "id": "git-world-025",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "note": "rebase only your own",
+    "doodle": "speech",
+    "hook": "Pro Git's rule for rebasing comes with a joke about family.",
+    "body": "A rebase copies your commits as new ones, with new ids. So **Pro Git**, the free Git book, gives one rule: \"Do not rebase commits that exist outside your repository and that people may have based work on.\" Ignore it, the book jokes, and people will hate you, and friends and family will scorn you."
   }
 ]
