@@ -1,0 +1,215 @@
+[
+  {
+    "id": "git-difftar-001",
+    "type": "syntax",
+    "topic": "difftar",
+    "level": 1,
+    "hook": "Two days of orders, one command: diff shows the odd line.",
+    "start": "shop-week",
+    "code": "diff tue.txt wed.txt",
+    "output": "3c3\n< chai\n---\n> lassi",
+    "body": "`diff` compares two files line by line and prints only what differs. `3c3` means line 3 of the first file **changed** into line 3 of the second. Lines starting with `<` come from the first file you named, lines with `>` from the second, and `---` sits between them. Every other line matched.",
+    "note": "< first, > second",
+    "doodle": "arrow"
+  },
+  {
+    "id": "git-difftar-002",
+    "type": "quiz",
+    "topic": "difftar",
+    "level": 1,
+    "hook": "diff prints < chai. What is that arrow telling you?",
+    "options": [
+      "chai is a line from the first file you named",
+      "chai is less than the line after it",
+      "chai is a line from the second file you named",
+      "chai was deleted from both files"
+    ],
+    "answer": "chai is a line from the first file you named",
+    "explanation": "The arrows point at the files: < leans left, toward the first name you typed, and > leans right, toward the second. Nothing is being measured.",
+    "body": "So in `diff tue.txt wed.txt`, `< chai` is Tuesday's line 3 and `> lassi` is Wednesday's. Type the names the other way round and the arrows swap too: `3c3`, then `< lassi`, `---`, `> chai`.",
+    "doodle": "question"
+  },
+  {
+    "id": "git-difftar-003",
+    "type": "predict",
+    "topic": "difftar",
+    "level": 1,
+    "hook": "Kulfi joins a copy of the menu. What does diff say?",
+    "start": "shop-week",
+    "code": "cp menu.txt new.txt\necho kulfi >> new.txt\ndiff menu.txt new.txt",
+    "options": [
+      "4a5\n> kulfi",
+      "4a5\n< kulfi",
+      "4c5\n> kulfi",
+      "+kulfi"
+    ],
+    "answer": "4a5\n> kulfi",
+    "explanation": "After line 4 of menu.txt, add line 5 of new.txt: a means added. The arrow is > because kulfi is only in the second file.",
+    "body": "Three letters cover every change: `a` for added, `d` for deleted, `c` for changed. Cut lassi from a copy instead and diff says `4d3` and `< lassi`: line 4 of the first file is gone, and the rest lines up after line 3 of the second. The `+kulfi` style is `git diff`'s, not plain diff's.",
+    "doodle": "sparkle"
+  },
+  {
+    "id": "git-difftar-004",
+    "type": "predict",
+    "topic": "difftar",
+    "level": 1,
+    "hook": "Two diffs, each followed by && echo same. What prints?",
+    "start": "shop-week",
+    "code": "cp tue.txt thu.txt\ndiff tue.txt thu.txt && echo same\ndiff tue.txt wed.txt && echo same",
+    "options": [
+      "same\n3c3\n< chai\n---\n> lassi",
+      "same\nsame",
+      "3c3\n< chai\n---\n> lassi",
+      "same\n3c3\n< chai\n---\n> lassi\nsame"
+    ],
+    "answer": "same\n3c3\n< chai\n---\n> lassi",
+    "explanation": "Matching files make diff print nothing and finish with status 0, so && runs echo. Different files give status 1, so the second echo never runs.",
+    "body": "No output from diff means the two files are the same. `echo $?` right after it shows the score: `0` for the same, `1` for different, `2` for trouble such as a missing file. That's why `diff a.txt b.txt && echo same` reads like a question with an answer.",
+    "note": "silence = same",
+    "doodle": "tick"
+  },
+  {
+    "id": "git-difftar-005",
+    "type": "truefalse",
+    "topic": "difftar",
+    "level": 1,
+    "hook": "Plain diff only works inside a Git repo.",
+    "start": "shop-week",
+    "answer": "False",
+    "proof": "if git status > /dev/null 2>&1; then echo True; else diff tue.txt wed.txt > /dev/null; [ $? -eq 1 ] && echo False || echo True; fi",
+    "explanation": "diff is its own little program, older than Git. It compares any two files you name, anywhere. This chai-shop folder isn't a repo, and diff works fine.",
+    "body": "`git diff` compares your files with Git's saved copies, so it needs a repo (a folder Git keeps a history for), and it shows changes with `+` and `-`. Plain `diff` needs no Git at all: you name two files, and it compares those two. Handy for a file before and after, or two downloads.",
+    "doodle": "book"
+  },
+  {
+    "id": "git-difftar-006",
+    "type": "syntax",
+    "topic": "difftar",
+    "level": 1,
+    "hook": "Pack five files into one with tar czf.",
+    "start": "shop-week",
+    "code": "tar czf week.tar.gz *.txt\nls",
+    "output": "menu.txt  mon.txt  prices.txt  tue.txt  wed.txt  week.tar.gz",
+    "body": "`tar` bundles many files into one **archive**, a single file holding copies of them all. The letters: `c` to create one, `z` to squeeze it smaller (with gzip), `f` for \"the archive's file name comes next\". So the new name goes right after `czf`, then the files to pack. The originals stay where they were.",
+    "quirk": "Git Bash on Windows and every Mac come with tar, and these same letters work there.",
+    "note": "name right after f",
+    "doodle": "samosa"
+  },
+  {
+    "id": "git-difftar-007",
+    "type": "predict",
+    "topic": "difftar",
+    "level": 1,
+    "hook": "Peek inside an archive with tar tzf. Does anything unpack?",
+    "start": "shop-week",
+    "setup": "tar czf week.tar.gz mon.txt tue.txt wed.txt",
+    "scene": "In chai-shop: the day files, menu, prices, and week.tar.gz holding mon, tue, wed.",
+    "code": "mkdir old\ncd old\ntar tzf ../week.tar.gz\nls",
+    "options": [
+      "mon.txt\ntue.txt\nwed.txt",
+      "mon.txt\ntue.txt\nwed.txt\nmon.txt  tue.txt  wed.txt",
+      "week.tar.gz",
+      "chai\nsamosa\nchai\nlassi"
+    ],
+    "answer": "mon.txt\ntue.txt\nwed.txt",
+    "explanation": "t means list: tar names what's inside and touches nothing. So old stays empty, and ls prints nothing at all.",
+    "body": "Swap the `c` for a `t` and tar reads the archive instead of making one. It's a safe look before you unpack: you see which files are in there, and which of yours an unpack could replace.",
+    "doodle": "circle"
+  },
+  {
+    "id": "git-difftar-008",
+    "type": "syntax",
+    "topic": "difftar",
+    "level": 1,
+    "hook": "tar xzf unpacks right where you stand. Add v to watch.",
+    "start": "shop-week",
+    "setup": "tar czf week.tar.gz mon.txt tue.txt wed.txt",
+    "scene": "In chai-shop: the day files, menu, prices, and week.tar.gz holding mon, tue, wed.",
+    "code": "mkdir old\ncd old\ntar xzvf ../week.tar.gz\nls",
+    "output": "mon.txt\ntue.txt\nwed.txt\nmon.txt  tue.txt  wed.txt",
+    "body": "`x` means extract: tar unpacks copies into the folder you're in, not the archive's folder. `v` (verbose, \"say more\") names each file as it lands. Careful: a file there with the same name gets replaced without a question. That's why Riya unpacks into an empty folder.",
+    "quirk": "On a Mac, tar's v puts an x in front of each name: x mon.txt.",
+    "note": "x = unpack here",
+    "doodle": "rocket"
+  },
+  {
+    "id": "git-difftar-009",
+    "type": "order",
+    "topic": "difftar",
+    "level": 2,
+    "hook": "Make a folder, pack the shop into it, step in, unpack, look.",
+    "start": "shop-week",
+    "code": "mkdir old\ntar czf old/week.tar.gz *.txt\ncd old\ntar xzf week.tar.gz\nls",
+    "output": "menu.txt  mon.txt  prices.txt  tue.txt  wed.txt  week.tar.gz",
+    "explanation": "The folder must exist before tar can save into it, and you step in before unpacking, because x unpacks into the folder you're in.",
+    "body": "Now `old` holds a full copy of the shop's files plus the archive itself. An archive is a snapshot: change the files later and it still holds them as they were when you packed.",
+    "doodle": "train"
+  },
+  {
+    "id": "git-difftar-010",
+    "type": "bug",
+    "topic": "difftar",
+    "level": 2,
+    "hook": "Riya put the archive's name last, like cp. Monday's orders vanish.",
+    "start": "shop-week",
+    "code": "tar czf mon.txt tue.txt two.tar.gz\ntar tzf mon.txt",
+    "fix": "tar czf two.tar.gz mon.txt tue.txt\ntar tzf mon.txt",
+    "output": "tar: two.tar.gz: Cannot stat: No such file or directory\ntar: Exiting with failure status due to previous errors\ntue.txt",
+    "explanation": "The name right after f is the archive. tar made mon.txt the archive, writing over Monday's orders, packed tue.txt into it, then found no two.tar.gz to pack.",
+    "body": "`cp` and `mv` take the target last; `tar` takes it first, straight after `czf`. The error looks small, but mon.txt is already gone: it now holds an archive with `tue.txt` inside. Before running a `tar czf`, check the first name is one that doesn't exist yet.",
+    "note": "f eats the next name",
+    "doodle": "bug"
+  },
+  {
+    "id": "git-difftar-011",
+    "type": "quiz",
+    "topic": "difftar",
+    "level": 1,
+    "hook": "Sending the shop's files to a Windows friend: .tar.gz or .zip?",
+    "options": [
+      ".zip: Windows and Macs open it with a double-click",
+      ".tar.gz: Windows can't open zip files",
+      "Neither: one file can't hold many files",
+      "They're the same file with two names"
+    ],
+    "answer": ".zip: Windows and Macs open it with a double-click",
+    "explanation": "Both pack many files into one, squeezed smaller. zip is the one every Windows and Mac opens on its own; .tar.gz is the habit on Linux and in coding projects.",
+    "body": "`.tar.gz` is two steps: tar bundles the files, then gzip squeezes the bundle. `.zip` squeezes each file and bundles them in one go. Git Bash comes with `tar`, but the `zip` command isn't installed everywhere, so in a terminal tar is the safe bet. Newer Windows opens `.tar.gz` too.",
+    "doodle": "speech"
+  },
+  {
+    "id": "git-difftar-012",
+    "type": "predict",
+    "topic": "difftar",
+    "level": 2,
+    "mood": "arcade",
+    "hook": "Boss round: pack, add kulfi, unpack elsewhere, then diff.",
+    "start": "shop-week",
+    "code": "tar czf week.tar.gz *.txt\necho kulfi >> wed.txt\nmkdir old\ncd old\ntar xzf ../week.tar.gz\ndiff wed.txt ../wed.txt",
+    "options": [
+      "5a6\n> kulfi",
+      "5a6\n< kulfi",
+      "6d5\n< kulfi",
+      "5c5\n< chai\n---\n> kulfi"
+    ],
+    "answer": "5a6\n> kulfi",
+    "explanation": "The archive was packed before kulfi, so old/wed.txt has 5 lines. The second file, ../wed.txt, has kulfi added after line 5: 5a6, with a > arrow.",
+    "body": "Pack, change, compare: that's a backup check. An archive is frozen the moment you make it, and `diff` shows exactly what changed since. Swap the names and you get `6d5` and `< kulfi` instead: same change, seen from the other side.",
+    "doodle": "game"
+  },
+  {
+    "id": "git-difftar-013",
+    "type": "syntax",
+    "topic": "difftar",
+    "level": 1,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: compare, pack, list and unpack your own files.",
+    "code": "mkdir tar-test\ncd tar-test\necho chai > mon.txt\necho samosa > tue.txt\ndiff mon.txt tue.txt\ntar czf days.tar.gz *.txt\ntar tzf days.tar.gz\nmkdir back\ncd back\ntar xzvf ../days.tar.gz\ndiff mon.txt ../mon.txt\necho $?",
+    "output": "1c1\n< chai\n---\n> samosa\nmon.txt\ntue.txt\nmon.txt\ntue.txt\n0",
+    "body": "Open a terminal (Terminal on a Mac, Git Bash on Windows) and type these. The last `diff` prints nothing and `$?` says `0`: the unpacked copy matches. Then try one of your own: change `../mon.txt` and run the last two lines again.",
+    "quirk": "On a Mac, the v in xzvf puts x in front of each name: x mon.txt.",
+    "doodle": "star"
+  }
+]

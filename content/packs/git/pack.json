@@ -494,6 +494,16 @@
         "neel",
         "gulabi"
       ]
+    },
+    {
+      "id": "difftar",
+      "title": "diff and tar",
+      "order": 49,
+      "colors": [
+        "peacock",
+        "cobalt",
+        "haldi"
+      ]
     }
   ],
   "sprinkleTopics": [
@@ -633,6 +643,7 @@
     "cards/46-tests.json",
     "cards/47-while.json",
     "cards/48-text.json",
+    "cards/49-difftar.json",
     "cards/history.json",
     "cards/world.json"
   ]
