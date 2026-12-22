@@ -424,6 +424,16 @@
         "peacock",
         "neel"
       ]
+    },
+    {
+      "id": "habits",
+      "title": "Good habits",
+      "order": 42,
+      "colors": [
+        "mint",
+        "haldi",
+        "cobalt"
+      ]
     }
   ],
   "sprinkleTopics": [
@@ -540,6 +550,7 @@
     "cards/39-tags.json",
     "cards/40-fetch.json",
     "cards/41-rebase.json",
+    "cards/42-habits.json",
     "cards/history.json",
     "cards/world.json"
   ]

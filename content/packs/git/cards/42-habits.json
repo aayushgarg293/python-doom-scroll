@@ -1,0 +1,221 @@
+[
+  {
+    "id": "git-habits-001",
+    "type": "quiz",
+    "topic": "habits",
+    "level": 1,
+    "hook": "Finish the line \"This commit will…\". Which message fits?",
+    "options": [
+      "Add lassi",
+      "Added lassi",
+      "Adding lassi",
+      "fix"
+    ],
+    "answer": "Add lassi",
+    "explanation": "\"This commit will add lassi\" reads right. Added and Adding don't fit the sentence, and fix doesn't say what was fixed.",
+    "body": "Most teams write messages this way, as an order to the code: *Add*, *Fix*, *Remove*, *Rename*. Git does it too: its own messages read \"Merge branch 'menu'\" and \"Revert ...\". A whole log written like that reads like one tidy list of what each commit does.",
+    "note": "this commit will...",
+    "doodle": "speech"
+  },
+  {
+    "id": "git-habits-002",
+    "type": "predict",
+    "topic": "habits",
+    "level": 1,
+    "hook": "Riya wrote the why under her message. Does --oneline show it?",
+    "start": "shop-one-commit",
+    "setup": "echo lassi >> menu.txt\ngit commit -q -am \"Add lassi\" -m \"Hot days.\"",
+    "scene": "Riya committed \"Add lassi\", with a second line below it: \"Hot days.\"",
+    "code": "git log --oneline",
+    "options": [
+      "●●●●●●● (HEAD -> main) Add lassi\n●●●●●●● Add menu",
+      "●●●●●●● (HEAD -> main) Add lassi Hot days.\n●●●●●●● Add menu",
+      "●●●●●●● (HEAD -> main) Add lassi\nHot days.\n●●●●●●● Add menu"
+    ],
+    "answer": "●●●●●●● (HEAD -> main) Add lassi\n●●●●●●● Add menu",
+    "explanation": "--oneline shows only a message's first line. The why is still saved: plain git log and git show print all of it.",
+    "body": "So the first line says **what**, short (about 50 characters), since lists like this one and GitHub's show only that. The **why** goes below. A second `-m` writes it: `git commit -m \"Add lassi\" -m \"Hot days.\"`, and Git puts a blank line between the two.",
+    "note": "what on top, why below",
+    "doodle": "arrow"
+  },
+  {
+    "id": "git-habits-003",
+    "type": "predict",
+    "topic": "habits",
+    "level": 1,
+    "hook": "Lassi and a price fix shared one commit. Then lassi flopped.",
+    "start": "shop-two-commits",
+    "setup": "printf \"chai 15\\nsamosa 25\\n\" > prices.txt\ngit add prices.txt\ngit commit -q -m \"Add prices\"\necho lassi >> menu.txt\nprintf \"chai 15\\nsamosa 20\\n\" > prices.txt\ngit commit -q -am \"Add lassi, fix price\"\ngit revert --no-edit HEAD > /dev/null",
+    "scene": "One commit added lassi and fixed samosa's price to 20. Riya reverted it.",
+    "code": "cat prices.txt",
+    "options": [
+      "chai 15\nsamosa 25",
+      "chai 15\nsamosa 20",
+      "chai 15",
+      "cat: prices.txt: No such file or directory"
+    ],
+    "answer": "chai 15\nsamosa 25",
+    "explanation": "git revert undoes a whole commit. This one held lassi and the price fix, so both went: the old, wrong price of 25 is back.",
+    "body": "That's why each commit should hold **one change**. Two commits, *Add lassi* and *Fix samosa price*, and Riya could revert just the lassi. One change per commit also keeps `git blame` and `git log -S` pointing at a commit whose message explains that exact line.",
+    "note": "one change, one commit",
+    "doodle": "bug"
+  },
+  {
+    "id": "git-habits-004",
+    "type": "order",
+    "topic": "habits",
+    "level": 1,
+    "hook": "Two changes, two commits: the price fix first, then lassi.",
+    "start": "shop-two-commits",
+    "setup": "printf \"chai 15\\nsamosa 25\\n\" > prices.txt\ngit add prices.txt\ngit commit -q -m \"Add prices\"\necho lassi >> menu.txt\nprintf \"chai 15\\nsamosa 20\\n\" > prices.txt",
+    "scene": "Riya added lassi to menu.txt and fixed a price in prices.txt. Nothing's committed.",
+    "code": "git add prices.txt\ngit commit -m \"Fix samosa price\"\ngit add menu.txt\ngit commit -m \"Add lassi\"\ngit log --format=%s",
+    "output": "[main ●●●●●●●] Fix samosa price\n 1 file changed, 1 insertion(+), 1 deletion(-)\n[main ●●●●●●●] Add lassi\n 1 file changed, 1 insertion(+)\nAdd lassi\nFix samosa price\nAdd prices\nAdd samosa\nAdd menu",
+    "explanation": "Add one file, commit it, then the other. Adding both before the first commit would pack them together again.",
+    "body": "Ended up with a day's worth of edits? You don't need to undo anything: `git add` lets you pack them into commits one change at a time. A changed line counts as one line out (`-`) and one line in (`+`), hence *1 insertion, 1 deletion*.",
+    "doodle": "tick"
+  },
+  {
+    "id": "git-habits-005",
+    "type": "quiz",
+    "topic": "habits",
+    "level": 1,
+    "hook": "Two unrelated edits in one file. Can you commit just one?",
+    "options": [
+      "Yes: git add -p asks about each piece, y or n",
+      "Yes: git add menu.txt twice adds half each time",
+      "No: Git always takes the whole file",
+      "No: you have to undo one edit first"
+    ],
+    "answer": "Yes: git add -p asks about each piece, y or n",
+    "explanation": "-p shows the file's changes one piece at a time and asks \"Stage this hunk?\". y packs that piece, n leaves it for a later commit.",
+    "body": "*Hunk* is Git's word for one piece of a diff. Other answers: `q` stops asking, `s` splits a piece smaller, `?` lists them all. It waits for your typing, so it can't run on a card. Try it in a real repo: edit two far-apart lines of one file, then `git add -p` and `git diff --staged`.",
+    "note": "y, n, y...",
+    "doodle": "question"
+  },
+  {
+    "id": "git-habits-006",
+    "type": "syntax",
+    "topic": "habits",
+    "level": 1,
+    "hook": "README.md: the first page anyone opens in your project.",
+    "start": "shop-two-commits",
+    "code": "echo \"# Chai shop\" > README.md\necho \"A chai stall.\" >> README.md\ngit add README.md\ngit commit -m \"Add README\"",
+    "output": "[main ●●●●●●●] Add README\n 1 file changed, 2 insertions(+)\n create mode 100644 README.md",
+    "body": "A **README** says what the project is and how to use it. GitHub shows it on the project's front page, under the list of files. `.md` means **Markdown**: plain text with light marks, where `#` starts a heading. Capitals are the custom, so it stands out in `ls`.",
+    "note": "read me first",
+    "doodle": "book"
+  },
+  {
+    "id": "git-habits-007",
+    "type": "predict",
+    "topic": "habits",
+    "level": 1,
+    "hook": "Lassi isn't committed yet, and Riya starts a wild experiment.",
+    "start": "shop-two-commits",
+    "setup": "echo lassi >> menu.txt",
+    "scene": "Riya added lassi to menu.txt but hasn't committed it.",
+    "code": "echo \"chocolate chai\" > menu.txt\ngit restore .\ncat menu.txt",
+    "options": [
+      "chai\nsamosa\nlassi",
+      "chai\nsamosa",
+      "chocolate chai",
+      "chocolate chai\nlassi"
+    ],
+    "answer": "chai\nsamosa",
+    "explanation": "git restore goes back to the last commit, and lassi was never in one. The . means every file in this folder.",
+    "body": "The experiment is gone, but so is the lassi. Habit: **commit before you experiment**. Then `git restore .` takes you back to a point that has everything you meant to keep.",
+    "note": "commit first!",
+    "doodle": "chai"
+  },
+  {
+    "id": "git-habits-008",
+    "type": "bug",
+    "topic": "habits",
+    "level": 1,
+    "hook": "Riya's risky experiment landed straight on main.",
+    "start": "shop-two-commits",
+    "code": "git switch main\necho \"chocolate chai\" > menu.txt\ngit commit -qam \"Try chocolate\"\ngit log --format=%s main",
+    "fix": "git switch -c try\necho \"chocolate chai\" > menu.txt\ngit commit -qam \"Try chocolate\"\ngit log --format=%s main",
+    "output": "Already on 'main'\nTry chocolate\nAdd samosa\nAdd menu",
+    "explanation": "Switching to main, where she already was, changed nothing. git switch -c try makes a new branch, so the experiment never touches main.",
+    "body": "Habit: **branch for anything risky**. If the idea works, merge it. If it flops, `git switch main` and the safe menu is right there; `git branch -D try` throws the branch away (capital D, since it was never merged).",
+    "note": "risky? branch it",
+    "doodle": "rocket"
+  },
+  {
+    "id": "git-habits-009",
+    "type": "bug",
+    "topic": "habits",
+    "level": 1,
+    "hook": "Status said up to date, yet Riya's push still bounced.",
+    "start": "shop-team",
+    "setup": "cd ~/arjun/chai-shop\necho \"chai 15\" > prices.txt\ngit add prices.txt\ngit commit -q -m \"Add prices\"\ngit push -q\ncd ~/chai-shop",
+    "scene": "New morning. Overnight, Arjun pushed prices.txt. Riya hasn't pulled.",
+    "code": "git status\necho lassi >> menu.txt\ngit commit -qam \"Add lassi\"\ngit push",
+    "fix": "git pull\necho lassi >> menu.txt\ngit commit -qam \"Add lassi\"\ngit push",
+    "output": "On branch main\nYour branch is up to date with 'origin/main'.\n\nnothing to commit, working tree clean\nTo ../server.git\n ! [rejected]        main -> main (fetch first)\nerror: failed to push some refs to '../server.git'\nhint: Updates were rejected because the remote contains work that you do not\nhint: have locally. This is usually caused by another repository pushing to\nhint: the same ref. If you want to integrate the remote changes, use\nhint: 'git pull' before pushing again.\nhint: See the 'Note about fast-forwards' in 'git push --help' for details.",
+    "explanation": "git status only knows what Riya's laptop last heard from the server. Start with git pull, and Arjun's commit is in before she builds on it.",
+    "body": "Habit: **pull before you start**. Status doesn't ask the server; it compares with the copy of `origin/main` from Riya's last pull or fetch, so *up to date* can be old news. Pulling first also means fewer clashes later.",
+    "note": "status isn't news",
+    "doodle": "bug"
+  },
+  {
+    "id": "git-habits-010",
+    "type": "predict",
+    "topic": "habits",
+    "level": 1,
+    "hook": "Riya committed lassi, then shut her laptop. Arjun pulls.",
+    "start": "shop-team",
+    "setup": "echo lassi >> menu.txt\ngit commit -q -am \"Add lassi\"",
+    "scene": "Riya committed \"Add lassi\" but went home without pushing.",
+    "code": "cd ~/arjun/chai-shop\ngit pull\ncat menu.txt",
+    "options": [
+      "Already up to date.\nchai\nsamosa",
+      "Already up to date.\nchai\nsamosa\nlassi",
+      "Fast-forward\nchai\nsamosa\nlassi"
+    ],
+    "answer": "Already up to date.\nchai\nsamosa",
+    "explanation": "A commit stays on Riya's laptop until she pushes it. The server never got lassi, so Arjun has nothing new to pull.",
+    "body": "Habit: **push before you stop**. Then the team can carry on without you, and if the laptop dies or gets lost overnight, your work is safe on the server. Half-done? Push it on a branch of its own.",
+    "note": "push, then go home",
+    "doodle": "train"
+  },
+  {
+    "id": "git-habits-011",
+    "type": "predict",
+    "topic": "habits",
+    "level": 2,
+    "mood": "arcade",
+    "hook": "Boss round: commit, branch, experiment twice, restore. What's on screen?",
+    "start": "shop-two-commits",
+    "setup": "echo lassi >> menu.txt",
+    "scene": "Riya added lassi to menu.txt, not committed yet.",
+    "code": "git commit -qam \"Add lassi\"\ngit switch -qc try\necho \"chocolate chai\" > menu.txt\ngit commit -qam \"Try chocolate\"\necho \"mint chai\" > menu.txt\ngit restore .\ncat menu.txt",
+    "options": [
+      "chocolate chai",
+      "chai\nsamosa\nlassi",
+      "mint chai",
+      "chai\nsamosa"
+    ],
+    "answer": "chocolate chai",
+    "explanation": "git restore goes back to the last commit on the branch you're on. On try, that's Try chocolate. main still has lassi, safe.",
+    "note": "last commit wins",
+    "doodle": "game"
+  },
+  {
+    "id": "git-habits-012",
+    "type": "syntax",
+    "topic": "habits",
+    "level": 1,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: a README, a clear commit, a branch to play on.",
+    "code": "git init habits-test\ncd habits-test\necho \"# Chai shop\" > README.md\ngit add README.md\ngit commit -m \"Add README\"\ngit switch -c try\necho \"chocolate chai\" > menu.txt\ngit add menu.txt\ngit commit -m \"Try chocolate chai\"\ngit switch main\nls",
+    "output": "Initialized empty Git repository in /home/riya/habits-test/.git/\n[main (root-commit) ●●●●●●●] Add README\n 1 file changed, 1 insertion(+)\n create mode 100644 README.md\nSwitched to a new branch 'try'\n[try ●●●●●●●] Try chocolate chai\n 1 file changed, 1 insertion(+)\n create mode 100644 menu.txt\nSwitched to branch 'main'\nREADME.md",
+    "body": "Open a terminal (Terminal on a Mac, Git Bash on Windows) and type these, in a new `habits-test` folder. Back on main, `menu.txt` is gone: the experiment lives only on `try`. If yours says master instead of main, that's just your first branch's name: type `git switch master`.",
+    "quirk": "Your first line shows your own home folder instead, like /Users/riya on a Mac.",
+    "doodle": "rocket"
+  }
+]
