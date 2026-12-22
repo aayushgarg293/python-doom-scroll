@@ -180,6 +180,46 @@
         "cobalt",
         "gulabi"
       ]
+    },
+    {
+      "id": "backtracking",
+      "title": "Backtracking",
+      "order": 18,
+      "colors": [
+        "sindoor",
+        "neel",
+        "haldi"
+      ]
+    },
+    {
+      "id": "dp2",
+      "title": "Dynamic programming 2",
+      "order": 19,
+      "colors": [
+        "peacock",
+        "gulabi",
+        "cobalt"
+      ]
+    },
+    {
+      "id": "bits",
+      "title": "Bit manipulation",
+      "order": 20,
+      "colors": [
+        "neel",
+        "mint",
+        "sindoor"
+      ]
+    },
+    {
+      "id": "tries",
+      "title": "Tries",
+      "order": 21,
+      "colors": [
+        "haldi",
+        "peacock",
+        "gulabi"
+      ]
     }
   ],
   "sprinkleTopics": [
@@ -227,6 +267,10 @@
     "cards/17-interview-6-kadane.json",
     "cards/17-interview-7-islands.json",
     "cards/17-interview-8-stairs.json",
+    "cards/18-backtracking.json",
+    "cards/19-dp2.json",
+    "cards/20-bits.json",
+    "cards/21-tries.json",
     "cards/history.json",
     "cards/world.json"
   ],

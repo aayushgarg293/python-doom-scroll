@@ -27,12 +27,16 @@ import stock from './cards/17-interview-5-stock.json';
 import kadane from './cards/17-interview-6-kadane.json';
 import islands from './cards/17-interview-7-islands.json';
 import stairs from './cards/17-interview-8-stairs.json';
+import backtracking from './cards/18-backtracking.json';
+import dp2 from './cards/19-dp2.json';
+import bits from './cards/20-bits.json';
+import tries from './cards/21-tries.json';
 import history from './cards/history.json';
 import world from './cards/world.json';
 
 const dsaPack: Pack = {
   manifest: manifest as PackManifest,
-  cards: [...bigo, ...arrays, ...strings, ...hashing, ...stacks, ...queues, ...linkedlists, ...recursion, ...sorting, ...binarysearch, ...trees, ...bfsdfs, ...heaps, ...greedy, ...dp, ...graphs, ...twosum, ...brackets, ...reverselist, ...mergelists, ...stock, ...kadane, ...islands, ...stairs, ...history, ...world] as Card[],
+  cards: [...bigo, ...arrays, ...strings, ...hashing, ...stacks, ...queues, ...linkedlists, ...recursion, ...sorting, ...binarysearch, ...trees, ...bfsdfs, ...heaps, ...greedy, ...dp, ...graphs, ...twosum, ...brackets, ...reverselist, ...mergelists, ...stock, ...kadane, ...islands, ...stairs, ...backtracking, ...dp2, ...bits, ...tries, ...history, ...world] as Card[],
 };
 
 export default dsaPack;
