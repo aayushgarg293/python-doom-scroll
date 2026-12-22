@@ -59,7 +59,7 @@ Cards are JSON files in `content/packs/python/cards/`. A "what does this print?"
 | `pytest` | What pytest reports for the card's `test_*.py` files (which import `code` as `main`); verified exactly |
 | `mypy` | What mypy reports for the card's `code`, saved as `main.py` (error lines, then the summary); verified exactly |
 | `memory` | A picture of memory when the code ends (the fix's, on bug cards): `names` (name → object number) and `objects` (boxes). The card picks the names; the checker takes the picture from a real run and compares exactly |
-| `version` | The language version the card's output was checked on (`"3.13"`), required for code that prints sizes, reference counts or bytecode; shown as a small stamp |
+| `version` | The version the card's output was checked on: the language (`"3.13"`), required for code that prints sizes, reference counts or bytecode, or a library the card imports (`"pandas 3.1"`, `"NumPy 2.5"`); shown as a small stamp |
 | `alt` | Pick cards: snippet B (`code` is snippet A); both print the same |
 | `rule` / `judgement` | Pick cards: the ruff rule the worse snippet breaks, or `true` for a judgement call no linter checks |
 | `series`, `added` | Mini-project parts: which series, and which code lines are new in this part |
@@ -76,7 +76,7 @@ Cards are JSON files in `content/packs/python/cards/`. A "what does this print?"
 ## The card checker
 
 ```bash
-pip install -r requirements-dev.txt   # ruff, pytest and mypy, which the checker runs
+pip install -r requirements-dev.txt   # ruff, pytest and mypy, which the checker runs, and NumPy, pandas and Matplotlib, which cards import
 npm run cards
 ```
 

@@ -423,6 +423,46 @@
         "neel",
         "sindoor"
       ]
+    },
+    {
+      "id": "numpy",
+      "title": "NumPy arrays",
+      "order": 43,
+      "colors": [
+        "mint",
+        "cobalt",
+        "gulabi"
+      ]
+    },
+    {
+      "id": "masks",
+      "title": "Shapes, masks & views",
+      "order": 44,
+      "colors": [
+        "sindoor",
+        "peacock",
+        "haldi"
+      ]
+    },
+    {
+      "id": "pandas",
+      "title": "pandas: tables",
+      "order": 45,
+      "colors": [
+        "neel",
+        "haldi",
+        "mint"
+      ]
+    },
+    {
+      "id": "cleaning",
+      "title": "Reading & cleaning data",
+      "order": 46,
+      "colors": [
+        "gulabi",
+        "cobalt",
+        "peacock"
+      ]
     }
   ],
   "sprinkleTopics": [
@@ -585,6 +625,10 @@
     "cards/42-projects4-2-money.json",
     "cards/42-projects4-3-myrange.json",
     "cards/42-projects4-4-logreader.json",
+    "cards/43-numpy.json",
+    "cards/44-masks.json",
+    "cards/45-pandas.json",
+    "cards/46-cleaning.json",
     "cards/history.json",
     "cards/world.json",
     "cards/stories.json"

@@ -1,0 +1,345 @@
+[
+  {
+    "id": "py-numpy-001",
+    "type": "syntax",
+    "topic": "numpy",
+    "level": 2,
+    "note": "np: everyone's nickname",
+    "hook": "math does one square root. NumPy does a whole list.",
+    "code": "import numpy as np\nprint(np.sqrt(81))\nprint(np.sqrt([16, 25, 81]))",
+    "output": "9.0\n[4. 5. 9.]",
+    "body": "A **library** is a big box of ready-made code someone else wrote, for you to import. **NumPy** is the library for numbers in bulk. It's an add-on, so it arrives with pip like the packages you met earlier: `pip install numpy`. `as np` gives it a short nickname, and everyone uses that one."
+  },
+  {
+    "id": "py-numpy-002",
+    "type": "quiz",
+    "topic": "numpy",
+    "level": 2,
+    "hook": "Everyone writes import numpy as np. What does as np do?",
+    "code": "import numpy as np\nprint(np.sqrt(9))",
+    "options": [
+      "Gives numpy a short nickname, np",
+      "Installs NumPy on your computer",
+      "Makes a second copy of NumPy called np",
+      "Brings in only the part of NumPy called np"
+    ],
+    "answer": "Gives numpy a short nickname, np",
+    "explanation": "as names what you'll type: the whole library, now called np. Installing is pip's job, done once in the terminal, before any import can work."
+  },
+  {
+    "id": "py-numpy-003",
+    "type": "syntax",
+    "topic": "numpy",
+    "level": 2,
+    "hook": "An array looks like a list. It prints like a stranger.",
+    "code": "import numpy as np\nprices = np.array([20, 15, 30])\nprint(prices)\nprint(prices[0], len(prices))\nprint(prices.tolist())",
+    "output": "[20 15 30]\n20 3\n[20, 15, 30]",
+    "body": "`np.array(...)` turns a list into an **array**: NumPy's own kind of list, where every item is the same kind of number, packed tight side by side. Indexing and `len()` work as on a list. It prints with **no commas**, just spaces. `.tolist()` turns it back into a plain list, commas and all."
+  },
+  {
+    "id": "py-numpy-004",
+    "type": "syntax",
+    "topic": "numpy",
+    "level": 2,
+    "note": "no loop anywhere!",
+    "hook": "Double every price with one tiny star. No loop.",
+    "code": "import numpy as np\nprices = np.array([20, 15, 30])\nprint(prices * 2)\nprint(prices + 5)\nprint(prices ** 2)",
+    "output": "[40 30 60]\n[25 20 35]\n[400 225 900]",
+    "body": "Maths on an array happens to **every item at once**: `prices * 2` doubles each price, `+ 5` adds 5 to each. This is called **element-wise** maths (an *element* is one item). With a list you'd need a loop or a comprehension; with an array the loop is built in."
+  },
+  {
+    "id": "py-numpy-005",
+    "type": "predict",
+    "topic": "numpy",
+    "level": 2,
+    "hook": "Same numbers, same * 2. A list and an array disagree.",
+    "code": "import numpy as np\ncups = [2, 3]\nprint(cups * 2)\nprint(np.array(cups) * 2)",
+    "options": [
+      "[2, 3, 2, 3]\n[4 6]",
+      "[4, 6]\n[4 6]",
+      "[2, 3, 2, 3]\n[2 3 2 3]",
+      "[4 6]\n[4 6]"
+    ],
+    "answer": "[2, 3, 2, 3]\n[4 6]",
+    "explanation": "A list times 2 repeats the list, as always. An array times 2 doubles each number. Same star, two different meanings."
+  },
+  {
+    "id": "py-numpy-006",
+    "type": "predict",
+    "topic": "numpy",
+    "level": 2,
+    "hook": "Add 1 to every score. Spot the right printout.",
+    "code": "import numpy as np\nscores = np.array([4, 6, 0])\nscores = scores + 1\nprint(scores)",
+    "options": [
+      "[5 7 1]",
+      "[5, 7, 1]",
+      "[4, 6, 0, 1]",
+      "Error"
+    ],
+    "answer": "[5 7 1]",
+    "explanation": "+ 1 adds 1 to each item. And an array prints with spaces, never commas, so [5, 7, 1] is how a list would look, not this array."
+  },
+  {
+    "id": "py-numpy-007",
+    "type": "pick",
+    "topic": "numpy",
+    "level": 2,
+    "judgement": true,
+    "hook": "Every price goes up by 2. Which would you rather read?",
+    "code": "import numpy as np\nprices = np.array([20, 15, 30])\nnew = [p + 2 for p in prices]\nprint(np.array(new))",
+    "alt": "import numpy as np\nprices = np.array([20, 15, 30])\nnew = prices + 2\nprint(new)",
+    "answer": "B",
+    "output": "[22 17 32]",
+    "explanation": "prices + 2 says exactly what happens, and NumPy does the loop itself. A loops in Python, one item at a time, then builds a new array from the answers."
+  },
+  {
+    "id": "py-numpy-008",
+    "type": "bug",
+    "topic": "numpy",
+    "level": 2,
+    "hook": "A new price joins the menu. The array says no.",
+    "code": "import numpy as np\nprices = np.array([20, 15, 30])\nprices.append(25)\nprint(prices)",
+    "fix": "import numpy as np\nprices = np.array([20, 15, 30])\nprices = np.append(prices, 25)\nprint(prices)",
+    "error": "AttributeError",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 3, in <module>\n    prices.append(25)\nAttributeError: 'numpy.ndarray' object has no attribute 'append'",
+    "explanation": "An array's size is fixed, so it has no .append(). np.append() builds a new, longer array instead; store it back in prices.",
+    "body": "`np.append` copies the whole array every time, so don't call it in a loop. With many new items, collect them in a plain list first, then make one array at the end: `np.array(cups)`."
+  },
+  {
+    "id": "py-numpy-009",
+    "type": "syntax",
+    "topic": "numpy",
+    "level": 2,
+    "hook": "One float sneaks in, and every number turns into a float.",
+    "code": "import numpy as np\ncups = np.array([2, 3, 4])\nprint(cups.dtype)\nbill = np.array([2, 3.5, 4])\nprint(bill.dtype)\nprint(bill)",
+    "output": "int64\nfloat64\n[2.  3.5 4. ]",
+    "body": "Every item in an array has one shared type, its **dtype** (data type). `int64` means whole numbers, each stored in 64 bits (8 bytes). `float64` means decimals. One 3.5 makes NumPy store them all as floats: `2.` is 2.0 written short, and the spaces line the dots up."
+  },
+  {
+    "id": "py-numpy-010",
+    "type": "predict",
+    "topic": "numpy",
+    "level": 2,
+    "hook": "A number, a word, a number. What does the array keep?",
+    "code": "import numpy as np\norder = np.array([2, \"chai\", 3])\nprint(order)",
+    "options": [
+      "['2' 'chai' '3']",
+      "[2 'chai' 3]",
+      "[2, 'chai', 3]",
+      "Error"
+    ],
+    "answer": "['2' 'chai' '3']",
+    "explanation": "Every item must share one type, and only text can hold \"chai\". So NumPy turned 2 and 3 into text too: '2' and '3', no maths possible."
+  },
+  {
+    "id": "py-numpy-011",
+    "type": "truefalse",
+    "topic": "numpy",
+    "level": 2,
+    "hook": "One array can hold a whole number and a float, both unchanged.",
+    "answer": "False",
+    "proof": "import numpy as np\nmix = np.array([1, 2.5])\nprint(type(mix.tolist()[0]) is int)",
+    "explanation": "An array has one type for all its items. Once 2.5 is in, the 1 is stored as the float 1.0 too."
+  },
+  {
+    "id": "py-numpy-012",
+    "type": "syntax",
+    "topic": "numpy",
+    "level": 2,
+    "hook": "Total, biggest, and where the biggest sits. One word each.",
+    "code": "import numpy as np\ncups = np.array([20, 15, 30])\nprint(cups.sum(), cups.max())\nprint(cups.argmax())\nprint(cups.mean())",
+    "output": "65 30\n2\n21.666666666666668",
+    "body": "Arrays come with tools built in: `.sum()` adds every item, `.max()` finds the biggest, `.mean()` the average. `.argmax()` gives the **position** of the biggest, not the value: 30 sits at index 2. No loop and no running total needed."
+  },
+  {
+    "id": "py-numpy-013",
+    "type": "predict",
+    "topic": "numpy",
+    "level": 2,
+    "note": "two hundreds!",
+    "hook": "Two centuries in the list. Which one does argmax pick?",
+    "code": "import numpy as np\nruns = np.array([9, 102, 67, 102])\nprint(runs.argmax())",
+    "options": [
+      "1",
+      "3",
+      "102",
+      "[1 3]"
+    ],
+    "answer": "1",
+    "explanation": "argmax gives a position, not the score, and on a tie it gives the first one it finds. The first 102 sits at index 1."
+  },
+  {
+    "id": "py-numpy-014",
+    "type": "order",
+    "topic": "numpy",
+    "level": 2,
+    "hook": "Make the bills, find the biggest, print where and how much.",
+    "code": "import numpy as np\ncups = np.array([20, 15, 30])\nbill = cups * 10\nbest = bill.argmax()\nprint(best, bill[best])",
+    "output": "2 300",
+    "explanation": "np only exists after the import, cups is needed to make bill, argmax needs bill, and the print needs both best and bill."
+  },
+  {
+    "id": "py-numpy-015",
+    "type": "predict",
+    "topic": "numpy",
+    "level": 2,
+    "hook": "Prices times amounts, two arrays at once. What prints?",
+    "code": "import numpy as np\nprice = np.array([4, 10, 6])\nqty = np.array([1, 2, 3])\nprint(price * qty)",
+    "options": [
+      "[ 4 20 18]",
+      "42",
+      "[4, 20, 18]",
+      "[ 4 10  6  1  2  3]"
+    ],
+    "answer": "[ 4 20 18]",
+    "explanation": "Two arrays of the same length pair up item by item: 4 × 1, 10 × 2, 6 × 3. The space before 4 just lines it up with the two-digit numbers."
+  },
+  {
+    "id": "py-numpy-016",
+    "type": "bug",
+    "topic": "numpy",
+    "level": 2,
+    "hook": "Three prices, two amounts. NumPy refuses to pair them up.",
+    "code": "import numpy as np\nprice = np.array([20, 15, 30])\nqty = np.array([3, 2])\nprint(price * qty)",
+    "fix": "import numpy as np\nprice = np.array([20, 15, 30])\nqty = np.array([3, 2, 1])\nprint(price * qty)",
+    "error": "ValueError",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 4, in <module>\n    print(price * qty)\nValueError: operands could not be broadcast together with shapes (3,) (2,) ",
+    "explanation": "Item by item needs a partner for every item. Shapes (3,) and (2,) don't fit, so NumPy stops. Broadcast is its word for lining arrays up; more on that soon."
+  },
+  {
+    "id": "py-numpy-017",
+    "type": "syntax",
+    "topic": "numpy",
+    "level": 2,
+    "version": "NumPy 2.5",
+    "hook": "NumPy's numbers wear a name tag inside a list.",
+    "code": "import numpy as np\ncups = np.array([20, 15, 30])\nprint(cups.max())\nprint([cups.max()])\nprint([int(cups.max())])",
+    "output": "30\n[np.int64(30)]\n[30]",
+    "body": "`.max()` hands back NumPy's own kind of number, `np.int64`, not a Python int. Printed alone it looks normal. Inside a list, Python shows each item's full name, so the tag appears. `int(...)`, `float(...)` or `.tolist()` turn it into a plain Python number."
+  },
+  {
+    "id": "py-numpy-018",
+    "type": "truefalse",
+    "topic": "numpy",
+    "level": 2,
+    "hook": "An array's max() hands back a plain Python int.",
+    "answer": "False",
+    "proof": "import numpy as np\ncups = np.array([20, 15, 30])\nprint(type(cups.max()) is int)",
+    "explanation": "It hands back np.int64, NumPy's own whole number. It does maths like an int, but it's a different type: int(...) makes a real one."
+  },
+  {
+    "id": "py-numpy-019",
+    "type": "predict",
+    "topic": "numpy",
+    "level": 3,
+    "note": "8 bits only",
+    "hook": "Tiny numbers, 8 bits each. What does doubling 100 give?",
+    "code": "import numpy as np\ncups = np.array([100, 50])\ncups = cups.astype(np.int8)\nprint(cups * 2)",
+    "options": [
+      "[200 100]",
+      "[-56 100]",
+      "[127 100]",
+      "Error"
+    ],
+    "answer": "[-56 100]",
+    "explanation": "int8 holds only -128 to 127. 200 runs off the end and wraps round to -56, like a meter rolling over. No error, no warning.",
+    "body": "`.astype(np.int8)` makes a copy with a new dtype: **int8**, whole numbers in just 8 bits. Every NumPy number has a fixed size, so it can run out of room. Python's own `int` never does; it just grows. Newer NumPy refuses outright to *build* `np.array([200], dtype=np.int8)` (OverflowError), but maths can still wrap."
+  },
+  {
+    "id": "py-numpy-020",
+    "type": "syntax",
+    "topic": "numpy",
+    "level": 2,
+    "hook": "Ready-made arrays: counting, all zeros, evenly spread.",
+    "code": "import numpy as np\nprint(np.arange(5))\nprint(np.zeros(3))\nprint(np.linspace(0, 1, 5))",
+    "output": "[0 1 2 3 4]\n[0. 0. 0.]\n[0.   0.25 0.5  0.75 1.  ]",
+    "body": "`np.arange(5)` works like `range(5)` but gives an array. `np.zeros(3)` makes three zeros, as floats. `np.linspace(0, 1, 5)` spreads 5 numbers evenly from 0 to 1, and unlike range it **includes the end**. Handy for starting a total, or for points on a chart."
+  },
+  {
+    "id": "py-numpy-021",
+    "type": "predict",
+    "topic": "numpy",
+    "level": 2,
+    "hook": "Start at 2, jump by 3, stop before 10. What prints?",
+    "code": "import numpy as np\nseats = np.arange(2, 10, 3)\nprint(seats)",
+    "options": [
+      "[2 5 8]",
+      "[2 5 8 11]",
+      "[2, 5, 8]",
+      "[2 3 4 5 6 7 8 9]"
+    ],
+    "answer": "[2 5 8]",
+    "explanation": "arange takes start, stop and step, just like range, and stops before 10. So 2, 5, 8; 11 would pass the stop."
+  },
+  {
+    "id": "py-numpy-022",
+    "type": "quiz",
+    "topic": "numpy",
+    "level": 2,
+    "hook": "Which line makes 0, 0.25, 0.5, 0.75 and 1?",
+    "options": [
+      "np.linspace(0, 1, 5)",
+      "np.arange(0, 1, 0.25)",
+      "np.linspace(0, 1, 4)",
+      "np.zeros(5)"
+    ],
+    "answer": "np.linspace(0, 1, 5)",
+    "explanation": "linspace includes the end, so 5 points from 0 to 1 are a quarter apart. arange stops before 1, like range. linspace(0, 1, 4) splits it into thirds."
+  },
+  {
+    "id": "py-numpy-023",
+    "type": "syntax",
+    "topic": "numpy",
+    "level": 2,
+    "hook": "A thousand numbers, eight bytes each, sitting side by side.",
+    "code": "import numpy as np\ncups = np.arange(1000)\nprint(cups.size, cups.dtype)\nprint(cups.nbytes)",
+    "output": "1000 int64\n8000",
+    "body": "`.size` counts the items and `.nbytes` the bytes they take: 8 each, 8,000 in all, packed in one block like seats in a coach. A list keeps 1,000 separate Python objects, each with its own extra bookkeeping, scattered around memory. That tight packing is half of why NumPy is fast."
+  },
+  {
+    "id": "py-numpy-024",
+    "type": "quiz",
+    "topic": "numpy",
+    "level": 2,
+    "hook": "prices * 2 on a million prices beats a for loop. Why?",
+    "options": [
+      "Its loop runs inside NumPy, in fast compiled code",
+      "NumPy secretly skips most of the numbers",
+      "NumPy sends the work to the internet",
+      "NumPy rounds every number first"
+    ],
+    "answer": "Its loop runs inside NumPy, in fast compiled code",
+    "explanation": "NumPy is written mostly in C, a language turned into machine code before it runs. Its loop walks the packed numbers with no Python step per item.",
+    "body": "A Python `for` loop runs bytecode for every item: fetch it, check its type, add, store. NumPy's loop knows every item is an `int64` side by side, so it skips all that checking. Same answer, far less work per number."
+  },
+  {
+    "id": "py-numpy-025",
+    "type": "predict",
+    "topic": "numpy",
+    "level": 3,
+    "mood": "arcade",
+    "hook": "Boss: a giant number times 4. What does the array say?",
+    "code": "import numpy as np\nbig = np.array([2**62])\nprint(2**62 * 4)\nprint(big * 4)",
+    "options": [
+      "18446744073709551616\n[18446744073709551616]",
+      "18446744073709551616\n[0]",
+      "18446744073709551616\nError",
+      "Error\nError"
+    ],
+    "answer": "18446744073709551616\n[0]",
+    "explanation": "Python's own int just grows. The array's int64 has 64 bits, and 2**62 × 4 is exactly 2**64: it wraps all the way round to 0. No error at all."
+  },
+  {
+    "id": "py-numpy-026",
+    "type": "syntax",
+    "topic": "numpy",
+    "level": 2,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: a week of chai sales, crunched in one go.",
+    "code": "import numpy as np\n\ncups = np.array([40, 35, 50, 45,\n                 60, 90, 80])\ndays = [\n    \"Mon\", \"Tue\", \"Wed\", \"Thu\",\n    \"Fri\", \"Sat\", \"Sun\"]\nprint(\"Total:\", cups.sum())\nbest = cups.argmax()\nprint(\"Best day:\", days[best])\nprices = np.array([10, 15, 20])\nprint(\"New prices:\", prices + 2)",
+    "output": "Total: 400\nBest day: Sat\nNew prices: [12 17 22]",
+    "body": "Type this into `chai_week.py` and run it (NumPy must be installed, with pip). Then change it: put in your own week, add the average with `round(cups.mean(), 1)`, find the worst day with `.argmin()`, or work out each day's takings with `cups * 10`. Every line works on all seven days at once."
+  }
+]

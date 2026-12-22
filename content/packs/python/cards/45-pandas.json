@@ -1,0 +1,336 @@
+[
+  {
+    "id": "py-pandas-001",
+    "type": "syntax",
+    "topic": "pandas",
+    "level": 2,
+    "note": "pd: NumPy's partner",
+    "hook": "Lists hold items. pandas holds whole tables.",
+    "code": "import pandas as pd\nmenu = {\"item\": [\"chai\", \"vada\"],\n        \"price\": [20, 15]}\ndf = pd.DataFrame(menu)\nprint(df)",
+    "output": "   item  price\n0  chai     20\n1  vada     15",
+    "body": "**pandas** is the library for **tables**: rows and columns, like a spreadsheet. It's built on NumPy and arrives with pip the same way (`pip install pandas`); `pd` is everyone's nickname for it. A table is called a **DataFrame**. Give it a dict of lists: each key becomes a **column** (a named list down the table), each position a **row**."
+  },
+  {
+    "id": "py-pandas-002",
+    "type": "quiz",
+    "topic": "pandas",
+    "level": 2,
+    "hook": "Every printed table has 0, 1, 2 down the left. Why?",
+    "options": [
+      "pandas labels each row: the index",
+      "They're the table's first column of data",
+      "They count how many of each sold",
+      "Python numbers the lines it prints"
+    ],
+    "answer": "pandas labels each row: the index",
+    "explanation": "Your dict only gave item and price. pandas labels every row itself, from 0, in a column called the index. It names rows; it isn't data."
+  },
+  {
+    "id": "py-pandas-003",
+    "type": "predict",
+    "topic": "pandas",
+    "level": 2,
+    "hook": "One column of cups. What does the table look like?",
+    "code": "import pandas as pd\nsold = {\"cups\": [30, 45]}\ndf = pd.DataFrame(sold)\nprint(df)",
+    "options": [
+      "   cups\n0    30\n1    45",
+      "cups\n30\n45",
+      "   cups\n1    30\n2    45",
+      "{'cups': [30, 45]}"
+    ],
+    "answer": "   cups\n0    30\n1    45",
+    "explanation": "pandas adds the index on the left, starting at 0 like list positions, and puts the column name above its values."
+  },
+  {
+    "id": "py-pandas-004",
+    "type": "syntax",
+    "topic": "pandas",
+    "level": 2,
+    "note": "read the last line!",
+    "hook": "Pull one column out, and it brings a footer along.",
+    "code": "import pandas as pd\ndf = pd.DataFrame({\n  \"coach\": [\"S1\", \"S2\", \"B1\"],\n  \"seats\": [72, 72, 64]})\nprint(df[\"seats\"])\nprint(df[\"seats\"].tolist())",
+    "output": "0    72\n1    72\n2    64\nName: seats, dtype: int64\n[72, 72, 64]",
+    "body": "`df[\"seats\"]` takes one column out of the table. A single column is called a **Series**: values with their index labels beside them. It prints a footer: `Name:` (the column it came from) and `dtype:` (its type, NumPy's `int64`). `.tolist()` turns it into a plain list, footer gone."
+  },
+  {
+    "id": "py-pandas-005",
+    "type": "predict",
+    "topic": "pandas",
+    "level": 2,
+    "hook": "Print Virat's runs column. Spot the full printout.",
+    "code": "import pandas as pd\ndf = pd.DataFrame({\n  \"vs\": [\"SL\", \"AUS\"],\n  \"runs\": [9, 102]})\nprint(df[\"runs\"])",
+    "options": [
+      "0      9\n1    102\nName: runs, dtype: int64",
+      "0      9\n1    102",
+      "[9, 102]"
+    ],
+    "answer": "0      9\n1    102\nName: runs, dtype: int64",
+    "explanation": "A column is a Series: each value beside its row label, then a footer saying which column it is and its type. No footer, no Series."
+  },
+  {
+    "id": "py-pandas-006",
+    "type": "truefalse",
+    "topic": "pandas",
+    "level": 2,
+    "hook": "A table's column is just a plain Python list.",
+    "answer": "False",
+    "proof": "import pandas as pd\ndf = pd.DataFrame({\n  \"item\": [\"chai\", \"pav\", \"dosa\"],\n  \"price\": [20, 10, 40]})\nprint(type(df[\"price\"]) is list)",
+    "explanation": "It's a pandas Series, built on a NumPy array, with labels and a footer. .tolist() is how you get a plain list back."
+  },
+  {
+    "id": "py-pandas-007",
+    "type": "syntax",
+    "topic": "pandas",
+    "level": 2,
+    "hook": "Two columns at once need two pairs of brackets.",
+    "code": "import pandas as pd\ndf = pd.DataFrame({\n  \"item\": [\"chai\", \"pav\", \"dosa\"],\n  \"price\": [20, 10, 40],\n  \"qty\": [3, 5, 1]})\nprint(df[[\"item\", \"price\"]])",
+    "output": "   item  price\n0  chai     20\n1   pav     10\n2  dosa     40",
+    "body": "Put the column names you want in a **list**, then put that list inside the table's brackets: `df[[\"item\", \"price\"]]`. The outer brackets mean \"pick from the table\", the inner ones are the list. You get a smaller table back, index and all, and `df` itself is untouched."
+  },
+  {
+    "id": "py-pandas-008",
+    "type": "bug",
+    "topic": "pandas",
+    "level": 2,
+    "hook": "Ask for opponent and runs together. pandas can't find them.",
+    "code": "import pandas as pd\ndf = pd.DataFrame({\n  \"vs\": [\"SL\", \"AUS\", \"PAK\"],\n  \"runs\": [9, 102, 67]})\nprint(df[\"vs\", \"runs\"])",
+    "fix": "import pandas as pd\ndf = pd.DataFrame({\n  \"vs\": [\"SL\", \"AUS\", \"PAK\"],\n  \"runs\": [9, 102, 67]})\nprint(df[[\"vs\", \"runs\"]])",
+    "error": "KeyError",
+    "explanation": "With single brackets, pandas looks for one column named (\"vs\", \"runs\"), and there isn't one. The inner brackets make a list of two names."
+  },
+  {
+    "id": "py-pandas-009",
+    "type": "syntax",
+    "topic": "pandas",
+    "level": 2,
+    "hook": "How big is this table? Four quick ways to look.",
+    "code": "import pandas as pd\ndf = pd.DataFrame({\n  \"coach\": [\"S1\", \"S2\", \"B1\"],\n  \"seats\": [72, 72, 64]})\nprint(len(df), df.shape)\nprint(list(df.columns))\nprint(df.head(2))",
+    "output": "3 (3, 2)\n['coach', 'seats']\n  coach  seats\n0    S1     72\n1    S2     72",
+    "body": "`len(df)` counts **rows**. `.shape` gives (rows, columns) as a tuple. `.columns` holds the column names (wrap it in `list()` for a clean print). `.head(2)` shows just the first 2 rows: handy when a real table has thousands. None of them count the index as a column."
+  },
+  {
+    "id": "py-pandas-010",
+    "type": "predict",
+    "topic": "pandas",
+    "level": 2,
+    "note": "the index isn't a column",
+    "hook": "Four innings, two columns. What does shape say?",
+    "code": "import pandas as pd\ndf = pd.DataFrame({\n  \"vs\": [\"SL\", \"NZ\", \"PAK\", \"SA\"],\n  \"runs\": [45, 102, 9, 67]})\nprint(df.shape)",
+    "options": [
+      "(4, 2)",
+      "(2, 4)",
+      "(4, 3)",
+      "8"
+    ],
+    "answer": "(4, 2)",
+    "explanation": "shape is (rows, columns): 4 innings down, 2 named columns across. The index labels on the left don't count as a column."
+  },
+  {
+    "id": "py-pandas-011",
+    "type": "syntax",
+    "topic": "pandas",
+    "level": 2,
+    "hook": "A whole new column, worked out without a single loop.",
+    "code": "import pandas as pd\ndf = pd.DataFrame({\n  \"price\": [20, 10, 40],\n  \"qty\": [3, 5, 1]})\ntotal = df[\"price\"] * df[\"qty\"]\ndf[\"total\"] = total\nprint(df)",
+    "output": "   price  qty  total\n0     20    3     60\n1     10    5     50\n2     40    1     40",
+    "body": "`df[\"price\"] * df[\"qty\"]` multiplies row by row, like two NumPy arrays: 20 × 3, 10 × 5, 40 × 1. Storing it with `df[\"total\"] = ...` adds a new column on the right. Usually it's one line: `df[\"total\"] = df[\"price\"] * df[\"qty\"]`. No loop over rows anywhere."
+  },
+  {
+    "id": "py-pandas-012",
+    "type": "pick",
+    "topic": "pandas",
+    "level": 2,
+    "hook": "Same takings, two ways. Which one says it plainly?",
+    "files": {
+      "stall.py": "import pandas as pd\ndf = pd.DataFrame({\n  \"price\": [20, 10, 40],\n  \"qty\": [3, 5, 1]})"
+    },
+    "judgement": true,
+    "code": "from stall import df\npq = zip(df[\"price\"], df[\"qty\"])\nbill = [int(p * q) for p, q in pq]\nprint(bill)",
+    "alt": "from stall import df\nbill = df[\"price\"] * df[\"qty\"]\nprint(bill.tolist())",
+    "answer": "B",
+    "output": "[60, 50, 40]",
+    "explanation": "B says the idea in one line: price times qty for every row, done by pandas itself. A walks the rows one by one in Python and needs int() to tidy each result."
+  },
+  {
+    "id": "py-pandas-013",
+    "type": "syntax",
+    "topic": "pandas",
+    "level": 2,
+    "hook": "Total, average, biggest, and which row holds the biggest.",
+    "code": "import pandas as pd\ndf = pd.DataFrame({\n  \"item\": [\"chai\", \"pav\", \"dosa\"],\n  \"price\": [20, 10, 40]})\nprice = df[\"price\"]\nprint(price.sum(), price.mean())\nprint(price.max(), price.idxmax())",
+    "output": "70 23.333333333333332\n40 2",
+    "body": "A column has NumPy's tools built in: `.sum()`, `.mean()` (always a float), `.max()`. `.idxmax()` gives the **label** of the row holding the biggest, like `argmax`. Then `df.loc[2, \"item\"]` reads one cell: row label 2, column item. Together they answer \"which dish costs most?\""
+  },
+  {
+    "id": "py-pandas-014",
+    "type": "predict",
+    "topic": "pandas",
+    "level": 2,
+    "hook": "Virat's best innings: idxmax answers with what?",
+    "code": "import pandas as pd\ndf = pd.DataFrame({\n  \"vs\": [\"SL\", \"AUS\", \"PAK\"],\n  \"runs\": [9, 102, 67]})\nprint(df[\"runs\"].idxmax())",
+    "options": [
+      "1",
+      "102",
+      "AUS",
+      "2"
+    ],
+    "answer": "1",
+    "explanation": "idxmax gives the row label of the biggest value, not the value. 102 sits in the row labelled 1. To get AUS, use that label: df.loc[1, \"vs\"]."
+  },
+  {
+    "id": "py-pandas-015",
+    "type": "quiz",
+    "topic": "pandas",
+    "level": 2,
+    "note": "max of words? alphabet!",
+    "hook": "Which line prints the name of the best-selling dish?",
+    "code": "import pandas as pd\ndf = pd.DataFrame({\n  \"item\": [\"chai\", \"pav\", \"dosa\"],\n  \"price\": [20, 10, 40],\n  \"qty\": [6, 2, 1]})",
+    "options": [
+      "df.loc[df[\"qty\"].idxmax(), \"item\"]",
+      "df[\"item\"].max()",
+      "df[\"qty\"].max()",
+      "df[\"qty\"].idxmax()"
+    ],
+    "answer": "df.loc[df[\"qty\"].idxmax(), \"item\"]",
+    "explanation": "idxmax finds the label of the biggest qty (0), and .loc reads item in that row: chai. df[\"item\"].max() gives pav, last in the alphabet, whatever sold."
+  },
+  {
+    "id": "py-pandas-016",
+    "type": "order",
+    "topic": "pandas",
+    "level": 2,
+    "hook": "Make the table, add takings, find the best row.",
+    "code": "import pandas as pd\ndf = pd.DataFrame(\n    {\"cups\": [30, 45, 12]})\ndf[\"rs\"] = df[\"cups\"] * 10\nbest = df[\"rs\"].idxmax()\nprint(best, df.loc[best, \"rs\"])",
+    "output": "1 450",
+    "explanation": "pd exists only after the import, the rs column needs cups, idxmax needs rs, and the print needs best to look up its row."
+  },
+  {
+    "id": "py-pandas-017",
+    "type": "syntax",
+    "topic": "pandas",
+    "level": 2,
+    "note": "no row 1 any more",
+    "hook": "Filter a table, and the rows keep their old labels.",
+    "code": "import pandas as pd\ndf = pd.DataFrame({\n  \"item\": [\"chai\", \"pav\", \"dosa\"],\n  \"price\": [20, 10, 40]})\npricey = df[df[\"price\"] > 15]\nprint(pricey)\nprint(pricey.loc[2, \"item\"])",
+    "output": "   item  price\n0  chai     20\n2  dosa     40\ndosa",
+    "body": "`df[df[\"price\"] > 15]` keeps only rows where the test is True, a mask like NumPy's. The rows keep their **labels**: 0 and 2, no 1. `.loc` picks by label: row labelled 2. `.iloc` picks by **position**: `iloc[1]` is the second row, whatever its label. Here both reach dosa."
+  },
+  {
+    "id": "py-pandas-018",
+    "type": "predict",
+    "topic": "pandas",
+    "level": 3,
+    "hook": "Keep the fifties, then ask for the first row.",
+    "code": "import pandas as pd\ndf = pd.DataFrame({\n  \"vs\": [\"SL\", \"AUS\", \"PAK\"],\n  \"runs\": [9, 102, 67]})\nbig = df[df[\"runs\"] > 50]\nprint(big.iloc[0][\"vs\"])",
+    "options": [
+      "SL",
+      "AUS",
+      "PAK",
+      "Error"
+    ],
+    "answer": "AUS",
+    "explanation": "big keeps the rows labelled 1 and 2. iloc[0] means the first row by position, whatever its label: AUS. SL's row was filtered out."
+  },
+  {
+    "id": "py-pandas-019",
+    "type": "bug",
+    "topic": "pandas",
+    "level": 3,
+    "hook": "Find the first coach with room. The label isn't there.",
+    "code": "import pandas as pd\ndf = pd.DataFrame({\n  \"coach\": [\"S1\", \"S2\", \"B1\"],\n  \"free\": [0, 4, 9]})\nroom = df[df[\"free\"] > 0]\nprint(room.loc[0, \"coach\"])",
+    "fix": "import pandas as pd\ndf = pd.DataFrame({\n  \"coach\": [\"S1\", \"S2\", \"B1\"],\n  \"free\": [0, 4, 9]})\nroom = df[df[\"free\"] > 0]\nprint(room.iloc[0][\"coach\"])",
+    "error": "KeyError",
+    "explanation": "The filter dropped S1, the row labelled 0, and labels don't renumber. .loc[0] asks for a missing label; .iloc[0] means the first row there is."
+  },
+  {
+    "id": "py-pandas-020",
+    "type": "truefalse",
+    "topic": "pandas",
+    "level": 2,
+    "hook": "After a filter, pandas renumbers the rows 0, 1, 2 again.",
+    "answer": "False",
+    "proof": "import pandas as pd\ndf = pd.DataFrame({\n  \"vs\": [\"SL\", \"AUS\", \"PAK\"],\n  \"runs\": [9, 102, 67]})\nbig = df[df[\"runs\"] > 50]\nprint(big.index.tolist() == [0, 1])",
+    "explanation": "Each row keeps its label: the filtered table's index is [1, 2]. Use .iloc when you mean \"first\" or \"second\"."
+  },
+  {
+    "id": "py-pandas-021",
+    "type": "syntax",
+    "topic": "pandas",
+    "level": 2,
+    "hook": "Sort the menu by price. The labels travel with their rows.",
+    "code": "import pandas as pd\ndf = pd.DataFrame({\n  \"item\": [\"chai\", \"pav\", \"dosa\"],\n  \"price\": [20, 10, 40]})\ntop = df.sort_values(\n    \"price\", ascending=False)\nprint(top)",
+    "output": "   item  price\n2  dosa     40\n0  chai     20\n1   pav     10",
+    "body": "`.sort_values(\"price\")` sorts rows by that column, smallest first; `ascending=False` puts the biggest first. Each row moves with its label, so the index now reads 2, 0, 1. It returns a **new** table: `df` keeps its old order unless you store the result back."
+  },
+  {
+    "id": "py-pandas-022",
+    "type": "predict",
+    "topic": "pandas",
+    "level": 2,
+    "hook": "Sort the table, then look again. Did anything move?",
+    "code": "import pandas as pd\ndf = pd.DataFrame({\n  \"vs\": [\"SL\", \"AUS\", \"PAK\"],\n  \"runs\": [9, 102, 67]})\ndf.sort_values(\"runs\")\nprint(df[\"runs\"].tolist())",
+    "options": [
+      "[9, 102, 67]",
+      "[9, 67, 102]",
+      "[102, 67, 9]",
+      "None"
+    ],
+    "answer": "[9, 102, 67]",
+    "explanation": "sort_values hands back a new, sorted table, and this line throws it away. df itself is untouched. Store it: df = df.sort_values(\"runs\")."
+  },
+  {
+    "id": "py-pandas-023",
+    "type": "syntax",
+    "topic": "pandas",
+    "level": 2,
+    "hook": "Eight numbers about one column, from a single word.",
+    "code": "import pandas as pd\ndf = pd.DataFrame({\n  \"runs\": [45, 102, 9, 67]})\nprint(df[\"runs\"].describe())",
+    "output": "count      4.000000\nmean      55.750000\nstd       39.016022\nmin        9.000000\n25%       36.000000\n50%       56.000000\n75%       75.750000\nmax      102.000000\nName: runs, dtype: float64",
+    "body": "`.describe()` sums up a column: **count** (how many values), **mean**, **std** (how spread out they are), **min**, **max**, and three in-between marks: 25%, 50% and 75% of the way up when sorted. 50% is the middle, the **median**. Describe one column at a time: a whole table gets too wide."
+  },
+  {
+    "id": "py-pandas-024",
+    "type": "quiz",
+    "topic": "pandas",
+    "level": 2,
+    "hook": "Which describe() row is the middle score once they're sorted?",
+    "options": [
+      "50%",
+      "mean",
+      "std",
+      "count"
+    ],
+    "answer": "50%",
+    "explanation": "50% is the value halfway up the sorted list, the median. mean is the average, which one huge score can drag up."
+  },
+  {
+    "id": "py-pandas-025",
+    "type": "predict",
+    "topic": "pandas",
+    "level": 3,
+    "mood": "arcade",
+    "hook": "Boss: sort by slowest seller, then grab row 0 two ways.",
+    "code": "import pandas as pd\ndf = pd.DataFrame({\n  \"item\": [\"chai\", \"pav\", \"dosa\"],\n  \"qty\": [30, 45, 12]})\ntop = df.sort_values(\"qty\")\nprint(top.loc[0, \"item\"])\nprint(top.iloc[0][\"item\"])",
+    "options": [
+      "chai\ndosa",
+      "dosa\ndosa",
+      "chai\nchai",
+      "dosa\nchai"
+    ],
+    "answer": "chai\ndosa",
+    "explanation": "Sorting moved the rows but not their labels: dosa (label 2) comes first. loc[0] finds label 0, chai, wherever it sits; iloc[0] takes the first row, dosa."
+  },
+  {
+    "id": "py-pandas-026",
+    "type": "syntax",
+    "topic": "pandas",
+    "level": 2,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: a menu table that finds its own best seller.",
+    "code": "import pandas as pd\ndf = pd.DataFrame({\n  \"item\": [\"chai\", \"pav\", \"dosa\"],\n  \"price\": [20, 10, 40],\n  \"qty\": [30, 45, 12]})\ntakings = df[\"price\"] * df[\"qty\"]\ndf[\"total\"] = takings\nbest = df[\"total\"].idxmax()\nprint(df.loc[best, \"item\"])\ntop = df.sort_values(\n    \"total\", ascending=False)\nprint(top)",
+    "output": "chai\n   item  price  qty  total\n0  chai     20   30    600\n2  dosa     40   12    480\n1   pav     10   45    450",
+    "body": "Type it into `menu.py` and run it. Then add your own stall's dishes, a row each in every list. Print `df[\"total\"].sum()` for the day's takings, and `top.head(1)` for the winner. Which dish sold the most cups? Try `idxmax` on `qty`."
+  }
+]
