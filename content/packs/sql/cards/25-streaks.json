@@ -1,1 +1,297 @@
-[]
+[
+  {
+    "id": "sql-streaks-001",
+    "type": "syntax",
+    "topic": "streaks",
+    "level": 3,
+    "doodle": "train",
+    "note": "where did day 4 go?",
+    "hook": "Riya's camp diary has a hole in it. Spot it?",
+    "code": "SELECT day, minutes\nFROM practice\nWHERE student_id = 1\nORDER BY day;",
+    "output": "day | minutes\n1 | 30\n2 | 45\n3 | 20\n5 | 40\n6 | 50",
+    "body": "`practice` logs the summer coding camp: who came (`student_id`), on which camp day, for how many minutes. Riya (student 1) came on days 1, 2 and 3, skipped day 4, then came back. A **streak** is a run of days in a row with no gap, so Riya has two: days 1 to 3, and 5 to 6."
+  },
+  {
+    "id": "sql-streaks-002",
+    "type": "quiz",
+    "topic": "streaks",
+    "level": 3,
+    "doodle": "question",
+    "hook": "Days 1, 2, 4, 5 and 6. How many streaks is that?",
+    "options": [
+      "2",
+      "1",
+      "3",
+      "5"
+    ],
+    "answer": "2",
+    "explanation": "Day 3 is missing, so the run breaks there: days 1 and 2 make one streak, days 4 to 6 another. Five days, two streaks."
+  },
+  {
+    "id": "sql-streaks-003",
+    "type": "syntax",
+    "topic": "streaks",
+    "level": 3,
+    "doodle": "arrow",
+    "hook": "Beside each of Riya's days, write the one before.",
+    "code": "SELECT day,\n  LAG(day) OVER (\n  ORDER BY day) AS prev\nFROM practice\nWHERE student_id = 1\nORDER BY day;",
+    "output": "day | prev\n1 | NULL\n2 | 1\n3 | 2\n5 | 3\n6 | 5",
+    "body": "`LAG(day)` copies the day from the row before, just as it fetched the previous innings. Here \"before\" means Riya's previous visit, not the previous camp day. Inside a streak, `prev` is always one less than `day`. On day 5 it says 3: there's the gap, hiding in plain sight."
+  },
+  {
+    "id": "sql-streaks-004",
+    "type": "predict",
+    "topic": "streaks",
+    "level": 3,
+    "hook": "Take away the day before. Where does the gap show up?",
+    "code": "SELECT day,\n  day - LAG(day) OVER (\n  ORDER BY day) AS gap\nFROM practice\nWHERE student_id = 1\nORDER BY day;",
+    "options": [
+      "day | gap\n1 | NULL\n2 | 1\n3 | 1\n5 | 2\n6 | 1",
+      "day | gap\n1 | 0\n2 | 1\n3 | 1\n5 | 2\n6 | 1",
+      "day | gap\n1 | NULL\n2 | 1\n3 | 1\n5 | 1\n6 | 1",
+      "day | gap\n1 | NULL\n2 | 1\n3 | 1\n5 | 2\n6 | 2"
+    ],
+    "answer": "day | gap\n1 | NULL\n2 | 1\n3 | 1\n5 | 2\n6 | 1",
+    "explanation": "Inside a streak, each day is one more than the last: a gap of 1. Day 5 comes after day 3, so its gap is 2. Day 1 has no day before it: NULL."
+  },
+  {
+    "id": "sql-streaks-005",
+    "type": "predict",
+    "topic": "streaks",
+    "level": 4,
+    "doodle": "circle",
+    "note": "Dev sneaks into the gap",
+    "hook": "No PARTITION BY this time. Does Riya's gap survive?",
+    "code": "SELECT day,\n  day - LAG(day) OVER (\n  ORDER BY day) AS gap\nFROM practice\nWHERE student_id IN (1, 6)\n  AND day >= 3\nORDER BY day;",
+    "options": [
+      "day | gap\n3 | NULL\n4 | 1\n5 | 1\n6 | 1",
+      "day | gap\n3 | NULL\n4 | NULL\n5 | 2\n6 | 1",
+      "day | gap\n3 | NULL\n4 | 1\n5 | 2\n6 | 1",
+      "Error"
+    ],
+    "answer": "day | gap\n3 | NULL\n4 | 1\n5 | 1\n6 | 1",
+    "explanation": "Riya came on days 3, 5 and 6, Dev on 4. Without PARTITION BY, that's one line: 3, 4, 5, 6. Dev fills Riya's gap, so her day 5 looks like a streak. PARTITION BY student_id keeps them apart."
+  },
+  {
+    "id": "sql-streaks-006",
+    "type": "syntax",
+    "topic": "streaks",
+    "level": 3,
+    "doodle": "star",
+    "hook": "Flag every day that starts a fresh streak.",
+    "code": "SELECT day,\n  CASE WHEN day - LAG(day) OVER (\n  ORDER BY day) = 1 THEN 'no'\n  ELSE 'yes' END AS starts\nFROM practice\nWHERE student_id = 1\nORDER BY day;",
+    "output": "day | starts\n1 | yes\n2 | no\n3 | no\n5 | yes\n6 | no",
+    "body": "A gap of exactly 1 means \"came the day before too\", so the streak goes on: `'no'`. Anything else starts a new one. Day 1 is the clever bit: its gap is `NULL`, and `NULL = 1` isn't true, so it falls through to `ELSE` and gets `'yes'`. Two yeses, two streaks."
+  },
+  {
+    "id": "sql-streaks-007",
+    "type": "truefalse",
+    "topic": "streaks",
+    "level": 3,
+    "hook": "Riya's gap of 2 on day 5 means she missed two days.",
+    "answer": "False",
+    "explanation": "Day 5 minus day 3 is 2, but only day 4 is missing in between. A gap of 2 means one missed day; a gap of 1 means none.",
+    "proof": "SELECT 6 - COUNT(*) = 2\nFROM practice\nWHERE student_id = 1;"
+  },
+  {
+    "id": "sql-streaks-008",
+    "type": "bug",
+    "topic": "streaks",
+    "level": 3,
+    "doodle": "bug",
+    "hook": "Riya has two streaks. Why does this count only one?",
+    "code": "WITH g AS (\n  SELECT day - LAG(day) OVER (\n    ORDER BY day) AS gap\n  FROM practice\n  WHERE student_id = 1)\nSELECT COUNT(*) AS streaks FROM g\nWHERE gap <> 1;",
+    "fix": "WITH g AS (\n  SELECT day - LAG(day) OVER (\n    ORDER BY day) AS gap\n  FROM practice\n  WHERE student_id = 1)\nSELECT COUNT(*) AS streaks FROM g\nWHERE gap IS NULL OR gap <> 1;",
+    "output": "streaks\n1",
+    "explanation": "A streak starts wherever the gap isn't 1. Day 5's gap is 2, but day 1's is NULL, and NULL <> 1 isn't true either. Let the NULL in with IS NULL."
+  },
+  {
+    "id": "sql-streaks-009",
+    "type": "syntax",
+    "topic": "streaks",
+    "level": 3,
+    "hook": "Number Riya's visits. Day 5 is only her fourth.",
+    "code": "SELECT day, ROW_NUMBER() OVER (\n  ORDER BY day) AS visit\nFROM practice\nWHERE student_id = 1\nORDER BY day;",
+    "output": "day | visit\n1 | 1\n2 | 2\n3 | 3\n5 | 4\n6 | 5",
+    "body": "`ROW_NUMBER()` counts her visits: 1, 2, 3 and on. While she comes every day, the day and the visit number match. Day 4 is missing, so from then on the day runs one ahead: day 5 is visit 4, day 6 is visit 5. The difference is how many camp days she has missed so far."
+  },
+  {
+    "id": "sql-streaks-010",
+    "type": "predict",
+    "topic": "streaks",
+    "level": 4,
+    "doodle": "sparkle",
+    "note": "same number, same streak",
+    "hook": "Day minus visit number. What happens after the gap?",
+    "code": "SELECT day,\n  day - ROW_NUMBER() OVER (\n  ORDER BY day) AS grp\nFROM practice\nWHERE student_id = 1\nORDER BY day;",
+    "options": [
+      "day | grp\n1 | 0\n2 | 0\n3 | 0\n5 | 1\n6 | 1",
+      "day | grp\n1 | 0\n2 | 0\n3 | 0\n5 | 1\n6 | 2",
+      "day | grp\n1 | 0\n2 | 0\n3 | 0\n5 | 0\n6 | 0",
+      "day | grp\n1 | 1\n2 | 2\n3 | 3\n5 | 5\n6 | 6"
+    ],
+    "answer": "day | grp\n1 | 0\n2 | 0\n3 | 0\n5 | 1\n6 | 1",
+    "explanation": "1 - 1, 2 - 2 and 3 - 3 are all 0. After the missed day, 5 - 4 and 6 - 5 are both 1. Each streak gets its own number: grp, short for group.",
+    "body": "This is the classic streak trick. The number itself means little (it's the days missed so far); what matters is that every day of one streak shares it, and the next streak gets a different one. A label like that is exactly what `GROUP BY` needs."
+  },
+  {
+    "id": "sql-streaks-011",
+    "type": "quiz",
+    "topic": "streaks",
+    "level": 3,
+    "doodle": "idea",
+    "hook": "Why does day minus visit number stay put during a streak?",
+    "options": [
+      "Both go up by 1 each day",
+      "ROW_NUMBER skips the missing days",
+      "The day never changes in a streak",
+      "SQL rounds it to the streak's start"
+    ],
+    "answer": "Both go up by 1 each day",
+    "explanation": "Come back the next day and the day grows by 1, and so does the visit count, so the difference holds. Miss a day and the day jumps by 2 while the count grows by 1."
+  },
+  {
+    "id": "sql-streaks-012",
+    "type": "order",
+    "topic": "streaks",
+    "level": 3,
+    "hook": "Label every student's days, each counted on their own.",
+    "code": "SELECT student_id, day,\n  day - ROW_NUMBER() OVER (\n  PARTITION BY student_id\n  ORDER BY day) AS grp\nFROM practice\nORDER BY student_id, day",
+    "output": "student_id | day | grp\n1 | 1 | 0\n1 | 2 | 0\n1 | 3 | 0\n1 | 5 | 1\n1 | 6 | 1\n3 | 2 | 1\n3 | 3 | 1\n6 | 4 | 3",
+    "explanation": "PARTITION BY gives each student their own visit count, then ORDER BY lines their days up. Meera started on day 2, so her label is 1; Dev's lone day 4 gets 3."
+  },
+  {
+    "id": "sql-streaks-013",
+    "type": "truefalse",
+    "topic": "streaks",
+    "level": 3,
+    "hook": "Had Riya come on day 4 too, every label would be 0.",
+    "answer": "True",
+    "explanation": "With days 1 to 6 all there, each day equals its visit number, so every difference is 0: one six-day streak. Labels only change after a gap.",
+    "proof": "SELECT MIN(grp) = 0 AND MAX(grp) = 0\nFROM (SELECT day - ROW_NUMBER()\n  OVER (ORDER BY day) AS grp\n  FROM (SELECT day FROM practice\n    WHERE student_id = 1\n    UNION ALL SELECT 4) AS d) AS w;"
+  },
+  {
+    "id": "sql-streaks-014",
+    "type": "syntax",
+    "topic": "streaks",
+    "level": 3,
+    "doodle": "train",
+    "hook": "Group the days by their label: one row per streak.",
+    "code": "WITH s AS (SELECT p.*, day -\n  ROW_NUMBER() OVER (ORDER BY day)\n  AS grp FROM practice AS p\n  WHERE student_id = 1)\nSELECT MIN(day) AS start_day,\n  MAX(day) AS end_day FROM s\nGROUP BY grp ORDER BY start_day;",
+    "output": "start_day | end_day\n1 | 3\n5 | 6",
+    "body": "Step one, the `WITH`, labels each of Riya's days (`p.*` is every column of practice). Step two groups by the label, so each streak folds into one row: its first day is the `MIN`, its last the `MAX`. A window can't go straight into `GROUP BY`, which is why the label gets a step of its own."
+  },
+  {
+    "id": "sql-streaks-015",
+    "type": "bug",
+    "topic": "streaks",
+    "level": 3,
+    "doodle": "bug",
+    "hook": "Five streaks of one day each? Riya would disagree.",
+    "code": "WITH s AS (SELECT p.*, day -\n  ROW_NUMBER() OVER (ORDER BY day)\n  AS grp FROM practice AS p\n  WHERE student_id = 1)\nSELECT MIN(day) AS start_day,\n  COUNT(*) AS days FROM s\nGROUP BY day ORDER BY start_day;",
+    "fix": "WITH s AS (SELECT p.*, day -\n  ROW_NUMBER() OVER (ORDER BY day)\n  AS grp FROM practice AS p\n  WHERE student_id = 1)\nSELECT MIN(day) AS start_day,\n  COUNT(*) AS days FROM s\nGROUP BY grp ORDER BY start_day;",
+    "output": "start_day | days\n1 | 1\n2 | 1\n3 | 1\n5 | 1\n6 | 1",
+    "explanation": "Every day is different, so GROUP BY day makes a group per day. Group by the label: days 1 to 3 share 0 and days 5 and 6 share 1, giving streaks of 3 and 2."
+  },
+  {
+    "id": "sql-streaks-016",
+    "type": "predict",
+    "topic": "streaks",
+    "level": 3,
+    "doodle": "chai",
+    "hook": "Minutes per streak: which of Riya's runs worked harder?",
+    "code": "WITH s AS (SELECT p.*, day -\n  ROW_NUMBER() OVER (ORDER BY day)\n  AS grp FROM practice AS p\n  WHERE student_id = 1)\nSELECT MIN(day) AS start_day,\n  SUM(minutes) AS mins FROM s\nGROUP BY grp ORDER BY start_day;",
+    "options": [
+      "start_day | mins\n1 | 95\n5 | 90",
+      "start_day | mins\n1 | 45\n5 | 50",
+      "start_day | mins\n1 | 3\n5 | 2",
+      "start_day | mins\n1 | 185"
+    ],
+    "answer": "start_day | mins\n1 | 95\n5 | 90",
+    "explanation": "SUM adds up each group as usual: 30 + 45 + 20 = 95 for days 1 to 3, and 40 + 50 = 90 for days 5 and 6. The longer streak only just wins."
+  },
+  {
+    "id": "sql-streaks-017",
+    "type": "predict",
+    "topic": "streaks",
+    "level": 3,
+    "doodle": "star",
+    "hook": "Riya's best run of camp days in a row. How long?",
+    "code": "WITH s AS (SELECT p.*, day -\n  ROW_NUMBER() OVER (ORDER BY day)\n  AS grp FROM practice AS p\n  WHERE student_id = 1)\nSELECT COUNT(*) AS days FROM s\nGROUP BY grp\nORDER BY days DESC LIMIT 1;",
+    "options": [
+      "days\n3",
+      "days\n2",
+      "days\n5",
+      "days\n6"
+    ],
+    "answer": "days\n3",
+    "explanation": "Her two streaks last 3 days and 2. DESC puts the 3 first and LIMIT 1 keeps it. 5 would be all her days, gap and all."
+  },
+  {
+    "id": "sql-streaks-018",
+    "type": "quiz",
+    "topic": "streaks",
+    "level": 4,
+    "doodle": "question",
+    "hook": "Everyone's longest streak, not just Riya's. What's the plan?",
+    "options": [
+      "Count each streak, then take each student's MAX",
+      "MAX(day) - MIN(day) for each student",
+      "COUNT(*) of each student's days",
+      "Number the days, keep visit 1"
+    ],
+    "answer": "Count each streak, then take each student's MAX",
+    "explanation": "Label with PARTITION BY, count per student and label, then MAX per student: Riya's 3 and 2 give 3, Meera 2, Dev 1. MAX(day) - MIN(day) gives Riya 5, gap and all."
+  },
+  {
+    "id": "sql-streaks-019",
+    "type": "predict",
+    "topic": "streaks",
+    "level": 3,
+    "doodle": "heart",
+    "note": "6 stands in for today",
+    "hook": "Today is camp day 6. Whose streak is still alive?",
+    "code": "SELECT student_id,\n  CASE WHEN MAX(day) >= 6 - 1\n  THEN 'alive' ELSE 'broken' END\n  AS streak\nFROM practice\nGROUP BY student_id\nORDER BY student_id;",
+    "options": [
+      "student_id | streak\n1 | alive\n3 | broken\n6 | broken",
+      "student_id | streak\n1 | alive\n3 | broken\n6 | alive",
+      "student_id | streak\n1 | alive\n3 | alive\n6 | alive",
+      "student_id | streak\n1 | broken\n3 | broken\n6 | broken"
+    ],
+    "answer": "student_id | streak\n1 | alive\n3 | broken\n6 | broken",
+    "explanation": "A streak lives if the last visit was today (6) or yesterday (5), since today isn't over. Riya came on day 6; Meera stopped at 3 and Dev at 4.",
+    "body": "A real app would compare with today's date. Here camp day 6 plays today, written into the query as a number, so the answer stays the same whenever you read it."
+  },
+  {
+    "id": "sql-streaks-020",
+    "type": "predict",
+    "topic": "streaks",
+    "level": 4,
+    "mood": "arcade",
+    "doodle": "game",
+    "hook": "Boss round: which days wear the label 1?",
+    "code": "WITH s AS (SELECT p.*, day -\n  ROW_NUMBER() OVER (PARTITION BY\n  student_id ORDER BY day) AS grp\n  FROM practice AS p)\nSELECT student_id, day FROM s\nWHERE grp = 1\nORDER BY student_id, day;",
+    "options": [
+      "student_id | day\n1 | 5\n1 | 6\n3 | 2\n3 | 3",
+      "student_id | day\n1 | 5\n1 | 6",
+      "student_id | day\n3 | 2\n3 | 3",
+      "Error"
+    ],
+    "answer": "student_id | day\n1 | 5\n1 | 6\n3 | 2\n3 | 3",
+    "explanation": "Riya's days 5 and 6 come after one missed day; so do Meera's 2 and 3 (she missed day 1). Both get 1. So group by student_id and grp, or two streaks merge."
+  },
+  {
+    "id": "sql-streaks-021",
+    "type": "syntax",
+    "topic": "streaks",
+    "level": 3,
+    "tags": [
+      "try-it"
+    ],
+    "doodle": "rocket",
+    "hook": "Find the streaks in your own reading log, for real.",
+    "code": "CREATE TABLE reading (\n  day INTEGER, pages INTEGER);\nINSERT INTO reading VALUES\n(1, 10), (2, 12), (3, 7),\n(5, 15), (6, 9);\nWITH s AS (SELECT r.*, day -\n  ROW_NUMBER() OVER (ORDER BY day)\n  AS grp FROM reading AS r)\nSELECT MIN(day) AS start_day,\n  COUNT(*) AS days,\n  SUM(pages) AS total FROM s\nGROUP BY grp ORDER BY start_day;",
+    "output": "start_day | days | total\n1 | 3 | 29\n5 | 2 | 24",
+    "body": "Paste this into the free `sqlite3` program on a computer, or any online SQL playground. Then make it yours: log the pages you really read, leave a day out and watch a new streak appear. Add `MAX(day) AS end_day`, or a `reader` column with `PARTITION BY reader`."
+  }
+]
