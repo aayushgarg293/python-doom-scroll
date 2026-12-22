@@ -6,7 +6,7 @@ The reader now knows Python itself, inside and out. Stage 5 is why most people l
 
 Everything stays checkable: every array, table and chart a card shows comes from actually running the code. The writers work from this file, so make changes here first.
 
-**Status:** planned, waiting for Aayush's answers to the questions at the end.
+**Status:** approved by Aayush as planned: the full nine topics, charts drawn by the app, no `requests` or `pygame` code (described in words only). Wave 18 (library pins and checks, cards checked four at a time, topics 43–44, 8 facts) brings the pack to 1,427 cards.
 
 ## What stays the same
 
@@ -231,7 +231,7 @@ About 40, in the same three sets (history, world, stories). Use well-documented 
 - Hans Rosling's moving bubble charts (Gapminder, TED talk 2006).
 - India's open data platform, data.gov.in (2012).
 
-## Questions for Aayush
+## Questions for Aayush (answered: yes to all four)
 
 1. **Size.** Nine topics and about 216 cards, like stages 2–4? Or a lighter stage 5 (NumPy, pandas, charts and the projects, about 150 cards) to move on sooner?
 2. **How charts look.** I'd have the app draw each chart itself from the numbers Matplotlib really built: sharp on any phone, in the card's colours, and drawing itself in like the doodles. The other way is a real Matplotlib picture made by the checker, which looks exactly like the reader's own screen but plain and grey beside the posters. App-drawn?

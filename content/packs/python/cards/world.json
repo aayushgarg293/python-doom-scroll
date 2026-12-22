@@ -534,5 +534,33 @@
     "doodle": "circle",
     "hook": "Since 2008, Python can keep one third exactly one third.",
     "body": "Divide 1 by 3 and Python gives `0.3333333333333333`: the threes get cut off somewhere. The `fractions` module, which arrived in Python 2.6 in 2008, keeps a top and a bottom number instead. `Fraction(1, 3)` is exactly one third, and printing it shows `1/3`."
+  },
+  {
+    "id": "py-world-060",
+    "type": "fact",
+    "topic": "world",
+    "level": 2,
+    "doodle": "star",
+    "hook": "Scientists built a whole toolbox on top of NumPy.",
+    "body": "In 2001, Travis Oliphant, Pearu Peterson and Eric Jones started SciPy: ready-made code for science and engineering, like statistics, signals and solving equations. It is built on NumPy's arrays. Many libraries you'll meet later stand on the same base, so learning NumPy first pays off again and again."
+  },
+  {
+    "id": "py-world-061",
+    "type": "fact",
+    "topic": "world",
+    "level": 2,
+    "doodle": "heart",
+    "hook": "Who looks after NumPy and pandas? A charity.",
+    "body": "NumFOCUS, a non-profit founded in 2012, supports free tools for science and data: NumPy, pandas, Matplotlib and Jupyter among them. It collects donations and grants, and helps the volunteers who build these tools keep going. Free software still needs people, and people need support."
+  },
+  {
+    "id": "py-world-062",
+    "type": "fact",
+    "topic": "world",
+    "level": 2,
+    "doodle": "book",
+    "hook": "A famous science journal once featured a piece of free software.",
+    "body": "Nature is a journal where scientists publish their findings. In September 2020, it published the paper \"Array programming with NumPy\", all about NumPy itself. NumPy is free software: code anyone can use and share without paying. So a scientific journal featured a tool that anyone can download.",
+    "note": "free code, famous pages"
   }
 ]

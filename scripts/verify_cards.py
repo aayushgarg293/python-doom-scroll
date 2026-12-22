@@ -72,7 +72,15 @@ For each pack in content/packs/<id>/ this script:
         and after each pass, must be exactly what Python records (see
         scripts/tracecheck.py), and the blank cell must hold the answer;
       - code that imports time or timeit is refused: a timing changes from
-        run to run, so speed is shown by counting steps instead.
+        run to run, so speed is shown by counting steps instead;
+      - code that imports a library (NumPy, pandas, Matplotlib) runs only
+        when the installed version is the one requirements-dev.txt pins, so
+        its output can't drift; a card whose output belongs to one library
+        version says so with a stamp like `"version": "pandas 3.1"`, and its
+        printed lines warn past 34 characters (a table wider than a phone).
+
+Cards are checked four at a time (CARD_WORKERS sets how many); --show checks
+them one by one, so what it prints stays in order.
   * checks series (multi-part mini projects): every part names a series
     listed in pack.json, a series' parts sit together in one file, and its
     last part is a try-it card holding the whole program (up to
@@ -99,10 +107,13 @@ Usage:
 from __future__ import annotations
 
 import json
+import os
 import re
 import subprocess
 import sys
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
+from importlib import metadata
 from pathlib import Path
 
 import sqlcheck
@@ -180,6 +191,55 @@ MYPY_SUMMARY = re.compile(r"^(Success: no issues found in 1 source file|Found \d
 VERSION_BOUND = re.compile(r"\bgetsizeof\b|\bgetrefcount\b|\bdis\b|__pycache__|\bcache_tag\b|\bversion_info\b|\bsys\.version\b|\bget_instructions\b|\bgc\.|\b_is_gil_enabled\b|\bsys\.implementation\b")
 VERSION_STAMP = re.compile(r"^3\.[0-9]+$")
 RUNNING_VERSION = f"{sys.version_info.major}.{sys.version_info.minor}"
+# Libraries cards may import. Their versions are pinned in requirements-dev.txt, and a card's output is
+# checked only against the pinned version. A stamp names the library as readers know it ("pandas 3.1").
+LIBRARIES = {"numpy": "NumPy", "pandas": "pandas", "matplotlib": "Matplotlib"}
+LIBRARY_IMPORT = re.compile(r"^\s*(?:import|from)\s+(numpy|pandas|matplotlib)\b", re.M)
+LIBRARY_STAMP = re.compile(r"^(" + "|".join(LIBRARIES.values()) + r") ([0-9]+\.[0-9]+)$")
+OUTPUT_WARN_LINE_CHARS = CODE_WARN_LINE_CHARS  # a library card's printed table must fit a phone too
+CARD_WORKERS = int(os.environ.get("CARD_WORKERS", "4"))
+
+
+def pinned_versions() -> dict[str, str]:
+    """Library -> version, from the `name==version` lines of requirements-dev.txt."""
+    pins: dict[str, str] = {}
+    path = ROOT / "requirements-dev.txt"
+    for line in path.read_text(encoding="utf-8").splitlines() if path.exists() else []:
+        name, _, version = line.split("#", 1)[0].strip().partition("==")
+        if name.lower() in LIBRARIES and version:
+            pins[name.lower()] = version.strip()
+    return pins
+
+
+def installed_version(library: str) -> str | None:
+    try:
+        return metadata.version(library)
+    except metadata.PackageNotFoundError:
+        return None
+
+
+def library_problem(library: str, pins: dict[str, str]) -> str | None:
+    """Why cards importing this library can't be checked here, or None when they can."""
+    pin, have = pins.get(library), installed_version(library)
+    if pin is None:
+        return f"requirements-dev.txt doesn't pin {library}, so its cards' output could drift: add {library}==<version>"
+    if have is None:
+        return f"{library} isn't installed: pip install -r requirements-dev.txt"
+    if have != pin:
+        return f"{library} {have} is installed, but requirements-dev.txt pins {pin}: install the pin (pip install -r requirements-dev.txt), or move the pin and recheck every {library} card"
+    return None
+
+
+def card_libraries(card: dict) -> set[str]:
+    """The libraries a card's code (or its fix, proof, alternative or old version) imports."""
+    found: set[str] = set()
+    for field in ("code", "fix", "proof", "alt", "before"):
+        if isinstance(card.get(field), str):
+            found.update(LIBRARY_IMPORT.findall(card[field]))
+    for name, contents in (card.get("files") or {}).items() if isinstance(card.get("files"), dict) else []:
+        if isinstance(name, str) and name.endswith(".py") and isinstance(contents, str):
+            found.update(LIBRARY_IMPORT.findall(contents))
+    return found
 MEMORY_TYPES = {"syntax", "predict", "quiz", "truefalse", "bug"}
 MEMORY_MAX_NAMES = 4
 MEMORY_MAX_OBJECTS = 5
@@ -606,14 +666,22 @@ def check_fields(card: dict, where: str, topic_ids: set[str], report: Report) ->
         if "pytest" in card:
             report.error(where, "a card shows one tool's report: 'pytest' or 'mypy', not both")
     stamp = card.get("version")
-    if "version" in card and (not isinstance(stamp, str) or not VERSION_STAMP.match(stamp)):
-        report.error(where, "'version' must be the version the card was checked on, like \"3.13\"")
+    library_stamp = LIBRARY_STAMP.match(stamp) if isinstance(stamp, str) else None
+    if library_stamp:
+        library = next(k for k, v in LIBRARIES.items() if v == library_stamp.group(1))
+        have = installed_version(library)
+        if library not in card_libraries(card):
+            report.error(where, f"'version' stamps {library_stamp.group(1)}, but the card's code doesn't import {library}")
+        elif have is not None and ".".join(have.split(".")[:2]) != library_stamp.group(2):
+            report.error(where, f"this card is stamped {stamp}, but the checker has {library_stamp.group(1)} {have}: recheck its output and restamp it")
+    elif "version" in card and (not isinstance(stamp, str) or not VERSION_STAMP.match(stamp)):
+        report.error(where, "'version' must be the version the card was checked on, like \"3.13\" (Python) or \"pandas 3.1\" (a library)")
     elif isinstance(stamp, str) and stamp != RUNNING_VERSION:
         report.error(where, f"this card is stamped Python {stamp}, but the checker runs Python {RUNNING_VERSION}: recheck its output and restamp it")
     bound = [field for field in ("code", "fix", "proof", "alt", "before") if isinstance(card.get(field), str) and VERSION_BOUND.search(card[field])]
-    if bound and "version" not in card:
+    if bound and (not isinstance(stamp, str) or not VERSION_STAMP.match(stamp)):
         report.error(where, f"its {bound[0]} prints something that changes between Python versions (sizes, reference counts, bytecode): add \"version\": \"{RUNNING_VERSION}\"")
-    if "version" in card and not bound and not isinstance(card.get("code"), str):
+    if "version" in card and not library_stamp and not bound and not isinstance(card.get("code"), str):
         report.error(where, "'version' stamps a card whose code depends on the version, but this card has no code")
     if "memory" in card:
         picture = card["memory"]
@@ -1039,6 +1107,10 @@ def check_code(card: dict, where: str, runner: list[str], report: Report, show: 
     seed = card.get("seed") if isinstance(card.get("seed"), int) else None
     status, stdout, stderr = run_code(runner, code, card.get("stdin"), card.get("files"), where, report, seed)
     shown = printed(stdout)
+    if status == 0 and card_libraries(card):
+        wide = [line for line in shown.split("\n") if len(line) > OUTPUT_WARN_LINE_CHARS]
+        if wide:
+            report.warn(where, f"prints a line of {len(wide[0])} characters (over {OUTPUT_WARN_LINE_CHARS}), too wide for a phone: show fewer or narrower columns")
     if show:
         print(f"--- {where}\n{shown}" + (f"\n[crashed: {error_name(stderr)}]" if status != 0 else ""))
         if status > 0:
@@ -1227,6 +1299,9 @@ def check_pack(pack_dir: Path, seen_ids: dict[str, str], report: Report, show: b
         report.error(str(index_path.relative_to(ROOT)), "doesn't import ./data/tables.json, so cards can't show the tables")
 
     id_prefix = pack.get("idPrefix", "")
+    pins = pinned_versions()
+    runs: list[tuple[dict, str]] = []  # cards whose code gets run, checked together at the end
+    unchecked: dict[str, list[str]] = {}  # library -> cards that couldn't run because of it
     series_parts: dict[str, list[tuple[str, int, dict]]] = {}
     hooks: dict[str, str] = {}
     count = 0
@@ -1286,23 +1361,48 @@ def check_pack(pack_dir: Path, seen_ids: dict[str, str], report: Report, show: b
                 if dataset is not None:
                     sqlcheck.check_card(card, where, dataset, report, show)
             elif runner and card.get("type") in CARD_TYPES:
-                check_code(card, where, runner, report, show)
-                if card.get("type") == "pick":
-                    check_pick(card, where, runner, report, show)
-                if "pytest" in card:
-                    check_tests(card, where, report, show)
-                if "mypy" in card:
-                    check_types(card, where, report, show)
-                if "before" in card:
-                    check_before(card, where, runner, report)
-                if "memory" in card:
-                    check_memory(card, where, runner, report, show)
-                check_proof(card, where, runner, report)
+                blocked = [lib for lib in sorted(card_libraries(card)) if library_problem(lib, pins)]
+                for lib in blocked:
+                    unchecked.setdefault(lib, []).append(str(card_id))
+                if not blocked:
+                    runs.append((card, where))
             elif "code" in card and not runner and not is_sql:
                 report.warn(where, "pack has no runner, so this code wasn't run")
+    if runner:
+        run_all(runs, runner, report, show)
+    for lib, ids in unchecked.items():
+        report.error(where_pack, f"{len(ids)} card(s) not run ({', '.join(ids[:3])}{', …' if len(ids) > 3 else ''}): {library_problem(lib, pins)}")
     if series_parts or "series" in pack:
         check_series(pack, series_parts, where_pack, report)
     return count
+
+
+def check_running(card: dict, where: str, runner: list[str], show: bool) -> Report:
+    """Run one card's code and everything that goes with it, into a report of its own."""
+    report = Report()
+    check_code(card, where, runner, report, show)
+    if card.get("type") == "pick":
+        check_pick(card, where, runner, report, show)
+    if "pytest" in card:
+        check_tests(card, where, report, show)
+    if "mypy" in card:
+        check_types(card, where, report, show)
+    if "before" in card:
+        check_before(card, where, runner, report)
+    if "memory" in card:
+        check_memory(card, where, runner, report, show)
+    check_proof(card, where, runner, report)
+    return report
+
+
+def run_all(runs: list[tuple[dict, str]], runner: list[str], report: Report, show: bool) -> None:
+    """Check the cards' code several at a time (each run is its own Python process, so threads only wait),
+    then add their findings in card order, so the report reads the same however the runs were spread."""
+    workers = 1 if show else max(1, CARD_WORKERS)
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        for found in pool.map(lambda job: check_running(job[0], job[1], runner, show), runs):
+            report.errors.extend(found.errors)
+            report.warnings.extend(found.warnings)
 
 
 WRITE_TABLES = "--write-tables" in sys.argv[1:]

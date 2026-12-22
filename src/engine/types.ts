@@ -55,7 +55,7 @@ export interface Card {
   mypy?: string;
   /** A picture of memory when the code ends (the fix's, on a bug card): names, arrows, boxes. Taken by the checker from a real run. */
   memory?: MemoryPicture;
-  /** The version of the pack's language the card's output was checked on ("3.13"), for code whose output changes between versions: sizes, reference counts, bytecode. Shown as a small stamp. */
+  /** The version the card's output was checked on, for output that changes between versions: the pack's language ("3.13": sizes, reference counts, bytecode) or a library it imports ("pandas 3.1"). Shown as a small stamp. */
   version?: string;
   /** Trace cards: the variables shown as the table's columns. */
   watch?: string[];
