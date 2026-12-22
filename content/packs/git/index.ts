@@ -49,12 +49,13 @@ import github from './cards/43-github.json';
 import contrib from './cards/44-contrib.json';
 import loops from './cards/45-loops.json';
 import tests from './cards/46-tests.json';
+import whileLoops from './cards/47-while.json';
 import history from './cards/history.json';
 import world from './cards/world.json';
 
 const gitPack: Pack = {
   manifest: manifest as PackManifest,
-  cards: [...pwd, ...ls, ...cd, ...mkdir, ...touch, ...cat, ...echo, ...cp, ...mv, ...rm, ...paths, ...why, ...init, ...status, ...add, ...commit, ...log, ...diff, ...ignore, ...branches, ...merge, ...conflicts, ...undo, ...remotes, ...prs, ...teamday, ...headtail, ...wildcards, ...grep, ...pipes, ...sort, ...streams, ...find, ...scripts, ...shortcuts, ...report, ...stash, ...show, ...tags, ...fetch, ...rebase, ...habits, ...github, ...contrib, ...loops, ...tests, ...history, ...world] as Card[],
+  cards: [...pwd, ...ls, ...cd, ...mkdir, ...touch, ...cat, ...echo, ...cp, ...mv, ...rm, ...paths, ...why, ...init, ...status, ...add, ...commit, ...log, ...diff, ...ignore, ...branches, ...merge, ...conflicts, ...undo, ...remotes, ...prs, ...teamday, ...headtail, ...wildcards, ...grep, ...pipes, ...sort, ...streams, ...find, ...scripts, ...shortcuts, ...report, ...stash, ...show, ...tags, ...fetch, ...rebase, ...habits, ...github, ...contrib, ...loops, ...tests, ...whileLoops, ...history, ...world] as Card[],
 };
 
 export default gitPack;

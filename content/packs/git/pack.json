@@ -474,6 +474,16 @@
         "mint",
         "neel"
       ]
+    },
+    {
+      "id": "while",
+      "title": "while, read and counting",
+      "order": 47,
+      "colors": [
+        "cobalt",
+        "haldi",
+        "mint"
+      ]
     }
   ],
   "sprinkleTopics": [
@@ -611,6 +621,7 @@
     "cards/44-contrib.json",
     "cards/45-loops.json",
     "cards/46-tests.json",
+    "cards/47-while.json",
     "cards/history.json",
     "cards/world.json"
   ]

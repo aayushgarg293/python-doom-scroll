@@ -1,0 +1,204 @@
+[
+  {
+    "id": "git-while-001",
+    "type": "syntax",
+    "topic": "while",
+    "level": 1,
+    "hook": "Bash can do sums, once you wrap them in double brackets.",
+    "code": "echo $((15 + 20))\nprice=25\necho $((price * 2))",
+    "output": "35\n50",
+    "body": "`$(( ))` means: work this out as maths, then put the answer here. Use `+`, `-`, `*` (times) and `/` (divide). Inside the brackets a variable needs no `$`, so `price * 2` reads `price` as 25. Bash only knows whole numbers: `$((7 / 2))` gives 3.",
+    "note": "(( )) = do the maths",
+    "doodle": "idea"
+  },
+  {
+    "id": "git-while-002",
+    "type": "predict",
+    "topic": "while",
+    "level": 1,
+    "hook": "Riya adds 15 to the total. Bash has other ideas.",
+    "code": "total=20\ntotal=total+15\necho $total",
+    "options": [
+      "total+15",
+      "35",
+      "20",
+      "bash: total+15: command not found"
+    ],
+    "answer": "total+15",
+    "explanation": "A variable holds text, and bash stores exactly what you typed: the word total, a plus and 15. Nothing gets added unless you ask for maths with $(( )).",
+    "body": "The fix is `total=$((total + 15))`, which reads 20, adds 15 and stores 35. Even `total=$total+15` isn't enough: that stores the text `20+15`.",
+    "note": "text, not a sum",
+    "doodle": "question"
+  },
+  {
+    "id": "git-while-003",
+    "type": "syntax",
+    "topic": "while",
+    "level": 1,
+    "files": {
+      "countdown.sh": "n=3\nwhile [ $n -gt 0 ]; do\n  echo $n\n  n=$((n-1))\ndone\necho \"Chai is ready\"\n"
+    },
+    "hook": "Count down to chai: a loop that runs while a test holds.",
+    "code": "bash countdown.sh",
+    "output": "3\n2\n1\nChai is ready",
+    "body": "`while` checks its test before every turn: is `$n` greater than 0? If so, it runs the lines between `do` and `done`, then checks again. `n=$((n-1))` takes one off, so after 1 comes 0, the test fails and bash moves on. In a terminal it fits one line: `n=3; while [ $n -gt 0 ]; do echo $n; n=$((n-1)); done`.",
+    "note": "test, turn, test again",
+    "doodle": "rocket"
+  },
+  {
+    "id": "git-while-004",
+    "type": "quiz",
+    "topic": "while",
+    "level": 1,
+    "hook": "Riya's countdown forgets to take one off n. Now what?",
+    "options": [
+      "It prints 3 forever, until she presses Ctrl+C",
+      "It prints 3 once, then stops",
+      "Bash refuses to start the loop",
+      "It counts 3, 2, 1 anyway"
+    ],
+    "answer": "It prints 3 forever, until she presses Ctrl+C",
+    "explanation": "Nothing in the loop changes n, so the test asks the same question every turn and always gets yes. Ctrl+C stops whatever the terminal is running.",
+    "body": "A loop that never ends is called an **infinite loop**. It's harmless, just noisy: press Ctrl+C and you get your prompt back. Before you run a `while` loop, look for the line inside it that moves the test closer to false.",
+    "note": "Ctrl+C = stop",
+    "doodle": "squiggle"
+  },
+  {
+    "id": "git-while-005",
+    "type": "predict",
+    "topic": "while",
+    "level": 1,
+    "files": {
+      "bill.sh": "total=0\nfor p in 15 20 40; do\n  total=$((total + p))\ndone\necho \"Bill: $total\"\n"
+    },
+    "hook": "Chai, samosa, lassi: the loop adds up the bill.",
+    "code": "bash bill.sh",
+    "options": [
+      "Bill: 75",
+      "Bill: 40",
+      "Bill: 0",
+      "Bill: 0+15+20+40"
+    ],
+    "answer": "Bill: 75",
+    "explanation": "total starts at 0. Each turn reads the total so far, adds that turn's price and stores the sum: 15, then 35, then 75. The echo after done prints it once.",
+    "body": "This is the pattern for any running total: start at 0 **before** the loop, add inside it, print **after** it. Put the `echo` inside the loop and you'd see the bill grow: 15, 35, 75.",
+    "note": "start at 0",
+    "doodle": "samosa"
+  },
+  {
+    "id": "git-while-006",
+    "type": "syntax",
+    "topic": "while",
+    "level": 1,
+    "files": {
+      "mon.txt": "chai\nsamosa\nchai\nlassi\n",
+      "orders.sh": "while read item; do\n  echo \"Order: $item\"\ndone < mon.txt\n"
+    },
+    "hook": "Read a file one line at a time, doing something with each.",
+    "code": "bash orders.sh",
+    "output": "Order: chai\nOrder: samosa\nOrder: chai\nOrder: lassi",
+    "body": "`read item` takes the next line and keeps it in `item`; when the lines run out, `read` fails and the loop stops. The `< mon.txt` sits after `done` because it feeds the file to the **whole** loop, so each `read` gets the next line. Put it after `read` instead and the file reopens every turn: chai, forever.",
+    "note": "one line per turn",
+    "doodle": "book"
+  },
+  {
+    "id": "git-while-007",
+    "type": "truefalse",
+    "topic": "while",
+    "level": 1,
+    "hook": "A while read loop splits vada pav into two turns.",
+    "answer": "False",
+    "explanation": "read keeps a whole line, spaces and all, so vada pav arrives as one item. That makes while read the safe way to walk through a list where items have spaces.",
+    "proof": "printf 'chai\\nvada pav\\n' > m.txt\nn=0\nwhile read item; do n=$((n + 1)); done < m.txt\n[ $n -eq 2 ] && echo False || echo True",
+    "note": "lines, not words",
+    "doodle": "train"
+  },
+  {
+    "id": "git-while-008",
+    "type": "predict",
+    "topic": "while",
+    "level": 1,
+    "files": {
+      "tue.txt": "chai\nvada pav\nchai\nsamosa\nchai\n"
+    },
+    "hook": "Riya keeps a command's answer in a variable, then prints it.",
+    "code": "count=$(wc -l < tue.txt)\necho \"Tuesday: $count orders\"",
+    "options": [
+      "Tuesday: 5 orders",
+      "Tuesday: 5 tue.txt orders",
+      "Tuesday: wc -l < tue.txt orders",
+      "Tuesday: $count orders"
+    ],
+    "answer": "Tuesday: 5 orders",
+    "explanation": "$( ) runs the command inside and swaps in what it printed, so count holds 5. Fed through <, wc never learns the file's name, so it prints the number alone.",
+    "body": "`$(command)` is how a script catches a command's answer to use later: a count, a file's first line, anything. Compare `$(( ))`, with two brackets, which does maths instead of running a command.",
+    "quirk": "A Mac pads wc's number with spaces, and the quotes keep them: Tuesday:        5 orders.",
+    "note": "$( ) = catch the output",
+    "doodle": "arrow"
+  },
+  {
+    "id": "git-while-009",
+    "type": "bug",
+    "topic": "while",
+    "level": 1,
+    "start": "shop-week",
+    "hook": "Wednesday's count comes out with a file name stuck in it.",
+    "code": "n=$(wc -l wed.txt)\necho \"Wednesday: $n orders\"",
+    "fix": "n=$(wc -l < wed.txt)\necho \"Wednesday: $n orders\"",
+    "output": "Wednesday: 5 wed.txt orders",
+    "explanation": "Given a file's name, wc prints the count and then the name, and $( ) catches both. With < wed.txt, the file arrives as input and wc prints only the number.",
+    "quirk": "On a Mac, wc pads its number with spaces, so either way the 5 comes after a gap.",
+    "note": "< hides the name",
+    "doodle": "bug"
+  },
+  {
+    "id": "git-while-010",
+    "type": "order",
+    "topic": "while",
+    "level": 1,
+    "start": "shop-week",
+    "hook": "A late samosa goes into mon.txt, then count, then print the count.",
+    "code": "echo samosa >> mon.txt\nn=$(wc -l < mon.txt)\necho \"Monday: $n orders\"",
+    "output": "Monday: 5 orders",
+    "explanation": "The samosa has to be in the file before wc counts it, and n needs its value before echo can print it. Monday had 4 orders, so the late one makes 5.",
+    "quirk": "A Mac pads wc's number with spaces, so it prints Monday:        5 orders.",
+    "doodle": "chai"
+  },
+  {
+    "id": "git-while-011",
+    "type": "predict",
+    "topic": "while",
+    "level": 2,
+    "mood": "arcade",
+    "files": {
+      "mon.txt": "chai\nsamosa\nchai\nlassi\n",
+      "tally.sh": "n=0\nwhile read item; do\n  echo \"$n $item\"\n  n=$((n + 1))\ndone < mon.txt\necho \"Total: $n\"\n"
+    },
+    "hook": "Boss round: number the orders. Watch which line comes first.",
+    "code": "bash tally.sh",
+    "options": [
+      "0 chai\n1 samosa\n2 chai\n3 lassi\nTotal: 4",
+      "1 chai\n2 samosa\n3 chai\n4 lassi\nTotal: 4",
+      "0 chai\n1 samosa\n2 chai\n3 lassi\nTotal: 3",
+      "0 chai\n0 samosa\n0 chai\n0 lassi\nTotal: 0"
+    ],
+    "answer": "0 chai\n1 samosa\n2 chai\n3 lassi\nTotal: 4",
+    "explanation": "Each turn prints n before adding one, so the numbers start at 0. After the fourth line n has grown to 4, and the last echo prints that.",
+    "body": "Swap the two lines inside the loop, adding first and printing second, and the orders are numbered 1 to 4 the way a person would count. The total stays 4 either way.",
+    "note": "print, then add"
+  },
+  {
+    "id": "git-while-012",
+    "type": "syntax",
+    "topic": "while",
+    "level": 1,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: a script that numbers a day's orders.",
+    "code": "mkdir while-test\ncd while-test\necho chai > day.txt\necho vada pav >> day.txt\necho lassi >> day.txt\ns=number.sh\necho 'n=0' > $s\necho 'while read item; do' >> $s\necho '  n=$((n + 1))' >> $s\necho '  echo \"$n. $item\"' >> $s\necho 'done < day.txt' >> $s\nbash $s",
+    "output": "1. chai\n2. vada pav\n3. lassi",
+    "body": "Open a terminal (Terminal on a Mac, Git Bash on Windows) and type these one at a time. `s=number.sh` saves typing: each `$s` means `number.sh`. Single quotes write each line into the script untouched. Then add an order with `echo samosa >> day.txt` and run `bash $s` again. Stuck in a loop? Ctrl+C.",
+    "doodle": "rocket"
+  }
+]
