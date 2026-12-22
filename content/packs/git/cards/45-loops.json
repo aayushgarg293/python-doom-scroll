@@ -1,0 +1,209 @@
+[
+  {
+    "id": "git-loops-001",
+    "type": "syntax",
+    "topic": "loops",
+    "level": 1,
+    "hook": "Write a command once, and the terminal repeats it for you.",
+    "code": "for d in mon tue; do echo $d; done",
+    "output": "mon\ntue",
+    "body": "A **loop** repeats commands. `for d in mon tue` lists the words to go through; `do` and `done` are the two halves wrapped around what to repeat. Each turn, the **loop variable** `d` holds the next word, so `echo $d` prints mon, then tue. Any name works; a short one keeps the line short.",
+    "note": "one turn per word",
+    "doodle": "arrow"
+  },
+  {
+    "id": "git-loops-002",
+    "type": "predict",
+    "topic": "loops",
+    "level": 1,
+    "hook": "Riya leaves the dollar sign off. What does the loop print?",
+    "code": "for d in mon tue; do echo d; done",
+    "options": [
+      "d\nd",
+      "mon\ntue",
+      "d",
+      "$d\n$d"
+    ],
+    "answer": "d\nd",
+    "explanation": "The loop still runs once per word, two turns. But without the $, echo gets the plain letter d each time. Only $d reads the variable back.",
+    "note": "$ reads it back",
+    "doodle": "question"
+  },
+  {
+    "id": "git-loops-003",
+    "type": "quiz",
+    "topic": "loops",
+    "level": 1,
+    "hook": "Riya presses Enter before typing done. What does she see?",
+    "options": [
+      "A > prompt: bash waits for the rest of the loop",
+      "mon and tue, then a fresh $ prompt",
+      "bash: syntax error: missing done",
+      "Nothing at all; the loop is thrown away"
+    ],
+    "answer": "A > prompt: bash waits for the rest of the loop",
+    "explanation": "Without done the loop isn't finished, so bash shows > and waits. Type done and press Enter to run it, or press Ctrl+C to give up.",
+    "body": "Riya typed `for d in mon tue; do echo $d` and pressed Enter. The `>` prompt means \"go on, I'm listening\". You can even type a loop this way on purpose, one part per line, and bash runs it once `done` arrives.",
+    "quirk": "On a Mac, zsh shows for> instead of >, naming what it's waiting to finish.",
+    "doodle": "speech"
+  },
+  {
+    "id": "git-loops-004",
+    "type": "bug",
+    "topic": "loops",
+    "level": 1,
+    "hook": "Half the loop's wrapper is missing. Bash won't run it.",
+    "code": "echo Open days:\nfor d in mon tue; echo $d; done",
+    "fix": "echo Open days:\nfor d in mon tue; do echo $d; done",
+    "output": "Open days:\nbash: syntax error near unexpected token `echo'",
+    "explanation": "After the list of words, bash expects do. It found echo instead, so it refused the whole loop. Nothing in it ran; only the first line had printed.",
+    "note": "do ... done, always both",
+    "doodle": "bug"
+  },
+  {
+    "id": "git-loops-005",
+    "type": "predict",
+    "topic": "loops",
+    "level": 1,
+    "start": "shop-week",
+    "hook": "A wildcard as the loop's list. Which files take a turn?",
+    "code": "for f in m*; do echo \"$f\"; done",
+    "options": [
+      "menu.txt\nmon.txt",
+      "mon.txt\nmenu.txt",
+      "menu.txt mon.txt",
+      "m*"
+    ],
+    "answer": "menu.txt\nmon.txt",
+    "explanation": "Bash fills in m* first: every name in the folder starting with m, in A to Z order (e comes before o). Then the loop takes one turn per name.",
+    "body": "With `*.txt` the loop would visit all five files, from `menu.txt` to `wed.txt`. That's the usual way to do one thing to every file in a folder: the wildcard picks them, the loop goes through them.",
+    "note": "filled in first",
+    "doodle": "star"
+  },
+  {
+    "id": "git-loops-006",
+    "type": "predict",
+    "topic": "loops",
+    "level": 1,
+    "start": "shop-week",
+    "hook": "Quotes around the wildcard. How many turns does this loop take?",
+    "code": "for f in \"*.txt\"; do ls \"$f\"; done",
+    "options": [
+      "ls: cannot access '*.txt': No such file or directory",
+      "menu.txt\nmon.txt\nprices.txt\ntue.txt\nwed.txt",
+      "menu.txt  mon.txt  prices.txt  tue.txt  wed.txt"
+    ],
+    "answer": "ls: cannot access '*.txt': No such file or directory",
+    "explanation": "Quotes switch the wildcard off. The list is one word, *.txt itself, so the loop takes one turn, and ls looks for a file literally called *.txt.",
+    "body": "Quote the **variable** (`\"$f\"`), never the wildcard. `for f in *.txt` lets bash fill in the names first; `\"*.txt\"` hands it a single word with a star in it.",
+    "note": "quotes = no wildcard",
+    "doodle": "circle"
+  },
+  {
+    "id": "git-loops-007",
+    "type": "syntax",
+    "topic": "loops",
+    "level": 1,
+    "start": "shop-week",
+    "setup": "printf 'for f in mon.txt tue.txt wed.txt\\ndo\\n  wc -l \"$f\"\\ndone\\n' > count.sh",
+    "scene": "In chai-shop, Riya has written a loop over the day files into count.sh.",
+    "hook": "In a script, a loop can spread out over several lines.",
+    "code": "cat count.sh\nbash count.sh",
+    "output": "for f in mon.txt tue.txt wed.txt\ndo\n  wc -l \"$f\"\ndone\n4 mon.txt\n5 tue.txt\n5 wed.txt",
+    "body": "In a script, `do` and `done` usually get lines of their own, and the lines between are the commands to repeat. A new line does the job of the `;`. The two spaces before `wc` are for people: they show at a glance what sits inside the loop. Bash ignores them.",
+    "note": "indent = inside the loop",
+    "doodle": "book"
+  },
+  {
+    "id": "git-loops-008",
+    "type": "truefalse",
+    "topic": "loops",
+    "level": 1,
+    "hook": "Bash refuses a loop whose inside lines aren't indented.",
+    "answer": "False",
+    "explanation": "Bash ignores spaces at the start of a line. The indent only helps people see what's inside the loop, so add it anyway: future you will thank you.",
+    "proof": "printf 'for d in mon tue\\ndo\\necho $d\\ndone\\n' > s.sh\n[ \"$(bash s.sh | wc -l)\" -eq 2 ] && echo False || echo True",
+    "note": "indent is for people",
+    "doodle": "tick"
+  },
+  {
+    "id": "git-loops-009",
+    "type": "order",
+    "topic": "loops",
+    "level": 1,
+    "start": "shop-week",
+    "hook": "Build it in order: count each day, note it, then run.",
+    "code": "echo 'for d in mon tue' > s.sh\necho 'do' >> s.sh\necho '  wc -l $d.txt' >> s.sh\necho '  echo \"$d counted\"' >> s.sh\necho 'done' >> s.sh\nbash s.sh",
+    "output": "4 mon.txt\nmon counted\n5 tue.txt\ntue counted",
+    "explanation": "The script needs for, do, its two commands and done, in that order, before bash runs it. Each turn runs both commands, so the count and its note alternate.",
+    "body": "Two commands inside one turn: `wc -l` counts that day's orders, then `echo` says so. Every command between `do` and `done` runs once per word, top to bottom, before the next turn starts. `$d.txt` turns `mon` into `mon.txt`.",
+    "doodle": "train"
+  },
+  {
+    "id": "git-loops-010",
+    "type": "bug",
+    "topic": "loops",
+    "level": 1,
+    "setup": "mkdir snacks\ncd snacks\necho 20 > samosa.txt\necho 25 > \"vada pav.txt\"",
+    "scene": "In a folder called snacks: samosa.txt (holds 20) and vada pav.txt (holds 25).",
+    "hook": "One file name has a space. The loop tears it in two.",
+    "code": "ls\nfor f in *.txt; do cat $f; done",
+    "fix": "ls\nfor f in *.txt; do cat \"$f\"; done",
+    "output": " samosa.txt  'vada pav.txt'\n20\ncat: vada: No such file or directory\ncat: pav.txt: No such file or directory",
+    "explanation": "The wildcard keeps vada pav.txt whole, but an unquoted $f is split at the space, so cat looks for vada and pav.txt. Double quotes keep the name one piece.",
+    "body": "This is why `\"$f\"` is a habit worth keeping: your own files may never have spaces, but someone else's will. Notice `ls` too: it wraps a name with a space in quotes, so you can spot it.",
+    "note": "quote the variable",
+    "doodle": "samosa",
+    "quirk": "A Mac's ls shows vada pav.txt without the quotes, so the space is harder to spot."
+  },
+  {
+    "id": "git-loops-011",
+    "type": "quiz",
+    "topic": "loops",
+    "level": 1,
+    "hook": "Which loop counts lines in every file, even vada pav.txt?",
+    "options": [
+      "for f in *.txt; do wc -l \"$f\"; done",
+      "for f in *.txt; do wc -l $f; done",
+      "for f in \"*.txt\"; do wc -l \"$f\"; done"
+    ],
+    "answer": "for f in *.txt; do wc -l \"$f\"; done",
+    "explanation": "Leave the wildcard bare, so bash fills in every name, and quote the variable, so a name with a space stays one name. The other two each break one of those.",
+    "doodle": "idea"
+  },
+  {
+    "id": "git-loops-012",
+    "type": "predict",
+    "topic": "loops",
+    "level": 2,
+    "start": "shop-week",
+    "mood": "arcade",
+    "hook": "Boss round: three days into one file. How many lines survive?",
+    "code": "echo 'for d in mon tue wed' > a.sh\necho 'do' >> a.sh\necho '  cat $d.txt > all' >> a.sh\necho 'done' >> a.sh\nbash a.sh\nwc -l all",
+    "options": [
+      "14 all",
+      "5 all",
+      "4 all",
+      "3 all"
+    ],
+    "answer": "5 all",
+    "explanation": "A single > empties all on every turn before cat writes. So mon is wiped by tue, tue by wed, and only wed's 5 lines are left. Use >> to keep all 14.",
+    "body": "mon.txt has 4 lines, tue.txt and wed.txt have 5 each. The trap is that the arrow sits **inside** the loop, so it runs once per turn. Either use `>>` inside, or put the arrow after `done` (`done > all`), which opens the file just once for the whole loop.",
+    "doodle": "game"
+  },
+  {
+    "id": "git-loops-013",
+    "type": "syntax",
+    "topic": "loops",
+    "level": 1,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: loop over files you made yourself.",
+    "code": "mkdir loop-test\ncd loop-test\ntouch mon.txt tue.txt wed.txt\nfor f in *.txt; do echo \"$f\"; done\necho 'for f in *.txt' > list.sh\necho 'do' >> list.sh\necho '  echo \"Got $f\"' >> list.sh\necho 'done' >> list.sh\nbash list.sh",
+    "output": "mon.txt\ntue.txt\nwed.txt\nGot mon.txt\nGot tue.txt\nGot wed.txt",
+    "body": "Open a terminal (Terminal on a Mac, Git Bash on Windows) and type these. First a one-line loop, then the same loop as a script over several lines. Then make it yours: add a second command inside, like `wc -l \"$f\"`, or touch a file with a space in its name and drop the quotes to watch it split.",
+    "note": "loop-test is all yours",
+    "doodle": "rocket"
+  }
+]
