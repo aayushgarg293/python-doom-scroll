@@ -408,6 +408,13 @@ Drafted in `STAGE3.md` beside this file: topics 22–30 (reports that pivot,
 dates, moving windows, streaks, trees and recursive queries, changing data in
 bulk, SQL's sharp corners, how a query runs, projects), in waves 10–14.
 
+## Stage 4
+
+Drafted in `STAGE4.md` beside this file: topics 31–38 (totals and
+subtotals, percentiles and medians, many-to-many in practice, two topics of
+interview classics, how analytics databases are shaped, reading and tidying
+SQL, and projects), with three new tables (`courses`, `enrolments`, `pay`).
+
 ## Open questions for Aayush
 
 1. Is the dataset right (four tables, Indian names and food, a college setting)?
