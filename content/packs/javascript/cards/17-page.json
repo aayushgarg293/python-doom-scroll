@@ -1,1 +1,377 @@
-[]
+[
+  {
+    "id": "js-page-001",
+    "type": "syntax",
+    "topic": "page",
+    "level": 1,
+    "doodle": "sparkle",
+    "hook": "A web page is just a text file. Here's a tiny one.",
+    "files": {
+      "index.html": "<h1>Corner Chai</h1>\n<p>Fresh chai all day</p>\n<script src=\"main.js\"></script>"
+    },
+    "code": "console.log('Hello from main.js');",
+    "output": "Hello from main.js",
+    "body": "Every web page starts as a text file, often called `index.html`. It's written in **HTML**, the language that describes a page: this is a heading, that's a paragraph. A **browser** (Chrome, Firefox, Safari) reads the file and draws it. The last line brings in your JavaScript, `main.js`, so the page can do things."
+  },
+  {
+    "id": "js-page-002",
+    "type": "syntax",
+    "topic": "page",
+    "level": 1,
+    "note": "slash means the end",
+    "hook": "Words in angle brackets tell the browser what each part is.",
+    "files": {
+      "index.html": "<h1>Menu</h1>\n<p>Chai, 15 rupees</p>\n<p>Samosa, 20 rupees</p>\n<script src=\"main.js\"></script>"
+    },
+    "code": "console.log('Menu is up');",
+    "output": "Menu is up",
+    "body": "A **tag** is a name in angle brackets, like `<h1>`. Most come in pairs: `<p>` opens, `</p>`, with a slash, closes. The pair and what's between them make an **element**. `h1` is the big heading, `p` a paragraph. HTML only *describes* a page. It can't count, decide or change anything: that's JavaScript's job."
+  },
+  {
+    "id": "js-page-003",
+    "type": "quiz",
+    "topic": "page",
+    "level": 1,
+    "doodle": "question",
+    "hook": "Which of these closes a paragraph?",
+    "options": [
+      "<p>",
+      "</p>",
+      "<p/>",
+      "<\\p>"
+    ],
+    "answer": "</p>",
+    "explanation": "A closing tag repeats the name with a forward slash in front: </p>. It marks where the paragraph ends, so the browser knows which words belong inside it."
+  },
+  {
+    "id": "js-page-004",
+    "type": "syntax",
+    "topic": "page",
+    "level": 1,
+    "hook": "Give one element a name, and a whole group a label.",
+    "files": {
+      "index.html": "<h1 id=\"shop\">Corner Chai</h1>\n<p class=\"dish\">Masala chai</p>\n<p class=\"dish\">Vada pav</p>\n<script src=\"main.js\"></script>"
+    },
+    "code": "console.log('Named and labelled');",
+    "output": "Named and labelled",
+    "body": "Extra details inside an opening tag are **attributes**, written `name=\"value\"`, with double quotes as HTML likes. An `id` names one element: only one on a page should be `id=\"shop\"`. A `class` is a label many can share, like both dishes here. Soon your code will find elements by these names, the way you'd call a friend by theirs."
+  },
+  {
+    "id": "js-page-005",
+    "type": "quiz",
+    "topic": "page",
+    "level": 1,
+    "doodle": "samosa",
+    "hook": "Five dishes need the same label. What do you give them?",
+    "options": [
+      "class=\"dish\" on each one",
+      "id=\"dish\" on each one",
+      "A <dish> tag around each one"
+    ],
+    "answer": "class=\"dish\" on each one",
+    "explanation": "A class is a label many elements can share. An id names exactly one element, so five of them called dish would clash. And <dish> isn't one of HTML's tags."
+  },
+  {
+    "id": "js-page-006",
+    "type": "syntax",
+    "topic": "page",
+    "level": 1,
+    "doodle": "arrow",
+    "note": "last line, every time",
+    "hook": "The last line of the page is where your code comes in.",
+    "files": {
+      "index.html": "<h1>Corner Chai</h1>\n<p>Open till 10 pm</p>\n<script src=\"main.js\"></script>"
+    },
+    "code": "console.log('main.js is running');",
+    "output": "main.js is running",
+    "body": "`<script src=\"main.js\"></script>` tells the browser: load the file `main.js` and run it, right here. `src` is short for *source*, where the code comes from. The browser reads a page from the top down, building each element as it goes. With the script last, everything above it already exists when your code runs."
+  },
+  {
+    "id": "js-page-007",
+    "type": "quiz",
+    "topic": "page",
+    "level": 1,
+    "hook": "Why does the script tag sit at the very bottom?",
+    "options": [
+      "So the page above is built before the code runs",
+      "Browsers only look for code on the last line",
+      "A script at the top is a SyntaxError",
+      "So the code runs after you close the tab"
+    ],
+    "answer": "So the page above is built before the code runs",
+    "explanation": "The browser builds a page from top to bottom. A script placed last runs once every element above it exists, so your code can reach all of them."
+  },
+  {
+    "id": "js-page-008",
+    "type": "syntax",
+    "topic": "page",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "Your console.log still works. It just prints somewhere new.",
+    "files": {
+      "index.html": "<h1>Chai bill</h1>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const chai = 15;\nconst cups = 3;\nconsole.log('Bill:', chai * cups);",
+    "output": "Bill: 45",
+    "body": "On a page, `console.log` writes to the browser's **console**, a hidden panel for messages. To open it on a computer: right-click the page, choose **Inspect**, then the **Console** tab. It's part of the browser's **DevTools** (developer tools). Visitors never see it. It's your view into the code, the way the terminal was with Node."
+  },
+  {
+    "id": "js-page-009",
+    "type": "truefalse",
+    "topic": "page",
+    "level": 1,
+    "hook": "On a page, console.log writes its message onto the page.",
+    "answer": "False",
+    "explanation": "It goes to the console in DevTools, not onto the page. Visitors see the page; only someone who opens Inspect sees your logs. Putting text on the page comes a little later."
+  },
+  {
+    "id": "js-page-010",
+    "type": "syntax",
+    "topic": "page",
+    "level": 1,
+    "note": "it IS the page",
+    "hook": "Your code gets the whole page as one object.",
+    "files": {
+      "index.html": "<h1>Corner Chai</h1>\n<script src=\"main.js\"></script>"
+    },
+    "code": "console.log(typeof document);",
+    "output": "object",
+    "body": "When the browser builds a page, it hands your code one big object called `document`. It *is* the page: every heading, paragraph and list is in there, ready to read or change. Like `console`, it's an object with properties you reach with a dot. `typeof` confirms it."
+  },
+  {
+    "id": "js-page-011",
+    "type": "truefalse",
+    "topic": "page",
+    "level": 1,
+    "hook": "Run a plain file with node, and document is there too.",
+    "answer": "False",
+    "proof": "console.log(typeof document !== 'undefined');",
+    "explanation": "document comes from the browser, built from a page. Plain Node has no page, so there it's a ReferenceError: document is not defined."
+  },
+  {
+    "id": "js-page-012",
+    "type": "syntax",
+    "topic": "page",
+    "level": 1,
+    "doodle": "book",
+    "hook": "The words on the browser tab come from one tag.",
+    "files": {
+      "index.html": "<title>Corner Chai</title>\n<p>Chai, 15 rupees</p>\n<script src=\"main.js\"></script>"
+    },
+    "code": "console.log(document.title);",
+    "output": "Corner Chai",
+    "body": "A full page file starts with `<!DOCTYPE html>`, then `<html>` around two parts: `<head>`, notes about the page, and `<body>`, what you see. The `<title>` sits in the head and names the browser tab. These cards show only the body, plus a title when it matters. `document.title` gives you that title as text."
+  },
+  {
+    "id": "js-page-013",
+    "type": "predict",
+    "topic": "page",
+    "level": 1,
+    "hook": "Big heading, small tab. Which one is the title?",
+    "files": {
+      "index.html": "<title>Corner Chai</title>\n<h1>Today's menu</h1>\n<script src=\"main.js\"></script>"
+    },
+    "code": "console.log(document.title);",
+    "options": [
+      "Corner Chai",
+      "Today's menu",
+      "<title>Corner Chai</title>",
+      "undefined"
+    ],
+    "answer": "Corner Chai",
+    "explanation": "document.title is the text inside the <title> tag, the words on the tab. The big <h1> is a heading on the page, not the title. And the tags themselves aren't part of the text."
+  },
+  {
+    "id": "js-page-014",
+    "type": "predict",
+    "topic": "page",
+    "level": 1,
+    "note": "capitals count",
+    "hook": "One capital letter. Does the page still answer?",
+    "files": {
+      "index.html": "<title>Corner Chai</title>\n<h1>Menu</h1>\n<script src=\"main.js\"></script>"
+    },
+    "code": "console.log(document.Title);",
+    "options": [
+      "Corner Chai",
+      "undefined",
+      "Error",
+      "Title"
+    ],
+    "answer": "undefined",
+    "explanation": "Names care about capitals. document has no property called Title, and asking an object for a property it doesn't have gives undefined, not a crash."
+  },
+  {
+    "id": "js-page-015",
+    "type": "bug",
+    "topic": "page",
+    "level": 1,
+    "doodle": "bug",
+    "hook": "Read the tab's title, and the console turns red.",
+    "files": {
+      "index.html": "<title>Corner Chai</title>\n<h1>Menu</h1>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const shop = document.title();\nconsole.log(shop);",
+    "fix": "const shop = document.title;\nconsole.log(shop);",
+    "error": "TypeError",
+    "traceback": "Uncaught TypeError: document.title is not a function\n    at main.js:1:23",
+    "explanation": "title is a property that holds text, not a function, so it takes no brackets. Calling it with () is a TypeError: document.title is not a function."
+  },
+  {
+    "id": "js-page-016",
+    "type": "predict",
+    "topic": "page",
+    "level": 1,
+    "hook": "The tab's title is a string like any other. How long?",
+    "files": {
+      "index.html": "<title>Corner Chai</title>\n<h1>Welcome</h1>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const shop = document.title;\nconst size = shop.length;\nconsole.log(`${shop}: ${size}`);",
+    "options": [
+      "Corner Chai: 11",
+      "Corner Chai: 10",
+      "Corner Chai: 2",
+      "${shop}: ${size}"
+    ],
+    "answer": "Corner Chai: 11",
+    "explanation": "document.title is an ordinary string, so everything you know about strings works. Corner Chai is 11 characters long: the space in the middle counts too."
+  },
+  {
+    "id": "js-page-017",
+    "type": "predict",
+    "topic": "page",
+    "level": 2,
+    "hook": "This page has no title tag. What does the code print?",
+    "files": {
+      "index.html": "<h1>Dosa Corner</h1>\n<p>Plain dosa, 40 rupees</p>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const tab = document.title;\nconsole.log(tab || 'Untitled');",
+    "options": [
+      "Untitled",
+      "Dosa Corner",
+      "undefined",
+      "Error"
+    ],
+    "answer": "Untitled",
+    "explanation": "With no <title> tag, document.title is an empty string, '', not the heading. An empty string is falsy, so || hands back 'Untitled' instead."
+  },
+  {
+    "id": "js-page-018",
+    "type": "predict",
+    "topic": "page",
+    "level": 1,
+    "doodle": "tick",
+    "hook": "Code can rename the tab. What does it say now?",
+    "files": {
+      "index.html": "<title>Menu</title>\n<h1>Corner Chai</h1>\n<script src=\"main.js\"></script>"
+    },
+    "code": "console.log(document.title);\ndocument.title = 'Order placed';\nconsole.log(document.title);",
+    "options": [
+      "Menu\nOrder placed",
+      "Order placed\nOrder placed",
+      "Menu\nMenu",
+      "Error"
+    ],
+    "answer": "Menu\nOrder placed",
+    "explanation": "Lines run top to bottom. The first log reads the old title, Menu. Then = puts new text in, so the tab and the second log both say Order placed.",
+    "body": "`document.title = '...'` works like setting any object's property, and the browser tab changes at once. It's the first time your code has changed the page itself, not just printed. The next topics change far more than the tab."
+  },
+  {
+    "id": "js-page-019",
+    "type": "truefalse",
+    "topic": "page",
+    "level": 1,
+    "hook": "After document.title = 'Paid', the index.html file says Paid.",
+    "files": {
+      "index.html": "<title>Bill</title>\n<h1>Table 4</h1>\n<script src=\"main.js\"></script>"
+    },
+    "code": "document.title = 'Paid';",
+    "answer": "False",
+    "proof": "document.title = 'Paid';\nconst fs = require('node:fs');\nconst file =\n  fs.readFileSync('index.html', 'utf8');\nconsole.log(file.includes('Paid'));",
+    "explanation": "Your code changes the page in the browser's memory, the document, never the file. Reload the page and the browser reads index.html again: the tab says Bill."
+  },
+  {
+    "id": "js-page-020",
+    "type": "predict",
+    "topic": "page",
+    "level": 2,
+    "hook": "Save the title, then change it. What did you save?",
+    "files": {
+      "index.html": "<title>Inbox</title>\n<h1>Mail</h1>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const before = document.title;\ndocument.title = 'Inbox (3)';\nconsole.log(before);",
+    "options": [
+      "Inbox",
+      "Inbox (3)",
+      "undefined",
+      "Error"
+    ],
+    "answer": "Inbox",
+    "explanation": "before got the text the title held at that moment. Changing the title later puts new text on the tab, but before still holds Inbox."
+  },
+  {
+    "id": "js-page-021",
+    "type": "bug",
+    "topic": "page",
+    "level": 1,
+    "hook": "The tab should say Paid. It still says Bill.",
+    "files": {
+      "index.html": "<title>Bill</title>\n<h1>Table 4</h1>\n<script src=\"main.js\"></script>"
+    },
+    "code": "document.title === 'Paid';\nconsole.log(document.title);",
+    "fix": "document.title = 'Paid';\nconsole.log(document.title);",
+    "output": "Bill",
+    "explanation": "=== compares: line 1 only asks whether the title is Paid, gets false and throws the answer away. A single = is what puts new text in."
+  },
+  {
+    "id": "js-page-022",
+    "type": "order",
+    "topic": "page",
+    "level": 1,
+    "hook": "Shout the tab's name. Tap the lines in order.",
+    "files": {
+      "index.html": "<title>Menu</title>\n<h1>Corner Chai</h1>\n<script src=\"main.js\"></script>"
+    },
+    "code": "let tab = document.title;\ntab = tab.toUpperCase();\ndocument.title = tab + '!';\nconsole.log(document.title);",
+    "output": "MENU!",
+    "explanation": "Read the title first, then make it capitals, then put it back with a ! on the end. Only then log it: any earlier and you'd see Menu."
+  },
+  {
+    "id": "js-page-023",
+    "type": "predict",
+    "topic": "page",
+    "level": 2,
+    "mood": "arcade",
+    "doodle": "game",
+    "hook": "Boss level: read the tab, change it, count what changed.",
+    "files": {
+      "index.html": "<title>Inbox</title>\n<h1>Mail</h1>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const old = document.title;\nconst unread = 3;\nconst tab = `${old} (${unread})`;\ndocument.title = tab;\nconsole.log(document.title);\nconsole.log(old, tab.length);",
+    "options": [
+      "Inbox (3)\nInbox 9",
+      "Inbox (3)\nInbox (3) 9",
+      "Inbox\nInbox 5",
+      "Inbox (3)\nInbox 8"
+    ],
+    "answer": "Inbox (3)\nInbox 9",
+    "explanation": "old saved Inbox before the change, and changing the tab doesn't touch it. The new title is Inbox, a space, then (3): 9 characters in all."
+  },
+  {
+    "id": "js-page-024",
+    "type": "syntax",
+    "topic": "page",
+    "level": 1,
+    "doodle": "rocket",
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: a real page with a tab your code renames.",
+    "files": {
+      "index.html": "<title>Corner Chai</title>\n<h1>Corner Chai</h1>\n<p>Chai, 15 rupees</p>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const shop = document.title;\nconsole.log('Welcome to', shop);\nconst cups = 4;\nconst bill = cups * 15;\nconsole.log('Bill:', bill);\nconst tab = `${shop}: ${bill}`;\ndocument.title = tab;",
+    "output": "Welcome to Corner Chai\nBill: 60",
+    "body": "Make a folder called `chai-tab`. In it, make `index.html` with the page above, and `main.js` with the code. Double-click `index.html` to open it in a browser, then right-click, **Inspect**, **Console** for your logs. Look at the tab too! Then change the cups or the title, save, and reload."
+  }
+]
