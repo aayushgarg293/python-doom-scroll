@@ -1,1 +1,478 @@
-[]
+[
+  {
+    "id": "js-change-001",
+    "type": "syntax",
+    "topic": "change",
+    "level": 1,
+    "doodle": "sparkle",
+    "hook": "Put textContent on the left of = and the page changes.",
+    "files": {
+      "index.html": "<h1>Corner Chai</h1>\n<p id=\"bill\">Bill: 45</p>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const bill =\n  document.querySelector('#bill');\nbill.textContent = 'All paid!';",
+    "page": "<h1>Corner Chai</h1>\n<p id=\"bill\">All paid!</p>",
+    "body": "You've *read* `textContent`. Write it on the left of `=` and you **set** it: the old text goes, the new text shows, right away. Under the code is THE PAGE NOW: the page once the script has run. The `<h1>` is untouched; only the paragraph changed."
+  },
+  {
+    "id": "js-change-002",
+    "type": "predict",
+    "topic": "change",
+    "level": 1,
+    "hook": "The tip line said Tip: 20. Set it to 30. Now?",
+    "files": {
+      "index.html": "<p id=\"tip\">Tip: 20</p>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const tip =\n  document.querySelector('#tip');\ntip.textContent = '30';\nconsole.log(tip.textContent);",
+    "options": [
+      "30",
+      "Tip: 30",
+      "Tip: 20 30",
+      "Tip: 20"
+    ],
+    "answer": "30",
+    "page": "<p id=\"tip\">30</p>",
+    "explanation": "Setting textContent replaces all of the text, the label too. To keep it, write it in: tip.textContent = 'Tip: 30';"
+  },
+  {
+    "id": "js-change-003",
+    "type": "truefalse",
+    "topic": "change",
+    "level": 1,
+    "hook": "Setting textContent rewrites the words saved in index.html.",
+    "answer": "False",
+    "explanation": "The browser reads index.html once and builds the page in memory. Your script changes that copy, the one on screen. The file on disk keeps the words you typed.",
+    "files": {
+      "index.html": "<p id=\"bill\">Bill: 45</p>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const bill =\n  document.querySelector('#bill');\nbill.textContent = 'Paid';",
+    "page": "<p id=\"bill\">Paid</p>",
+    "proof": "const fs = require('fs');\nconst bill =\n  document.querySelector('#bill');\nbill.textContent = 'Paid';\nconst saved =\n  fs.readFileSync('index.html', 'utf8');\nconsole.log(saved.includes('Paid'));"
+  },
+  {
+    "id": "js-change-004",
+    "type": "predict",
+    "topic": "change",
+    "level": 1,
+    "doodle": "samosa",
+    "hook": "Two more dishes added with +=. What does the cart say?",
+    "files": {
+      "index.html": "<p id=\"cart\">Chai</p>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const cart =\n  document.querySelector('#cart');\ncart.textContent += ', Samosa';\ncart.textContent += ', Dosa';\nconsole.log(cart.textContent);",
+    "options": [
+      "Chai, Samosa, Dosa",
+      ", Dosa",
+      "Chai, Dosa",
+      "Error"
+    ],
+    "answer": "Chai, Samosa, Dosa",
+    "page": "<p id=\"cart\">\n  Chai, Samosa, Dosa\n</p>",
+    "explanation": "+= means take the text that's there and join more on. Chai becomes Chai, Samosa, then Chai, Samosa, Dosa. Plain = would have replaced it."
+  },
+  {
+    "id": "js-change-005",
+    "type": "predict",
+    "topic": "change",
+    "level": 2,
+    "note": "the page only holds text",
+    "hook": "Put 4 + 2 on the page, then add 1. Surprise?",
+    "files": {
+      "index.html": "<p id=\"runs\">0</p>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const runs =\n  document.querySelector('#runs');\nruns.textContent = 4 + 2;\nconsole.log(runs.textContent + 1);",
+    "options": [
+      "7",
+      "61",
+      "6",
+      "Error"
+    ],
+    "answer": "61",
+    "page": "<p id=\"runs\">6</p>",
+    "explanation": "4 + 2 is worked out first, so 6 goes on the page. But a page holds only text: reading it back gives '6', and '6' + 1 joins into 61.",
+    "body": "Whatever you put in `textContent` turns into text, and comes back out as text. To do maths with it, turn it back into a number first: `Number(runs.textContent) + 1` is 7. You'll do this a lot with prices and scores read off a page."
+  },
+  {
+    "id": "js-change-006",
+    "type": "bug",
+    "topic": "change",
+    "level": 1,
+    "hook": "The shop sign should say Open. Why does it crash?",
+    "files": {
+      "index.html": "<h2 id=\"shop\">Closed</h2>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const shop =\n  document.querySelector('#shop');\nshop.textContent('Open');",
+    "fix": "const shop =\n  document.querySelector('#shop');\nshop.textContent = 'Open';",
+    "error": "TypeError",
+    "traceback": "Uncaught TypeError: shop.textContent is not a function\n    at main.js:3:6",
+    "page": "<h2 id=\"shop\">Open</h2>",
+    "explanation": "textContent isn't a function to call. It's a value you set with =. The brackets tell JavaScript to call it, and text can't be called: a TypeError."
+  },
+  {
+    "id": "js-change-007",
+    "type": "syntax",
+    "topic": "change",
+    "level": 1,
+    "doodle": "tick",
+    "hook": "Stick a label on an element and its look can change.",
+    "files": {
+      "index.html": "<ul>\n  <li id=\"chai\">Chai</li>\n  <li>Dosa</li>\n</ul>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const chai =\n  document.querySelector('#chai');\nchai.classList.add('done');",
+    "page": "<ul>\n  <li id=\"chai\" class=\"done\">\n    Chai\n  </li>\n  <li>Dosa</li>\n</ul>",
+    "body": "An HTML **class** is a label, like `class=\"done\"` (not the `class` that makes objects). A page's **CSS**, its rules for looks, can say how `.done` things look: grey, crossed out. `classList` is an element's labels, and `add` sticks one on. No dot here: the dot is only for finding, as in `'.done'`."
+  },
+  {
+    "id": "js-change-008",
+    "type": "predict",
+    "topic": "change",
+    "level": 1,
+    "hook": "It's already hot. Add sold. What's its class now?",
+    "files": {
+      "index.html": "<p id=\"tea\" class=\"hot\">Chai</p>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const tea =\n  document.querySelector('#tea');\ntea.classList.add('sold');\nconsole.log(tea.className);",
+    "options": [
+      "sold",
+      "hot sold",
+      "hotsold",
+      "hot"
+    ],
+    "answer": "hot sold",
+    "page": "<p id=\"tea\" class=\"hot sold\">\n  Chai\n</p>",
+    "explanation": "add puts a new label beside the old ones, so hot stays. className is the whole class text: the labels, split by spaces."
+  },
+  {
+    "id": "js-change-009",
+    "type": "syntax",
+    "topic": "change",
+    "level": 1,
+    "hook": "Peel a label off, then check if it's still there.",
+    "files": {
+      "index.html": "<p class=\"hot new\">Chai</p>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const tea =\n  document.querySelector('p');\ntea.classList.remove('new');\nconst isNew =\n  tea.classList.contains('new');\nconsole.log(isNew);",
+    "output": "false",
+    "page": "<p class=\"hot\">Chai</p>",
+    "body": "`remove` takes one label off and leaves the rest: `hot` stays. `contains` asks a yes/no question: does it have this label? You get `true` or `false`, ready for an `if`. Like `add`, both take the bare name, no dot."
+  },
+  {
+    "id": "js-change-010",
+    "type": "bug",
+    "topic": "change",
+    "level": 1,
+    "doodle": "bug",
+    "hook": "Marked done, yet contains says false. Spot the slip.",
+    "files": {
+      "index.html": "<ul>\n  <li id=\"chai\">Chai</li>\n</ul>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const chai =\n  document.querySelector('#chai');\nchai.classList.add('.done');\nconst done =\n  chai.classList.contains('done');\nconsole.log(done);",
+    "fix": "const chai =\n  document.querySelector('#chai');\nchai.classList.add('done');\nconst done =\n  chai.classList.contains('done');\nconsole.log(done);",
+    "output": "false",
+    "page": "<ul>\n  <li id=\"chai\" class=\"done\">\n    Chai\n  </li>\n</ul>",
+    "explanation": "The dot belongs in selectors, for finding: '.done'. In classList the name goes in bare. With the dot, the label added is literally .done, a different label from done."
+  },
+  {
+    "id": "js-change-011",
+    "type": "predict",
+    "topic": "change",
+    "level": 1,
+    "hook": "toggle flips a label: off if on, on if off. Flip twice?",
+    "files": {
+      "index.html": "<p class=\"done\">Chai</p>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const tea =\n  document.querySelector('p');\ntea.classList.toggle('done');\ntea.classList.toggle('done');\nconst isDone =\n  tea.classList.contains('done');\nconsole.log(isDone);",
+    "options": [
+      "true",
+      "false",
+      "undefined",
+      "Error"
+    ],
+    "answer": "true",
+    "explanation": "It starts with done. The first toggle takes it off, the second puts it back. Two flips land where you started.",
+    "body": "`toggle` is a light switch for a label. You'll use it a lot once buttons arrive: one click shows a menu, the next hides it, with the same line both times."
+  },
+  {
+    "id": "js-change-012",
+    "type": "truefalse",
+    "topic": "change",
+    "level": 1,
+    "hook": "Add hot twice, and the class reads hot hot.",
+    "answer": "False",
+    "explanation": "A class list holds each label once. Adding one that's already there changes nothing, so the class is just hot, and add is safe to repeat.",
+    "files": {
+      "index.html": "<p>Chai</p>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const tea =\n  document.querySelector('p');\ntea.classList.add('hot');\ntea.classList.add('hot');",
+    "page": "<p class=\"hot\">Chai</p>",
+    "proof": "const tea =\n  document.querySelector('p');\ntea.classList.add('hot');\ntea.classList.add('hot');\nconsole.log(tea.className === 'hot hot');"
+  },
+  {
+    "id": "js-change-013",
+    "type": "syntax",
+    "topic": "change",
+    "level": 1,
+    "doodle": "squiggle",
+    "note": "font-size becomes fontSize",
+    "hook": "Paint one element straight from JavaScript with style.",
+    "files": {
+      "index.html": "<h1>Corner Chai</h1>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const sign =\n  document.querySelector('h1');\nsign.style.color = 'teal';\nsign.style.fontSize = '40px';",
+    "page": "<h1 style=\"color: teal; font-size: 40px;\">\n  Corner Chai\n</h1>",
+    "body": "`style` is one element's own look. `color` is its text colour, a colour word in quotes. In CSS some look names have a dash, like `font-size`. In JavaScript the dash goes and the next letter is a capital: `fontSize`. Sizes are text with a unit: `'40px'` is 40 pixels."
+  },
+  {
+    "id": "js-change-014",
+    "type": "truefalse",
+    "topic": "change",
+    "level": 1,
+    "hook": "This turns every paragraph on the page teal.",
+    "files": {
+      "index.html": "<p>Chai 10</p>\n<p>Dosa 40</p>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const first =\n  document.querySelector('p');\nfirst.style.color = 'teal';",
+    "page": "<p style=\"color: teal;\">\n  Chai 10\n</p>\n<p>Dosa 40</p>",
+    "answer": "False",
+    "explanation": "style changes one element: the one in first. querySelector found only the first paragraph, so Dosa 40 stays as it was. For all of them, loop over querySelectorAll.",
+    "proof": "const first =\n  document.querySelector('p');\nfirst.style.color = 'teal';\nconst all =\n  document.querySelectorAll('p');\nconsole.log(all[1].style.color === 'teal');"
+  },
+  {
+    "id": "js-change-015",
+    "type": "bug",
+    "topic": "change",
+    "level": 1,
+    "hook": "Make the sign big. Why won't the file even start?",
+    "files": {
+      "index.html": "<h1>Corner Chai</h1>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const sign =\n  document.querySelector('h1');\nsign.style.font-size = '40px';",
+    "fix": "const sign =\n  document.querySelector('h1');\nsign.style.fontSize = '40px';",
+    "error": "SyntaxError",
+    "page": "<h1 style=\"font-size: 40px;\">\n  Corner Chai\n</h1>",
+    "explanation": "To JavaScript, a dash is a minus: style.font minus size. You can't store a value into a subtraction, so the file won't run at all. CSS's font-size is fontSize here."
+  },
+  {
+    "id": "js-change-016",
+    "type": "quiz",
+    "topic": "change",
+    "level": 1,
+    "doodle": "question",
+    "hook": "Ten dishes sold out. Grey them out how?",
+    "options": [
+      "Add a class; CSS says how it looks",
+      "Set style.color on each one",
+      "Edit index.html by hand",
+      "Remove them from the page"
+    ],
+    "answer": "Add a class; CSS says how it looks",
+    "explanation": "A class keeps the look in one place, the CSS rule for it. Change that rule once and every sold-out dish follows. style is fine for one quick change."
+  },
+  {
+    "id": "js-change-017",
+    "type": "syntax",
+    "topic": "change",
+    "level": 1,
+    "doodle": "sparkle",
+    "hook": "Make a brand-new list item and add it to the menu.",
+    "files": {
+      "index.html": "<ul id=\"menu\">\n  <li>Chai</li>\n</ul>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const menu =\n  document.querySelector('#menu');\nconst dish =\n  document.createElement('li');\ndish.textContent = 'Samosa';\nmenu.append(dish);",
+    "page": "<ul id=\"menu\">\n  <li>Chai</li>\n  <li>Samosa</li>\n</ul>",
+    "body": "Three steps. `createElement('li')` makes a new, empty `<li>`, off the page. Give it text. Then `append` puts it **inside** `menu`, after what's already there. Until that last line nobody can see it: it exists only in your variable."
+  },
+  {
+    "id": "js-change-018",
+    "type": "predict",
+    "topic": "change",
+    "level": 1,
+    "hook": "Made a new item, gave it text. Is it on the menu?",
+    "note": "made is not added",
+    "files": {
+      "index.html": "<ul>\n  <li>Chai</li>\n  <li>Dosa</li>\n</ul>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const dish =\n  document.createElement('li');\ndish.textContent = 'Samosa';\nconst items =\n  document.querySelectorAll('li');\nconsole.log(items.length);",
+    "options": [
+      "3",
+      "2",
+      "1",
+      "Error"
+    ],
+    "answer": "2",
+    "explanation": "createElement only makes the item. It joins the page when you append it somewhere, and this code never does, so the page still has its 2 items."
+  },
+  {
+    "id": "js-change-019",
+    "type": "syntax",
+    "topic": "change",
+    "level": 1,
+    "doodle": "arrow",
+    "hook": "Dosa's sold out. One line takes it off the page.",
+    "files": {
+      "index.html": "<ul>\n  <li>Chai</li>\n  <li class=\"gone\">Dosa</li>\n</ul>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const sold =\n  document.querySelector('.gone');\nsold.remove();",
+    "page": "<ul>\n  <li>Chai</li>\n</ul>",
+    "body": "Find the element, then call `remove()` on it. It leaves the page, along with everything inside it. The brackets matter: `remove` is a function, so `()` runs it. Compare `textContent`, which is a value you set with `=`."
+  },
+  {
+    "id": "js-change-020",
+    "type": "predict",
+    "topic": "change",
+    "level": 2,
+    "hook": "Removed from the page. Is its text gone too?",
+    "files": {
+      "index.html": "<ul>\n  <li>Chai</li>\n  <li class=\"gone\">Dosa</li>\n</ul>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const sold =\n  document.querySelector('.gone');\nsold.remove();\nconsole.log(sold.textContent);",
+    "options": [
+      "Dosa",
+      "undefined",
+      "null",
+      "Error"
+    ],
+    "answer": "Dosa",
+    "page": "<ul>\n  <li>Chai</li>\n</ul>",
+    "explanation": "remove() takes the element off the page, but it still exists: sold still points at it, text and all. You could even append it back."
+  },
+  {
+    "id": "js-change-021",
+    "type": "order",
+    "topic": "change",
+    "level": 1,
+    "hook": "Show the old tip, change it, show it again. In order!",
+    "files": {
+      "index.html": "<p id=\"tip\">Tip?</p>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const tip =\n  document.querySelector('#tip');\nconsole.log(tip.textContent);\ntip.textContent = '20';\ntip.textContent += '%';\nconsole.log(tip.textContent);",
+    "output": "Tip?\n20%",
+    "page": "<p id=\"tip\">20%</p>",
+    "explanation": "First find the element, then read the old text. Set '20' before += can add the % to it. The last log shows the finished text."
+  },
+  {
+    "id": "js-change-022",
+    "type": "syntax",
+    "topic": "change",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "innerHTML: write HTML as text and it becomes real tags.",
+    "files": {
+      "index.html": "<ul id=\"menu\"></ul>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const menu =\n  document.querySelector('#menu');\nmenu.innerHTML =\n  '<li>Chai</li><li>Dosa</li>';",
+    "page": "<ul id=\"menu\">\n  <li>Chai</li>\n  <li>Dosa</li>\n</ul>",
+    "body": "`innerHTML` is everything *inside* an element, written as HTML. Set it, and the browser reads your text as HTML: the tags turn into real elements. Here, two list items in one go. It replaces what was inside, so `menu.innerHTML = ''` empties the list."
+  },
+  {
+    "id": "js-change-023",
+    "type": "predict",
+    "topic": "change",
+    "level": 1,
+    "hook": "Tags inside textContent. Does a bold tag appear?",
+    "files": {
+      "index.html": "<p id=\"note\">Fresh</p>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const note =\n  document.querySelector('#note');\nnote.textContent = '<b>Hot</b>';\nconst bold =\n  document.querySelectorAll('b');\nconsole.log(bold.length);",
+    "options": [
+      "1",
+      "0",
+      "2",
+      "Error"
+    ],
+    "answer": "0",
+    "page": "<p id=\"note\">\n  &lt;b&gt;Hot&lt;/b&gt;\n</p>",
+    "explanation": "textContent never reads tags. The page shows <b>Hot</b> letter for letter, angle brackets and all. Only innerHTML turns them into a real bold tag.",
+    "body": "Look at THE PAGE NOW: `&lt;` and `&gt;` are how HTML writes a plain `<` and `>`, ones that aren't tags. That's the browser saying \"this is just text\"."
+  },
+  {
+    "id": "js-change-024",
+    "type": "predict",
+    "topic": "change",
+    "level": 2,
+    "hook": "Append the same item twice. How many on the list?",
+    "files": {
+      "index.html": "<ul id=\"menu\"></ul>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const menu =\n  document.querySelector('#menu');\nconst dish =\n  document.createElement('li');\nmenu.append(dish);\nmenu.append(dish);\nconsole.log(menu.innerHTML);",
+    "options": [
+      "<li></li>",
+      "<li></li><li></li>",
+      "<ul><li></li></ul>",
+      "Error"
+    ],
+    "answer": "<li></li>",
+    "page": "<ul id=\"menu\">\n  <li></li>\n</ul>",
+    "explanation": "One element can only be in one place. The second append moves dish to the end of menu, where it already was. For two items, make two with createElement."
+  },
+  {
+    "id": "js-change-025",
+    "type": "quiz",
+    "topic": "change",
+    "level": 1,
+    "doodle": "heart",
+    "hook": "Riya typed her name in a box. Which line shows it safely?",
+    "options": [
+      "hello.textContent = name;",
+      "hello.innerHTML = name;",
+      "Either: they do the same",
+      "Neither works with typed text"
+    ],
+    "answer": "hello.textContent = name;",
+    "explanation": "textContent shows whatever was typed as plain text. innerHTML would read it as HTML, so a visitor could type tags into your page, even ones that run code.",
+    "body": "Riya is friendly. But anyone can type anything into a box, like `<img src=x onerror=...>`, a tag that can run code once innerHTML builds it. So: **text from people goes in `textContent`**. Keep `innerHTML` for HTML you wrote yourself."
+  },
+  {
+    "id": "js-change-026",
+    "type": "syntax",
+    "topic": "change",
+    "level": 1,
+    "doodle": "book",
+    "hook": "An array of dishes becomes a list on the page.",
+    "files": {
+      "index.html": "<ul id=\"menu\"></ul>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const dishes = ['Chai', 'Dosa'];\nconst items = dishes.map((dish) =>\n  `<li>${dish}</li>`);\nconst menu =\n  document.querySelector('#menu');\nmenu.innerHTML = items.join('');",
+    "page": "<ul id=\"menu\">\n  <li>Chai</li>\n  <li>Dosa</li>\n</ul>",
+    "body": "`map` turns each dish into a line of HTML, then `join('')` glues them into one piece of text, and `innerHTML` builds it. Add a dish to the array and the page grows. These dishes are yours, so `innerHTML` is fine; for typed text, use `createElement` and `textContent`."
+  },
+  {
+    "id": "js-change-027",
+    "type": "predict",
+    "topic": "change",
+    "level": 2,
+    "mood": "arcade",
+    "doodle": "game",
+    "hook": "Boss level: add text, flip a label, stick one on. Both logs?",
+    "files": {
+      "index.html": "<p id=\"runs\" class=\"hot\">6</p>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const runs =\n  document.querySelector('#runs');\nruns.textContent += 4;\nruns.classList.toggle('hot');\nruns.classList.add('big');\nconsole.log(runs.textContent);\nconsole.log(runs.className);",
+    "options": [
+      "64\nbig",
+      "10\nhot big",
+      "64\nhot big",
+      "10\nbig"
+    ],
+    "answer": "64\nbig",
+    "page": "<p id=\"runs\" class=\"big\">64</p>",
+    "explanation": "The page holds text, so '6' += 4 joins into 64. hot was on, so toggle takes it off. Then add puts big on, leaving just big."
+  },
+  {
+    "id": "js-change-028",
+    "type": "syntax",
+    "topic": "change",
+    "level": 1,
+    "doodle": "rocket",
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: build a menu page from an array.",
+    "files": {
+      "index.html": "<h1>Corner Chai</h1>\n<ul id=\"menu\"></ul>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const dishes =\n  ['Chai', 'Samosa', 'Dosa'];\nconst menu =\n  document.querySelector('#menu');\nfor (const dish of dishes) {\n  const li =\n    document.createElement('li');\n  li.textContent = dish;\n  menu.append(li);\n}\nconsole.log('Menu ready');",
+    "output": "Menu ready",
+    "page": "<h1>Corner Chai</h1>\n<ul id=\"menu\">\n  <li>Chai</li>\n  <li>Samosa</li>\n  <li>Dosa</li>\n</ul>",
+    "body": "Make a folder `menu-builder/` with `index.html` (the page above) and `main.js` (this code). Double-click `index.html` to open it; Menu ready shows in the console (right-click, Inspect, Console). Add a dish to the array and reload. Then turn the heading teal, or give each item a class."
+  }
+]
