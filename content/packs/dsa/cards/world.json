@@ -509,5 +509,53 @@
     "doodle": "arrow",
     "hook": "Every router picks your data's next stop with a prefix match.",
     "body": "A router keeps a table of address **prefixes**, the starting bits of internet addresses, each with a way out. For every packet it picks the longest prefix that matches, the most specific route. Linux keeps its table for IPv4 addresses in an LC-trie, a compact trie it walks a few bits at a time."
+  },
+  {
+    "id": "dsa-world-053",
+    "type": "fact",
+    "topic": "world",
+    "level": 2,
+    "doodle": "circle",
+    "note": "busy, busy, free!",
+    "hook": "\"Find a time\" for six busy people is this topic's problem.",
+    "body": "Google Calendar's **Find a time** shows your guests' schedules beside yours. To pick a slot that suits everyone, pour all their busy times into one list, sort it by start, and merge the overlaps. The gaps left between the merged blocks are the times when everyone is free."
+  },
+  {
+    "id": "dsa-world-054",
+    "type": "fact",
+    "topic": "world",
+    "level": 2,
+    "doodle": "rocket",
+    "hook": "How many gates does an airport need? Find its busiest moment.",
+    "body": "Each plane holds a gate from arrival to departure: an interval. If any plane could use any gate, the fewest gates for a day would be the most planes parked at one moment: the same sweep as meeting rooms. Real planners add rules: big planes need big gates, and a gap is left between planes."
+  },
+  {
+    "id": "dsa-world-055",
+    "type": "fact",
+    "topic": "world",
+    "level": 2,
+    "doodle": "game",
+    "note": "no draws, ever",
+    "hook": "This board game can never end in a draw.",
+    "body": "In **Hex**, two players drop stones on a board of hexagons. One tries to join top to bottom, the other left to right. Piet Hein invented it in 1942; John Nash found it again in the late 1940s. A full board always has exactly one winner. A program can check with union-find: is top in the same group as bottom?"
+  },
+  {
+    "id": "dsa-world-056",
+    "type": "fact",
+    "topic": "world",
+    "level": 3,
+    "doodle": "sparkle",
+    "hook": "Kruskal's road-building trick also cuts photos into pieces.",
+    "body": "In 2004 Pedro Felzenszwalb and Daniel Huttenlocher split photos into regions like this: each pixel is a dot, linked to its neighbours by how different their colours are. Go through the links from most alike to least, as Kruskal does, merging regions with union-find unless the link looks like an edge. scikit-image ships it as `felzenszwalb`."
+  },
+  {
+    "id": "dsa-world-057",
+    "type": "fact",
+    "topic": "world",
+    "level": 2,
+    "doodle": "squiggle",
+    "note": "(1, 3) and (3, 5) merge",
+    "hook": "Gene scientists merge overlapping intervals every day.",
+    "body": "A stretch of a chromosome is written as an interval: where it starts and ends. Labs list thousands in BED files, and a tool called `bedtools merge` joins the overlapping ones into single regions. It asks for the file sorted by start first, then grows each region, just like merging meetings. Regions that only touch get merged too."
   }
 ]

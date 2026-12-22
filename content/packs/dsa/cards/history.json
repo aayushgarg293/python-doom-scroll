@@ -530,5 +530,55 @@
     "note": "say tree? or try?",
     "hook": "Its inventor said \"tree\". Most coders now say \"try\".",
     "body": "In 1959 René de la Briandais described a way to store words one letter per level. In 1960 Edward Fredkin wrote about the same idea and named it **trie**, the middle of *retrieval*, said like \"tree\". Many people say \"try\" instead, so nobody mixes it up with an ordinary tree."
+  },
+  {
+    "id": "dsa-history-057",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "book",
+    "note": "one memory spot, two names",
+    "hook": "Union-find began as a chore inside a 1964 compiler.",
+    "body": "Old Fortran let a program give one spot in memory two names: `EQUIVALENCE (A, B)`. Chains of these, A with B and B with C, make groups, and the compiler has to find them. In 1964 Bernard Galler and Michael Fischer stored each group as a tree whose names point up to one leader. That's union-find."
+  },
+  {
+    "id": "dsa-history-058",
+    "type": "fact",
+    "topic": "history",
+    "level": 3,
+    "doodle": "question",
+    "note": "almost constant, not quite",
+    "hook": "A famous 1975 paper's title admits: good, but not linear.",
+    "body": "Union-find with path compression and union by size felt like O(1) a step. In 1975 Robert Tarjan pinned down its real cost: it grows with the data, but as slowly as the **inverse Ackermann function**. For any amount of data a computer could hold, that's at most 4. His title: \"Efficiency of a Good But Not Linear Set Union Algorithm\"."
+  },
+  {
+    "id": "dsa-history-059",
+    "type": "fact",
+    "topic": "history",
+    "level": 3,
+    "doodle": "idea",
+    "hook": "The Fenwick tree was built to squeeze files smaller.",
+    "body": "A compressor that learns as it goes keeps a count of how often each symbol has turned up, and after every symbol it needs running totals of those counts, fast. In 1994 Peter Fenwick, in New Zealand, published a **binary indexed tree** for that job. Boris Ryabko, in the Soviet Union, had described a similar idea a few years earlier."
+  },
+  {
+    "id": "dsa-history-060",
+    "type": "fact",
+    "topic": "history",
+    "level": 3,
+    "doodle": "squiggle",
+    "note": "overlaps count once",
+    "hook": "In 1977 a mathematician asked: can anything beat sorting here?",
+    "body": "Victor Klee asked how fast you can find the length a pile of intervals covers. Sort, then sweep: O(n log n). In 1978 Michael Fredman and Bruce Weide proved that, in the usual model, you can't beat it. For rectangles, Jon Bentley's 1977 notes swept a line across them, keeping count in a new tool: the **segment tree**.",
+    "code": "talks = [(1, 4), (2, 6), (8, 9)]\ncovered, end = 0, 0\nfor s, e in sorted(talks):\n    s = max(s, end)\n    covered += max(0, e - s)\n    end = max(end, e)\nprint(covered)",
+    "output": "6"
+  },
+  {
+    "id": "dsa-history-061",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "train",
+    "hook": "Every project plan's bar chart is over a hundred years old.",
+    "body": "Around 1910 to 1915 the engineer Henry Gantt drew work as a chart: one row per task, a bar from its start to its end along a timeline. Each bar is an interval, so overlaps jump out. In Poland, Karol Adamiecki drew a similar chart, his harmonogram, but he wrote about it in Polish and Russian, so Gantt's name stuck."
   }
 ]
