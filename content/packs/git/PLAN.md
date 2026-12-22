@@ -19,8 +19,9 @@ shortcuts, and the 6-part order-report series) and 6 facts; wave 8 is
 written: topics 37–41 (70 cards: stash, looking back, tags, fetch and
 remote branches, rebase) and 6 facts; wave 9 is written: topics 42–44
 (33 cards: good habits, GitHub around Git, and the 8-part fork series)
-and 6 facts. **Stage 2 is done: the pack has 645 cards.** Next: Aayush
-reviews the cards in the app before stage 3 is planned. The pack is in the app: the picker shows it, cards draw the `$ `
+and 6 facts. **Stage 2 is done: the pack has 645 cards.** Stage 3
+(topics 45–60: scripts that think, then Git rescue and power tools) is
+planned below, waiting for Aayush's go-ahead. The pack is in the app: the picker shows it, cards draw the `$ `
 prompt, the starting point ("STARTING POINT" above the code) and, where a
 card shows ●●●●●●●, the pack's `maskNote`.
 
@@ -915,6 +916,202 @@ project (`upstream.git`) and Riya's fork (`fork.git`).
 7. `git push --force-with-lease`: why your own branch may be pushed with force, and only that
 8. Try-it: the whole flow on two practice servers (up to 12 lines)
 
+## Stage 3 (topics 45–60, planned)
+
+Stage 2 left a learner able to use the terminal's tools and Git's working
+day. Stage 3 is the step to *automating* and *rescuing*: scripts that loop and
+decide, the text tools that clean data, the environment and permissions
+behind "command not found" and "Permission denied", and the Git that gets you
+out of trouble (a lost commit, a bug nobody can place) or keeps you out of it
+(hooks, aliases). Same rules, same chai shop, mostly level 2.
+
+Checked in the checker before planning (Git 2.56.1, bash 5, GNU coreutils):
+`for`, `if`, `while`, `$((n+1))`, `sed 's/a/b/'`, `cut`, `tr`, `xargs`, `tar`,
+`diff`, `alias`, `export`, `git reflog`, `git cherry-pick`, `git bisect run`
+all run and print the same every time. Things that don't, and how cards
+handle them:
+
+- `ls -l` prints the checker's user (`nobody nogroup`) and today's date:
+  cards show only the permission letters, `ls -l menu.txt | cut -c1-10`
+  (`-rw-r--r--`), which reads the same on a Mac.
+- `stat` and `sed -i` differ on a Mac: never typed on a card.
+- `echo $PATH` shows the checker's own folders: `$PATH` is taught with
+  quizzes; `type cd` (a builtin) runs, `type ls` doesn't (its folder varies).
+- Background jobs race (`sleep 30 &`, `jobs`, `kill %1` print in a different
+  order from run to run): processes are concept cards, and `ps`/`top` stay
+  banned in code.
+- `.bashrc` isn't read by the checker (`--norc`): aliases are shown typed in,
+  and `.bashrc` is explained in bodies.
+- `!` in `sh -c "! grep …"` trips the history-bang lint: a bisect test lives
+  in a small script file instead.
+
+Checker work before wave 10: refuse `ls -l` without `| cut`, `sed -i`,
+`stat`, and `$PATH` in typed code (with tests), like the `find | sort` rule.
+
+New shared setups: **`shop-week`**: `~/chai-shop` (not a repo) with
+`mon.txt`, `tue.txt`, `wed.txt` (each a day's orders, a few lines, one
+deliberate difference between tue and wed) plus `menu.txt` and `prices.txt`;
+for loops over files, `diff` and `tar`. **`shop-history`**: a repo with about
+eight commits on main, one of which (the fifth) quietly sets samosa to 200 in
+`prices.txt`; for `reflog`, `cherry-pick` and `bisect`.
+
+## Part 5: Scripts that think (topics 45–53)
+
+### 45. `for` loops (~12)
+
+| # | Idea | Mistake it targets |
+|---|---|---|
+| 1 | `for item in chai lassi; do echo "$item"; done`: do, done, the loop variable | Forgetting `do` or `done` |
+| 2 | `for f in *.txt`: one turn per file (wildcards from topic 28) | Quoting `"*.txt"` (one turn, no files) |
+| 3 | Doing two things per turn (`wc -l "$f"`, `echo`) | |
+| 4 | Loops in scripts across several lines; indent for people, not bash | |
+| 5 | `$f` vs `"$f"`: names with spaces (`vada pav.txt`) | Unquoted name splits in two |
+
+### 46. `if` and tests (~12)
+
+| # | Idea | Mistake it targets |
+|---|---|---|
+| 1 | `if [ -f menu.txt ]; then … fi` | Missing spaces inside `[ ]` |
+| 2 | `else`, `elif` | |
+| 3 | `[ "$a" = "$b" ]` for words, `-gt`/`-lt` for numbers | `>` making a file |
+| 4 | `if grep -q lassi menu.txt`: any command's exit status is the test (topic 32's `$?`) | |
+| 5 | `!` and `&&`/`\|\|` inside tests (lint-safe forms only) | |
+| 6 | A script that checks `$1` was given (`[ -z "$1" ]`) | |
+
+### 47. `while`, `read` and counting (~10)
+
+| # | Idea | Mistake it targets |
+|---|---|---|
+| 1 | `while [ $n -gt 0 ]` with `n=$((n-1))` | A loop that never ends (Ctrl+C) |
+| 2 | `$(( ))` arithmetic: `total=$((total + price))` | `total=total+1` storing text |
+| 3 | `while read line; do …; done < orders.txt`: a file, line by line | |
+| 4 | `$(command)`: a command's output in a variable | |
+
+### 48. Text tools: `cut`, `tr`, `sed` (~14)
+
+| # | Idea | Mistake it targets |
+|---|---|---|
+| 1 | `cut -d" " -f2 prices.txt`: one column | `vada pav 25` gives `pav` |
+| 2 | `cut -c1-3`: characters | |
+| 3 | `tr a-z A-Z`, `tr -d`: swap or drop characters (reads input, not files) | `tr a-z A-Z menu.txt` |
+| 4 | `sed 's/chai/tea/'`: first match per line; `g` for all | Missing `g` |
+| 5 | `sed` prints a changed copy; the file stays as it was (save with `>` to a new name) | `> same-file` empties it |
+| 6 | `xargs`: turn lines into arguments (`… \| xargs echo`, light) | |
+
+### 49. `diff` and `tar` (~10)
+
+| # | Idea | Mistake it targets |
+|---|---|---|
+| 1 | `diff tue.txt wed.txt`: `<`, `>`, and `3c3` | Reading `<` as "less" |
+| 2 | No output means the same; `$?` 0 or 1 | |
+| 3 | `tar czf backup.tar.gz *.txt`: one file holding many | Mixing up the name order |
+| 4 | `tar tzf` lists, `tar xzf` unpacks (into the current folder) | |
+| 5 | `.tar.gz` vs `.zip` (concept; Git Bash has `tar`) | |
+
+### 50. The environment (~12)
+
+| # | Idea | Mistake it targets |
+|---|---|---|
+| 1 | `$HOME`, `$USER`: variables the shell made for you | |
+| 2 | `export`: a variable child programs can see (`bash -c 'echo $SHOP'`) | Unexported, it's blank |
+| 3 | `$PATH` (concept): where commands are looked up; "command not found" | |
+| 4 | `type cd` vs a program (concept for program paths) | |
+| 5 | `alias ll='ls -a'` and `unalias`; `.bashrc`/`.zshrc` keep them (concept) | Alias on the same line as its use |
+| 6 | Environment variables for secrets (`TOKEN` in `.env`, topic 43) | |
+
+### 51. Permissions (~10)
+
+| # | Idea | Mistake it targets |
+|---|---|---|
+| 1 | Reading `-rw-r--r--`: type, then owner/group/others, r w x | |
+| 2 | `chmod +x` (topic 34) as `u+x`; `chmod go-r` | |
+| 3 | `chmod 600 .env`: only you can read a secret (numbers, light) | 777 "to make it work" |
+| 4 | Folders need `x` to be entered | |
+| 5 | `[ -x open.sh ]`, `[ -r ]` tests | |
+
+### 52. Programs that run (~8, mostly concept)
+
+| # | Idea | Mistake it targets |
+|---|---|---|
+| 1 | A running program is a process; Ctrl+C asks it to stop (topic 1) | |
+| 2 | `&` runs in the background; `jobs`, `fg` | |
+| 3 | `kill %1`, `kill` with a number from `ps` | `kill -9` first |
+| 4 | `top` (or Task Manager / Activity Monitor) | |
+
+### 53. The nightly tidy-up (series, 6 parts)
+
+**"Close up the shop"**, from `shop-week`: Riya writes `close.sh`, one part
+at a time. 1 a `for` loop counting each day's orders; 2 `if` skips an empty
+day; 3 `cut`/`sed` turn `prices.txt` into a neat price list; 4 `tar` packs
+the week into `week.tar.gz`; 5 `chmod +x` and `./close.sh`, with a check that
+`$1` was given; 6 try-it: the whole script (≤ 12 lines).
+
+## Part 6: Git rescue and power tools (topics 54–60)
+
+### 54. `git reflog`: nothing is really lost (~10)
+
+| # | Idea | Mistake it targets |
+|---|---|---|
+| 1 | The reflog lists every place HEAD has been (`HEAD@{1}`) | |
+| 2 | After `reset --hard HEAD~1`: find the commit, `git reset --hard HEAD@{1}` | Thinking it's gone |
+| 3 | A deleted branch: `git branch -D`, then `git branch menu HEAD@{n}` | |
+| 4 | Only commits: uncommitted work never reached the reflog | "reflog saves everything" |
+| 5 | It's local and expires (about 90 days; 30 for unreachable) | |
+
+### 55. `git cherry-pick` (~9)
+
+| # | Idea | Mistake it targets |
+|---|---|---|
+| 1 | Copy one commit onto your branch (`git cherry-pick menu`) | Merging a whole branch for one fix |
+| 2 | It's a new commit (new id; `Date:` line shows the original time) | |
+| 3 | A cherry-pick conflict: fix, add, `--continue` (like rebase) | `git commit` |
+| 4 | `--abort` | |
+
+### 56. Tidying commits before you push (~10)
+
+| # | Idea | Mistake it targets |
+|---|---|---|
+| 1 | Forgot a file: `git add`, `git commit --amend --no-edit` | A "forgot file" commit |
+| 2 | `git reset --soft HEAD~2` then one commit: squash two by hand | |
+| 3 | `git rebase -i` (concept: an editor lists your commits; pick, squash, reword, drop) | Using it on pushed work |
+| 4 | `git commit --fixup` and `--autosquash` (concept, light) | |
+| 5 | Only before you push (topic 41's rule) | |
+
+### 57. `git bisect`: find the commit that broke it (~9)
+
+| # | Idea | Mistake it targets |
+|---|---|---|
+| 1 | Halving: good, bad, test the middle | Checking every commit |
+| 2 | `git bisect start`, `bad`, `good HEAD~7`, then answer good/bad | |
+| 3 | `git bisect reset`: back where you started | Staying mid-bisect |
+| 4 | `git bisect run ./check.sh`: a script answers for you (exit 0 good, 1 bad) | |
+
+### 58. Hooks (~8)
+
+| # | Idea | Mistake it targets |
+|---|---|---|
+| 1 | `.git/hooks/pre-commit`: a script Git runs before each commit | |
+| 2 | Exit 1 stops the commit (refuse `TODO`, or a file named `.env`) | Forgetting `chmod +x` (the hook silently doesn't run) |
+| 3 | `git commit --no-verify` skips it (and why not to) | |
+| 4 | Hooks aren't pushed: each clone has its own (concept; tools like pre-commit) | |
+
+### 59. Git config and aliases (~8)
+
+| # | Idea | Mistake it targets |
+|---|---|---|
+| 1 | `git config user.name` reads a setting; `--global` vs this repo | |
+| 2 | `git config --global alias.st status`, then `git st` | |
+| 3 | A log alias: `alias.lg "log --oneline --graph --all"` | |
+| 4 | `core.editor` (concept: pick nano or VS Code) | Stuck in vim |
+
+### 60. Who broke the prices? (series, 6 parts)
+
+From `shop-history`: samosa costs 200 and nobody knows why. 1 `git log -S
+200` finds nothing useful (the change hid in a big commit); 2 `git bisect`
+with a check script finds the commit; 3 `git show` reads it; 4 `git revert`
+undoes just that commit; 5 a `pre-commit` hook refuses a price over 100; 6
+try-it: bisect and hook on a practice repo (≤ 12 lines).
+
 ## Facts (sprinkled every 5 cards)
 
 Only well-documented facts. Writers check each against a solid source before
@@ -952,11 +1149,20 @@ writing it; anything that can't be confirmed is dropped.
 
 About **40 facts**.
 
+**Stage 3 ideas** (check each first): the `for` loop and `sh` (Bourne, 1979);
+`sed` (Lee McMahon, 1974) and its name, "stream editor"; `tar` from "tape
+archive"; why `chmod` numbers are octal; Unix time and the year 2038;
+`kill` sending signals (SIGTERM, SIGKILL) and where Ctrl+C fits; `git
+bisect`'s origins; hooks in the Linux and Git projects; `.bashrc`'s "rc"
+from "run commands" (CTSS's RUNCOM).
+
 ## Totals
 
 Stage 1 (written): 126 terminal + 229 Git + 39 facts = **394 cards**.
-Stage 2 (planned): ~105 terminal + ~82 Git + ~24 facts ≈ 210, so the pack
-grows to about **600 cards**.
+Stage 2 (written): 124 terminal + 103 Git + 24 facts = **251 cards**,
+so the pack has **645 cards**.
+Stage 3 (planned): ~94 terminal + ~60 Git + ~24 facts ≈ 180, so the pack
+grows to about **825 cards**.
 
 ## Waves
 
@@ -972,6 +1178,10 @@ grows to about **600 cards**.
 | 7 | Terminal 32–36: errors and `2>`, find, scripts, shortcuts, the order report | ~45 + 6 facts |
 | 8 | Git 37–41: stash, looking back, tags, fetch, rebase | ~54 + 6 facts |
 | 9 | Git 42–44: good habits, GitHub, the first contribution | ~28 + 6 facts |
+| 10 | Checker lints for stage 3; setups `shop-week`, `shop-history`; terminal 45–49: for, if, while, cut/tr/sed, diff/tar | ~58 + 6 facts |
+| 11 | Terminal 50–53: environment, permissions, processes, the tidy-up series | ~36 + 6 facts |
+| 12 | Git 54–57: reflog, cherry-pick, tidying commits, bisect | ~38 + 6 facts |
+| 13 | Git 58–60: hooks, config and aliases, the broken-prices series | ~22 + 6 facts |
 
 Each wave, as in the other packs: one writer per topic, each editing only its
 own card file (`cards/NN-topic.json`, ids `git-<topic>-NNN`); every card
