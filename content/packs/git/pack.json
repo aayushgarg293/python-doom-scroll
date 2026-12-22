@@ -274,6 +274,16 @@
         "ink",
         "mint"
       ]
+    },
+    {
+      "id": "headtail",
+      "title": "head, tail and wc",
+      "order": 27,
+      "colors": [
+        "mint",
+        "sindoor",
+        "neel"
+      ]
     }
   ],
   "sprinkleTopics": [
@@ -334,6 +344,10 @@
     {
       "id": "shop-team",
       "says": "You and Arjun each have a copy of the shop, shared through a server"
+    },
+    {
+      "id": "shop-orders",
+      "says": "In chai-shop, orders.txt reads chai, samosa, chai, lassi, chai, vada pav, samosa, chai. Also menu.txt, prices.txt."
     }
   ],
   "cardFiles": [
@@ -363,6 +377,7 @@
     "cards/24-remotes.json",
     "cards/25-prs.json",
     "cards/26-teamday.json",
+    "cards/27-headtail.json",
     "cards/history.json",
     "cards/world.json"
   ]

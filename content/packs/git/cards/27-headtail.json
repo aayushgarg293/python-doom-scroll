@@ -1,0 +1,197 @@
+[
+  {
+    "id": "git-headtail-001",
+    "type": "syntax",
+    "topic": "headtail",
+    "level": 1,
+    "hook": "Only want the top of a long file? Ask for its head.",
+    "start": "shop-orders",
+    "code": "head -3 orders.txt",
+    "output": "chai\nsamosa\nchai",
+    "body": "`head` prints the first lines of a file and stops. The number after the dash says how many: `-3` means the first three orders of the day. Handy when a file is too long to `cat`. Nothing in the file changes.",
+    "note": "just the top bit",
+    "doodle": "arrow"
+  },
+  {
+    "id": "git-headtail-002",
+    "type": "predict",
+    "topic": "headtail",
+    "level": 1,
+    "hook": "Which two orders came in last today?",
+    "start": "shop-orders",
+    "code": "tail -2 orders.txt",
+    "options": [
+      "samosa\nchai",
+      "chai\nsamosa",
+      "vada pav\nsamosa",
+      "chai"
+    ],
+    "answer": "samosa\nchai",
+    "explanation": "tail is head's twin from the other end: the last lines of the file. They still come out top to bottom, so samosa first, then the very last chai.",
+    "doodle": "question"
+  },
+  {
+    "id": "git-headtail-003",
+    "type": "syntax",
+    "topic": "headtail",
+    "level": 1,
+    "hook": "New lines land at the bottom, so tail sees them first.",
+    "files": {
+      "shop.log": "09:00 opened\n09:10 sold chai\n09:25 sold samosa\n"
+    },
+    "code": "echo 10:05 sold lassi >> shop.log\ntail -2 shop.log",
+    "output": "09:25 sold samosa\n10:05 sold lassi",
+    "body": "A **log** is a file a program keeps adding to, one line per event, like a diary. `>>` always adds at the end, so the newest news is at the bottom. That makes `tail` the way to ask \"what just happened?\" without scrolling past the whole day.",
+    "note": "newest at the bottom",
+    "doodle": "book"
+  },
+  {
+    "id": "git-headtail-004",
+    "type": "predict",
+    "topic": "headtail",
+    "level": 1,
+    "hook": "Call head without a number. How much does it show?",
+    "setup": "seq 12 > tokens.txt",
+    "scene": "Your home folder holds tokens.txt: the numbers 1 to 12, one per line.",
+    "code": "head tokens.txt",
+    "options": [
+      "1\n2\n3\n4\n5\n6\n7\n8\n9\n10",
+      "1",
+      "1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12",
+      "head: missing number"
+    ],
+    "answer": "1\n2\n3\n4\n5\n6\n7\n8\n9\n10",
+    "explanation": "With no number, head shows the first 10 lines, not 1. tail works the same way: 10 lines from the bottom. A file shorter than that just shows in full.",
+    "note": "ten is the default",
+    "doodle": "star"
+  },
+  {
+    "id": "git-headtail-005",
+    "type": "syntax",
+    "topic": "headtail",
+    "level": 1,
+    "hook": "Count a file's lines without counting them yourself.",
+    "start": "shop-orders",
+    "code": "wc -l orders.txt\nwc orders.txt",
+    "output": "8 orders.txt\n 8  9 49 orders.txt",
+    "body": "`wc` means **word count**. With `-l` it counts only lines: 8 orders. Alone it gives three numbers: lines, words, characters. `vada pav` is two words, so 9 words. Each line's hidden Enter (a **newline**) is a character too: 41 letters and spaces plus 8 newlines makes 49.",
+    "quirk": "A Mac pads wc's numbers with more spaces (       8 orders.txt). Same numbers, wider gaps.",
+    "note": "lines, words, characters",
+    "doodle": "idea"
+  },
+  {
+    "id": "git-headtail-006",
+    "type": "predict",
+    "topic": "headtail",
+    "level": 1,
+    "hook": "Four prices, three numbers from wc. Which three?",
+    "start": "shop-orders",
+    "code": "wc prices.txt",
+    "options": [
+      " 4  9 39 prices.txt",
+      " 4  8 39 prices.txt",
+      " 4  9 35 prices.txt",
+      " 9  4 39 prices.txt"
+    ],
+    "answer": " 4  9 39 prices.txt",
+    "explanation": "4 lines. Words: each line has a name and a price, and vada pav 25 has three, so 9. Characters: 35 letters, digits and spaces, plus 4 newlines, makes 39.",
+    "doodle": "samosa"
+  },
+  {
+    "id": "git-headtail-007",
+    "type": "quiz",
+    "topic": "headtail",
+    "level": 1,
+    "hook": "Eight orders, yet wc counts nine words. Why?",
+    "start": "shop-orders",
+    "options": [
+      "vada pav counts as two words",
+      "wc counts the file name as a word",
+      "Every newline counts as a word",
+      "wc always adds one for the end of the file"
+    ],
+    "answer": "vada pav counts as two words",
+    "explanation": "To wc, a word is anything between spaces or line breaks. It doesn't know vada pav is one snack, so that line holds two words.",
+    "doodle": "speech"
+  },
+  {
+    "id": "git-headtail-008",
+    "type": "bug",
+    "topic": "headtail",
+    "level": 1,
+    "hook": "Riya asked for two dishes and got a complaint. Which line?",
+    "start": "shop-orders",
+    "code": "wc -l menu.txt\nhead 2 menu.txt",
+    "fix": "wc -l menu.txt\nhead -2 menu.txt",
+    "output": "4 menu.txt\nhead: cannot open '2' for reading: No such file or directory\n==> menu.txt <==\nchai\nsamosa\nvada pav\nlassi",
+    "explanation": "Without the dash, 2 is read as a file name. There's no file called 2, so head complains, then shows all of menu.txt under a name tag. -2 is the number.",
+    "body": "Give head (or tail) several files and it labels each one with `==> name <==` before its lines. Here it thought it had two files: `2` and `menu.txt`.",
+    "note": "the dash matters",
+    "doodle": "bug"
+  },
+  {
+    "id": "git-headtail-009",
+    "type": "order",
+    "topic": "headtail",
+    "level": 1,
+    "hook": "Read the first two orders, then the last two, then count all.",
+    "start": "shop-orders",
+    "code": "head -2 orders.txt\ntail -2 orders.txt\nwc -l orders.txt",
+    "output": "chai\nsamosa\nsamosa\nchai\n8 orders.txt",
+    "explanation": "head for the top, tail for the bottom, wc -l for the total. Each one only reads the file, so orders.txt is the same at the end.",
+    "doodle": "squiggle"
+  },
+  {
+    "id": "git-headtail-010",
+    "type": "predict",
+    "topic": "headtail",
+    "level": 2,
+    "hook": "Two snacks, but no Enter after the last. How many lines?",
+    "setup": "printf 'chai\\nsamosa' > snacks.txt",
+    "scene": "snacks.txt holds chai, then samosa, but nobody pressed Enter after samosa.",
+    "code": "wc -l snacks.txt",
+    "options": [
+      "1 snacks.txt",
+      "2 snacks.txt",
+      "0 snacks.txt",
+      "3 snacks.txt"
+    ],
+    "answer": "1 snacks.txt",
+    "explanation": "wc -l doesn't count lines, it counts newlines. Only chai has one after it, so it says 1. That's why text files should end with a newline.",
+    "body": "`echo` always adds a newline, and most editors do too, so this is rare. You'll meet it in files made by other programs, and Git warns about it in a diff: `\\ No newline at end of file`.",
+    "note": "it counts the Enters",
+    "doodle": "circle"
+  },
+  {
+    "id": "git-headtail-011",
+    "type": "predict",
+    "topic": "headtail",
+    "level": 2,
+    "mood": "arcade",
+    "hook": "Boss round: head into a file, then tail and wc it.",
+    "start": "shop-orders",
+    "code": "head -3 orders.txt > first.txt\ntail -1 first.txt\nwc -l first.txt",
+    "options": [
+      "chai\n3 first.txt",
+      "samosa\n3 first.txt",
+      "chai\n8 first.txt",
+      "chai\nsamosa\nchai\nchai\n3 first.txt"
+    ],
+    "answer": "chai\n3 first.txt",
+    "explanation": "The arrow sends head's three lines into first.txt, so nothing shows. Its last line is the third order, chai, and it holds 3 lines, not 8."
+  },
+  {
+    "id": "git-headtail-012",
+    "type": "syntax",
+    "topic": "headtail",
+    "level": 1,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: build a tiny order list and measure it.",
+    "code": "mkdir practice\ncd practice\necho chai > orders.txt\necho samosa >> orders.txt\necho vada pav >> orders.txt\nhead -1 orders.txt\ntail -1 orders.txt\nwc -l orders.txt\nwc orders.txt",
+    "output": "chai\nvada pav\n3 orders.txt\n 3  4 21 orders.txt",
+    "body": "Open a terminal (Terminal on a Mac, Git Bash on Windows) and type these one at a time. Then add a few more orders with `>>` and watch tail and wc change. Leave the `practice` folder there to play with later.",
+    "doodle": "rocket"
+  }
+]
