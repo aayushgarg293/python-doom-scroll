@@ -314,6 +314,16 @@
         "gulabi",
         "mint"
       ]
+    },
+    {
+      "id": "sort",
+      "title": "sort and uniq",
+      "order": 31,
+      "colors": [
+        "haldi",
+        "neel",
+        "gulabi"
+      ]
     }
   ],
   "sprinkleTopics": [
@@ -411,6 +421,7 @@
     "cards/28-wildcards.json",
     "cards/29-grep.json",
     "cards/30-pipes.json",
+    "cards/31-sort.json",
     "cards/history.json",
     "cards/world.json"
   ]

@@ -1,0 +1,240 @@
+[
+  {
+    "id": "git-sort-001",
+    "type": "syntax",
+    "topic": "sort",
+    "level": 1,
+    "start": "shop-orders",
+    "hook": "Eight orders in a jumble. One word lines them up.",
+    "code": "sort orders.txt",
+    "output": "chai\nchai\nchai\nchai\nlassi\nsamosa\nsamosa\nvada pav",
+    "body": "`sort` prints a file's lines in A to Z order. Look what that does to the orders: every chai lands next to every other chai, so you can count them at a glance. The lines are only shown sorted; the file itself stays in the order it was written.",
+    "note": "same items side by side",
+    "doodle": "squiggle"
+  },
+  {
+    "id": "git-sort-002",
+    "type": "predict",
+    "topic": "sort",
+    "level": 1,
+    "files": {
+      "menu.txt": "chai\nsamosa\nvada pav\nlassi\n"
+    },
+    "hook": "sort -r on the menu. The reverse of what, exactly?",
+    "code": "sort -r menu.txt",
+    "options": [
+      "vada pav\nsamosa\nlassi\nchai",
+      "lassi\nvada pav\nsamosa\nchai",
+      "chai\nlassi\nsamosa\nvada pav",
+      "sort: invalid option -- 'r'"
+    ],
+    "answer": "vada pav\nsamosa\nlassi\nchai",
+    "explanation": "The -r flag reverses the sorting, not the file. sort -r puts lines in Z to A order, so vada pav comes first and chai last, whatever order the file was in.",
+    "note": "-r = Z to A",
+    "doodle": "arrow"
+  },
+  {
+    "id": "git-sort-003",
+    "type": "truefalse",
+    "topic": "sort",
+    "level": 1,
+    "start": "shop-orders",
+    "hook": "After sort orders.txt, the file itself sits in A to Z order.",
+    "answer": "False",
+    "explanation": "The sort command only prints the sorted lines on the screen. orders.txt keeps its old order until you save the result somewhere yourself.",
+    "proof": "sort orders.txt > /dev/null\n[ \"$(head -2 orders.txt | tail -1)\" = samosa ] && echo False || echo True",
+    "doodle": "tick"
+  },
+  {
+    "id": "git-sort-004",
+    "type": "predict",
+    "topic": "sort",
+    "level": 1,
+    "files": {
+      "tips.txt": "100\n9\n10\n"
+    },
+    "hook": "Three tips: 100, 9 and 10. Can sort count?",
+    "code": "sort tips.txt",
+    "options": [
+      "10\n100\n9",
+      "9\n10\n100",
+      "100\n10\n9",
+      "9\n100\n10"
+    ],
+    "answer": "10\n100\n9",
+    "explanation": "Plain sort reads numbers as text, one character at a time, like words in a dictionary. 1 comes before 9, so 10 and 100 both go ahead of 9.",
+    "note": "9 came last?!",
+    "doodle": "question"
+  },
+  {
+    "id": "git-sort-005",
+    "type": "syntax",
+    "topic": "sort",
+    "level": 1,
+    "files": {
+      "tips.txt": "100\n9\n10\n"
+    },
+    "hook": "Add -n and sort finally reads numbers as numbers.",
+    "code": "sort -n tips.txt",
+    "output": "9\n10\n100",
+    "body": "`-n` means \"numeric\": sort compares the whole number, so 9 is smaller than 10 again. Flags team up, too: `sort -rn tips.txt` puts the biggest number first. Remember that one; it finds best sellers in a moment.",
+    "note": "-n for numbers",
+    "doodle": "sparkle"
+  },
+  {
+    "id": "git-sort-006",
+    "type": "syntax",
+    "topic": "sort",
+    "level": 1,
+    "start": "shop-orders",
+    "hook": "uniq squeezes a stack of repeats down to one line.",
+    "code": "sort orders.txt | uniq",
+    "output": "chai\nlassi\nsamosa\nvada pav",
+    "body": "`uniq` drops a line when it's the same as the line just above it. After `sort`, all four chais sit together, so `uniq` keeps one of each: the list of different things people ordered today.",
+    "doodle": "star"
+  },
+  {
+    "id": "git-sort-007",
+    "type": "predict",
+    "topic": "sort",
+    "level": 1,
+    "files": {
+      "queue.txt": "chai\nchai\nsamosa\nchai\n"
+    },
+    "hook": "Three chais in the queue. How many survive uniq?",
+    "code": "uniq queue.txt",
+    "options": [
+      "chai\nsamosa\nchai",
+      "chai\nsamosa",
+      "chai\nchai\nsamosa\nchai",
+      "samosa"
+    ],
+    "answer": "chai\nsamosa\nchai",
+    "explanation": "The uniq command only compares a line with the one right above it. The first two chais are neighbours, so they become one. The last chai has samosa above it, so it stays.",
+    "note": "neighbours only",
+    "doodle": "chai"
+  },
+  {
+    "id": "git-sort-008",
+    "type": "bug",
+    "topic": "sort",
+    "level": 1,
+    "start": "shop-orders",
+    "hook": "Riya wants each item once. uniq hands back all eight orders.",
+    "code": "uniq orders.txt",
+    "fix": "sort orders.txt | uniq",
+    "output": "chai\nsamosa\nchai\nlassi\nchai\nvada pav\nsamosa\nchai",
+    "explanation": "No two chais in orders.txt sit next to each other, so uniq finds nothing to drop. Sort first, so the repeats line up, then uniq squeezes them.",
+    "body": "This is the classic `uniq` mistake, and it fails quietly: no error, just the same list back. Almost every time you reach for `uniq`, put `sort |` in front of it.",
+    "doodle": "bug"
+  },
+  {
+    "id": "git-sort-009",
+    "type": "syntax",
+    "topic": "sort",
+    "level": 1,
+    "start": "shop-orders",
+    "hook": "One flag turns uniq into a tally counter.",
+    "code": "sort orders.txt | uniq -c",
+    "output": "      4 chai\n      1 lassi\n      2 samosa\n      1 vada pav",
+    "body": "`-c` means \"count\": `uniq` writes how many times each line repeated in front of it. Four chais, one lassi, two samosas, one vada pav: the day's orders, counted. The spaces before each number just line the counts up.",
+    "quirk": "A Mac pads the counts less (to 4 characters, not 7), so its numbers sit closer to the left edge.",
+    "note": "a count for each item",
+    "doodle": "tick"
+  },
+  {
+    "id": "git-sort-010",
+    "type": "order",
+    "topic": "sort",
+    "level": 1,
+    "start": "shop-orders",
+    "hook": "Sort, then count, then biggest count first: today's best seller.",
+    "code": "sort orders.txt > sorted.txt\nuniq -c sorted.txt > counts.txt\nsort -rn counts.txt | head -1",
+    "output": "      4 chai",
+    "explanation": "Sorting comes first so the repeats sit together. uniq -c counts them into counts.txt. Then sort -rn puts the biggest count on top, and head -1 keeps just that line.",
+    "doodle": "cricket"
+  },
+  {
+    "id": "git-sort-011",
+    "type": "quiz",
+    "topic": "sort",
+    "level": 1,
+    "hook": "Four commands in one line. Which one finds the best seller?",
+    "options": [
+      "sort orders.txt | uniq -c | sort -rn | head -1",
+      "uniq -c orders.txt | sort -rn | head -1",
+      "sort orders.txt | uniq -c | sort -n | head -1",
+      "sort -rn orders.txt | uniq -c | head -1"
+    ],
+    "answer": "sort orders.txt | uniq -c | sort -rn | head -1",
+    "explanation": "Sort to group the repeats, count them, sort the counts biggest first, keep the top line. Skip the first sort and every count is 1; use -n alone and the smallest wins.",
+    "body": "This one line is a classic. Swap `head -1` for `head -3` and you get the top three. It works on any list: words in a file, names in a log, anything with repeats."
+  },
+  {
+    "id": "git-sort-012",
+    "type": "bug",
+    "topic": "sort",
+    "level": 1,
+    "start": "shop-orders",
+    "hook": "Riya saved the sorted orders. Now there are zero orders.",
+    "code": "sort orders.txt > orders.txt\nwc -l orders.txt",
+    "fix": "sort -o orders.txt orders.txt\nwc -l orders.txt",
+    "output": "0 orders.txt",
+    "explanation": "The shell sets up > before sort starts, and > empties the file. So sort read an empty orders.txt. sort -o reads everything first, then writes the file safely.",
+    "body": "This trap isn't only sort's: any `command file > file` wipes the file before the command sees it. The safe habit is to write to a new name (`sort orders.txt > sorted.txt`) and check it before you replace anything.",
+    "note": "> empties first!",
+    "doodle": "bug"
+  },
+  {
+    "id": "git-sort-013",
+    "type": "predict",
+    "topic": "sort",
+    "level": 2,
+    "start": "shop-orders",
+    "hook": "Sort prices by the number in the second word. What goes wrong?",
+    "code": "sort -k2 -n prices.txt",
+    "options": [
+      "vada pav 25\nchai 15\nsamosa 20\nlassi 40",
+      "chai 15\nsamosa 20\nvada pav 25\nlassi 40",
+      "chai 15\nlassi 40\nsamosa 20\nvada pav 25",
+      "lassi 40\nvada pav 25\nsamosa 20\nchai 15"
+    ],
+    "answer": "vada pav 25\nchai 15\nsamosa 20\nlassi 40",
+    "explanation": "The -k2 flag sorts by the second word on each line. For vada pav that word is pav, not a number, and -n counts it as 0, so vada pav jumps to the top.",
+    "body": "The space inside \"vada pav\" splits the name in two, so its price is the third word, not the second. One more reason file contents (and names) are easier without spaces.",
+    "note": "the space strikes again",
+    "doodle": "samosa"
+  },
+  {
+    "id": "git-sort-014",
+    "type": "predict",
+    "topic": "sort",
+    "level": 2,
+    "mood": "arcade",
+    "start": "shop-orders",
+    "hook": "Boss round: one more chai, then uniq -c without sorting.",
+    "code": "echo chai >> orders.txt\nuniq -c orders.txt | grep chai",
+    "options": [
+      "      1 chai\n      1 chai\n      1 chai\n      2 chai",
+      "      5 chai",
+      "      4 chai",
+      "      2 chai"
+    ],
+    "answer": "      1 chai\n      1 chai\n      1 chai\n      2 chai",
+    "explanation": "Unsorted, uniq -c only counts chais that touch. Three sit alone; the old last chai and the new one are neighbours, so they count as 2. grep keeps the four chai lines."
+  },
+  {
+    "id": "git-sort-015",
+    "type": "syntax",
+    "topic": "sort",
+    "level": 1,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: catch sort counting wrong, then count orders.",
+    "code": "mkdir sort-test\ncd sort-test\necho 9 > tips.txt\necho 10 >> tips.txt\nsort tips.txt\nsort -n tips.txt\necho chai > orders.txt\necho samosa >> orders.txt\necho chai >> orders.txt\nsort orders.txt | uniq -c\ncd ..\nrm -r sort-test",
+    "output": "10\n9\n9\n10\n      2 chai\n      1 samosa",
+    "body": "Open a terminal (Terminal on a Mac, Git Bash on Windows) and type these one at a time. Watch plain `sort` put 10 before 9, and `-n` fix it. Then add a few orders of your own and let `sort | uniq -c` count them.",
+    "doodle": "idea"
+  }
+]
