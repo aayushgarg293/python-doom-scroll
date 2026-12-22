@@ -171,9 +171,9 @@ def lint_code(code: str, *, typed: bool = True) -> list[str]:
             if history_bang(stripped):
                 problems.append(f"line {n}: a real terminal reads this ! as a history shortcut "
                                 "(bash: ...: event not found); put the text in single quotes")
-            if re.search(r"(?:^|[;&|]\s*)find\s", stripped) and not re.search(r"\|\s*sort\b", stripped):
+            if re.search(r"(?:^|[;&|]\s*)find\s", stripped) and not re.search(r"\|\s*(?:sort|wc)\b", stripped):
                 problems.append(f"line {n}: find lists files in the disk's own order, which differs "
-                                "between computers; end the line with | sort")
+                                "between computers; end the line with | sort (or count them with | wc)")
         for word in WORD.findall(stripped):
             reason = BANNED_WORDS.get(word)
             if reason:
