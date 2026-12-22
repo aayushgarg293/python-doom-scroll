@@ -264,10 +264,12 @@ def run_once(
     files: dict | None,
     seed: int | None = None,
     plain_crash: bool = False,
+    trace: dict | None = None,
 ) -> tuple[int, str, str]:
     """Run code in a fresh temporary folder holding the card's files.
     Returns (exit code, stdout, stderr); exit code -1 means it timed out.
-    plain_crash (JavaScript): let Node print a crash its own way, as a learner sees it."""
+    plain_crash (JavaScript): let Node print a crash its own way, as a learner sees it.
+    trace (JavaScript): record a trace card's table (scripts/js_trace.cjs), given its loop and watched names."""
     if seed is not None and runner == RUNNERS["python"]:
         code = f"import random as _r\n_r.seed({int(seed)})\ndel _r\n" + code
     if stdin is not None and runner == RUNNERS["python"]:
@@ -279,10 +281,12 @@ def run_once(
     command, env = [*runner, code], None
     if runner is JS_RUNNER:
         command = [node_path() or "node", "--require", str(JS_PRELUDE), "main.js"]
-        env = {k: v for k, v in os.environ.items() if k not in ("FORCE_COLOR", "NODE_OPTIONS", "CARD_SEED", "CARD_PLAIN_CRASH")}
+        env = {k: v for k, v in os.environ.items() if k not in ("FORCE_COLOR", "NODE_OPTIONS", "CARD_SEED", "CARD_PLAIN_CRASH", "CARD_TRACE")}
         env.update({"NO_COLOR": "1", "TZ": "UTC"})
         if plain_crash:
             env["CARD_PLAIN_CRASH"] = "1"
+        if trace is not None:
+            env["CARD_TRACE"] = json.dumps(trace)
         if seed is not None:
             env["CARD_SEED"] = str(int(seed))
     with tempfile.TemporaryDirectory(prefix="card-") as folder:
@@ -1194,7 +1198,13 @@ def check_code(card: dict, where: str, runner: list[str], report: Report, show: 
         report.error(where, f"{language(runner)} printed {shown!r}; add it as the card's 'output'")
 
     if ctype == "trace" and status == 0:
-        tracecheck.check_run(card, where, runner, run_once, report, show)
+        if runner is JS_RUNNER:
+            def run_trace(code: str, files: dict | None, spec: dict) -> tuple[int, str, str]:
+                return run_once(runner, code, None, files, seed, trace=spec)
+
+            tracecheck.check_run_js(card, where, run_trace, report, show)
+        else:
+            tracecheck.check_run(card, where, runner, run_once, report, show)
 
     fix = card.get("fix")
     if ctype == "bug" and isinstance(fix, str):
@@ -1282,8 +1292,8 @@ def check_runner_fields(card: dict, where: str, runner_name: str | None, report:
             report.error(where, f"'{field}' isn't for JavaScript cards: {why}")
         if card.get("type") == "pick":
             report.error(where, "pick cards are checked with ruff, a Python tool: not for JavaScript cards yet")
-        if card.get("type") == "trace":
-            report.error(where, "trace cards are checked by tracing a Python run: not for JavaScript cards yet")
+        if card.get("type") == "trace" and isinstance(card.get("code"), str) and JS_UNSTEADY.search(card["code"]):
+            report.error(where, "a trace card's table must be the same on every run: no Math.random, timers or Date")
         if "main.js" in (card.get("files") or {}):
             report.error(where, "a card's code is main.js, so a file can't take that name")
 

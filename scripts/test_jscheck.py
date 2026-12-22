@@ -161,10 +161,6 @@ class OtherCards(unittest.TestCase):
         vc.check_runner_fields({"type": "pick"}, "t", "javascript", report)
         self.assertTrue(has(report.errors, "pick cards are checked with ruff"))
 
-    def test_trace_cards_are_refused(self):
-        report = Report()
-        vc.check_runner_fields({"type": "trace"}, "t", "javascript", report)
-        self.assertTrue(has(report.errors, "trace cards are checked by tracing a Python run"))
 
 
 @unittest.skipIf(vc.node_path() is None, "Node isn't installed")
@@ -220,6 +216,79 @@ class NodeSays(unittest.TestCase):
         card = {"type": "predict", "code": self.CODE, "error": "TypeError", "traceback": self.SAYS}
         vc.check_fields(card, "t", {"basics"}, report)
         self.assertTrue(has(report.errors, "must hold the TypeError line"), report.errors)
+
+
+def trace_rows(code: str, watch: list[str]):
+    def run_trace(c, files, spec):
+        return vc.run_once(JS, c, None, files, None, trace=spec)
+
+    return vc.tracecheck.record_js(run_trace, {"code": code, "watch": watch})
+
+
+@unittest.skipIf(vc.node_path() is None, "Node isn't installed")
+class Trace(unittest.TestCase):
+    RUNS = "const runs = [4, 6, 2];\nlet total = 0;\nfor (let i = 0; i < runs.length; i++) {\n  total += runs[i];\n}"
+
+    def card(self, **extra) -> dict:
+        card = {"type": "trace", "code": self.RUNS + "\nconsole.log(total);", "watch": ["i", "total"],
+                "rows": [["–", "0"], ["0", "4"], ["1", "10"], ["2", "12"]], "blank": [2, 1],
+                "options": ["10", "6", "4", "12"], "answer": "10", "explanation": "e"}
+        card.update(extra)
+        return card
+
+    def test_a_good_trace_card_passes(self):
+        self.assertEqual(check(**self.card()), [])
+
+    def test_a_wrong_row_shows_the_real_table(self):
+        errors = check(**self.card(rows=[["–", "0"], ["0", "4"], ["1", "6"], ["2", "12"]], options=["6", "10"], answer="6"))
+        self.assertTrue(has(errors, 'differs from what Node records, which is: [["–", "0"], ["0", "4"], ["1", "10"]'), errors)
+
+    def test_a_loop_at_the_very_end(self):
+        self.assertEqual(trace_rows(self.RUNS, ["i", "total"])[0], [["–", "0"], ["0", "4"], ["1", "10"], ["2", "12"]])
+
+    def test_for_of_keeps_each_passs_value(self):
+        code = "const menu = ['chai', 'vada'];\nlet bill = '';\nfor (const dish of menu) {\n  bill += dish[0];\n}"
+        self.assertEqual(trace_rows(code, ["dish", "bill"])[0], [["–", "''"], ["'chai'", "'c'"], ["'vada'", "'cv'"]])
+
+    def test_while_true_with_break(self):
+        code = "let n = 0;\nwhile (true) {\n  n += 2;\n  if (n > 5) {\n    break;\n  }\n}"
+        self.assertEqual(trace_rows(code, ["n"])[0], [["0"], ["2"], ["4"], ["6"]])
+
+    def test_break_keeps_the_loops_own_variable(self):
+        code = ("let found = -1;\nconst cups = [3, 0, 5];\nfor (let i = 0; i < cups.length; i++) {\n"
+                "  if (cups[i] === 0) {\n    found = i;\n    break;\n  }\n}\nconsole.log(found);")
+        self.assertEqual(trace_rows(code, ["i", "found"])[0], [["–", "-1"], ["0", "-1"], ["1", "1"]])
+
+    def test_a_loop_inside_a_function_with_a_return(self):
+        code = ("function total(prices) {\n  let sum = 0;\n  for (const p of prices) {\n    if (p > 20) {\n"
+                "      return sum;\n    }\n    sum += p;\n  }\n  return sum;\n}\nconsole.log(total([5, 10, 30, 2]));")
+        self.assertEqual(trace_rows(code, ["p", "sum"])[0], [["–", "0"], ["5", "5"], ["10", "15"], ["30", "15"]])
+
+    def test_calls_inside_the_loop_are_stepped_over(self):
+        code = ("const add = (a, b) => a + b;\nlet t = 0;\nfor (let i = 1; i <= 3; i++) {\n  t = add(t, i);\n}\n"
+                "console.log(t);")
+        self.assertEqual(trace_rows(code, ["t"])[0], [["0"], ["1"], ["3"], ["6"]])
+
+    def test_a_name_made_inside_the_loop_is_refused(self):
+        code = "let total = 0;\nfor (const n of [1, 2]) {\n  const double = n * 2;\n  total += double;\n}"
+        rows, why = trace_rows(code, ["double", "total"])
+        self.assertIsNone(rows)
+        self.assertIn("'double' is made inside the loop", why)
+
+    def test_do_while_and_no_loop_are_refused(self):
+        self.assertIn("not do…while", trace_rows("let i = 2;\ndo {\n  i--;\n} while (i > 0);", ["i"])[1])
+        self.assertIn("needs a for or while loop", trace_rows("const i = 2;\nconsole.log(i);", ["i"])[1])
+
+    def test_a_loop_that_never_runs(self):
+        code = "function never() {\n  for (const x of [1]) {\n    console.log(x);\n  }\n}\nconsole.log('done');"
+        self.assertIn("never ran", trace_rows(code, ["x"])[1])
+
+    def test_braces_in_strings_dont_count(self):
+        self.assertEqual(vc.tracecheck.js_loop("for (const c of 'a}{') {\n  console.log('}');\n}"), (1, 3, 0))
+
+    def test_random_is_refused(self):
+        errors = check(**self.card(code="let n = 0;\nwhile (n < 3) {\n  n += Math.random() < 2 ? 1 : 0;\n}"))
+        self.assertTrue(has(errors, "no Math.random, timers or Date"), errors)
 
 
 class Blocks(unittest.TestCase):

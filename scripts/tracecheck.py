@@ -23,6 +23,7 @@ pauses the generator, so a pass can end on the next call to next().
 from __future__ import annotations
 
 import json
+import re
 from typing import Callable
 
 MISSING = "\u2013"  # an en dash: this variable doesn't exist yet
@@ -190,6 +191,10 @@ def check_fields(card: dict, where: str, report) -> None:
 
 def check_run(card: dict, where: str, runner: list, run_once: RunOnce, report, show: bool) -> None:
     rows, why = record(run_once, runner, card)
+    compare(card, where, rows, why, "Python", report, show)
+
+
+def compare(card: dict, where: str, rows: list[list[str]] | None, why: str, language: str, report, show: bool) -> None:
     if rows is None:
         report.error(where, why)
         return
@@ -197,4 +202,125 @@ def check_run(card: dict, where: str, runner: list, run_once: RunOnce, report, s
         print(f"--- {where} (trace)\n" + "\n".join(" | ".join(row) for row in rows))
     if rows != card.get("rows"):
         shown = json.dumps(rows, ensure_ascii=False)
-        report.error(where, f"the trace differs from what Python records, which is: {shown}")
+        report.error(where, f"the trace differs from what {language} records, which is: {shown}")
+
+
+# JavaScript: scripts/js_trace.cjs records the table with Node's inspector, stepping through the
+# loop's function. This side finds the loop: the first line that starts with `for (` or `while (`,
+# down to the `}` that closes it. Cards write loops in the usual way, `{` on the loop's own line.
+JS_LOOP_START = re.compile(r"^\s*(?:for|while)\s*\(")
+JS_DO_LOOP = re.compile(r"^\s*do\s*\{")
+
+
+def js_loop(code: str) -> tuple[int, int, int] | str:
+    """The first loop's first and closing lines (from 1) and the closing }'s column (from 0),
+    or why there's no loop to trace."""
+    lines = code.split("\n")
+    for i, text in enumerate(lines):
+        if JS_DO_LOOP.match(text):
+            return "trace cards follow for and while loops, not do…while"
+        if not JS_LOOP_START.match(text):
+            continue
+        depth, opened = 0, False
+        for j in range(i, len(lines)):
+            for col, ch in code_only(lines[j]):
+                if ch == "{":
+                    depth, opened = depth + 1, True
+                elif ch == "}":
+                    depth -= 1
+                    if depth == 0:
+                        return (i + 1, j + 1, col) if j > i else f"line {i + 1}: write the traced loop's body on lines of its own"
+            if not opened:
+                return f"line {i + 1}: a traced loop's body goes in {{ }}, opened on the loop's own line"
+        return f"line {i + 1}: the loop's {{ is never closed"
+    return "a trace card's code needs a for or while loop to trace"
+
+
+def code_only(line: str) -> list[tuple[int, str]]:
+    """A line's characters, with their columns, outside its strings, template text and // comment,
+    so braces in those don't count."""
+    out: list[tuple[int, str]] = []
+    quote, i = "", 0
+    while i < len(line):
+        ch = line[i]
+        if quote:
+            if ch == "\\":
+                i += 1
+            elif ch == quote:
+                quote = ""
+        elif ch in "'\"`":
+            quote = ch
+        elif line.startswith("//", i):
+            break
+        else:
+            out.append((i, ch))
+        i += 1
+    return out
+
+
+# A for…of / for…in variable, e.g. `for (const dish of menu) {` → dish (or each name of `[name, price]`).
+JS_PASS_VARIABLE = re.compile(r"^\s*for\s*\(\s*(?:const|let|var)\s+(\w+|\[[\w\s,]*\]|\{[\w\s,]*\})\s+(?:of|in)\b")
+# A classic for loop's own variables, e.g. `for (let i = 0, j = 4; …` → i, j.
+JS_FOR_LET = re.compile(r"^\s*for\s*\(\s*let\s+([^;]*);")
+# A variable made inside the loop's body, which ends with its pass.
+JS_DECLARED = re.compile(r"^\s*(?:const|let)\s+(\w+|\[[\w\s,]*\]|\{[\w\s,]*\})\s*=")
+
+
+def js_names(declared: str) -> list[str]:
+    return re.findall(r"\w+", declared)
+
+
+def js_watch_problems(code: str, loop: tuple[int, int], watch: list[str]) -> list[str]:
+    """Watched names a JavaScript table can't show: ones made inside the loop's body."""
+    lines = code.split("\n")
+    inside = set()
+    for text in lines[loop[0] : loop[1] - 1]:
+        found = JS_DECLARED.match(text)
+        if found:
+            inside.update(js_names(found.group(1)))
+    return [
+        f"'{name}' is made inside the loop, so it's gone when a pass ends: watch a variable made before the loop"
+        for name in watch
+        if name in inside
+    ]
+
+
+RunTrace = Callable[[str, "dict | None", dict], "tuple[int, str, str]"]
+
+
+def record_js(run_trace: RunTrace, card: dict) -> tuple[list[list[str]] | None, str]:
+    """The rows Node records for a trace card, or (None, why it couldn't)."""
+    watch, code = card.get("watch"), card.get("code")
+    if not isinstance(code, str) or not isinstance(watch, list):
+        return None, "needs 'code' and 'watch'"
+    loop = js_loop(code)
+    if isinstance(loop, str):
+        return None, loop
+    problems = js_watch_problems(code, loop, watch)
+    if problems:
+        return None, "; ".join(problems)
+    first = code.split("\n")[loop[0] - 1]
+    header = JS_PASS_VARIABLE.match(first)
+    per_pass = js_names(header.group(1)) if header else []
+    for_let = JS_FOR_LET.match(first)
+    in_loop = re.findall(r"(?:^|,)\s*(\w+)\s*=", for_let.group(1)) if for_let else []
+    spec = {
+        "line": loop[0], "end": loop[1], "endColumn": loop[2], "watch": watch, "perPass": per_pass, "inLoop": in_loop,
+    }
+    status, stdout, stderr = run_trace(code, card.get("files"), spec)
+    if status == -1:
+        return None, stderr
+    if status != 0:
+        return None, f"code crashed: {stderr.strip().splitlines()[-1] if stderr.strip() else status}"
+    lines = [line for line in stdout.split("\n") if line.startswith(MARK)]
+    if not lines:
+        return None, "the trace recorder printed nothing"
+    result = json.loads(lines[-1][len(MARK) :])
+    if not result["loop"]:
+        return None, f"the loop at line {loop[0]} never ran"
+    return result["rows"], ""
+
+
+def check_run_js(card: dict, where: str, run_trace: RunTrace, report, show: bool) -> None:
+    rows, why = record_js(run_trace, card)
+    compare(card, where, rows, why, "Node", report, show)

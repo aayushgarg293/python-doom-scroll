@@ -92,6 +92,13 @@ for the browser (a later stage) or Node.
     pack's. The checker runs the code again without the prelude's crash
     report, trims the card's folder from paths, drops Node's own
     `node:internal` frames and its `Node.js v26…` line, and compares exactly.
+12. **Trace cards** (added after wave 5): "fill the table", as in the Python
+    pack. `scripts/js_trace.cjs` records the table with Node's inspector: it
+    stops at the first loop, then steps over one statement at a time in that
+    function, taking a row before the loop and one as each pass ends. Values
+    are as `util.inspect` writes them. JavaScript's block scopes add two
+    rules: a `for…of` variable shows the value it had in its pass, and a name
+    made inside the body can't be watched (it's gone when the pass ends).
 
 All the existing checks still apply: ids, required fields, duplicate hooks,
 word limits, **34 characters a line, 7 lines** (try-it cards 12), options

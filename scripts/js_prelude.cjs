@@ -28,3 +28,8 @@ if (seed !== undefined && seed !== '') {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
+
+// Trace cards: the checker sets CARD_TRACE to record the loop's table (scripts/js_trace.cjs).
+if (process.env.CARD_TRACE) {
+  require('./js_trace.cjs');
+}
