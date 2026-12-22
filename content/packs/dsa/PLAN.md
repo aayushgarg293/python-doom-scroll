@@ -4,7 +4,7 @@ The map for the DSA pack (data structures and algorithms, in Python), pack #3
 in the same app, beside Python and SQL. The writers work from this file, so
 change it here first.
 
-**Status:** plan and the `trace` card approved by Aayush (open questions: defaults kept, 5 waves, picker name "DSA"). All 6 waves are written: topics 1–21, 557 path cards (55 of them trace cards, 48 in the eight topic 17 series) and 108 facts, 665 cards. Wave 6 (topics 18–21) was approved by Aayush and written. Wave 7 (topics 22–24 and the mock round) is planned below, waiting for Aayush's yes.
+**Status:** plan and the `trace` card approved by Aayush (open questions: defaults kept, 5 waves, picker name "DSA"). All 7 waves are written: topics 1–24, 615 path cards (62 of them trace cards, 48 in the eight topic 17 series) and 118 facts, 733 cards, plus the mock round. Waves 6 (topics 18–21) and 7 (topics 22–24 and the mock round) were approved by Aayush and written.
 
 ## Who it's for
 
@@ -686,7 +686,7 @@ routers pick a route by the longest matching address prefix.
   placements), and the "mock interview" mode, which needs app work: a timed
   run of a few mixed cards with a score at the end.
 
-## Wave 7: intervals, union-find, range queries, and a mock round (proposed)
+## Wave 7: intervals, union-find, range queries, and a mock round (approved, written)
 
 Three more topics after topic 21, and the pack's first piece of app work: a
 **mock round**, a short timed set of mixed cards with a score at the end,
