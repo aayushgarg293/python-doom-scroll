@@ -562,5 +562,32 @@
     "hook": "A famous science journal once featured a piece of free software.",
     "body": "Nature is a journal where scientists publish their findings. In September 2020, it published the paper \"Array programming with NumPy\", all about NumPy itself. NumPy is free software: code anyone can use and share without paying. So a scientific journal featured a tool that anyone can download.",
     "note": "free code, famous pages"
+  },
+  {
+    "id": "py-world-063",
+    "type": "fact",
+    "topic": "world",
+    "level": 2,
+    "doodle": "book",
+    "hook": "One book taught a generation of analysts to use pandas.",
+    "body": "Wes McKinney, who started pandas, wrote the book \"Python for Data Analysis\". Its first edition came out in 2012. pandas is Python's library for tables of data: rows and columns, like a spreadsheet. An analyst finds answers in data for a living, and a whole generation of them learned pandas from his book."
+  },
+  {
+    "id": "py-world-064",
+    "type": "fact",
+    "topic": "world",
+    "level": 2,
+    "doodle": "game",
+    "hook": "A website turned digging through data into a competition.",
+    "body": "Data science means using code and maths to learn things from data. Kaggle, a website for data-science competitions, was founded in 2010, and Google bought it in 2017. Many people learn pandas there: Python's library for tables of data, with rows and columns like a spreadsheet."
+  },
+  {
+    "id": "py-world-065",
+    "type": "fact",
+    "topic": "world",
+    "level": 2,
+    "doodle": "arrow",
+    "hook": "India's government puts its data online for anyone to download.",
+    "body": "data.gov.in, India's open government data platform, launched in 2012. It shares government datasets, collections of facts and figures, that anyone can download. Many come as CSV files: plain text where each line is one row of a table, and commas split it into columns. That's the kind of file you'll soon open with pandas."
   }
 ]
