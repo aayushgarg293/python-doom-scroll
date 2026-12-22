@@ -225,5 +225,44 @@
     "doodle": "idea",
     "hook": "Pages of careful code, answered with six commands in a row.",
     "body": "In 1986, Jon Bentley's magazine column asked Donald Knuth, a famous computer scientist, for a program that lists a text's most common words. Knuth wrote a careful one, pages long. Doug McIlroy reviewed it and answered with six commands joined by pipes, including `sort`, `uniq -c` and `sort -rn`. Years later, he admitted his review was a little unfair."
+  },
+  {
+    "id": "git-history-026",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "note": "errors skip the >",
+    "doodle": "bug",
+    "hook": "Error messages got their own channel because of one wasted page.",
+    "body": "In the 1970s, Bell Labs printed documents on a **phototypesetter**, which flashed letters onto photographic paper. As Unix veterans remember it, some runs came back as a costly page holding one line: an error saying a file couldn't be opened. The grumbles led to **standard error**, a separate stream for errors. That's why errors skip `>`, and why `2>` exists."
+  },
+  {
+    "id": "git-history-027",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "note": "hash, then bang",
+    "doodle": "question",
+    "hook": "The #! on a script's first line dates from 1980.",
+    "body": "In January 1980, Dennis Ritchie, one of Unix's creators, wrote a note about a new trick: if a file starts with `#!`, the rest of that line names the program that should run it. He later said they never gave it a proper name. Most people now say **shebang**, perhaps from *sharp* and *bang*, old nicknames for `#` and `!`."
+  },
+  {
+    "id": "git-history-028",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "sparkle",
+    "hook": "Pressing Tab to finish a name was borrowed from an older system.",
+    "body": "In the 1970s, a computer system called **TENEX** could finish a half-typed command for you. It inspired Ken Greer at Carnegie Mellon University to give a Unix shell the same trick, finishing file names when you pressed Escape. His shell grew into **tcsh**: the *t* stands for TENEX. Today bash does it with Tab: type `cd chai`, then press Tab."
+  },
+  {
+    "id": "git-history-029",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "note": "find lists, cpio packs",
+    "doodle": "book",
+    "hook": "find was born with a twin that packed files away.",
+    "body": "The first `find` was written by Dick Haight for the **Programmer's Workbench**, a version of Unix made at Bell Labs in the 1970s. He also wrote `cpio`, and the two were designed as a team: `find` listed file names, and `cpio` copied those files into one **archive**, a single file holding many. Most Linux computers now run GNU's rewrite."
   }
 ]

@@ -181,5 +181,24 @@
     "doodle": "book",
     "hook": "grep got so popular that it's now in the dictionary.",
     "body": "Programmers say \"I grepped the files\" the way other people say \"I searched them\". In December 2003, the online Oxford English Dictionary added *grep* as both a noun and a verb. Some people now use it for any search, even reading a page by eye to find one word."
+  },
+  {
+    "id": "git-world-021",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "question",
+    "hook": "Macs dropped bash in 2019, and a licence is the likely reason.",
+    "body": "For years, Macs came with bash 3.2, from 2006. From version 4.0 in 2009, bash uses a newer licence, **GPLv3**, which Apple has steered clear of in other tools too. So the Mac's bash stayed frozen, and in 2019 macOS Catalina made **zsh**, with a looser licence, the default. Apple never said why, but the licence is the usual explanation."
+  },
+  {
+    "id": "git-world-022",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "note": "0 means it worked",
+    "doodle": "tick",
+    "hook": "An exit status of 127 means the command doesn't exist.",
+    "body": "After `echo $?`, `0` means the last command worked, and any other number means trouble. Some numbers have set meanings in bash. Type a command that doesn't exist, like `chia`, and the status is **127**: command not found. Try to run a file that isn't allowed to run, like `./open.sh` before `chmod +x`, and it's **126**."
   }
 ]
