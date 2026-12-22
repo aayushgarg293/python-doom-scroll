@@ -10,7 +10,7 @@ bulk**, SQL's **sharp corners**, and a look **inside** the database at how a
 query really runs. It ends with mini projects. The writers work from this
 file, so change it here first.
 
-**Status:** approved (open questions answered with the defaults below). Wave 10 is written: topics 22–23 (44 cards) and 8 facts, 672 cards in the pack. Wave 11 (topics 24–25) is being written.
+**Status:** approved (open questions answered with the defaults below). Waves 10–11 are written: topics 22–25 (89 cards) and 16 facts, 725 cards in the pack.
 
 ## What stays the same
 
@@ -287,6 +287,12 @@ result. Boss: put a query's clauses in the order the database works them out.
 
 As in stage 2: each part stands alone and adds one step (`added` marks new
 lines); the finale is a try-it that makes its own small table.
+
+Camp streaks must build on topic 25 without repeating it: topic 25 already
+explained the label as "camp days missed so far", showed Meera and Riya both
+getting label 1 (its boss), Riya's 95 and 90 minutes per streak, and her
+longest streak with LIMIT 1. Every student's longest streak (two GROUP BY
+steps) was only a quiz there, so the series can build it for real.
 
 ---
 
