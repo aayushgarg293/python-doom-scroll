@@ -21,11 +21,14 @@ remote branches, rebase) and 6 facts; wave 9 is written: topics 42–44
 (33 cards: good habits, GitHub around Git, and the 8-part fork series)
 and 6 facts. **Stage 2 is done: the pack has 645 cards.** Stage 3
 (topics 45–60: scripts that think, then Git rescue and power tools) is
-planned below, waiting for Aayush's go-ahead. The pack is in the app: the picker shows it, cards draw the `$ `
+under way: wave 10 is written (topics 45–49, 68 cards: for, if and tests,
+while and counting, cut/tr/sed, diff and tar) and 6 facts, so the pack has
+719 cards. Wave 11 is next: environment, permissions, processes, the
+tidy-up series. The pack is in the app: the picker shows it, cards draw the `$ `
 prompt, the starting point ("STARTING POINT" above the code) and, where a
 card shows ●●●●●●●, the pack's `maskNote`.
 
-Lessons from waves 1–9, for the next writers:
+Lessons from waves 1–10, for the next writers:
 - Check with the Git CI uses (2.56.1 in December 2026). Messages and date
   formats change between versions: 2.43 and 2.56 already differ. The checker
   prints the version it ran with.
@@ -153,6 +156,16 @@ Lessons from waves 1–9, for the next writers:
 - The checker refuses `ed25519` (it looks like a hash), so SSH cards don't
   name the key file. GitHub facts stay general: no URLs, usernames or
   real tokens.
+- One-line loops and ifs pass 34 characters fast: use one-letter loop
+  variables, `[ test ] && echo` as a short if, or put the loop in a
+  script shown with `files` (a card can't have both `files` and `start`;
+  with no start, files land in ~). Typed code with several lines of one
+  loop runs but shows no `>` prompts, so keep each typed line whole.
+- The checker refuses an unfinished if/for/while (a terminal waits at
+  `>`) and a syntax error that isn't the last line. `sed 's/ /-/'` trips
+  the absolute-path rule (a `/` after a space): use `tr ' ' -`.
+- A topic id can be a TypeScript reserved word (`while`); its import in
+  index.ts then needs another name (`whileLoops`).
 - Keys (Tab, arrows, Ctrl+C, q in `man`) can't run on a card: teach them
   with quizzes and true/false cards, and claim only what holds on every
   terminal (Windows Terminal does copy with Ctrl+C when text is selected).
@@ -1178,9 +1191,9 @@ grows to about **825 cards**.
 | 7 | Terminal 32–36: errors and `2>`, find, scripts, shortcuts, the order report | ~45 + 6 facts |
 | 8 | Git 37–41: stash, looking back, tags, fetch, rebase | ~54 + 6 facts |
 | 9 | Git 42–44: good habits, GitHub, the first contribution | ~28 + 6 facts |
-| 10 | Checker lints for stage 3; setups `shop-week`, `shop-history`; terminal 45–49: for, if, while, cut/tr/sed, diff/tar | ~58 + 6 facts |
+| 10 | Checker lints for stage 3; setup `shop-week`; terminal 45–49: for, if, while, cut/tr/sed, diff/tar (written: 68 + 6 facts) | ~58 + 6 facts |
 | 11 | Terminal 50–53: environment, permissions, processes, the tidy-up series | ~36 + 6 facts |
-| 12 | Git 54–57: reflog, cherry-pick, tidying commits, bisect | ~38 + 6 facts |
+| 12 | Setup `shop-history`; Git 54–57: reflog, cherry-pick, tidying commits, bisect | ~38 + 6 facts |
 | 13 | Git 58–60: hooks, config and aliases, the broken-prices series | ~22 + 6 facts |
 
 Each wave, as in the other packs: one writer per topic, each editing only its
