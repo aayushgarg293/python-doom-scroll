@@ -324,7 +324,8 @@ class Browser(unittest.TestCase):
         code = ("const name = document.querySelector('#name');\nname.addEventListener('input', () => {\n"
                 "  console.log(`Hi ${name.value}`);\n});")
         html = '<input id="name">'
-        self.assertEqual(browser(code, html, actions=[{"type": "Riya", "into": "#name"}], output="Hi Riya"), [])
+        output = "Hi R\nHi Ri\nHi Riy\nHi Riya"  # one input event a letter, as a browser fires them
+        self.assertEqual(browser(code, html, actions=[{"type": "Riya", "into": "#name"}], output=output), [])
 
     def test_a_list_built_by_the_code_is_laid_out_like_devtools(self):
         code = ("const menu = document.querySelector('#menu');\nfor (const dish of ['chai', 'vada']) {\n"

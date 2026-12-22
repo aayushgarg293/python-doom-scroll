@@ -7,7 +7,7 @@
 //   runs as if a <script> at the end of the body had loaded it.
 // - fetch() gets the card's own files, as a small web server would: a missing
 //   one is a 404, and nothing goes out to the internet.
-// - The card's actions (clicks, typing) arrive on stdin as JSON. Each runs once
+// - The card's actions (clicks, typing a letter at a time) arrive on stdin as JSON. Each runs once
 //   the program has finished everything it started (timers, fetches), so a
 //   click lands on a page that has settled.
 // - await outside a function is refused, as a browser refuses it in a classic
@@ -131,8 +131,14 @@ async function answerFetch(input) {
 globalThis.fetch = fetchFile;
 window.fetch = fetchFile;
 
-// The reader's actions, run one at a time whenever the program has nothing left to do.
-const actions = JSON.parse(fs.readFileSync(0, 'utf8') || '[]');
+// The reader's actions, run one at a time whenever the program has nothing left to do. Typing is one
+// step a letter, as keys are: what was in the box is replaced (as if selected first), and each letter
+// fires its own input event, the box holding 'R', then 'Ri', 'Riy', 'Riya'.
+const actions = JSON.parse(fs.readFileSync(0, 'utf8') || '[]').flatMap((action) =>
+  'type' in action
+    ? [...action.type].map((_, i) => ({ into: action.into, value: [...action.type].slice(0, i + 1).join('') }))
+    : [action],
+);
 function find(selector) {
   const element = window.document.querySelector(selector);
   if (!element) {
@@ -146,7 +152,7 @@ function act(action) {
     find(action.click).click();
   } else {
     const field = find(action.into);
-    field.value = action.type;
+    field.value = action.value;
     field.dispatchEvent(new window.Event('input', { bubbles: true }));
   }
 }
