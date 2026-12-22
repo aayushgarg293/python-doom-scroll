@@ -98,9 +98,9 @@
     "level": 2,
     "hook": "1996: how long did Linux take to switch programs?",
     "options": [
-      "About 6 microseconds",
       "About 6 milliseconds",
       "About half a second",
+      "About 6 microseconds",
       "About 6 seconds"
     ],
     "answer": "About 6 microseconds",
@@ -200,8 +200,8 @@
     "level": 2,
     "hook": "Your new 1 TB drive shows up as how much?",
     "options": [
-      "About 931 GB",
       "Exactly 1,000 GB",
+      "About 931 GB",
       "About 1,024 GB",
       "About 500 GB"
     ],
@@ -229,9 +229,9 @@
     "level": 1,
     "hook": "Of 105 real concurrency bugs, which kind was most common?",
     "options": [
-      "Not deadlocks: 74 of 105",
       "Deadlocks: 74 of 105",
       "About half of each",
+      "Not deadlocks: 74 of 105",
       "Deadlocks: all 105"
     ],
     "answer": "Not deadlocks: 74 of 105",
@@ -291,10 +291,10 @@
     "level": 1,
     "hook": "Linux keeps your home folder in $HOME. Where does Windows?",
     "options": [
-      "%USERPROFILE%",
       "$HOME",
       "%HOME%",
-      "$USERPROFILE"
+      "$USERPROFILE",
+      "%USERPROFILE%"
     ],
     "answer": "%USERPROFILE%",
     "explanation": "Windows' command prompt wraps a variable's name in % signs, and the home folder lives in USERPROFILE. Unlike Linux, Windows ignores upper and lower case in the name.",

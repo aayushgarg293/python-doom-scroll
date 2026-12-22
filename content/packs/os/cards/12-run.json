@@ -37,7 +37,7 @@
     "fix": "PATH=/home/riya/bin:$PATH\npython3 main.py",
     "output": "bash: python3: command not found",
     "explanation": "PATH is the list of folders the shell searches, left to right. Line 1 replaced the whole list with one folder that has no python3 in it. Adding :$PATH keeps the old folders after it.",
-    "body": "`python3` has no slash and isn't a shell builtin, so bash looks in each PATH folder for a program file by that name. The checker's PATH is `/usr/local/bin:/usr/bin:/bin`; a real machine's is longer. Found it? `type -t python3` then says `file`: a program on disk.",
+    "body": "`python3` has no slash and isn't built in, so bash searches each PATH folder for a program file of that name, as it did for ls. Found it? `type -t python3` then says `file`: a program on disk. A real machine's PATH is usually longer.",
     "source": "man 1 bash (COMMAND EXECUTION)",
     "doodle": "bug"
   },
@@ -50,8 +50,8 @@
     "hook": "The shell forks. Right after, what is the child running?",
     "picture": "       bash\n         |  fork()\n    +----+-----+\n    |          |\n  parent     child\n  bash       ???",
     "options": [
-      "A copy of the shell",
       "Python, from its first line",
+      "A copy of the shell",
       "main.py, as its own program",
       "Nothing, until the parent stops"
     ],
@@ -128,13 +128,13 @@
     },
     "code": "python3 main.py 2> out.txt\necho \"--\"\ncat out.txt",
     "options": [
-      "Order: 2 masala chai\n--",
       "--\nOrder: 2 masala chai",
       "Order: 2 masala chai\n--\nOrder: 2 masala chai",
+      "Order: 2 masala chai\n--",
       "--"
     ],
     "answer": "Order: 2 masala chai\n--",
-    "explanation": "2> moves only fd 2, the error lane. print() writes to fd 1, still your terminal, so the order shows at once and out.txt stays empty. With > it would be the other way round.",
+    "explanation": "2> moves only fd 2, the error lane. print() writes to fd 1, still your terminal, so Order: 2 masala chai shows at once and out.txt stays empty. With > it would be the other way round.",
     "body": "`print()` never looks for a screen. It builds the text and asks the kernel to **write** it to fd 1. Normally fd 1 is your terminal, so the words appear there. Python's code is the same either way; only where fd 1 points changes.",
     "source": "man 2 write; OSTEP ch. 39, Interlude: Files and Directories",
     "doodle": "game"

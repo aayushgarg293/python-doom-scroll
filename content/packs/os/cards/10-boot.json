@@ -18,10 +18,10 @@
     "hook": "The firmware is awake. What is it looking for?",
     "picture": " firmware: test the hardware...\n           ok!\n read saved settings:\n   boot device = disk 1\n        |\n        v\n disk 1: [ ??? ]",
     "options": [
-      "A bootloader, a small program that loads the OS",
       "The login screen",
-      "Your saved photos",
-      "An internet connection"
+      "The shell, to take your commands",
+      "Your desktop and wallpaper",
+      "A bootloader, a small program that loads the OS"
     ],
     "answer": "A bootloader, a small program that loads the OS",
     "explanation": "After a quick self-test, the firmware reads which device to boot from. It loads a small program from that boot device, the bootloader, and hands control to it.",
@@ -76,7 +76,7 @@
     "level": 1,
     "hook": "The kernel's last big setup step: start process number 1.",
     "picture": " kernel\n  1. start the drivers\n  2. attach a disk at /\n  3. create process 1\n        |\n        v\n PID 1: /sbin/init",
-    "body": "The kernel starts its **drivers** and attaches a file system at `/`, the root of all folders. Only then does it create the first ordinary process, which gets process id (**PID**) **1**. Traditionally that process runs the program `/sbin/init`, so it's called **init**.",
+    "body": "The kernel starts its **drivers** and attaches a file system at `/`, the root of all folders. Only then does it create the first ordinary process, and that one gets **PID 1**. Traditionally it runs the program `/sbin/init`, so it's called **init**.",
     "source": "man 7 boot (Kernel); Wikipedia Init",
     "doodle": "rocket"
   },
@@ -89,9 +89,9 @@
     "code": "bash -c 'ps -o comm=; echo end'",
     "options": [
       "bash\nps\nend",
-      "bash\nbash\nps\nend",
       "ps\nend",
-      "bash\nbash\nend"
+      "bash\nbash\nend",
+      "bash\nbash\nps\nend"
     ],
     "answer": "bash\nbash\nps\nend",
     "explanation": "Your shell started a second bash, and that bash started ps. ps lists all three: each one was started by the process above it.",
@@ -164,9 +164,9 @@
     "picture": " kernel: attach the disk at /\n         look for init...\n\n No working init found.",
     "options": [
       "The login password was typed wrong",
-      "Init's file isn't on the disk the kernel attached",
       "Nobody has logged in yet",
-      "The bootloader's menu timed out"
+      "The bootloader's menu timed out",
+      "Init's file isn't on the disk the kernel attached"
     ],
     "answer": "Init's file isn't on the disk the kernel attached",
     "explanation": "The kernel looks for init on the root file system. If the wrong disk was attached at /, or a driver for it is missing, init can't be found. Passwords only come later.",
@@ -174,27 +174,14 @@
     "doodle": "bug"
   },
   {
-    "id": "os-boot-013",
-    "type": "fact",
-    "topic": "boot",
-    "level": 1,
-    "hook": "Why is it called booting? Thank a pair of old boots.",
-    "picture": "     ____\n    |    |  <- the bootstrap\n    |    |\n    |    |_____\n    |__________|\n pull yourself up by it?",
-    "body": "Tall boots can have a loop at the top, a **bootstrap**, to pull them on. \"Pull yourself up by your bootstraps\" meant doing the impossible. Starting a computer is a bit like that: software is loaded by software, so what loads the first? In the 1950s it was the \"bootstrap technique\", later shortened to boot.",
-    "source": "Wikipedia Booting; Wikipedia Bootstrapping",
-    "doodle": "sparkle",
-    "note": "boots, really"
-  },
-  {
     "id": "os-boot-014",
     "type": "truefalse",
     "topic": "boot",
     "level": 1,
-    "hook": "The OS is already running when you press the power button.",
-    "picture": " power off:  memory [        ]\n power on:   firmware runs\n             bootloader runs\n             kernel loaded\n             ...then the OS",
+    "hook": "Waking a laptop from sleep means booting it all over again.",
+    "picture": " power on  -> boot\n sleep     -> wake up: boot?\n hibernate -> wake up: boot?",
     "answer": "False",
-    "explanation": "Just switched on, memory holds no software. The firmware runs first, then the bootloader, and only then is the kernel loaded and started.",
-    "body": "Waking a laptop from **sleep** is different: that isn't booting at all. Waking it from **hibernation** is.",
+    "explanation": "Waking a laptop from sleep doesn't involve booting at all. Waking it from hibernation does. A real boot starts from power on, with no software in memory.",
     "source": "Wikipedia Booting",
     "doodle": "circle"
   },
@@ -218,8 +205,8 @@
     "picture": " power on\n    |\n    v\n  ? -> ? -> ? -> ?\n    |\n    v\n you, logging in",
     "options": [
       "The kernel attaches the root file system",
-      "PID 1 starts the services",
       "GRUB loads the kernel into memory",
+      "PID 1 starts the services",
       "The display manager shows the login screen"
     ],
     "answer": "GRUB loads the kernel into memory",
@@ -233,12 +220,12 @@
     "topic": "boot",
     "level": 2,
     "mood": "arcade",
-    "hook": "Boss: who carries the initrd into memory?",
+    "hook": "Boss round: who carries the initrd into memory?",
     "picture": " BOSS LEVEL\n disk:   [kernel] [initrd]\n            |        |\n            v        v\n memory: [kernel] [initrd]\n who moved them?",
     "options": [
       "The kernel",
-      "The bootloader, or the firmware",
       "PID 1",
+      "The bootloader, or the firmware",
       "The display manager"
     ],
     "answer": "The bootloader, or the firmware",

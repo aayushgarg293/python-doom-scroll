@@ -37,7 +37,7 @@
     ],
     "answer": "The kernel, in a trap table set up at boot",
     "explanation": "At boot the kernel tells the hardware which code runs for each event: the trap table. If apps could name an address, they could jump straight past the permission checks.",
-    "body": "The app only puts a **system-call number** in a register (a tiny storage slot inside the CPU). The kernel checks that the number is valid, then runs the matching code. Changing the trap table is itself forbidden in user mode.",
+    "body": "The app only puts a **system-call number** in a register (one of the CPU's scratch slots). The kernel checks that the number is valid, then runs the matching code. Changing the trap table is itself forbidden in user mode.",
     "source": "OSTEP ch. 6, Limited Direct Execution",
     "doodle": "question"
   },
@@ -62,12 +62,12 @@
     "topic": "syscalls",
     "level": 1,
     "hook": "print() tidies up your text. Then who puts it on screen?",
-    "picture": " print(\"hi\")\n    |  works out the text\n    v\n write(1, \"hi\\n\")  <- system call\n    |\n    v\n kernel -> your terminal",
+    "picture": " print(\"hi\")\n    |  works out the text\n    v\n   ???\n    |\n    v\n your terminal shows: hi",
     "options": [
-      "The write system call, handled by the kernel",
       "print() draws the letters itself",
       "The terminal reads Python's memory",
-      "The fork system call"
+      "The fork system call",
+      "The write system call, handled by the kernel"
     ],
     "answer": "The write system call, handled by the kernel",
     "explanation": "Routines like C's printf work out the formatting, then write to standard output. Python's print does the same job. Either way, only the kernel can deliver the text.",
@@ -94,8 +94,8 @@
     "hook": "Ask a program which file numbers it has open.",
     "code": "ls /proc/self/fd",
     "options": [
-      "0  1  2  3",
       "0  1  2",
+      "0  1  2  3",
       "1  2  3",
       "3"
     ],
@@ -166,9 +166,9 @@
     },
     "code": "python3 first.py",
     "options": [
-      "3",
       "0",
       "1",
+      "3",
       "4"
     ],
     "answer": "3",
@@ -201,8 +201,8 @@
     },
     "code": "python3 zero.py",
     "options": [
-      "0",
       "3",
+      "0",
       "2",
       "Error"
     ],
@@ -236,10 +236,10 @@
     },
     "code": "python3 peek.py < menu.txt",
     "options": [
-      "b'tea\\nc'",
       "b'tea\\n'",
       "b'tea\\ncoffee\\n'",
-      "b'tea'"
+      "b'tea'",
+      "b'tea\\nc'"
     ],
     "answer": "b'tea\\nc'",
     "explanation": "< menu.txt makes the file fd 0. read takes up to the number of bytes you ask for, line or no line: t, e, a, the newline, and the c of coffee.",
@@ -255,7 +255,7 @@
     "hook": "Open your own fd 3, straight from the shell.",
     "code": "exec 3>notes.txt\necho \"buy milk\" >&3\nexec 3>&-\ncat notes.txt",
     "output": "buy milk",
-    "body": "`exec` with only a redirection changes the shell's own files: `exec 3>notes.txt` opens notes.txt as fd 3. `>&3` writes to it, and `exec 3>&-` closes it. Nothing showed until cat, because fd 3 isn't your screen.",
+    "body": "`exec` with only a redirection changes the shell's own files: `exec 3>notes.txt` opens notes.txt as fd 3. `>&3` writes to it, and `exec 3>&-` closes it. Nothing showed until cat, because fd 3 isn't your screen. Same trick as `exec 9>pot.lock` in the lock cards.",
     "source": "man 1 bash (REDIRECTION, exec)",
     "doodle": "book"
   },
@@ -264,7 +264,7 @@
     "type": "fact",
     "topic": "syscalls",
     "level": 1,
-    "hook": "Four system calls run every command you type.",
+    "hook": "fork, exec and wait, you've met. The fourth call is exit.",
     "picture": " bash --fork--> child\n  |              | exec ls\n  | wait         | ls runs\n  |              | exit(2)\n  |<--- code 2 --+\n echo $?   -> 2",
     "body": "**fork** copies the shell, **exec** swaps your program into the copy, and the shell **waits**. When the program calls **exit**, its open files are closed and its exit code goes to the parent, which collects it with wait. That's the number `$?` shows.",
     "source": "OSTEP ch. 5, Interlude: Process API (5.4); man 2 _exit; man 2 wait",
@@ -278,8 +278,8 @@
     "hook": "wc menu.txt > out.txt: when does out.txt get opened?",
     "picture": " bash\n  | fork\n  v\n child: close fd 1\n        open out.txt -> gets 1\n        exec wc\n wc writes to fd 1: the file",
     "options": [
-      "In the child, after fork and before exec",
       "Inside wc, which spots the >",
+      "In the child, after fork and before exec",
       "In bash, after wc has finished",
       "In the terminal, as the text scrolls by"
     ],
@@ -297,13 +297,13 @@
     "hook": "Where does fd 1 point when you use >?",
     "code": "stat -c %N /proc/self/fd/1 > w.txt\ncat w.txt",
     "options": [
-      "'/proc/self/fd/1' -> '/home/riya/w.txt'",
       "'/proc/self/fd/1' -> '/dev/null'",
       "'/proc/self/fd/1' -> '/dev/pts/0'",
+      "'/proc/self/fd/1' -> '/home/riya/w.txt'",
       "Nothing: it all went into w.txt"
     ],
     "answer": "'/proc/self/fd/1' -> '/home/riya/w.txt'",
-    "explanation": "/proc/self/fd/1 is a link to whatever fd 1 is. The shell pointed stat's fd 1 at w.txt before stat started, so that's what stat found, and wrote, into w.txt.",
+    "explanation": "/proc/self/fd/1 is a link to whatever fd 1 is. The shell pointed stat's fd 1 at w.txt before stat started. So stat found w.txt there, and wrote its answer into w.txt too.",
     "body": "Run it without `> w.txt` and fd 1 points at your terminal, a device file with a name like `/dev/pts/0`.",
     "doodle": "question"
   },

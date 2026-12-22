@@ -4,7 +4,7 @@
     "type": "fact",
     "topic": "threads",
     "level": 1,
-    "hook": "Inside every running program, at least one worker is busy.",
+    "hook": "Inside every running program lives at least one worker.",
     "picture": " +-------- a process --------+\n | memory: code and data     |\n |                           |\n | main thread  -> working   |\n | + thread 2   -> working   |\n +---------------------------+",
     "body": "A **thread** is a worker inside a process: it follows the program's code one step at a time. A process starts with one, the **main thread**, and can add more. Each extra thread follows the code on its own, but they all live in the same process.",
     "source": "OSTEP ch. 26, Concurrency: An Introduction",
@@ -20,9 +20,9 @@
     "code": "grep Threads /proc/self/status",
     "options": [
       "Threads:        0",
-      "Threads:        1",
       "Threads:        2",
-      "Threads:        4"
+      "Threads:        4",
+      "Threads:        1"
     ],
     "answer": "Threads:        1",
     "explanation": "The Threads line counts the threads in the process reading it: grep's. grep is a one-thread program, so it finds just its main thread.",
@@ -148,10 +148,10 @@
     "hook": "A chat app waits for the network. Does its screen freeze?",
     "picture": " thread 1: waiting for a message\n thread 2: draws the screen\n thread 3: listens for your taps",
     "options": [
-      "No: its other threads keep working",
       "Yes: the whole app waits",
       "Only on a phone",
-      "Yes, until the message arrives"
+      "Yes, until the message arrives",
+      "No: its other threads keep working"
     ],
     "answer": "No: its other threads keep working",
     "explanation": "A thread that waits is blocked, so the scheduler runs the app's other threads meanwhile. Even on one core, the screen keeps drawing.",
@@ -178,13 +178,13 @@
     "hook": "Why is switching threads lighter than switching processes?",
     "picture": " process switch   thread switch\n save registers   save registers\n load registers   load registers\n swap memory map  (same memory)",
     "options": [
-      "The memory map stays the same",
       "Threads skip saving registers",
+      "The memory map stays the same",
       "Threads can't be paused",
       "Threads bypass the kernel"
     ],
     "answer": "The memory map stays the same",
-    "explanation": "Both switches save one worker's registers and load the next one's. Threads of one process share memory, so the OS needn't swap in another memory map (a page table).",
+    "explanation": "Both switches save one worker's registers and load the next one's. Threads of one process share memory, so the OS needn't switch to another memory map (its record of which memory is whose).",
     "source": "OSTEP ch. 26, Concurrency: An Introduction",
     "doodle": "train"
   },
@@ -194,8 +194,8 @@
     "topic": "threads",
     "level": 2,
     "hook": "On Linux, one call makes threads and processes alike.",
-    "picture": "            clone()\n          /         \\\n share the memory    own copy\n  and the group     of memory\n    = a thread      = a process",
-    "body": "Linux makes new workers with **clone**. Its options say what the newcomer shares. Share the memory and join the parent's thread group: that's a thread. Take your own copy: that's a process (`fork` uses clone too). A new process at least needs its own copy of the page tables. A new thread moves into memory that's already set up.",
+    "picture": "            clone()\n          /         \\\n share the memory    own copy\n  and the process   of memory\n    = a thread      = a process",
+    "body": "Linux makes new workers with **clone**. Its options say what the newcomer shares. Share the parent's memory and join its process: that's a thread. Take your own copy: that's a process (`fork` uses clone too). A new process needs its own copy of the memory's bookkeeping. A new thread moves into memory that's already set up.",
     "source": "man 2 clone; man 2 fork",
     "doodle": "squiggle"
   },
@@ -207,10 +207,10 @@
     "hook": "One browser tab crashes. Why do the others survive?",
     "picture": " [tab 1]   [tab 2]   [tab 3]\n   ok        :(        ok\n          \"Sad Tab\"",
     "options": [
-      "The tabs run in separate processes",
       "Tabs restart too fast to notice",
       "Crashes only hit the screen",
-      "Each tab is one thread of a process"
+      "Each tab is one thread of a process",
+      "The tabs run in separate processes"
     ],
     "answer": "The tabs run in separate processes",
     "explanation": "Chrome gives sites their own processes. Processes don't share memory, so a crash shows a \"Sad Tab\" in that one tab while the rest carry on.",
@@ -225,7 +225,7 @@
     "hook": "A crash in one thread takes down only that thread.",
     "picture": " +---- one process ----+\n | thread 1: crash!    |\n | thread 2: ???       |\n | thread 3: ???       |\n +---------------------+",
     "answer": "False",
-    "explanation": "A crash, like touching memory a program mustn't, arrives as a signal. An unhandled signal hits the whole thread group, so every thread in the process goes down.",
+    "explanation": "A crash, like touching memory a program mustn't, arrives as a signal. A signal that ends a program ends the whole process, so every thread in it goes down.",
     "body": "That's why browsers use processes for tabs, not threads. Careful: a Python error inside a thread isn't a crash like this. Python catches it, prints it, and only that thread stops.",
     "source": "man 2 clone (CLONE_THREAD); man 7 signal",
     "doodle": "bug",
@@ -242,9 +242,9 @@
     },
     "code": "python3 bye.py\necho $?",
     "options": [
+      "3",
       "main: end\n0",
       "main: end\n3",
-      "3",
       "0"
     ],
     "answer": "3",
@@ -261,13 +261,13 @@
     "hook": "Boss round: three of these are shared by threads. Which isn't?",
     "picture": " one process, two threads\n  [ process ID     ]\n  [ open files     ]\n  [ stack          ]\n  [ current folder ]",
     "options": [
-      "The stack",
       "The process ID",
       "The open files",
+      "The stack",
       "The current folder"
     ],
     "answer": "The stack",
-    "explanation": "Each thread gets its own stack, for its own function calls and local variables. The process ID, open files and current folder belong to the process, so all its threads share them.",
+    "explanation": "Each thread has its own **stack**: the function calls it's in the middle of, with their local variables. The process ID, open files and current folder belong to the process, so all its threads share them.",
     "source": "man 7 pthreads",
     "doodle": "game"
   },

@@ -19,9 +19,9 @@
     "hook": "Two terminals both start python3. How many processes is that?",
     "picture": " terminal 1      terminal 2\n $ python3       $ python3\n >>>             >>>\n      \\           /\n   one python3 file on disk",
     "options": [
-      "Two: one for each run",
       "One, shared by both",
       "None: python3 is just a file",
+      "Two: one for each run",
       "Three: two runs plus the file"
     ],
     "answer": "Two: one for each run",
@@ -81,8 +81,8 @@
     "hook": "A process reads its own state. What does it find?",
     "code": "grep State /proc/self/status",
     "options": [
-      "State:  R (running)",
       "State:  S (sleeping)",
+      "State:  R (running)",
       "State:  Z (zombie)",
       "State:  T (stopped)"
     ],
@@ -101,10 +101,10 @@
     "hook": "A is stuck waiting for the disk. What does the CPU do?",
     "picture": "  A: reading a file...  blocked\n  B: all set to go     ready\n\n           CPU: ???",
     "options": [
-      "Runs B until A's data arrives",
       "Sits idle until A is done",
       "Ends A for being slow",
-      "Restarts the disk"
+      "Restarts the disk",
+      "Runs B until A's data arrives"
     ],
     "answer": "Runs B until A's data arrives",
     "explanation": "A blocked process can't use the CPU anyway, so the OS hands it to a ready one. When the disk finishes, A becomes ready again and gets its turn.",
@@ -144,8 +144,8 @@
     "hook": "ls can't find the file. Which exit code comes back?",
     "code": "ls nowhere\necho $?",
     "options": [
-      "ls: cannot access 'nowhere': No such file or directory\n2",
       "ls: cannot access 'nowhere': No such file or directory\n0",
+      "ls: cannot access 'nowhere': No such file or directory\n2",
       "ls: cannot access 'nowhere': No such file or directory",
       "2"
     ],
@@ -162,10 +162,10 @@
     "hook": "Your own program can pick its exit code too.",
     "code": "python3 -c \"exit(7)\"\necho $?",
     "options": [
-      "7",
       "0",
       "1",
-      "exit(7)"
+      "exit(7)",
+      "7"
     ],
     "answer": "7",
     "explanation": "exit(7) ends Python with exit code 7, and the shell puts it in $?. Programs use different numbers to say what went wrong.",
@@ -198,9 +198,9 @@
     "hook": "Type a command that doesn't exist. What number comes back?",
     "code": "chai\necho $?",
     "options": [
-      "bash: chai: command not found\n127",
       "bash: chai: command not found\n1",
       "bash: chai: command not found\n0",
+      "bash: chai: command not found\n127",
       "chai\n0"
     ],
     "answer": "bash: chai: command not found\n127",
@@ -261,8 +261,8 @@
     "hook": "|| is the backup plan. Does it kick in here?",
     "code": "cat menu.txt || echo \"no menu yet\"",
     "options": [
-      "cat: menu.txt: No such file or directory\nno menu yet",
       "cat: menu.txt: No such file or directory",
+      "cat: menu.txt: No such file or directory\nno menu yet",
       "no menu yet",
       "menu.txt"
     ],
@@ -339,10 +339,10 @@
     "hook": "exec swaps the program. What happens to the process?",
     "picture": " [ a process ]  running: bash\n       |\n       | exec ls\n       v\n [ a process ]  running: ls",
     "options": [
-      "Same process, now running a new program",
       "A brand-new process starts beside it",
       "The parent process gets replaced",
-      "Both programs share it, taking turns"
+      "Both programs share it, taking turns",
+      "Same process, now running a new program"
     ],
     "answer": "Same process, now running a new program",
     "explanation": "exec doesn't create a process. It loads the new program into the one that called it, replacing the old code. Even its PID stays the same.",
@@ -360,9 +360,9 @@
     },
     "code": "python3 kid.py",
     "options": [
-      "child\nparent",
       "parent\nchild",
       "child",
+      "child\nparent",
       "parent"
     ],
     "answer": "child\nparent",
@@ -424,9 +424,9 @@
     "code": "bash -c \"exit 256\"\necho $?",
     "options": [
       "0",
-      "256",
+      "1",
       "255",
-      "1"
+      "256"
     ],
     "answer": "0",
     "explanation": "Exit codes fit in one byte: 0 to 255. Bigger numbers wrap around like a car's odometer, so 256 comes back as 0, which looks like success!",
@@ -443,9 +443,9 @@
     "hook": "Boss round: two chains. Which letters make it out?",
     "code": "false && echo a || echo b\ntrue || echo c && echo d",
     "options": [
-      "b\nd",
       "a\nc",
       "b\nc\nd",
+      "b\nd",
       "b"
     ],
     "answer": "b\nd",

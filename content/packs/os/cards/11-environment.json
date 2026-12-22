@@ -4,7 +4,7 @@
     "type": "fact",
     "topic": "environment",
     "level": 1,
-    "hook": "Every program carries a little list of settings.",
+    "hook": "Every running program carries a little list of settings.",
     "picture": " a process\n +------------------------+\n | program: python3       |\n | environment:           |\n |   HOME=/home/riya      |\n |   USER=riya            |\n +------------------------+",
     "body": "Each process has an **environment**: a list of short strings like `HOME=/home/riya`, a name, an `=` and a value. Programs read them to learn things, such as where your home folder is. These are **environment variables**. When a process starts a child, the child gets a copy of the list.",
     "source": "man 7 environ",
@@ -96,24 +96,6 @@
     "doodle": "arrow"
   },
   {
-    "id": "os-environment-008",
-    "type": "quiz",
-    "topic": "environment",
-    "level": 1,
-    "hook": "Two variables, one exported. Which does the child see?",
-    "picture": " Riya's shell\n   CUPS=2\n   export DRINK=tea\n        |\n        | starts\n        v\n   python3   sees: ?",
-    "options": [
-      "DRINK, but not CUPS",
-      "Both DRINK and CUPS",
-      "CUPS, but not DRINK",
-      "Neither of them"
-    ],
-    "answer": "DRINK, but not CUPS",
-    "explanation": "Only exported variables go into a child's environment. CUPS stays a shell variable, known only to the shell that set it.",
-    "source": "man 1 bash (COMMAND EXECUTION ENVIRONMENT)",
-    "doodle": "idea"
-  },
-  {
     "id": "os-environment-009",
     "type": "predict",
     "topic": "environment",
@@ -124,9 +106,9 @@
     },
     "code": "python3 hello.py\nexport DRINK=tea\npython3 hello.py",
     "options": [
-      "Drink: None\nDrink: tea",
       "Drink: tea\nDrink: tea",
       "Drink: None\nDrink: None",
+      "Drink: None\nDrink: tea",
       "Error"
     ],
     "answer": "Drink: None\nDrink: tea",
@@ -174,8 +156,8 @@
     },
     "code": "export DRINK=tea\npython3 set.py\necho \"Shell: $DRINK\"",
     "options": [
-      "Python: coffee\nShell: tea",
       "Python: coffee\nShell: coffee",
+      "Python: coffee\nShell: tea",
       "Python: tea\nShell: tea",
       "Error"
     ],
@@ -211,10 +193,10 @@
     "hook": "type -t cd says builtin. Why can't cd be a program?",
     "picture": " if cd were a program:\n bash --starts--> cd shop\n                 child moves\n                 child ends\n bash: still in /home/riya",
     "options": [
-      "A child can't change its parent's folder",
       "Programs aren't allowed to open folders",
-      "cd is too small to be a file",
-      "PATH has no room for cd"
+      "Programs can't change folders at all",
+      "PATH has no room for cd",
+      "A child can't change its parent's folder"
     ],
     "answer": "A child can't change its parent's folder",
     "explanation": "A program runs as a child, and a child's changes stay with the child. To move the shell itself, the shell must do the work, so cd is built in.",
@@ -230,8 +212,8 @@
     "hook": "printenv shows environment variables. What about CUPS?",
     "picture": " $ export DRINK=tea\n $ CUPS=2\n $ printenv DRINK\n tea\n $ printenv CUPS\n ?",
     "options": [
-      "Nothing at all",
       "2",
+      "Nothing at all",
       "CUPS=2",
       "bash: CUPS: command not found"
     ],
@@ -282,10 +264,10 @@
     "scene": "Folders a and b each hold a runnable script called tea",
     "code": "PATH=$HOME/b:$HOME/a\ntea",
     "options": [
-      "the tea in b",
       "the tea in a",
       "the tea in a\nthe tea in b",
-      "bash: tea: command not found"
+      "bash: tea: command not found",
+      "the tea in b"
     ],
     "answer": "the tea in b",
     "explanation": "PATH is searched from left to right, and b comes first. bash stops at the first match, so the tea in a never runs.",
@@ -300,9 +282,9 @@
     "hook": "Riya's PATH now holds only her home folder. What still works?",
     "code": "PATH=$HOME\nls\necho still here",
     "options": [
-      "bash: ls: command not found\nstill here",
       "bash: ls: command not found\nbash: echo: command not found",
       "still here",
+      "bash: ls: command not found\nstill here",
       "Error"
     ],
     "answer": "bash: ls: command not found\nstill here",
@@ -347,10 +329,10 @@
     "hook": "Same variable, two kinds of quotes. What gets printed?",
     "code": "echo \"$HOME\" '$HOME'",
     "options": [
-      "/home/riya $HOME",
       "/home/riya /home/riya",
       "$HOME $HOME",
-      "$HOME /home/riya"
+      "$HOME /home/riya",
+      "/home/riya $HOME"
     ],
     "answer": "/home/riya $HOME",
     "explanation": "Double quotes still swap in $ variables. Single quotes keep every character exactly as typed, so '$HOME' stays plain text.",
@@ -366,9 +348,9 @@
     "hook": "Boss round: lend, forget, export. What does each child say?",
     "code": "DRINK=tea\nDRINK=coffee bash -c 'echo $DRINK'\nbash -c 'echo [$DRINK]'\nexport DRINK\nbash -c 'echo $DRINK'",
     "options": [
-      "coffee\n[]\ntea",
       "coffee\n[coffee]\ncoffee",
       "tea\n[]\ntea",
+      "coffee\n[]\ntea",
       "coffee\n[tea]\ntea"
     ],
     "answer": "coffee\n[]\ntea",

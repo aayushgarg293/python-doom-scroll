@@ -31,10 +31,10 @@
     "hook": "Why doesn't every app carry its own code for the disk?",
     "picture": " chat   music   game\n   \\      |      /\n    v     v     v\n   operating system\n          |\n          v\n   disk  screen  keys",
     "options": [
-      "The OS does that work once, for every app",
       "Disks don't need any code",
       "Every app really does carry it",
-      "The disk runs the apps"
+      "The disk runs the apps",
+      "The OS does that work once, for every app"
     ],
     "answer": "The OS does that work once, for every app",
     "explanation": "Talking to a device is fiddly work. Even the earliest operating systems did it once, as shared code, so programmers didn't have to write it again for each program.",
@@ -90,8 +90,8 @@
     "hook": "So how does an app save a file at all?",
     "picture": "  app (user mode)\n    | \"please save this\"\n    v\n  kernel (kernel mode)\n    | checks, then writes\n    v\n  disk",
     "options": [
-      "It asks the kernel with a system call",
       "It switches itself into kernel mode",
+      "It asks the kernel with a system call",
       "It waits for the disk to come and get it",
       "It can't: apps never save files"
     ],
@@ -109,9 +109,9 @@
     "hook": "Why lock apps out of the hardware in the first place?",
     "picture": "  [ chat ]  [ game ]  [ bank ]\n    walls between every app\n  ----------------------------\n           the kernel",
     "options": [
-      "So one bad app can't harm the others",
       "To make every app run faster",
       "To save battery",
+      "So one bad app can't harm the others",
       "So apps take up less space"
     ],
     "answer": "So one bad app can't harm the others",
@@ -151,9 +151,9 @@
     "hook": "Is ls part of the shell, or a program of its own?",
     "code": "type -t ls",
     "options": [
-      "file",
       "builtin",
       "keyword",
+      "file",
       "kernel"
     ],
     "answer": "file",
@@ -202,8 +202,8 @@
     "hook": "Two apps want the CPU at the same moment. Who decides?",
     "picture": "  music app       game\n        \\         /\n         v       v\n      [  referee  ]\n            |\n            v\n           CPU",
     "options": [
-      "The OS",
       "The two apps, between them",
+      "The OS",
       "The CPU, at random",
       "You, every time"
     ],
@@ -220,10 +220,10 @@
     "hook": "This file always names the program reading it.",
     "code": "cat /proc/self/comm",
     "options": [
-      "cat",
       "bash",
       "self",
-      "comm"
+      "comm",
+      "cat"
     ],
     "answer": "cat",
     "explanation": "/proc isn't a normal folder: it's a window the kernel opens onto its own records. /proc/self always points at the program doing the reading, here cat.",
@@ -271,9 +271,9 @@
     "hook": "Which of these runs on the Linux kernel?",
     "picture": "  +-----------------+\n  |   phone apps    |\n  +-----------------+\n  |   kernel: ???   |\n  +-----------------+",
     "options": [
-      "Android",
       "iOS",
       "Windows",
+      "Android",
       "macOS"
     ],
     "answer": "Android",
@@ -302,8 +302,8 @@
     "hook": "Boss round: which job belongs to the kernel?",
     "picture": "  +--------+      +--------+\n  | KERNEL |  vs  |  APPS  |\n  +--------+      +--------+\n     sort the jobs!",
     "options": [
-      "Deciding which app runs next",
       "Drawing a chat bubble",
+      "Deciding which app runs next",
       "Checking your spelling",
       "Picking the next song"
     ],

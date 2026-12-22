@@ -31,7 +31,7 @@
     "level": 1,
     "hook": "Pause one process, start another: the context switch.",
     "picture": "  A was running    B runs next\n +-----------+    +-----------+\n | A's regs  |    | B's regs  |\n |  saved    | -> |  loaded   |\n +-----------+    +-----------+",
-    "body": "To switch, the OS saves the running process's **registers** (the CPU's scratch slots, including the one that says which instruction is next). Then it loads the registers it saved earlier for the next process, which carries on where it left off. That's a **context switch**. The part of the OS that picks who goes next is the **scheduler**.",
+    "body": "To switch, the OS saves the running process's **registers** (the CPU's scratch slots you've met, including the one that says which instruction is next). Then it loads the ones it saved for the next process, which carries on where it left off. That's a **context switch**. The part of the OS that picks who goes next is the **scheduler**.",
     "source": "OSTEP ch. 6, Limited Direct Execution",
     "doodle": "arrow",
     "note": "bookmark, then swap"
@@ -55,7 +55,7 @@
     "level": 1,
     "hook": "How long did your job take? Count from arrival.",
     "picture": " all arrive at tick 0\n tick 12345678\n CPU  AAAAABBC\n A = export  B = chat  C = music",
-    "body": "**Turnaround time** is when a job finishes minus when it arrived. It's the whole stretch from \"please do this\" to \"done\": time in line plus time running. Here all three jobs arrive together at the start, so each job's turnaround is simply the tick it finishes on.",
+    "body": "**Turnaround time** is when a job finishes minus when it arrived: time in line plus time running. Time is counted in **ticks**, equal small steps, one letter each in the picture. All three jobs arrive at tick 0, so each one's turnaround is just the tick it finishes on.",
     "source": "OSTEP ch. 7, Scheduling: Introduction",
     "doodle": "train"
   },
@@ -67,10 +67,10 @@
     "hook": "Same timeline. What is music's turnaround time?",
     "picture": " all arrive at tick 0\n tick 12345678\n CPU  AAAAABBC\n A = export  B = chat  C = music",
     "options": [
-      "8",
       "1",
+      "5",
       "7",
-      "5"
+      "8"
     ],
     "answer": "8",
     "explanation": "Music arrived at 0 and finished at the end of tick 8: 8 minus 0 is 8. It ran for just 1 tick, but turnaround counts the time in line too.",
@@ -98,10 +98,10 @@
     "hook": "Chat needed 2 ticks. How long did it wait?",
     "picture": " all arrive at tick 0\n tick 12345678\n CPU  AAAAABBC\n A = export  B = chat  C = music",
     "options": [
-      "5",
+      "0",
       "2",
-      "7",
-      "0"
+      "5",
+      "7"
     ],
     "answer": "5",
     "explanation": "Chat finished at tick 7, so its turnaround is 7. Take away the 2 ticks it ran: 5 ticks of waiting, all spent behind export.",
@@ -149,10 +149,10 @@
     "hook": "Same convoy. What is the average waiting time?",
     "picture": " all arrive at tick 0\n A = export (8)  B = chat (1)\n C = music (1)\n FCFS: CPU  AAAAAAAABC",
     "options": [
-      "5.67",
       "1",
-      "8",
-      "3.33"
+      "3.33",
+      "5.67",
+      "8"
     ],
     "answer": "5.67",
     "explanation": "Export waits 0, chat waits 8, music waits 9. That's 17 ticks of waiting shared by 3 jobs: about 5.67 each.",
@@ -169,13 +169,13 @@
     "picture": " all arrive at tick 0\n A = export (8)  B = chat (1)\n C = music (1)\n SJF: CPU  BCAAAAAAAA",
     "body": "**Shortest job first** (SJF) runs the job that needs the least CPU, all the way to the end, then the next shortest, and so on. It's the \"ten items or fewer\" till at the shop.",
     "options": [
-      "1",
-      "5.67",
       "0",
-      "2"
+      "1",
+      "2",
+      "5.67"
     ],
     "answer": "1",
-    "explanation": "Chat waits 0, music 1, export 2. That's 3 ticks shared by 3 jobs: 1 each, down from 5.67 with FCFS. Export finishes just 2 ticks later.",
+    "explanation": "Chat waits 0, music 1, export 2. That's 3 ticks shared by 3 jobs: 1 each, down from 5.67 with FCFS. Export finishes only 2 ticks later than before.",
     "proof": "from cpu import sjf\nprint(sjf({'A': 8, 'B': 1, 'C': 1}).avg_wait)",
     "source": "OSTEP ch. 7, Scheduling: Introduction",
     "doodle": "samosa"
@@ -201,8 +201,8 @@
     "hook": "SJF needs one thing the OS almost never has. What?",
     "picture": " job       needs\n export    ???\n chat      ???\n music     ???",
     "options": [
-      "How long each job will run",
       "How many jobs are waiting",
+      "How long each job will run",
       "Which job arrived first",
       "How much memory each job uses"
     ],
@@ -239,9 +239,9 @@
     "picture": " A = export  arrives 0, needs 8\n B = chat    arrives 1, needs 2\n C = music   arrives 1, needs 1\n STCF: every tick, the job\n with the least work left runs",
     "body": "To **preempt** a job is to pause it mid-run so another can go. Almost every modern scheduler preempts.",
     "options": [
+      "ACBBAAAAAAA",
       "AAAAAAAACBB",
       "ABBCAAAAAAA",
-      "ACBBAAAAAAA",
       "AAAAAAAABBC"
     ],
     "answer": "ACBBAAAAAAA",
@@ -270,8 +270,8 @@
     "hook": "Round robin, one-tick slices. What does the timeline look like?",
     "picture": " all arrive at tick 0, in order\n A = export  ###  (3 ticks)\n B = chat    ##   (2 ticks)\n C = music   #    (1 tick)",
     "options": [
-      "ABCABA",
       "AAABBC",
+      "ABCABA",
       "CBBAAA",
       "ABCAAB"
     ],
@@ -290,9 +290,9 @@
     "picture": " 3 jobs, 3 ticks each, all at 0\n A = export B = chat C = music\n SJF: CPU  AAABBBCCC\n RR:  CPU  ABCABCABC\n response = first run - arrival",
     "body": "**Response time** is how long a job waits before it first gets the CPU. It's what you feel when you type and wait for the screen to react.",
     "options": [
+      "0",
       "2",
       "6",
-      "0",
       "8"
     ],
     "answer": "2",
@@ -309,9 +309,9 @@
     "hook": "Same round robin. How many context switches does it make?",
     "picture": " RR:  CPU  ABCABCABC\n each change of letter\n = one context switch",
     "options": [
-      "8",
       "2",
       "3",
+      "8",
       "9"
     ],
     "answer": "8",
@@ -366,12 +366,12 @@
     "topic": "scheduling",
     "level": 2,
     "hook": "A job uses its whole turn, every turn. What happens to it?",
-    "picture": " top queue:    chat, editor\n middle queue: (empty)\n bottom queue: video export\n used the whole slice? down one\n gave the CPU up early? stay",
+    "picture": " top queue:    chat, editor\n middle queue: (empty)\n bottom queue: video export\n chat, editor: often wait for you\n export: uses every slice in full",
     "body": "MLFQ, the **multi-level feedback queue**, keeps several queues, from high priority to low, and always runs jobs from the highest busy queue. Every new job starts at the top.",
     "options": [
-      "It moves down to a lower queue",
       "It moves up to the top queue",
       "It gets a longer turn at the top",
+      "It moves down to a lower queue",
       "Nothing: every job is treated the same"
     ],
     "answer": "It moves down to a lower queue",
@@ -400,9 +400,9 @@
     "hook": "Niceness has a floor and a ceiling. What's the politest value?",
     "picture": " -20 ....... 0 ....... ??\n pushy    default    polite\n most CPU          least CPU",
     "options": [
-      "19",
       "-20",
       "0",
+      "19",
       "100"
     ],
     "answer": "19",
@@ -419,10 +419,10 @@
     "hook": "Run nice inside nice. What does the inner one print?",
     "code": "nice -n 10 nice",
     "options": [
-      "10",
-      "0",
       "-10",
-      "1"
+      "0",
+      "1",
+      "10"
     ],
     "answer": "10",
     "explanation": "`nice -n 10` starts a command with its niceness raised by 10. The command here is another `nice`, which just prints the niceness it was given: 10.",
@@ -437,8 +437,8 @@
     "hook": "Ask for a niceness of 30. What do you actually get?",
     "code": "nice -n 30 nice",
     "options": [
-      "30",
       "19",
+      "30",
       "20",
       "nice: invalid adjustment"
     ],
@@ -455,9 +455,9 @@
     "hook": "Nice inside nice inside nice. What's the final niceness?",
     "code": "nice -n 5 nice -n 3 nice",
     "options": [
-      "8",
       "3",
       "5",
+      "8",
       "15"
     ],
     "answer": "8",
@@ -474,9 +474,9 @@
     "code": "nice -n 10 nice -n -5 nice",
     "options": [
       "5",
-      "nice: cannot set niceness: Permission denied\n10",
       "10",
-      "15"
+      "15",
+      "nice: cannot set niceness: Permission denied\n10"
     ],
     "answer": "nice: cannot set niceness: Permission denied\n10",
     "explanation": "Going back down means asking for more CPU, which ordinary users usually may not do. nice warns, then runs the command anyway at the niceness it already had: 10.",
@@ -509,8 +509,8 @@
     "hook": "Boss round: round robin, slice 2. What's the finish order?",
     "picture": " all arrive at tick 0, in order\n A = export  ####   (4 ticks)\n B = chat    ###    (3 ticks)\n C = music   #####  (5 ticks)\n slice = 2 ticks",
     "options": [
-      "A, B, C",
       "B, A, C",
+      "A, B, C",
       "C, B, A",
       "B, C, A"
     ],

@@ -37,8 +37,8 @@
     "level": 1,
     "hook": "In 1973, Unix was rewritten in a new language. Which one?",
     "options": [
-      "C",
       "Python",
+      "C",
       "Java",
       "Assembly"
     ],
@@ -84,10 +84,10 @@
     "level": 1,
     "hook": "On Mac OS 9, one stuck program could do what?",
     "options": [
-      "Freeze the whole computer",
       "Crash only itself",
       "Delete your files",
-      "Turn off the screen"
+      "Turn off the screen",
+      "Freeze the whole computer"
     ],
     "answer": "Freeze the whole computer",
     "explanation": "Mac OS 9 and earlier trusted each program to hand the processor back now and then. One stuck in an endless loop never did, so the whole system hung until you restarted.",
@@ -185,8 +185,8 @@
     "level": 1,
     "hook": "CTSS, the shared MIT computer, was the first system with what?",
     "options": [
-      "Passwords",
       "A mouse",
+      "Passwords",
       "A colour screen",
       "Wi-Fi"
     ],
@@ -316,9 +316,9 @@
     "level": 1,
     "hook": "Semaphores have two operations, P and V. What language named them?",
     "options": [
-      "Dutch",
       "German",
       "Latin",
+      "Dutch",
       "Greek"
     ],
     "answer": "Dutch",
@@ -377,10 +377,10 @@
     "hook": "1997: a lander on Mars keeps resetting. What did engineers do?",
     "picture": "high:   needs the lock, waits\nmedium: runs, runs, runs\nlow:    holds the lock, can't run",
     "options": [
-      "Patched its software from Earth",
       "Switched to a spare computer",
       "Ended the mission early",
-      "Turned off the rover"
+      "Turned off the rover",
+      "Patched its software from Earth"
     ],
     "answer": "Patched its software from Earth",
     "explanation": "They reproduced the bug on a copy of the lander on Earth. On 21 July they patched it to use **priority inheritance**: a low task holding a lock that a high task needs borrows the high priority.",
@@ -437,8 +437,8 @@
     "hook": "Unix's first pipes weren't written with a bar. How, then?",
     "body": "Ken Thompson wrote the first Unix shell, which came with the first Unix in 1971. Both the word **shell** and the idea of keeping it outside the kernel came from Multics. It was so small that even `if` and `goto` were separate commands. Its `<` and `>` for reading and writing files live on in most shells.",
     "options": [
-      "cmd1 >cmd2>",
       "cmd1 -> cmd2",
+      "cmd1 >cmd2>",
       "cmd1 => cmd2",
       "pipe cmd1 cmd2"
     ],
@@ -455,10 +455,10 @@
     "hook": "Why does a shell's if block end with fi?",
     "picture": "if   ...  fi\ncase ...  esac\ndo   ...  done   (ALGOL: od)",
     "options": [
-      "Borrowed from ALGOL 68",
       "Short for \"finish\"",
       "A typo that stuck",
-      "It saved memory"
+      "It saved memory",
+      "Borrowed from ALGOL 68"
     ],
     "answer": "Borrowed from ALGOL 68",
     "explanation": "Stephen Bourne had worked on an ALGOL 68 compiler at Cambridge, and reused that language's endings: if...fi and case...esac. Only ALGOL's od lost out, to done.",

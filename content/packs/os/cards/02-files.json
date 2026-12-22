@@ -19,10 +19,10 @@
     "hook": "Step into a new folder. Where are you now?",
     "code": "mkdir shop\ncd shop\npwd",
     "options": [
-      "/home/riya/shop",
       "/shop",
       "shop",
-      "/home/shop"
+      "/home/shop",
+      "/home/riya/shop"
     ],
     "answer": "/home/riya/shop",
     "explanation": "`shop` has no `/` in front, so it's a relative path: it starts from where you stood, /home/riya. `pwd` always answers with the full path from `/`.",
@@ -37,8 +37,8 @@
     "hook": "Which path finds menu.txt from any folder at all?",
     "picture": "/\n+-- home\n    +-- riya      <- you are here\n        +-- shop\n            +-- menu.txt",
     "options": [
-      "/home/riya/shop/menu.txt",
       "shop/menu.txt",
+      "/home/riya/shop/menu.txt",
       "./shop/menu.txt",
       "../shop/menu.txt"
     ],
@@ -103,9 +103,9 @@
     "hook": "Even a device can pretend to be a file.",
     "code": "echo hi > /dev/null\nstat -c %F /dev/null",
     "options": [
-      "character special file",
       "regular file",
       "directory",
+      "character special file",
       "No such file or directory"
     ],
     "answer": "character special file",
@@ -170,10 +170,10 @@
     "hook": "Who can't even read this file?",
     "picture": "-  rwx   r-x   ---\n   |     |     |\n owner group others",
     "options": [
-      "Others",
       "The group",
       "The owner",
-      "Nobody: all can read"
+      "Nobody: all can read",
+      "Others"
     ],
     "answer": "Others",
     "explanation": "The last three slots are for others, and `---` means no read, no write, no run. The owner has rwx and the group r-x, so both of them can read.",
@@ -188,9 +188,9 @@
     "hook": "A new folder gets permissions too. Which ones?",
     "code": "mkdir shop\nstat -c %A shop",
     "options": [
-      "drwxr-xr-x",
       "-rw-r--r--",
       "drw-r--r--",
+      "drwxr-xr-x",
       "-rwxr-xr-x"
     ],
     "answer": "drwxr-xr-x",
@@ -224,10 +224,10 @@
     "hook": "Which single digit means read, write and run?",
     "picture": "r    w    x\n4  + 2  + 1  = ?",
     "options": [
-      "7",
       "3",
-      "421",
-      "6"
+      "6",
+      "7",
+      "421"
     ],
     "answer": "7",
     "explanation": "r is 4, w is 2 and x is 1, and 4 + 2 + 1 = 7. So 7 means everything allowed, and 0 means nothing at all.",
@@ -262,8 +262,8 @@
     "code": "chmod 600 notes.txt\nchmod a+r notes.txt\nstat -c %A notes.txt",
     "output": "-rw-r--r--",
     "options": [
-      "Owner, group and others",
       "Only the owner",
+      "Owner, group and others",
       "Only others",
       "Only the group"
     ],
@@ -302,10 +302,10 @@
     },
     "code": "chmod 640 notes.txt\nstat -c %A notes.txt",
     "options": [
-      "-rw-r-----",
       "-rw-r--r--",
       "-r--rw----",
-      "-rwxr-----"
+      "-rwxr-----",
+      "-rw-r-----"
     ],
     "answer": "-rw-r-----",
     "explanation": "The digits go owner, group, others. 6 = 4 + 2 = rw- for the owner, 4 = r-- for the group, 0 = --- for others.",
@@ -374,8 +374,8 @@
     },
     "code": "chmod 077 notes.txt\ncat notes.txt",
     "options": [
-      "Buy milk",
       "cat: notes.txt: Permission denied",
+      "Buy milk",
       "cat: notes.txt: No such file or directory",
       "Nothing at all"
     ],
@@ -396,10 +396,10 @@
     },
     "code": "chmod u-w notes.txt\necho Buy tea > notes.txt\ncat notes.txt",
     "options": [
-      "bash: notes.txt: Permission denied\nBuy milk",
       "Buy tea",
       "Buy milk\nBuy tea",
-      "bash: notes.txt: Permission denied\nBuy tea"
+      "bash: notes.txt: Permission denied\nBuy tea",
+      "bash: notes.txt: Permission denied\nBuy milk"
     ],
     "answer": "bash: notes.txt: Permission denied\nBuy milk",
     "explanation": "`>` makes bash open the file for writing before echo runs. With no w the kernel says no, nothing gets written, and the old note stays.",
@@ -429,10 +429,10 @@
     "hook": "Take x away from a folder. Can you still walk in?",
     "code": "mkdir shop\nchmod u-x shop\ncd shop",
     "options": [
-      "bash: cd: shop: Permission denied",
       "Nothing: you're inside shop",
       "bash: cd: shop: No such file or directory",
-      "bash: cd: shop: Not a directory"
+      "bash: cd: shop: Not a directory",
+      "bash: cd: shop: Permission denied"
     ],
     "answer": "bash: cd: shop: Permission denied",
     "explanation": "On a folder, x means \"may go in\" (the man pages call it search). Without it, cd is refused, even though the folder is Riya's own.",
@@ -473,9 +473,9 @@
     "hook": "Make every new file private from the very start.",
     "code": "umask 077\ntouch diary.txt\nstat -c %A diary.txt",
     "options": [
-      "-rw-------",
       "-rw-r--r--",
       "----rwxrwx",
+      "-rw-------",
       "-rwx------"
     ],
     "answer": "-rw-------",
@@ -565,11 +565,11 @@
     "topic": "files",
     "level": 2,
     "mood": "arcade",
-    "hook": "Boss: a stranger tries Riya's files. Which one opens?",
+    "hook": "Boss round: a stranger tries Riya's files. Which one opens?",
     "picture": "menu.txt    -rw-r--r--\nrun.sh      -rwxr-x---\ndiary.txt   -rw-------",
     "options": [
-      "menu.txt",
       "run.sh",
+      "menu.txt",
       "diary.txt",
       "All three"
     ],

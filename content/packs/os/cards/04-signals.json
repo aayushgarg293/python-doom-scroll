@@ -19,8 +19,8 @@
     "hook": "You press Ctrl+C on a stuck program. What did you send?",
     "picture": " [Ctrl] + [C]\n      |\n      v   the kernel delivers\n +-------------+\n |  sleep 100  |\n +-------------+",
     "options": [
-      "SIGINT, an interrupt",
       "SIGKILL, a forced kill",
+      "SIGINT, an interrupt",
       "The letter C",
       "Nothing: the window closes"
     ],
@@ -50,10 +50,10 @@
     "hook": "Now the other way round: name in, number out.",
     "code": "kill -l TERM",
     "options": [
-      "15",
       "9",
       "2",
-      "TERM"
+      "TERM",
+      "15"
     ],
     "answer": "15",
     "explanation": "Give kill -l a name and it answers with the number. SIGTERM is signal 15: a polite \"please finish up\".",
@@ -80,9 +80,9 @@
     "code": "(sleep 1 &\nkill -STOP $!\nkill -CONT $!\nwait $!\necho $?)",
     "options": [
       "0",
-      "143",
+      "19",
       "137",
-      "19"
+      "143"
     ],
     "answer": "0",
     "explanation": "kill only sends a signal, and not every signal ends a process. STOP paused sleep, CONT let it carry on, so it finished its second and ended normally: exit code 0.",
@@ -98,10 +98,10 @@
     "hook": "Same job, but this time kill -9. What's the code?",
     "code": "(sleep 30 &\nkill -9 $!\nwait $!\necho $?)",
     "options": [
-      "137",
-      "143",
+      "1",
       "9",
-      "1"
+      "137",
+      "143"
     ],
     "answer": "137",
     "explanation": "When a signal ends a process, bash reports 128 plus the signal's number. SIGKILL is 9, so 128 + 9 = 137. Plain kill gave 128 + 15 = 143.",
@@ -116,9 +116,9 @@
     "hook": "Ctrl+C sends SIGINT, signal 2. Which exit code follows?",
     "picture": " sleep 100\n ^C        <- you press Ctrl+C\n echo $?\n ???",
     "options": [
-      "130",
-      "2",
       "0",
+      "2",
+      "130",
       "143"
     ],
     "answer": "130",
@@ -134,8 +134,8 @@
     "hook": "A program ended with code 143. Who stopped it?",
     "code": "kill -l 143",
     "options": [
-      "TERM",
       "KILL",
+      "TERM",
       "INT",
       "143"
     ],
@@ -165,10 +165,10 @@
     "hook": "Why try plain kill before reaching for kill -9?",
     "picture": " step 1:  kill     \"please stop\"\n step 2:  kill -9  only if it\n                   won't go",
     "options": [
-      "SIGTERM lets the program clean up first",
       "kill -9 only works on Linux",
       "SIGTERM is faster than SIGKILL",
-      "kill -9 restarts the computer"
+      "kill -9 restarts the computer",
+      "SIGTERM lets the program clean up first"
     ],
     "answer": "SIGTERM lets the program clean up first",
     "explanation": "A program can catch SIGTERM to save its work and tidy up before it quits. SIGKILL gives it no chance. So ask politely first, and force it only if it won't stop.",
@@ -198,8 +198,8 @@
     },
     "code": "bash job.sh\necho $?",
     "options": [
-      "saving\n1",
       "saving\nfinished\n0",
+      "saving\n1",
       "finished\n0",
       "143"
     ],
@@ -243,10 +243,10 @@
     "hook": "Ctrl+Z doesn't end your program. So what does it do?",
     "picture": " running --Ctrl+Z--> stopped\n    ^                  |\n    +------- fg -------+",
     "options": [
-      "Pauses it, and fg lets it carry on",
       "Ends it, just like Ctrl+C",
       "Undoes your last command",
-      "Saves it to a file"
+      "Saves it to a file",
+      "Pauses it, and fg lets it carry on"
     ],
     "answer": "Pauses it, and fg lets it carry on",
     "explanation": "Ctrl+Z sends SIGTSTP, a stop signal typed at the terminal. The program freezes where it is until you type fg, which continues it in the front.",
@@ -274,10 +274,10 @@
     "hook": "Boss round: three jobs ended. Who sent what?",
     "picture": "  job    exit code\n   A        130\n   B        143\n   C        137",
     "options": [
-      "A Ctrl+C, B kill, C kill -9",
       "A kill, B kill -9, C Ctrl+C",
       "A kill -9, B Ctrl+C, C kill",
-      "A Ctrl+C, B kill -9, C kill"
+      "A Ctrl+C, B kill -9, C kill",
+      "A Ctrl+C, B kill, C kill -9"
     ],
     "answer": "A Ctrl+C, B kill, C kill -9",
     "explanation": "Take 128 away from each. 2 is INT (Ctrl+C), 15 is TERM (plain kill), 9 is KILL (kill -9).",

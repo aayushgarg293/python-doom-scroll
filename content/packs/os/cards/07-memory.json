@@ -21,10 +21,10 @@
     "hook": "Two switches make four patterns. How many do three make?",
     "picture": " 2 switches:\n 00  01  10  11\n add one more switch:\n 0__ and 1__ ...",
     "options": [
-      "8",
+      "3",
       "6",
-      "9",
-      "3"
+      "8",
+      "9"
     ],
     "answer": "8",
     "explanation": "Each new switch doubles the count: every old pattern comes once with a 0 in front and once with a 1. Four patterns become 8.",
@@ -93,17 +93,17 @@
     "type": "quiz",
     "topic": "memory",
     "level": 1,
-    "hook": "Ten on/off switches can number how many memory boxes?",
-    "picture": " bits   boxes\n   1   ->   2\n   2   ->   4\n   3   ->   8\n  ...\n  10   ->   ?",
+    "hook": "With ten on/off switches, how many bytes can you number?",
+    "picture": " bits   bytes\n   1   ->   2\n   2   ->   4\n   3   ->   8\n  ...\n  10   ->   ?",
     "options": [
-      "1024",
-      "1000",
+      "10",
       "100",
-      "10"
+      "1000",
+      "1024"
     ],
     "answer": "1024",
-    "explanation": "Each switch doubles the count: double 1 ten times and you get 1024. Memory boxes are numbered in bits, so sizes come in powers of two.",
-    "body": "A **power of two** is 2 multiplied by itself some number of times: 2, 4, 8, 16, ... An address space of 64 bytes needs 6 bits to number every byte. That's why memory sizes are 1024 or 4096, not 1000.",
+    "explanation": "Each switch doubles the count: double 1 ten times and you get 1024. Bytes in memory are numbered with bits, so memory sizes come in powers of two.",
+    "body": "A **power of two** is 2 multiplied by itself some number of times: 2, 4, 8, 16, ... With 6 bits you can number 64 bytes. That's why memory sizes are 1024 or 4096, not 1000.",
     "proof": "from bits import values\nprint(values(10))",
     "source": "OSTEP ch. 18, Paging: Introduction",
     "doodle": "idea"
@@ -131,14 +131,14 @@
     "hook": "Two plain letters, then one accented letter. How many bytes each?",
     "code": "printf '%s' hi | wc -c\nprintf '%s' 'é' | wc -c",
     "options": [
-      "2\n2",
       "2\n1",
+      "2\n2",
       "1\n1",
       "16\n8"
     ],
     "answer": "2\n2",
     "explanation": "wc -c counts bytes. Plain English letters take one byte each, so hi is 2. In UTF-8, the usual way to store text, é needs 2 bytes.",
-    "body": "Text is bytes too: each letter is stored as a number. Plain English letters fit in one byte. Letters from other alphabets, accents and emoji take more. So a file's size in bytes isn't always its number of letters.",
+    "body": "Text is bytes too: each letter is stored as a number. Plain English letters fit in one byte; accents, other alphabets and emoji take more. The `|` (a **pipe**) feeds what printf prints straight into wc, which counts it. So a file's size in bytes isn't always its number of letters.",
     "doodle": "speech"
   },
   {
@@ -148,7 +148,7 @@
     "level": 1,
     "hook": "Every byte in memory has a house number: its address.",
     "picture": " address  0    1    2    3\n        +----+----+----+----+\n        | 74 | 65 | 61 | 21 |\n        +----+----+----+----+\n           t    e    a    !",
-    "body": "Memory is just a long row of bytes. Each one has a number for its place, starting at 0: its **address**. To read memory, the CPU names an address; to write, it names an address and the data to put there. Here \"tea!\" sits in four boxes (shown in hex).",
+    "body": "Memory is just a long row of bytes. Each one has a number for its place, starting at 0: its **address**. To read memory, the CPU names an address; to write, it names an address and the data to put there. Here \"tea!\" sits in four bytes, their numbers shown in hex.",
     "source": "OSTEP ch. 2, Introduction to Operating Systems",
     "doodle": "train",
     "note": "just a number"
@@ -176,10 +176,10 @@
     "picture": " the stack, mid-run\n +----------+\n | pour()   |  <- on top\n +----------+\n | make()   |\n +----------+\n | main     |",
     "code": "python3 plates.py",
     "options": [
-      "pour\nmake\nmain",
       "main\nmake\npour",
       "make\npour\nmain",
-      "make\nmain\npour"
+      "make\nmain\npour",
+      "pour\nmake\nmain"
     ],
     "answer": "pour\nmake\nmain",
     "explanation": "make calls pour, so pour's plate goes on top. The top plate must finish first; then make carries on, then the main program.",
@@ -199,14 +199,14 @@
     },
     "code": "python3 cups.py 2>/dev/null\npython3 cups.py 2>&1 | tail -1",
     "options": [
-      "done\nNameError: name 'cups' is not defined",
       "done\n2",
+      "done\nNameError: name 'cups' is not defined",
       "2\ndone",
       "done\nNone"
     ],
     "answer": "done\nNameError: name 'cups' is not defined",
     "explanation": "cups was a local variable of make_tea. When the function returned, its plate came off the stack, and cups went with it.",
-    "body": "That's the stack's deal: room for local variables is made when a function is called and freed when it returns, all automatically. To keep a value, return it.",
+    "body": "That's the stack's deal: room for local variables is made when a function is called and freed when it returns. To keep a value, return it. Error messages travel separately from normal output: `2>/dev/null` throws them away, and `2>&1 | tail -1` merges them in and keeps the last line.",
     "source": "OSTEP ch. 14, Interlude: Memory API",
     "doodle": "tick"
   },
@@ -234,7 +234,7 @@
     },
     "code": "python3 dig.py 2>&1 | head -1\npython3 dig.py 2>&1 | tail -1",
     "output": "1000\nRecursionError: maximum recursion depth exceeded",
-    "body": "`dig` calls itself forever, so plates pile up with no end. That's a **stack overflow**. Python caps how deep calls may go (1000 here) and stops with a `RecursionError`.",
+    "body": "`dig` calls itself forever, so plates pile up with no end. That's a **stack overflow**. Python caps how deep calls may go (1000 here) and stops with a `RecursionError`. Its error report runs long, so `2>&1` merges it into the output, and `head -1` and `tail -1` keep just the first and last lines.",
     "doodle": "snake",
     "note": "no way out"
   },
@@ -246,9 +246,9 @@
     "hook": "Asking for memory and never giving it back is called what?",
     "picture": " malloc  malloc  malloc  malloc\n  free?   ...     ...     ...\n memory left: shrinking",
     "options": [
-      "A memory leak",
       "A stack overflow",
       "A double free",
+      "A memory leak",
       "A syntax error"
     ],
     "answer": "A memory leak",
@@ -268,28 +268,6 @@
     "source": "OSTEP ch. 2, Introduction to Operating Systems",
     "doodle": "idea",
     "note": "same address, two worlds"
-  },
-  {
-    "id": "os-memory-018",
-    "type": "predict",
-    "topic": "memory",
-    "level": 2,
-    "hook": "Parent and child share one variable name. Who sees the change?",
-    "files": {
-      "twins.py": "from os import fork, wait\ntea = 1\nif fork() == 0:\n    tea = 99; print(\"child:\", tea)\nelse:\n    wait(); print(\"parent:\", tea)\n"
-    },
-    "code": "python3 twins.py",
-    "options": [
-      "child: 99\nparent: 1",
-      "child: 99\nparent: 99",
-      "child: 1\nparent: 1",
-      "parent: 1\nchild: 99"
-    ],
-    "answer": "child: 99\nparent: 1",
-    "explanation": "After fork, the child has its own copy of memory. It changed its tea; the parent's tea never moved. The parent waited, so the child printed first.",
-    "body": "`fork()` copies a process. Right after, both memories hold the same things, but they're separate: writes in one never reach the other.",
-    "source": "man 2 fork",
-    "doodle": "cricket"
   },
   {
     "id": "os-memory-019",
@@ -331,10 +309,10 @@
     "hook": "How many bits fit in one 4 KiB page?",
     "picture": " 4 KiB -> bytes -> bits\n  x 1024     x 8\n  ?????",
     "options": [
-      "32768",
+      "512",
       "4096",
       "32000",
-      "512"
+      "32768"
     ],
     "answer": "32768",
     "explanation": "4 KiB is 4 x 1024 = 4096 bytes, and each byte is 8 bits: 4096 x 8 = 32768.",
@@ -352,7 +330,7 @@
     },
     "code": "echo $((2#11111111))\nprintf '%x\\n' 255\necho $((2**10))\nprintf '%s' 'é' | wc -c\ngetconf PAGESIZE\npython3 limit.py",
     "output": "255\nff\n1024\n2\n4096\n1000",
-    "body": "Run these one by one. Then change them: try `2#1010`, `printf '%x\\n' 4096`, or your own name in `wc -c`. Each line is something you have met so far.",
+    "body": "Run these one by one; `2**10` means 2 to the power 10. Then change them: try `2#1010`, `printf '%x\\n' 4096`, or your own name in `wc -c`.",
     "quirk": "Apple-silicon Macs print 16384 for getconf PAGESIZE.",
     "doodle": "rocket"
   }

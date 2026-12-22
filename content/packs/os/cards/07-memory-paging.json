@@ -4,9 +4,9 @@
     "type": "fact",
     "topic": "memory",
     "level": 1,
-    "hook": "Memory gets cut into same-size boxes called pages.",
+    "hook": "Each page needs a home in real memory: a frame.",
     "picture": " virtual         physical\n (your process)  (the chips)\n [ page 0 ]      [ frame 0 ]\n [ page 1 ]      [ frame 1 ]\n [ page 2 ]      [ frame 2 ]\n [ page 3 ]      [ frame 3 ]\n every box: the same size",
-    "body": "The OS chops each process's virtual memory into fixed-size pieces called **pages**. Real memory, the **physical memory** on the chips, is cut into slots of exactly the same size, called **frames**. Each frame holds one page, so any page fits in any free frame, like same-size boxes on a shelf.",
+    "body": "Real memory, the **physical memory** on the chips, is cut into slots of exactly the same size as pages, called **frames**. Each frame holds one page, so any page fits in any free frame, like same-size boxes on a shelf.",
     "source": "OSTEP ch. 18, Paging: Introduction",
     "doodle": "squiggle",
     "note": "same size, any slot"
@@ -28,12 +28,12 @@
     "topic": "memory",
     "level": 1,
     "hook": "Pages of 16 bytes. Where in memory is address 37?",
-    "picture": " 16-byte pages\n page 0: addresses  0 to 15\n page 1: addresses 16 to 31\n page 2: addresses 32 to 47\n page 3: addresses 48 to 63",
+    "picture": " 16-byte pages\n page 0: addresses  0 to 15\n page 1: addresses 16 to 31\n page 2: addresses 32 to 47\n page 3: addresses 48 to 63\n offset = bytes into the page",
     "body": "An address splits into two parts: the **page number** (which box) and the **offset** (how many bytes into that box). Divide by the page size: the whole part is the page, the remainder is the offset. Real pages are usually 4096 bytes; 16 keeps the sums small.",
     "options": [
-      "Page 2, offset 5",
       "Page 2, offset 37",
       "Page 3, offset 7",
+      "Page 2, offset 5",
       "Page 1, offset 21"
     ],
     "answer": "Page 2, offset 5",
@@ -50,8 +50,8 @@
     "hook": "Real 4096-byte pages. Split address 9000 in the shell.",
     "code": "echo $((9000/4096)) $((9000%4096))",
     "options": [
-      "2 808",
       "808 2",
+      "2 808",
       "2 904",
       "1 4904"
     ],
@@ -79,10 +79,10 @@
     "hook": "How many bits of an address say where inside the page?",
     "picture": " a 16-byte page:\n   offsets 0 to 15\n   need 4 bits (0000 to 1111)\n a 4096-byte page:\n   offsets 0 to 4095\n   need ? bits",
     "options": [
-      "12",
-      "4096",
       "10",
-      "32"
+      "12",
+      "32",
+      "4096"
     ],
     "answer": "12",
     "explanation": "2 to the power 12 is 4096, so 12 bits can name every byte in the page. The address's other bits, the higher ones, are the page number.",
@@ -100,10 +100,10 @@
     "picture": " 16-byte pages\n page table\n   page 0  ->  frame 3\n   page 1  ->  frame 7\n   page 2  ->  frame 5\n   page 3  ->  frame 2",
     "body": "This is **address translation**: swap the page number for its frame number, keep the offset. The CPU does it on every single memory access.",
     "options": [
-      "117",
       "21",
       "53",
-      "112"
+      "112",
+      "117"
     ],
     "answer": "117",
     "explanation": "Page 1 is in frame 7, which starts at 7 times 16 = 112. The offset doesn't change, so the real address is 112 + 5 = 117.",
@@ -119,14 +119,14 @@
     "hook": "This page has no frame right now. What happens on a read?",
     "picture": " 16-byte pages\n page table\n   page 0  ->  frame 3\n   page 1  ->  frame 7\n   page 2  ->  (not in memory)\n read address 40",
     "options": [
-      "Page fault",
-      "88",
-      "40",
-      "120"
+      "The CPU stops and calls the OS",
+      "It reads frame 2 instead",
+      "It reads physical address 40",
+      "It reads a zero"
     ],
-    "answer": "Page fault",
+    "answer": "The CPU stops and calls the OS",
     "explanation": "40 is page 2, offset 8, and page 2 isn't in any frame. The translation can't finish, so the CPU stops and hands the problem to the OS. That's a page fault.",
-    "proof": "from addresses import split, translate\nassert split(40, 16) == (2, 8)\nr = translate(40, 16, {0: 3, 1: 7})\nprint('Page fault' if r == 'page fault' else r)",
+    "proof": "from addresses import split, translate\nassert split(40, 16) == (2, 8)\nr = translate(40, 16, {0: 3, 1: 7})\nprint('The CPU stops and calls the OS' if r == 'page fault' else r)",
     "source": "OSTEP ch. 21, Beyond Physical Memory: Mechanisms",
     "doodle": "circle"
   },
@@ -136,7 +136,7 @@
     "topic": "memory",
     "level": 1,
     "hook": "On a TLB hit, the CPU skips reading the page table.",
-    "picture": " address --> TLB: page known?\n               |          |\n              yes         no\n               |          |\n             frame!   page table\n                      (in memory)",
+    "picture": " TLB: tiny cache of translations\n address --> TLB: page known?\n               |          |\n              yes         no\n               |          |\n             frame!   page table\n                      (in memory)",
     "answer": "True",
     "explanation": "The page table lives in memory, so reading it first would add an extra trip on every access. The TLB, a tiny cache of translations inside the CPU, answers straight away when it knows the page.",
     "body": "**TLB** stands for translation lookaside buffer, a name kept for historical reasons. OSTEP says *address-translation cache* would fit better. Programs tend to reuse the same pages again and again, so hits are common.",
@@ -162,7 +162,7 @@
     "level": 1,
     "hook": "Why a laptop with full memory starts to crawl.",
     "picture": " memory full:  [A] [B] [C] [D]\n need page E:  park B on disk\n memory:       [A] [E] [C] [D]\n swap space:   [B]",
-    "body": "With every frame in use, the OS moves a page out to swap space and reuses its frame: **swapping**. Which page goes is the **page-replacement policy**. Disks are far slower than memory, so bad picks make programs crawl. When programs need more memory than there is, the system pages nonstop: that's **thrashing**.",
+    "body": "With every frame in use, the OS moves a page out to swap space and reuses its frame: **swapping**. Which page goes is the **page-replacement policy**. Disks are far slower than memory, so bad picks make programs crawl. Need more memory than there is, and the OS swaps nonstop: that's **thrashing**.",
     "source": "OSTEP ch. 21, Beyond Physical Memory: Mechanisms; OSTEP ch. 22, Beyond Physical Memory: Policies",
     "doodle": "train"
   },
@@ -184,11 +184,11 @@
     "topic": "memory",
     "level": 1,
     "hook": "Same pages, but now LRU. Which page does 4 push out?",
-    "picture": " LRU, 3 frames\n page     1  2  3  1  4  1\n frame 1  1  1  1  1  ?  ?\n frame 2  .  2  2  2  ?  ?\n frame 3  .  .  3  3  ?  ?\n          F  F  F  H  F  ?",
+    "picture": " LRU: out goes the longest unused\n page     1  2  3  1  4  1\n frame 1  1  1  1  1  ?  ?\n frame 2  .  2  2  2  ?  ?\n frame 3  .  .  3  3  ?  ?\n          F  F  F  H  F  ?",
     "body": "**LRU** (least recently used) evicts the page that was used longest ago. It bets that what you used recently, you'll use again soon.",
     "options": [
-      "2",
       "1",
+      "2",
       "3",
       "4"
     ],
@@ -206,9 +206,9 @@
     "hook": "FIFO with 3 empty frames. How many page faults?",
     "picture": " FIFO, 3 frames, all empty\n pages asked for, in order:\n 1 4 1 2 3 1 4 1",
     "options": [
-      "6",
-      "5",
       "4",
+      "5",
+      "6",
       "8"
     ],
     "answer": "6",
@@ -245,10 +245,10 @@
     "picture": " optimal, 3 frames, all empty\n 1 4 1 2 3 1 4 1\n throws out the page needed\n furthest in the future",
     "body": "**Optimal** evicts the page that won't be needed for the longest time. László Bélády showed this gives the fewest faults possible.",
     "options": [
+      "3",
       "4",
       "5",
-      "6",
-      "3"
+      "6"
     ],
     "answer": "4",
     "explanation": "When 3 arrives, optimal throws out 2, which is never needed again. After that, 1, 4 and 1 all hit. FIFO made 6 faults here and LRU 5.",
@@ -281,7 +281,7 @@
     "level": 2,
     "hook": "With FIFO, more frames can never mean more faults.",
     "picture": " 1 2 3 4 1 2 5 1 2 3 4 5\n FIFO, 3 frames:  9 faults\n FIFO, 4 frames: 10 faults",
-    "body": "This surprise is **Belady's anomaly**, found by Belady and colleagues. LRU doesn't suffer from it: with LRU, a bigger memory always holds everything a smaller one would.",
+    "body": "This surprise is **Belady's anomaly**, found by Bélády and colleagues. LRU doesn't suffer from it: with LRU, a bigger memory always holds everything a smaller one would.",
     "answer": "False",
     "explanation": "On these 12 requests, FIFO makes 9 faults with 3 frames but 10 with 4. One more frame, one more fault.",
     "proof": "from paging import fifo, lru\nr = [1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5]\nassert (fifo(r, 3).faults, fifo(r, 4).faults) == (9, 10)\nassert lru(r, 4).faults <= lru(r, 3).faults\nprint(fifo(r, 4).faults <= fifo(r, 3).faults)",
@@ -298,9 +298,9 @@
     "hook": "Boss round: LRU, 3 frames, 8 requests. Count the faults.",
     "picture": " LRU, 3 frames, all empty\n pages asked for, in order:\n 2 3 2 1 5 2 4 5",
     "options": [
+      "4",
       "5",
       "6",
-      "4",
       "7"
     ],
     "answer": "5",

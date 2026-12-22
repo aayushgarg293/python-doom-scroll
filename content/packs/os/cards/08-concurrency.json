@@ -19,10 +19,10 @@
     "hook": "Two threads each add one to zero. What can count be?",
     "picture": " count = 0\n thread A:  count = count + 1\n thread B:  count = count + 1\n both done. count is ...?",
     "options": [
-      "1 or 2",
       "Always 2",
       "Always 1",
-      "0, 1 or 2"
+      "0, 1 or 2",
+      "1 or 2"
     ],
     "answer": "1 or 2",
     "explanation": "If B loads before A stores, both load 0, both add to get 1, and both store 1. One add is lost. If they don't overlap, the count is 2.",
@@ -67,9 +67,9 @@
     "hook": "Follow this order step by step. What's the count?",
     "picture": " count starts at 0\n  A: load   (A's reg: 0)\n  B: load   (B's reg: 0)\n  A: add    (A's reg: 1)\n  A: store  (count: 1)\n  B: add    (B's reg: 1)\n  B: store  (count: ?)",
     "options": [
+      "0",
       "1",
-      "2",
-      "0"
+      "2"
     ],
     "answer": "1",
     "explanation": "B loaded before A stored, so B started from the old 0 too. B's store writes 1 over A's 1. Two adds ran; the count went up by one.",
@@ -110,9 +110,9 @@
     "hook": "Which line is the critical section?",
     "picture": " shared by all threads:\n   orders = []\n each thread runs:\n   dish = \"tea\"\n   size = len(dish)\n   orders.append(dish)",
     "options": [
-      "orders.append(dish)",
       "dish = \"tea\"",
-      "size = len(dish)"
+      "size = len(dish)",
+      "orders.append(dish)"
     ],
     "answer": "orders.append(dish)",
     "explanation": "dish and size are each thread's own local variables. orders is one list every thread changes, so that line touches shared data.",
@@ -126,7 +126,7 @@
     "level": 1,
     "hook": "A lock lets one thread in and makes the rest wait.",
     "picture": " lock(m)\n   count = count + 1\n unlock(m)\n\n m free -> take it, go in\n m held -> wait outside",
-    "body": "A **lock** is a variable that is either **free** or **held** by exactly one thread. Call lock before the critical section and unlock after. If another thread holds it, lock doesn't return until that thread lets go. POSIX threads call a lock a **mutex**, named for mutual exclusion.",
+    "body": "A **lock** is a variable that is either **free** or **held** by exactly one thread. Call lock before the critical section and unlock after. If another thread holds it, lock doesn't return until that thread lets go. The standard thread library on Unix-like systems calls a lock a **mutex**, short for mutual exclusion.",
     "source": "OSTEP ch. 28, Locks",
     "doodle": "tick"
   },
@@ -138,9 +138,9 @@
     "hook": "Same two threads, now with a lock. What can the count be?",
     "picture": " count = 0\n thread A:      thread B:\n  lock           lock\n  load, add,     load, add,\n    store          store\n  unlock         unlock",
     "options": [
-      "Only 2",
       "1 or 2",
       "Only 1",
+      "Only 2",
       "0, 1 or 2"
     ],
     "answer": "Only 2",
@@ -175,10 +175,10 @@
     },
     "code": "python3 pot.py",
     "options": [
-      "True\nFalse\nTrue",
       "True\nTrue\nTrue",
       "True\nFalse\nFalse",
-      "False\nTrue\nTrue"
+      "False\nTrue\nTrue",
+      "True\nFalse\nTrue"
     ],
     "answer": "True\nFalse\nTrue",
     "explanation": "acquire takes the free lock: True. The second finds it held and, told not to wait, gives up: False. After release it's free again: True.",
@@ -193,7 +193,7 @@
     "hook": "With a lock, other threads can see a half-done update.",
     "picture": " lock\n   load    \\\n   add      > one block:\n   store   /  all or nothing\n unlock",
     "answer": "False",
-    "explanation": "The lock makes load, add and store act as one atomic step: all or nothing. Other threads wait outside, so they only ever see the count before the update or after it.",
+    "explanation": "If every thread takes the lock first, load, add and store act as one atomic step: all or nothing. The others wait outside, so they only ever see the count before the update or after it.",
     "source": "OSTEP ch. 28, Locks",
     "doodle": "sparkle",
     "note": "atomic = as a unit"
@@ -206,10 +206,10 @@
     "hook": "No lock, and each thread adds one twice. Which counts can happen?",
     "picture": " count = 0, no lock\n thread A: add one, add one\n thread B: add one, add one\n (each add: load, add, store)",
     "options": [
-      "2, 3 or 4",
       "Only 4",
       "3 or 4",
-      "1, 2, 3 or 4"
+      "1, 2, 3 or 4",
+      "2, 3 or 4"
     ],
     "answer": "2, 3 or 4",
     "explanation": "More steps, more ways to lose an add. But every store writes at least 1, so each second add starts from 1 or more, and the count never ends below 2. Only 6 of 924 orders reach 4.",
@@ -224,14 +224,14 @@
     "hook": "Locks work between whole programs too. Does Ravi get in?",
     "code": "exec 9>pot.lock\nflock 9\nflock -n pot.lock echo ravi\necho $?",
     "options": [
-      "1",
       "ravi\n0",
       "ravi\n1",
+      "1",
       "0"
     ],
     "answer": "1",
     "explanation": "The shell holds the lock on pot.lock. The second flock is another program asking for the same lock. -n means don't wait, so it gives up, echo never runs, and the exit code is 1.",
-    "body": "`exec 9>pot.lock` opens the file and keeps it open as number 9. `flock 9` asks the kernel for an exclusive lock on it: only one process may hold that at a time. The third line wants the lock first, then runs `echo ravi`.",
+    "body": "`exec 9>pot.lock` doesn't swap programs here: given only a redirection, it opens the file in the shell itself and keeps it open as number 9. `flock 9` asks the kernel for an exclusive lock on it: only one process may hold that at a time. The third line wants the lock first, then runs `echo ravi`.",
     "quirk": "A Mac has no flock command; this needs Linux.",
     "source": "man 2 flock",
     "doodle": "arrow"
@@ -331,10 +331,10 @@
     "hook": "Which of these is NOT a condition for deadlock?",
     "picture": " deadlock needs all of:\n   mutual exclusion\n   hold-and-wait\n   ?\n   circular wait",
     "options": [
-      "Locks can be taken away",
       "Threads hold locks while they wait",
       "Only one thread can hold a lock",
-      "A ring of threads waits on each other"
+      "A ring of threads waits on each other",
+      "Locks can be taken away"
     ],
     "answer": "Locks can be taken away",
     "explanation": "The condition is the opposite: no preemption, meaning a held lock can't be snatched. If it could, one stuck thread could be made to let go, and the rest could move.",
@@ -361,9 +361,9 @@
     "hook": "Both threads take lock X before lock Y. What's gone?",
     "picture": " thread A        thread B\n lock X          lock X\n lock Y          lock Y\n   ...             ...\n same order, always",
     "options": [
-      "Circular wait",
       "Mutual exclusion",
       "No preemption",
+      "Circular wait",
       "Hold-and-wait"
     ],
     "answer": "Circular wait",
@@ -392,10 +392,10 @@
     "hook": "P0 holds one unit, may need four. How many more?",
     "picture": " one kind of resource\n        holds   max\n   P0     1      4\n   P1     2      3",
     "options": [
+      "1",
       "3",
       "4",
-      "5",
-      "1"
+      "5"
     ],
     "answer": "3",
     "explanation": "What a process may still ask for is its maximum minus what it holds: 4 take away 1. The banker calls this its need.",
@@ -411,9 +411,9 @@
     "hook": "One unit free. Is this state safe?",
     "picture": " free: 1\n        holds  max  needs\n   P0     2     6     4\n   P1     1     2     1\n   P2     3     7     4",
     "options": [
-      "Unsafe: P1 can finish, then the rest are stuck",
       "Unsafe: nobody can finish",
-      "Safe"
+      "Safe",
+      "Unsafe: P1 can finish, then the rest are stuck"
     ],
     "answer": "Unsafe: P1 can finish, then the rest are stuck",
     "explanation": "Only P1's need fits. It takes the 1, finishes and returns its 2, so 2 are free, but P0 and P2 each need 4. No order lets everyone finish.",
@@ -449,10 +449,10 @@
     "hook": "Two units free. Which order lets everyone finish?",
     "picture": " free: 2\n        holds  max  needs\n   P0     3     9     6\n   P1     2     4     2\n   P2     2     6     4",
     "options": [
-      "P1, P2, P0",
       "P1, P0, P2",
       "P2, P1, P0",
-      "P0, P1, P2"
+      "P0, P1, P2",
+      "P1, P2, P0"
     ],
     "answer": "P1, P2, P0",
     "explanation": "Only P1 fits in 2. It finishes and returns all 4 it then holds: enough for P2, not P0. P2 finishes and returns 6, just enough for P0.",
@@ -469,9 +469,9 @@
     "hook": "Boss round: two kinds of resource. Safe? In which order?",
     "picture": " kinds A and B\n        holds    max\n        A  B    A  B\n  P0    1  0    2  2\n  P1    1  1    1  2\n  P2    0  1    3  1\n  free  1  1",
     "options": [
-      "Safe: P1, P0, P2",
       "Safe: P1, P2, P0",
       "Safe: P0, P1, P2",
+      "Safe: P1, P0, P2",
       "Unsafe: no order works"
     ],
     "answer": "Safe: P1, P0, P2",
