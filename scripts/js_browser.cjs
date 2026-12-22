@@ -60,6 +60,11 @@ if (plainCrash) {
   process.on('unhandledRejection', (error) => consoleSays(error, 'Uncaught (in promise)'));
 }
 virtualConsole.on('jsdomError', (error) => {
+  if (/Not implemented: HTMLFormElement(\.prototype\.|'s )(requestSubmit|submit)/.test(String(error && error.message))) {
+    // A browser would send the form and load a new page, wiping this one: almost always a missing preventDefault().
+    process.stderr.write('\n@@card-browser the form was sent, so a browser would load a new page here: call event.preventDefault() in the submit handler\n');
+    process.exit(73);
+  }
   const cause = error && error.cause !== undefined ? error.cause : error;
   if (plainCrash) consoleSays(cause, 'Uncaught');
   setImmediate(() => {
@@ -70,8 +75,11 @@ virtualConsole.on('jsdomError', (error) => {
 const dom = new JSDOM(html, { url: ORIGIN, virtualConsole, pretendToBeVisual: true });
 const { window } = dom;
 
+// Node has its own versions of a few browser names. The page's must win for these, since they belong
+// to the page: its storage, and the events its elements dispatch (Node's Event can't reach jsdom's).
+const PAGE_OWNS = new Set(['localStorage', 'sessionStorage', 'navigator', 'Event', 'EventTarget', 'CustomEvent', 'FormData']);
 for (const name of Object.getOwnPropertyNames(window)) {
-  if (name in globalThis || name === 'undefined') continue;
+  if ((name in globalThis && !PAGE_OWNS.has(name)) || name === 'undefined') continue;
   Object.defineProperty(globalThis, name, {
     configurable: true,
     get: () => window[name],

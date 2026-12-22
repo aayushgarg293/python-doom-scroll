@@ -369,6 +369,24 @@ class Browser(unittest.TestCase):
         errors = browser(code, "<h1>Menu</h1>", error="TypeError", traceback=traceback)
         self.assertEqual(errors, [])
 
+    def test_local_storage_is_the_pages(self):
+        code = "localStorage.setItem('cups', 3);\nconsole.log(localStorage.getItem('cups'));"
+        self.assertEqual(browser(code, "<h1>Menu</h1>", output="3"), [])
+
+    def test_events_are_the_pages(self):
+        code = ("const add = document.querySelector('#add');\nadd.addEventListener('ping', () => console.log('pong'));\n"
+                "add.dispatchEvent(new Event('ping'));")
+        self.assertEqual(browser(code, '<button id="add">Add</button>', output="pong"), [])
+
+    def test_a_sent_form_means_a_new_page(self):
+        html = '<form>\n  <button>Send</button>\n</form>'
+        code = "const form = document.querySelector('form');\nform.addEventListener('submit', () => console.log('sent'));"
+        for expect in ({"output": "sent"}, {"error": "Error"}):
+            errors = browser(code, html, actions=[{"click": "button"}], **expect)
+            self.assertTrue(has(errors, "call event.preventDefault()"), errors)
+        prevented = code.replace("() => console.log('sent')", "(event) => event.preventDefault()")
+        self.assertEqual(browser(prevented, html, actions=[{"click": "button"}]), [])
+
     def test_clicking_something_that_isnt_there(self):
         errors = browser("console.log(1);", "<h1>Menu</h1>", actions=[{"click": "#add"}], output="1")
         self.assertTrue(has(errors, "nothing on the page matches #add"), errors)

@@ -412,6 +412,9 @@ def error_name(stderr: str) -> str:
     mark = JS_ERROR_MARK.findall(stderr)
     if mark:
         return mark[-1].strip()
+    browser = JS_BROWSER_MARK.findall(stderr)
+    if browser:  # not an error at all, but what the pretend browser couldn't do (it says what)
+        return browser[-1].strip()
     lines = [line for line in stderr.strip().splitlines() if line.strip()]
     if not lines:
         return ""
