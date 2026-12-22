@@ -197,6 +197,7 @@
     ],
     "answer": "Error",
     "error": "TypeError",
+    "traceback": "main.js:2\nconsole.log(student.address.city);\n                            ^\n\nTypeError: Cannot read properties of undefined (reading 'city')\n    at Object.<anonymous> (main.js:2:29)",
     "explanation": "student.address is a missing key, so it's undefined. Asking undefined for a key is a real crash: undefined has no keys at all.",
     "body": "Node says **TypeError: Cannot read properties of undefined (reading 'city')**. Read it backwards: it was reading `city` from something that was `undefined`. One missing key gives `undefined` quietly; asking *that* for a key crashes. The topic on errors shows how to catch crashes like this."
   },

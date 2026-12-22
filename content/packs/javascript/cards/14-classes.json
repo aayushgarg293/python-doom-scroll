@@ -213,6 +213,7 @@
     "code": "class Chai {\n  price = 15;\n  show() {\n    console.log(price);\n  }\n}\nnew Chai().show();",
     "fix": "class Chai {\n  price = 15;\n  show() {\n    console.log(this.price);\n  }\n}\nnew Chai().show();",
     "error": "ReferenceError",
+    "traceback": "main.js:4\n    console.log(price);\n                ^\n\nReferenceError: price is not defined\n    at Chai.show (main.js:4:17)\n    at Object.<anonymous> (main.js:7:12)",
     "explanation": "price = 15 makes a key on each object, not a variable. Inside show, a bare price is a name that was never made: ReferenceError. this.price reads the object's key.",
     "body": "Node says `ReferenceError: price is not defined`. The same slip in a constructor, `price = price`, doesn't crash; it just loses the value. Either way the cure is the same: inside a class, reach the object's own keys with `this.` every time."
   },

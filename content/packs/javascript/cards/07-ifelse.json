@@ -116,6 +116,7 @@
     "code": "const marks = 30;\nif (marks >= 40) {\n  console.log('Pass');\n} else (marks < 40) {\n  console.log('Fail');\n}",
     "fix": "const marks = 30;\nif (marks >= 40) {\n  console.log('Pass');\n} else {\n  console.log('Fail');\n}",
     "error": "SyntaxError",
+    "traceback": "main.js:4\n} else (marks < 40) {\n                    ^\n\nSyntaxError: Unexpected token '{'",
     "explanation": "else never takes a condition: it simply catches everything the if didn't. With (marks < 40) after it, JavaScript can't read the line, so it's a SyntaxError and not one line runs."
   },
   {

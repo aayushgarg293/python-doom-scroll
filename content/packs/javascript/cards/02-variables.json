@@ -116,6 +116,7 @@
     "note": "const means const",
     "code": "const total = 5;\ntotal = 6;\nconsole.log(total);",
     "error": "TypeError",
+    "traceback": "main.js:2\ntotal = 6;\n      ^\n\nTypeError: Assignment to constant variable.\n    at Object.<anonymous> (main.js:2:7)",
     "options": [
       "5",
       "6",
@@ -170,6 +171,7 @@
     "hook": "Using a variable one line too early. What happens?",
     "code": "console.log(trainSeats);\nlet trainSeats = 72;",
     "error": "ReferenceError",
+    "traceback": "main.js:1\nconsole.log(trainSeats);\n            ^\n\nReferenceError: Cannot access 'trainSeats' before initialization\n    at Object.<anonymous> (main.js:1:13)",
     "options": [
       "72",
       "0",
@@ -189,6 +191,7 @@
     "code": "const samosaPrice = 15;\nconst plates = 2;\nconsole.log(samosaPrize * plates);",
     "fix": "const samosaPrice = 15;\nconst plates = 2;\nconsole.log(samosaPrice * plates);",
     "error": "ReferenceError",
+    "traceback": "main.js:3\nconsole.log(samosaPrize * plates);\n            ^\n\nReferenceError: samosaPrize is not defined\n    at Object.<anonymous> (main.js:3:13)",
     "explanation": "Line 3 says samosaPrize with a z, but the box is called samosaPrice. To JavaScript that's an unknown name, so it stops with a ReferenceError."
   },
   {
@@ -295,6 +298,7 @@
     "code": "const cups = 2;\ncups = cups + 1;\nconsole.log(cups);",
     "fix": "let cups = 2;\ncups = cups + 1;\nconsole.log(cups);",
     "error": "TypeError",
+    "traceback": "main.js:2\ncups = cups + 1;\n     ^\n\nTypeError: Assignment to constant variable.\n    at Object.<anonymous> (main.js:2:6)",
     "explanation": "Line 2 is fine; the real mistake is on line 1. cups has to change, so it can't be a const. Make it with let.",
     "note": "the crash isn't the bug"
   },

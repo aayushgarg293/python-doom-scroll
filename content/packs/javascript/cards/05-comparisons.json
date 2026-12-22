@@ -36,6 +36,7 @@
     "note": "small t!",
     "code": "const isOpen = True;\nconsole.log(isOpen);",
     "error": "ReferenceError",
+    "traceback": "main.js:1\nconst isOpen = True;\n               ^\n\nReferenceError: True is not defined\n    at Object.<anonymous> (main.js:1:16)",
     "options": [
       "true",
       "True",

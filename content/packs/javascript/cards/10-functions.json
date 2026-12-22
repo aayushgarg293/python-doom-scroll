@@ -277,6 +277,7 @@
     "code": "function makeChai() {\n  const cups = 3;\n  console.log(cups, 'cups');\n}\nmakeChai();\nconsole.log(cups);",
     "output": "3 cups",
     "error": "ReferenceError",
+    "traceback": "main.js:6\nconsole.log(cups);\n            ^\n\nReferenceError: cups is not defined\n    at Object.<anonymous> (main.js:6:13)",
     "body": "Same rule as an `if`'s braces: a `let` or `const` made inside `{ }` lives only inside them. `cups` is a **local** variable of `makeChai`, gone once the function ends. So the last line stops with a ReferenceError: *cups is not defined*. Need the value outside? `return` it."
   },
   {
@@ -304,6 +305,7 @@
     "code": "function samosaBill(plates) {\n  const bill = plates * 15;\n  return bill;\n}\nconst total = samosaBill(4);\nconsole.log(bill);",
     "fix": "function samosaBill(plates) {\n  const bill = plates * 15;\n  return bill;\n}\nconst total = samosaBill(4);\nconsole.log(total);",
     "error": "ReferenceError",
+    "traceback": "main.js:6\nconsole.log(bill);\n            ^\n\nReferenceError: bill is not defined\n    at Object.<anonymous> (main.js:6:13)",
     "explanation": "bill lives only inside samosaBill and vanishes when it ends. The returned 60 was caught in total, so log total."
   },
   {
@@ -426,6 +428,7 @@
     ],
     "answer": "Error",
     "error": "ReferenceError",
+    "traceback": "main.js:1\nconsole.log(half(10));\n            ^\n\nReferenceError: Cannot access 'half' before initialization\n    at Object.<anonymous> (main.js:1:13)",
     "explanation": "Hoisting only lifts functions written with the word function. This arrow lives in a const, and a const isn't ready until its line runs.",
     "body": "Node says **ReferenceError: Cannot access 'half' before initialization**. The name is known, but its line hasn't run yet, so the box is still empty. Same rule as any `let` or `const`. Keep arrow functions above the lines that call them."
   },

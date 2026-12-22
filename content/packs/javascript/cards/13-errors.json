@@ -9,7 +9,8 @@
     "hook": "Red error text isn't scary. Here's how to read it.",
     "code": "const chaiCount = 3;\nconsole.log(chaiCont);",
     "error": "ReferenceError",
-    "body": "When code crashes, Node prints a few lines. The first ends in `main.js:2`: line 2. Below it, that line again, with a `^` under the spot. Then the key line: `ReferenceError: chaiCont is not defined`. Before the colon is the error's **name**, the kind of problem. After it, the **message** says what exactly. Skip the `at ...` lines below."
+    "traceback": "main.js:2\nconsole.log(chaiCont);\n            ^\n\nReferenceError: chaiCont is not defined\n    at Object.<anonymous> (main.js:2:13)",
+    "body": "When code crashes, Node prints a few lines. The first ends in `main.js:2`: line 2. Below it, that line again, with a `^` under the spot. Then the key line: `ReferenceError: chaiCont is not defined`. Before the colon is the error's **name**, the kind of problem. After it, the **message** says what exactly. Skip the `at` lines below, for now."
   },
   {
     "id": "js-errors-002",
@@ -28,6 +29,19 @@
     "explanation": "A SyntaxError is broken grammar, like a missing quote. Node reads the whole file first, so it refuses before running anything. A ReferenceError (unknown name) or TypeError (wrong kind of value) strikes while the code runs."
   },
   {
+    "id": "js-errors-031",
+    "type": "syntax",
+    "topic": "errors",
+    "level": 1,
+    "doodle": "idea",
+    "note": "line 1 never ran!",
+    "hook": "A SyntaxError has no at lines. Nothing had run yet.",
+    "code": "console.log('Order in');\nconst cups = 2;\nconsole.log(cups +);",
+    "error": "SyntaxError",
+    "traceback": "main.js:3\nconsole.log(cups +);\n                  ^\n\nSyntaxError: Unexpected token ')'",
+    "body": "Node reads your whole file before it runs any of it. If a line makes no sense, like `cups +` with nothing after the plus, it stops right there: a **SyntaxError**. Not even line 1 prints. There are no `at` lines either, since no code was running yet. The `^` shows where reading got stuck."
+  },
+  {
     "id": "js-errors-003",
     "type": "predict",
     "topic": "errors",
@@ -42,6 +56,7 @@
     ],
     "answer": "Error",
     "error": "TypeError",
+    "traceback": "main.js:3\nconsole.log(third.toUpperCase());\n                  ^\n\nTypeError: Cannot read properties of undefined (reading 'toUpperCase')\n    at Object.<anonymous> (main.js:3:19)",
     "explanation": "cart only has positions 0 and 1, so cart[2] is undefined. undefined has no properties at all, so asking it for toUpperCase is a TypeError.",
     "body": "Node says `Cannot read properties of undefined (reading 'toUpperCase')`, the most common TypeError of all. Read it as: something was `undefined`, and you asked it for `toUpperCase`. So look just before that dot: what was undefined? Here, `third`. A **TypeError** means a value was the wrong kind for the job."
   },
@@ -60,7 +75,51 @@
     ],
     "answer": "order.items",
     "error": "TypeError",
+    "traceback": "main.js:2\nconsole.log(order.items.length);\n                        ^\n\nTypeError: Cannot read properties of undefined (reading 'length')\n    at Object.<anonymous> (main.js:2:25)",
     "explanation": "The message names what was being read: length. It was read from the thing just before it, order.items, which is undefined because the key is item, with no s."
+  },
+  {
+    "id": "js-errors-028",
+    "type": "syntax",
+    "topic": "errors",
+    "level": 1,
+    "doodle": "arrow",
+    "note": "top line: where it broke",
+    "hook": "Under the error, the at lines are a trail back.",
+    "code": "function addTip(bill) {\n  return bill + tip;\n}\nconsole.log(addTip(100));",
+    "error": "ReferenceError",
+    "traceback": "main.js:2\n  return bill + tip;\n                ^\n\nReferenceError: tip is not defined\n    at addTip (main.js:2:17)\n    at Object.<anonymous> (main.js:4:13)",
+    "body": "Each `at` line under the error is one step back. The first, `at addTip (main.js:2:17)`, is where it broke: inside `addTip`, line 2, character 17. The next is the line that called `addTip`: line 4. So the trail runs from the crash back to where it all started."
+  },
+  {
+    "id": "js-errors-029",
+    "type": "quiz",
+    "topic": "errors",
+    "level": 1,
+    "doodle": "question",
+    "hook": "Two functions deep. Which line started it all?",
+    "code": "const cost = (dish) => dish.price;\nconst pay = (dish) => cost(dish);\nconsole.log(pay(null));",
+    "error": "TypeError",
+    "traceback": "main.js:1\nconst cost = (dish) => dish.price;\n                            ^\n\nTypeError: Cannot read properties of null (reading 'price')\n    at cost (main.js:1:29)\n    at pay (main.js:2:23)\n    at Object.<anonymous> (main.js:3:13)",
+    "options": [
+      "Line 1",
+      "Line 2",
+      "Line 3"
+    ],
+    "answer": "Line 3",
+    "explanation": "The last at line is the start of the trail: main.js:3, where pay(null) was called. The first at line, line 1, is only where it finally broke."
+  },
+  {
+    "id": "js-errors-030",
+    "type": "truefalse",
+    "topic": "errors",
+    "level": 1,
+    "hook": "Object.<anonymous> is the name of a mistake in your code.",
+    "code": "const order = null;\nconsole.log(order.dish);",
+    "error": "TypeError",
+    "traceback": "main.js:2\nconsole.log(order.dish);\n                  ^\n\nTypeError: Cannot read properties of null (reading 'dish')\n    at Object.<anonymous> (main.js:2:19)",
+    "answer": "False",
+    "explanation": "It's Node's name for the top level of your file: the code that isn't inside any function. Every trail of at lines ends there."
   },
   {
     "id": "js-errors-005",
@@ -222,6 +281,7 @@
     "code": "const text = '{dish: \"dosa\"}';\nconst order = JSON.parse(text);\nconsole.log(order.dish);",
     "fix": "const text = '{\"dish\": \"dosa\"}';\nconst order = JSON.parse(text);\nconsole.log(order.dish);",
     "error": "SyntaxError",
+    "traceback": "<anonymous_script>:1\n{dish: \"dosa\"}\n ^\n\nSyntaxError: Expected property name or '}' in JSON at position 1 (line 1 column 2)\n    at JSON.parse (<anonymous>)\n    at Object.<anonymous> (main.js:2:20)",
     "explanation": "JavaScript objects can leave keys bare, but JSON can't: dish needs double quotes. The crash shows up on line 2, where JSON.parse reads the text, but the broken text is on line 1."
   },
   {
@@ -233,6 +293,7 @@
     "hook": "Make your own error, on purpose, with throw.",
     "code": "const chaiLeft = 0;\nif (chaiLeft === 0) {\n  throw new Error('Out of chai');\n}\nconsole.log('Pouring');",
     "error": "Error",
+    "traceback": "main.js:3\n  throw new Error('Out of chai');\n  ^\n\nError: Out of chai\n    at Object.<anonymous> (main.js:3:9)",
     "body": "`throw` stops the program on purpose, just like a crash. `new Error('Out of chai')` makes a fresh error object holding your message, and Node shows `Error: Out of chai`. (`new` builds things; more on it with classes in topic 14.) Throw when your program meets something it shouldn't carry on with."
   },
   {
@@ -278,6 +339,7 @@
     "code": "function pour(cups, left) {\n  if (cups < left) {\n    throw new Error('Not enough');\n  }\n  return left - cups;\n}\nconsole.log(pour(2, 5));",
     "fix": "function pour(cups, left) {\n  if (cups > left) {\n    throw new Error('Not enough');\n  }\n  return left - cups;\n}\nconsole.log(pour(2, 5));",
     "error": "Error",
+    "traceback": "main.js:3\n    throw new Error('Not enough');\n    ^\n\nError: Not enough\n    at pour (main.js:3:11)\n    at Object.<anonymous> (main.js:7:13)",
     "explanation": "The check is backwards: cups < left is true when there's plenty, so it throws on a good order. Throw only when cups > left, when more is asked than the pot holds."
   },
   {

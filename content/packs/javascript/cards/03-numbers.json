@@ -245,6 +245,7 @@
     "code": "const bill = 104.7;\nconst rounded = Math.Round(bill);\nconsole.log(rounded);",
     "fix": "const bill = 104.7;\nconst rounded = Math.round(bill);\nconsole.log(rounded);",
     "error": "TypeError",
+    "traceback": "main.js:2\nconst rounded = Math.Round(bill);\n                     ^\n\nTypeError: Math.Round is not a function\n    at Object.<anonymous> (main.js:2:22)",
     "explanation": "JavaScript cares about capitals. Math.round has a small r. Math.Round doesn't exist, and trying to run something that doesn't exist is a TypeError."
   },
   {

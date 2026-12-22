@@ -33,6 +33,7 @@
     "hook": "Riya's chai, in single quotes. What could go wrong?",
     "code": "console.log('Riya's chai');",
     "error": "SyntaxError",
+    "traceback": "main.js:1\nconsole.log('Riya's chai');\n            ^^^^^^\n\nSyntaxError: missing ) after argument list",
     "options": [
       "Riya's chai",
       "Riyas chai",
@@ -221,6 +222,7 @@
     "code": "const name = 'Meera';\nconst size = name.length();\nconsole.log(size);",
     "fix": "const name = 'Meera';\nconst size = name.length;\nconsole.log(size);",
     "error": "TypeError",
+    "traceback": "main.js:2\nconst size = name.length();\n                  ^\n\nTypeError: name.length is not a function\n    at Object.<anonymous> (main.js:2:19)",
     "explanation": ".length is a fact you read, so it takes no brackets. The () tried to run it like an action, and JavaScript stopped with a TypeError.",
     "body": "A **TypeError** means a value was the wrong kind for the job. Node says `name.length is not a function`: a **function** is something you run with `()`, and the number 5 isn't one."
   },
@@ -320,6 +322,7 @@
     "code": "const name = 'arjun';\nconst loud = name.toUppercase();\nconsole.log(loud);",
     "fix": "const name = 'arjun';\nconst loud = name.toUpperCase();\nconsole.log(loud);",
     "error": "TypeError",
+    "traceback": "main.js:2\nconst loud = name.toUppercase();\n                  ^\n\nTypeError: name.toUppercase is not a function\n    at Object.<anonymous> (main.js:2:19)",
     "explanation": "JavaScript is fussy about capitals: the method is toUpperCase, with a capital C. toUppercase doesn't exist, so trying to run it is a TypeError."
   },
   {

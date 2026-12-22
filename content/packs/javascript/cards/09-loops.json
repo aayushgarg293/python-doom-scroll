@@ -442,6 +442,7 @@
     "hook": "A counting loop made with const. What happens?",
     "code": "for (const i = 0; i < 3; i++) {\n  console.log(i);\n}",
     "error": "TypeError",
+    "traceback": "main.js:1\nfor (const i = 0; i < 3; i++) {\n                          ^\n\nTypeError: Assignment to constant variable.\n    at Object.<anonymous> (main.js:1:27)",
     "options": [
       "0\n1\n2",
       "1\n2\n3",

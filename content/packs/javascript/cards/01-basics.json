@@ -145,6 +145,7 @@
     "note": "look at the C!",
     "code": "Console.log('Hello');",
     "error": "ReferenceError",
+    "traceback": "main.js:1\nConsole.log('Hello');\n^\n\nReferenceError: Console is not defined\n    at Object.<anonymous> (main.js:1:1)",
     "options": [
       "Hello",
       "Console.log",
@@ -164,6 +165,7 @@
     "note": "count the quotes",
     "code": "console.log('Chai');\nconsole.log('Samosa);",
     "error": "SyntaxError",
+    "traceback": "main.js:2\nconsole.log('Samosa);\n            ^^^^^^^^^\n\nSyntaxError: Invalid or unexpected token",
     "options": [
       "Chai",
       "Chai\nSamosa",

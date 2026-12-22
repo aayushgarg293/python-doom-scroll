@@ -261,6 +261,7 @@
     "code": "const load = async (text) =>\n  JSON.parse(text);\ntry {\n  load('chai, 2');\n} catch (error) {\n  console.log('Bad order');\n}",
     "fix": "const load = async (text) =>\n  JSON.parse(text);\ntry {\n  await load('chai, 2');\n} catch (error) {\n  console.log('Bad order');\n}",
     "error": "SyntaxError",
+    "traceback": "<anonymous_script>:1\nchai, 2\n^\n\nSyntaxError: Unexpected token 'c', \"chai, 2\" is not valid JSON\n    at JSON.parse (<anonymous>)\n    at load (main.js:2:8)\n    at Object.<anonymous> (main.js:4:3)",
     "explanation": "Without await, load's failure stays tucked inside the promise it hands back, so nothing crashes inside try. Node finds that rejected promise afterwards, with no one handling it, and stops. With await, the failure lands inside try."
   },
   {

@@ -5,9 +5,12 @@ SQL on the pack picker. Each pack keeps its own progress. The writers work from
 this file, so change it here first.
 
 **Status:** plan approved by Aayush. All five waves are written: topics
-1–16 (473 cards, including the five project series, 33 parts) and 93 facts,
-566 cards in all, every one run on Node 26. The pack is on the pack picker.
-Next, once it has been used for a while: the browser stage (see the end).
+1–16 (477 cards, including the five project series, 33 parts) and 93 facts,
+570 cards in all, every one run on Node 26. The pack is on the pack picker.
+After wave 5: "Node says" (rule 11), the crash message Node prints, on 30
+cards, with four new topic-13 cards on reading it (the `at` trail,
+`Object.<anonymous>`, why a SyntaxError has no trail). Next, once it has
+been used for a while: the browser stage (see the end).
 
 ## Who it's for
 
