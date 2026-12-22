@@ -21,7 +21,8 @@
     "data/matches.sql",
     "data/exams.sql",
     "data/practice.sql",
-    "data/topups.sql"
+    "data/topups.sql",
+    "data/staff.sql"
   ],
   "topics": [
     {
@@ -273,6 +274,26 @@
         "peacock",
         "gulabi"
       ]
+    },
+    {
+      "id": "trees",
+      "title": "Trees and recursive queries",
+      "order": 26,
+      "colors": [
+        "mint",
+        "neel",
+        "haldi"
+      ]
+    },
+    {
+      "id": "bulk",
+      "title": "Changing data in bulk",
+      "order": 27,
+      "colors": [
+        "gulabi",
+        "cobalt",
+        "peacock"
+      ]
     }
   ],
   "sprinkleTopics": [
@@ -324,6 +345,8 @@
     "cards/23-dates.json",
     "cards/24-moving.json",
     "cards/25-streaks.json",
+    "cards/26-trees.json",
+    "cards/27-bulk.json",
     "cards/history.json",
     "cards/world.json"
   ],

@@ -35,12 +35,14 @@ import pivot from './cards/22-pivot.json';
 import dates from './cards/23-dates.json';
 import moving from './cards/24-moving.json';
 import streaks from './cards/25-streaks.json';
+import trees from './cards/26-trees.json';
+import bulk from './cards/27-bulk.json';
 import history from './cards/history.json';
 import world from './cards/world.json';
 
 const sqlPack: Pack = {
   manifest: manifest as PackManifest,
-  cards: [...meet, ...select, ...where, ...orderby, ...aggregates, ...groupby, ...nullCards, ...joins, ...changing, ...create, ...subqueries, ...caseCards, ...combining, ...morejoins, ...withCards, ...ranking, ...running, ...text, ...design, ...transactions, ...results, ...bill, ...league, ...health, ...pivot, ...dates, ...moving, ...streaks, ...history, ...world] as Card[],
+  cards: [...meet, ...select, ...where, ...orderby, ...aggregates, ...groupby, ...nullCards, ...joins, ...changing, ...create, ...subqueries, ...caseCards, ...combining, ...morejoins, ...withCards, ...ranking, ...running, ...text, ...design, ...transactions, ...results, ...bill, ...league, ...health, ...pivot, ...dates, ...moving, ...streaks, ...trees, ...bulk, ...history, ...world] as Card[],
   tables,
 };
 

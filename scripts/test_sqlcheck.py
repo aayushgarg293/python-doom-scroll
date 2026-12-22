@@ -178,6 +178,35 @@ class Rules(unittest.TestCase):
         rows = code.replace("GROUPS", "ROWS")
         self.assertEqual(syntax(rows, "id | s\n1 | 172\n2 | 317"), [])
 
+    def test_runaway_recursion_fails_instead_of_hanging(self):
+        code = "WITH RECURSIVE n (i) AS (\n  SELECT 1 UNION ALL\n  SELECT i + 1 FROM n)\nSELECT COUNT(*) AS c FROM n;"
+        self.assertTrue(has(syntax(code, "c\n1"), "without finishing"))
+
+    def test_staff_tree_walks_in_every_database(self):
+        code = ("WITH RECURSIVE up (id, name, depth) AS (\n  SELECT id, name, 1 FROM staff\n  WHERE boss_id IS NULL\n"
+                "  UNION ALL SELECT s.id, s.name, depth + 1\n  FROM staff AS s JOIN up ON s.boss_id = up.id)\n"
+                "SELECT MAX(depth) AS deepest FROM up;")
+        self.assertEqual(syntax(code, "deepest\n4"), [])
+
+    def test_mysql_traps_in_bulk_changes(self):
+        same = "DELETE FROM orders\nWHERE qty < (SELECT MAX(qty)\n  FROM orders);\nSELECT COUNT(*) AS n FROM orders;"
+        self.assertTrue(has(syntax(same, "n\n1"), "reads the table being changed"))
+        other = "DELETE FROM orders\nWHERE item_id IN (SELECT id\n  FROM menu WHERE category = 'Drink');\nSELECT COUNT(*) AS n FROM orders;"
+        self.assertEqual(syntax(other, "n\n4"), [])
+        path = ("WITH RECURSIVE t (id, path) AS (\n  SELECT id, name FROM staff WHERE id = 1\n  UNION ALL SELECT s.id, CONCAT(path, '>', s.name)\n"
+                "  FROM staff AS s JOIN t ON s.boss_id = t.id)\nSELECT COUNT(*) AS n FROM t;")
+        self.assertTrue(has(syntax(path, "n\n7"), "WITH RECURSIVE"))
+
+    def test_upserts_and_update_from_need_a_quirk(self):
+        upsert = ("CREATE TABLE stock (item VARCHAR(9) PRIMARY KEY, n INTEGER);\nINSERT INTO stock VALUES ('Chai', 1);\n"
+                  "INSERT INTO stock VALUES ('Chai', 5)\n  ON CONFLICT (item) DO UPDATE\n  SET n = stock.n + excluded.n;\nSELECT n FROM stock;")
+        self.assertTrue(has(syntax(upsert, "n\n6"), "ON CONFLICT"))
+        self.assertEqual(syntax(upsert, "n\n6", quirk="MySQL writes ON DUPLICATE KEY UPDATE."), [])
+        joined = "UPDATE menu SET price = o.qty\nFROM orders AS o\nWHERE o.item_id = menu.id AND o.id = 1;\nSELECT price FROM menu WHERE id = 1;"
+        self.assertTrue(has(syntax(joined, "price\n2"), "UPDATE ... FROM"))
+        sub = "UPDATE menu SET price = (\n  SELECT qty FROM orders WHERE id = 1)\nWHERE id = 1;\nSELECT price FROM menu WHERE id = 1;"
+        self.assertEqual(syntax(sub, "price\n2"), [])
+
     def test_filter_needs_a_quirk(self):
         code = "SELECT COUNT(*) FILTER (\n  WHERE city = 'Pune') AS pune\nFROM students;"
         self.assertTrue(has(syntax(code, "pune\n2"), "FILTER"), "FILTER")

@@ -10,7 +10,7 @@ bulk**, SQL's **sharp corners**, and a look **inside** the database at how a
 query really runs. It ends with mini projects. The writers work from this
 file, so change it here first.
 
-**Status:** approved (open questions answered with the defaults below). Waves 10–11 are written: topics 22–25 (89 cards) and 16 facts, 725 cards in the pack.
+**Status:** approved (open questions answered with the defaults below). Waves 10–11 are written: topics 22–25 (89 cards) and 16 facts, 725 cards in the pack. Wave 12 (topics 26–27) is being written.
 
 ## What stays the same
 
@@ -113,6 +113,12 @@ file, so change it here first.
     SQLite and DuckDB; MySQL writes `ON DUPLICATE KEY UPDATE`. Allowed only
     with a quirk. `UPDATE ... FROM` likewise (MySQL joins instead); an UPDATE
     with a subquery works everywhere.
+    MySQL also refuses an UPDATE or DELETE whose subquery reads the table
+    being changed, and `RETURNING` and `MERGE`; the checker flags all three.
+  - Text paths in a recursive query (wave 12): `CONCAT(path, ' > ', name)`
+    inside `WITH RECURSIVE` runs in SQLite and DuckDB, but PostgreSQL wants the
+    start part's type cast and MySQL cuts the text to the start part's length.
+    Only on a quirk card; depth numbers work everywhere.
   - `IS DISTINCT FROM` (wave 13): MySQL writes `<=>`. Allowed only with a
     quirk.
 
