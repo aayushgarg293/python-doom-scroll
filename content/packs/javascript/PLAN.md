@@ -560,12 +560,16 @@ with the page itself on the card.
   usual. Everything from stage 1 still works (Node says, traces, `seed`).
 - **Clicks and typing:** `actions`, run in order after the script: `{"click":
   "#add"}` clicks the element, `{"type": "Riya", "into": "#name"}` sets an
-  input's value and fires its `input` event. Shown like `stdin`: "You type
-  Riya into #name, then click #add". At most 4.
+  input's value and fires its `input` event. Shown under the code: "Then you
+  type Riya into #name, then click #add". At most 4. An error in a handler
+  is a crash, as in stage 1.
 - **The page afterwards:** `page`, the body's HTML once the script and the
   actions have run (the `<script>` tag left out), checked exactly. Shown as
   "THE PAGE NOW" under the code (after the answer on predict cards). Answers
   are still what `console.log` prints, so every card is checked the same way.
+- **Crashes:** a `traceback` is what the browser's console says ("Uncaught
+  TypeError: …" and the `at` lines in the card's own code), shown under "The
+  console says", since that's where a page's errors go.
 - **fetch:** `fetch('menu.json')` gets the card's own file, the way a small
   web server would; a missing file is a 404. Nothing goes out to the internet,
   so no API keys and no surprises.
@@ -617,6 +621,7 @@ open the page in a browser.
 | 7 | 20 Events, 21 fetch & JSON | 50 + 10 facts |
 | 8 | 22 Mini projects | 20 + 4 facts |
 
-Engine work first: jsdom in the checker (a dev dependency, so CI installs it
-before the card checks), `actions` and `page`, the fetch stand-in, and in the
-app the page's files shown as code, the actions line and "THE PAGE NOW".
+Engine work (done before wave 6): jsdom in the checker (a dev dependency, so
+CI installs it before the card checks), `actions` and `page`, the fetch
+stand-in, console-style crashes, and in the app the page's files shown as
+code, the actions line and "THE PAGE NOW".
