@@ -1,1 +1,336 @@
-[]
+[
+  {
+    "id": "sql-moving-001",
+    "type": "syntax",
+    "topic": "moving",
+    "level": 3,
+    "doodle": "cricket",
+    "hook": "Add up only the last three innings, sliding down the list.",
+    "code": "SELECT id, runs,\n  SUM(runs) OVER (\n  ORDER BY id\n  ROWS BETWEEN 2 PRECEDING\n  AND CURRENT ROW) AS last3\nFROM matches\nORDER BY id;",
+    "output": "id | runs | last3\n1 | 172 | 172\n2 | 145 | 317\n3 | 188 | 505\n4 | 160 | 493\n5 | 201 | 549\n6 | 133 | 494\n7 | 149 | 483",
+    "body": "A **frame** says which rows a window looks at. `ROWS BETWEEN 2 PRECEDING AND CURRENT ROW` means this row and the two before it (*preceding* means coming before). So each total covers just the last three innings: row 4 is 145 + 188 + 160 = 493. As you go down, the frame slides along with you."
+  },
+  {
+    "id": "sql-moving-002",
+    "type": "quiz",
+    "topic": "moving",
+    "level": 3,
+    "doodle": "question",
+    "hook": "2 PRECEDING AND CURRENT ROW: how many rows fit in that frame?",
+    "options": [
+      "Up to 3: this row and two before",
+      "Exactly 2: the two rows before",
+      "Every row before this one",
+      "Just this row"
+    ],
+    "answer": "Up to 3: this row and two before",
+    "explanation": "CURRENT ROW counts too, so it's two rows back plus this one: three in all. Near the top there are fewer rows to reach."
+  },
+  {
+    "id": "sql-moving-003",
+    "type": "predict",
+    "topic": "moving",
+    "level": 3,
+    "doodle": "samosa",
+    "hook": "This dish plus the one before it. What's each pair worth?",
+    "code": "SELECT item, SUM(price) OVER (\n  ORDER BY id\n  ROWS BETWEEN 1 PRECEDING\n  AND CURRENT ROW) AS pair\nFROM menu WHERE id <= 3\nORDER BY id;",
+    "options": [
+      "item | pair\nChai | 15\nSamosa | 35\nVada Pav | 45",
+      "item | pair\nChai | 15\nSamosa | 35\nVada Pav | 60",
+      "item | pair\nChai | NULL\nSamosa | 35\nVada Pav | 45",
+      "item | pair\nChai | 15\nSamosa | 20\nVada Pav | 25"
+    ],
+    "answer": "item | pair\nChai | 15\nSamosa | 35\nVada Pav | 45",
+    "explanation": "Each frame holds this dish and the one before: Samosa is 15 + 20 = 35, Vada Pav 20 + 25 = 45. Chai has nothing before it, so just 15."
+  },
+  {
+    "id": "sql-moving-004",
+    "type": "syntax",
+    "topic": "moving",
+    "level": 3,
+    "doodle": "cricket",
+    "note": "one big score can't fool it",
+    "hook": "The average of the last three innings, row after row.",
+    "code": "SELECT id, runs, ROUND(AVG(runs)\n  OVER (ORDER BY id\n  ROWS BETWEEN 2 PRECEDING\n  AND CURRENT ROW), 1) AS avg3\nFROM matches\nORDER BY id;",
+    "output": "id | runs | avg3\n1 | 172 | 172\n2 | 145 | 158.5\n3 | 188 | 168.3\n4 | 160 | 164.3\n5 | 201 | 183\n6 | 133 | 164.7\n7 | 149 | 161",
+    "body": "Swap SUM for AVG and you get a **moving average**: each row averages its own frame, the last three innings. It moves with you down the table. One huge score nudges it but can't fling it, so it shows the trend rather than the luck. The top rows have fewer innings to use: row 2 averages just two, 158.5."
+  },
+  {
+    "id": "sql-moving-005",
+    "type": "predict",
+    "topic": "moving",
+    "level": 3,
+    "doodle": "cricket",
+    "note": "no NULLs, just fewer rows",
+    "hook": "Only three Tigers innings. What does the very first one average?",
+    "code": "SELECT id, ROUND(AVG(runs)\n  OVER (ORDER BY id\n  ROWS BETWEEN 2 PRECEDING\n  AND CURRENT ROW), 1) AS avg3\nFROM matches WHERE team = 'Tigers'\nORDER BY id;",
+    "options": [
+      "id | avg3\n1 | 172\n4 | 166\n7 | 160.3",
+      "id | avg3\n1 | NULL\n4 | NULL\n7 | 160.3",
+      "id | avg3\n1 | 57.3\n4 | 110.7\n7 | 160.3",
+      "Error"
+    ],
+    "answer": "id | avg3\n1 | 172\n4 | 166\n7 | 160.3",
+    "explanation": "A frame just uses the rows it can reach. Innings 1 has only itself (172), innings 4 averages two (166), and only innings 7 has a full three: 160.3."
+  },
+  {
+    "id": "sql-moving-006",
+    "type": "quiz",
+    "topic": "moving",
+    "level": 3,
+    "hook": "Which window averages only the latest three innings?",
+    "options": [
+      "OVER (ORDER BY id ROWS BETWEEN 2 PRECEDING AND CURRENT ROW)",
+      "OVER (ORDER BY id)",
+      "OVER ()",
+      "OVER (PARTITION BY id)"
+    ],
+    "answer": "OVER (ORDER BY id ROWS BETWEEN 2 PRECEDING AND CURRENT ROW)",
+    "explanation": "ORDER BY id alone averages every innings so far, not the last three. OVER () averages all of them. Only the ROWS frame stops two rows back."
+  },
+  {
+    "id": "sql-moving-007",
+    "type": "bug",
+    "topic": "moving",
+    "level": 3,
+    "doodle": "bug",
+    "hook": "A last-three-innings total that quietly sneaks in a fourth.",
+    "code": "SELECT id, SUM(runs) OVER (\n  ORDER BY id\n  ROWS BETWEEN 3 PRECEDING\n  AND CURRENT ROW) AS last3\nFROM matches\nORDER BY id;",
+    "fix": "SELECT id, SUM(runs) OVER (\n  ORDER BY id\n  ROWS BETWEEN 2 PRECEDING\n  AND CURRENT ROW) AS last3\nFROM matches\nORDER BY id;",
+    "output": "id | last3\n1 | 172\n2 | 317\n3 | 505\n4 | 665\n5 | 694\n6 | 682\n7 | 643",
+    "explanation": "3 PRECEDING reaches three rows back, and the current row makes four. For the last three, reach back two: row 4 should be 145 + 188 + 160 = 493, not 665."
+  },
+  {
+    "id": "sql-moving-008",
+    "type": "order",
+    "topic": "moving",
+    "level": 3,
+    "hook": "Last three innings, with the Kings left out. Put it in order.",
+    "code": "SELECT id, SUM(runs) OVER (\n  ORDER BY id\n  ROWS BETWEEN 2 PRECEDING\n  AND CURRENT ROW) AS last3\nFROM matches\nWHERE team <> 'Kings'\nORDER BY id",
+    "output": "id | last3\n1 | 172\n3 | 360\n4 | 520\n6 | 481\n7 | 442",
+    "explanation": "Inside OVER, ORDER BY lines the rows up first, then the ROWS frame says how far back to reach. FROM, WHERE and the result's own ORDER BY follow as always."
+  },
+  {
+    "id": "sql-moving-009",
+    "type": "quiz",
+    "topic": "moving",
+    "level": 3,
+    "doodle": "idea",
+    "hook": "Why would anyone average only the last few innings?",
+    "options": [
+      "To smooth out one lucky or unlucky game",
+      "To make the query run faster",
+      "Because AVG can't handle many rows",
+      "To skip innings with NULL runs"
+    ],
+    "answer": "To smooth out one lucky or unlucky game",
+    "explanation": "One 201 makes a team look brilliant for a day. Averaging the last few shows the trend: is their form going up or down? Share price charts often draw one."
+  },
+  {
+    "id": "sql-moving-010",
+    "type": "syntax",
+    "topic": "moving",
+    "level": 3,
+    "doodle": "chai",
+    "note": "rows, not days!",
+    "hook": "Riya's camp minutes: a tally that remembers, and one that forgets.",
+    "code": "SELECT day, SUM(minutes) OVER (\n  ORDER BY day) AS total,\n  SUM(minutes) OVER (ORDER BY day\n  ROWS BETWEEN 1 PRECEDING AND\n  CURRENT ROW) AS last2\nFROM practice WHERE student_id = 1\nORDER BY day;",
+    "output": "day | total | last2\n1 | 30 | 30\n2 | 75 | 75\n3 | 95 | 65\n5 | 135 | 60\n6 | 185 | 90",
+    "body": "Two windows. `total` is a running total: it never forgets, so it only grows. `last2` is a moving total over two sessions: it drops the oldest as it goes. On day 5, Riya has 135 minutes in all but 60 in her last two sessions (20 + 40). Frames count rows, so days 3 and 5 are neighbours."
+  },
+  {
+    "id": "sql-moving-011",
+    "type": "predict",
+    "topic": "moving",
+    "level": 3,
+    "doodle": "samosa",
+    "hook": "Look one dish back and one dish ahead. Which price is biggest?",
+    "code": "SELECT id, MAX(price) OVER (\n  ORDER BY id\n  ROWS BETWEEN 1 PRECEDING\n  AND 1 FOLLOWING) AS near_max\nFROM menu WHERE id <= 4\nORDER BY id;",
+    "options": [
+      "id | near_max\n1 | 20\n2 | 25\n3 | 60\n4 | 60",
+      "id | near_max\n1 | 15\n2 | 20\n3 | 25\n4 | 60",
+      "id | near_max\n1 | 20\n2 | 25\n3 | 60\n4 | NULL",
+      "id | near_max\n1 | 60\n2 | 60\n3 | 60\n4 | 60"
+    ],
+    "answer": "id | near_max\n1 | 20\n2 | 25\n3 | 60\n4 | 60",
+    "explanation": "FOLLOWING means coming after, so the frame is the dish before, this one and the dish after. Vada Pav (3) sees 20, 25 and 60. Masala Dosa (4) is last here, so just 25 and 60."
+  },
+  {
+    "id": "sql-moving-012",
+    "type": "syntax",
+    "topic": "moving",
+    "level": 3,
+    "doodle": "cricket",
+    "hook": "A moving average for each team that never mixes the teams up.",
+    "code": "SELECT team, runs, ROUND(AVG(runs)\n  OVER (PARTITION BY team\n  ORDER BY id ROWS BETWEEN\n  1 PRECEDING AND CURRENT ROW), 1)\n  AS avg2\nFROM matches\nORDER BY team, id;",
+    "output": "team | runs | avg2\nKings | 145 | 145\nKings | 201 | 173\nRiders | 188 | 188\nRiders | 133 | 160.5\nTigers | 172 | 172\nTigers | 160 | 166\nTigers | 149 | 154.5",
+    "body": "Add `PARTITION BY team` and each team gets its own sliding frame. A frame never reaches into another team's pile, so the Kings' first innings is just 145, with no Tigers runs mixed in. Each row averages that team's last two innings: the Tigers slide from 172 to 166 to 154.5."
+  },
+  {
+    "id": "sql-moving-013",
+    "type": "predict",
+    "topic": "moving",
+    "level": 3,
+    "doodle": "question",
+    "hook": "Riya from day 3 on: minutes in her last two sessions?",
+    "code": "SELECT day, SUM(minutes) OVER (\n  ORDER BY day ROWS BETWEEN\n  1 PRECEDING AND CURRENT ROW)\n  AS last2\nFROM practice\nWHERE student_id = 1 AND day > 2\nORDER BY day;",
+    "options": [
+      "day | last2\n3 | 20\n5 | 60\n6 | 90",
+      "day | last2\n3 | 65\n5 | 60\n6 | 90",
+      "day | last2\n3 | 20\n5 | 40\n6 | 50",
+      "day | last2\n3 | 20\n5 | 60\n6 | 110"
+    ],
+    "answer": "day | last2\n3 | 20\n5 | 60\n6 | 90",
+    "explanation": "WHERE runs before any window, so day 2 is already gone and day 3's frame holds only itself: 20. Then day 5 is 20 + 40, and day 6 is 40 + 50."
+  },
+  {
+    "id": "sql-moving-014",
+    "type": "syntax",
+    "topic": "moving",
+    "level": 3,
+    "doodle": "arrow",
+    "hook": "Copy each team's opening innings onto every one of its rows.",
+    "code": "SELECT team, runs,\n  FIRST_VALUE(runs) OVER (\n  PARTITION BY team\n  ORDER BY id) AS opener\nFROM matches\nORDER BY team, id;",
+    "output": "team | runs | opener\nKings | 145 | 145\nKings | 201 | 145\nRiders | 188 | 188\nRiders | 133 | 188\nTigers | 172 | 172\nTigers | 160 | 172\nTigers | 149 | 172",
+    "body": "`FIRST_VALUE(runs)` fetches `runs` from the first row of the frame. With `ORDER BY id`, that's each team's first innings of the league, written beside every innings. No frame needed: the usual frame always starts at the team's first row. Now each innings can be held up against how the team began."
+  },
+  {
+    "id": "sql-moving-015",
+    "type": "predict",
+    "topic": "moving",
+    "level": 3,
+    "doodle": "star",
+    "hook": "Each team's innings, sorted big to small. What comes first?",
+    "code": "SELECT id, FIRST_VALUE(runs)\n  OVER (PARTITION BY team\n  ORDER BY runs DESC) AS best\nFROM matches\nWHERE team <> 'Tigers'\nORDER BY id;",
+    "options": [
+      "id | best\n2 | 201\n3 | 188\n5 | 201\n6 | 188",
+      "id | best\n2 | 145\n3 | 188\n5 | 145\n6 | 188",
+      "id | best\n2 | 145\n3 | 188\n5 | 201\n6 | 133",
+      "id | best\n2 | 145\n3 | 133\n5 | 145\n6 | 133"
+    ],
+    "answer": "id | best\n2 | 201\n3 | 188\n5 | 201\n6 | 188",
+    "explanation": "FIRST_VALUE takes the top row in the window's own order. Sorted by runs DESC, that's each team's best: 201 for the Kings and 188 for the Riders, on both their rows."
+  },
+  {
+    "id": "sql-moving-016",
+    "type": "predict",
+    "topic": "moving",
+    "level": 4,
+    "doodle": "question",
+    "note": "the classic trap",
+    "hook": "Its twin, LAST_VALUE, should grab the latest innings. Does it?",
+    "code": "SELECT id, LAST_VALUE(runs)\n  OVER (ORDER BY id) AS latest\nFROM matches\nWHERE team = 'Tigers'\nORDER BY id;",
+    "options": [
+      "id | latest\n1 | 172\n4 | 160\n7 | 149",
+      "id | latest\n1 | 149\n4 | 149\n7 | 149",
+      "id | latest\n1 | 172\n4 | 172\n7 | 172",
+      "Error"
+    ],
+    "answer": "id | latest\n1 | 172\n4 | 160\n7 | 149",
+    "explanation": "With ORDER BY and no frame written, the frame stops at the current row. So the last row in each frame is the row itself: 172, 160, 149."
+  },
+  {
+    "id": "sql-moving-017",
+    "type": "syntax",
+    "topic": "moving",
+    "level": 4,
+    "doodle": "tick",
+    "hook": "Stretch the frame to both ends, and LAST_VALUE finally works.",
+    "code": "SELECT id, LAST_VALUE(runs)\n  OVER (ORDER BY id\n  ROWS BETWEEN UNBOUNDED PRECEDING\n  AND UNBOUNDED FOLLOWING)\n  AS latest\nFROM matches WHERE team = 'Tigers'\nORDER BY id;",
+    "output": "id | latest\n1 | 149\n4 | 149\n7 | 149",
+    "body": "Without a frame, an ordered window looks from the first row down to this one, so LAST_VALUE just finds itself. Spell the frame out: `UNBOUNDED PRECEDING` (from the very first row) `AND UNBOUNDED FOLLOWING` (to the very last). *Unbounded* means with no limit. Now every row sees all three Tigers innings, and the last is 149."
+  },
+  {
+    "id": "sql-moving-018",
+    "type": "truefalse",
+    "topic": "moving",
+    "level": 3,
+    "hook": "From the first row to this one: that's a running total.",
+    "answer": "True",
+    "explanation": "That's the frame ORDER BY gives you when you write none. With unique ids, both ways add up 172, 317, 505 and on, row for row.",
+    "proof": "SELECT COUNT(*) = 0 FROM (\n  SELECT SUM(runs) OVER (ORDER BY id)\n    - SUM(runs) OVER (ORDER BY id\n    ROWS BETWEEN UNBOUNDED PRECEDING\n    AND CURRENT ROW) AS d\n  FROM matches) AS w\nWHERE d <> 0;"
+  },
+  {
+    "id": "sql-moving-019",
+    "type": "bug",
+    "topic": "moving",
+    "level": 4,
+    "doodle": "bug",
+    "hook": "Unbounded, yet each team's latest innings is just the row itself.",
+    "code": "SELECT team, LAST_VALUE(runs)\n  OVER (PARTITION BY team\n  ORDER BY id ROWS BETWEEN\n  UNBOUNDED PRECEDING AND\n  CURRENT ROW) AS latest\nFROM matches\nORDER BY team, id;",
+    "fix": "SELECT team, LAST_VALUE(runs)\n  OVER (PARTITION BY team\n  ORDER BY id ROWS BETWEEN\n  UNBOUNDED PRECEDING AND\n  UNBOUNDED FOLLOWING) AS latest\nFROM matches\nORDER BY team, id;",
+    "output": "team | latest\nKings | 145\nKings | 201\nRiders | 188\nRiders | 133\nTigers | 172\nTigers | 160\nTigers | 149",
+    "explanation": "UNBOUNDED PRECEDING only opens the start. The frame still ends at CURRENT ROW, so its last row is the row itself. End it at UNBOUNDED FOLLOWING to reach each team's final innings."
+  },
+  {
+    "id": "sql-moving-020",
+    "type": "syntax",
+    "topic": "moving",
+    "level": 3,
+    "doodle": "book",
+    "hook": "Split the class into a top half and a bottom half.",
+    "code": "SELECT name, marks,\n  NTILE(2) OVER (\n  ORDER BY marks DESC) AS half\nFROM students\nORDER BY marks DESC;",
+    "output": "name | marks | half\nMeera | 91 | 1\nDev | 88 | 1\nRiya | 82 | 1\nKabir | 74 | 2\nArjun | 67 | 2\nZoya | 58 | 2",
+    "body": "`NTILE(2)` deals the rows, in the window's order, into 2 piles, as even as it can, and writes each row's pile number. Sorted by marks, high first, the top three get 1 and the rest get 2. `NTILE(4)` would make quarters. The name is short for *n-tile*: split into n parts, like a percentile."
+  },
+  {
+    "id": "sql-moving-021",
+    "type": "predict",
+    "topic": "moving",
+    "level": 4,
+    "doodle": "cricket",
+    "note": "seven won't split evenly",
+    "hook": "Seven innings dealt into two halves. How big is each half?",
+    "code": "WITH h AS (\n  SELECT NTILE(2) OVER (\n  ORDER BY runs DESC) AS half\n  FROM matches)\nSELECT half, COUNT(*) AS innings\nFROM h GROUP BY half\nORDER BY half;",
+    "options": [
+      "half | innings\n1 | 4\n2 | 3",
+      "half | innings\n1 | 3\n2 | 4",
+      "half | innings\n1 | 3\n2 | 3",
+      "Error"
+    ],
+    "answer": "half | innings\n1 | 4\n2 | 3",
+    "explanation": "Seven rows can't make two equal piles, so NTILE gives the spare row to the first pile: 4 innings in half 1, 3 in half 2. No row is ever left out."
+  },
+  {
+    "id": "sql-moving-022",
+    "type": "truefalse",
+    "topic": "moving",
+    "level": 3,
+    "hook": "NTILE(3) deals the seven innings into piles of 3, 2 and 2.",
+    "answer": "True",
+    "explanation": "NTILE keeps the piles as even as it can, never more than one row apart, and the first piles take the spare rows: 3, then 2, then 2.",
+    "proof": "SELECT SUM(CASE WHEN b = 1 THEN 1 ELSE 0 END) = 3\n  AND SUM(CASE WHEN b = 2 THEN 1 ELSE 0 END) = 2\n  AND SUM(CASE WHEN b = 3 THEN 1 ELSE 0 END) = 2\nFROM (SELECT NTILE(3) OVER (\n  ORDER BY runs) AS b\n  FROM matches) AS w;"
+  },
+  {
+    "id": "sql-moving-023",
+    "type": "predict",
+    "topic": "moving",
+    "level": 4,
+    "mood": "arcade",
+    "doodle": "game",
+    "hook": "Boss round: LAST_VALUE twice, one frame open to the end.",
+    "code": "SELECT id, LAST_VALUE(runs)\n  OVER (ORDER BY id) AS a,\n  LAST_VALUE(runs) OVER (\n  ORDER BY id ROWS BETWEEN\n  CURRENT ROW AND UNBOUNDED\n  FOLLOWING) AS b FROM matches\nWHERE id > 4 ORDER BY id;",
+    "options": [
+      "id | a | b\n5 | 201 | 149\n6 | 133 | 149\n7 | 149 | 149",
+      "id | a | b\n5 | 149 | 149\n6 | 149 | 149\n7 | 149 | 149",
+      "id | a | b\n5 | 201 | 201\n6 | 133 | 133\n7 | 149 | 149",
+      "Error"
+    ],
+    "answer": "id | a | b\n5 | 201 | 149\n6 | 133 | 149\n7 | 149 | 149",
+    "explanation": "a has no frame, so it stops at the current row and finds itself. b's frame runs from this row to the very end, so its last row is always innings 7: 149."
+  },
+  {
+    "id": "sql-moving-024",
+    "type": "syntax",
+    "topic": "moving",
+    "level": 3,
+    "tags": [
+      "try-it"
+    ],
+    "doodle": "rocket",
+    "hook": "Smooth out a week of your own steps in a real database.",
+    "code": "CREATE TABLE walks (\n  day_no INTEGER, steps INTEGER);\nINSERT INTO walks VALUES\n(1, 4200), (2, 6000), (3, 3600),\n(4, 8400), (5, 5100), (6, 6600),\n(7, 9000);\nSELECT day_no, steps, AVG(steps)\n  OVER (ORDER BY day_no\n  ROWS BETWEEN 2 PRECEDING\n  AND CURRENT ROW) AS avg3\nFROM walks\nORDER BY day_no;",
+    "output": "day_no | steps | avg3\n1 | 4200 | 4200\n2 | 6000 | 5100\n3 | 3600 | 4600\n4 | 8400 | 6000\n5 | 5100 | 5700\n6 | 6600 | 6700\n7 | 9000 | 6900",
+    "body": "Paste this into the free `sqlite3` program on a computer, or any online SQL playground. It logs a week of steps and averages each day with the two before it. Then make it yours: put in your real steps, try a 7-day frame (`6 PRECEDING`), or add a running total beside it to compare."
+  }
+]
