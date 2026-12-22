@@ -98,9 +98,9 @@
     "level": 1,
     "doodle": "question",
     "hook": "Two functions deep. Which line started it all?",
-    "code": "const cost = (dish) => dish.price;\nconst pay = (dish) => cost(dish);\nconsole.log(pay(null));",
+    "code": "const cost = (cup) => cup.price;\nconst pay = (cup) => cost(cup);\nconsole.log(pay(null));",
     "error": "TypeError",
-    "traceback": "main.js:1\nconst cost = (dish) => dish.price;\n                            ^\n\nTypeError: Cannot read properties of null (reading 'price')\n    at cost (main.js:1:29)\n    at pay (main.js:2:23)\n    at Object.<anonymous> (main.js:3:13)",
+    "traceback": "main.js:1\nconst cost = (cup) => cup.price;\n                          ^\n\nTypeError: Cannot read properties of null (reading 'price')\n    at cost (main.js:1:27)\n    at pay (main.js:2:22)\n    at Object.<anonymous> (main.js:3:13)",
     "options": [
       "Line 1",
       "Line 2",
