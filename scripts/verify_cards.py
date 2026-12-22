@@ -16,9 +16,10 @@ For each pack in content/packs/<id>/ this script:
       - every run happens in a fresh, empty temporary folder; a card's `files`
         (pretend files, name -> contents) are written there first, and a
         `.py` file among them can be imported by the code, like a module of your own;
-      - code that uses `random` or builds a set is run several times and must
-        print the same thing every time (a set of words can print in a
-        different order on each run), so a card can't be right only by luck;
+      - code that uses `random`, builds a set or calls hash() is run several
+        times and must print the same thing every time (a set of words can
+        print in a different order on each run, and a text's hash changes),
+        so a card can't be right only by luck;
       - cards with `stdin`: that text is typed in for any input() calls.
         When input() shows a prompt, the typed text is echoed after it, the
         way a terminal shows it ("Your name? Riya" on its own line);
@@ -59,7 +60,8 @@ For each pack in content/packs/<id>/ this script:
         reach, objects numbered in the order found. It must equal `memory`
         (copy it from --show). At most 4 names and 5 objects;
       - cards whose code prints something that changes between Python
-        versions (sys.getsizeof, sys.getrefcount, gc, dis, __pycache__ names)
+        versions (sys.getsizeof, sys.getrefcount, gc, dis, __pycache__ names,
+        sys.implementation, sys._is_gil_enabled)
         must carry `"version": "3.13"`, the version they were checked on,
         and a stamped card fails on any other version, so that moving to a
         new Python means rechecking and restamping those cards together;
@@ -164,8 +166,9 @@ MAX_OPTION_CHARS = 60
 NOTE_MAX_WORDS = 6
 RUN_TIMEOUT_SECONDS = 5
 REPEAT_RUNS = 12  # code using random or sets must print the same thing this many times
-# random, set(), a set literal like {"chai", "tea"} (no colon, so not a dictionary), .add(
-UNSTEADY = re.compile(r"""\brandom\b|\bset\(|\{\s*["'][^{}:]*\}|\.add\(""")
+# random, set(), a set literal like {"chai", "tea"} (no colon, so not a dictionary), .add(, and hash()
+# (a text's hash changes from run to run)
+UNSTEADY = re.compile(r"""\brandom\b|\bset\(|\{\s*["'][^{}:]*\}|\.add\(|\bhash\(""")
 MAX_FILES = 2
 FILE_MAX_LINES = 6
 PY_FILE_MAX_LINES = CODE_MAX_LINES  # a module or test file is code, so it gets code's limit
@@ -174,7 +177,7 @@ MYPY_TYPES = {"syntax", "predict", "quiz", "bug"}
 MYPY_SUMMARY = re.compile(r"^(Success: no issues found in 1 source file|Found \d+ errors? in 1 file \(checked 1 source file\))$")
 # Code whose output depends on the Python version (sizes, reference counts, bytecode, cache file names):
 # such a card must say which version it was checked on, as `"version": "3.13"`.
-VERSION_BOUND = re.compile(r"\bgetsizeof\b|\bgetrefcount\b|\bdis\b|__pycache__|\bcache_tag\b|\bversion_info\b|\bsys\.version\b|\bget_instructions\b|\bgc\.")
+VERSION_BOUND = re.compile(r"\bgetsizeof\b|\bgetrefcount\b|\bdis\b|__pycache__|\bcache_tag\b|\bversion_info\b|\bsys\.version\b|\bget_instructions\b|\bgc\.|\b_is_gil_enabled\b|\bsys\.implementation\b")
 VERSION_STAMP = re.compile(r"^3\.[0-9]+$")
 RUNNING_VERSION = f"{sys.version_info.major}.{sys.version_info.minor}"
 MEMORY_TYPES = {"syntax", "predict", "quiz", "truefalse", "bug"}

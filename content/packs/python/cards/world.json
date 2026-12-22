@@ -495,5 +495,24 @@
     "doodle": "book",
     "hook": "Python's looping toolbox borrowed ideas from three other languages.",
     "body": "The `itertools` module is a box of ready-made tools for looping, like `itertools.count()`, which counts up forever. Raymond Hettinger added it in Python 2.3, in 2003. Its official docs say its tools were inspired by APL, Haskell and SML, three other programming languages."
+  },
+  {
+    "id": "py-world-056",
+    "type": "fact",
+    "topic": "world",
+    "level": 2,
+    "doodle": "squiggle",
+    "hook": "Python 3.13 can run without its famous lock, if you ask.",
+    "body": "A thread is one line of work inside a program, and a program can have several. Python's GIL (global interpreter lock) lets only one thread run Python code at a time. Python 3.13, in October 2024, added an optional \"free-threaded\" build of Python without the GIL, from PEP 703 by Sam Gross. It's experimental, not the default."
+  },
+  {
+    "id": "py-world-057",
+    "type": "fact",
+    "topic": "world",
+    "level": 2,
+    "doodle": "bug",
+    "hook": "Python refuses to print some numbers. It's a security fix.",
+    "body": "Since Python 3.11, in 2022, turning a whole number of more than 4,300 digits into text raises an error by default. Turning giant numbers into text is slow, and attackers could use that to freeze servers. If you really need to see a giant number, `sys.set_int_max_str_digits()` changes the limit.",
+    "note": "4,300 digits is plenty"
   }
 ]
