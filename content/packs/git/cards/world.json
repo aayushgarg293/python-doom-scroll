@@ -259,5 +259,25 @@
     "doodle": "arrow",
     "hook": "Not sure where to start helping a project? Look for this label.",
     "body": "On GitHub, an **issue** is a note about a bug or an idea, and owners tag issues with **labels**. One label means *start here*: `good first issue`, a small job picked out for newcomers. GitHub uses it to suggest issues to beginners. It's polite to comment first that you'd like to try, so two people don't do the same job."
+  },
+  {
+    "id": "git-world-029",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "note": "a command in disguise",
+    "doodle": "question",
+    "hook": "Your computer may hold a program whose whole name is [.",
+    "body": "`[` is another name for a command called `test`: `test -f menu.txt` and `[ -f menu.txt ]` ask the same question. The only difference is that `[` wants a closing `]` as its last word, so the test looks like brackets. Bash has both built in, yet most Linux computers also keep real program files called `test` and `[`."
+  },
+  {
+    "id": "git-world-030",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "note": "z for squeeze",
+    "doodle": "rocket",
+    "hook": "Thank a patent problem for the .gz on your archives.",
+    "body": "A popular older squeezing tool, `compress`, used a method called **LZW**, and companies including Unisys held patents on it. So Jean-loup Gailly and Mark Adler wrote a free replacement for the GNU Project, **gzip**, first released on 31 October 1992. The `z` in `tar czf` asks tar to squeeze through gzip, which is why archives often end in `.tar.gz`."
   }
 ]

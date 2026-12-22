@@ -323,5 +323,45 @@
     "doodle": "tick",
     "hook": "Some commits end with a signature. A lawsuit is the reason.",
     "body": "In 2003, a company, SCO, claimed Linux held code copied from its own. So in May 2004, Linus Torvalds proposed a promise, the **Developer's Certificate of Origin**. Ending a change with a line like `Signed-off-by: Riya Sharma <riya@example.com>` says: I have the right to share this. Git and Linux still ask for it; `git commit -s` adds it for you."
+  },
+  {
+    "id": "git-history-036",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "note": "if, then fi",
+    "doodle": "book",
+    "hook": "Why does if end with fi? A shell spelled it backwards.",
+    "body": "Stephen Bourne wrote the shell `sh` for Unix Version 7, released in 1979. He had worked on a language called **ALGOL 68**, which closes a block by spelling its first word backwards. So `if` ends with `fi`, and `case` with `esac`. ALGOL closes `do` with `od`, but Unix already had a command named `od`, so shell loops end with `done`."
+  },
+  {
+    "id": "git-history-037",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "note": "s for swap",
+    "doodle": "squiggle",
+    "hook": "sed began as a grep that could swap words, too.",
+    "body": "Around 1973 and 1974, Lee McMahon at Bell Labs wanted a tool like `grep` that could also swap words. Rather than write a small program for each job, he wrote one general tool: **sed**, the *stream editor*. Using commands borrowed from the older editor `ed`, it reads lines as they flow past, changes them and prints the result."
+  },
+  {
+    "id": "git-history-038",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "note": "tape archive",
+    "doodle": "star",
+    "hook": "tar's name comes from reels of magnetic tape.",
+    "body": "In the 1970s, computers saved backups on reels of **magnetic tape**, read from start to end like a music cassette. Version 7 Unix, in 1979, brought a tool that packs many files into one long stream for a tape: **tar**, short for *tape archive*. It replaced an older tool, `tp`. Tapes are rare now, but tar still packs files."
+  },
+  {
+    "id": "git-history-039",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "note": "no more expr",
+    "doodle": "idea",
+    "hook": "Adding two numbers in a script once meant calling another program.",
+    "body": "The 1979 Bourne shell treated every variable as text, so it couldn't do sums by itself. Scripts called a separate program, `expr`, to work out something like `n - 1`, which was slow. In the 1980s, David Korn's **Korn shell** brought maths inside the shell, and its `$(( ))` joined **POSIX**, the shared rulebook for shells. Bash has it too."
   }
 ]
