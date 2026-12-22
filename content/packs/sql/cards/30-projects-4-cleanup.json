@@ -1,0 +1,151 @@
+[
+  {
+    "id": "sql-cleanup-001",
+    "type": "syntax",
+    "topic": "projects3",
+    "series": "cleanup",
+    "level": 3,
+    "doodle": "question",
+    "hook": "A fresh sign-up list. The emails look fine. Do they?",
+    "setup": "CREATE TABLE signups (id INTEGER PRIMARY KEY, name VARCHAR(30), email VARCHAR(40));\nINSERT INTO signups (id, name, email) VALUES (1, ' Tanvi', 'Tanvi@Mail.com'), (2, 'Ishaan ', ' ishaan@mail.com'), (3, 'Pooja', 'POOJA@mail.com '), (4, 'Tanvi', ' tanvi@mail.com '), (5, 'Rohan', '   '), (6, 'Kiran', 'kiran@mail.com');",
+    "tables": {
+      "signups": "id | email\n1 | Tanvi@Mail.com\n2 |  ishaan@mail.com\n3 | POOJA@mail.com \n4 |  tanvi@mail.com \n5 |    \n6 | kiran@mail.com"
+    },
+    "code": "SELECT id,\n  CONCAT('[', email, ']') AS boxed\nFROM signups\nORDER BY id;",
+    "output": "id | boxed\n1 | [Tanvi@Mail.com]\n2 | [ ishaan@mail.com]\n3 | [POOJA@mail.com ]\n4 | [ tanvi@mail.com ]\n5 | [   ]\n6 | [kiran@mail.com]",
+    "body": "Six people filled in a form to join a coding club. Before this list goes into a tidy table, look closer. Spaces at the ends are invisible, so wrap each email in brackets with `CONCAT`. Now they show: rows 2, 3 and 4 have stray spaces, row 5 is nothing but spaces, and the capitals are everywhere."
+  },
+  {
+    "id": "sql-cleanup-002",
+    "type": "predict",
+    "topic": "projects3",
+    "series": "cleanup",
+    "level": 3,
+    "hook": "Tidy rows 1 and 4 the same way. What's left?",
+    "setup": "CREATE TABLE signups (id INTEGER PRIMARY KEY, name VARCHAR(30), email VARCHAR(40));\nINSERT INTO signups (id, name, email) VALUES (1, ' Tanvi', 'Tanvi@Mail.com'), (2, 'Ishaan ', ' ishaan@mail.com'), (3, 'Pooja', 'POOJA@mail.com '), (4, 'Tanvi', ' tanvi@mail.com '), (5, 'Rohan', '   '), (6, 'Kiran', 'kiran@mail.com');",
+    "tables": {
+      "signups": "id | email\n1 | Tanvi@Mail.com\n2 |  ishaan@mail.com\n3 | POOJA@mail.com \n4 |  tanvi@mail.com \n5 |    \n6 | kiran@mail.com"
+    },
+    "code": "SELECT id,\n  LOWER(TRIM(email)) AS email\nFROM signups\nWHERE id IN (1, 4)\nORDER BY id;",
+    "added": [
+      2,
+      4
+    ],
+    "options": [
+      "id | email\n1 | tanvi@mail.com\n4 | tanvi@mail.com",
+      "id | email\n1 | Tanvi@Mail.com\n4 | tanvi@mail.com",
+      "id | email\n1 | tanvi@mail.com",
+      "Error"
+    ],
+    "answer": "id | email\n1 | tanvi@mail.com\n4 | tanvi@mail.com",
+    "explanation": "TRIM cuts the spaces off both ends, then LOWER makes every letter small. Both rows come out as tanvi@mail.com: one person who signed up twice."
+  },
+  {
+    "id": "sql-cleanup-003",
+    "type": "truefalse",
+    "topic": "projects3",
+    "series": "cleanup",
+    "level": 3,
+    "hook": "TRIM turns an email of nothing but spaces into NULL.",
+    "answer": "False",
+    "explanation": "TRIM cuts every space and leaves '', empty text: still a value, not NULL. So Rohan's blank row 5 needs its own test, WHERE TRIM(email) <> ''.",
+    "proof": "SELECT TRIM('   ') IS NULL;"
+  },
+  {
+    "id": "sql-cleanup-004",
+    "type": "order",
+    "topic": "projects3",
+    "series": "cleanup",
+    "level": 3,
+    "note": "first come, copy 1",
+    "hook": "Number each person's sign-ups, earliest first. Build the query.",
+    "setup": "CREATE TABLE signups (id INTEGER PRIMARY KEY, name VARCHAR(30), email VARCHAR(40));\nINSERT INTO signups (id, name, email) VALUES (1, ' Tanvi', 'Tanvi@Mail.com'), (2, 'Ishaan ', ' ishaan@mail.com'), (3, 'Pooja', 'POOJA@mail.com '), (4, 'Tanvi', ' tanvi@mail.com '), (5, 'Rohan', '   '), (6, 'Kiran', 'kiran@mail.com');",
+    "tables": {
+      "signups": "id | email\n1 | Tanvi@Mail.com\n2 |  ishaan@mail.com\n3 | POOJA@mail.com \n4 |  tanvi@mail.com \n5 |    \n6 | kiran@mail.com"
+    },
+    "code": "SELECT id, ROW_NUMBER() OVER (\n  PARTITION BY LOWER(TRIM(email))\n  ORDER BY id) AS copy\nFROM signups\nWHERE TRIM(email) <> ''\nORDER BY id",
+    "output": "id | copy\n1 | 1\n2 | 1\n3 | 1\n4 | 2\n6 | 1",
+    "explanation": "WHERE drops Rohan's blank first. Then PARTITION BY the tidied email puts both Tanvis in one pile, and the ORDER BY inside OVER numbers it by id: row 4 is copy 2."
+  },
+  {
+    "id": "sql-cleanup-005",
+    "type": "bug",
+    "topic": "projects3",
+    "series": "cleanup",
+    "level": 3,
+    "hook": "Keep only the first copies. So why did row 4 survive?",
+    "setup": "CREATE TABLE signups (id INTEGER PRIMARY KEY, name VARCHAR(30), email VARCHAR(40));\nINSERT INTO signups (id, name, email) VALUES (1, ' Tanvi', 'Tanvi@Mail.com'), (2, 'Ishaan ', ' ishaan@mail.com'), (3, 'Pooja', 'POOJA@mail.com '), (4, 'Tanvi', ' tanvi@mail.com '), (5, 'Rohan', '   '), (6, 'Kiran', 'kiran@mail.com');",
+    "tables": {
+      "signups": "id | email\n1 | Tanvi@Mail.com\n2 |  ishaan@mail.com\n3 | POOJA@mail.com \n4 |  tanvi@mail.com \n5 |    \n6 | kiran@mail.com"
+    },
+    "code": "WITH n AS (\n  SELECT id, ROW_NUMBER() OVER (\n  PARTITION BY TRIM(email)\n  ORDER BY id) AS copy\n  FROM signups)\nSELECT id FROM n WHERE copy = 1\nORDER BY id;",
+    "fix": "WITH n AS (\n  SELECT id, ROW_NUMBER() OVER (\n  PARTITION BY LOWER(TRIM(email))\n  ORDER BY id) AS copy\n  FROM signups)\nSELECT id FROM n WHERE copy = 1\nORDER BY id;",
+    "output": "id\n1\n2\n3\n4\n5\n6",
+    "explanation": "Line 3 trims the spaces but keeps the capitals, so Tanvi@Mail.com and tanvi@mail.com land in different piles, each copy 1. LOWER puts them in one pile.",
+    "quirk": "MySQL compares text ignoring capitals by default, so there the two Tanvis match even without LOWER. Keep it anyway."
+  },
+  {
+    "id": "sql-cleanup-006",
+    "type": "syntax",
+    "topic": "projects3",
+    "series": "cleanup",
+    "level": 3,
+    "note": "one key, one person",
+    "doodle": "tick",
+    "hook": "Load one row per person into a table with a key.",
+    "setup": "CREATE TABLE clean (id INTEGER, email VARCHAR(40), name VARCHAR(30), copy INTEGER);\nINSERT INTO clean (id, email, name, copy) VALUES (1, 'tanvi@mail.com', 'Tanvi', 1), (2, 'ishaan@mail.com', 'Ishaan', 1), (3, 'pooja@mail.com', 'Pooja', 1), (4, 'tanvi@mail.com', 'Tanvi', 2), (6, 'kiran@mail.com', 'Kiran', 1);\nCREATE TABLE members (email VARCHAR(40) PRIMARY KEY, name VARCHAR(30));",
+    "tables": {
+      "clean": "email | name | copy\ntanvi@mail.com | Tanvi | 1\nishaan@mail.com | Ishaan | 1\npooja@mail.com | Pooja | 1\ntanvi@mail.com | Tanvi | 2\nkiran@mail.com | Kiran | 1",
+      "members": "email | name"
+    },
+    "code": "INSERT INTO members (email, name)\nSELECT email, name FROM clean\nWHERE copy = 1;\nSELECT * FROM members\nORDER BY email;",
+    "output": "email | name\nishaan@mail.com | Ishaan\nkiran@mail.com | Kiran\npooja@mail.com | Pooja\ntanvi@mail.com | Tanvi",
+    "body": "`clean` is the work so far, saved as a table: tidied emails and names, each with its copy number, and no blank. `members` is the tidy table, with `email` as its PRIMARY KEY. Taking only `copy = 1` loads each person once. Load both Tanvis and the key would refuse the whole INSERT."
+  },
+  {
+    "id": "sql-cleanup-007",
+    "type": "predict",
+    "topic": "projects3",
+    "series": "cleanup",
+    "level": 4,
+    "doodle": "sparkle",
+    "hook": "A week later Tanvi signs up again, as Tanvi Shah.",
+    "setup": "CREATE TABLE clean (id INTEGER, email VARCHAR(40), name VARCHAR(30), copy INTEGER);\nINSERT INTO clean (id, email, name, copy) VALUES (1, 'tanvi@mail.com', 'Tanvi Shah', 1), (2, 'neel@mail.com', 'Neel', 1);\nCREATE TABLE members (email VARCHAR(40) PRIMARY KEY, name VARCHAR(30));\nINSERT INTO members (email, name) VALUES ('ishaan@mail.com', 'Ishaan'), ('kiran@mail.com', 'Kiran'), ('pooja@mail.com', 'Pooja'), ('tanvi@mail.com', 'Tanvi');",
+    "tables": {
+      "clean": "email | name | copy\ntanvi@mail.com | Tanvi Shah | 1\nneel@mail.com | Neel | 1",
+      "members": "email | name\nishaan@mail.com | Ishaan\nkiran@mail.com | Kiran\npooja@mail.com | Pooja\ntanvi@mail.com | Tanvi"
+    },
+    "code": "INSERT INTO members (email, name)\nSELECT email, name FROM clean\nWHERE copy = 1\nON CONFLICT (email) DO UPDATE\n  SET name = excluded.name;\nSELECT name FROM members\nWHERE email LIKE 't%';",
+    "added": [
+      4,
+      5,
+      7
+    ],
+    "options": [
+      "name\nTanvi Shah",
+      "name\nTanvi",
+      "name\nTanvi\nTanvi Shah",
+      "Error"
+    ],
+    "answer": "name\nTanvi Shah",
+    "explanation": "Her email is already a key in members, so ON CONFLICT runs the UPDATE instead: same row, new name. Neel's email is new, so his row simply goes in.",
+    "body": "That's why the repeats came out first. PostgreSQL refuses an upsert that would change the same row twice in one statement, so two Tanvis in one load would stop it cold.",
+    "quirk": "MySQL has no ON CONFLICT or excluded: it writes ON DUPLICATE KEY UPDATE, which fires on any repeated key."
+  },
+  {
+    "id": "sql-cleanup-008",
+    "type": "syntax",
+    "topic": "projects3",
+    "series": "cleanup",
+    "level": 3,
+    "doodle": "rocket",
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Run a messy import of your own and watch repeats vanish.",
+    "code": "CREATE TABLE raw (\n  email VARCHAR(30));\nINSERT INTO raw VALUES\n  (' ASHA@ok.in'), ('   '),\n  ('asha@ok.in '), ('ravi@ok.in');\nCREATE TABLE club (\n  email VARCHAR(30) PRIMARY KEY);\nINSERT INTO club\nSELECT LOWER(TRIM(email)) FROM raw\nWHERE TRIM(email) <> ''\nON CONFLICT DO NOTHING;\nSELECT * FROM club ORDER BY email;",
+    "output": "email\nasha@ok.in\nravi@ok.in",
+    "body": "Paste this into the free `sqlite3` program on a computer, or any online SQL playground. Asha typed her email twice, messily: the key keeps one copy and the blank never gets in. Run the last INSERT again and nothing doubles. Then add a name column and switch to DO UPDATE.",
+    "quirk": "MySQL has no ON CONFLICT: it writes INSERT IGNORE INTO club and leaves that line out."
+  }
+]
