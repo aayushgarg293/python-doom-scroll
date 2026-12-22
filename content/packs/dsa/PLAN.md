@@ -4,7 +4,7 @@ The map for the DSA pack (data structures and algorithms, in Python), pack #3
 in the same app, beside Python and SQL. The writers work from this file, so
 change it here first.
 
-**Status:** plan and the `trace` card approved by Aayush (open questions: defaults kept, 5 waves, picker name "DSA"). All 6 waves are written: topics 1–21, 557 path cards (55 of them trace cards, 48 in the eight topic 17 series) and 108 facts, 665 cards. Wave 6 (topics 18–21) was approved by Aayush and written.
+**Status:** plan and the `trace` card approved by Aayush (open questions: defaults kept, 5 waves, picker name "DSA"). All 6 waves are written: topics 1–21, 557 path cards (55 of them trace cards, 48 in the eight topic 17 series) and 108 facts, 665 cards. Wave 6 (topics 18–21) was approved by Aayush and written. Wave 7 (topics 22–24 and the mock round) is planned below, waiting for Aayush's yes.
 
 ## Who it's for
 
@@ -686,6 +686,110 @@ routers pick a route by the longest matching address prefix.
   placements), and the "mock interview" mode, which needs app work: a timed
   run of a few mixed cards with a score at the end.
 
+## Wave 7: intervals, union-find, range queries, and a mock round (proposed)
+
+Three more topics after topic 21, and the pack's first piece of app work: a
+**mock round**, a short timed set of mixed cards with a score at the end,
+like a real interview round. About 58 path cards and 10 facts, 68 cards, so
+the pack grows to about 733.
+
+| Wave | Topics | Path cards | Engine work |
+|---|---|---|---|
+| 7 | 22 Intervals, 23 Union-find, 24 Range queries | 58 | the mock round (any pack can opt in) |
+
+### 22. Intervals (22 cards)
+
+Colours: **mint, sindoor, neel**. Mix: S 6, P 5, Q 2, TF 2, B 3, O 1, T 3.
+
+Topic 14 already asked "do any two meetings clash?" and picked the most
+talks for one room. This topic does the rest of the interval family.
+
+- An interval as a pair `(start, end)`; two overlap when each starts before the other ends: `a[0] < b[1] and b[0] < a[1]`
+- Touching ends, `(1, 3)` and `(3, 5)`: overlap or not? Say which in the interview (a quiz)
+- Merge overlapping intervals: sort by start, then grow the last merged one or start a new one, O(n log n)
+- Insert a new booking into a sorted, merged list
+- Fewest meetings to cancel so none clash (review of topic 14: sort by end)
+- Rooms needed for a day: +1 at each start, −1 at each end, sorted, and the highest running total (a sweep)
+- The same with a heap of end times (review of topic 13), level 3
+- Where two people's free slots meet: two pointers over two sorted lists
+- Free gaps between the day's bookings
+
+Mistakes: merging after sorting by end; comparing with the first merged
+interval instead of the last; at the same time, handling a start before an
+end (one room too many).
+Boss: how many rooms does this day need? (arcade trace of the sweep)
+Try it: merge a day's bookings and print the free slots.
+
+Fact ideas: calendar apps' "find a time"; how airports or hospitals plan
+gates and beds; Gantt charts (Henry Gantt, 1910s). The fact writer checks
+each before use.
+
+### 23. Union-find (20 cards)
+
+Colours: **gulabi, cobalt, mint**. Mix: S 6, P 5, Q 2, TF 2, B 2, O 1, T 2.
+
+- The problem: friendships keep arriving; are two people in the same group *right now*? (BFS from topic 16 would start over every time)
+- A `parent` list: everyone starts as their own group's leader
+- `find` walks up to the leader; `union` points one leader at the other
+- Path compression: on the way up, point everyone straight at the leader (count the steps before and after)
+- Union by size: hang the smaller group under the bigger one
+- Counting groups: start at n, and every real union takes one off
+- A cycle in an undirected graph: an edge whose ends already share a leader
+- Kruskal's cheapest network: sort the roads by cost, keep a road only if it joins two groups, level 3
+- The cost: with both tricks, each operation is "almost O(1)" (light, no maths)
+
+Mistakes: `parent[a] = b` instead of linking the two leaders; a `find` that
+forgets to return; counting a union of two people already in one group.
+Boss: how tall does the tree get with and without union by size? (arcade predict)
+Try it: friend groups from a list of pairs, printed as groups.
+
+Fact ideas: Bernard Galler and Michael Fischer's 1964 paper; Robert Tarjan's
+1975 proof that it's almost constant (the inverse Ackermann function, named
+only); Joseph Kruskal's 1956 paper; Otakar Borůvka's 1926 power-grid
+problem in Moravia.
+
+### 24. Range queries: prefix sums, Fenwick and segment trees (16 cards)
+
+Colours: **haldi, neel, gulabi**. Mix: S 5, P 4, Q 2, TF 1, B 1, O 1, T 2.
+
+All level 3: this is more for coding contests and top-company rounds than
+most placement tests, so it comes last, and the plan says so on its first card.
+
+- Prefix sums again (topic 2): any range total in O(1), until one score changes and the whole list is rebuilt, O(n)
+- A **Fenwick tree** (binary indexed tree): each box holds the total of a stretch whose length is set by `i & -i` (review of topic 20)
+- Fenwick add and prefix total, both O(log n): count the boxes each one touches
+- A **segment tree** for the smallest in a range: a list of 2n, leaves at the back, each parent the min of its two children
+- Segment tree update and range query, O(log n)
+- Which to use: no updates → prefix sums; sums with updates → Fenwick; min or max with updates → segment tree (quiz)
+
+Mistakes: a 1-based Fenwick tree used from index 0 (shown by counting
+steps, never by a loop that hangs); forgetting to update the parents.
+Boss: which boxes does a Fenwick add at 3 touch in a tree of 8? (arcade trace)
+Try it: a live scoreboard that changes one score, then asks a range total.
+
+Fact ideas: Peter Fenwick's 1994 paper (for compressing data, by counting
+how often each symbol appeared); segment trees from Jon Bentley's 1977 work
+on Klee's rectangle problem.
+
+### The mock round (app work, for any pack)
+
+A round is a few cards in a row with a clock, then a score, like a short
+interview round. It's in the engine, not the DSA pack, so other packs can
+switch it on too; only the DSA pack does for now.
+
+- **Switching it on:** `pack.json` gets `"mock": {"cards": 6, "minutes": 10}`. The checker checks it; packs without it look the same as today.
+- **Starting one:** the pack's poster on the pack picker gets a small "Mock round" button under "Continue".
+- **Which cards:** 6 cards drawn from topics the reader has already reached, only kinds you answer (predict, quiz, true/false, bug, order, trace, pick), never series parts, try-its or facts. At most two from one topic. Cards never answered or answered wrong come first. Easiest first, by level. The draw is a plain function in `src/engine/` with its own tests.
+- **During the round:** the same cards and buttons. The answer is saved, but no verdict, explanation or "tell me more" until the end, as in an interview. The time left shows as plain text in the header ("7 min left"), changing once a minute, since nothing on a card may move while you read it. When time runs out, the round ends and the rest count as skipped.
+- **At the end:** a score page in the pack's colours: "4 of 6", the time used, and one row per card, right or wrong, that opens the card with its answer and explanation. Answers count in the pack's normal progress, so wrong ones come back later.
+- **Kept on the phone:** each pack's last 10 rounds; the poster shows the best score.
+
+### Wave 7 choices
+
+- **Range queries (topic 24):** in, as a last, all-level-3 topic. It could be dropped to keep the pack about placements.
+- **Mock round feedback:** only at the end (the default above), or a verdict after each card.
+- **Order of work:** the three topics' writers work while I build the mock round; each lands as its own commits, and the APK gets the round once its tests and checks pass.
+
 ---
 
 ## Writing style for this pack
@@ -701,9 +805,10 @@ routers pick a route by the longest matching address prefix.
 
 ## Not in this plan (later, if the pack works)
 
-Union-find, interval problems, segment and Fenwick trees, and a "mock
-interview" mode (wave 7, if wanted). Tries, bit manipulation, backtracking
-and DP 2 moved into wave 6.
+Tries, bit manipulation, backtracking and DP 2 moved into wave 6; union-find,
+intervals, range queries and the mock round into wave 7. Still out: string
+matching (KMP, rolling hash), sparse tables, network flow, and anything
+past what placement and interview rounds ask.
 
 ## Decided
 
