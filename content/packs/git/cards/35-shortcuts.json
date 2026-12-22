@@ -1,0 +1,168 @@
+[
+  {
+    "id": "git-shortcuts-001",
+    "type": "quiz",
+    "topic": "shortcuts",
+    "level": 1,
+    "hook": "Riya types cat o and presses Tab. Nothing fills in. Why?",
+    "options": [
+      "Two names start with o: press Tab again to see both",
+      "Tab only finishes folder names, never files",
+      "The terminal froze: close the window",
+      "She has to type the whole name first"
+    ],
+    "answer": "Two names start with o: press Tab again to see both",
+    "explanation": "Her folder holds orders.txt and oils.txt. Tab only fills in a name when one name fits. When several do, a second Tab lists them all, so she can type one more letter and Tab again.",
+    "body": "Tab finishes file names, folder names and even command names. Get in the habit of typing two or three letters, then Tab. It's faster, and it never makes a typo. If Tab stays silent even twice, no name starts like that.",
+    "note": "Tab, Tab",
+    "doodle": "sparkle"
+  },
+  {
+    "id": "git-shortcuts-002",
+    "type": "quiz",
+    "topic": "shortcuts",
+    "level": 1,
+    "hook": "Type the word history and press Enter. What shows up?",
+    "options": [
+      "Every command you typed, numbered, oldest first",
+      "Your Git commits, newest first",
+      "The files you changed today",
+      "An error: history needs a file name"
+    ],
+    "answer": "Every command you typed, numbered, oldest first",
+    "explanation": "The shell keeps a list of what you type. The up arrow steps back through it one command at a time; history shows the whole list at once. It has nothing to do with Git.",
+    "body": "Pipes work on it too. `history | tail -5` shows your last five commands, and `history | grep commit` finds every commit you typed, even from days ago. Found the one you want? Copy it, or press the up arrow until it comes back.",
+    "quirk": "On a Mac (zsh), history alone shows only the last 16 commands. history 1 lists them all.",
+    "doodle": "book"
+  },
+  {
+    "id": "git-shortcuts-003",
+    "type": "quiz",
+    "topic": "shortcuts",
+    "level": 1,
+    "hook": "Riya typed cat with no file name. The prompt never came back.",
+    "options": [
+      "cat is waiting for her to type: press Ctrl+C",
+      "cat is still loading: give it a minute",
+      "The terminal broke: close the window",
+      "Type ls and press Enter to wake it up"
+    ],
+    "answer": "cat is waiting for her to type: press Ctrl+C",
+    "explanation": "With no file, cat reads what you type instead, and it waits for ever. Ctrl+C stops it, and the prompt comes back. Typing ls wouldn't help: cat would just print ls back.",
+    "body": "Any command that seems stuck gets the same rescue: hold **Ctrl** and press **C**. Closing the window works too, but it throws away everything on the screen, and any other command you had going. Ctrl+C stops only the one that's running.",
+    "note": "not frozen, waiting",
+    "doodle": "question"
+  },
+  {
+    "id": "git-shortcuts-004",
+    "type": "truefalse",
+    "topic": "shortcuts",
+    "level": 1,
+    "hook": "In a terminal, Ctrl+C always means copy.",
+    "answer": "False",
+    "explanation": "In a terminal, Ctrl+C first of all means stop the running command. Copy usually has its own shortcut there, so don't count on Ctrl+C to copy.",
+    "body": "That surprises everyone who copies with Ctrl+C everywhere else. Nothing breaks, though: with no command running, Ctrl+C just gives you a fresh prompt. Most Linux terminals copy with **Ctrl+Shift+C** instead.",
+    "quirk": "On a Mac, Command+C copies. In Git Bash on Windows, selecting text usually copies it, and Ctrl+Insert copies too.",
+    "note": "stop, not copy",
+    "doodle": "squiggle"
+  },
+  {
+    "id": "git-shortcuts-005",
+    "type": "syntax",
+    "topic": "shortcuts",
+    "level": 1,
+    "hook": "Forgot what a command does? Ask the command itself.",
+    "code": "head --help | head -2",
+    "output": "Usage: head [OPTION]... [FILE]...\nPrint the first 10 lines of each FILE to standard output.",
+    "body": "Most commands explain themselves after `--help`: how to type them, then every flag. The full page is long, so a pipe into `head` keeps just the top. There's the answer to an old puzzle, too: with no number, `head` shows 10 lines. Git does it as well: `git status -h`.",
+    "quirk": "Many commands on a Mac don't know --help and complain about an illegal option. Use man there instead.",
+    "note": "the command's own notes",
+    "doodle": "idea"
+  },
+  {
+    "id": "git-shortcuts-006",
+    "type": "quiz",
+    "topic": "shortcuts",
+    "level": 2,
+    "hook": "Help says cat [FILE]... What are those square brackets telling you?",
+    "options": [
+      "That part is optional: you can leave it out",
+      "Type the square brackets around the name",
+      "That part must always be there",
+      "Only one file is allowed"
+    ],
+    "answer": "That part is optional: you can leave it out",
+    "explanation": "In a usage line, square brackets mark a part you may skip, and the three dots mean as many as you like. So cat with no file at all is allowed, which is exactly why it sits and waits.",
+    "body": "Capital words are blanks to fill in: `FILE` means a file name of your own, `OPTION` a flag like `-n`. So `Usage: cat [OPTION]... [FILE]...` reads: cat, then any flags you want, then any files you want. Never type the brackets themselves.",
+    "doodle": "circle"
+  },
+  {
+    "id": "git-shortcuts-007",
+    "type": "quiz",
+    "topic": "shortcuts",
+    "level": 1,
+    "hook": "man ls filled the screen and typing does nothing. Now what?",
+    "options": [
+      "Press q",
+      "Type exit and press Enter",
+      "Press Ctrl+L",
+      "Close the terminal window"
+    ],
+    "answer": "Press q",
+    "explanation": "man opens a command's full manual in a viewer, the same kind a long git log uses. Letters you type are viewer keys, not commands. q quits back to the prompt.",
+    "body": "`man` is short for **manual**: the long, complete version of `--help`. Inside it, the arrow keys and Space scroll, and `/` followed by a word searches for it. Almost everyone gets stuck in `man` once; now you know the way out.",
+    "quirk": "Git Bash on Windows has no man command. Use --help instead; git help status opens Git's page in a web browser.",
+    "note": "q for quit",
+    "doodle": "star"
+  },
+  {
+    "id": "git-shortcuts-008",
+    "type": "quiz",
+    "topic": "shortcuts",
+    "level": 1,
+    "hook": "Screen full of old output. Which key wipes it clean?",
+    "options": [
+      "Ctrl+L",
+      "exit",
+      "Ctrl+C",
+      "q"
+    ],
+    "answer": "Ctrl+L",
+    "explanation": "Ctrl+L, or the command clear, wipes the screen and puts the prompt at the top. exit is much bigger: it ends the shell, and the window usually closes. Ctrl+C stops a command; q quits a viewer.",
+    "body": "Clearing only tidies the screen: the up arrow still brings back your old commands, and your files don't move. `exit` doesn't touch files either. It just ends this terminal session, like closing an app, and your work stays on the disk.",
+    "quirk": "On a Mac, Command+K clears the screen too.",
+    "doodle": "tick"
+  },
+  {
+    "id": "git-shortcuts-009",
+    "type": "predict",
+    "topic": "shortcuts",
+    "level": 2,
+    "mood": "arcade",
+    "hook": "Boss round: grep's help, then head and tail. Which line survives?",
+    "code": "grep --help | head -2 | tail -1",
+    "options": [
+      "Search for PATTERNS in each FILE.",
+      "Usage: grep [OPTION]... PATTERNS [FILE]...",
+      "Print the first 10 lines of each FILE to standard output.",
+      "grep: unrecognized option '--help'"
+    ],
+    "answer": "Search for PATTERNS in each FILE.",
+    "explanation": "Help pages start with the usage line, then one sentence on what the command does. head -2 keeps those two lines, and tail -1 keeps the second: grep's own summary."
+  },
+  {
+    "id": "git-shortcuts-010",
+    "type": "syntax",
+    "topic": "shortcuts",
+    "level": 1,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: ask for help, then try every rescue key.",
+    "code": "ls --help | head -1\ncat --help | head -2\ngrep --help | head -2 | tail -1",
+    "output": "Usage: ls [OPTION]... [FILE]...\nUsage: cat [OPTION]... [FILE]...\nConcatenate FILE(s) to standard output.\nSearch for PATTERNS in each FILE.",
+    "body": "Open a terminal (Terminal on a Mac, Git Bash on Windows) and type these. Then the keys: type `l` and press Tab twice. Press ↑ to bring back a command, and type `history`. Run `cat` alone, then Ctrl+C. Try `man ls`, then q. Ctrl+L wipes the screen; `exit` says goodbye.",
+    "quirk": "On a Mac, swap the three --help lines for man ls (q quits). Git Bash has no man.",
+    "doodle": "rocket"
+  }
+]

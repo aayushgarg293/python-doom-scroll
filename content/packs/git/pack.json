@@ -354,6 +354,16 @@
         "peacock",
         "sindoor"
       ]
+    },
+    {
+      "id": "shortcuts",
+      "title": "Shortcuts and help",
+      "order": 35,
+      "colors": [
+        "ink",
+        "haldi",
+        "cobalt"
+      ]
     }
   ],
   "sprinkleTopics": [
@@ -455,6 +465,7 @@
     "cards/32-streams.json",
     "cards/33-find.json",
     "cards/34-scripts.json",
+    "cards/35-shortcuts.json",
     "cards/history.json",
     "cards/world.json"
   ]
