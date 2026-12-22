@@ -342,6 +342,10 @@ class Browser(unittest.TestCase):
         errors = browser("const res = await fetch('menu.json');", "<h1>Menu</h1>", output="")
         self.assertTrue(has(errors, "can't use await outside a function"), errors)
 
+    def test_fetch_is_still_waiting_on_the_next_line(self):
+        code = "const job = fetch('menu.json');\nconsole.log(job);"
+        self.assertEqual(browser(code, "<h1>Menu</h1>", output="Promise { <pending> }"), [])
+
     def test_fetch_never_leaves_the_card(self):
         code = "fetch('https://example.com/menu.json');"
         self.assertEqual(browser(code, "<h1>Menu</h1>", error="TypeError"), [])

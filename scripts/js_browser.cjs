@@ -109,7 +109,16 @@ globalThis.document = window.document;
 
 const TYPES = { '.json': 'application/json', '.txt': 'text/plain', '.html': 'text/html', '.js': 'text/javascript' };
 
-async function fetchFile(input) {
+// A real fetch always waits for the network, so its promise is still pending when the line after it runs.
+function fetchFile(input) {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      answerFetch(input).then(resolve, reject);
+    }, 0);
+  });
+}
+
+async function answerFetch(input) {
   const url = new URL(String(input && input.url ? input.url : input), ORIGIN);
   if (url.origin !== new URL(ORIGIN).origin) throw new TypeError('Failed to fetch');
   const name = decodeURIComponent(url.pathname.slice(1));
