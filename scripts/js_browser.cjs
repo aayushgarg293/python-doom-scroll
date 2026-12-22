@@ -10,6 +10,8 @@
 // - The card's actions (clicks, typing) arrive on stdin as JSON. Each runs once
 //   the program has finished everything it started (timers, fetches), so a
 //   click lands on a page that has settled.
+// - await outside a function is refused, as a browser refuses it in a classic
+//   <script> (Node would allow it).
 // - An error inside an event handler is reported to the console, as a browser
 //   does; here it ends the run like any crash, so a card can name it.
 // - When the run ends well, the page is written out the way DevTools' Elements
@@ -28,6 +30,20 @@ try {
 }
 
 const ORIGIN = 'https://chai.example/';
+
+// <script src="main.js"> loads a classic script, where a browser refuses await outside a function (only
+// type="module" scripts allow it). Node would run it anyway, so the card would pass here and fail there.
+const SCRIPT = process.argv[1];
+try {
+  new (require('node:vm').Script)(fs.readFileSync(SCRIPT, 'utf8'), { filename: 'main.js' });
+} catch (error) {
+  if (/await is only valid/.test(String(error && error.message))) {
+    process.stderr.write(
+      '\n@@card-browser a page\'s script can\'t use await outside a function: put it in an async function and call it\n',
+    );
+    process.exit(74);
+  }
+}
 const html = fs.readFileSync('index.html', 'utf8');
 const virtualConsole = new VirtualConsole();
 virtualConsole.forwardTo(console, { jsdomErrors: 'none' });

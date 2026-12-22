@@ -333,13 +333,17 @@ class Browser(unittest.TestCase):
         self.assertEqual(browser(code, '<h1>Menu</h1>\n<ul id="menu"></ul>', page=page), [])
 
     def test_fetch_reads_the_cards_own_files(self):
-        code = ("const res = await fetch('menu.json');\nconst menu = await res.json();\nconsole.log(menu.chai);\n"
-                "const gone = await fetch('old.json');\nconsole.log(gone.ok, gone.status);")
+        code = ("async function load() {\n  const res = await fetch('menu.json');\n  const menu = await res.json();\n"
+                "  console.log(menu.chai);\n  const gone = await fetch('old.json');\n  console.log(gone.ok, gone.status);\n}\nload();")
         menu = {"menu.json": '{"chai": 15}\n'}
         self.assertEqual(browser(code, "<h1>Menu</h1>", output="15\nfalse 404", more_files=menu), [])
 
+    def test_await_waits_inside_a_function_on_a_page(self):
+        errors = browser("const res = await fetch('menu.json');", "<h1>Menu</h1>", output="")
+        self.assertTrue(has(errors, "can't use await outside a function"), errors)
+
     def test_fetch_never_leaves_the_card(self):
-        code = "await fetch('https://example.com/menu.json');"
+        code = "fetch('https://example.com/menu.json');"
         self.assertEqual(browser(code, "<h1>Menu</h1>", error="TypeError"), [])
 
     def test_an_error_in_a_click_handler_is_a_crash(self):
