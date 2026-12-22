@@ -363,6 +363,12 @@ class Browser(unittest.TestCase):
         self.assertTrue(has(errors, "lines 1 and 2 can swap"), errors)
         self.assertFalse(has(errors, "lines 3 and 4 can swap"), errors)
 
+    def test_a_card_can_show_what_the_console_says(self):
+        code = "const bill =\n  document.querySelector('#bill');\nbill.textContent = 'Paid';"
+        traceback = "Uncaught TypeError: Cannot set properties of null (setting 'textContent')\n    at main.js:3:18"
+        errors = browser(code, "<h1>Menu</h1>", error="TypeError", traceback=traceback)
+        self.assertEqual(errors, [])
+
     def test_clicking_something_that_isnt_there(self):
         errors = browser("console.log(1);", "<h1>Menu</h1>", actions=[{"click": "#add"}], output="1")
         self.assertTrue(has(errors, "nothing on the page matches #add"), errors)

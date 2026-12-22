@@ -156,6 +156,7 @@ OPTIONAL_FIELDS = {
     "setup", "tables", "quirk",  # SQL packs only
 }
 TRACE_ONLY_FIELDS = {"watch", "rows", "blank"}
+CONSOLE_UNCAUGHT = re.compile(r"^Uncaught (?:\(in promise\) )?")
 BROWSER_FIELDS = {"actions", "page"}
 BROWSER_PAGE = "index.html"
 ACTIONS_MAX = 4
@@ -691,8 +692,9 @@ def check_fields(card: dict, where: str, topic_ids: set[str], report: Report) ->
             report.error(where, "'traceback' must be the error message the language prints, as text")
         elif not isinstance(card.get("code"), str) or not card.get("error"):
             report.error(where, "'traceback' needs 'code' and the 'error' it ends in")
-        elif not any(line.startswith(str(card["error"])) for line in tb.split("\n")):
-            # Python ends with the error line; Node puts it above the "at …" lines saying where it happened.
+        elif not any(CONSOLE_UNCAUGHT.sub("", line).startswith(str(card["error"])) for line in tb.split("\n")):
+            # Python ends with the error line; Node puts it above the "at …" lines saying where it happened;
+            # a browser's console starts it with "Uncaught".
             report.error(where, f"'traceback' must hold the {card['error']} line")
         if ctype in {"order", "cover", "fact"}:
             report.error(where, f"a {ctype} card can't show a traceback")

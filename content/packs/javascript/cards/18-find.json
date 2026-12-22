@@ -1,0 +1,457 @@
+[
+  {
+    "id": "js-find-001",
+    "type": "syntax",
+    "topic": "find",
+    "level": 1,
+    "doodle": "arrow",
+    "hook": "Point at one thing on the page by its id.",
+    "files": {
+      "index.html": "<h1>Corner Chai</h1>\n<p id=\"bill\">Total: 45</p>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const bill =\n  document.querySelector('#bill');\nconsole.log(bill.textContent);",
+    "output": "Total: 45",
+    "body": "`document.querySelector('#bill')` searches the page and hands back the **element** (one tag and what's inside it) whose `id` is `bill`. The `#` means *id*. Keep it in a `const`, then ask it things: `.textContent` is the text inside it, here `Total: 45`."
+  },
+  {
+    "id": "js-find-002",
+    "type": "syntax",
+    "topic": "find",
+    "level": 1,
+    "doodle": "squiggle",
+    "note": "still one line, really",
+    "hook": "Why does that line stop right after the equals sign?",
+    "files": {
+      "index.html": "<p id=\"tip\">Tip: 5</p>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const tip =\n  document.querySelector('#tip');\nconsole.log(tip.textContent);",
+    "output": "Tip: 5",
+    "body": "`const tip = document.querySelector('#tip');` is too wide for a phone. After `=`, JavaScript knows a value must follow, so it keeps reading onto the next line, up to the `;`. Code formatters (tools that tidy code) break long lines like this, indenting the rest two spaces. A line that starts with a dot carries on the one above, too."
+  },
+  {
+    "id": "js-find-003",
+    "type": "syntax",
+    "topic": "find",
+    "level": 1,
+    "doodle": "book",
+    "hook": "No # in front? Then it's looking for a tag.",
+    "files": {
+      "index.html": "<h1>Corner Chai</h1>\n<p id=\"bill\">Total: 45</p>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const heading =\n  document.querySelector('h1');\nconsole.log(heading.textContent);",
+    "output": "Corner Chai",
+    "body": "A bare name like `'h1'` or `'p'` finds an element by its **tag**. These search words are called **selectors**: `'#bill'` picks by id, `'h1'` by tag. It's the same language CSS, the page's styling, uses to pick what to colour."
+  },
+  {
+    "id": "js-find-004",
+    "type": "predict",
+    "topic": "find",
+    "level": 1,
+    "doodle": "question",
+    "hook": "Three items on the menu. Which one does it find?",
+    "files": {
+      "index.html": "<ul>\n  <li>Chai</li>\n  <li>Dosa</li>\n  <li>Lassi</li>\n</ul>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const item =\n  document.querySelector('li');\nconsole.log(item.textContent);",
+    "options": [
+      "Chai",
+      "Lassi",
+      "Chai\nDosa\nLassi",
+      "Error"
+    ],
+    "answer": "Chai",
+    "explanation": "querySelector stops at the first match, reading the page from the top. Chai's <li> comes first, so that's the one element it hands back."
+  },
+  {
+    "id": "js-find-005",
+    "type": "syntax",
+    "topic": "find",
+    "level": 1,
+    "doodle": "star",
+    "hook": "A dot in front picks things by their class.",
+    "files": {
+      "index.html": "<ul>\n  <li>Chai</li>\n  <li class=\"sold\">Dosa</li>\n  <li class=\"sold\">Lassi</li>\n</ul>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const gone =\n  document.querySelector('.sold');\nconsole.log(gone.textContent);",
+    "output": "Dosa",
+    "body": "`'.sold'`, with a dot, finds an element whose `class` is `sold`. So: `#` for an id, `.` for a class, nothing for a tag. Two items are sold out here, and `querySelector` still hands back just the first: Dosa."
+  },
+  {
+    "id": "js-find-006",
+    "type": "quiz",
+    "topic": "find",
+    "level": 1,
+    "doodle": "question",
+    "hook": "Which one finds this tag: <p class=\"tip\">?",
+    "options": [
+      "querySelector('.tip')",
+      "querySelector('#tip')",
+      "querySelector('tip')",
+      "querySelector('class')"
+    ],
+    "answer": "querySelector('.tip')",
+    "explanation": "tip is a class, and a dot picks by class. #tip looks for an id, and plain tip looks for a <tip> tag. Neither exists, so both would find nothing."
+  },
+  {
+    "id": "js-find-007",
+    "type": "predict",
+    "topic": "find",
+    "level": 1,
+    "doodle": "question",
+    "hook": "Ask for something the page doesn't have. What comes back?",
+    "files": {
+      "index.html": "<h1>Corner Chai</h1>\n<p id=\"bill\">Total: 45</p>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const tip =\n  document.querySelector('#tip');\nconsole.log(tip);",
+    "options": [
+      "null",
+      "undefined",
+      "false",
+      "Error"
+    ],
+    "answer": "null",
+    "explanation": "There's no id tip on this page. querySelector doesn't crash when it finds nothing: it hands back null, JavaScript's value for nothing here.",
+    "body": "`null` is the answer to every search that misses: a typo, a wrong `#` or `.`, or an element that isn't on the page. No error, no warning, just `null` in your `const`. So the trouble only starts on the next line, when you ask `null` for something. Next card."
+  },
+  {
+    "id": "js-find-008",
+    "type": "predict",
+    "topic": "find",
+    "level": 1,
+    "hook": "No tip on the page. Read its text anyway?",
+    "files": {
+      "index.html": "<h1>Corner Chai</h1>\n<p id=\"bill\">Total: 45</p>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const tip =\n  document.querySelector('#tip');\nconsole.log(tip.textContent);",
+    "options": [
+      "Total: 45",
+      "undefined",
+      "null",
+      "Error"
+    ],
+    "answer": "Error",
+    "error": "TypeError",
+    "traceback": "Uncaught TypeError: Cannot read properties of null (reading 'textContent')\n    at main.js:3:17",
+    "explanation": "tip is null, since nothing matched #tip. null has no properties at all, so asking it for textContent stops JavaScript with a TypeError.",
+    "body": "The console says `Cannot read properties of null (reading 'textContent')`, and you'll see it a lot. Read it as: you asked `null` for `textContent`. That `null` came from a `querySelector` that found nothing, so check its selector first: spelling, `#` or `.`, and is it on the page?"
+  },
+  {
+    "id": "js-find-009",
+    "type": "truefalse",
+    "topic": "find",
+    "level": 1,
+    "hook": "When querySelector finds nothing, that line is where it crashes.",
+    "files": {
+      "index.html": "<h1>Corner Chai</h1>\n<p id=\"bill\">Total: 45</p>\n<script src=\"main.js\"></script>"
+    },
+    "answer": "False",
+    "explanation": "Finding nothing isn't a crash: you just get null. The crash comes later, on the line that asks null for something, so the error points below the real mistake.",
+    "proof": "let crashed = false;\ntry {\n  document.querySelector('#nope');\n} catch (error) {\n  crashed = true;\n}\nconsole.log(crashed);"
+  },
+  {
+    "id": "js-find-010",
+    "type": "predict",
+    "topic": "find",
+    "level": 2,
+    "note": "?. from objects!",
+    "hook": "Searched with #, but tip is a class. With ?., what prints?",
+    "files": {
+      "index.html": "<p class=\"tip\">Tip: 5</p>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const tip =\n  document.querySelector('#tip');\nconsole.log(tip?.textContent);",
+    "options": [
+      "Tip: 5",
+      "undefined",
+      "null",
+      "Error"
+    ],
+    "answer": "undefined",
+    "explanation": "tip is a class, so #tip matches nothing and tip is null. ?. stops at null without crashing and gives undefined, not null, and not the text."
+  },
+  {
+    "id": "js-find-011",
+    "type": "bug",
+    "topic": "find",
+    "level": 1,
+    "note": "crash on 3, mistake on 2",
+    "hook": "The bill should say Paid. The console shows red instead.",
+    "files": {
+      "index.html": "<p id=\"bill\">Total: 45</p>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const bill =\n  document.querySelector('bill');\nbill.textContent = 'Paid';",
+    "fix": "const bill =\n  document.querySelector('#bill');\nbill.textContent = 'Paid';",
+    "error": "TypeError",
+    "traceback": "Uncaught TypeError: Cannot set properties of null (setting 'textContent')\n    at main.js:3:18",
+    "page": "<p id=\"bill\">Paid</p>",
+    "explanation": "Without the #, 'bill' looks for a <bill> tag. There's none, so bill is null, and line 3 can't set text on null. Line 3 is where it breaks; line 2 is the bug.",
+    "body": "`bill.textContent = 'Paid'` swaps the text on the page (more on changing pages in the next topic). The console says `Cannot set properties of null (setting 'textContent')`: the twin of the reading error, for when you try to *put* something on `null`. Same cause, same first check: the selector."
+  },
+  {
+    "id": "js-find-012",
+    "type": "syntax",
+    "topic": "find",
+    "level": 1,
+    "doodle": "train",
+    "hook": "Want every match, not just the first? Add All.",
+    "files": {
+      "index.html": "<ul>\n  <li>Chai</li>\n  <li>Dosa</li>\n  <li>Lassi</li>\n</ul>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const items =\n  document.querySelectorAll('li');\nfor (const item of items) {\n  console.log(item.textContent);\n}",
+    "output": "Chai\nDosa\nLassi",
+    "body": "`querySelectorAll` finds **every** match and hands them back in page order, in a list called a **NodeList**. It isn't quite an array, but `for…of` walks it the same way, one element per round. Each `item` is one `<li>`, so ask it for its `textContent`."
+  },
+  {
+    "id": "js-find-013",
+    "type": "predict",
+    "topic": "find",
+    "level": 1,
+    "hook": "Every menu item, found. Which one is number 1?",
+    "files": {
+      "index.html": "<ul>\n  <li>Chai</li>\n  <li>Dosa</li>\n  <li>Lassi</li>\n</ul>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const items =\n  document.querySelectorAll('li');\nconsole.log(items[1].textContent);",
+    "options": [
+      "Chai",
+      "Dosa",
+      "Lassi",
+      "Error"
+    ],
+    "answer": "Dosa",
+    "explanation": "A NodeList counts from 0, like an array. items[0] is Chai, so items[1] is the second item: Dosa."
+  },
+  {
+    "id": "js-find-014",
+    "type": "predict",
+    "topic": "find",
+    "level": 1,
+    "doodle": "sparkle",
+    "note": "line 2 carries on line 1",
+    "hook": "Two items are sold out. How many does it find?",
+    "files": {
+      "index.html": "<ul>\n  <li>Chai</li>\n  <li class=\"sold\">Dosa</li>\n  <li class=\"sold\">Lassi</li>\n</ul>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const gone = document\n  .querySelectorAll('.sold');\nconsole.log(gone.length);",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "Error"
+    ],
+    "answer": "2",
+    "explanation": "querySelectorAll finds every element with class sold: Dosa and Lassi. Chai has no class, so it's left out. .length counts them, like an array's."
+  },
+  {
+    "id": "js-find-015",
+    "type": "truefalse",
+    "topic": "find",
+    "level": 1,
+    "hook": "querySelectorAll gives null when nothing on the page matches.",
+    "files": {
+      "index.html": "<h1>Corner Chai</h1>\n<p id=\"bill\">Total: 45</p>\n<script src=\"main.js\"></script>"
+    },
+    "answer": "False",
+    "explanation": "It hands back an empty NodeList, with length 0. Only querySelector gives null. So a loop over no matches simply runs zero times, with no crash.",
+    "proof": "const found =\n  document.querySelectorAll('li');\nconsole.log(found === null);"
+  },
+  {
+    "id": "js-find-016",
+    "type": "bug",
+    "topic": "find",
+    "level": 1,
+    "hook": "Should list the menu. It says undefined three times.",
+    "files": {
+      "index.html": "<ul>\n  <li>Chai</li>\n  <li>Dosa</li>\n  <li>Lassi</li>\n</ul>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const items =\n  document.querySelectorAll('li');\nfor (const item of items) {\n  console.log(items.textContent);\n}",
+    "fix": "const items =\n  document.querySelectorAll('li');\nfor (const item of items) {\n  console.log(item.textContent);\n}",
+    "output": "undefined\nundefined\nundefined",
+    "explanation": "items is the whole NodeList, and a list has no textContent: undefined. Inside the loop, ask item, the one element of this round."
+  },
+  {
+    "id": "js-find-017",
+    "type": "predict",
+    "topic": "find",
+    "level": 2,
+    "doodle": "question",
+    "hook": "map worked on arrays. Does it work on this list?",
+    "files": {
+      "index.html": "<ul>\n  <li>Chai</li>\n  <li>Dosa</li>\n  <li>Lassi</li>\n</ul>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const items =\n  document.querySelectorAll('li');\nconst names = items.map(\n  (item) => item.textContent\n);\nconsole.log(names);",
+    "options": [
+      "[ 'Chai', 'Dosa', 'Lassi' ]",
+      "[ 'li', 'li', 'li' ]",
+      "undefined",
+      "Error"
+    ],
+    "answer": "Error",
+    "error": "TypeError",
+    "traceback": "Uncaught TypeError: items.map is not a function\n    at main.js:3:21",
+    "explanation": "A NodeList isn't a real array. It has length, items[0] and for…of, but no map, so JavaScript says items.map is not a function.",
+    "body": "The fix is stage 1's spread: `[...items]` copies the elements into a real array, and then `map`, `filter` and the rest all work: `[...items].map((item) => item.textContent)` gives `[ 'Chai', 'Dosa', 'Lassi' ]`."
+  },
+  {
+    "id": "js-find-018",
+    "type": "order",
+    "topic": "find",
+    "level": 1,
+    "hook": "Find the items, take the first, shout its name.",
+    "files": {
+      "index.html": "<ul>\n  <li>Chai</li>\n  <li>Dosa</li>\n  <li>Lassi</li>\n</ul>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const items =\n  document.querySelectorAll('li');\nconst first = items[0];\nconst dish = first.textContent;\nconsole.log(dish.toUpperCase());",
+    "output": "CHAI",
+    "explanation": "Each line needs the one before: items must exist before items[0], first before its textContent, and dish before it can be shouted."
+  },
+  {
+    "id": "js-find-019",
+    "type": "predict",
+    "topic": "find",
+    "level": 1,
+    "doodle": "question",
+    "hook": "The 45 is bold, inside its own tag. What's the text?",
+    "files": {
+      "index.html": "<p id=\"bill\">Total: <b>45</b></p>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const bill =\n  document.querySelector('#bill');\nconsole.log(bill.textContent);",
+    "options": [
+      "Total: 45",
+      "Total: ",
+      "Total: <b>45</b>",
+      "45"
+    ],
+    "answer": "Total: 45",
+    "explanation": "textContent is all the text inside the element, tags inside it included, with the tags themselves left out. <b> only makes 45 bold; its 45 still counts."
+  },
+  {
+    "id": "js-find-020",
+    "type": "truefalse",
+    "topic": "find",
+    "level": 1,
+    "hook": "The page says 45, so textContent hands you the number 45.",
+    "files": {
+      "index.html": "<p id=\"bill\">45</p>\n<script src=\"main.js\"></script>"
+    },
+    "answer": "False",
+    "explanation": "A page is all text, so textContent is always text: '45', in quotes. Number(bill.textContent) turns it into 45 before you do maths with it.",
+    "proof": "const bill =\n  document.querySelector('#bill');\nconst text = bill.textContent;\nconsole.log(text === 45);"
+  },
+  {
+    "id": "js-find-021",
+    "type": "syntax",
+    "topic": "find",
+    "level": 1,
+    "doodle": "speech",
+    "hook": "A box you type into? Its words live in .value.",
+    "files": {
+      "index.html": "<input id=\"name\" value=\"Riya\">\n<script src=\"main.js\"></script>"
+    },
+    "code": "const box =\n  document.querySelector('#name');\nconsole.log(box.value);",
+    "output": "Riya",
+    "body": "`<input>` makes a box on the page that a visitor can type into. Its `value=\"Riya\"` is the text it starts with. In JavaScript, `.value` is whatever is in the box right now, so once someone types, it's their words. An `<input>` has no closing tag: nothing goes inside it."
+  },
+  {
+    "id": "js-find-022",
+    "type": "bug",
+    "topic": "find",
+    "level": 1,
+    "hook": "Should print Riya from the box. The console shows a blank line.",
+    "files": {
+      "index.html": "<input id=\"name\" value=\"Riya\">\n<script src=\"main.js\"></script>"
+    },
+    "code": "const box =\n  document.querySelector('#name');\nconsole.log(box.textContent);",
+    "fix": "const box =\n  document.querySelector('#name');\nconsole.log(box.value);",
+    "output": "",
+    "explanation": "An <input> has nothing between tags, so its textContent is empty text. What's typed in the box lives in .value."
+  },
+  {
+    "id": "js-find-023",
+    "type": "bug",
+    "topic": "find",
+    "level": 2,
+    "doodle": "chai",
+    "hook": "Two cups in the box, plus one more. Why 21?",
+    "files": {
+      "index.html": "<input id=\"cups\" value=\"2\">\n<script src=\"main.js\"></script>"
+    },
+    "code": "const cups =\n  document.querySelector('#cups');\nconst more = cups.value + 1;\nconsole.log(more);",
+    "fix": "const cups =\n  document.querySelector('#cups');\nconst more = Number(cups.value) + 1;\nconsole.log(more);",
+    "output": "21",
+    "explanation": "A box's value is always text, even when it's digits: '2'. Text + 1 joins them into '21'. Number(cups.value) makes it 2 first, so + 1 gives 3."
+  },
+  {
+    "id": "js-find-024",
+    "type": "predict",
+    "topic": "find",
+    "level": 1,
+    "doodle": "question",
+    "note": "ids should be one-offs",
+    "hook": "Two tags, one id. Which one answers to #bill?",
+    "files": {
+      "index.html": "<p id=\"bill\">Table 1: 45</p>\n<p id=\"bill\">Table 2: 90</p>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const bill =\n  document.querySelector('#bill');\nconsole.log(bill.textContent);",
+    "options": [
+      "Table 1: 45",
+      "Table 2: 90",
+      "Table 1: 45\nTable 2: 90",
+      "Error"
+    ],
+    "answer": "Table 1: 45",
+    "explanation": "The page doesn't refuse a repeated id, but querySelector stops at the first match. Table 2 can never be found by its id."
+  },
+  {
+    "id": "js-find-025",
+    "type": "quiz",
+    "topic": "find",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "Five price tags on one menu. id or class?",
+    "options": [
+      "A class, shared by all five",
+      "One id, shared by all five",
+      "A different class for each",
+      "No name: find them by number"
+    ],
+    "answer": "A class, shared by all five",
+    "explanation": "An id names exactly one element on the page, like a roll number. A class is a group name many can share, and querySelectorAll('.price') finds them all."
+  },
+  {
+    "id": "js-find-026",
+    "type": "predict",
+    "topic": "find",
+    "level": 2,
+    "mood": "arcade",
+    "doodle": "game",
+    "hook": "Boss level: add up the prices on the menu.",
+    "files": {
+      "index.html": "<h1>Menu</h1>\n<ul>\n  <li>20</li>\n  <li>15</li>\n</ul>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const prices =\n  document.querySelectorAll('li');\nlet total = 0;\nfor (const price of prices) {\n  total += price.textContent;\n}\nconsole.log(total);",
+    "options": [
+      "35",
+      "02015",
+      "2015",
+      "Error"
+    ],
+    "answer": "02015",
+    "explanation": "textContent is text. 0 + '20' joins into '020', then + '15' gives '02015'. Wrap it, total += Number(price.textContent), to get 35."
+  },
+  {
+    "id": "js-find-027",
+    "type": "syntax",
+    "topic": "find",
+    "level": 1,
+    "doodle": "rocket",
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: a page, a script, and a peek at both.",
+    "files": {
+      "index.html": "<h1>Corner Chai</h1>\n<p>Chai</p>\n<p>Dosa</p>\n<input id=\"cups\" value=\"2\">\n<script src=\"main.js\"></script>"
+    },
+    "code": "const title =\n  document.querySelector('h1');\nconsole.log(title.textContent);\nconst dishes =\n  document.querySelectorAll('p');\nfor (const dish of dishes) {\n  console.log(dish.textContent);\n}\nconst cups =\n  document.querySelector('#cups');\nconsole.log(Number(cups.value));",
+    "output": "Corner Chai\nChai\nDosa\n2",
+    "body": "Make a folder `find-page/` with two files: `index.html` and `main.js`, typed as shown. Double-click `index.html` to open it in a browser, then right-click, Inspect, Console. Type a new number in the box, then type `cups.value` in the console. Then ask for `#tip`, which isn't there, and read what comes back."
+  }
+]

@@ -170,6 +170,36 @@
         "cobalt",
         "mint"
       ]
+    },
+    {
+      "id": "page",
+      "title": "Meet the page",
+      "order": 17,
+      "colors": [
+        "gulabi",
+        "peacock",
+        "haldi"
+      ]
+    },
+    {
+      "id": "find",
+      "title": "Find things",
+      "order": 18,
+      "colors": [
+        "mint",
+        "neel",
+        "gulabi"
+      ]
+    },
+    {
+      "id": "change",
+      "title": "Change the page",
+      "order": 19,
+      "colors": [
+        "haldi",
+        "cobalt",
+        "sindoor"
+      ]
     }
   ],
   "sprinkleTopics": [
@@ -202,11 +232,26 @@
   ],
   "sprinkleEvery": 5,
   "series": [
-    { "id": "password", "title": "Password checker" },
-    { "id": "chaibill", "title": "Chai stall bill" },
-    { "id": "scorecard", "title": "Cricket scorecard" },
-    { "id": "guess", "title": "Guess the number" },
-    { "id": "orders", "title": "Chai order tracker" }
+    {
+      "id": "password",
+      "title": "Password checker"
+    },
+    {
+      "id": "chaibill",
+      "title": "Chai stall bill"
+    },
+    {
+      "id": "scorecard",
+      "title": "Cricket scorecard"
+    },
+    {
+      "id": "guess",
+      "title": "Guess the number"
+    },
+    {
+      "id": "orders",
+      "title": "Chai order tracker"
+    }
   ],
   "cardFiles": [
     "cards/01-basics.json",
@@ -229,6 +274,9 @@
     "cards/16-projects-3-scorecard.json",
     "cards/16-projects-4-guess.json",
     "cards/16-projects-5-orders.json",
+    "cards/17-page.json",
+    "cards/18-find.json",
+    "cards/19-change.json",
     "cards/history.json",
     "cards/world.json",
     "cards/web.json"
