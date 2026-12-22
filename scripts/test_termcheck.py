@@ -149,6 +149,12 @@ class Lint(unittest.TestCase):
         self.assertRefused('find . -name "*.txt"', "| sort")
         self.assertRefused("cd shop ; find .", "| sort")
         self.assertRefused("which ls", "machine")
+        self.assertRefused("ls -l | head -1", "cut -c1-10")
+        self.assertRefused("sed -i s/chai/tea/ menu.txt", "Mac")
+        self.assertRefused("sed -n -i 1p menu.txt", "Mac")
+        self.assertRefused("stat -c %A menu.txt", "Mac")
+        self.assertRefused("echo $PATH", "PATH")
+        self.assertRefused('echo "${PATH}"', "PATH")
 
     def test_hidden_code_may_drop_output(self) -> None:
         for code in ("git log >/dev/null 2>&1", "git log 2> /dev/null"):
@@ -158,7 +164,9 @@ class Lint(unittest.TestCase):
         for code in ("cd ~/chai-shop", "cat /home/riya/menu.txt", "rm -r old-menus", "git push -u origin main",
                      "echo \"date night\" > plans.txt", "ls -a", "git log --format=%s", "cp menu.txt ../",
                      "echo '#!/bin/bash' > open.sh", 'echo "Shop open!"', "[ ! -f menu.txt ] && echo gone",
-                     "[ 1 != 2 ] && echo yes", 'find . -name "*.txt" | sort', 'find . -name "*.txt" | wc -l', "grep -c find notes.txt"):
+                     "[ 1 != 2 ] && echo yes", 'find . -name "*.txt" | sort', 'find . -name "*.txt" | wc -l', "grep -c find notes.txt",
+                     "ls -l open.sh | cut -c1-10", "sed s/chai/tea/ menu.txt", "sed 's/chai/tea/g' menu.txt > tea.txt",
+                     "grep stat notes.txt", "echo $HOME"):
             self.assertEqual(termcheck.lint_code(code), [], code)
 
     def test_hex_runs(self) -> None:

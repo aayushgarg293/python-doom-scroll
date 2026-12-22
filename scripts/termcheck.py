@@ -174,14 +174,21 @@ def lint_code(code: str, *, typed: bool = True) -> list[str]:
             if re.search(r"(?:^|[;&|]\s*)find\s", stripped) and not re.search(r"\|\s*(?:sort|wc)\b", stripped):
                 problems.append(f"line {n}: find lists files in the disk's own order, which differs "
                                 "between computers; end the line with | sort (or count them with | wc)")
+            if re.search(r"(?:^|[;&|]\s*)sed\s+(?:-\w*\s+)*-\w*i", stripped):
+                problems.append(f"line {n}: sed -i works differently on a Mac; print the change, or save it with > to a new file")
+            if re.search(r"(?:^|[;&|]\s*)stat\s", stripped):
+                problems.append(f"line {n}: stat takes different options on a Mac; show permissions with ls -l | cut -c1-10")
+            if re.search(r"\$\{?PATH\b", stripped):
+                problems.append(f"line {n}: $PATH lists this computer's own folders, which differ on every machine")
         for word in WORD.findall(stripped):
             reason = BANNED_WORDS.get(word)
             if reason:
                 problems.append(f"line {n} runs {word}: {reason}")
         if URL.search(stripped):
             problems.append(f"line {n} names a URL: remotes are always local folders")
-        if re.search(r"(?:^|\s)ls\s+(?:-\w*l|--format)", stripped):
-            problems.append(f"line {n}: ls -l shows owners, sizes and dates that differ on every machine")
+        if re.search(r"(?:^|\s)ls\s+(?:-\w*l|--format)", stripped) and not re.search(r"\|\s*cut\s+-c\s*1-10\b", stripped):
+            problems.append(f"line {n}: ls -l shows owners, sizes and dates that differ on every machine; "
+                            "show just the permissions with | cut -c1-10")
         if re.search(r"\bgit\s+(?:--version|version)\b", stripped):
             problems.append(f"line {n}: git --version prints a different number on every machine")
         for path in re.findall(r"(?:^|[\s=:'\"<>])(/[^\s'\";|&)<>]*)", stripped):
