@@ -211,6 +211,10 @@ class NodeSays(unittest.TestCase):
         real = vc.card_traceback(JS, {"files": files}, code)
         self.assertIn("at price (menu.js:1:42)", real)
 
+    def test_an_errors_extra_fields_keep_their_braces(self):
+        real = vc.card_traceback(JS, {}, "setTimeout(undefined, 100);")
+        self.assertIn("    at Object.<anonymous> (main.js:1:1) {\n  code: 'ERR_INVALID_ARG_TYPE'\n}", real)
+
     def test_the_error_line_must_be_there(self):
         report = Report()
         card = {"type": "predict", "code": self.CODE, "error": "TypeError", "traceback": self.SAYS}

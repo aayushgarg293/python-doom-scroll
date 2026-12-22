@@ -427,9 +427,12 @@ NODE_VERSION_LINE = re.compile(r"^Node\.js v[0-9.]+$")
 def clean_node_says(stderr: str) -> str:
     """What Node prints as code crashes, as a learner sees it after `node main.js`: plain file names,
     and none of Node's own frames (node:internal/…) or its closing version line, which change with Node."""
-    out = []
+    out: list[str] = []
     for line in stderr.rstrip("\n").split("\n"):
         if NODE_OWN_FRAME.match(line) or NODE_VERSION_LINE.match(line):
+            # The last frame opens the braces of an error's extra fields ({ code: … }): keep them whole.
+            if line.endswith(" {") and out:
+                out[-1] += " {"
             continue
         out.append(CARD_FOLDER.sub("", line))
     return "\n".join(out).strip("\n")
