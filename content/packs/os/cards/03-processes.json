@@ -409,9 +409,9 @@
     "topic": "processes",
     "level": 1,
     "hook": "Add & and the shell stops waiting.",
-    "code": "(sleep 1 &)\nps -o comm=\necho \"no waiting\"",
+    "code": "(sleep 1 &)\nsleep 0.1\nps -o comm=\necho \"no waiting\"",
     "output": "bash\nsleep\nps\nno waiting",
-    "body": "Normally the shell waits for each command to finish. `&` starts it in the **background** instead: sleep (which just waits a second) keeps going while you carry on, so ps catches it. The brackets only stop bash from printing a job number and PID.",
+    "body": "Normally the shell waits for each command to finish. `&` starts it in the **background** instead: sleep (which just waits a second) keeps going while you carry on, so ps catches it. The brackets only stop bash from printing a job number and PID, and `sleep 0.1` gives the background sleep a moment to start.",
     "quirk": "On a Mac, ps may also list your other terminal windows, and the shell is usually zsh.",
     "doodle": "rocket"
   },
