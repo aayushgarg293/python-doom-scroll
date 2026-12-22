@@ -19,7 +19,10 @@
     "data/menu.sql",
     "data/orders.sql",
     "data/matches.sql",
-    "data/exams.sql"
+    "data/exams.sql",
+    "data/practice.sql",
+    "data/topups.sql",
+    "data/staff.sql"
   ],
   "topics": [
     {
@@ -161,6 +164,136 @@
         "sindoor",
         "mint"
       ]
+    },
+    {
+      "id": "with",
+      "title": "WITH & views",
+      "order": 15,
+      "colors": [
+        "neel",
+        "haldi",
+        "gulabi"
+      ]
+    },
+    {
+      "id": "ranking",
+      "title": "Ranking",
+      "order": 16,
+      "colors": [
+        "sindoor",
+        "peacock",
+        "cobalt"
+      ]
+    },
+    {
+      "id": "running",
+      "title": "Running totals",
+      "order": 17,
+      "colors": [
+        "mint",
+        "gulabi",
+        "neel"
+      ]
+    },
+    {
+      "id": "text",
+      "title": "Text, numbers & safety",
+      "order": 18,
+      "colors": [
+        "haldi",
+        "sindoor",
+        "peacock"
+      ]
+    },
+    {
+      "id": "design",
+      "title": "Designing tables",
+      "order": 19,
+      "colors": [
+        "cobalt",
+        "haldi",
+        "mint"
+      ]
+    },
+    {
+      "id": "transactions",
+      "title": "Transactions & indexes",
+      "order": 20,
+      "colors": [
+        "gulabi",
+        "neel",
+        "sindoor"
+      ]
+    },
+    {
+      "id": "projects",
+      "title": "Stage 2 projects",
+      "order": 21,
+      "colors": [
+        "sindoor",
+        "mint",
+        "cobalt"
+      ]
+    },
+    {
+      "id": "pivot",
+      "title": "Reports that pivot",
+      "order": 22,
+      "colors": [
+        "peacock",
+        "haldi",
+        "gulabi"
+      ]
+    },
+    {
+      "id": "dates",
+      "title": "Dates",
+      "order": 23,
+      "colors": [
+        "neel",
+        "mint",
+        "sindoor"
+      ]
+    },
+    {
+      "id": "moving",
+      "title": "Moving windows",
+      "order": 24,
+      "colors": [
+        "cobalt",
+        "haldi",
+        "mint"
+      ]
+    },
+    {
+      "id": "streaks",
+      "title": "Streaks",
+      "order": 25,
+      "colors": [
+        "sindoor",
+        "peacock",
+        "gulabi"
+      ]
+    },
+    {
+      "id": "trees",
+      "title": "Trees and recursive queries",
+      "order": 26,
+      "colors": [
+        "mint",
+        "neel",
+        "haldi"
+      ]
+    },
+    {
+      "id": "bulk",
+      "title": "Changing data in bulk",
+      "order": 27,
+      "colors": [
+        "gulabi",
+        "cobalt",
+        "peacock"
+      ]
     }
   ],
   "sprinkleTopics": [
@@ -198,7 +331,41 @@
     "cards/12-case.json",
     "cards/13-combining.json",
     "cards/14-morejoins.json",
+    "cards/15-with.json",
+    "cards/16-ranking.json",
+    "cards/17-running.json",
+    "cards/18-text.json",
+    "cards/19-design.json",
+    "cards/20-transactions.json",
+    "cards/21-projects-1-results.json",
+    "cards/21-projects-2-bill.json",
+    "cards/21-projects-3-league.json",
+    "cards/21-projects-4-health.json",
+    "cards/22-pivot.json",
+    "cards/23-dates.json",
+    "cards/24-moving.json",
+    "cards/25-streaks.json",
+    "cards/26-trees.json",
+    "cards/27-bulk.json",
     "cards/history.json",
     "cards/world.json"
+  ],
+  "series": [
+    {
+      "id": "results",
+      "title": "Exam result sheet"
+    },
+    {
+      "id": "bill",
+      "title": "Canteen bill report"
+    },
+    {
+      "id": "league",
+      "title": "League table"
+    },
+    {
+      "id": "health",
+      "title": "Data health check"
+    }
   ]
 }

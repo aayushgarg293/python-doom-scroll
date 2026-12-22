@@ -1,0 +1,144 @@
+[
+  {
+    "id": "py-projects4-logreader-01",
+    "type": "syntax",
+    "topic": "projects4",
+    "series": "logreader",
+    "level": 2,
+    "doodle": "book",
+    "hook": "New project: a log reader that never loads the whole file.",
+    "code": "with open(\"orders.log\") as f:\n    lines = (s.strip() for s in f)\n    for s in lines:\n        print(f\"[{s}]\")",
+    "files": {
+      "orders.log": "9:15 chai OK\n9:20 vada FAIL\n\n9:31 dosa OK\n9:40 chai FAIL\n9:45 vada FAIL\n"
+    },
+    "output": "[9:15 chai OK]\n[9:20 vada FAIL]\n[]\n[9:31 dosa OK]\n[9:40 chai FAIL]\n[9:45 vada FAIL]",
+    "body": "This series builds a reader for a tea stall's order log. Step one: `lines` is a generator expression over the open file. Each time the loop asks, it reads one more line and strips off its newline. The brackets show the blank line for what it is: `[]`, an empty string."
+  },
+  {
+    "id": "py-projects4-logreader-02",
+    "type": "syntax",
+    "topic": "projects4",
+    "series": "logreader",
+    "level": 2,
+    "hook": "Keep only the failed orders, then count them without a list.",
+    "code": "with open(\"orders.log\") as f:\n    lines = (s.strip() for s in f)\n    fails = (s for s in lines\n             if \"FAIL\" in s)\n    print(sum(1 for _ in fails))",
+    "added": [
+      3,
+      4,
+      5
+    ],
+    "files": {
+      "orders.log": "9:15 chai OK\n9:20 vada FAIL\n\n9:31 dosa OK\n9:40 chai FAIL\n9:45 vada FAIL\n"
+    },
+    "output": "3",
+    "body": "A second stage, `fails`, lets through only lines with FAIL in them, so the blank one drops out too. It's long, so it runs over two lines: brackets allow that. `sum(1 for _ in fails)` adds a 1 for each line that gets through. `len(fails)` would be a TypeError: a generator can't know its length before it runs."
+  },
+  {
+    "id": "py-projects4-logreader-03",
+    "type": "trace",
+    "topic": "projects4",
+    "series": "logreader",
+    "level": 2,
+    "hook": "Which item is on pass 2?",
+    "code": "with open(\"orders.log\") as f:\n    fails = (s for s in f\n             if \"FAIL\" in s)\n    for s in fails:\n        item = s.split()[1]",
+    "files": {
+      "orders.log": "9:20 vada FAIL\n9:31 dosa OK\n9:40 chai FAIL\n"
+    },
+    "watch": [
+      "item"
+    ],
+    "rows": [
+      [
+        "–"
+      ],
+      [
+        "'vada'"
+      ],
+      [
+        "'chai'"
+      ]
+    ],
+    "blank": [
+      2,
+      0
+    ],
+    "options": [
+      "'chai'",
+      "'dosa'",
+      "'vada'",
+      "'9:40'"
+    ],
+    "answer": "'chai'",
+    "explanation": "Only FAIL lines reach the loop: vada at 9:20, then chai at 9:40. Dosa's OK line never arrives. split() cuts at the spaces, and [1] is the middle part, the item."
+  },
+  {
+    "id": "py-projects4-logreader-04",
+    "type": "bug",
+    "topic": "projects4",
+    "series": "logreader",
+    "level": 3,
+    "note": "lazy means later",
+    "hook": "The count moved below the with block. Now it crashes.",
+    "code": "with open(\"orders.log\") as f:\n    lines = (s.strip() for s in f)\n    fails = (s for s in lines\n             if \"FAIL\" in s)\nprint(sum(1 for _ in fails))",
+    "fix": "with open(\"orders.log\") as f:\n    lines = (s.strip() for s in f)\n    fails = (s for s in lines\n             if \"FAIL\" in s)\n    print(sum(1 for _ in fails))",
+    "files": {
+      "orders.log": "9:15 chai OK\n9:20 vada FAIL\n\n9:31 dosa OK\n9:40 chai FAIL\n9:45 vada FAIL\n"
+    },
+    "error": "ValueError",
+    "explanation": "The stages are lazy: building them read nothing. The first line is read only when sum() asks, and by then the with block has closed the file: \"I/O operation on closed file\". Count inside the with."
+  },
+  {
+    "id": "py-projects4-logreader-05",
+    "type": "quiz",
+    "topic": "projects4",
+    "series": "logreader",
+    "level": 2,
+    "hook": "This stage prints as it reads. In what order?",
+    "code": "def read(f):\n    for s in f:\n        print(\"read\")\n        yield s.strip()\nwith open(\"orders.log\") as f:\n    for s in read(f):\n        print(\"got\", s)",
+    "files": {
+      "orders.log": "9:15 chai OK\n9:20 vada FAIL\n"
+    },
+    "options": [
+      "read, got, read, got",
+      "read, read, got, got",
+      "got, read, got, read"
+    ],
+    "explanation": "Each line goes all the way through before the next is read: read one, use it, read the next. So only one line is ever in memory, even if the log has a million.",
+    "output": "read\ngot 9:15 chai OK\nread\ngot 9:20 vada FAIL",
+    "answer": "read, got, read, got"
+  },
+  {
+    "id": "py-projects4-logreader-06",
+    "type": "bug",
+    "topic": "projects4",
+    "series": "logreader",
+    "level": 2,
+    "hook": "read() should give six lines. Why twelve, and why 9?",
+    "code": "def read(path):\n    with open(path) as f:\n        for line in f:\n            return line.strip()\nlines = list(read(\"orders.log\"))\nprint(len(lines), lines[0])",
+    "fix": "def read(path):\n    with open(path) as f:\n        for line in f:\n            yield line.strip()\nlines = list(read(\"orders.log\"))\nprint(len(lines), lines[0])",
+    "files": {
+      "orders.log": "9:15 chai OK\n9:20 vada FAIL\n\n9:31 dosa OK\n9:40 chai FAIL\n9:45 vada FAIL\n"
+    },
+    "output": "12 9",
+    "explanation": "return ends read() at the first line and hands back one string. list() of a string splits it into its 12 characters, the first being 9. yield hands out every line, pausing in between.",
+    "body": "Now reading gets its own generator function, `read(path)`, which opens the file itself. `list()` here is only a check that it hands out all six lines; the real reader never builds that list."
+  },
+  {
+    "id": "py-projects4-logreader-07",
+    "type": "syntax",
+    "topic": "projects4",
+    "series": "logreader",
+    "level": 2,
+    "doodle": "rocket",
+    "tags": [
+      "try-it"
+    ],
+    "hook": "The whole lazy log reader. Type it, then feed it more.",
+    "code": "def read(path):\n    with open(path) as f:\n        for line in f:\n            yield line.strip()\n\nlines = read(\"orders.log\")\nfails = (s for s in lines\n         if \"FAIL\" in s)\nfor s in fails:\n    time, item, status = s.split()\n    print(time, item, \"failed\")",
+    "files": {
+      "orders.log": "9:15 chai OK\n9:20 vada FAIL\n\n9:31 dosa OK\n9:40 chai FAIL\n9:45 vada FAIL\n"
+    },
+    "output": "9:20 vada failed\n9:40 chai failed\n9:45 vada failed",
+    "body": "Save it as `logs.py` beside an `orders.log` like this one and run it. The `with` sits inside `read()`, so the file stays open just as long as someone is reading. Then play: write a log of 100,000 lines with a loop and read it the same way, or count the fails too, with a counter in the loop."
+  }
+]

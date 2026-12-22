@@ -1,0 +1,199 @@
+[
+  {
+    "id": "py-projects4-seatchart-01",
+    "type": "syntax",
+    "topic": "projects4",
+    "series": "seatchart",
+    "level": 2,
+    "doodle": "idea",
+    "note": "looks fine so far",
+    "hook": "New project: a cinema seat chart. Two rows, three seats.",
+    "code": "chart = [[\"-\"] * 3] * 2\nfor row in chart:\n    print(\" \".join(row))",
+    "output": "- - -\n- - -",
+    "body": "Over the next parts you'll build a small booking program for a tiny cinema. The chart is a list of rows, each row a list of seats: `\"-\"` is free, `\"X\"` is booked. `\" \".join(row)` prints a row with spaces between the seats. Building it with two stars is quick. Is it right?"
+  },
+  {
+    "id": "py-projects4-seatchart-02",
+    "type": "predict",
+    "topic": "projects4",
+    "series": "seatchart",
+    "level": 2,
+    "hook": "Book the middle seat of the front row. What shows?",
+    "code": "chart = [[\"-\"] * 3] * 2\nchart[0][1] = \"X\"\nfor row in chart:\n    print(\" \".join(row))",
+    "added": [
+      2
+    ],
+    "memory": {
+      "names": {
+        "chart": 1
+      },
+      "objects": [
+        {
+          "type": "list",
+          "items": [
+            "#2",
+            "#2"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "'-'",
+            "'X'",
+            "'-'"
+          ]
+        }
+      ]
+    },
+    "options": [
+      "- X -\n- - -",
+      "- X -\n- X -",
+      "X X X\n- - -",
+      "Error"
+    ],
+    "answer": "- X -\n- X -",
+    "explanation": "The outer * 2 copied the arrow, not the row: both slots of chart point at one row list. Booking a seat through chart[0] changes that one list, so it shows twice."
+  },
+  {
+    "id": "py-projects4-seatchart-03",
+    "type": "bug",
+    "topic": "projects4",
+    "series": "seatchart",
+    "level": 2,
+    "hook": "One booking, two booked seats. Fix the line that built the chart.",
+    "code": "chart = [[\"-\"] * 3] * 2\nchart[0][1] = \"X\"\nfor row in chart:\n    print(\" \".join(row))",
+    "fix": "chart = [[\"-\"] * 3 for _ in \"AB\"]\nchart[0][1] = \"X\"\nfor row in chart:\n    print(\" \".join(row))",
+    "output": "- X -\n- X -",
+    "memory": {
+      "names": {
+        "chart": 1
+      },
+      "objects": [
+        {
+          "type": "list",
+          "items": [
+            "#2",
+            "#3"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "'-'",
+            "'X'",
+            "'-'"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "'-'",
+            "'-'",
+            "'-'"
+          ]
+        }
+      ]
+    },
+    "explanation": "A comprehension runs [\"-\"] * 3 once per row letter, A and B, so each row is a new list. Now the picture has two row boxes, and a booking lands in one."
+  },
+  {
+    "id": "py-projects4-seatchart-04",
+    "type": "syntax",
+    "topic": "projects4",
+    "series": "seatchart",
+    "level": 2,
+    "hook": "A book() function that says when a seat was already taken.",
+    "code": "def book(chart, row, seat):\n    free = chart[row][seat] == \"-\"\n    chart[row][seat] = \"X\"\n    return free\nchart = [[\"-\"] * 3 for _ in \"AB\"]\nprint(book(chart, 0, 1))\nprint(book(chart, 0, 1))",
+    "added": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "output": "True\nFalse",
+    "body": "`book` checks the seat first, marks it booked, and returns whether it was free, so the second try at the same seat gets `False` (marking a booked seat again changes nothing). It never returns the chart: it was handed the very same list, so its change is the caller's change too."
+  },
+  {
+    "id": "py-projects4-seatchart-05",
+    "type": "predict",
+    "topic": "projects4",
+    "series": "seatchart",
+    "level": 3,
+    "hook": "Try a booking on a copy first. Is the real chart safe?",
+    "code": "chart = [[\"-\"] * 3 for _ in \"AB\"]\nplan = chart.copy()\nplan[1][0] = \"X\"\nprint(chart[1])",
+    "memory": {
+      "names": {
+        "chart": 1,
+        "plan": 2
+      },
+      "objects": [
+        {
+          "type": "list",
+          "items": [
+            "#3",
+            "#4"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "#3",
+            "#4"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "'-'",
+            "'-'",
+            "'-'"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "'X'",
+            "'-'",
+            "'-'"
+          ]
+        }
+      ]
+    },
+    "options": [
+      "['-', '-', '-']",
+      "['X', '-', '-']",
+      "['X', 'X', 'X']",
+      "Error"
+    ],
+    "answer": "['X', '-', '-']",
+    "explanation": ".copy() is shallow: plan is a new outer list, but its slots point at the same two row lists. Changing a seat inside plan[1] changes the row chart[1] shares.",
+    "body": "A family wants to see how row B would look before they pay, so the program tries the booking on `plan`, a copy, and leaves `chart` alone. Or so it hopes."
+  },
+  {
+    "id": "py-projects4-seatchart-06",
+    "type": "bug",
+    "topic": "projects4",
+    "series": "seatchart",
+    "level": 2,
+    "hook": "The what-if plan still books real seats. One line fixes it.",
+    "code": "import copy\nchart = [[\"-\"] * 3 for _ in \"AB\"]\nplan = chart.copy()\nplan[1][0] = \"X\"\nprint(chart[1])",
+    "fix": "import copy\nchart = [[\"-\"] * 3 for _ in \"AB\"]\nplan = copy.deepcopy(chart)\nplan[1][0] = \"X\"\nprint(chart[1])",
+    "output": "['X', '-', '-']",
+    "explanation": "copy.deepcopy copies all the way down: a new outer list and new row lists inside it. Now plan's seats are its own, and the real row B stays free."
+  },
+  {
+    "id": "py-projects4-seatchart-07",
+    "type": "syntax",
+    "topic": "projects4",
+    "series": "seatchart",
+    "level": 2,
+    "doodle": "rocket",
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your booking program: a real chart and a safe what-if plan.",
+    "code": "import copy\ndef book(chart, row, seat):\n    free = chart[row][seat] == \"-\"\n    chart[row][seat] = \"X\"\n    return free\nchart = [[\"-\"] * 3 for _ in \"AB\"]\nbook(chart, 0, 1)\nplan = copy.deepcopy(chart)\nprint(book(plan, 0, 1))\nbook(plan, 1, 2)\nprint(chart)\nprint(plan)",
+    "output": "False\n[['-', 'X', '-'], ['-', '-', '-']]\n[['-', 'X', '-'], ['-', '-', 'X']]",
+    "body": "Type it into a file and run it. The plan gets the real booking, refuses that seat again, and books one of its own, while the real chart keeps one seat taken. Then break it on purpose: swap `deepcopy` for `chart.copy()`, or build the chart with `* 2`, and watch the real chart change."
+  }
+]

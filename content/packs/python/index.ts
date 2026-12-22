@@ -41,6 +41,25 @@ import tracebacks from './cards/26-tracebacks.json';
 import debugging from './cards/27-debugging.json';
 import handling from './cards/28-handling.json';
 import style from './cards/29-style.json';
+import cleancode from './cards/30-cleancode.json';
+import testing from './cards/31-testing.json';
+import typehints from './cards/32-typehints.json';
+import fixbill from './cards/33-projects3-1-fixbill.json';
+import tidyscore from './cards/33-projects3-2-tidyscore.json';
+import tipcalc from './cards/33-projects3-3-tipcalc.json';
+import asknumber from './cards/33-projects3-4-asknumber.json';
+import objects from './cards/34-objects.json';
+import mutability from './cards/35-mutability.json';
+import copies from './cards/36-copies.json';
+import memory from './cards/37-memory.json';
+import iterators from './cards/38-iterators.json';
+import magicmethods from './cards/39-magicmethods.json';
+import numtext from './cards/40-numtext.json';
+import running from './cards/41-running.json';
+import seatchart from './cards/42-projects4-1-seatchart.json';
+import money from './cards/42-projects4-2-money.json';
+import myrange from './cards/42-projects4-3-myrange.json';
+import logreader from './cards/42-projects4-4-logreader.json';
 import history from './cards/history.json';
 import stories from './cards/stories.json';
 import world from './cards/world.json';
@@ -85,6 +104,25 @@ const pythonPack: Pack = {
     ...debugging,
     ...handling,
     ...style,
+    ...cleancode,
+    ...testing,
+    ...typehints,
+    ...fixbill,
+    ...tidyscore,
+    ...tipcalc,
+    ...asknumber,
+    ...objects,
+    ...mutability,
+    ...copies,
+    ...memory,
+    ...iterators,
+    ...magicmethods,
+    ...numtext,
+    ...running,
+    ...seatchart,
+    ...money,
+    ...myrange,
+    ...logreader,
     ...history,
     ...world,
     ...stories,

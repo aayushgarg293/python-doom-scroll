@@ -5,7 +5,8 @@ import { tokenizeLine } from '../engine/highlight';
 import { typedLines } from '../engine/typed';
 import type { Card } from '../engine/types';
 import { fonts, type Skin } from '../theme';
-import { OutputBlock, TracebackBlock } from './CodeBlock';
+import { MypyBlock, OutputBlock, PytestBlock, TracebackBlock } from './CodeBlock';
+import { MemoryBlock } from './MemoryBlock';
 
 interface Props {
   card: Card;
@@ -95,7 +96,11 @@ export function BugCode({ card, skin, language, chosen, onAnswer, compact, note 
       </View>
       {note}
 
-      {card.traceback ? (
+      {card.pytest ? (
+        <PytestBlock report={card.pytest} skin={skin} compact={compact} />
+      ) : card.mypy ? (
+        <MypyBlock report={card.mypy} skin={skin} compact={compact} />
+      ) : card.traceback ? (
         <TracebackBlock traceback={card.traceback} skin={skin} compact={compact} />
       ) : (
         <OutputBlock label="WHAT HAPPENS" output={card.error ? undefined : card.output} error={card.error} skin={skin} compact={compact} />
@@ -115,7 +120,9 @@ export function BugCode({ card, skin, language, chosen, onAnswer, compact, note 
             {codeLine(fixedLine, 'fixed')}
           </View>
         </View>
-      ) : !answered ? (
+      ) : null}
+      {answered && card.memory ? <MemoryBlock picture={card.memory} skin={skin} language={language} compact={compact} /> : null}
+      {!answered ? (
         <Text style={[styles.hint, { color: skin.inkSoft }, pixel && styles.hintPixel]}>
           {pixel ? 'TAP THE BUGGY LINE ↑' : 'tap the line with the bug ↑'}
         </Text>

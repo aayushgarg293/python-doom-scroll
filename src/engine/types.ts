@@ -1,10 +1,12 @@
+import type { MemoryPicture } from './memory';
+
 /**
  * The card format shared by every content pack. The engine never assumes a
  * subject: Python is just the first pack. scripts/verify_cards.py checks every
  * card against these rules before it ships.
  */
 
-export type CardType = 'fact' | 'syntax' | 'predict' | 'quiz' | 'truefalse' | 'bug' | 'order' | 'pick' | 'cover';
+export type CardType = 'fact' | 'syntax' | 'predict' | 'quiz' | 'truefalse' | 'bug' | 'order' | 'pick' | 'cover' | 'trace';
 
 /**
  * A card's costume. Most cards wear the app's home look; a mood dresses a card
@@ -45,6 +47,26 @@ export interface Card {
   rule?: string;
   /** Pick cards: a judgement call no linter checks (a clearer name, say). */
   judgement?: boolean;
+  /** Syntax cards about a refactor: the code before it, shown dimmed above `code`. Both print the same (checked). */
+  before?: string;
+  /** What pytest reports for the card's test files (FAILED lines, then the summary, e.g. "1 failed, 2 passed"). The tests import `code` as main. */
+  pytest?: string;
+  /** What mypy, the type checker, reports for `code` saved as main.py: error lines, then the summary ("Success: no issues found in 1 source file"). */
+  mypy?: string;
+  /** A picture of memory when the code ends (the fix's, on a bug card): names, arrows, boxes. Taken by the checker from a real run. */
+  memory?: MemoryPicture;
+  /** The version of the pack's language the card's output was checked on ("3.13"), for code whose output changes between versions: sizes, reference counts, bytecode. Shown as a small stamp. */
+  version?: string;
+  /** Trace cards: the variables shown as the table's columns. */
+  watch?: string[];
+  /**
+   * Trace cards: the table, as each value's repr() text. The first row is the
+   * values just before the loop starts, then a row per pass ("\u2013" for a
+   * variable that doesn't exist yet). Recorded by running the code.
+   */
+  rows?: string[][];
+  /** Trace cards: the cell the reader fills in, [row, column] counted from 0. Its text is the answer. */
+  blank?: [number, number];
   /** Bug cards: `code` with exactly one line corrected. The changed line is the bug the reader taps. */
   fix?: string;
   /**

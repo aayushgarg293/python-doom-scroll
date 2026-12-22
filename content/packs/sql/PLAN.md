@@ -5,7 +5,7 @@ SQL on the pack picker; each pack keeps its own progress. The writers work from
 this file, so change it here first.
 
 **Status:** plan approved by Aayush (answers to the open questions: defaults kept).
-All four waves are written: the whole beginner path, topics 1–12, and 57 facts. Stage 2 (STAGE2.md) has begun: wave 5, topics 13–14, is written.
+All four waves are written: the whole beginner path, topics 1–12, and 57 facts. Stage 2 (STAGE2.md) is written too: waves 5–9, topics 13–21. Stage 3 (STAGE3.md) is under way: waves 10–12, topics 22–27, are written.
 Convention from wave 1: a try-it card's code is self-contained (it
 creates and fills a tiny table of its own), since a learner's database doesn't
 have our dataset.
@@ -90,7 +90,7 @@ ties on purpose, for ranking): see `STAGE2.md`.
   `unknown column`, `unknown table`, `syntax error`, `ambiguous column`,
   `NOT NULL constraint`, `UNIQUE constraint`, `FOREIGN KEY constraint`,
   `CHECK constraint`, `table already exists`, `wrong number of values`,
-  `aggregate misuse`. The card says "The database refuses: unknown column."
+  `aggregate misuse`, `window misuse` (stage 2). The card says "The database refuses: unknown column."
 - **`setup`** (rare): hidden SQL that changes the data first, e.g. one extra
   row. Such a card lists the tables it shows in `tables` (checked against the
   real data).
@@ -401,6 +401,12 @@ own pack quickly with `python3 scripts/verify_cards.py --pack sql`.
 Planned in `STAGE2.md` beside this file: topics 13–21 (combining results,
 more joins, WITH and views, window functions, text and numbers, table
 design, transactions and indexes, projects), in waves 5–9.
+
+## Stage 3
+
+Drafted in `STAGE3.md` beside this file: topics 22–30 (reports that pivot,
+dates, moving windows, streaks, trees and recursive queries, changing data in
+bulk, SQL's sharp corners, how a query runs, projects), in waves 10–14.
 
 ## Open questions for Aayush
 

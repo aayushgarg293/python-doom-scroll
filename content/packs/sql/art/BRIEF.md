@@ -24,3 +24,21 @@ Prompt for Codex:
 > #0E7C7B and pink #FF6FB1, on a flat cream #FFF9EA background, with plenty
 > of empty space. No words, letters, numbers, logos or signatures. One clear
 > subject that reads at thumbnail size.
+
+## Stage 3: "Thinking like an analyst" (`stage3-cover.png`)
+
+Not made yet. Save it here the same way; the cover card then opens topic 22.
+
+Prompt for Codex:
+
+> A square illustration for a mobile learning app, in a hand-drawn doodle
+> style. A small, friendly cartoon table (a grid of cells with thick
+> borders) holding a big magnifying glass up to a wall calendar page, while a
+> little bar chart and a tiny family-tree diagram (three boxes joined by
+> lines) float beside it like thought bubbles. A few loose doodle stars and
+> sparkles around them. Thick, even, slightly wobbly near-black (#1C1410)
+> felt-tip outlines with rounded ends; flat fills only, no gradients,
+> shading, glow or 3D. Colours: teal #0E7C7B, vermilion #D63A2F and cobalt
+> #2E56F5, on a flat cream #FFF9EA background, with plenty of empty space.
+> No words, letters, numbers, logos or signatures. One clear subject that
+> reads at thumbnail size.

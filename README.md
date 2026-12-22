@@ -55,6 +55,11 @@ Cards are JSON files in `content/packs/python/cards/`. A "what does this print?"
 | `stdin` | Pretend typing, for code that uses `input()` |
 | `files` | Pretend files the code reads or imports (file name → text), shown above the code; a `.py` file is a module the code can `import` |
 | `fix` | Bug cards: the code with its one broken line corrected |
+| `before` | Refactor cards: the old code, shown dimmed above `code`; both must print the same |
+| `pytest` | What pytest reports for the card's `test_*.py` files (which import `code` as `main`); verified exactly |
+| `mypy` | What mypy reports for the card's `code`, saved as `main.py` (error lines, then the summary); verified exactly |
+| `memory` | A picture of memory when the code ends (the fix's, on bug cards): `names` (name → object number) and `objects` (boxes). The card picks the names; the checker takes the picture from a real run and compares exactly |
+| `version` | The language version the card's output was checked on (`"3.13"`), required for code that prints sizes, reference counts or bytecode; shown as a small stamp |
 | `alt` | Pick cards: snippet B (`code` is snippet A); both print the same |
 | `rule` / `judgement` | Pick cards: the ruff rule the worse snippet breaks, or `true` for a judgement call no linter checks |
 | `series`, `added` | Mini-project parts: which series, and which code lines are new in this part |
@@ -71,7 +76,7 @@ Cards are JSON files in `content/packs/python/cards/`. A "what does this print?"
 ## The card checker
 
 ```bash
-pip install -r requirements-dev.txt   # ruff, which checks the style claims on pick cards
+pip install -r requirements-dev.txt   # ruff, pytest and mypy, which the checker runs
 npm run cards
 ```
 

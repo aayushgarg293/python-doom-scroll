@@ -21,12 +21,28 @@ import subqueries from './cards/11-subqueries.json';
 import caseCards from './cards/12-case.json';
 import combining from './cards/13-combining.json';
 import morejoins from './cards/14-morejoins.json';
+import withCards from './cards/15-with.json';
+import ranking from './cards/16-ranking.json';
+import running from './cards/17-running.json';
+import text from './cards/18-text.json';
+import design from './cards/19-design.json';
+import transactions from './cards/20-transactions.json';
+import results from './cards/21-projects-1-results.json';
+import bill from './cards/21-projects-2-bill.json';
+import league from './cards/21-projects-3-league.json';
+import health from './cards/21-projects-4-health.json';
+import pivot from './cards/22-pivot.json';
+import dates from './cards/23-dates.json';
+import moving from './cards/24-moving.json';
+import streaks from './cards/25-streaks.json';
+import trees from './cards/26-trees.json';
+import bulk from './cards/27-bulk.json';
 import history from './cards/history.json';
 import world from './cards/world.json';
 
 const sqlPack: Pack = {
   manifest: manifest as PackManifest,
-  cards: [...meet, ...select, ...where, ...orderby, ...aggregates, ...groupby, ...nullCards, ...joins, ...changing, ...create, ...subqueries, ...caseCards, ...combining, ...morejoins, ...history, ...world] as Card[],
+  cards: [...meet, ...select, ...where, ...orderby, ...aggregates, ...groupby, ...nullCards, ...joins, ...changing, ...create, ...subqueries, ...caseCards, ...combining, ...morejoins, ...withCards, ...ranking, ...running, ...text, ...design, ...transactions, ...results, ...bill, ...league, ...health, ...pivot, ...dates, ...moving, ...streaks, ...trees, ...bulk, ...history, ...world] as Card[],
   tables,
 };
 

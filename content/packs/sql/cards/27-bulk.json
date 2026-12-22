@@ -1,0 +1,333 @@
+[
+  {
+    "id": "sql-bulk-001",
+    "type": "syntax",
+    "topic": "bulk",
+    "level": 3,
+    "doodle": "book",
+    "hook": "Copy a whole query's rows into another table, no VALUES.",
+    "code": "CREATE TABLE archive\n  (id INTEGER, qty INTEGER);\nINSERT INTO archive (id, qty)\nSELECT id, qty FROM orders\nWHERE qty > 1;\nSELECT * FROM archive\nORDER BY id;",
+    "output": "id | qty\n1 | 2\n5 | 2\n6 | 2\n7 | 3",
+    "body": "Put a `SELECT` where `VALUES` used to go, and `INSERT` adds every row that query returns. Here the four orders of more than one plate land in `archive` in one go. The SELECT can be any query you know: WHERE, JOINs, GROUP BY, the lot."
+  },
+  {
+    "id": "sql-bulk-002",
+    "type": "bug",
+    "topic": "bulk",
+    "level": 3,
+    "note": "by position, not by name",
+    "hook": "The archive got the plate counts where the ids should be.",
+    "code": "CREATE TABLE archive\n  (id INTEGER, qty INTEGER);\nINSERT INTO archive (id, qty)\nSELECT qty, id FROM orders\nWHERE qty > 1;\nSELECT * FROM archive\nORDER BY id, qty;",
+    "fix": "CREATE TABLE archive\n  (id INTEGER, qty INTEGER);\nINSERT INTO archive (id, qty)\nSELECT id, qty FROM orders\nWHERE qty > 1;\nSELECT * FROM archive\nORDER BY id, qty;",
+    "output": "id | qty\n2 | 1\n2 | 5\n2 | 6\n3 | 7",
+    "explanation": "INSERT ... SELECT matches columns by position, not by name: the SELECT's first column fills id. Line 4 hands over qty first, so the plate counts became ids. Keep both lists in the same order."
+  },
+  {
+    "id": "sql-bulk-003",
+    "type": "predict",
+    "topic": "bulk",
+    "level": 3,
+    "doodle": "question",
+    "hook": "Oops, the archive copy ran twice. How many rows now?",
+    "code": "CREATE TABLE archive (id INTEGER);\nINSERT INTO archive (id)\nSELECT id FROM orders;\nINSERT INTO archive (id)\nSELECT id FROM orders;\nSELECT COUNT(*) AS copied\nFROM archive;",
+    "options": [
+      "copied\n14",
+      "copied\n7",
+      "copied\n0",
+      "Error"
+    ],
+    "answer": "copied\n14",
+    "explanation": "Each INSERT ... SELECT adds every row its query returns, copied before or not: 7 + 7 = 14, each order twice. A PRIMARY KEY on archive.id would have refused the second copy."
+  },
+  {
+    "id": "sql-bulk-004",
+    "type": "syntax",
+    "topic": "bulk",
+    "level": 3,
+    "hook": "Make a brand-new table straight from a query's answer.",
+    "code": "CREATE TABLE pune AS\nSELECT name, marks\nFROM students\nWHERE city = 'Pune';\nSELECT * FROM pune\nORDER BY marks DESC;",
+    "output": "name | marks\nRiya | 82\nKabir | 74",
+    "body": "`CREATE TABLE ... AS` builds a new table and fills it with whatever the `SELECT` returns: its column names, its rows. No column types to write, no INSERT. Handy for a quick copy to experiment on, while the real `students` table stays untouched."
+  },
+  {
+    "id": "sql-bulk-005",
+    "type": "truefalse",
+    "topic": "bulk",
+    "level": 3,
+    "hook": "CREATE TABLE ... AS SELECT copies the primary key along too.",
+    "answer": "False",
+    "explanation": "Only the columns and rows come across. The copy has no primary key, so a repeated id goes in without a murmur. If you need keys, add them yourself.",
+    "proof": "CREATE TABLE order_copy AS\nSELECT id, qty FROM orders;\nINSERT INTO order_copy (id, qty)\nVALUES (1, 5);\nSELECT COUNT(*) = 1\nFROM order_copy WHERE id = 1;"
+  },
+  {
+    "id": "sql-bulk-006",
+    "type": "predict",
+    "topic": "bulk",
+    "level": 3,
+    "doodle": "idea",
+    "note": "a photo, not a window",
+    "hook": "Save a total in its own table, then delete every order.",
+    "code": "CREATE TABLE plates AS\nSELECT SUM(qty) AS total\nFROM orders;\nDELETE FROM orders;\nSELECT total FROM plates;",
+    "options": [
+      "total\n12",
+      "total\n0",
+      "total\nNULL",
+      "Error"
+    ],
+    "answer": "total\n12",
+    "explanation": "CREATE TABLE ... AS stores the answer once, like a photo: 12 plates. Deleting the orders later doesn't touch it. A view would rerun its query and now give NULL."
+  },
+  {
+    "id": "sql-bulk-007",
+    "type": "syntax",
+    "topic": "bulk",
+    "level": 3,
+    "hook": "Set Riya's marks from her best exam, looked up live.",
+    "code": "UPDATE students\nSET marks = (SELECT MAX(score)\n  FROM exams\n  WHERE student_id = students.id)\nWHERE id = 1;\nSELECT name, marks FROM students\nWHERE id = 1;",
+    "output": "name | marks\nRiya | 88",
+    "body": "A new value can come from another table. For each row being changed, the subquery runs with that row's `students.id`, here 1, and finds Riya's best score: the bigger of 78 and 88. Her marks go from 82 to 88."
+  },
+  {
+    "id": "sql-bulk-008",
+    "type": "predict",
+    "topic": "bulk",
+    "level": 4,
+    "hook": "Now every student at once. Kabir missed both exams.",
+    "code": "UPDATE students\nSET marks = (SELECT MAX(score)\n  FROM exams\n  WHERE student_id = students.id);\nSELECT name, marks FROM students\nWHERE id = 4;",
+    "options": [
+      "name | marks\nKabir | 74",
+      "name | marks\nKabir | NULL",
+      "name | marks\nKabir | 0",
+      "Error"
+    ],
+    "answer": "Error",
+    "error": "NOT NULL constraint",
+    "explanation": "Kabir and Zoya have no exams, so their subquery finds nothing: NULL. marks can't be NULL, so the whole UPDATE is refused and nobody's marks change."
+  },
+  {
+    "id": "sql-bulk-009",
+    "type": "quiz",
+    "topic": "bulk",
+    "level": 3,
+    "doodle": "question",
+    "hook": "No MAX this time, and Riya has two scores. What happens?",
+    "code": "UPDATE students\nSET marks = (SELECT score\n  FROM exams\n  WHERE student_id = students.id)\nWHERE id = 1;",
+    "options": [
+      "PostgreSQL and MySQL refuse it",
+      "Her marks become 88, the higher one",
+      "Her marks become 78 + 88",
+      "Her marks become NULL"
+    ],
+    "answer": "PostgreSQL and MySQL refuse it",
+    "explanation": "After = the subquery must give one value. Riya has two (78 and 88), so PostgreSQL and MySQL stop with a 'more than one row' error. MAX(score) picks one on purpose.",
+    "quirk": "SQLite doesn't refuse: it quietly uses the first row the subquery happens to return."
+  },
+  {
+    "id": "sql-bulk-010",
+    "type": "syntax",
+    "topic": "bulk",
+    "level": 3,
+    "doodle": "arrow",
+    "hook": "Delete every order that belongs to a Pune student.",
+    "code": "DELETE FROM orders\nWHERE student_id IN (SELECT id\n  FROM students\n  WHERE city = 'Pune');\nSELECT id, student_id FROM orders\nORDER BY id;",
+    "output": "id | student_id\n3 | 3\n5 | 6\n6 | 3",
+    "body": "The subquery finds the Pune students: Riya (1) and Kabir (4). `IN` then deletes every order whose `student_id` is on that list: four orders in one go. Change the subquery and the same DELETE clears a different set."
+  },
+  {
+    "id": "sql-bulk-011",
+    "type": "bug",
+    "topic": "bulk",
+    "level": 3,
+    "hook": "Cancel every drink order. So why is Kabir's chai still here?",
+    "code": "DELETE FROM orders\nWHERE id IN (SELECT id\n  FROM menu\n  WHERE category = 'Drink');\nSELECT id, item_id FROM orders\nORDER BY id;",
+    "fix": "DELETE FROM orders\nWHERE item_id IN (SELECT id\n  FROM menu\n  WHERE category = 'Drink');\nSELECT id, item_id FROM orders\nORDER BY id;",
+    "output": "id | item_id\n2 | 2\n3 | 4\n4 | 1\n6 | 2\n7 | 3",
+    "explanation": "Line 2 compares each order's own id with the drinks' menu ids, 1 and 5, so it deleted orders 1 and 5. The dish is item_id: that catches Kabir's chai, order 4, too."
+  },
+  {
+    "id": "sql-bulk-012",
+    "type": "predict",
+    "topic": "bulk",
+    "level": 3,
+    "hook": "Clear out every dish nobody has ordered. How long is the menu?",
+    "code": "DELETE FROM menu\nWHERE id NOT IN (SELECT item_id\n  FROM orders);\nSELECT COUNT(*) AS dishes\nFROM menu;",
+    "options": [
+      "dishes\n5",
+      "dishes\n6",
+      "dishes\n1",
+      "Error"
+    ],
+    "answer": "dishes\n5",
+    "explanation": "Orders point at items 1 to 5. Only Gulab Jamun (6) is on no order, so NOT IN deletes just that one dish: 6 become 5."
+  },
+  {
+    "id": "sql-bulk-013",
+    "type": "quiz",
+    "topic": "bulk",
+    "level": 3,
+    "doodle": "tick",
+    "hook": "About to run a big DELETE with a subquery. What first?",
+    "options": [
+      "Run the subquery alone and read what it finds",
+      "Run the DELETE, then count what's left",
+      "Add LIMIT 1 to the DELETE",
+      "Nothing: a subquery can't pick wrong rows"
+    ],
+    "answer": "Run the subquery alone and read what it finds",
+    "explanation": "The subquery decides which rows go. Run it on its own, check the ids it returns, then put it back inside the DELETE. Inside BEGIN, you can still ROLLBACK."
+  },
+  {
+    "id": "sql-bulk-014",
+    "type": "order",
+    "topic": "bulk",
+    "level": 3,
+    "hook": "Delete the pricey dishes' orders safely, then check the damage.",
+    "code": "BEGIN;\nDELETE FROM orders\nWHERE item_id IN (SELECT id\n  FROM menu WHERE price > 30);\nSELECT COUNT(*) AS orders_left\nFROM orders",
+    "output": "orders_left\n5",
+    "explanation": "BEGIN first, so nothing is saved yet. Then the DELETE with its subquery (Masala Dosa and Lassi), then a count to check: 5 left. Happy? COMMIT. Not? ROLLBACK."
+  },
+  {
+    "id": "sql-bulk-015",
+    "type": "predict",
+    "topic": "bulk",
+    "level": 3,
+    "hook": "Chai's price goes up. The app sends it like a new dish.",
+    "code": "INSERT INTO menu\n  (id, item, category, price)\nVALUES (1, 'Chai', 'Drink', 18);\nSELECT item, price FROM menu\nWHERE id = 1;",
+    "options": [
+      "item | price\nChai | 18",
+      "item | price\nChai | 15",
+      "item | price\nChai | 15\nChai | 18",
+      "Error"
+    ],
+    "answer": "Error",
+    "error": "UNIQUE constraint",
+    "explanation": "INSERT only ever adds rows, and id 1 (and the name Chai) is already taken, so it's refused. UPDATE changes a row; an upsert, coming next, does whichever is needed."
+  },
+  {
+    "id": "sql-bulk-016",
+    "type": "syntax",
+    "topic": "bulk",
+    "level": 3,
+    "doodle": "sparkle",
+    "note": "update + insert = upsert",
+    "hook": "Add the row if it's new, change it if it isn't.",
+    "code": "INSERT INTO menu\n  (id, item, category, price)\nVALUES (1, 'Chai', 'Drink', 18)\nON CONFLICT (id) DO UPDATE\n  SET price = excluded.price;\nSELECT item, price FROM menu\nWHERE id = 1;",
+    "output": "item | price\nChai | 18",
+    "body": "This is an **upsert** (update + insert). A new id would simply go in. But id 1 is taken, so `ON CONFLICT (id)` runs the `DO UPDATE` instead. `excluded` is the row you tried to insert, so `excluded.price` is its 18.",
+    "quirk": "MySQL has no ON CONFLICT. It writes ON DUPLICATE KEY UPDATE price = 18, which fires on any repeated key."
+  },
+  {
+    "id": "sql-bulk-017",
+    "type": "predict",
+    "topic": "bulk",
+    "level": 3,
+    "hook": "Chai again, plus a new Kulfi. Repeats get skipped.",
+    "code": "INSERT INTO menu\n  (id, item, category, price)\nVALUES (1, 'Chai', 'Drink', 99),\n  (7, 'Kulfi', 'Sweet', 35)\nON CONFLICT DO NOTHING;\nSELECT item, price FROM menu\nWHERE id IN (1, 7) ORDER BY id;",
+    "options": [
+      "item | price\nChai | 15\nKulfi | 35",
+      "item | price\nChai | 99\nKulfi | 35",
+      "item | price\nChai | 15",
+      "Error"
+    ],
+    "answer": "item | price\nChai | 15\nKulfi | 35",
+    "explanation": "DO NOTHING quietly skips the row that clashes: Chai's id is taken, so it keeps its 15. Kulfi is new, so it goes in. No error, and the rest of the INSERT still happens.",
+    "quirk": "MySQL writes INSERT IGNORE INTO instead, which also quietly turns some other errors into warnings, not just repeats."
+  },
+  {
+    "id": "sql-bulk-018",
+    "type": "predict",
+    "topic": "bulk",
+    "level": 4,
+    "note": "SUM of nothing is NULL",
+    "hook": "A new column starts at 0, then gets filled. Gulab Jamun?",
+    "code": "ALTER TABLE menu\nADD COLUMN sold INTEGER DEFAULT 0;\nUPDATE menu SET sold = (SELECT\n  SUM(qty) FROM orders\n  WHERE item_id = menu.id);\nSELECT item, sold FROM menu\nWHERE id >= 5 ORDER BY id;",
+    "options": [
+      "item | sold\nLassi | 2\nGulab Jamun | NULL",
+      "item | sold\nLassi | 2\nGulab Jamun | 0",
+      "item | sold\nLassi | 0\nGulab Jamun | 0",
+      "Error"
+    ],
+    "answer": "item | sold\nLassi | 2\nGulab Jamun | NULL",
+    "explanation": "The DEFAULT gave every old row 0. But nobody ordered Gulab Jamun, so its SUM adds up nothing: NULL, written over the 0. COALESCE(SUM(qty), 0) would keep it 0."
+  },
+  {
+    "id": "sql-bulk-019",
+    "type": "syntax",
+    "topic": "bulk",
+    "level": 3,
+    "hook": "Rename one column, throw another away, keep every row.",
+    "code": "ALTER TABLE matches\nRENAME COLUMN runs TO score;\nALTER TABLE matches\nDROP COLUMN opponent;\nSELECT * FROM matches\nWHERE id = 1;",
+    "output": "id | team | score\n1 | Tigers | 172",
+    "body": "Two more kinds of `ALTER TABLE`, beside ADD COLUMN. `RENAME COLUMN` gives a column a new name and keeps its values. `DROP COLUMN` deletes a column and every value in it. The rows themselves stay: innings 1 is still Tigers, 172."
+  },
+  {
+    "id": "sql-bulk-020",
+    "type": "bug",
+    "topic": "bulk",
+    "level": 3,
+    "hook": "The rename worked. The very next query didn't.",
+    "code": "ALTER TABLE matches\nRENAME COLUMN opponent TO rival;\nSELECT team, opponent\nFROM matches\nWHERE id = 1;",
+    "fix": "ALTER TABLE matches\nRENAME COLUMN opponent TO rival;\nSELECT team, rival\nFROM matches\nWHERE id = 1;",
+    "error": "unknown column",
+    "explanation": "After the rename, opponent no longer exists: it's rival now. Every query that still says the old name breaks, which is why apps rename with care."
+  },
+  {
+    "id": "sql-bulk-021",
+    "type": "order",
+    "topic": "bulk",
+    "level": 3,
+    "hook": "Add a column, fill it, rename it. Put the steps in order.",
+    "code": "ALTER TABLE matches\nADD COLUMN venue VARCHAR(20);\nUPDATE matches SET venue = 'Pune';\nALTER TABLE matches RENAME\nCOLUMN venue TO ground;\nSELECT team, ground FROM matches\nWHERE id = 1",
+    "output": "team | ground\nTigers | Pune",
+    "explanation": "A column must exist before you fill it, and the UPDATE still calls it venue, so the rename comes after. Real apps keep each step like this as its own numbered file."
+  },
+  {
+    "id": "sql-bulk-022",
+    "type": "quiz",
+    "topic": "bulk",
+    "level": 3,
+    "doodle": "train",
+    "hook": "Files named 001_add_stock.sql, 002_fill_stock.sql. Why the numbers?",
+    "options": [
+      "Every copy of the database runs the same steps, in order",
+      "SQL won't run a file without a number",
+      "Numbered files run faster",
+      "They count the tables in the database"
+    ],
+    "answer": "Every copy of the database runs the same steps, in order",
+    "explanation": "Each file is a migration: one small change to the tables. The numbers fix the order, so your laptop, a friend's and the real server all end up with the same tables."
+  },
+  {
+    "id": "sql-bulk-023",
+    "type": "predict",
+    "topic": "bulk",
+    "level": 4,
+    "mood": "arcade",
+    "doodle": "game",
+    "hook": "Boss round: a bulk price rise, checked before COMMIT or ROLLBACK.",
+    "code": "BEGIN;\nUPDATE menu SET price = price + 10\nWHERE id IN (SELECT item_id\n  FROM orders WHERE qty < 3);\nSELECT SUM(price) AS total\nFROM menu;",
+    "options": [
+      "total\n230",
+      "total\n250",
+      "total\n240",
+      "total\n190"
+    ],
+    "answer": "total\n230",
+    "explanation": "Orders under 3 plates point at items 1, 2, 4 and 5. Chai and Samosa appear twice, but IN counts each dish once: +40, so 190 becomes 230. Too much? ROLLBACK, and it's 190 again."
+  },
+  {
+    "id": "sql-bulk-024",
+    "type": "syntax",
+    "topic": "bulk",
+    "level": 3,
+    "tags": [
+      "try-it"
+    ],
+    "doodle": "rocket",
+    "hook": "Run a tiny stock room of your own: add or top up.",
+    "code": "CREATE TABLE stock (\n  item VARCHAR(30) PRIMARY KEY,\n  qty INTEGER);\nINSERT INTO stock VALUES\n('Chai', 10), ('Samosa', 4);\nINSERT INTO stock VALUES\n('Chai', 5), ('Poha', 8)\nON CONFLICT (item) DO UPDATE SET\n  qty = stock.qty + excluded.qty;\nSELECT * FROM stock\nORDER BY item;",
+    "output": "item | qty\nChai | 15\nPoha | 8\nSamosa | 4",
+    "body": "Paste this into the free `sqlite3` program on a computer, or any online SQL playground. Chai was already there, so its 5 are added to the 10; Poha was new, so it goes in. Run the second INSERT again and watch Chai climb, or try DO NOTHING instead.",
+    "quirk": "MySQL has no ON CONFLICT: it ends the VALUES with AS new ON DUPLICATE KEY UPDATE qty = qty + new.qty."
+  }
+]

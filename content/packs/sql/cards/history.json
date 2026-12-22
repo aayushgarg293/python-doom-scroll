@@ -299,5 +299,285 @@
     "note": "boxes are tables",
     "hook": "Boxes, diamonds and lines: how a database gets drawn.",
     "body": "In 1976, Peter Chen, a computer scientist born in Taiwan, published the **entity-relationship model**. Entities are the things you store, drawn as boxes: students, dishes. Relationships are how they link, drawn as diamonds: a student *orders* a dish. Designers still sketch these ER diagrams before writing a single CREATE TABLE."
+  },
+  {
+    "id": "sql-history-034",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "squiggle",
+    "note": "it feeds itself!",
+    "hook": "Following a chain of unknown length took SQL until 1999.",
+    "body": "Some questions loop: who is my boss's boss's boss, all the way up? A plain query can't follow a chain of unknown length. The 1999 edition of the SQL rulebook added **WITH RECURSIVE**: a query that feeds its new rows back into itself until no more turn up. Oracle had long done it its own way, with CONNECT BY."
+  },
+  {
+    "id": "sql-history-035",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "question",
+    "note": "share the view, not the table",
+    "hook": "Hiding the salary column: one of the oldest jobs for views.",
+    "body": "In 1976, Patricia Griffiths and Bradford Wade described how IBM's System R decided who may see what. A table's owner could grant others the right to use it, and take it back. To show someone a table without its salaries, give them a **view**: a saved query showing only the safe columns. Databases still guard data this way."
+  },
+  {
+    "id": "sql-history-036",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "book",
+    "note": "an average has no row",
+    "hook": "One of Codd's rules is all about changing data through views.",
+    "body": "Among Codd's 1985 rules for a true table database, Rule 6 is about **views**, saved queries you use like tables. If a change to a view could clearly pass to the real table, the database should make it. A view of averages can't: no single row holds an average. PostgreSQL updates only simple views; SQLite's manual calls its views read-only."
+  },
+  {
+    "id": "sql-history-037",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "book",
+    "note": "LIMIT isn't in the rulebook",
+    "hook": "For years, every database said \"just the top 10\" its own way.",
+    "body": "The SQL rulebook long had no simple way to ask for the first few rows, so databases made up their own. MySQL, PostgreSQL and SQLite say LIMIT 10. SQL Server says TOP 10. Oracle used ROWNUM. The 2008 edition picked one: `FETCH FIRST 10 ROWS ONLY`. PostgreSQL understands it, and Oracle added it in version 12c. SQLite still says LIMIT."
+  },
+  {
+    "id": "sql-history-038",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "book",
+    "note": "biggest unit first",
+    "hook": "Why the world agreed to write dates year first.",
+    "body": "India writes 9/3/2024 for 9 March; the US reads it as 3 September. In 1988 the world standards body ISO published **ISO 8601**: year, month, day, biggest first, like `2024-03-09`. A bonus: sorted as plain text, these dates land in time order, as long as every month and day has two digits. SQLite's date functions use this format."
+  },
+  {
+    "id": "sql-history-039",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "bug",
+    "note": "00 comes before 99",
+    "hook": "Two missing digits had the whole world fixing code before 2000.",
+    "body": "Older programs often stored years as two digits, like `99`, to save precious storage. In the year 2000 that becomes `00`, which sorts before `99`: so 2000 looked older than 1999, and ages came out negative. Programmers spent years fixing this **Y2K** problem. When 1 January 2000 arrived, very little went wrong."
+  },
+  {
+    "id": "sql-history-040",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "squiggle",
+    "note": "cut is not round",
+    "hook": "A stock index lost half its value to tiny cut-off digits.",
+    "body": "In 1982 the Vancouver Stock Exchange started a new index at 1,000. It was recalculated after every trade, thousands of times a day, and each time cut to three decimals instead of rounded. Each cut lost a sliver. By late 1983 it read about 524; worked out properly, it was nearly 1,100. Small slips add up."
+  },
+  {
+    "id": "sql-history-041",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "idea",
+    "note": "each row adds the one above",
+    "hook": "The first spreadsheet app was dreamed up in a business class.",
+    "body": "At Harvard Business School, Dan Bricklin watched a professor fix one number in a table on the blackboard, then redo every number that depended on it. With Bob Frankston he built VisiCalc, released in 1979 for the Apple II. Change one cell, and every total below updates. SQL's `SUM() OVER (ORDER BY ...)` builds that same running total."
+  },
+  {
+    "id": "sql-history-042",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "book",
+    "note": "diary first, table second",
+    "hook": "Write it in the diary first: how databases survive power cuts.",
+    "body": "Before a database changes a table, it notes the change in a **log**, a diary of what it's about to do. After a power cut, it reads the diary, finishes the committed changes and undoes the rest. In 1992 C. Mohan's team at IBM published ARIES, a famous recipe for this. Microsoft says SQL Server's recovery is based on it."
+  },
+  {
+    "id": "sql-history-043",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "book",
+    "note": "sorted list, then jump",
+    "hook": "Medieval friars built a word finder for the Bible, by hand.",
+    "body": "In the 13th century, friars in Paris led by Hugh of Saint-Cher made a **concordance** of the Latin Bible: its words in alphabetical order, each with every place it appears. No more reading the whole book to find a verse. A database **index** works the same way: a sorted list of values, each pointing to the rows that hold it."
+  },
+  {
+    "id": "sql-history-044",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "question",
+    "note": "make your own id",
+    "hook": "Thousands of Americans once used the same ID number.",
+    "body": "In 1938 a US wallet maker put a sample Social Security card in its wallets. It showed a real number: its own secretary's. Many buyers used it as theirs for years. A number meant to be one per person wasn't. So designers often give each row its own made-up `id`, a **surrogate key**, instead of trusting outside numbers."
+  },
+  {
+    "id": "sql-history-045",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "speech",
+    "note": "promise first, then commit",
+    "hook": "Two generals, one risky messenger, and a puzzle with no perfect fix.",
+    "body": "Two armies must attack together, but messengers can be caught. A sends \"dawn\". Did it arrive? B replies \"got it\". Did *that* arrive? Each message needs another to confirm it, forever. In 1978 Jim Gray named this the two generals problem. Databases spread over many computers face it, using careful rules like **two-phase commit**: all promise first, then all commit."
+  },
+  {
+    "id": "sql-history-046",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "question",
+    "note": "wrong in, wrong out",
+    "hook": "Babbage was asked: put in wrong numbers, get right answers?",
+    "body": "Charles Babbage designed mechanical calculating engines in the 1800s. In his 1864 memoir he wrote that, twice, members of Parliament asked him: \"if you put into the machine wrong figures, will the right answers come out?\" He couldn't understand the muddle behind the question. A query is the same: run it on messy rows, and the report is wrong too."
+  },
+  {
+    "id": "sql-history-047",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "tick",
+    "note": "one card, one row",
+    "hook": "The 1890 US census was counted with holes punched in cards.",
+    "body": "Counting the 1880 US census by hand took years. For 1890, Herman Hollerith built machines that read **punched cards**: one card per person, holes for facts like age. The machine counted the holes, a bit like GROUP BY with COUNT. The count finished far faster. His company later merged into the one renamed IBM in 1924, where SQL was born."
+  },
+  {
+    "id": "sql-history-048",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "cricket",
+    "note": "every score, every year",
+    "hook": "Cricket's record book, Wisden, has come out every year since 1864.",
+    "body": "John Wisden, a well-known English bowler, first published *Wisden Cricketers' Almanack* in 1864. Every year since, it has printed the season's scorecards and records, so fans can look up old matches and averages. Its 150th edition came out in 2013. Cricket stats websites do the same job now, with tables you can sort and filter."
+  },
+  {
+    "id": "sql-history-049",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "rocket",
+    "note": "write the unit down",
+    "hook": "A Mars probe was lost because two teams used different units.",
+    "body": "In 1999 NASA's Mars Climate Orbiter flew too close to Mars and was lost. One team's software gave thruster numbers in pound-force seconds, an American unit; the navigation software read them as newton-seconds, the metric unit. Same column, two meanings. Data checkers still ask what unit each column holds, and often put it in the name, like `price_paise`."
+  },
+  {
+    "id": "sql-history-050",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "idea",
+    "note": "drag rows into columns",
+    "hook": "The pivot table was born on Steve Jobs's other computer.",
+    "body": "In 1991 Lotus released Improv for the NeXT, the computer Jobs's company built after he left Apple. Its big idea, credited to Pito Salas: drag a category to the rows or the columns, and the totals rearrange themselves. Excel 5 took the idea to millions and called it a **PivotTable**. In SQL, you write each column yourself: `SUM(CASE WHEN ...)`."
+  },
+  {
+    "id": "sql-history-051",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "question",
+    "note": "2 September, then the 14th",
+    "hook": "In September 1752, Britain simply skipped eleven days.",
+    "body": "Britain and its colonies used the old Julian calendar, eleven days behind the Gregorian one most of Europe used. Under a 1750 law, Wednesday 2 September 1752 was followed by Thursday 14 September. Databases use today's calendar all the way back: ask one for the day after 2 September 1752, and you get the 3rd, a day Britain never had."
+  },
+  {
+    "id": "sql-history-052",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "star",
+    "note": "a date as one number",
+    "hook": "Astronomers count days with one big number, starting in 4713 BC.",
+    "body": "In 1583 the scholar Joseph Scaliger set out a long cycle of years starting in 4713 BC, before all recorded history. Astronomers later counted days from its start: one number per day, no months or leap years. Noon on 1 January 2000 is day 2,451,545. SQLite's `julianday()` gives this number, so the gap between two dates is a subtraction."
+  },
+  {
+    "id": "sql-history-053",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "idea",
+    "note": "time zero: 1970",
+    "hook": "Many computers count time as seconds since 1 January 1970.",
+    "body": "Unix, a system built at Bell Labs, keeps time as one number: seconds since midnight on 1 January 1970, in **UTC**, the world's reference time. The first Unix manual, in 1971, counted sixtieths of a second, a counter that would fill up in just over two years. So Unix switched. Most databases can turn that number back into a date."
+  },
+  {
+    "id": "sql-history-054",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "star",
+    "note": "56, then it stopped",
+    "hook": "In 1941, one baseball player got a hit 56 games running.",
+    "body": "From 15 May to 16 July 1941, Joe DiMaggio of the New York Yankees got at least one hit in every game: 56 in a row. On 17 July, in Cleveland, the run ended. More than 80 years later, it's still the major league record. In SQL, `ROW_NUMBER()` helps find where each run starts and stops."
+  },
+  {
+    "id": "sql-history-055",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "tick",
+    "note": "one missed game ends it",
+    "hook": "Cal Ripken Jr. played 2,632 baseball games in a row.",
+    "body": "Lou Gehrig played 2,130 games in a row for the New York Yankees, a streak that ended in 1939. Many thought nobody would pass it. Cal Ripken Jr. of the Baltimore Orioles did, on 6 September 1995. His streak had begun on 30 May 1982. It reached 2,632 before he chose to sit out a game in September 1998."
+  },
+  {
+    "id": "sql-history-056",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "question",
+    "note": "90% fall below it",
+    "hook": "In 1884, visitors in London paid threepence to be measured.",
+    "body": "At London's International Health Exhibition in 1884, Francis Galton's laboratory measured the height, strength and eyesight of over 9,000 visitors. His 1885 report explained a new word: **percentile**. Line everyone up by one measure: the 90th percentile is the point 90% fall below. SQL's `NTILE(4)` lines rows up too, then splits them into quarters."
+  },
+  {
+    "id": "sql-history-057",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "heart",
+    "note": "one wedge per month",
+    "hook": "Florence Nightingale drew soldiers' deaths as wedges, one per month.",
+    "body": "In the Crimean War, Florence Nightingale saw far more soldiers die of preventable diseases than of wounds. In 1858 she published charts with one wedge per month, coloured by cause of death, so anyone could see it. That year she became the Statistical Society of London's first woman member. In SQL: GROUP BY month, cause."
+  },
+  {
+    "id": "sql-history-058",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "question",
+    "note": "4 pieces of land, 7 bridges",
+    "hook": "Seven bridges, one walk, and the start of graph maths.",
+    "body": "The city of Königsberg had seven bridges joining two islands and the two river banks. Could you stroll across each bridge exactly once? In 1736 Leonhard Euler proved you can't. Only one thing mattered: which land each bridge joins. That idea started **graph theory**, dots joined by lines. In SQL, a table of (from, to) pairs stores the same picture."
+  },
+  {
+    "id": "sql-history-059",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "book",
+    "note": "every group has one parent",
+    "hook": "In 1735, a Swedish botanist sorted all of nature into a tree.",
+    "body": "Carl Linnaeus's book *Systema Naturae* split nature into three kingdoms: animals, plants and minerals. Each kingdom held classes, each class held orders, and so on down to single kinds. Every group sits inside exactly one bigger group, like a worker with one boss. Give each row its parent's id, and `WITH RECURSIVE` climbs from any group up to its kingdom."
+  },
+  {
+    "id": "sql-history-060",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "train",
+    "note": "who reports to whom",
+    "hook": "In 1855, an American railway drew its staff as a tree.",
+    "body": "Daniel McCallum ran the New York and Erie Railroad's daily work. He had a chart drawn of who reported to whom: one of the earliest known org charts. It looked like a tree, with the board of directors and president at the roots and branches reaching each line's local staff. In a table, each person's `boss_id` draws the same tree."
+  },
+  {
+    "id": "sql-history-061",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "idea",
+    "note": "no pencil, no paper",
+    "hook": "A famous shortest-route method was invented in 20 minutes, at a café.",
+    "body": "In 1956 Edsger Dijkstra was shopping in Amsterdam with his fiancée. Tired, they sat down at a café, and he worked out how to find the shortest route between two cities, without pencil or paper. He later called it a twenty-minute invention. It was published in 1959. In SQL, `WITH RECURSIVE` can follow roads one step at a time."
   }
 ]

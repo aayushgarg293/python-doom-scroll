@@ -1,0 +1,354 @@
+[
+  {
+    "id": "sql-running-001",
+    "type": "syntax",
+    "topic": "running",
+    "level": 2,
+    "doodle": "cricket",
+    "hook": "Add each innings to everything before it, row by row.",
+    "code": "SELECT id, runs,\n  SUM(runs) OVER (\n  ORDER BY id) AS so_far\nFROM matches\nORDER BY id;",
+    "output": "id | runs | so_far\n1 | 172 | 172\n2 | 145 | 317\n3 | 188 | 505\n4 | 160 | 665\n5 | 201 | 866\n6 | 133 | 999\n7 | 149 | 1148",
+    "body": "Put `ORDER BY id` inside the `OVER` brackets and `SUM` stops adding everything at once. It walks down the innings in id order, keeping a tally: row 2 is 172 + 145 = 317, row 3 adds 188, and so on. That's a **running total**: the total so far. The last row, 1148, is every run in the league."
+  },
+  {
+    "id": "sql-running-002",
+    "type": "quiz",
+    "topic": "running",
+    "level": 2,
+    "doodle": "question",
+    "hook": "A running total of your daily steps. What does day 3 show?",
+    "options": [
+      "Days 1, 2 and 3 added up",
+      "Only day 3's steps",
+      "Every day in the table added up",
+      "Day 2 and day 3 added up"
+    ],
+    "answer": "Days 1, 2 and 3 added up",
+    "explanation": "A running total adds every row up to this one, in the order inside OVER. Day 4 only joins the tally on its own row."
+  },
+  {
+    "id": "sql-running-003",
+    "type": "predict",
+    "topic": "running",
+    "level": 2,
+    "doodle": "samosa",
+    "hook": "Chai, then Samosa, then Vada Pav. What's the bill so far?",
+    "code": "SELECT item, SUM(price) OVER (\n  ORDER BY id) AS bill\nFROM menu\nWHERE id <= 3\nORDER BY id;",
+    "options": [
+      "item | bill\nChai | 15\nSamosa | 35\nVada Pav | 60",
+      "item | bill\nChai | 15\nSamosa | 20\nVada Pav | 25",
+      "item | bill\nChai | 60\nSamosa | 60\nVada Pav | 60",
+      "bill\n60"
+    ],
+    "answer": "item | bill\nChai | 15\nSamosa | 35\nVada Pav | 60",
+    "explanation": "Each row adds its own price to the ones before it: 15, then 15 + 20 = 35, then 35 + 25 = 60. With OVER, all three rows stay."
+  },
+  {
+    "id": "sql-running-004",
+    "type": "truefalse",
+    "topic": "running",
+    "level": 2,
+    "hook": "The innings running total ends on the league's total runs.",
+    "answer": "True",
+    "explanation": "The last innings adds the final 149, so its running total, 1148, counts every run scored: the same as SUM(runs) on its own.",
+    "proof": "SELECT MAX(so_far) = (\n  SELECT SUM(runs) FROM matches)\nFROM (SELECT SUM(runs) OVER (\n  ORDER BY id) AS so_far\n  FROM matches) AS w;"
+  },
+  {
+    "id": "sql-running-005",
+    "type": "syntax",
+    "topic": "running",
+    "level": 2,
+    "doodle": "cricket",
+    "note": "fresh start for every team",
+    "hook": "Each team keeps its own tally, starting again from zero.",
+    "code": "SELECT team, id, runs,\n  SUM(runs) OVER (\n  PARTITION BY team\n  ORDER BY id) AS so_far\nFROM matches\nORDER BY team, id;",
+    "output": "team | id | runs | so_far\nKings | 2 | 145 | 145\nKings | 5 | 201 | 346\nRiders | 3 | 188 | 188\nRiders | 6 | 133 | 321\nTigers | 1 | 172 | 172\nTigers | 4 | 160 | 332\nTigers | 7 | 149 | 481",
+    "body": "`PARTITION BY team` splits the innings into one pile per team, and each pile gets its own running total. The Tigers go 172, 332, 481, while the Kings start fresh at 145. `ORDER BY id` inside the brackets says which innings counts first, so each tally builds up in the order the games were played."
+  },
+  {
+    "id": "sql-running-006",
+    "type": "predict",
+    "topic": "running",
+    "level": 2,
+    "doodle": "book",
+    "hook": "Riya's and Meera's exam scores, added up test by test.",
+    "code": "SELECT student_id, SUM(score)\n  OVER (PARTITION BY student_id\n  ORDER BY id) AS so_far\nFROM exams\nWHERE student_id IN (1, 3)\nORDER BY student_id, id;",
+    "options": [
+      "student_id | so_far\n1 | 78\n1 | 166\n3 | 92\n3 | 173",
+      "student_id | so_far\n1 | 78\n1 | 258\n3 | 170\n3 | 339",
+      "student_id | so_far\n1 | 166\n1 | 166\n3 | 173\n3 | 173",
+      "Error"
+    ],
+    "answer": "student_id | so_far\n1 | 78\n1 | 166\n3 | 92\n3 | 173",
+    "explanation": "Each student is a pile of their own. Riya (1) goes 78, then 78 + 88 = 166. Meera (3) starts over: 92, then 92 + 81 = 173."
+  },
+  {
+    "id": "sql-running-007",
+    "type": "bug",
+    "topic": "running",
+    "level": 2,
+    "doodle": "bug",
+    "hook": "Each team's runs so far? Why do the Kings start on 317?",
+    "code": "SELECT team, runs,\n  SUM(runs) OVER (\n  ORDER BY id)\n  AS so_far\nFROM matches\nORDER BY team, id;",
+    "fix": "SELECT team, runs,\n  SUM(runs) OVER (\n  PARTITION BY team ORDER BY id)\n  AS so_far\nFROM matches\nORDER BY team, id;",
+    "output": "team | runs | so_far\nKings | 145 | 317\nKings | 201 | 866\nRiders | 188 | 505\nRiders | 133 | 999\nTigers | 172 | 172\nTigers | 160 | 665\nTigers | 149 | 1148",
+    "explanation": "Without PARTITION BY, there's one tally for the whole league, so the Kings' first 145 sits on top of the Tigers' 172. Partition by team to give each team its own."
+  },
+  {
+    "id": "sql-running-008",
+    "type": "order",
+    "topic": "running",
+    "level": 2,
+    "hook": "Two teams' tallies, side by side. Put the lines in order.",
+    "code": "SELECT id, runs,\n  SUM(runs) OVER (\n  PARTITION BY team\n  ORDER BY id) AS so_far\nFROM matches\nWHERE team <> 'Kings'\nORDER BY id",
+    "output": "id | runs | so_far\n1 | 172 | 172\n3 | 188 | 188\n4 | 160 | 332\n6 | 133 | 321\n7 | 149 | 481",
+    "explanation": "Inside OVER, PARTITION BY comes before ORDER BY: first make the piles, then line them up. FROM, WHERE and the result's own ORDER BY follow as always."
+  },
+  {
+    "id": "sql-running-009",
+    "type": "syntax",
+    "topic": "running",
+    "level": 2,
+    "doodle": "cricket",
+    "hook": "Every innings, sitting right beside its team's average.",
+    "code": "SELECT team, runs, ROUND(AVG(runs)\n  OVER (PARTITION BY team), 1)\n  AS team_avg\nFROM matches\nORDER BY team, runs;",
+    "output": "team | runs | team_avg\nKings | 145 | 173\nKings | 201 | 173\nRiders | 133 | 160.5\nRiders | 188 | 160.5\nTigers | 149 | 160.3\nTigers | 160 | 160.3\nTigers | 172 | 160.3",
+    "body": "`AVG(runs) OVER (PARTITION BY team)` works out one average per team and writes it beside each of that team's innings. No `ORDER BY` inside the brackets this time: an average looks at the whole pile at once. Now each innings sits next to its team's usual score. The Tigers' 160 is a whisker under their 160.3."
+  },
+  {
+    "id": "sql-running-010",
+    "type": "predict",
+    "topic": "running",
+    "level": 2,
+    "doodle": "chai",
+    "hook": "Each dish against its own category's average. And the lone meal?",
+    "code": "SELECT item, price - AVG(price)\n  OVER (PARTITION BY category)\n  AS diff\nFROM menu\nWHERE category IN\n  ('Drink', 'Meal')\nORDER BY item;",
+    "options": [
+      "item | diff\nChai | -12.5\nLassi | 12.5\nMasala Dosa | 0",
+      "item | diff\nChai | 27.5\nLassi | 27.5\nMasala Dosa | 60",
+      "item | diff\nChai | 12.5\nLassi | -12.5\nMasala Dosa | 0",
+      "item | diff\nChai | -12.5\nLassi | 12.5\nMasala Dosa | NULL"
+    ],
+    "answer": "item | diff\nChai | -12.5\nLassi | 12.5\nMasala Dosa | 0",
+    "explanation": "Drinks average 27.5, so Chai (15) is 12.5 below and Lassi (40) 12.5 above. Masala Dosa is the only meal, so it is its own average: 60 - 60 = 0."
+  },
+  {
+    "id": "sql-running-011",
+    "type": "quiz",
+    "topic": "running",
+    "level": 3,
+    "note": "same trick as SUM",
+    "hook": "Put ORDER BY id inside AVG's OVER. What comes out?",
+    "options": [
+      "An average so far, row by row",
+      "The same average on every row",
+      "An error: AVG can't be ordered",
+      "The rows sorted by id, nothing else"
+    ],
+    "answer": "An average so far, row by row",
+    "explanation": "With ORDER BY inside OVER, the window only reaches from the first row to this one. So AVG becomes a running average, just as SUM became a running total."
+  },
+  {
+    "id": "sql-running-012",
+    "type": "syntax",
+    "topic": "running",
+    "level": 3,
+    "doodle": "star",
+    "hook": "Which innings beat their own team's average? Two steps.",
+    "code": "WITH t AS (\n  SELECT m.*, AVG(runs) OVER (\n    PARTITION BY team) AS mean\n  FROM matches AS m)\nSELECT id, team, runs FROM t\nWHERE runs > mean\nORDER BY id;",
+    "output": "id | team | runs\n1 | Tigers | 172\n3 | Riders | 188\n5 | Kings | 201",
+    "body": "Step one, in the `WITH`: write each team's average beside every innings (`m.*` is every column of matches). Step two: a plain `WHERE` keeps the innings above it. The window can't go in `WHERE` itself, since windows are worked out after `WHERE`. The Tigers' 160 just misses: their average is 160.3."
+  },
+  {
+    "id": "sql-running-013",
+    "type": "predict",
+    "topic": "running",
+    "level": 3,
+    "doodle": "book",
+    "hook": "Who beat their subject's average? Two 81s are close.",
+    "code": "WITH s AS (\n  SELECT e.*, AVG(score) OVER (\n    PARTITION BY subject) AS mean\n  FROM exams AS e)\nSELECT student_id, score FROM s\nWHERE score > mean\nORDER BY student_id;",
+    "options": [
+      "student_id | score\n1 | 88\n3 | 92\n6 | 92",
+      "student_id | score\n3 | 92\n6 | 92",
+      "student_id | score\n1 | 88\n2 | 81\n3 | 92\n3 | 81\n6 | 92",
+      "Error"
+    ],
+    "answer": "student_id | score\n1 | 88\n3 | 92\n6 | 92",
+    "explanation": "Maths averages 83 and Science 81.25. Meera (3) and Dev (6) beat 83 with 92; Riya (1) beats 81.25 with 88. Arjun's and Meera's 81s miss by a quarter."
+  },
+  {
+    "id": "sql-running-014",
+    "type": "syntax",
+    "topic": "running",
+    "level": 2,
+    "doodle": "arrow",
+    "note": "NULL: nobody came before",
+    "hook": "Peek one row back and copy what's written there.",
+    "code": "SELECT id, runs,\n  LAG(runs) OVER (\n  ORDER BY id) AS prev\nFROM matches\nORDER BY id;",
+    "output": "id | runs | prev\n1 | 172 | NULL\n2 | 145 | 172\n3 | 188 | 145\n4 | 160 | 188\n5 | 201 | 160\n6 | 133 | 201\n7 | 149 | 133",
+    "body": "`LAG(runs)` fetches `runs` from the row just before this one. *Lag* means to trail behind. `ORDER BY id` inside `OVER` says what \"before\" means: the innings with the next smaller id. The first innings has nothing before it, so it gets `NULL`. Now every row can see the one before it."
+  },
+  {
+    "id": "sql-running-015",
+    "type": "truefalse",
+    "topic": "running",
+    "level": 2,
+    "hook": "LAG gives the very first row a 0, since nothing came before.",
+    "answer": "False",
+    "explanation": "It gives NULL, which means unknown. 0 would claim a real score of nothing. Only the first innings in id order has no row before it.",
+    "proof": "SELECT COUNT(*) = 1 FROM (\n  SELECT LAG(runs) OVER (\n    ORDER BY id) AS prev\n  FROM matches) AS w\nWHERE prev = 0;"
+  },
+  {
+    "id": "sql-running-016",
+    "type": "predict",
+    "topic": "running",
+    "level": 2,
+    "doodle": "cricket",
+    "hook": "Each team's previous innings, but only for the Kings and Riders.",
+    "code": "SELECT id, LAG(runs) OVER (\n  PARTITION BY team\n  ORDER BY id) AS prev\nFROM matches\nWHERE team <> 'Tigers'\nORDER BY id;",
+    "options": [
+      "id | prev\n2 | NULL\n3 | NULL\n5 | 145\n6 | 188",
+      "id | prev\n2 | NULL\n3 | 145\n5 | 188\n6 | 201",
+      "id | prev\n2 | 201\n3 | 133\n5 | NULL\n6 | NULL",
+      "id | prev\n2 | 0\n3 | 0\n5 | 145\n6 | 188"
+    ],
+    "answer": "id | prev\n2 | NULL\n3 | NULL\n5 | 145\n6 | 188",
+    "explanation": "PARTITION BY team means LAG only looks back within the same team. The Kings' first innings (2) and the Riders' (3) get NULL; then 201 sees the Kings' 145, and 133 the Riders' 188."
+  },
+  {
+    "id": "sql-running-017",
+    "type": "syntax",
+    "topic": "running",
+    "level": 2,
+    "doodle": "train",
+    "hook": "LAG looks back. Its twin LEAD peeks at the next row.",
+    "code": "SELECT team, runs,\n  LEAD(runs) OVER (\n  PARTITION BY team\n  ORDER BY id) AS next_runs\nFROM matches\nORDER BY team, id;",
+    "output": "team | runs | next_runs\nKings | 145 | 201\nKings | 201 | NULL\nRiders | 188 | 133\nRiders | 133 | NULL\nTigers | 172 | 160\nTigers | 160 | 149\nTigers | 149 | NULL",
+    "body": "`LEAD(runs)` fetches `runs` from the row just after this one, in the order inside `OVER`. *Lead* means to go in front. With `PARTITION BY team`, it only looks ahead within the same team, so each team's latest innings gets `NULL`: there's no next game yet."
+  },
+  {
+    "id": "sql-running-018",
+    "type": "predict",
+    "topic": "running",
+    "level": 3,
+    "doodle": "samosa",
+    "hook": "The next price up, among the dishes under 30. Vada Pav's?",
+    "code": "SELECT item, LEAD(price) OVER (\n  ORDER BY price) AS next_price\nFROM menu\nWHERE price < 30\nORDER BY price;",
+    "options": [
+      "item | next_price\nChai | 20\nSamosa | 25\nVada Pav | NULL",
+      "item | next_price\nChai | 20\nSamosa | 25\nVada Pav | 30",
+      "item | next_price\nChai | NULL\nSamosa | 15\nVada Pav | 20",
+      "item | next_price\nChai | 15\nSamosa | 20\nVada Pav | 25"
+    ],
+    "answer": "item | next_price\nChai | 20\nSamosa | 25\nVada Pav | NULL",
+    "explanation": "WHERE runs first, so Gulab Jamun (30) is already gone. LEAD only sees the three rows left, and Vada Pav is the last of them: NULL."
+  },
+  {
+    "id": "sql-running-019",
+    "type": "quiz",
+    "topic": "running",
+    "level": 2,
+    "hook": "Each day's steps beside yesterday's. Which one fetches yesterday?",
+    "options": [
+      "LAG(steps)",
+      "LEAD(steps)",
+      "SUM(steps) OVER ()",
+      "MAX(steps)"
+    ],
+    "answer": "LAG(steps)",
+    "explanation": "LAG looks one row back, to the day before. LEAD would fetch tomorrow, and SUM OVER () writes the grand total on every day."
+  },
+  {
+    "id": "sql-running-020",
+    "type": "syntax",
+    "topic": "running",
+    "level": 2,
+    "doodle": "sparkle",
+    "note": "up or down?",
+    "hook": "From Maths to Science: who went up, and by how much?",
+    "code": "SELECT student_id, score,\n  score - LAG(score) OVER (\n  PARTITION BY student_id\n  ORDER BY id) AS gain\nFROM exams\nORDER BY student_id, id;",
+    "output": "student_id | score | gain\n1 | 78 | NULL\n1 | 88 | 10\n2 | 70 | NULL\n2 | 81 | 11\n3 | 92 | NULL\n3 | 81 | -11\n6 | 92 | NULL\n6 | 75 | -17",
+    "body": "Take the score before away from this one, and you get the change since last time. Each student's first row is Maths, the second Science. Riya (1) rose 10, Arjun (2) 11; Meera (3) fell 11 and Dev (6) 17. Maths rows say `NULL`: nothing came before, and anything minus `NULL` is `NULL`."
+  },
+  {
+    "id": "sql-running-021",
+    "type": "order",
+    "topic": "running",
+    "level": 2,
+    "doodle": "cricket",
+    "hook": "How the Tigers changed, innings to innings. Put it in order.",
+    "code": "SELECT id, runs,\n  runs - LAG(runs) OVER (\n  ORDER BY id) AS gain\nFROM matches\nWHERE team = 'Tigers'\nORDER BY id",
+    "output": "id | runs | gain\n1 | 172 | NULL\n4 | 160 | -12\n7 | 149 | -11",
+    "explanation": "The subtraction and its window sit inside SELECT, the window's ORDER BY in its brackets. Then FROM, WHERE, and the result's own ORDER BY last."
+  },
+  {
+    "id": "sql-running-022",
+    "type": "truefalse",
+    "topic": "running",
+    "level": 2,
+    "hook": "A team's very first innings shows a gain of zero.",
+    "answer": "False",
+    "explanation": "LAG gives NULL there, and 172 minus NULL is NULL too: maths with an unknown stays unknown. All three teams' first innings show NULL.",
+    "proof": "SELECT COUNT(*) > 0 FROM (\n  SELECT runs - LAG(runs) OVER (\n    PARTITION BY team\n    ORDER BY id) AS gain\n  FROM matches) AS w\nWHERE gain = 0;"
+  },
+  {
+    "id": "sql-running-023",
+    "type": "predict",
+    "topic": "running",
+    "level": 3,
+    "note": "ties move together",
+    "hook": "A running total of Maths scores, lowest first. Two 92s tie.",
+    "code": "SELECT score,\n  SUM(score) OVER (\n  ORDER BY score) AS so_far\nFROM exams\nWHERE subject = 'Maths'\nORDER BY score, student_id;",
+    "options": [
+      "score | so_far\n70 | 70\n78 | 148\n92 | 332\n92 | 332",
+      "score | so_far\n70 | 70\n78 | 148\n92 | 240\n92 | 332",
+      "score | so_far\n70 | 70\n78 | 148\n92 | 240\n92 | 240",
+      "Error"
+    ],
+    "answer": "score | so_far\n70 | 70\n78 | 148\n92 | 332\n92 | 332",
+    "explanation": "ORDER BY score can't tell the two 92s apart, so they count as one step: both get added at once, and both rows show 332."
+  },
+  {
+    "id": "sql-running-024",
+    "type": "bug",
+    "topic": "running",
+    "level": 3,
+    "hook": "A Science running total where two rows both say 237.",
+    "code": "SELECT student_id, score,\n  SUM(score) OVER (\n  ORDER BY score) AS so_far\nFROM exams\nWHERE subject = 'Science'\nORDER BY score, student_id;",
+    "fix": "SELECT student_id, score,\n  SUM(score) OVER (\n  ORDER BY score, id) AS so_far\nFROM exams\nWHERE subject = 'Science'\nORDER BY score, student_id;",
+    "output": "student_id | score | so_far\n6 | 75 | 75\n2 | 81 | 237\n3 | 81 | 237\n1 | 88 | 325",
+    "explanation": "Arjun and Meera both scored 81, so ORDER BY score adds them in one go. Sorting by score, then id, gives every row its own step: 156, then 237."
+  },
+  {
+    "id": "sql-running-025",
+    "type": "predict",
+    "topic": "running",
+    "level": 3,
+    "mood": "arcade",
+    "doodle": "game",
+    "hook": "Boss round: which innings beat that team's previous one?",
+    "code": "WITH p AS (\n  SELECT id, team, runs, LAG(runs)\n    OVER (PARTITION BY team\n    ORDER BY id) AS prev\n  FROM matches)\nSELECT id, team FROM p\nWHERE runs > prev ORDER BY id;",
+    "options": [
+      "id | team\n5 | Kings",
+      "id | team\n3 | Riders\n5 | Kings\n7 | Tigers",
+      "id | team\n1 | Tigers\n2 | Kings\n3 | Riders\n5 | Kings",
+      "Error"
+    ],
+    "answer": "id | team\n5 | Kings",
+    "explanation": "Within each team: Tigers 172, 160, 149 only fell; Riders 188 to 133 fell; Kings 145 to 201 rose. First innings have prev NULL, and NULL comparisons never pass WHERE."
+  },
+  {
+    "id": "sql-running-026",
+    "type": "syntax",
+    "topic": "running",
+    "level": 2,
+    "tags": [
+      "try-it"
+    ],
+    "doodle": "rocket",
+    "hook": "Keep a running total of your own steps in a real database.",
+    "code": "CREATE TABLE steps (\n  day_no INTEGER,\n  walked INTEGER);\nINSERT INTO steps VALUES\n(1, 4000), (2, 6500),\n(3, 3000), (4, 8000);\nSELECT day_no, walked,\n  SUM(walked) OVER (\n  ORDER BY day_no) AS so_far\nFROM steps\nORDER BY day_no;",
+    "output": "day_no | walked | so_far\n1 | 4000 | 4000\n2 | 6500 | 10500\n3 | 3000 | 13500\n4 | 8000 | 21500",
+    "body": "Paste this into the free `sqlite3` program on a computer, or any online SQL playground. Then make it yours: put in your real steps for a week, add a column with `walked - LAG(walked) OVER (ORDER BY day_no)` to see each day's change, and try `LEAD` to peek at tomorrow."
+  }
+]

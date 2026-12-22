@@ -1,0 +1,377 @@
+[
+  {
+    "id": "py-magicmethods-001",
+    "type": "syntax",
+    "topic": "magicmethods",
+    "level": 2,
+    "note": "say it: dunder len",
+    "hook": "len() works on your own objects, once you teach it how.",
+    "code": "class Tray:\n    def __init__(self, cups):\n        self.cups = cups\n    def __len__(self):\n        return len(self.cups)\nprint(len(Tray([\"chai\", \"tea\"])))",
+    "output": "2",
+    "body": "`len(tray)` doesn't count anything itself: it calls `tray.__len__()` and hands back what that returns. Names with two underscores on each side are called **dunder** names (**d**ouble **under**score), and these methods are **magic methods**. You rarely call them yourself: `len()`, `print()` and operators like `+` call them for you."
+  },
+  {
+    "id": "py-magicmethods-002",
+    "type": "predict",
+    "topic": "magicmethods",
+    "level": 2,
+    "hook": "No __len__ in the class. What does len() say?",
+    "code": "class Tray:\n    pass\nprint(len(Tray()))",
+    "options": [
+      "0",
+      "1",
+      "None",
+      "Error"
+    ],
+    "answer": "Error",
+    "error": "TypeError",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 3, in <module>\n    print(len(Tray()))\nTypeError: object of type 'Tray' has no len()",
+    "explanation": "len() calls the object's __len__ method. Tray has none, so Python has no idea how to measure it and stops with a TypeError."
+  },
+  {
+    "id": "py-magicmethods-003",
+    "type": "pick",
+    "topic": "magicmethods",
+    "level": 2,
+    "hook": "Two ways to ask a list its length. Which reads better?",
+    "code": "menu = [\"idli\", \"dosa\"]\nprint(menu.__len__())",
+    "alt": "menu = [\"idli\", \"dosa\"]\nprint(len(menu))",
+    "answer": "B",
+    "output": "2",
+    "rule": "PLC2801",
+    "explanation": "Both run the list's own __len__ method. Dunder methods are there for Python to call: write len(menu), the way every reader expects.",
+    "body": "Lists have had a `__len__` all along: that's how `len()` measured them on your very first day. The linter ruff calls `menu.__len__()` an *unnecessary dunder call*."
+  },
+  {
+    "id": "py-magicmethods-004",
+    "type": "syntax",
+    "topic": "magicmethods",
+    "level": 2,
+    "hook": "Teach your objects how to look inside a list.",
+    "code": "class Cup:\n    def __init__(self, ml):\n        self.ml = ml\n    def __repr__(self):\n        return f\"Cup({self.ml})\"\nprint([Cup(150), Cup(200)])",
+    "output": "[Cup(150), Cup(200)]",
+    "body": "Without `__repr__`, that list prints as `[<__main__.Cup object at 0x7f3a…>, …]`: the class name and a memory address. `__repr__` gives the text Python uses for your object inside lists, in error messages and while debugging. A good habit: make it look like the code that builds the object, here a cup holding 150 or 200 ml."
+  },
+  {
+    "id": "py-magicmethods-005",
+    "type": "predict",
+    "topic": "magicmethods",
+    "level": 2,
+    "note": "two methods, two jobs",
+    "hook": "One cup, two ways to show it. Which text goes where?",
+    "code": "class Cup:\n    def __str__(self):\n        return \"a hot chai\"\n    def __repr__(self):\n        return \"Cup()\"\ncup = Cup()\nprint(cup, [cup])",
+    "options": [
+      "a hot chai [a hot chai]",
+      "a hot chai [Cup()]",
+      "Cup() [Cup()]",
+      "Cup() [a hot chai]"
+    ],
+    "answer": "a hot chai [Cup()]",
+    "explanation": "print(cup) uses __str__, the friendly text for people. A list shows each item with __repr__, the text for programmers, so inside the brackets it's Cup()."
+  },
+  {
+    "id": "py-magicmethods-006",
+    "type": "truefalse",
+    "topic": "magicmethods",
+    "level": 2,
+    "hook": "Give a class only __repr__, and print() uses it too.",
+    "answer": "True",
+    "proof": "class Cup:\n    def __repr__(self):\n        return \"Cup()\"\nprint(str(Cup()) == \"Cup()\")",
+    "explanation": "With no __str__, print() falls back to __repr__. So if you write only one, write __repr__: it covers print, lists and debugging."
+  },
+  {
+    "id": "py-magicmethods-007",
+    "type": "syntax",
+    "topic": "magicmethods",
+    "level": 2,
+    "hook": "Two 50 rupee notes. Teach Python that they're equal.",
+    "code": "class Money:\n    def __init__(self, rs):\n        self.rs = rs\n    def __eq__(self, other):\n        return self.rs == other.rs\nprint(Money(50) == Money(50))",
+    "output": "True",
+    "body": "Remember two `Ticket(12)` objects that weren't equal? Without `__eq__`, `==` just asks \"the very same object?\", like `is`. Now `a == b` calls `a.__eq__(b)`, and you decide what equal means: here, the same rupees. `@dataclass` writes this kind of `__eq__` for you, comparing every field."
+  },
+  {
+    "id": "py-magicmethods-008",
+    "type": "quiz",
+    "topic": "magicmethods",
+    "level": 2,
+    "hook": "Two boxes. What do == and is say?",
+    "code": "from dataclasses import dataclass\n@dataclass\nclass Seat:\n    number: int\nmine, yours = Seat(12), Seat(12)",
+    "memory": {
+      "names": {
+        "mine": 1,
+        "yours": 2
+      },
+      "objects": [
+        {
+          "type": "Seat",
+          "items": [
+            "number: 12"
+          ]
+        },
+        {
+          "type": "Seat",
+          "items": [
+            "number: 12"
+          ]
+        }
+      ]
+    },
+    "options": [
+      "== True, is True",
+      "== True, is False",
+      "== False, is False"
+    ],
+    "answer": "== True, is False",
+    "explanation": "@dataclass wrote an __eq__ that compares seat numbers, so mine == yours is True. But the picture shows two boxes, and is asks \"one object?\", so it's False."
+  },
+  {
+    "id": "py-magicmethods-009",
+    "type": "bug",
+    "topic": "magicmethods",
+    "level": 2,
+    "hook": "Same rupees, so == should say True. It says None.",
+    "code": "class Money:\n    def __init__(self, rs):\n        self.rs = rs\n    def __eq__(self, other):\n        self.rs == other.rs\nprint(Money(50) == Money(50))",
+    "fix": "class Money:\n    def __init__(self, rs):\n        self.rs = rs\n    def __eq__(self, other):\n        return self.rs == other.rs\nprint(Money(50) == Money(50))",
+    "output": "None",
+    "explanation": "Line 5 works out True, then throws it away. With no return, __eq__ hands back None, and == passes that straight on. A magic method must return its answer."
+  },
+  {
+    "id": "py-magicmethods-010",
+    "type": "predict",
+    "topic": "magicmethods",
+    "level": 3,
+    "note": "links to topic 35",
+    "hook": "A class with __eq__ as a dict key. How many keys?",
+    "code": "class Ticket:\n    def __eq__(self, other):\n        return True\nprices = {Ticket(): 50}\nprint(len(prices))",
+    "options": [
+      "1",
+      "0",
+      "50",
+      "Error"
+    ],
+    "answer": "Error",
+    "error": "TypeError",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 4, in <module>\n    prices = {Ticket(): 50}\nTypeError: unhashable type: 'Ticket'",
+    "explanation": "Writing __eq__ makes Python drop the object's hash, the number it files keys by. Equal objects must share one, and Python can't guess yours, so the object is unhashable.",
+    "body": "A dict key or set item must be **hashable**: Python files it under a number worked out from it. Writing `__eq__` switches off the default number, since two equal objects must get the same one. To get it back, add a `__hash__` method that returns `hash()` of the same values `__eq__` compares."
+  },
+  {
+    "id": "py-magicmethods-011",
+    "type": "syntax",
+    "topic": "magicmethods",
+    "level": 2,
+    "hook": "Make + add two of your own objects together.",
+    "code": "class Money:\n    def __init__(self, rs):\n        self.rs = rs\n    def __add__(self, other):\n        total = self.rs + other.rs\n        return Money(total)\nprint((Money(60) + Money(20)).rs)",
+    "output": "80",
+    "body": "`a + b` calls `a.__add__(b)`: the left object's method, with the right one as `other`. It builds and returns a **new** Money, so neither of the two you added changes, just as `2 + 3` leaves the 2 alone. Each operator has its own dunder: `-` is `__sub__`, `*` is `__mul__`."
+  },
+  {
+    "id": "py-magicmethods-012",
+    "type": "bug",
+    "topic": "magicmethods",
+    "level": 3,
+    "hook": "Money adds fine with +. So why does sum() crash?",
+    "files": {
+      "money.py": "class Money:\n    def __init__(self, rs):\n        self.rs = rs\n    def __add__(self, other):\n        total = self.rs + other.rs\n        return Money(total)\n"
+    },
+    "code": "from money import Money\nbills = [Money(60), Money(20)]\nprint(sum(bills).rs)",
+    "fix": "from money import Money\nbills = [Money(60), Money(20)]\nprint(sum(bills, Money(0)).rs)",
+    "error": "TypeError",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 3, in <module>\n    print(sum(bills).rs)\nTypeError: unsupported operand type(s) for +: 'int' and 'Money'",
+    "explanation": "sum() starts from 0 and adds each item to it, so its first step is 0 + Money(60). An int can't add a Money. Hand sum a Money(0) to start from instead."
+  },
+  {
+    "id": "py-magicmethods-013",
+    "type": "predict",
+    "topic": "magicmethods",
+    "level": 2,
+    "hook": "A print inside __contains__. What does in show?",
+    "code": "class Menu:\n    def __contains__(self, dish):\n        print(\"looking for\", dish)\n        return dish == \"dosa\"\nprint(\"idli\" in Menu())",
+    "options": [
+      "False",
+      "looking for idli\nFalse",
+      "looking for dosa\nFalse",
+      "looking for idli\nTrue"
+    ],
+    "answer": "looking for idli\nFalse",
+    "explanation": "\"idli\" in menu calls menu.__contains__(\"idli\"). It prints first, then returns \"idli\" == \"dosa\", which is False, and in hands that on."
+  },
+  {
+    "id": "py-magicmethods-014",
+    "type": "quiz",
+    "topic": "magicmethods",
+    "level": 2,
+    "hook": "Square brackets after your own object. Which method answers?",
+    "options": [
+      "__getitem__",
+      "__contains__",
+      "__init__",
+      "__len__"
+    ],
+    "answer": "__getitem__",
+    "explanation": "menu[\"dosa\"] runs menu.__getitem__(\"dosa\"), with whatever sits inside the brackets. in calls __contains__, and len() calls __len__."
+  },
+  {
+    "id": "py-magicmethods-015",
+    "type": "predict",
+    "topic": "magicmethods",
+    "level": 2,
+    "hook": "This menu counts from 1. What does item 1 give?",
+    "code": "class Menu:\n    food = [\"idli\", \"dosa\"]\n    def __getitem__(self, i):\n        return self.food[i - 1]\nprint(Menu()[1])",
+    "options": [
+      "idli",
+      "dosa",
+      "None",
+      "Error"
+    ],
+    "answer": "idli",
+    "explanation": "Menu()[1] calls __getitem__ with i = 1, and the method decides what that means: food[0], which is idli. Brackets do whatever your __getitem__ says."
+  },
+  {
+    "id": "py-magicmethods-016",
+    "type": "syntax",
+    "topic": "magicmethods",
+    "level": 2,
+    "hook": "Make your own class work in a for loop.",
+    "code": "class Tiffin:\n    food = [\"roti\", \"dal\"]\n    def __iter__(self):\n        return iter(self.food)\nfor dish in Tiffin():\n    print(dish)",
+    "output": "roti\ndal",
+    "body": "A `for` loop first calls `iter()` on what you give it, and `iter()` calls your `__iter__`. Hand back any iterator, like the list's own, and `for` steps through it with `next()` as usual. Now `list(Tiffin())`, `sum()` and `in` work on it too. A `__iter__` written with `yield` works just as well."
+  },
+  {
+    "id": "py-magicmethods-017",
+    "type": "order",
+    "topic": "magicmethods",
+    "level": 2,
+    "hook": "An over is six balls. Build one, then show the last.",
+    "code": "class Over:\n    def __iter__(self):\n        for ball in range(1, 7):\n            yield ball\nballs = list(Over())\nprint(balls[-1])",
+    "output": "6",
+    "explanation": "The class and its __iter__ must exist before Over() can be made, and yield belongs inside the for. list() runs the generator to the end, and only then can print read the last ball."
+  },
+  {
+    "id": "py-magicmethods-018",
+    "type": "trace",
+    "topic": "magicmethods",
+    "level": 3,
+    "hook": "Each next() wakes __iter__ up again. Fill the gap.",
+    "code": "class Grains:\n    def __iter__(self):\n        grains = 1\n        while grains < 5:\n            yield grains\n            grains *= 2\nprint(list(Grains()))",
+    "watch": [
+      "grains"
+    ],
+    "rows": [
+      [
+        "1"
+      ],
+      [
+        "2"
+      ],
+      [
+        "4"
+      ],
+      [
+        "8"
+      ]
+    ],
+    "blank": [
+      3,
+      0
+    ],
+    "options": [
+      "4",
+      "8",
+      "16",
+      "5"
+    ],
+    "answer": "8",
+    "explanation": "After yielding 4, the generator waits. list() asks for one more: grains doubles to 8, the while check fails, and the generator ends, so list() stops."
+  },
+  {
+    "id": "py-magicmethods-019",
+    "type": "syntax",
+    "topic": "magicmethods",
+    "level": 2,
+    "hook": "Write your own with: open on entry, close on exit.",
+    "code": "class Shop:\n    def __enter__(self):\n        print(\"open\")\n    def __exit__(self, *details):\n        print(\"close\")\nwith Shop():\n    print(\"selling chai\")",
+    "output": "open\nselling chai\nclose",
+    "body": "`with` calls `__enter__` as the block starts and `__exit__` as it ends. That's how `with open(...)` closes your file. `__exit__` is handed three details about any crash in the block (all `None` when nothing went wrong), so `*details` collects them."
+  },
+  {
+    "id": "py-magicmethods-020",
+    "type": "truefalse",
+    "topic": "magicmethods",
+    "level": 2,
+    "hook": "If the with block crashes, __exit__ never gets to run.",
+    "answer": "False",
+    "proof": "log = []\nclass Shop:\n    def __enter__(self):\n        log.append(\"open\")\n    def __exit__(self, *details):\n        log.append(\"close\")\ntry:\n    with Shop():\n        print(1 / 0)\nexcept ZeroDivisionError:\n    print(log == [\"open\"])",
+    "explanation": "__exit__ runs however the block ends, crash or not: the shop closes first, and then the error carries on. That's why with open(...) always closes the file.",
+    "body": "One surprise: if `__exit__` returns `True`, Python swallows the error and carries on after the `with`, as if nothing happened. That's rare. A normal `__exit__` returns nothing and lets the error through."
+  },
+  {
+    "id": "py-magicmethods-021",
+    "type": "syntax",
+    "topic": "magicmethods",
+    "level": 2,
+    "hook": "No need for == []: an empty list already means no.",
+    "code": "cart = []\nif not cart:\n    print(\"cart is empty\")\nprint(bool(0), bool(None))\nprint(bool([0]), bool(\"0\"))",
+    "output": "cart is empty\nFalse False\nTrue True",
+    "body": "`if` asks for **truthiness**: is this True-ish? Empty things (`[]`, `\"\"`, `{}`), `0` and `None` are **falsy**; almost everything else is **truthy**, even `[0]` and `\"0\"`, which aren't empty. So write `if not cart:`, not `if cart == []:`. Your own objects decide with `__bool__` or `__len__`."
+  },
+  {
+    "id": "py-magicmethods-022",
+    "type": "predict",
+    "topic": "magicmethods",
+    "level": 2,
+    "note": "length 0 means False",
+    "hook": "No items yet. Is the cart True or False?",
+    "code": "class Cart:\n    def __init__(self):\n        self.items = []\n    def __len__(self):\n        return len(self.items)\nprint(bool(Cart()))",
+    "options": [
+      "True",
+      "False",
+      "0",
+      "Error"
+    ],
+    "answer": "False",
+    "explanation": "With no __bool__, Python asks __len__, and a length of 0 counts as False. A class with neither is always True, so if cart: could never see it as empty."
+  },
+  {
+    "id": "py-magicmethods-023",
+    "type": "bug",
+    "topic": "magicmethods",
+    "level": 2,
+    "note": "0 is a real score!",
+    "hook": "Rohit made 0 runs. The card says he didn't bat.",
+    "code": "def show(runs):\n    if runs:\n        print(\"Runs:\", runs)\n    else:\n        print(\"Did not bat\")\nshow(0)",
+    "fix": "def show(runs):\n    if runs is not None:\n        print(\"Runs:\", runs)\n    else:\n        print(\"Did not bat\")\nshow(0)",
+    "output": "Did not bat",
+    "explanation": "0 is falsy, so if runs: treats a real score of 0 like no score at all. When None means missing, ask exactly that: if runs is not None."
+  },
+  {
+    "id": "py-magicmethods-024",
+    "type": "predict",
+    "topic": "magicmethods",
+    "level": 3,
+    "mood": "arcade",
+    "hook": "Boss level: there's no __ne__ here. So who answers !=?",
+    "code": "class Cup:\n    def __eq__(self, other):\n        print(\"__eq__ ran\")\n        return True\nprint(Cup() != Cup())",
+    "options": [
+      "False",
+      "__eq__ ran\nFalse",
+      "__eq__ ran\nTrue",
+      "Error"
+    ],
+    "answer": "__eq__ ran\nFalse",
+    "explanation": "!= calls __ne__. You didn't write one, so Python's own __ne__ calls your __eq__ and flips its answer: the message prints, __eq__ says True, and != gives False."
+  },
+  {
+    "id": "py-magicmethods-025",
+    "type": "syntax",
+    "topic": "magicmethods",
+    "level": 2,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: build Money that adds, compares and prints itself.",
+    "code": "class Money:\n    def __init__(self, rs):\n        self.rs = rs\n    def __add__(self, other):\n        total = self.rs + other.rs\n        return Money(total)\n    def __eq__(self, other):\n        return self.rs == other.rs\n    def __repr__(self):\n        return f\"Money({self.rs})\"\nlunch = Money(60) + Money(20)\nprint(lunch, lunch == Money(80))",
+    "output": "Money(80) True",
+    "body": "Type this into a file called `money.py` and run it. Then add a `__sub__` for paying, and try `sum([lunch, lunch])`: it crashes, as you saw. Can you fix it with a start value?"
+  }
+]

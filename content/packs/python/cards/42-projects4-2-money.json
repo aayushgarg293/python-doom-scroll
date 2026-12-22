@@ -1,0 +1,154 @@
+[
+  {
+    "id": "py-projects4-money-01",
+    "type": "syntax",
+    "topic": "projects4",
+    "series": "money",
+    "level": 2,
+    "doodle": "idea",
+    "hook": "New project: a Money class that never loses a paisa.",
+    "files": {
+      "money.py": "from decimal import Decimal\nclass Money:\n    def __init__(self, rs):\n        self.rs = Decimal(rs)\n    def __repr__(self):\n        rs = self.rs\n        return f\"Money('{rs}')\"\n"
+    },
+    "code": "from money import Money\ntea = Money(\"21.50\")\nprint(tea)\nprint([tea, Money(\"9.90\")])",
+    "output": "Money('21.50')\n[Money('21.50'), Money('9.90')]",
+    "body": "Floats can't hold 0.10 exactly, so this class keeps rupees as a `Decimal` built from text, which is exact. It lives in `money.py`; `main.py` imports it. `__repr__` makes a Money print as code you could type back in, even inside a list. (Its extra `rs` line only keeps it narrow.)"
+  },
+  {
+    "id": "py-projects4-money-02",
+    "type": "bug",
+    "topic": "projects4",
+    "series": "money",
+    "level": 2,
+    "hook": "A 10 paisa delivery fee prints as a very long number.",
+    "files": {
+      "money.py": "from decimal import Decimal\nclass Money:\n    def __init__(self, rs):\n        self.rs = Decimal(rs)\n    def __repr__(self):\n        rs = self.rs\n        return f\"Money('{rs}')\"\n"
+    },
+    "code": "from money import Money\nfee = Money(0.10)\nprint(fee)",
+    "fix": "from money import Money\nfee = Money(\"0.10\")\nprint(fee)",
+    "output": "Money('0.1000000000000000055511151231257827021181583404541015625')",
+    "explanation": "Without quotes, 0.10 is a float first, already a hair off. Decimal copies that float exactly, error and all. Handed the text \"0.10\", it is exactly ten paise."
+  },
+  {
+    "id": "py-projects4-money-03",
+    "type": "predict",
+    "topic": "projects4",
+    "series": "money",
+    "level": 2,
+    "hook": "Tea plus a biscuit. Does adding change the tea's price?",
+    "files": {
+      "money.py": "from decimal import Decimal\nclass Money:\n    def __init__(self, rs):\n        self.rs = Decimal(rs)\n    def __add__(self, other):\n        total = self.rs + other.rs\n        return Money(total)\n"
+    },
+    "code": "from money import Money\ntea = Money(\"0.10\")\nbill = tea + Money(\"0.20\")\nprint(bill.rs, tea.rs)",
+    "memory": {
+      "names": {
+        "tea": 1,
+        "bill": 2
+      },
+      "objects": [
+        {
+          "type": "Money",
+          "items": [
+            "rs: #3"
+          ]
+        },
+        {
+          "type": "Money",
+          "items": [
+            "rs: #4"
+          ]
+        },
+        {
+          "type": "Decimal",
+          "value": "Decimal('0.10')"
+        },
+        {
+          "type": "Decimal",
+          "value": "Decimal('0.30')"
+        }
+      ]
+    },
+    "options": [
+      "0.30 0.30",
+      "0.30 0.10",
+      "0.3 0.1",
+      "0.30 0.20"
+    ],
+    "answer": "0.30 0.10",
+    "explanation": "tea + ... calls tea.__add__, which builds and returns a new Money. tea keeps its 0.10. And Decimal adds exactly, keeping two places: 0.30.",
+    "body": "`__add__` is in; `__repr__` is left out here to fit, so print the rupees with `.rs`."
+  },
+  {
+    "id": "py-projects4-money-04",
+    "type": "predict",
+    "topic": "projects4",
+    "series": "money",
+    "level": 2,
+    "hook": "Paid 0.30, owed 0.3. Does Money call them equal?",
+    "files": {
+      "money.py": "from decimal import Decimal\nclass Money:\n    def __init__(self, rs):\n        self.rs = Decimal(rs)\n    def __eq__(self, other):\n        return self.rs == other.rs\n"
+    },
+    "code": "from money import Money\npaid = Money(\"0.30\")\nprint(paid == Money(\"0.3\"))",
+    "options": [
+      "True",
+      "False",
+      "None",
+      "Error"
+    ],
+    "answer": "True",
+    "explanation": "__eq__ compares the two Decimals, and Decimal(\"0.30\") == Decimal(\"0.3\") is True: the same amount, written two ways, like 50.0 == 50.",
+    "body": "`__eq__` is in, so `==` compares rupees, not objects. One catch: a class that writes `__eq__` without `__hash__` can no longer go in a set or be a dict key (`TypeError: unhashable type: 'Money'`). That's fine for this project."
+  },
+  {
+    "id": "py-projects4-money-05",
+    "type": "bug",
+    "topic": "projects4",
+    "series": "money",
+    "level": 3,
+    "note": "tests catch slips",
+    "hook": "Someone swapped in float. The paise test turns red.",
+    "files": {
+      "test_money.py": "from main import Money\ndef test_paise():\n    tea = Money(\"0.10\")\n    bill = tea + Money(\"0.20\")\n    assert bill.rs * 100 == 30\n"
+    },
+    "code": "from decimal import Decimal\nclass Money:\n    def __init__(self, rs):\n        self.rs = float(rs)\n    def __add__(self, other):\n        total = self.rs + other.rs\n        return Money(total)",
+    "fix": "from decimal import Decimal\nclass Money:\n    def __init__(self, rs):\n        self.rs = Decimal(rs)\n    def __add__(self, other):\n        total = self.rs + other.rs\n        return Money(total)",
+    "pytest": "FAILED test_money.py::test_paise - assert (0.30000000000000004 * 100) == 30\n1 failed",
+    "explanation": "As floats, 0.10 + 0.20 is 0.30000000000000004, so times 100 it isn't 30 paise. Back to Decimal(rs), and it's exactly 0.30: green. A test written once keeps catching slips like this.",
+    "body": "The test pins the paise: 0.10 plus 0.20 rupees must be exactly 30 paise (rupees times 100). pytest imports the class from `main.py`, so here it sits there."
+  },
+  {
+    "id": "py-projects4-money-06",
+    "type": "quiz",
+    "topic": "projects4",
+    "series": "money",
+    "level": 2,
+    "hook": "Which call adds the bills up?",
+    "files": {
+      "money.py": "from decimal import Decimal\nclass Money:\n    def __init__(self, rs):\n        self.rs = Decimal(rs)\n    def __add__(self, other):\n        total = self.rs + other.rs\n        return Money(total)\n"
+    },
+    "code": "from money import Money\nbills = [Money(\"2\"), Money(\"9.9\")]\nprint(sum(bills).rs)",
+    "error": "TypeError",
+    "options": [
+      "sum(bills, 0)",
+      "sum(bills, Money(\"0\"))",
+      "sum(bills) + Money(\"0\")"
+    ],
+    "answer": "sum(bills, Money(\"0\"))",
+    "explanation": "It crashes: sum() starts from 0 and adds each bill to it, and 0 + Money is a TypeError. Start it from Money(\"0\") and every step is Money + Money."
+  },
+  {
+    "id": "py-projects4-money-07",
+    "type": "syntax",
+    "topic": "projects4",
+    "series": "money",
+    "level": 2,
+    "doodle": "rocket",
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your Money class: exact, adds up and prints itself.",
+    "code": "from decimal import Decimal\nclass Money:\n    def __init__(self, rs):\n        self.rs = Decimal(rs)\n    def __add__(self, other):\n        total = self.rs + other.rs\n        return Money(total)\n    def __repr__(self):\n        rs = self.rs\n        return f\"Money('{rs}')\"\ncups = [Money(\"8.50\")] * 3\nprint(sum(cups, Money(\"0\")))",
+    "output": "Money('25.50')",
+    "body": "Three chai at 8.50, added by sum() from a `Money(\"0\")` start. All three slots share one Money, and that's safe: nothing changes a Money, since + always makes a new one. `__eq__` and the test are left out to fit: add them back, save this as `main.py` beside `test_money.py`, and run pytest."
+  }
+]
