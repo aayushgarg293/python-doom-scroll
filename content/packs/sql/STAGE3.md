@@ -347,6 +347,12 @@ twenty-minute invention (061), Google's "Did you mean: recursion"
 (world-057), India's PIN codes as a tree (058), Knight Capital's 2012
 deployment (059), Toy Story 2's deleted files (060).
 
+Told in wave 13: Hoare's billion-dollar mistake (history-062), the 1995
+critique of isolation levels (063), Ariane 5's overflow (064), PostgreSQL
+6.5 and MVCC (065), Oracle's '' as NULL (world-061), the NULL number plate
+(062), MySQL's quiet cut and strict mode (063), PostgreSQL's genetic join
+planner (064).
+
 ## Not in stage 3
 
 Stored procedures, triggers, user accounts and permissions (GRANT), JSON

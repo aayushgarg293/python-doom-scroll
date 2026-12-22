@@ -579,5 +579,45 @@
     "note": "no pencil, no paper",
     "hook": "A famous shortest-route method was invented in 20 minutes, at a café.",
     "body": "In 1956 Edsger Dijkstra was shopping in Amsterdam with his fiancée. Tired, they sat down at a café, and he worked out how to find the shortest route between two cities, without pencil or paper. He later called it a twenty-minute invention. It was published in 1959. In SQL, `WITH RECURSIVE` can follow roads one step at a time."
+  },
+  {
+    "id": "sql-history-062",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "question",
+    "note": "check IS NULL first",
+    "hook": "The inventor of null called it his billion-dollar mistake.",
+    "body": "In 1965 Tony Hoare was designing a programming language, ALGOL W. He added the **null reference**, an arrow that points at nothing, \"simply because it was so easy to implement\". In a 2009 talk he called it his billion-dollar mistake, for all the crashes since. SQL's NULL is a separate idea, from Codd, but just as easy to forget."
+  },
+  {
+    "id": "sql-history-063",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "book",
+    "note": "four levels, many surprises",
+    "hook": "Many users at once? In 1995, experts found holes in SQL's rules.",
+    "body": "When many people use one database at once, **isolation levels** say how much of each other's unfinished work they may see. The 1992 SQL standard defined four. In 1995, six researchers, Jim Gray among them, showed its wording missed some problems. Their paper also described **snapshot isolation**: each transaction reads the data as it stood when it began."
+  },
+  {
+    "id": "sql-history-064",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "rocket",
+    "note": "32,767 and no further",
+    "hook": "A number too big for its box blew up a rocket.",
+    "body": "On 4 June 1996, Europe's new Ariane 5 rocket broke apart about 40 seconds into its first flight. Nobody was on board. Its guidance code, reused from the smaller Ariane 4, squeezed a value tied to its sideways speed into a 16-bit whole number, which tops out at 32,767. The faster rocket overflowed it. Most databases' SMALLINT stops there too."
+  },
+  {
+    "id": "sql-history-065",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "idea",
+    "note": "old row stays for readers",
+    "hook": "In 1999, PostgreSQL stopped making readers wait for writers.",
+    "body": "Before version 6.5, a change in PostgreSQL locked the whole table, so everyone else waited. Version 6.5, in 1999, brought **MVCC**, multiversion concurrency control. A change writes a new version of the row and keeps the old one until nobody needs it. Readers see the last committed version, so reading and writing go on side by side."
   }
 ]
