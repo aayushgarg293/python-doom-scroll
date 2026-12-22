@@ -384,6 +384,16 @@
         "gulabi",
         "haldi"
       ]
+    },
+    {
+      "id": "show",
+      "title": "Looking back",
+      "order": 38,
+      "colors": [
+        "neel",
+        "sindoor",
+        "mint"
+      ]
     }
   ],
   "sprinkleTopics": [
@@ -492,6 +502,7 @@
     "cards/35-shortcuts.json",
     "cards/36-report.json",
     "cards/37-stash.json",
+    "cards/38-show.json",
     "cards/history.json",
     "cards/world.json"
   ]
