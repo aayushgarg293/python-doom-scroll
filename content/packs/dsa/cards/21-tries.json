@@ -1,1 +1,335 @@
-[]
+[
+  {
+    "id": "dsa-tries-001",
+    "type": "syntax",
+    "topic": "tries",
+    "level": 2,
+    "doodle": "samosa",
+    "hook": "Type sa. How does the app know you mean samosa?",
+    "code": "menu = [\"samosa\", \"chai\",\n        \"sambar\", \"sev\"]\ntyped = \"sa\"\nhits = [d for d in menu\n        if d.startswith(typed)]\nprint(hits)",
+    "output": "['samosa', 'sambar']",
+    "body": "This works, but it checks every dish on every keystroke: n dishes, so O(n) checks each time. A **trie** (said like \"try\", from \"retrieval\") is a tree of letters: each path from the top spells a word's start. It walks straight to s, then a, and only looks below there."
+  },
+  {
+    "id": "dsa-tries-002",
+    "type": "syntax",
+    "topic": "tries",
+    "level": 2,
+    "note": "one letter per floor",
+    "hook": "Store tea as a staircase: one letter on each step down.",
+    "code": "trie = {\"t\": {\"e\": {\"a\":\n    {\"$\": True}}}}\nnode = trie\nfor ch in \"tea\":\n    node = node[ch]\nprint(node)",
+    "output": "{'$': True}",
+    "body": "Each dict is a **node**. Its keys are the letters that can come next, and each leads to another dict one level down. Follow t, e, a from the top and you have spelled \"tea\". The `\"$\"` key is the **end mark**: a word stops here. Words that start the same share the same path."
+  },
+  {
+    "id": "dsa-tries-003",
+    "type": "syntax",
+    "topic": "tries",
+    "level": 2,
+    "hook": "Add a word to the tree one letter at a time.",
+    "code": "trie = {}\nnode = trie\nfor ch in \"ten\":\n    node = node.setdefault(ch, {})\nnode[\"$\"] = True\nprint(trie)",
+    "output": "{'t': {'e': {'n': {'$': True}}}}",
+    "body": "`setdefault(ch, {})` gives back the child for that letter, making an empty one first if it isn't there yet. Step into it and repeat. After the last letter, put down the end mark. One step per letter, so adding a word costs O(length of the word), however many words are already stored."
+  },
+  {
+    "id": "dsa-tries-004",
+    "type": "predict",
+    "topic": "tries",
+    "level": 2,
+    "hook": "tea is stored. Now add team. What hangs below the a?",
+    "code": "trie = {\"t\": {\"e\": {\"a\":\n    {\"$\": True}}}}\nnode = trie\nfor ch in \"team\":\n    node = node.setdefault(ch, {})\nnode[\"$\"] = True\nprint(trie[\"t\"][\"e\"][\"a\"])",
+    "options": [
+      "{'$': True, 'm': {'$': True}}",
+      "{'m': {'$': True}}",
+      "{'$': True}",
+      "{'$': True, 'm': {}}"
+    ],
+    "answer": "{'$': True, 'm': {'$': True}}",
+    "explanation": "setdefault found t, e and a already there and reused them, so the a keeps its end mark (tea is a word) and gains an m (team goes on)."
+  },
+  {
+    "id": "dsa-tries-005",
+    "type": "predict",
+    "topic": "tries",
+    "level": 2,
+    "files": {
+      "trie.py": "def insert(trie, word):\n    node = trie\n    for ch in word:\n        node.setdefault(ch, {})\n        node = node[ch]\n    node[\"$\"] = True\n",
+      "menu.py": "from trie import insert\nmenu = {}\nfor dish in [\"samosa\", \"sambar\",\n             \"sev\", \"chai\"]:\n    insert(menu, dish)\n"
+    },
+    "hook": "Three searches on the menu. Which ones find a real dish?",
+    "code": "from menu import menu\ndef walk(node, text):\n    for ch in text:\n        node = node.get(ch, {})\n    return node\nfor t in [\"sa\", \"samosas\", \"sev\"]:\n    print(\"$\" in walk(menu, t))",
+    "options": [
+      "False\nFalse\nTrue",
+      "True\nFalse\nTrue",
+      "True\nTrue\nTrue",
+      "False\nTrue\nTrue"
+    ],
+    "answer": "False\nFalse\nTrue",
+    "explanation": "\"sa\" leads somewhere but has no end mark. \"samosas\" runs past the end of samosa into an empty dict. Only \"sev\" ends on a \"$\". Each search is O(length of the word).",
+    "body": "`menu.py` puts four dishes into a trie with `insert` from `trie.py`. `walk` steps down one letter at a time with `get(ch, {})`, which gives an empty dict when the letter isn't there, so a missing word just ends up nowhere, with no crash. A whole word: `\"$\" in node`. Only a start: the node isn't empty."
+  },
+  {
+    "id": "dsa-tries-006",
+    "type": "bug",
+    "topic": "tries",
+    "level": 2,
+    "files": {
+      "trie.py": "def insert(trie, word):\n    node = trie\n    for ch in word:\n        node.setdefault(ch, {})\n        node = node[ch]\n    node[\"$\"] = True\n",
+      "menu.py": "from trie import insert\nmenu = {}\nfor dish in [\"samosa\", \"sambar\",\n             \"sev\", \"chai\"]:\n    insert(menu, dish)\n"
+    },
+    "note": "sam is only a start",
+    "hook": "sam isn't on the menu. This search says it is.",
+    "code": "from menu import menu\ndef is_word(text):\n    node = menu\n    for ch in text:\n        node = node.get(ch, {})\n    return node != {}\nprint(is_word(\"sam\"))",
+    "fix": "from menu import menu\ndef is_word(text):\n    node = menu\n    for ch in text:\n        node = node.get(ch, {})\n    return \"$\" in node\nprint(is_word(\"sam\"))",
+    "output": "True",
+    "explanation": "A node that isn't empty only means some word goes through it: every start of samosa would count. The \"$\" end mark is what says a word stops here."
+  },
+  {
+    "id": "dsa-tries-007",
+    "type": "bug",
+    "topic": "tries",
+    "level": 2,
+    "files": {
+      "trie.py": "def insert(trie, word):\n    node = trie\n    for ch in word:\n        node.setdefault(ch, {})\n        node = node[ch]\n    node[\"$\"] = True\n",
+      "menu.py": "from trie import insert\nmenu = {}\nfor dish in [\"samosa\", \"sambar\",\n             \"sev\", \"chai\"]:\n    insert(menu, dish)\n"
+    },
+    "hook": "Search for dal, and the menu grows a new letter.",
+    "code": "from menu import menu\nbefore = len(menu)\nnode = menu\nfor ch in \"dal\":\n    node = node.setdefault(ch, {})\nprint(before, len(menu))",
+    "fix": "from menu import menu\nbefore = len(menu)\nnode = menu\nfor ch in \"dal\":\n    node = node.get(ch, {})\nprint(before, len(menu))",
+    "output": "2 3",
+    "explanation": "setdefault adds a missing letter while it looks, so every failed search leaves an empty branch behind, and \"d\" now looks like the start of a dish. get only reads."
+  },
+  {
+    "id": "dsa-tries-008",
+    "type": "truefalse",
+    "topic": "tries",
+    "level": 2,
+    "hook": "Store 100,000 words, and finding tea still takes three steps.",
+    "answer": "True",
+    "explanation": "A search takes one step per letter, so it costs O(length of the word): the other words sit on other branches and are never touched.",
+    "proof": "from itertools import product\ntrie = {}\ndef insert(word):\n    node = trie\n    for ch in word:\n        node = node.setdefault(ch, {})\n    node[\"$\"] = True\nfor p in product(\"abcdefghij\", repeat=5):\n    insert(\"\".join(p))\ninsert(\"tea\")\nsteps, node = 0, trie\nfor ch in \"tea\":\n    node = node[ch]\n    steps += 1\nprint(steps == 3 and \"$\" in node)"
+  },
+  {
+    "id": "dsa-tries-009",
+    "type": "trace",
+    "topic": "tries",
+    "level": 2,
+    "files": {
+      "trie.py": "def insert(trie, word):\n    node = trie\n    for ch in word:\n        node.setdefault(ch, {})\n        node = node[ch]\n    node[\"$\"] = True\n",
+      "menu.py": "from trie import insert\nmenu = {}\nfor dish in [\"samosa\", \"sambar\",\n             \"sev\", \"chai\"]:\n    insert(menu, dish)\n"
+    },
+    "hook": "Walk down s, a, m. Which letters can come next?",
+    "code": "from menu import menu\nnode = menu\nfor ch in \"sam\":\n    node = node[ch]\n    nxt = sorted(node)",
+    "watch": [
+      "ch",
+      "nxt"
+    ],
+    "rows": [
+      [
+        "–",
+        "–"
+      ],
+      [
+        "'s'",
+        "['a', 'e']"
+      ],
+      [
+        "'a'",
+        "['m']"
+      ],
+      [
+        "'m'",
+        "['b', 'o']"
+      ]
+    ],
+    "blank": [
+      3,
+      1
+    ],
+    "options": [
+      "['b', 'o']",
+      "['o']",
+      "['b']",
+      "['$']"
+    ],
+    "answer": "['b', 'o']",
+    "explanation": "After s, a, m, samosa goes on with o and sambar with b, so that node holds both. Getting there took three steps, O(length of the prefix)."
+  },
+  {
+    "id": "dsa-tries-010",
+    "type": "syntax",
+    "topic": "tries",
+    "level": 2,
+    "files": {
+      "trie.py": "def insert(trie, word):\n    node = trie\n    for ch in word:\n        node.setdefault(ch, {})\n        node = node[ch]\n    node[\"$\"] = True\n",
+      "menu.py": "from trie import insert\nmenu = {}\nfor dish in [\"samosa\", \"sambar\",\n             \"sev\", \"chai\"]:\n    insert(menu, dish)\n"
+    },
+    "note": "DFS, from topic 12",
+    "hook": "Reach the sa node, then dive down for every dish.",
+    "code": "from menu import menu\ndef dfs(node, path):\n    if \"$\" in node: print(path)\n    for ch, kid in node.items():\n        if ch != \"$\":\n            dfs(kid, path + ch)\ndfs(menu[\"s\"][\"a\"], \"sa\")",
+    "output": "samosa\nsambar",
+    "body": "This is autocomplete. Walk to the node for what was typed, then run a **DFS** below it: print the path whenever a `\"$\"` turns up, and go into every letter. Walking costs O(length of the prefix); the dive visits only the nodes under it, never the rest of the menu."
+  },
+  {
+    "id": "dsa-tries-011",
+    "type": "quiz",
+    "topic": "tries",
+    "level": 2,
+    "hook": "Only question: is this exact dish on the menu? Pick the simplest.",
+    "options": [
+      "A set of dish names",
+      "A trie of letters",
+      "A sorted list with bisect",
+      "A plain list, checked in order"
+    ],
+    "answer": "A set of dish names",
+    "explanation": "A set hashes the word and checks one spot, O(length of the word), with no extra code. A trie only pays off when you ask about starts."
+  },
+  {
+    "id": "dsa-tries-012",
+    "type": "trace",
+    "topic": "tries",
+    "level": 2,
+    "files": {
+      "trie.py": "def insert(trie, word):\n    node = trie\n    for ch in word:\n        node.setdefault(ch, {})\n        node = node[ch]\n    node[\"$\"] = True\n"
+    },
+    "hook": "tea is stored. Adding ten: how many new letters get made?",
+    "code": "from trie import insert\ntrie = {}\ninsert(trie, \"tea\")\nnode, new = trie, 0\nfor ch in \"ten\":\n    new += ch not in node\n    node = node.setdefault(ch, {})",
+    "watch": [
+      "ch",
+      "new"
+    ],
+    "rows": [
+      [
+        "–",
+        "0"
+      ],
+      [
+        "'t'",
+        "0"
+      ],
+      [
+        "'e'",
+        "0"
+      ],
+      [
+        "'n'",
+        "1"
+      ]
+    ],
+    "blank": [
+      3,
+      1
+    ],
+    "options": [
+      "0",
+      "1",
+      "2",
+      "3"
+    ],
+    "answer": "1",
+    "explanation": "t and e were already there, so setdefault reused them; only n was new. Either way it took three steps: O(length of the word)."
+  },
+  {
+    "id": "dsa-tries-013",
+    "type": "predict",
+    "topic": "tries",
+    "level": 3,
+    "mood": "arcade",
+    "doodle": "game",
+    "files": {
+      "trie.py": "def insert(trie, word):\n    node = trie\n    for ch in word:\n        node.setdefault(ch, {})\n        node = node[ch]\n    node[\"$\"] = True\n",
+      "count.py": "def size(node):\n    n = 0\n    for ch, kid in node.items():\n        if ch != \"$\":\n            n += 1 + size(kid)\n    return n\n"
+    },
+    "hook": "Boss level: tea, ten and to. How many letter nodes?",
+    "code": "from trie import insert\nfrom count import size\ntrie = {}\nfor w in [\"tea\", \"ten\", \"to\"]:\n    insert(trie, w)\nprint(size(trie))",
+    "options": [
+      "5",
+      "8",
+      "6",
+      "3"
+    ],
+    "answer": "5",
+    "explanation": "All three share the t, and tea and ten share the e too: t, e, a, n, o makes 5 nodes, not the 8 letters typed."
+  },
+  {
+    "id": "dsa-tries-014",
+    "type": "quiz",
+    "topic": "tries",
+    "level": 3,
+    "hook": "The menu is sorted. Where do all the sa dishes sit?",
+    "code": "from bisect import bisect_left\nmenu = [\"chai\", \"idli\", \"sambar\",\n        \"samosa\", \"sev\"]\ni = bisect_left(menu, \"sa\")\nprint(i, menu[i])",
+    "options": [
+      "Side by side, from that spot on",
+      "Spread all over the list",
+      "Only at the very end",
+      "Just one, at that spot"
+    ],
+    "answer": "Side by side, from that spot on",
+    "explanation": "Sorting puts words with the same start next to each other, so bisect finds the first in O(log n) and you read on until one stops matching."
+  },
+  {
+    "id": "dsa-tries-015",
+    "type": "syntax",
+    "topic": "tries",
+    "level": 3,
+    "doodle": "idea",
+    "hook": "Interviewers often want the trie as a class. Here it is.",
+    "code": "class TrieNode:\n    def __init__(self):\n        self.children = {}\n        self.is_end = False\nroot = TrieNode()\nroot.children[\"t\"] = TrieNode()\nprint(root.children[\"t\"].is_end)",
+    "output": "False",
+    "body": "Same tree, new costume: each node is an object. `children` maps a letter to the next node, as the dict's keys did, and `is_end` does the `\"$\"` mark's job. The names make it easy to talk through in an interview. Adding or finding a word still costs O(length of the word)."
+  },
+  {
+    "id": "dsa-tries-016",
+    "type": "order",
+    "topic": "tries",
+    "level": 3,
+    "files": {
+      "trienode.py": "class TrieNode:\n    def __init__(self):\n        self.children = {}\n        self.is_end = False\n"
+    },
+    "hook": "Put tea into an empty object trie. Rebuild the lines.",
+    "code": "from trienode import TrieNode\nroot = node = TrieNode()\nfor ch in \"tea\":\n    node.children[ch] = TrieNode()\n    node = node.children[ch]\nnode.is_end = True\nprint(node.is_end)",
+    "output": "True",
+    "explanation": "Make the child, step into it, repeat; mark the end after the loop. Skipping the check is only safe on an empty trie: a real insert asks first if the letter is there."
+  },
+  {
+    "id": "dsa-tries-017",
+    "type": "predict",
+    "topic": "tries",
+    "level": 3,
+    "files": {
+      "trienode.py": "class TrieNode:\n    def __init__(self):\n        self.children = {}\n        self.is_end = False\n",
+      "tea.py": "from trienode import TrieNode\nroot = node = TrieNode()\nfor ch in \"tea\":\n    node.children[ch] = TrieNode()\n    node = node.children[ch]\nnode.is_end = True\n"
+    },
+    "hook": "The object trie holds tea. Now search for tex.",
+    "code": "from tea import root\nnode = root\nfor ch in \"tex\":\n    node = node.children[ch]\nprint(node.is_end)",
+    "error": "KeyError",
+    "options": [
+      "False",
+      "True",
+      "None",
+      "Error"
+    ],
+    "answer": "Error",
+    "explanation": "t and e are there, but the e node has no x in its children, so the [] lookup crashes. A real search checks ch in node.children first and returns False."
+  },
+  {
+    "id": "dsa-tries-018",
+    "type": "syntax",
+    "topic": "tries",
+    "level": 3,
+    "tags": [
+      "try-it"
+    ],
+    "doodle": "rocket",
+    "files": {
+      "trie.py": "def insert(trie, word):\n    node = trie\n    for ch in word:\n        node.setdefault(ch, {})\n        node = node[ch]\n    node[\"$\"] = True\n",
+      "menu.py": "from trie import insert\nmenu = {}\nfor dish in [\"samosa\", \"sambar\",\n             \"sev\", \"chai\"]:\n    insert(menu, dish)\n"
+    },
+    "stdin": "sa",
+    "hook": "Your turn: autocomplete for snacks, from whatever you type.",
+    "code": "from menu import menu\ndef dfs(node, path):\n    if \"$\" in node: print(path)\n    for ch, kid in node.items():\n        if ch != \"$\":\n            dfs(kid, path + ch)\ntyped = input(\"Snack? \")\nnode = menu\nfor ch in typed:\n    node = node.get(ch, {})\nif not node: print(\"No match\")\ndfs(node, typed)",
+    "output": "Snack? sa\nsamosa\nsambar",
+    "body": "Now build it in a real file, with `trie.py` and `menu.py` beside it. Add your own snacks to the list, then type s, ch or x and see what comes back. Next step: stop after three suggestions, like a phone keyboard does."
+  }
+]
