@@ -113,12 +113,40 @@ BANNED_WORDS = {
     "uname": "its output depends on the machine",
     "history": "the checker's shell has no history to show",
     "clear": "it prints control codes, not text",
+    "which": "the folder it names depends on the machine",
+    "man": "a card can't open a pager",
+    "ps": "its output depends on the machine",
+    "top": "it fills the screen and keeps running",
+    "df": "its output depends on the machine",
+    "du": "sizes on disk depend on the machine",
 }
 WORD = re.compile(r"(?:^|[;&|]\s*|\$\(\s*)([A-Za-z][\w.-]*)")
 URL = re.compile(r"\b(?:https?|ftp|ssh|git)://|\bgit@[\w.-]+:")
 
 
 # ---------------------------------------------------------------- linting
+
+
+def history_bang(line: str) -> bool:
+    """True if a real (interactive) terminal would read a ! in this line as a history shortcut.
+    The checker runs code with bash -c, where that never happens, so it can only refuse it."""
+    in_single = in_double = False
+    i = 0
+    while i < len(line):
+        ch = line[i]
+        if ch == "\\" and not in_single:
+            i += 2
+            continue
+        if ch == "'" and not in_double:
+            in_single = not in_single
+        elif ch == '"' and not in_single:
+            in_double = not in_double
+        elif ch == "!" and not in_single:
+            after = line[i + 1 : i + 2]
+            if after and after not in " \t=(" and not (in_double and after == '"'):
+                return True
+        i += 1
+    return False
 
 
 def lint_code(code: str, *, typed: bool = True) -> list[str]:
@@ -140,6 +168,12 @@ def lint_code(code: str, *, typed: bool = True) -> list[str]:
                 problems.append(f"line {n} uses a heredoc (<<): keep each command on one line")
             if stripped.startswith("#"):
                 problems.append(f"line {n} is a comment: put explanations in the card's text")
+            if history_bang(stripped):
+                problems.append(f"line {n}: a real terminal reads this ! as a history shortcut "
+                                "(bash: ...: event not found); put the text in single quotes")
+            if re.search(r"(?:^|[;&|]\s*)find\s", stripped) and not re.search(r"\|\s*sort\b", stripped):
+                problems.append(f"line {n}: find lists files in the disk's own order, which differs "
+                                "between computers; end the line with | sort")
         for word in WORD.findall(stripped):
             reason = BANNED_WORDS.get(word)
             if reason:

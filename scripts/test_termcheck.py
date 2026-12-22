@@ -143,6 +143,12 @@ class Lint(unittest.TestCase):
         self.assertRefused("nano menu.txt", "editor")
         self.assertRefused("cat menu.txt >/etc/menu", "stay inside")
         self.assertRefused("git log >/dev/null", "stay inside")  # a learner never types it
+        self.assertRefused('echo "#!/bin/bash" > open.sh', "history shortcut")
+        self.assertRefused("echo Hi!there", "history shortcut")
+        self.assertRefused("git commit -m \"Fix!!\"", "history shortcut")
+        self.assertRefused('find . -name "*.txt"', "| sort")
+        self.assertRefused("cd shop ; find .", "| sort")
+        self.assertRefused("which ls", "machine")
 
     def test_hidden_code_may_drop_output(self) -> None:
         for code in ("git log >/dev/null 2>&1", "git log 2> /dev/null"):
@@ -150,7 +156,9 @@ class Lint(unittest.TestCase):
 
     def test_allows(self) -> None:
         for code in ("cd ~/chai-shop", "cat /home/riya/menu.txt", "rm -r old-menus", "git push -u origin main",
-                     "echo \"date night\" > plans.txt", "ls -a", "git log --format=%s", "cp menu.txt ../"):
+                     "echo \"date night\" > plans.txt", "ls -a", "git log --format=%s", "cp menu.txt ../",
+                     "echo '#!/bin/bash' > open.sh", 'echo "Shop open!"', "[ ! -f menu.txt ] && echo gone",
+                     "[ 1 != 2 ] && echo yes", 'find . -name "*.txt" | sort', "grep -c find notes.txt"):
             self.assertEqual(termcheck.lint_code(code), [], code)
 
     def test_hex_runs(self) -> None:
