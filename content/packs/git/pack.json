@@ -374,6 +374,16 @@
         "gulabi",
         "peacock"
       ]
+    },
+    {
+      "id": "stash",
+      "title": "git stash",
+      "order": 37,
+      "colors": [
+        "cobalt",
+        "gulabi",
+        "haldi"
+      ]
     }
   ],
   "sprinkleTopics": [
@@ -481,6 +491,7 @@
     "cards/34-scripts.json",
     "cards/35-shortcuts.json",
     "cards/36-report.json",
+    "cards/37-stash.json",
     "cards/history.json",
     "cards/world.json"
   ]
