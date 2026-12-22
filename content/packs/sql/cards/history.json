@@ -619,5 +619,45 @@
     "note": "old row stays for readers",
     "hook": "In 1999, PostgreSQL stopped making readers wait for writers.",
     "body": "Before version 6.5, a change in PostgreSQL locked the whole table, so everyone else waited. Version 6.5, in 1999, brought **MVCC**, multiversion concurrency control. A change writes a new version of the row and keeps the old one until nobody needs it. Readers see the last committed version, so reading and writing go on side by side."
+  },
+  {
+    "id": "sql-history-066",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "book",
+    "note": "both sides must match",
+    "hook": "In 1494, a friar's maths book explained bookkeeping that checks itself.",
+    "body": "Luca Pacioli, a Franciscan friar, printed his big maths book in Venice in 1494. One part set out the merchants' method of Venice: **double-entry bookkeeping**. Every amount is written twice, as money out of one account and into another, so the two sides must balance. He didn't invent it; he wrote it down. SQL check: `SUM(debit) = SUM(credit)`."
+  },
+  {
+    "id": "sql-history-067",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "speech",
+    "note": "sounds alike, codes alike",
+    "hook": "Smith or Smyth? A 1918 patent filed names by how they sound.",
+    "body": "In 1918 Robert C. Russell patented **Soundex**: keep a name's first letter, skip vowels, h, w and y, turn the rest into three digits. Smith and Smyth both become S530; Robert and Rupert, R163. In the 1930s, US government workers indexed old census records this way, to help people prove their age. MySQL, Oracle and SQL Server still have `SOUNDEX()`."
+  },
+  {
+    "id": "sql-history-068",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "question",
+    "note": "match, no match, or maybe",
+    "hook": "Same person, two spellings: in 1969, a formula for spotting duplicates.",
+    "body": "Is 'R. Sharma, 12 MG Road' the same person as 'Ravi Sharma, 12 M.G. Rd'? In 1969 Ivan Fellegi and Alan Sunter, at Canada's statistics office, published a way to decide. Score how well each field agrees, then call it a match, no match, or ask a person. Census offices still use it. SQL starts with `TRIM` and `LOWER`."
+  },
+  {
+    "id": "sql-history-069",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "arrow",
+    "note": "how many levels up?",
+    "hook": "A 1969 book: people get promoted until they're bad at it.",
+    "body": "In *The Peter Principle*, Laurence J. Peter and Raymond Hull wrote, half joking: \"In a hierarchy every employee tends to rise to his level of incompetence.\" Do well and you're promoted, again and again, until you land a job you don't do well. There you stay. In a table, each worker's `boss_id` builds the tree; `WITH RECURSIVE` counts its levels."
   }
 ]
