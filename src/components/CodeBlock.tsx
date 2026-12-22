@@ -1,4 +1,4 @@
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 
 import { crashLineRoles } from '../engine/crash';
 import { languageOfFile, showTabs, tokenizeLine } from '../engine/highlight';
@@ -25,6 +25,8 @@ interface Props {
 
 export function CodeBlock({ code, skin, language, stdin, actions, added, compact }: Props) {
   const lines = code.split('\n');
+  const { width } = useWindowDimensions();
+  const fit = fitCodeSize(lines, width, compact, added !== undefined);
   const c = skin.code;
   const fresh = new Set(added ?? []);
   return (
@@ -44,7 +46,7 @@ export function CodeBlock({ code, skin, language, stdin, actions, added, compact
             {lines.map((line, i) => (
               <Text
                 key={i}
-                style={[styles.code, { color: c.text }, compact && styles.codeCompact, added && !fresh.has(i + 1) && styles.older]}
+                style={[styles.code, { color: c.text }, compact && styles.codeCompact, fit, added && !fresh.has(i + 1) && styles.older]}
               >
                 {added ? <Text style={{ color: c.colors.string }}>{fresh.has(i + 1) ? '+ ' : '  '}</Text> : null}
                 {tokenizeLine(line, language).map((t, j) => (
@@ -81,6 +83,27 @@ export function CodeBlock({ code, skin, language, stdin, actions, added, compact
       </View>
     </View>
   );
+}
+
+// Each character of the code font is this wide, as a share of its size (JetBrains Mono: 600 of 1000).
+const CODE_CHAR_EM = 0.6;
+// What the code can't use: the card's side padding, the box's left padding, and a little air on the right.
+const CODE_SIDE_ROOM = 24 * 2 + 16 + 8;
+// The smallest the code gets to fit a line; past this it scrolls sideways.
+const CODE_MIN_SIZE = 14;
+
+/**
+ * A smaller font for code whose longest line wouldn't fit the screen at the usual size, so a line of up
+ * to 34 characters (the cards' limit) shows whole on a 360px phone instead of losing its end. Never
+ * below 14: anything longer still scrolls sideways, as before.
+ */
+export function fitCodeSize(lines: string[], screenWidth: number, compact?: boolean, marked?: boolean) {
+  const base = compact ? 15 : 17;
+  const longest = Math.max(...lines.map((line) => showTabs(line).length)) + (marked ? 2 : 0);
+  const fits = (screenWidth - CODE_SIDE_ROOM) / (longest * CODE_CHAR_EM);
+  if (fits >= base) return null;
+  const fontSize = Math.max(CODE_MIN_SIZE, Math.floor(fits * 2) / 2);
+  return { fontSize, lineHeight: Math.round(fontSize * (compact ? 23 / 15 : 27 / 17)) };
 }
 
 interface FilesProps {

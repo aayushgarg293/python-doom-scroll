@@ -366,7 +366,7 @@ function CardViewInner(props: CardViewProps) {
                     {card.output ? <OutputBlock output={card.output} skin={skin} compact={compact} /> : null}
                     <TracebackBlock traceback={card.traceback} skin={skin} compact={compact} says={consoleSays} />
                   </>
-                ) : card.type === 'syntax' && !((card.pytest || card.mypy) && card.output === undefined) ? (
+                ) : card.type === 'syntax' && !((card.pytest || card.mypy || card.page) && card.output === undefined) ? (
                   <OutputBlock
                     output={card.output}
                     error={card.error}
