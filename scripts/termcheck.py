@@ -518,6 +518,12 @@ def check_fields(card: dict, where: str, setups: set[str], report) -> None:
         report.error(where, f"scene has {len(scene.split())} words (max {SCENE_MAX_WORDS})")
     if "files" in card and "start" in card:
         report.error(where, "'files' and 'start' don't mix: put the files in the setup")
+    plain = [(n, card.get(n)) for n in ("hook", "explanation", "note", "scene", "quirk")]
+    if card.get("type") in ("quiz", "truefalse"):
+        plain += [("options", o) for o in card.get("options") or []] + [("answer", card.get("answer"))]
+    for name, text in plain:
+        if isinstance(text, str) and ("`" in text or "**" in text):
+            report.error(where, f"{name} has a ` or **: only 'body' is drawn with markdown, so it would show as is")
     for name, text in shown_text(card):
         for run_ in hex_runs(text):
             report.error(where, f"{name} shows {run_!r}, which looks like a commit id: learners' ids differ ({MASK * 7} instead)")

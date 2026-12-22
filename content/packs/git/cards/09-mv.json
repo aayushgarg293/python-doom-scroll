@@ -37,8 +37,8 @@
       "mkdir todo.txt"
     ],
     "answer": "mv notes.txt todo.txt",
-    "explanation": "Old name first, new name second. `cp` would leave you with both files, and the reversed `mv` looks for a `todo.txt` that isn't there yet.",
-    "quirk": "Windows' Command Prompt has its own `ren` command. Git Bash and PowerShell both understand `mv`.",
+    "explanation": "Old name first, new name second. cp would leave you with both files, and the reversed mv looks for a todo.txt that isn't there yet.",
+    "quirk": "Windows' Command Prompt has its own ren command. Git Bash and PowerShell both understand mv.",
     "doodle": "question"
   },
   {
@@ -59,7 +59,7 @@
       "mv: 'menu.txt' already exists\nmenu.txt  special.txt"
     ],
     "answer": "menu.txt\nvada pav",
-    "explanation": "`mv` quietly throws away the old `menu.txt` and puts the special in its place. No question, no warning: chai and samosa are gone.",
+    "explanation": "mv quietly throws away the old menu.txt and puts the special in its place. No question, no warning: chai and samosa are gone.",
     "body": "Like cp, mv has a careful mode: `mv -i` asks before replacing anything. Plain `mv` assumes you meant it.",
     "doodle": "speech"
   },
@@ -73,7 +73,7 @@
     "code": "mkdir olds\nmv menu.txt old\nls -F",
     "fix": "mkdir old\nmv menu.txt old\nls -F",
     "output": "old  olds/  prices.txt",
-    "explanation": "The folder is `olds`, but mv was told `old`. With no folder by that name, mv renamed the menu to a file called `old`. `ls -F` marks folders with a `/`, and `old` has none: it's a file.",
+    "explanation": "The folder is olds, but mv was told old. With no folder by that name, mv renamed the menu to a file called old. ls -F marks folders with a /, and old has none: it's a file.",
     "body": "Ending the folder name with a slash (`mv menu.txt old/`) protects you: if there's no such folder, mv stops with \"Not a directory\" instead of renaming.",
     "note": "old is a file now!",
     "doodle": "bug"
@@ -110,7 +110,7 @@
       "backup.txt  menu.txt"
     ],
     "answer": "backup.txt  today.txt",
-    "explanation": "`cp` adds a file and keeps the original. `mv` keeps the count the same and only changes the name. So `menu.txt` became `today.txt`, next to its backup.",
+    "explanation": "cp adds a file and keeps the original. mv keeps the count the same and only changes the name. So menu.txt became today.txt, next to its backup.",
     "note": "cp = two, mv = one",
     "doodle": "circle"
   },
@@ -123,7 +123,7 @@
     "start": "shop-folder",
     "code": "mkdir old\nmv menu.txt old/\ncd old\nmv menu.txt drinks.txt\nls",
     "output": "drinks.txt",
-    "explanation": "The folder must exist before the move, and the menu has to be inside it before you can rename it there. `ls` last shows the new name.",
+    "explanation": "The folder must exist before the move, and the menu has to be inside it before you can rename it there. ls last shows the new name.",
     "doodle": "squiggle"
   },
   {

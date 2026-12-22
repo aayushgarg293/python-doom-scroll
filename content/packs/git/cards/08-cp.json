@@ -27,7 +27,7 @@
       "cp: cannot create regular file 'old/': Not a directory"
     ],
     "answer": "menu.txt  old  prices.txt\nmenu.txt",
-    "explanation": "Give `cp` a folder as the second name and the copy goes inside it, keeping its name. The original stays put, so there's a `menu.txt` in both places.",
+    "explanation": "Give cp a folder as the second name and the copy goes inside it, keeping its name. The original stays put, so there's a menu.txt in both places.",
     "body": "The `/` after `old` says \"this is a folder\". It's optional, but it helps: if the folder isn't there, cp complains instead of quietly making a file called `old`.",
     "doodle": "arrow"
   },
@@ -42,7 +42,7 @@
       "special.txt": "vada pav\n"
     },
     "answer": "False",
-    "explanation": "If the second name already exists, cp writes over it without a word. `cp special.txt menu.txt` leaves the menu saying only \"vada pav\".",
+    "explanation": "If the second name already exists, cp writes over it without a word. cp special.txt menu.txt leaves the menu saying only \"vada pav\".",
     "body": "Want a warning? `cp -i` asks \"overwrite?\" first and waits for you to type y or n. Plain `cp` trusts you completely, so check the names with `ls` before you copy onto one.",
     "proof": "cp special.txt menu.txt\n[ \"$(cat menu.txt)\" = \"vada pav\" ] && echo False || echo True",
     "doodle": "speech"
@@ -59,7 +59,7 @@
     "code": "touch backup.txt\ncp backup.txt menu.txt\ncat menu.txt",
     "fix": "touch backup.txt\ncp menu.txt backup.txt\ncat menu.txt",
     "output": "",
-    "explanation": "cp copies the first name onto the second. She copied the empty backup over her menu, so `cat` had nothing to print. The file you have always comes first.",
+    "explanation": "cp copies the first name onto the second. She copied the empty backup over her menu, so cat had nothing to print. The file you have always comes first.",
     "note": "from, then to",
     "doodle": "bug"
   },
@@ -77,8 +77,8 @@
       "cp: cannot stat 'old': No such file or directory\nold"
     ],
     "answer": "cp: -r not specified; omitting directory 'old'\nold",
-    "explanation": "Plain `cp` only copies files. It skips the folder (\"omitting directory\") and says what it was missing: the `-r` option. So nothing new appears.",
-    "quirk": "On a Mac the message reads `cp: old is a directory (not copied).`",
+    "explanation": "Plain cp only copies files. It skips the folder (\"omitting directory\") and says what it was missing: the -r option. So nothing new appears.",
+    "quirk": "On a Mac the message reads cp: old is a directory (not copied).",
     "doodle": "question"
   },
   {
@@ -123,7 +123,7 @@
     "start": "shop-folder",
     "code": "mkdir old\ncp menu.txt old/\ncd old\nls",
     "output": "menu.txt",
-    "explanation": "The folder has to exist before anything goes in it, and the copy needs to happen while you're still next to `menu.txt`. Then `cd` in and `ls` to check.",
+    "explanation": "The folder has to exist before anything goes in it, and the copy needs to happen while you're still next to menu.txt. Then cd in and ls to check.",
     "doodle": "squiggle"
   },
   {
@@ -142,7 +142,7 @@
       "cp: 'prices.txt' and 'menu.txt' are the same file"
     ],
     "answer": "chai\nsamosa",
-    "explanation": "The first copy wiped the prices, so `prices.txt` already held the menu. Copying it back just put the menu onto itself. The prices are gone for good."
+    "explanation": "The first copy wiped the prices, so prices.txt already held the menu. Copying it back just put the menu onto itself. The prices are gone for good."
   },
   {
     "id": "git-cp-010",

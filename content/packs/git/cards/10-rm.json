@@ -106,7 +106,7 @@
     "scene": "A bills folder holding jan.txt and feb.txt, plus menu.txt.",
     "code": "ls bills\nrm -r bills\nls",
     "output": "feb.txt  jan.txt\nmenu.txt",
-    "explanation": "Look first, so you know exactly what's about to go. Then delete, then `ls` again to see only menu.txt is left.",
+    "explanation": "Look first, so you know exactly what's about to go. Then delete, then ls again to see only menu.txt is left.",
     "body": "This is the habit that keeps `rm -r` safe: **run `ls` on the folder first, then read your command twice** before pressing Enter. Is it the right name? Are you in the right place (`pwd`)? Two seconds of checking beats any undo button.",
     "note": "look, then delete",
     "doodle": "circle"

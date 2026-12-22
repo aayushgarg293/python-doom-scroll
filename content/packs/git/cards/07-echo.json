@@ -26,7 +26,7 @@
       "echo: too many spaces"
     ],
     "answer": "chai samosa",
-    "explanation": "The terminal splits what you type at the spaces, however many there are. echo gets two words, `chai` and `samosa`, and joins them with one space.",
+    "explanation": "The terminal splits what you type at the spaces, however many there are. echo gets two words, chai and samosa, and joins them with one space.",
     "doodle": "question"
   },
   {
@@ -68,7 +68,7 @@
       "samosa"
     ],
     "answer": "snacks.txt",
-    "explanation": "`>` makes the file if it isn't there yet, so no `touch` needed. The word went into the file, not onto the screen, so only `ls` prints.",
+    "explanation": "> makes the file if it isn't there yet, so no touch needed. The word went into the file, not onto the screen, so only ls prints.",
     "doodle": "tick"
   },
   {
@@ -88,7 +88,7 @@
       "bash: menu.txt: File exists"
     ],
     "answer": "jalebi",
-    "explanation": "`>` empties the file first, then writes. The three old items are gone, with no warning and no undo. Only jalebi is left.",
+    "explanation": "> empties the file first, then writes. The three old items are gone, with no warning and no undo. Only jalebi is left.",
     "note": "the whole menu, gone",
     "doodle": "samosa"
   },
@@ -119,7 +119,7 @@
     "code": "echo vada > menu.txt\ncat menu.txt",
     "fix": "echo vada >> menu.txt\ncat menu.txt",
     "output": "vada",
-    "explanation": "One arrow replaces the whole file, so chai and samosa vanished. Two arrows, `>>`, add vada to the end and keep the rest.",
+    "explanation": "One arrow replaces the whole file, so chai and samosa vanished. Two arrows, >>, add vada to the end and keep the rest.",
     "body": "This is the most common way people lose a file's contents in the terminal. Before you press Enter on a `>`, ask yourself: do I want to replace this file, or add to it?",
     "doodle": "bug"
   },
@@ -135,7 +135,7 @@
     "code": "echo jalebi >> special.txt\ncat special.txt",
     "fix": "echo jalebi > special.txt\ncat special.txt",
     "output": "kheer\njalebi",
-    "explanation": "`>>` adds to the end, so kheer stayed. To start the file fresh with only jalebi, use one arrow: `>` replaces everything.",
+    "explanation": ">> adds to the end, so kheer stayed. To start the file fresh with only jalebi, use one arrow: > replaces everything.",
     "doodle": "circle"
   },
   {
@@ -145,7 +145,7 @@
     "level": 1,
     "hook": "Two arrows on a file that doesn't exist yet gives an error.",
     "answer": "False",
-    "explanation": "Just like `>`, `>>` makes the file if it's missing, then adds the line. The only difference is what happens when the file already has words in it.",
+    "explanation": "Just like >, >> makes the file if it's missing, then adds the line. The only difference is what happens when the file already has words in it.",
     "proof": "echo chai >> new.txt\n[ \"$(cat new.txt)\" = chai ] && echo False || echo True",
     "doodle": "tick"
   },
@@ -174,7 +174,7 @@
     "hook": "Build a menu reading chai, then samosa, then vada. Show it.",
     "code": "echo chai > menu.txt\necho samosa >> menu.txt\necho vada >> menu.txt\ncat menu.txt",
     "output": "chai\nsamosa\nvada",
-    "explanation": "The `>` line must come first: it starts the file fresh. Each `>>` then adds one item below, and `cat` goes last to show the finished menu.",
+    "explanation": "The > line must come first: it starts the file fresh. Each >> then adds one item below, and cat goes last to show the finished menu.",
     "doodle": "squiggle"
   },
   {
@@ -192,7 +192,7 @@
       "chai\nvada\nkheer"
     ],
     "answer": "vada\nkheer",
-    "explanation": "The third line's single arrow wiped chai and samosa and started over with vada. Then `>>` added kheer below it."
+    "explanation": "The third line's single arrow wiped chai and samosa and started over with vada. Then >> added kheer below it."
   },
   {
     "id": "git-echo-014",

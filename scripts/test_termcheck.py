@@ -199,6 +199,12 @@ class Cards(unittest.TestCase):
         self.assertTrue(any("scene" in e for e in errors(card)))
         self.assertEqual(errors({**card, "scene": "There's an empty menu.txt here."}), [])
 
+    def test_backticks_only_in_the_body(self) -> None:
+        card = {"type": "syntax", "code": "echo hi", "output": "hi", "body": "Use `echo`.", "quirk": "On a Mac, `echo` too."}
+        self.assertTrue(any("markdown" in e for e in errors(card)), errors(card))
+        card.pop("quirk")
+        self.assertEqual(errors(card), [])
+
     def test_unknown_start(self) -> None:
         self.assertTrue(any("isn't one of" in e for e in errors({"type": "syntax", "code": "ls", "body": "b", "start": "nope"})))
 

@@ -26,7 +26,7 @@
       "touch\nbills.txt"
     ],
     "answer": "bills.txt",
-    "explanation": "A touched file is empty, so `cat` has nothing to print: no message, not even a blank line. Only `ls` shows anything.",
+    "explanation": "A touched file is empty, so cat has nothing to print: no message, not even a blank line. Only ls shows anything.",
     "doodle": "question"
   },
   {
@@ -39,7 +39,7 @@
     "code": "cat menu.txt\ncat price.txt",
     "fix": "cat menu.txt\ncat prices.txt",
     "output": "chai\nsamosa\ncat: price.txt: No such file or directory",
-    "explanation": "The file is `prices.txt`, with an s. `cat` needs the exact name, so a one-letter slip means \"No such file\". Check with `ls`.",
+    "explanation": "The file is prices.txt, with an s. cat needs the exact name, so a one-letter slip means \"No such file\". Check with ls.",
     "body": "\"No such file or directory\" almost always means a typo or the wrong folder. Run `ls` to see the real names, or press Tab to let the terminal finish the name for you."
   },
   {
@@ -57,7 +57,7 @@
       "cat: chai-shop: No such file or directory"
     ],
     "answer": "cat: chai-shop: Is a directory",
-    "explanation": "`cat` only reads files. A folder (a \"directory\") has no text of its own to print, so cat says what it is. To see what's inside, use `ls`.",
+    "explanation": "cat only reads files. A folder (a \"directory\") has no text of its own to print, so cat says what it is. To see what's inside, use ls.",
     "doodle": "arrow"
   },
   {
@@ -89,7 +89,7 @@
       "chai\nsamosa\nmenu.txt  menu.txt"
     ],
     "answer": "chai\nsamosa\nmenu.txt",
-    "explanation": "`touch` never empties a file that's already there, and cat proves it: both items are still on the menu. Still one file, too.",
+    "explanation": "touch never empties a file that's already there, and cat proves it: both items are still on the menu. Still one file, too.",
     "doodle": "heart"
   },
   {
@@ -102,7 +102,7 @@
       "menu.txt": "chai\nsamosa\n"
     },
     "answer": "False",
-    "explanation": "`cat` only reads. Run it a hundred times and the file stays exactly the same, so it's always safe to peek.",
+    "explanation": "cat only reads. Run it a hundred times and the file stays exactly the same, so it's always safe to peek.",
     "proof": "cp menu.txt before.txt\ncat menu.txt > seen.txt\ncmp -s menu.txt before.txt && echo False || echo True",
     "doodle": "tick"
   },
@@ -117,7 +117,7 @@
     "scene": "You're in your home folder; chai-shop holds menu.txt and prices.txt.",
     "code": "cd chai-shop\npwd\nls\ncat menu.txt",
     "output": "/home/riya/chai-shop\nmenu.txt  prices.txt\nchai\nsamosa",
-    "explanation": "`cd` first, or nothing else finds the shop. Then `pwd` says where you are, `ls` shows the files, and `cat` reads one.",
+    "explanation": "cd first, or nothing else finds the shop. Then pwd says where you are, ls shows the files, and cat reads one.",
     "doodle": "squiggle"
   },
   {
@@ -139,7 +139,7 @@
       "chai\nvada"
     ],
     "answer": "chai\ncat: nope.txt: No such file or directory\nvada",
-    "explanation": "`cat` works through the names in order. It prints the tea, complains about the missing file, then carries on and prints the snack anyway."
+    "explanation": "cat works through the names in order. It prints the tea, complains about the missing file, then carries on and prints the snack anyway."
   },
   {
     "id": "git-cat-010",

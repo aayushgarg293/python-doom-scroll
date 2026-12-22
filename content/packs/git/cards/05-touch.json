@@ -39,7 +39,7 @@
       "touch: cannot touch 'menu.txt': File exists"
     ],
     "answer": "menu  menu.txt",
-    "explanation": "`.txt` is just the end of the name, not magic. `menu` and `menu.txt` are two different names, so you get two files.",
+    "explanation": ".txt is just the end of the name, not magic. menu and menu.txt are two different names, so you get two files.",
     "body": "An ending like `.txt` or `.py` is a hint for you and your apps about what's inside. The terminal doesn't care: a file called `menu` is a perfectly good file."
   },
   {
@@ -67,7 +67,7 @@
       "menu(1).txt  menu.txt"
     ],
     "answer": "menu.txt",
-    "explanation": "The second touch finds the file already there and just leaves it be. No copy, no error, unlike `mkdir`, which says \"File exists\".",
+    "explanation": "The second touch finds the file already there and just leaves it be. No copy, no error, unlike mkdir, which says \"File exists\".",
     "doodle": "question"
   },
   {
@@ -79,7 +79,7 @@
     "code": "mkdir bills\ntouch shop/menu.txt\nls shop",
     "fix": "mkdir shop\ntouch shop/menu.txt\nls shop",
     "output": "touch: cannot touch 'shop/menu.txt': No such file or directory\nls: cannot access 'shop': No such file or directory",
-    "explanation": "`touch` makes files, never folders. `shop/menu.txt` means \"menu.txt inside shop\", so `shop` must exist first. The first line made `bills` instead.",
+    "explanation": "touch makes files, never folders. shop/menu.txt means \"menu.txt inside shop\", so shop must exist first. The first line made bills instead.",
     "quirk": "On a Mac the error reads \"touch: shop/menu.txt: No such file or directory\". Same problem, shorter words."
   },
   {
@@ -90,7 +90,7 @@
     "hook": "Make a shop folder with a menu file inside it.",
     "code": "mkdir shop\ncd shop\ntouch menu.txt\nls",
     "output": "menu.txt",
-    "explanation": "Make the folder, step into it, make the file there, then look. Touch before `cd` and the file lands in your home folder instead.",
+    "explanation": "Make the folder, step into it, make the file there, then look. Touch before cd and the file lands in your home folder instead.",
     "doodle": "arrow"
   },
   {
@@ -108,7 +108,7 @@
       "shop"
     ],
     "answer": "menu.txt  shop",
-    "explanation": "The space split it into two names: `shop` (already there, so touch leaves it be) and `menu.txt`, made right here at home. `ls shop` prints nothing: the folder is empty.",
+    "explanation": "The space split it into two names: shop (already there, so touch leaves it be) and menu.txt, made right here at home. ls shop prints nothing: the folder is empty.",
     "body": "To put a file inside a folder, join them with a slash: `touch shop/menu.txt`. A space always means \"next name\"."
   },
   {
