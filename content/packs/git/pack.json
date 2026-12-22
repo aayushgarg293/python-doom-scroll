@@ -364,6 +364,16 @@
         "haldi",
         "cobalt"
       ]
+    },
+    {
+      "id": "report",
+      "title": "The order report",
+      "order": 36,
+      "colors": [
+        "haldi",
+        "gulabi",
+        "peacock"
+      ]
     }
   ],
   "sprinkleTopics": [
@@ -390,6 +400,10 @@
     {
       "id": "teamday",
       "title": "A day on the chai-shop team"
+    },
+    {
+      "id": "report",
+      "title": "Count the day's orders"
     }
   ],
   "setups": [
@@ -466,6 +480,7 @@
     "cards/33-find.json",
     "cards/34-scripts.json",
     "cards/35-shortcuts.json",
+    "cards/36-report.json",
     "cards/history.json",
     "cards/world.json"
   ]

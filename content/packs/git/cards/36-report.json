@@ -1,0 +1,112 @@
+[
+  {
+    "id": "git-report-001",
+    "type": "predict",
+    "topic": "report",
+    "series": "report",
+    "level": 1,
+    "start": "shop-orders",
+    "hook": "Riya starts the day's report: a title, then wc -l.",
+    "code": "echo Orders today: > day.txt\nwc -l orders.txt >> day.txt\ncat day.txt",
+    "options": [
+      "Orders today:\n8 orders.txt",
+      "Orders today: 8 orders.txt",
+      "Orders today:\n8",
+      "8 orders.txt"
+    ],
+    "answer": "Orders today:\n8 orders.txt",
+    "explanation": "wc -l counts the lines, one per order, and names the file after the count. The >> adds that under the title as a new line, so nothing gets replaced.",
+    "body": "Riya's goal for this series: turn a messy list of orders into a little best-sellers report, one tool at a time. First question, always: how many orders came in? Saving each answer into `day.txt` means the report grows as she goes.",
+    "quirk": "A Mac pads wc's count with spaces (       8 orders.txt), so that line starts further in.",
+    "note": "8 lines = 8 orders",
+    "doodle": "book"
+  },
+  {
+    "id": "git-report-002",
+    "type": "bug",
+    "topic": "report",
+    "series": "report",
+    "level": 1,
+    "start": "shop-orders",
+    "setup": "echo Orders today: > day.txt\nwc -l orders.txt >> day.txt",
+    "scene": "The report so far: day.txt holds Orders today:, then 8 orders.txt.",
+    "hook": "Riya adds the chai count, and her report shrinks to 4.",
+    "code": "echo Chai: >> day.txt\ngrep -c chai orders.txt > day.txt\ncat day.txt",
+    "fix": "echo Chai: >> day.txt\ngrep -c chai orders.txt >> day.txt\ncat day.txt",
+    "output": "4",
+    "explanation": "A single > empties day.txt before grep writes, so the title, the total and Chai: are all gone. Two arrows, >>, add the 4 at the end instead.",
+    "body": "The count itself was right: `grep -c chai` finds 4 chai orders out of 8. Only the arrow was wrong. When a file is meant to grow, every line after the first uses `>>`.",
+    "note": "> wipes, >> adds",
+    "doodle": "bug"
+  },
+  {
+    "id": "git-report-003",
+    "type": "order",
+    "topic": "report",
+    "series": "report",
+    "level": 1,
+    "start": "shop-orders",
+    "hook": "Sort into sorted.txt, peek at its top four, then count its lines.",
+    "code": "sort orders.txt > sorted.txt\nhead -4 sorted.txt\nwc -l sorted.txt",
+    "output": "chai\nchai\nchai\nchai\n8 sorted.txt",
+    "explanation": "sorted.txt has to exist before head can read it, so sort comes first. Its top four are all chai: sorting put the repeats side by side. Still 8 lines, none lost.",
+    "body": "Counting chai was easy with grep, but Riya wants a count for **every** item. Step one is to line up the same items next to each other. Saving the sorted list as `sorted.txt` keeps it for the next step.",
+    "doodle": "chai"
+  },
+  {
+    "id": "git-report-004",
+    "type": "syntax",
+    "topic": "report",
+    "series": "report",
+    "level": 1,
+    "start": "shop-orders",
+    "setup": "sort orders.txt > sorted.txt",
+    "scene": "Last time, Riya saved the sorted orders as sorted.txt.",
+    "hook": "Every item gets its own tally, saved for later.",
+    "code": "uniq -c sorted.txt > counts.txt\ncat counts.txt",
+    "output": "      4 chai\n      1 lassi\n      2 samosa\n      1 vada pav",
+    "body": "In `sorted.txt` the repeats already touch, so `uniq -c` can count each run of them: 4 chai, 1 lassi, 2 samosa, 1 vada pav. That adds up to 8, like the total. The counts are saved in `counts.txt`, still in A to Z order.",
+    "quirk": "A Mac pads the counts to 4 characters, not 7, so they sit closer to the left edge.",
+    "note": "adds up to 8",
+    "doodle": "tick"
+  },
+  {
+    "id": "git-report-005",
+    "type": "predict",
+    "topic": "report",
+    "series": "report",
+    "level": 2,
+    "mood": "arcade",
+    "start": "shop-orders",
+    "setup": "sort orders.txt > sorted.txt\nuniq -c sorted.txt > counts.txt",
+    "scene": "Riya made sorted.txt, then counts.txt: 4 chai, 1 lassi, 2 samosa, 1 vada pav.",
+    "hook": "Boss round: the top three, with a tie for third place.",
+    "code": "sort -rn counts.txt | head -3",
+    "options": [
+      "      4 chai\n      2 samosa\n      1 vada pav",
+      "      4 chai\n      2 samosa\n      1 lassi",
+      "      1 lassi\n      1 vada pav\n      2 samosa",
+      "4 chai\n2 samosa\n1 lassi\n1 vada pav"
+    ],
+    "answer": "      4 chai\n      2 samosa\n      1 vada pav",
+    "explanation": "sort -rn puts the biggest count first, and head -3 keeps three lines. Lassi and vada pav tie at 1, so sort compares the whole lines, and -r flips that too: vada pav wins.",
+    "body": "In one line this would be `sort orders.txt | uniq -c | sort -rn | head -3`, but that's long to type on a phone-sized line. The in-between files `sorted.txt` and `counts.txt` split it into steps you can check one at a time.",
+    "note": "a tie, decided Z to A"
+  },
+  {
+    "id": "git-report-006",
+    "type": "syntax",
+    "topic": "report",
+    "series": "report",
+    "level": 1,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: the whole report in one script.",
+    "code": "mkdir report-test\ncd report-test\necho chai > orders.txt\necho samosa >> orders.txt\necho chai >> orders.txt\necho lassi >> orders.txt\nr=report.sh\necho 'wc -l $1' > $r\necho 'grep -c chai $1' >> $r\necho 'sort $1 | uniq -c |' >> $r\necho 'sort -rn | head -3' >> $r\nbash report.sh orders.txt",
+    "output": "4 orders.txt\n2\n      2 chai\n      1 samosa\n      1 lassi",
+    "body": "Open a terminal (Terminal on a Mac, Git Bash on Windows) and type these. `r=report.sh` saves typing: each `$r` means `report.sh`. Inside the script, `$1` is the file you name after `bash report.sh`, and a line ending in `|` carries on to the next. Out comes the total, the chai count, then the top three.",
+    "quirk": "A Mac lines numbers up differently: wc pads its count to 8 characters, uniq -c to 4.",
+    "doodle": "rocket"
+  }
+]
