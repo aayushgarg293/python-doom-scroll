@@ -11,7 +11,8 @@ whole terminal part, topics 1–11 (126 cards), Git topics 12–17 (89 cards:
 why, init, status, add, commit, log), 18–22 (77 cards: diff,
 .gitignore, branches, merge, conflicts) and 23–26 (63 cards: undo,
 remotes, pull requests, and the 8-part team-day series), and 39 facts:
-394 cards. The pack is in the app: the picker shows it, cards draw the `$ `
+394 cards. Stage 2 (topics 27–44: terminal power tools, then Git day to
+day) is planned below; wave 6 is next. The pack is in the app: the picker shows it, cards draw the `$ `
 prompt, the starting point ("STARTING POINT" above the code) and, where a
 card shows ●●●●●●●, the pack's `maskNote`.
 
@@ -645,6 +646,223 @@ share a repo through the server.
 7. Fix, add, commit, push: the pull request is ready to merge
 8. Try-it: the whole day as one list of commands (up to 12 lines)
 
+## Stage 2 (topics 27–44)
+
+Stage 1 gets a beginner from "never opened a terminal" to a pull request.
+Stage 2 is what they reach for next: the terminal's power tools (find a line,
+count things, chain commands, write a tiny script), and the Git a working
+day really uses (stash, looking back, tags, fetch, rebase, good habits, and a
+first contribution to someone else's project). Same rules, same chai shop.
+
+New shared setup: **`shop-orders`**: `~/chai-shop` (not a repo) holding
+`menu.txt` (chai, samosa, vada pav, lassi), `prices.txt` (`chai 15`,
+`samosa 20`, `vada pav 25`, `lassi 40`), and `orders.txt`, a day's eight
+orders with repeats (chai ×4, samosa ×2, lassi, vada pav). Later waves add
+Git setups as they need them.
+
+## Part 3: Terminal power tools (topics 27–36)
+
+### 27. `head`, `tail`, `wc` (~10)
+
+| # | Idea | Mistake it targets |
+|---|---|---|
+| 1 | `head -3 orders.txt`: the first lines only | |
+| 2 | `tail -2`: the last lines (where new lines of a log land) | |
+| 3 | `head` with no number shows 10 lines | Expecting 1 |
+| 4 | `wc -l` counts lines; `wc` alone gives lines, words, characters | Reading the three numbers |
+| 5 | A missing last newline: `wc -l` counts newlines (light, level 2) | |
+
+### 28. Wildcards: `*` and `?` (~10)
+
+| # | Idea | Mistake it targets |
+|---|---|---|
+| 1 | `ls *.txt`: `*` stands for "any characters" | |
+| 2 | The shell expands it before the command runs (`echo *.txt`) | Thinking ls does it |
+| 3 | `?` is exactly one character (`ls day?.log`) | |
+| 4 | No match: bash passes `*.csv` along as is (`cannot access '*.csv'`); zsh refuses (quirk) | |
+| 5 | `cp *.txt backup/`, `rm *.log`: wildcards with other commands, and why to `ls` the pattern first | Deleting more than meant |
+| 6 | Quotes stop the expansion (`echo "*.txt"`) | |
+
+### 29. `grep` (~14)
+
+| # | Idea | Mistake it targets |
+|---|---|---|
+| 1 | `grep chai orders.txt` prints the matching lines | |
+| 2 | Matches anywhere in the line (`grep pav` finds `vada pav`) | |
+| 3 | Case matters; `-i` ignores it | `grep Chai` finds nothing |
+| 4 | `-c` counts matching lines | |
+| 5 | `-v` keeps the lines that don't match | |
+| 6 | Several files: each line starts with its file name | |
+| 7 | No match prints nothing (and `-c` says 0) | |
+| 8 | Quotes for a phrase with a space (`grep "vada pav"`) | Two words read as a file |
+| 9 | `grep -n` adds line numbers | |
+
+### 30. Pipes `|` (~14)
+
+| # | Idea | Mistake it targets |
+|---|---|---|
+| 1 | `\|` sends one command's output into the next | |
+| 2 | `grep chai orders.txt \| wc -l` | |
+| 3 | `cat orders.txt \| head -3` vs `head -3 orders.txt` (same) | |
+| 4 | Three in a row: `grep … \| grep -v … \| wc -l` | |
+| 5 | `\|` vs `>`: pipe to a command, `>` to a file | `grep chai > wc` makes a file called wc |
+| 6 | Output read left to right; each step only sees the last one's output | |
+
+### 31. `sort` and `uniq` (~12)
+
+| # | Idea | Mistake it targets |
+|---|---|---|
+| 1 | `sort` puts lines in A to Z order; `-r` reverses | |
+| 2 | Numbers sort as text: `10` before `9`; `-n` fixes it | |
+| 3 | `uniq` only drops repeats that sit next to each other | `uniq` without `sort` |
+| 4 | `sort \| uniq -c`: count each item | |
+| 5 | `sort \| uniq -c \| sort -rn \| head -1`: the best seller | |
+| 6 | `sort -o` / `> sorted.txt`, never `> orders.txt` (empties it first) | Sorting into the same file |
+
+### 32. Output and errors: `2>` (~10)
+
+| # | Idea | Mistake it targets |
+|---|---|---|
+| 1 | Errors go to a separate stream: `>` doesn't catch them | The error still shows |
+| 2 | `2> errors.txt` catches only errors | |
+| 3 | `> out.txt 2>&1` catches both (light) | |
+| 4 | Exit status: `echo $?` is 0 for success, other numbers for failure | |
+| 5 | `&&` runs the next command only if this one worked | |
+
+### 33. `find` (~8)
+
+| # | Idea | Mistake it targets |
+|---|---|---|
+| 1 | `find . -name "*.txt" \| sort` searches every folder below | |
+| 2 | Quote the pattern, or the shell expands it first | Unquoted `*.txt` |
+| 3 | `-type d` / `-type f` | |
+| 4 | Why the cards add `\| sort`: find lists files in the disk's own order | |
+
+### 34. Scripts (~14)
+
+| # | Idea | Mistake it targets |
+|---|---|---|
+| 1 | A script is a file of commands; `bash open.sh` runs them in order | |
+| 2 | `./open.sh` without permission: "Permission denied" | |
+| 3 | `chmod +x` makes it runnable | |
+| 4 | Why `./`: the terminal only looks in certain folders for commands | `open.sh: command not found` |
+| 5 | The first line `#!/bin/bash` (and single quotes, since `!` is special) | |
+| 6 | A variable: `shop=chai-shop`, `echo $shop`; no spaces around `=` | `shop = chai-shop` |
+| 7 | Single quotes keep `$shop` as text; double quotes fill it in | |
+| 8 | `$1`: the first word after the script's name | |
+
+### 35. Shortcuts and help (~8, mostly concept)
+
+| # | Idea | Mistake it targets |
+|---|---|---|
+| 1 | Tab completes names; press twice to see choices | Typing every letter |
+| 2 | Up arrow brings back the last command; `history` lists them | |
+| 3 | Ctrl+C stops a command that hangs (`cat` with no file waits for typing) | Closing the window |
+| 4 | `--help` and `man` (q to quit) | Stuck in `man` |
+| 5 | Ctrl+L or `clear`; `exit` closes the shell | |
+
+### 36. The order report (series, 6 parts)
+
+**"Count the day's orders"**, starting from `shop-orders`: Riya turns
+`orders.txt` into a best-sellers report, one tool per part.
+
+1. `wc -l orders.txt`: how many orders today?
+2. `grep -c chai`: how many chai?
+3. `sort orders.txt`: the same items side by side
+4. `sort | uniq -c`: a count for each item
+5. `… | sort -rn | head -3`: the top three
+6. Try-it: `report.sh`, the whole pipeline in a script, run with `bash`
+
+## Part 4: Git, day to day (topics 37–44)
+
+### 37. `git stash` (~12)
+
+| # | Idea | Mistake it targets |
+|---|---|---|
+| 1 | Half-done work, an urgent fix: `git stash` puts edits aside, folder clean | |
+| 2 | `git stash pop` brings them back | |
+| 3 | `git stash list` | |
+| 4 | Switch is refused with uncommitted edits; stash, switch, come back | |
+| 5 | Untracked files aren't stashed (`-u` takes them too) | New file left behind |
+| 6 | Stash isn't a commit: it's easy to forget (truefalse) | |
+
+### 38. Looking back: `show`, `log -p`, `blame` (~12)
+
+| # | Idea | Mistake it targets |
+|---|---|---|
+| 1 | `git show` the last commit: message plus diff | |
+| 2 | `git show HEAD~1` | |
+| 3 | `git log -p -- menu.txt`: every change to one file | |
+| 4 | `git log --author=Arjun` | |
+| 5 | `git blame menu.txt`: who last changed each line (not to blame people) | |
+| 6 | `git log -S lassi`: when did this word appear? (level 2) | |
+
+### 39. Tags (~8)
+
+| # | Idea | Mistake it targets |
+|---|---|---|
+| 1 | `git tag v1.0` names a commit for good ("version 1") | |
+| 2 | `git tag` lists them; `git log --oneline` shows `tag: v1.0` | |
+| 3 | Tags aren't pushed by default: `git push origin v1.0` | Missing on the server |
+| 4 | Version numbers: what `1.2.3` means (light) | |
+
+### 40. `git fetch` and remote branches (~10)
+
+| # | Idea | Mistake it targets |
+|---|---|---|
+| 1 | `git fetch` downloads news without touching your files | |
+| 2 | Then `git status` knows: "behind 'origin/main' by 1 commit" | |
+| 3 | pull = fetch + merge | |
+| 4 | `git log main..origin/main --oneline`: what's new over there (level 2) | |
+| 5 | Switching to a teammate's branch: `git switch menu` makes it from `origin/menu` | |
+| 6 | Deleting a pushed branch: `git push origin --delete menu` | |
+
+### 41. Rebase, gently (~12, level 2)
+
+| # | Idea | Mistake it targets |
+|---|---|---|
+| 1 | Rebase replays your commits on top of the newest main: a straight line | |
+| 2 | `git rebase main` on a branch; the graph before and after | |
+| 3 | `git pull --rebase` (or `pull.rebase true`) | |
+| 4 | A rebase conflict: fix, `git add`, `git rebase --continue`; `--abort` | `git commit` mid-rebase |
+| 5 | Rebase makes new commits: never rebase what others already have | Rebasing shared main |
+| 6 | Merge or rebase? Both are fine; teams pick one (quiz) | |
+
+### 42. Good habits (~10)
+
+| # | Idea | Mistake it targets |
+|---|---|---|
+| 1 | A commit message says what and why, in the present tense ("Add lassi") | "stuff", "fix" |
+| 2 | One change per commit | A whole day in one commit |
+| 3 | `git add -p` (concept: it asks about each change, so not runnable here) | |
+| 4 | `README.md`: the first page anyone reads | |
+| 5 | Commit before you experiment; branch for anything risky | |
+| 6 | Pull before you start, push before you stop | |
+
+### 43. GitHub around Git (~10, concept)
+
+| # | Idea | Mistake it targets |
+|---|---|---|
+| 1 | Signing in from the terminal: a token or an SSH key, never your password | Pasting a password |
+| 2 | Public vs private repos | Secrets in a public repo |
+| 3 | Issues: the to-do list beside the code | |
+| 4 | Forks and "upstream": your copy and the original | |
+| 5 | Open-source etiquette: read CONTRIBUTING, start small | |
+
+### 44. Your first contribution (series, 8 parts)
+
+**"A fix for someone else's project"**: two bare repos play GitHub, the
+project (`upstream.git`) and Riya's fork (`fork.git`).
+
+1. Clone your fork; `git remote -v`
+2. `git remote add upstream ../upstream.git`
+3. `git switch -c fix-typo`, fix, commit
+4. `git push -u origin fix-typo`, then the pull request (in words)
+5. The project moved on: `git fetch upstream`
+6. `git rebase upstream/main`
+7. `git push --force-with-lease`: why your own branch may be pushed with force, and only that
+8. Try-it: the whole flow on two practice servers (up to 12 lines)
+
 ## Facts (sprinkled every 5 cards)
 
 Only well-documented facts. Writers check each against a solid source before
@@ -684,7 +902,9 @@ About **40 facts**.
 
 ## Totals
 
-~104 terminal + ~214 Git + ~40 facts ≈ **360 cards**.
+Stage 1 (written): 126 terminal + 229 Git + 39 facts = **394 cards**.
+Stage 2 (planned): ~105 terminal + ~82 Git + ~24 facts ≈ 210, so the pack
+grows to about **600 cards**.
 
 ## Waves
 
@@ -696,6 +916,10 @@ About **40 facts**.
 | 3 | Git 12–17: why, init, status, add, commit, log | 78 + 8 facts |
 | 4 | Git 18–22: diff, .gitignore, branches, merge, conflicts | 70 + 6 facts |
 | 5 | Git 23–26: undo, remotes, pull requests, the team day | 56 + 6 facts |
+| 6 | Terminal 27–31: head/tail/wc, wildcards, grep, pipes, sort/uniq | ~60 + 6 facts |
+| 7 | Terminal 32–36: errors and `2>`, find, scripts, shortcuts, the order report | ~45 + 6 facts |
+| 8 | Git 37–41: stash, looking back, tags, fetch, rebase | ~54 + 6 facts |
+| 9 | Git 42–44: good habits, GitHub, the first contribution | ~28 + 6 facts |
 
 Each wave, as in the other packs: one writer per topic, each editing only its
 own card file (`cards/NN-topic.json`, ids `git-<topic>-NNN`); every card
