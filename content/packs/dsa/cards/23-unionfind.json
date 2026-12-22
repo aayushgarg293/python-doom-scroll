@@ -1,1 +1,392 @@
-[]
+[
+  {
+    "id": "dsa-unionfind-001",
+    "type": "syntax",
+    "topic": "unionfind",
+    "level": 2,
+    "note": "everyone starts as leader",
+    "hook": "Three people, one list, and every group gets a leader.",
+    "code": "names = [\"Asha\", \"Ravi\", \"Om\"]\nparent = [0, 1, 2]\nparent[1] = 0\nfor name, p in zip(names, parent):\n    print(name, \"->\", names[p])",
+    "output": "Asha -> Asha\nRavi -> Asha\nOm -> Om",
+    "body": "**Union-find** (also called a *disjoint set*) keeps track of which group each person is in, and answers \"same group?\" fast while groups keep joining. People are numbers: 0, 1, 2. `parent[i]` is who `i` points at. Everyone starts pointing at themselves: the leader of a group of one. Ravi joining Asha is one change."
+  },
+  {
+    "id": "dsa-unionfind-002",
+    "type": "quiz",
+    "topic": "unionfind",
+    "level": 2,
+    "hook": "New friendships keep pouring in. Why not search again each time?",
+    "options": [
+      "Each search starts over and walks everyone again",
+      "A search can't follow friends of friends",
+      "A search only works when there are no loops",
+      "A search gives wrong answers once groups join"
+    ],
+    "answer": "Each search starts over and walks everyone again",
+    "explanation": "BFS or DFS answers correctly but costs O(V + E) per question; union-find updates as each friendship lands, so a question is just two short walks to leaders."
+  },
+  {
+    "id": "dsa-unionfind-003",
+    "type": "syntax",
+    "topic": "unionfind",
+    "level": 2,
+    "doodle": "arrow",
+    "hook": "Ask Isha who leads her group. She asks Ravi, who asks Asha.",
+    "code": "# 0 Asha, 1 Ravi, 2 Isha, 3 Dev\nparent = [0, 0, 1, 3]\ndef find(a):\n    while parent[a] != a:\n        a = parent[a]\n    return a\nprint(find(2), find(3))",
+    "output": "0 3",
+    "body": "`find` follows the arrows up: Isha (2) points at Ravi (1), Ravi at Asha (0), and Asha points at herself, so she's the leader. Dev (3) leads a group of one. Two people share a group exactly when they share a leader: `find(a) == find(b)`."
+  },
+  {
+    "id": "dsa-unionfind-004",
+    "type": "predict",
+    "topic": "unionfind",
+    "level": 2,
+    "hook": "Two little groups merge. Who points at whom now?",
+    "files": {
+      "dsu.py": "parent = list(range(6))\ndef find(a):\n    while parent[a] != a:\n        a = parent[a]\n    return a\ndef union(a, b):\n    parent[find(a)] = find(b)\n"
+    },
+    "code": "from dsu import parent, union\nunion(0, 1)\nunion(2, 3)\nunion(0, 2)\nprint(parent)",
+    "options": [
+      "[1, 3, 3, 3, 4, 5]",
+      "[2, 1, 3, 3, 4, 5]",
+      "[3, 3, 3, 3, 4, 5]",
+      "[0, 0, 0, 2, 4, 5]"
+    ],
+    "answer": "[1, 3, 3, 3, 4, 5]",
+    "explanation": "union(0, 2) finds the two leaders, 1 and 3, and points 1 at 3; 0 still points at 1, which now leads on up to 3.",
+    "body": "`union` is one line: `parent[find(a)] = find(b)`. Find both leaders, point the first at the second. Only one arrow changes, however big the two groups are."
+  },
+  {
+    "id": "dsa-unionfind-005",
+    "type": "bug",
+    "topic": "unionfind",
+    "level": 2,
+    "hook": "Asha joins Ravi, then Isha. Why aren't Ravi and Isha together?",
+    "files": {
+      "dsu.py": "parent = list(range(6))\ndef find(a):\n    while parent[a] != a:\n        a = parent[a]\n    return a\ndef union(a, b):\n    parent[find(a)] = find(b)\n"
+    },
+    "code": "from dsu import parent, find\n# 0 Asha, 1 Ravi, 2 Isha\ndef join(a, b):\n    parent[a] = b\njoin(0, 1)\njoin(0, 2)\nprint(find(1) == find(2))",
+    "fix": "from dsu import parent, find\n# 0 Asha, 1 Ravi, 2 Isha\ndef join(a, b):\n    parent[find(a)] = find(b)\njoin(0, 1)\njoin(0, 2)\nprint(find(1) == find(2))",
+    "output": "False",
+    "explanation": "parent[a] = b moves only Asha, so the second join pulls her away from Ravi; linking the leaders moves her whole group along with her."
+  },
+  {
+    "id": "dsa-unionfind-006",
+    "type": "syntax",
+    "topic": "unionfind",
+    "level": 2,
+    "note": "old friends change nothing",
+    "hook": "Six people, three friendships. How many groups are left?",
+    "files": {
+      "dsu.py": "parent = list(range(6))\ndef find(a):\n    while parent[a] != a:\n        a = parent[a]\n    return a\ndef union(a, b):\n    parent[find(a)] = find(b)\n",
+      "club.py": "from dsu import find, union\n# 0 Asha, 1 Ravi, 2 Isha,\n# 3 Dev, 4 Om, 5 Meera\npals = [(0, 1), (2, 3), (1, 0)]\n"
+    },
+    "code": "from club import pals, find, union\ngroups = 6\nfor a, b in pals:\n    if find(a) != find(b):\n        union(a, b)\n        groups -= 1\nprint(groups)",
+    "output": "4",
+    "body": "Six people start as six groups. Joining two different groups makes one, so take one off. The pair (1, 0) changes nothing: Ravi and Asha already share a leader, so `find(a) != find(b)` is False and the count stays at 4."
+  },
+  {
+    "id": "dsa-unionfind-007",
+    "type": "predict",
+    "topic": "unionfind",
+    "level": 2,
+    "hook": "Three friendships, but the last one is old news. Groups left?",
+    "files": {
+      "dsu.py": "parent = list(range(6))\ndef find(a):\n    while parent[a] != a:\n        a = parent[a]\n    return a\ndef union(a, b):\n    parent[find(a)] = find(b)\n"
+    },
+    "code": "from dsu import union\ngroups = 6\nfor a, b in [(0, 1), (1, 2),\n             (2, 0)]:\n    union(a, b)\n    groups -= 1\nprint(groups)",
+    "options": [
+      "3",
+      "4",
+      "6",
+      "5"
+    ],
+    "answer": "3",
+    "explanation": "The loop takes one off for every pair, but 2 and 0 were already in one group, so it counts a join that never happened: the real answer is 4.",
+    "body": "Check before you count: `if find(a) != find(b):`. A union of two people already in one group changes no group, so it mustn't change the count."
+  },
+  {
+    "id": "dsa-unionfind-008",
+    "type": "trace",
+    "topic": "unionfind",
+    "level": 2,
+    "hook": "Six people, four friendships. Fill in the missing group count.",
+    "files": {
+      "dsu.py": "parent = list(range(6))\ndef find(a):\n    while parent[a] != a:\n        a = parent[a]\n    return a\ndef union(a, b):\n    parent[find(a)] = find(b)\n"
+    },
+    "code": "from dsu import find, union\ngroups = 6\nfor a, b in [(0, 1), (2, 3),\n             (1, 3), (0, 2)]:\n    if find(a) != find(b):\n        union(a, b)\n        groups -= 1",
+    "watch": [
+      "a",
+      "b",
+      "groups"
+    ],
+    "rows": [
+      [
+        "–",
+        "–",
+        "6"
+      ],
+      [
+        "0",
+        "1",
+        "5"
+      ],
+      [
+        "2",
+        "3",
+        "4"
+      ],
+      [
+        "1",
+        "3",
+        "3"
+      ],
+      [
+        "0",
+        "2",
+        "3"
+      ]
+    ],
+    "blank": [
+      4,
+      2
+    ],
+    "options": [
+      "3",
+      "2",
+      "4",
+      "1"
+    ],
+    "answer": "3",
+    "explanation": "By the time (0, 2) arrives, 0 and 2 already lead up to the same person through (1, 3), so nothing joins and the count stays at 3."
+  },
+  {
+    "id": "dsa-unionfind-009",
+    "type": "truefalse",
+    "topic": "unionfind",
+    "level": 2,
+    "hook": "Once two groups merge, union-find has no quick way to split them.",
+    "answer": "True",
+    "explanation": "Union only ever points one leader at another, and the list doesn't remember which friendship caused which arrow, so undoing one means building it all again.",
+    "body": "That's the trade: joining is cheap, splitting isn't supported. If friendships can also end, interviews expect you to say so and rebuild, or to use a graph search instead."
+  },
+  {
+    "id": "dsa-unionfind-010",
+    "type": "bug",
+    "topic": "unionfind",
+    "level": 2,
+    "hook": "The walk reaches the leader, then reports back None.",
+    "code": "parent = [1, 2, 2, 3]\ndef find(a):\n    if parent[a] == a:\n        return a\n    find(parent[a])\nprint(find(0), find(3))",
+    "fix": "parent = [1, 2, 2, 3]\ndef find(a):\n    if parent[a] == a:\n        return a\n    return find(parent[a])\nprint(find(0), find(3))",
+    "output": "None 3",
+    "explanation": "find(2) does return 2, but the calls above it throw that answer away, and a function with no return hands back None.",
+    "body": "This `find` calls itself instead of looping: the leader is found at the top, then the answer has to be passed back down through every call. Each call needs its own `return`."
+  },
+  {
+    "id": "dsa-unionfind-011",
+    "type": "syntax",
+    "topic": "unionfind",
+    "level": 2,
+    "note": "count the hops",
+    "hook": "Four hops to reach the leader. Make the next trip take one.",
+    "files": {
+      "chain.py": "parent = [0, 0, 1, 2, 3]\ndef find(a):\n    if parent[a] == a:\n        return a\n    parent[a] = find(parent[a])\n    return parent[a]\n",
+      "count.py": "from chain import parent\ndef hops(a):\n    n = 0\n    while parent[a] != a:\n        a = parent[a]\n        n += 1\n    return n\n"
+    },
+    "code": "from chain import parent, find\nfrom count import hops\nprint(hops(4))\nfind(4)\nprint(hops(4))\nprint(parent)",
+    "output": "4\n1\n[0, 0, 0, 0, 0]",
+    "body": "**Path compression**: this `find` calls itself up to the leader, and on the way back sets `parent[a]` to the leader it found. So the first trip from 4 takes 4 hops (`hops` counts them), and afterwards 4, 3, 2 and 1 all point straight at 0: one hop each, for every later check."
+  },
+  {
+    "id": "dsa-unionfind-012",
+    "type": "predict",
+    "topic": "unionfind",
+    "level": 2,
+    "hook": "This time the walk starts from 3. Who gets moved?",
+    "files": {
+      "chain.py": "parent = [0, 0, 1, 2, 3]\ndef find(a):\n    if parent[a] == a:\n        return a\n    parent[a] = find(parent[a])\n    return parent[a]\n",
+      "count.py": "from chain import parent\ndef hops(a):\n    n = 0\n    while parent[a] != a:\n        a = parent[a]\n        n += 1\n    return n\n"
+    },
+    "code": "from chain import parent, find\nfrom count import hops\nfind(3)\nprint(parent, hops(4))",
+    "options": [
+      "[0, 0, 0, 0, 3] 2",
+      "[0, 0, 0, 0, 0] 1",
+      "[0, 0, 1, 2, 3] 4",
+      "[0, 0, 0, 0, 3] 1"
+    ],
+    "answer": "[0, 0, 0, 0, 3] 2",
+    "explanation": "Only 3, 2 and 1 were on the walk, so only they move; 4 still points at 3, which is now one hop from 0, so 4 needs 2."
+  },
+  {
+    "id": "dsa-unionfind-013",
+    "type": "truefalse",
+    "topic": "unionfind",
+    "level": 2,
+    "hook": "Pointing everyone straight at the leader can change who leads.",
+    "answer": "False",
+    "explanation": "Compression only skips the people in between; every arrow it moves points at the leader the walk already found, so each group keeps its leader.",
+    "proof": "parent = [0, 0, 1, 2, 3]\ndef find(a):\n    if parent[a] == a:\n        return a\n    parent[a] = find(parent[a])\n    return parent[a]\nfind(4)\nprint(any(find(i) != 0 for i in range(5)))"
+  },
+  {
+    "id": "dsa-unionfind-014",
+    "type": "syntax",
+    "topic": "unionfind",
+    "level": 3,
+    "note": "small group goes under",
+    "hook": "Hang the small group under the big one, never the other way.",
+    "files": {
+      "dsu.py": "parent = list(range(6))\ndef find(a):\n    while parent[a] != a:\n        a = parent[a]\n    return a\ndef union(a, b):\n    parent[find(a)] = find(b)\n",
+      "sized.py": "from dsu import parent, find\nsz = [1] * 6\ndef union(a, b):\n    a, b = find(a), find(b)\n    if sz[a] > sz[b]: a, b = b, a\n    if a != b: sz[b] += sz[a]\n    parent[a] = b\n"
+    },
+    "code": "from dsu import parent\nfrom sized import sz, union\nunion(0, 1)\nunion(1, 2)\nunion(3, 2)\nprint(parent)\nprint(sz)",
+    "output": "[1, 1, 1, 1, 4, 5]\n[1, 4, 1, 1, 1, 1]",
+    "body": "**Union by size**: `sz[r]`, the size, counts the people under leader `r`. The plain `union(1, 2)` would hang leader 1's group of two under lonely 2, making the tree taller. Here the smaller side always goes under, so everyone is one hop from leader 1. Only leaders' sizes matter, so the others stay 1."
+  },
+  {
+    "id": "dsa-unionfind-015",
+    "type": "predict",
+    "topic": "unionfind",
+    "level": 3,
+    "hook": "A group of two meets a group of three. Who leads?",
+    "files": {
+      "dsu.py": "parent = list(range(6))\ndef find(a):\n    while parent[a] != a:\n        a = parent[a]\n    return a\ndef union(a, b):\n    parent[find(a)] = find(b)\n",
+      "sized.py": "from dsu import parent, find\nsz = [1] * 6\ndef union(a, b):\n    a, b = find(a), find(b)\n    if sz[a] > sz[b]: a, b = b, a\n    if a != b: sz[b] += sz[a]\n    parent[a] = b\n"
+    },
+    "code": "from dsu import find\nfrom sized import union\nunion(0, 1)\nunion(2, 3)\nunion(3, 4)\nunion(1, 4)\nprint(find(0), find(2))",
+    "options": [
+      "3 3",
+      "4 4",
+      "1 1",
+      "1 3"
+    ],
+    "answer": "3 3",
+    "explanation": "Leader 3 has three people and leader 1 has two, so 1 goes under 3, even though union(1, 4) named 4 last.",
+    "body": "Without sizes, `union(1, 4)` would point 1's leader at 4's leader, whichever group was bigger. Comparing sizes ignores the order you named them in."
+  },
+  {
+    "id": "dsa-unionfind-016",
+    "type": "predict",
+    "topic": "unionfind",
+    "level": 3,
+    "mood": "arcade",
+    "note": "tall trees mean slow finds",
+    "hook": "Boss level: the same five joins, with and without sizes.",
+    "files": {
+      "dsu.py": "parent = list(range(6))\ndef find(a):\n    while parent[a] != a:\n        a = parent[a]\n    return a\ndef union(a, b):\n    parent[find(a)] = find(b)\n",
+      "sized.py": "from dsu import parent, find\nsz = [1] * 6\ndef union(a, b):\n    a, b = find(a), find(b)\n    if sz[a] > sz[b]: a, b = b, a\n    if a != b: sz[b] += sz[a]\n    parent[a] = b\n"
+    },
+    "code": "import dsu\nimport sized\nfor way in dsu.union, sized.union:\n    dsu.parent[:] = range(6)\n    for b in range(1, 6):\n        way(b - 1, b)\n    print(dsu.parent)",
+    "options": [
+      "[1, 2, 3, 4, 5, 5]\n[1, 1, 1, 1, 1, 1]",
+      "[1, 1, 1, 1, 1, 1]\n[1, 1, 1, 1, 1, 1]",
+      "[1, 2, 3, 4, 5, 5]\n[1, 2, 3, 4, 5, 5]",
+      "[5, 5, 5, 5, 5, 5]\n[1, 1, 1, 1, 1, 1]"
+    ],
+    "answer": "[1, 2, 3, 4, 5, 5]\n[1, 1, 1, 1, 1, 1]",
+    "explanation": "Plain union hangs the growing group under each newcomer, a chain 5 hops tall; by size, each newcomer goes under leader 1 instead, so no one is more than 1 hop away.",
+    "body": "The outer loop runs the same joins twice, resetting `parent` in between. With n people, plain union can build a chain n − 1 tall. By size, a person only drops a level when their group at least doubles, so no tree grows past about log₂ n: 20 hops for a million."
+  },
+  {
+    "id": "dsa-unionfind-017",
+    "type": "quiz",
+    "topic": "unionfind",
+    "level": 3,
+    "hook": "Both tricks switched on, a million friends. How slow is one check?",
+    "options": [
+      "Almost O(1): a handful of hops",
+      "O(log n): about 20 hops, every time",
+      "O(n): a walk past everyone",
+      "O(n²): every pair compared"
+    ],
+    "answer": "Almost O(1): a handful of hops",
+    "explanation": "Union by size keeps trees short and path compression flattens them a little more on every find, so in practice a check is a few hops, however many people there are.",
+    "body": "Robert Tarjan proved in 1975 that, with both tricks, the cost grows like the *inverse Ackermann function*: a number that stays below 5 for any group you could ever store. In interviews, \"almost O(1) per operation\" is the answer."
+  },
+  {
+    "id": "dsa-unionfind-018",
+    "type": "order",
+    "topic": "unionfind",
+    "level": 2,
+    "hook": "Which road closes a loop? Put the loop spotter back together.",
+    "files": {
+      "dsu.py": "parent = list(range(6))\ndef find(a):\n    while parent[a] != a:\n        a = parent[a]\n    return a\ndef union(a, b):\n    parent[find(a)] = find(b)\n",
+      "net.py": "from dsu import find, union\n# 0 Agra, 1 Bhuj, 2 Kota, 3 Pune\nroads = [(0, 1), (1, 2), (2, 3),\n         (3, 1), (0, 2)]\n"
+    },
+    "code": "from net import roads, find, union\nfor a, b in roads:\n    if find(a) == find(b):\n        print(\"Loop:\", a, b)\n    else:\n        union(a, b)",
+    "output": "Loop: 3 1\nLoop: 0 2",
+    "explanation": "Check the leaders before joining: if both ends of a road already share one, the towns were connected already, so this road closes a loop.",
+    "body": "That's cycle detection in an undirected graph, one road at a time, with no search at all. Bhuj and Pune were already linked through Kota, so the road (3, 1) makes a loop."
+  },
+  {
+    "id": "dsa-unionfind-019",
+    "type": "trace",
+    "topic": "unionfind",
+    "level": 3,
+    "hook": "Cheapest roads first, skip any that close a loop. Fill the gap.",
+    "files": {
+      "dsu.py": "parent = list(range(6))\ndef find(a):\n    while parent[a] != a:\n        a = parent[a]\n    return a\ndef union(a, b):\n    parent[find(a)] = find(b)\n",
+      "roads.py": "# (cost, town, town)\n# 0 Agra, 1 Bhuj, 2 Kota, 3 Pune\nroads = [(4, 0, 1), (1, 1, 2),\n         (3, 0, 2), (2, 2, 3),\n         (5, 1, 3)]\n"
+    },
+    "code": "from dsu import find, union\nfrom roads import roads\ntotal = 0\nfor cost, a, b in sorted(roads):\n    if find(a) != find(b):\n        union(a, b)\n        total += cost",
+    "watch": [
+      "cost",
+      "total"
+    ],
+    "rows": [
+      [
+        "–",
+        "0"
+      ],
+      [
+        "1",
+        "1"
+      ],
+      [
+        "2",
+        "3"
+      ],
+      [
+        "3",
+        "6"
+      ],
+      [
+        "4",
+        "6"
+      ],
+      [
+        "5",
+        "6"
+      ]
+    ],
+    "blank": [
+      4,
+      1
+    ],
+    "options": [
+      "6",
+      "10",
+      "4",
+      "7"
+    ],
+    "answer": "6",
+    "explanation": "Agra and Bhuj are already joined through Kota, so the cost-4 road would only close a loop: it's skipped and the total stays at 6.",
+    "body": "**Kruskal's algorithm** joins every town for the least total cost (a minimum spanning tree): sort the roads by cost and keep a road only if it joins two groups. Sorting costs O(E log E); union-find makes each check almost free."
+  },
+  {
+    "id": "dsa-unionfind-020",
+    "type": "syntax",
+    "topic": "unionfind",
+    "level": 2,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: turn a list of friendships into friend groups.",
+    "files": {
+      "dsu.py": "parent = list(range(6))\ndef find(a):\n    while parent[a] != a:\n        a = parent[a]\n    return a\ndef union(a, b):\n    parent[find(a)] = find(b)\n",
+      "friends.py": "names = [\"Asha\", \"Dev\", \"Isha\",\n         \"Meera\", \"Om\", \"Ravi\"]\npairs = [(0, 5), (1, 4), (5, 2),\n         (4, 1)]\n"
+    },
+    "code": "from dsu import find, union\nfrom friends import names, pairs\nfor a, b in pairs:\n    union(a, b)\ngroups = {}\nfor i, name in enumerate(names):\n    leader = find(i)\n    if leader not in groups:\n        groups[leader] = []\n    groups[leader].append(name)\nfor g in sorted(groups.values()):\n    print(\", \".join(g))",
+    "output": "Asha, Isha, Ravi\nDev, Om\nMeera",
+    "body": "Now write it in real files: dsu.py, friends.py and this. Each person's leader names their group, so a dict from leader to names collects them. Then add the pair `(3, 0)` and run it again: Meera joins Asha's group."
+  }
+]
