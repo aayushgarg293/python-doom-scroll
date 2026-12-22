@@ -1,1 +1,596 @@
-[]
+[
+  {
+    "id": "dsa-dp2-001",
+    "type": "syntax",
+    "topic": "dp2",
+    "level": 2,
+    "hook": "Say the plan in words first. Then the code writes itself.",
+    "note": "three sentences, then code",
+    "doodle": "idea",
+    "code": "temps = [30, 31, 33, 29, 32, 35]\n# dp[i]: rising run ending at i\ndp = [1] * len(temps)  # start\nfor i in range(1, len(temps)):\n    if temps[i] > temps[i - 1]:\n        dp[i] = dp[i - 1] + 1\nprint(dp)",
+    "output": "[1, 2, 3, 1, 2, 3]",
+    "body": "Every DP answer starts with three sentences. **What is dp[i]?** The longest run of rising days that ends on day i. **Where does it start?** Any day alone is a run of 1. **What does it build from?** If today beats yesterday, yesterday's run plus 1. Say them first, and the loop is just those sentences."
+  },
+  {
+    "id": "dsa-dp2-002",
+    "type": "syntax",
+    "topic": "dp2",
+    "level": 2,
+    "hook": "Coins of 1, 2 and 5. How many ways to pay 5?",
+    "note": "coins on the outside",
+    "code": "coins = [1, 2, 5]\nways = [1] + [0] * 5\nfor c in coins:\n    for a in range(c, 6):\n        ways[a] += ways[a - c]\nprint(ways)",
+    "output": "[1, 1, 2, 2, 3, 4]",
+    "body": "Topic 15 found the *fewest* coins; this counts the *ways*. ways[a] is the number of ways to pay a. ways[0] is 1: paying nothing is one way. Each coin adds ways[a − c] to every amount it fits. Five comes to 4 ways: 5, 2 + 2 + 1, 2 + 1 + 1 + 1, and five 1s."
+  },
+  {
+    "id": "dsa-dp2-003",
+    "type": "trace",
+    "topic": "dp2",
+    "level": 2,
+    "hook": "Add one coin at a time. Fill the gap in the table.",
+    "code": "ways = [1] + [0] * 4\nfor c in [1, 2, 3]:\n    for a in range(c, 5):\n        ways[a] += ways[a - c]",
+    "watch": [
+      "c",
+      "ways"
+    ],
+    "rows": [
+      [
+        "–",
+        "[1, 0, 0, 0, 0]"
+      ],
+      [
+        "1",
+        "[1, 1, 1, 1, 1]"
+      ],
+      [
+        "2",
+        "[1, 1, 2, 2, 3]"
+      ],
+      [
+        "3",
+        "[1, 1, 2, 3, 4]"
+      ]
+    ],
+    "blank": [
+      2,
+      1
+    ],
+    "options": [
+      "[1, 1, 2, 2, 3]",
+      "[1, 1, 2, 3, 5]",
+      "[1, 1, 1, 1, 1]",
+      "[1, 1, 2, 2, 2]"
+    ],
+    "answer": "[1, 1, 2, 2, 3]",
+    "explanation": "Coin 2 adds ways[a − 2] to each amount from 2 up. Amount 4 gets 1 + 2 = 3, using ways[2], which this same pass already raised to 2."
+  },
+  {
+    "id": "dsa-dp2-004",
+    "type": "predict",
+    "topic": "dp2",
+    "level": 2,
+    "hook": "Same coins, but the two loops swapped places. Now what?",
+    "code": "ways = [1] + [0] * 4\nfor a in range(1, 5):\n    for c in [1, 2]:\n        if c <= a:\n            ways[a] += ways[a - c]\nprint(ways[4])",
+    "options": [
+      "5",
+      "3",
+      "4",
+      "Error"
+    ],
+    "answer": "5",
+    "explanation": "With amounts outside, every amount tries every coin last, so 1 + 1 + 2, 1 + 2 + 1 and 2 + 1 + 1 all count. That's 5 orders, but only 3 handfuls.",
+    "body": "Coins outside means each coin is added in one fixed order, so a handful like 2 + 1 + 1 is counted once. Amounts outside counts every *order* of the coins. That's right for climbing stairs (1 then 2 is a different climb from 2 then 1) and wrong for paying."
+  },
+  {
+    "id": "dsa-dp2-005",
+    "type": "order",
+    "topic": "dp2",
+    "level": 2,
+    "hook": "Put it back together so paying 7 has 6 ways.",
+    "code": "total = 7\nways = [1] + [0] * total\nfor c in [1, 2, 5]:\n    for a in range(c, total + 1):\n        ways[a] += ways[a - c]\nprint(ways[total])",
+    "output": "6",
+    "explanation": "total comes first, the coin loop wraps the amount loop (it needs c), and the print waits until every coin is in. O(coins × total) work."
+  },
+  {
+    "id": "dsa-dp2-006",
+    "type": "predict",
+    "topic": "dp2",
+    "level": 2,
+    "hook": "One rock in the grid. How many routes are left?",
+    "code": "grid = [\"....\", \".#..\", \"....\"]\nrow = [1, 0, 0, 0]\nfor line in grid:\n    for c, ch in enumerate(line):\n        if ch == \"#\": row[c] = 0\n        elif c: row[c] += row[c-1]\nprint(row[-1])",
+    "options": [
+      "4",
+      "10",
+      "6",
+      "5"
+    ],
+    "answer": "4",
+    "explanation": "The rock's box is 0, so no route flows through it. The rows come out 1 1 1 1, then 1 0 1 2, then 1 1 2 4.",
+    "body": "Same rule as topic 15, moving only right or down: routes into a box = routes from above + routes from the left. One list, row, holds the row above, so `row[c] += row[c-1]` adds the left. A rock (#) sets its box to 0. Without the rock this 3 × 4 grid has 10 routes."
+  },
+  {
+    "id": "dsa-dp2-007",
+    "type": "truefalse",
+    "topic": "dp2",
+    "level": 2,
+    "hook": "A box with no rock in it can still have zero routes.",
+    "answer": "True",
+    "proof": "grid = [\".#\", \"#.\"]\nrow = [1, 0]\nfor line in grid:\n    for c, ch in enumerate(line):\n        if ch == \"#\": row[c] = 0\n        elif c: row[c] += row[c-1]\nprint(row[-1] == 0 and grid[1][1] == \".\")",
+    "explanation": "If the boxes above it and to its left are both rocks, nothing can reach it: 0 + 0 is 0. A rock blocks more than its own box."
+  },
+  {
+    "id": "dsa-dp2-008",
+    "type": "syntax",
+    "topic": "dp2",
+    "level": 2,
+    "hook": "Can chaisamosa be cut into words from the menu?",
+    "doodle": "samosa",
+    "code": "menu = {\"chai\", \"samosa\", \"sam\"}\ns = \"chaisamosa\"\nok = [True] + [False] * len(s)\nfor i in range(1, len(s) + 1):\n    ok[i] = any(s[j:i] in menu and\n        ok[j] for j in range(i))\nprint(ok[-1])",
+    "output": "True",
+    "body": "ok[i] answers: can the first i letters be cut into menu words? ok[0] is True: an empty start needs no words. ok[i] is True if some cut j leaves a menu word, s[j:i], *and* the part before it works, ok[j]. A set answers `in menu` at once, so the work is the cuts: about n² of them."
+  },
+  {
+    "id": "dsa-dp2-009",
+    "type": "predict",
+    "topic": "dp2",
+    "level": 2,
+    "hook": "The menu has sam and samosas. Does chaisamosa still split?",
+    "code": "menu = {\"chai\", \"sam\", \"samosas\"}\ns = \"chaisamosa\"\nok = [True] + [False] * len(s)\nfor i in range(1, len(s) + 1):\n    ok[i] = any(s[j:i] in menu and\n        ok[j] for j in range(i))\nprint(ok[-1])",
+    "options": [
+      "False",
+      "True",
+      "Error",
+      "None"
+    ],
+    "answer": "False",
+    "explanation": "chai and sam cut cleanly, but that leaves osa, which isn't on the menu. samosas needs one more s, so no cut reaches the end."
+  },
+  {
+    "id": "dsa-dp2-010",
+    "type": "bug",
+    "topic": "dp2",
+    "level": 2,
+    "hook": "Right menu, right loop. Then the very last letter crashes it.",
+    "code": "menu = {\"chai\", \"samosa\"}\ns = \"chaisamosa\"\nok = [True] + [False] * (len(s)-1)\nfor i in range(1, len(s) + 1):\n    ok[i] = any(s[j:i] in menu and\n        ok[j] for j in range(i))\nprint(ok[-1])",
+    "fix": "menu = {\"chai\", \"samosa\"}\ns = \"chaisamosa\"\nok = [True] + [False] * len(s)\nfor i in range(1, len(s) + 1):\n    ok[i] = any(s[j:i] in menu and\n        ok[j] for j in range(i))\nprint(ok[-1])",
+    "error": "IndexError",
+    "explanation": "Cut points run from 0 to len(s), so the table needs len(s) + 1 boxes. One short, and ok[10] is off the end."
+  },
+  {
+    "id": "dsa-dp2-011",
+    "type": "syntax",
+    "topic": "dp2",
+    "level": 3,
+    "hook": "A 5 kg bag and three snacks. Pack the most value.",
+    "note": "each pair: (kg, value)",
+    "doodle": "samosa",
+    "code": "bag = [(2, 3), (3, 4), (4, 5)]\ndp = [0] * 6\nfor kg, val in bag:\n    dp = dp[:kg] + [\n        max(dp[w], dp[w-kg] + val)\n        for w in range(kg, 6)]\n    print(dp)",
+    "output": "[0, 0, 3, 3, 3, 3]\n[0, 0, 3, 4, 4, 7]\n[0, 0, 3, 4, 5, 7]",
+    "body": "Snacks go in whole or not at all: the **0/1 knapsack**. dp[w] is the best value for a bag that holds w kg, using the snacks so far: each printed line is one row of the table. Each box is the better of skip (the box above) or take (val plus the box kg columns left, in the row above)."
+  },
+  {
+    "id": "dsa-dp2-012",
+    "type": "quiz",
+    "topic": "dp2",
+    "level": 3,
+    "hook": "Four snacks, a 5 kg bag. How many boxes in the table?",
+    "options": [
+      "30: 5 rows of 6",
+      "20: 4 rows of 5",
+      "16: one per pick",
+      "9: 4 + 5"
+    ],
+    "answer": "30: 5 rows of 6",
+    "explanation": "Rows for 0 to 4 snacks, columns for 0 to 5 kg: 5 × 6 boxes, one max each. That's O(n·W), against 2ⁿ picks if you tried them all."
+  },
+  {
+    "id": "dsa-dp2-013",
+    "type": "predict",
+    "topic": "dp2",
+    "level": 3,
+    "hook": "The heaviest snack is worth the most. Does it get packed?",
+    "code": "bag = [(5, 10), (2, 6), (3, 6)]\ndp = [0] * 6\nfor kg, val in bag:\n    dp = dp[:kg] + [\n        max(dp[w], dp[w-kg] + val)\n        for w in range(kg, 6)]\nprint(dp[5])",
+    "options": [
+      "12",
+      "10",
+      "22",
+      "16"
+    ],
+    "answer": "12",
+    "explanation": "The 5 kg snack alone is worth 10, but 2 kg + 3 kg fill the bag for 6 + 6 = 12. The table weighs every pick; grabbing the best first wouldn't."
+  },
+  {
+    "id": "dsa-dp2-014",
+    "type": "trace",
+    "topic": "dp2",
+    "level": 3,
+    "hook": "One row, walked from right to left. Fill the gap.",
+    "note": "starts as the 1 kg row",
+    "code": "dp = [0, 1, 1, 1, 1]\nkg, val = 2, 3\nfor w in range(4, kg - 1, -1):\n    take = dp[w - kg] + val\n    dp[w] = max(dp[w], take)",
+    "watch": [
+      "w",
+      "take",
+      "dp"
+    ],
+    "rows": [
+      [
+        "–",
+        "–",
+        "[0, 1, 1, 1, 1]"
+      ],
+      [
+        "4",
+        "4",
+        "[0, 1, 1, 1, 4]"
+      ],
+      [
+        "3",
+        "4",
+        "[0, 1, 1, 4, 4]"
+      ],
+      [
+        "2",
+        "3",
+        "[0, 1, 3, 4, 4]"
+      ]
+    ],
+    "blank": [
+      1,
+      2
+    ],
+    "options": [
+      "[0, 1, 1, 1, 4]",
+      "[0, 1, 1, 1, 6]",
+      "[0, 1, 1, 1, 3]",
+      "[0, 1, 3, 4, 4]"
+    ],
+    "answer": "[0, 1, 1, 1, 4]",
+    "explanation": "At w = 4, take is dp[2] + 3 = 1 + 3 = 4, which beats the 1 there. dp[2] sits to the left, so it still holds the old row, without this snack.",
+    "body": "You don't need the whole table: one row, changed in place. Walk w from the top down, and dp[w − kg], to the left, still holds the row from before this snack. Walk up instead, and it may already hold this snack, so it gets packed twice. Same O(n·W) time, but O(W) space."
+  },
+  {
+    "id": "dsa-dp2-015",
+    "type": "bug",
+    "topic": "dp2",
+    "level": 3,
+    "hook": "One 1 kg snack in the bag, yet it's packed five times.",
+    "code": "bag = [(1, 2), (3, 4), (4, 5)]\ndp = [0] * 6\nfor kg, val in bag:\n    for w in range(kg, 6):\n        take = dp[w - kg] + val\n        dp[w] = max(dp[w], take)\nprint(dp[5])",
+    "fix": "bag = [(1, 2), (3, 4), (4, 5)]\ndp = [0] * 6\nfor kg, val in bag:\n    for w in range(5, kg - 1, -1):\n        take = dp[w - kg] + val\n        dp[w] = max(dp[w], take)\nprint(dp[5])",
+    "output": "10",
+    "explanation": "Walking up, dp[w − 1] already holds this pass's 1 kg snack, so it's added again and again: 2 + 2 + 2 + 2 + 2. Walk w from 5 down to kg."
+  },
+  {
+    "id": "dsa-dp2-016",
+    "type": "order",
+    "topic": "dp2",
+    "level": 3,
+    "hook": "Put the one-row bag back together, right to left.",
+    "code": "dp = [0] * 6\nfor kg, val in [(1, 2), (2, 3)]:\n    for w in range(5, kg - 1, -1):\n        take = dp[w - kg] + val\n        dp[w] = max(dp[w], take)\nprint(dp)",
+    "output": "[0, 2, 3, 5, 5, 5]",
+    "explanation": "dp comes first, the snack loop wraps the weight loop (it needs kg), take is worked out before it's used, and the print waits for every snack."
+  },
+  {
+    "id": "dsa-dp2-017",
+    "type": "syntax",
+    "topic": "dp2",
+    "level": 3,
+    "hook": "Find the longest run that only climbs. Gaps are allowed.",
+    "doodle": "cricket",
+    "code": "runs = [3, 1, 4, 1, 5, 9, 2, 6]\ndp = []\nfor i, r in enumerate(runs):\n    low = [dp[j] for j in range(i)\n           if runs[j] < r]\n    dp.append(1 + max([0] + low))\nprint(dp, max(dp))",
+    "output": "[1, 1, 2, 1, 3, 4, 2, 4] 4",
+    "body": "Skip some numbers, keep the rest in order: 3, 4, 5, 9 climbs. That's the **longest increasing subsequence**. dp[i] is the longest climb *ending* at number i. low holds the dp of each smaller number before it; add 1 to the best. Each i checks every j before it, so O(n²). The answer is the biggest dp, wherever it ends."
+  },
+  {
+    "id": "dsa-dp2-018",
+    "type": "trace",
+    "topic": "dp2",
+    "level": 3,
+    "hook": "Each number asks: which smaller ones came before me?",
+    "code": "runs = [4, 2, 5, 3, 6]\ndp = []\nfor i, r in enumerate(runs):\n    low = [dp[j] for j in range(i)\n           if runs[j] < r]\n    dp.append(1 + max([0] + low))",
+    "watch": [
+      "r",
+      "low",
+      "dp"
+    ],
+    "rows": [
+      [
+        "–",
+        "–",
+        "[]"
+      ],
+      [
+        "4",
+        "[]",
+        "[1]"
+      ],
+      [
+        "2",
+        "[]",
+        "[1, 1]"
+      ],
+      [
+        "5",
+        "[1, 1]",
+        "[1, 1, 2]"
+      ],
+      [
+        "3",
+        "[1]",
+        "[1, 1, 2, 2]"
+      ],
+      [
+        "6",
+        "[1, 1, 2, 2]",
+        "[1, 1, 2, 2, 3]"
+      ]
+    ],
+    "blank": [
+      4,
+      1
+    ],
+    "options": [
+      "[1]",
+      "[1, 1]",
+      "[1, 1, 2]",
+      "[]"
+    ],
+    "answer": "[1]",
+    "explanation": "Of 4, 2 and 5, only 2 is smaller than 3, so low holds just 2's dp, 1. Then 3 gets 1 + 1 = 2."
+  },
+  {
+    "id": "dsa-dp2-019",
+    "type": "bug",
+    "topic": "dp2",
+    "level": 3,
+    "hook": "2, 5, 7 clearly climbs. So why does this print 1?",
+    "code": "runs = [2, 5, 7, 1]\ndp = []\nfor i, r in enumerate(runs):\n    low = [dp[j] for j in range(i)\n           if runs[j] < r]\n    dp.append(1 + max([0] + low))\nprint(dp[-1])",
+    "fix": "runs = [2, 5, 7, 1]\ndp = []\nfor i, r in enumerate(runs):\n    low = [dp[j] for j in range(i)\n           if runs[j] < r]\n    dp.append(1 + max([0] + low))\nprint(max(dp))",
+    "output": "1",
+    "explanation": "dp[-1] is the best climb ending at the last number, 1, which climbs nowhere. The best climb can end anywhere, so take max(dp)."
+  },
+  {
+    "id": "dsa-dp2-020",
+    "type": "predict",
+    "topic": "dp2",
+    "level": 3,
+    "hook": "The list zigzags up and down. How long is its best climb?",
+    "code": "runs = [5, 1, 6, 2, 7, 3, 8]\ndp = []\nfor i, r in enumerate(runs):\n    low = [dp[j] for j in range(i)\n           if runs[j] < r]\n    dp.append(1 + max([0] + low))\nprint(max(dp))",
+    "options": [
+      "4",
+      "3",
+      "7",
+      "5"
+    ],
+    "answer": "4",
+    "explanation": "5, 6, 7, 8 climbs, and so does 1, 2, 3, 8, but nothing reaches 5. Several climbs can tie; dp only keeps their length."
+  },
+  {
+    "id": "dsa-dp2-021",
+    "type": "quiz",
+    "topic": "dp2",
+    "level": 3,
+    "hook": "This trick gets the same answer. How fast is it?",
+    "code": "from bisect import bisect_left\ntails = []\nfor r in [3, 1, 4, 1, 5, 9, 2, 6]:\n    i = bisect_left(tails, r)\n    tails[i:i + 1] = [r]\nprint(len(tails))",
+    "options": [
+      "O(n log n): a binary search each",
+      "O(n²): it checks every pair",
+      "O(n): one pass, nothing more",
+      "O(log n): it only searches"
+    ],
+    "answer": "O(n log n): a binary search each",
+    "output": "4",
+    "explanation": "tails stays sorted, so bisect finds each number's spot by binary search, O(log n). One search per number makes O(n log n), beating the O(n²) table.",
+    "body": "tails[k] is the smallest number that ends a climb of k + 1 numbers. Each new number replaces the first tail that isn't smaller, or joins the end. tails isn't always a real climb, but its length always matches the longest one."
+  },
+  {
+    "id": "dsa-dp2-022",
+    "type": "syntax",
+    "topic": "dp2",
+    "level": 3,
+    "hook": "lemon and melon: same letters, but how many in order?",
+    "files": {
+      "lcs_row.py": "def next_row(up, ch, b):\n    row = [0]\n    for j, c in enumerate(b):\n        hit = up[j] + (ch == c)\n        gap = max(up[j+1], row[j])\n        row += [max(hit, gap)]\n    return row\n"
+    },
+    "code": "from lcs_row import next_row\nb = \"melon\"\nrow = [0] * (len(b) + 1)\nfor ch in \"lemon\":\n    row = next_row(row, ch, b)\n    print(ch, row)",
+    "output": "l [0, 0, 0, 1, 1, 1]\ne [0, 0, 1, 1, 1, 1]\nm [0, 1, 1, 1, 1, 1]\no [0, 1, 1, 1, 2, 2]\nn [0, 1, 1, 1, 2, 3]",
+    "body": "Each line is one row of the table: a letter of lemon against the start of melon. `(ch == c)` is 1 when the letters match, so a match takes the box up-left plus 1. Otherwise copy the best of up or left. The last box, 3, is the answer (\"eon\"). Every pair of letters gets a box: O(m·n)."
+  },
+  {
+    "id": "dsa-dp2-023",
+    "type": "predict",
+    "topic": "dp2",
+    "level": 3,
+    "hook": "chai and itch share three letters. How many in order?",
+    "files": {
+      "lcs_row.py": "def next_row(up, ch, b):\n    row = [0]\n    for j, c in enumerate(b):\n        hit = up[j] + (ch == c)\n        gap = max(up[j+1], row[j])\n        row += [max(hit, gap)]\n    return row\n"
+    },
+    "code": "from lcs_row import next_row\nb = \"itch\"\nrow = [0] * (len(b) + 1)\nfor ch in \"chai\":\n    row = next_row(row, ch, b)\nprint(row[-1])",
+    "options": [
+      "2",
+      "3",
+      "1",
+      "4"
+    ],
+    "answer": "2",
+    "explanation": "c then h comes in that order in both words, but i is last in chai and first in itch, so it can't join them."
+  },
+  {
+    "id": "dsa-dp2-024",
+    "type": "quiz",
+    "topic": "dp2",
+    "level": 3,
+    "hook": "Each row reads only the row above. How many rows to keep?",
+    "options": [
+      "2: the row above and the new one",
+      "All of them, one per letter",
+      "1: just the last box",
+      "3: up, left and up-left"
+    ],
+    "answer": "2: the row above and the new one",
+    "explanation": "Every box reads up, up-left or left: the row above or the row being filled. Two rows cut memory from O(m·n) to O(n); time stays O(m·n)."
+  },
+  {
+    "id": "dsa-dp2-025",
+    "type": "syntax",
+    "topic": "dp2",
+    "level": 3,
+    "hook": "chai to chat in the fewest edits. Watch the table decide.",
+    "doodle": "chai",
+    "files": {
+      "edit_row.py": "def next_row(up, ch, b):\n    row = [up[0] + 1]\n    for j, c in enumerate(b):\n        sub = up[j] + (ch != c)\n        gap = min(up[j+1], row[j])\n        row += [min(sub, gap + 1)]\n    return row\n"
+    },
+    "code": "from edit_row import next_row\nb = \"chat\"\nrow = list(range(len(b) + 1))\nprint(\"-\", row)\nfor ch in \"chai\":\n    row = next_row(row, ch, b)\n    print(ch, row)",
+    "output": "- [0, 1, 2, 3, 4]\nc [1, 0, 1, 2, 3]\nh [2, 1, 0, 1, 2]\na [3, 2, 1, 0, 1]\ni [4, 3, 2, 1, 1]",
+    "body": "A box is the fewest edits from the start of chai to the start of chat. The top row is all inserts: 0, 1, 2, 3, 4. Each box takes the cheapest of: change a letter (up-left, + 1 only if they differ), or delete or insert (up or left, + 1). Bottom-right: 1 edit, the i into a t."
+  },
+  {
+    "id": "dsa-dp2-026",
+    "type": "trace",
+    "topic": "dp2",
+    "level": 3,
+    "hook": "Fill in the h row of the chai-to-chat table.",
+    "note": "up is the c row",
+    "code": "up = [1, 0, 1, 2, 3]\nch, b = \"h\", \"chat\"\nrow = [up[0] + 1]\nfor j, c in enumerate(b):\n    sub = up[j] + (ch != c)\n    gap = min(up[j+1], row[j])\n    row += [min(sub, gap + 1)]",
+    "watch": [
+      "c",
+      "sub",
+      "row"
+    ],
+    "rows": [
+      [
+        "–",
+        "–",
+        "[2]"
+      ],
+      [
+        "'c'",
+        "2",
+        "[2, 1]"
+      ],
+      [
+        "'h'",
+        "0",
+        "[2, 1, 0]"
+      ],
+      [
+        "'a'",
+        "2",
+        "[2, 1, 0, 1]"
+      ],
+      [
+        "'t'",
+        "3",
+        "[2, 1, 0, 1, 2]"
+      ]
+    ],
+    "blank": [
+      3,
+      2
+    ],
+    "options": [
+      "[2, 1, 0, 1]",
+      "[2, 1, 0, 2]",
+      "[2, 1, 0, 0]",
+      "[2, 1, 1, 2]"
+    ],
+    "answer": "[2, 1, 0, 1]",
+    "explanation": "At a, changing the letter costs up[2] + 1 = 2, but the box to the left is 0, so one insert is cheaper: 0 + 1 = 1."
+  },
+  {
+    "id": "dsa-dp2-027",
+    "type": "predict",
+    "topic": "dp2",
+    "level": 3,
+    "hook": "tea and eat share all three letters. How many edits apart?",
+    "files": {
+      "edit_row.py": "def next_row(up, ch, b):\n    row = [up[0] + 1]\n    for j, c in enumerate(b):\n        sub = up[j] + (ch != c)\n        gap = min(up[j+1], row[j])\n        row += [min(sub, gap + 1)]\n    return row\n"
+    },
+    "code": "from edit_row import next_row\nb = \"eat\"\nrow = list(range(len(b) + 1))\nfor ch in \"tea\":\n    row = next_row(row, ch, b)\nprint(row[-1])",
+    "options": [
+      "2",
+      "3",
+      "0",
+      "1"
+    ],
+    "answer": "2",
+    "explanation": "Delete the t at the front and add one at the end: 2 edits. Changing all three letters would take 3. The table tries every option in O(m·n)."
+  },
+  {
+    "id": "dsa-dp2-028",
+    "type": "truefalse",
+    "topic": "dp2",
+    "level": 3,
+    "hook": "Two words are never more edits apart than the longer one's length.",
+    "answer": "True",
+    "proof": "def ed(a, b):\n    row = list(range(len(b) + 1))\n    for i, ch in enumerate(a, 1):\n        up, row = row, [i]\n        for j, c in enumerate(b):\n            row += [min(up[j] + (ch != c), up[j+1] + 1, row[j] + 1)]\n    return row[-1]\npairs = [(\"chai\", \"samosa\"), (\"tea\", \"coffee\"), (\"idli\", \"dosa\"), (\"abc\", \"xyz\"), (\"\", \"chai\")]\nprint(all(ed(a, b) <= max(len(a), len(b)) for a, b in pairs))",
+    "explanation": "Change the shorter word's letters into the longer one's, then insert the rest. That's at most the longer length, so the fewest can't be more."
+  },
+  {
+    "id": "dsa-dp2-029",
+    "type": "trace",
+    "topic": "dp2",
+    "level": 3,
+    "mood": "arcade",
+    "hook": "Boss level: four snacks, one 4 kg bag. Fill the table.",
+    "note": "each row: one more snack",
+    "code": "bag = [(1, 1), (2, 3),\n       (3, 4), (1, 2)]\ndp = [0] * 5\nfor kg, val in bag:\n    dp = dp[:kg] + [\n        max(dp[w], dp[w-kg] + val)\n        for w in range(kg, 5)]",
+    "watch": [
+      "kg",
+      "val",
+      "dp"
+    ],
+    "rows": [
+      [
+        "–",
+        "–",
+        "[0, 0, 0, 0, 0]"
+      ],
+      [
+        "1",
+        "1",
+        "[0, 1, 1, 1, 1]"
+      ],
+      [
+        "2",
+        "3",
+        "[0, 1, 3, 4, 4]"
+      ],
+      [
+        "3",
+        "4",
+        "[0, 1, 3, 4, 5]"
+      ],
+      [
+        "1",
+        "2",
+        "[0, 2, 3, 5, 6]"
+      ]
+    ],
+    "blank": [
+      4,
+      2
+    ],
+    "options": [
+      "[0, 2, 3, 5, 6]",
+      "[0, 2, 3, 4, 5]",
+      "[0, 2, 4, 6, 8]",
+      "[0, 2, 3, 5, 5]"
+    ],
+    "answer": "[0, 2, 3, 5, 6]",
+    "explanation": "The last snack, 1 kg worth 2, lifts every box: 4 kg becomes the best 3 kg box above (4) plus 2 = 6. It's packed once, as each box reads the row above."
+  },
+  {
+    "id": "dsa-dp2-030",
+    "type": "syntax",
+    "topic": "dp2",
+    "level": 3,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: the edit distance between any two words.",
+    "stdin": "lassi\nglass",
+    "code": "a = input(\"From? \")\nb = input(\"To? \")\nrow = list(range(len(b) + 1))\nprint(row)\nfor i, ch in enumerate(a, 1):\n    up, row = row, [i]\n    for j, c in enumerate(b):\n        sub = up[j] + (ch != c)\n        gap = min(up[j+1], row[j])\n        row += [min(sub, gap + 1)]\n    print(row)\nprint(\"Edits:\", row[-1])",
+    "output": "From? lassi\nTo? glass\n[0, 1, 2, 3, 4, 5]\n[1, 1, 1, 2, 3, 4]\n[2, 2, 2, 1, 2, 3]\n[3, 3, 3, 2, 1, 2]\n[4, 4, 4, 3, 2, 1]\n[5, 5, 5, 4, 3, 2]\nEdits: 2",
+    "body": "Now type it into a real file. It's the same table, all in one place: `up` is the row above and `row` the one being filled, so only two rows are ever kept. Try kitten and sitting (3 edits), then two words of your own. O(m·n) time, O(n) space."
+  }
+]
