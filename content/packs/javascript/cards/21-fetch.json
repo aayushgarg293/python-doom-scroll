@@ -1,0 +1,406 @@
+[
+  {
+    "id": "js-fetch-001",
+    "type": "syntax",
+    "topic": "fetch",
+    "level": 1,
+    "doodle": "train",
+    "note": "topic 15 pays off here",
+    "hook": "Ask the server for a file. You get a promise back.",
+    "files": {
+      "index.html": "<h1>Corner Chai</h1>\n<script src=\"main.js\"></script>",
+      "menu.json": "{\"chai\": 15, \"dosa\": 40}"
+    },
+    "code": "const reply = fetch('menu.json');\nreply.then((res) => {\n  console.log(res.status);\n});\nconsole.log('Asked!');",
+    "output": "Asked!\n200",
+    "body": "`fetch` asks the **server**, the computer that sent you this page, for another file: here `menu.json`, beside `index.html` (the card's files play the server). Asking takes time, so `fetch` doesn't wait. It hands back a **promise** of the reply at once, and `.then` works on it, as in topic 15. That's why Asked! comes first."
+  },
+  {
+    "id": "js-fetch-002",
+    "type": "syntax",
+    "topic": "fetch",
+    "level": 1,
+    "doodle": "tick",
+    "hook": "Await the token, and the server's reply arrives.",
+    "files": {
+      "index.html": "<h1>Corner Chai</h1>\n<script src=\"main.js\"></script>",
+      "menu.json": "{\"chai\": 15, \"dosa\": 40}"
+    },
+    "code": "async function load() {\n  const res =\n    await fetch('menu.json');\n  console.log(res.ok);\n  console.log(res.status);\n}\nload();",
+    "output": "true\n200",
+    "body": "`await` waits for the reply, called a **response** (`res` for short): a parcel from the server. `res.status` is its number: 200 means OK, here's your file, and `res.ok` is `true`. On a page, `await` only works inside an `async` function, so the code lives in `load`, and the last line calls it."
+  },
+  {
+    "id": "js-fetch-003",
+    "type": "quiz",
+    "topic": "fetch",
+    "level": 1,
+    "doodle": "question",
+    "hook": "Node let you await on any line. Why the function here?",
+    "options": [
+      "A page allows await only inside async functions",
+      "fetch only works inside a function",
+      "A function makes fetch faster",
+      "No reason: it's just a style"
+    ],
+    "answer": "A page allows await only inside async functions",
+    "explanation": "A page loads main.js as a plain script, and browsers refuse await outside an async function there. Node runs a file differently, which is why topic 15 could await anywhere. fetch itself works on any line."
+  },
+  {
+    "id": "js-fetch-004",
+    "type": "syntax",
+    "topic": "fetch",
+    "level": 1,
+    "doodle": "book",
+    "note": "two awaits: reply, then inside",
+    "hook": "The parcel's here. One more await gets the menu out.",
+    "files": {
+      "index.html": "<h1>Corner Chai</h1>\n<script src=\"main.js\"></script>",
+      "menu.json": "{\"chai\": 15, \"dosa\": 40}"
+    },
+    "code": "async function load() {\n  const res =\n    await fetch('menu.json');\n  const menu = await res.json();\n  console.log(menu);\n}\nload();",
+    "output": "{ chai: 15, dosa: 40 }",
+    "body": "Inside the response is the file, as JSON text. `res.json()` reads that text and builds a real object, just like `JSON.parse`. Reading takes a moment too, so it gives a promise: `await` it. Two awaits, then: one for the reply, one for what's inside. Now `menu.chai` is the number 15."
+  },
+  {
+    "id": "js-fetch-005",
+    "type": "predict",
+    "topic": "fetch",
+    "level": 1,
+    "hook": "The reply is in. Is the chai price right there on it?",
+    "files": {
+      "index.html": "<h1>Corner Chai</h1>\n<script src=\"main.js\"></script>",
+      "menu.json": "{\"chai\": 15, \"dosa\": 40}"
+    },
+    "code": "async function load() {\n  const res =\n    await fetch('menu.json');\n  console.log(res.chai);\n}\nload();",
+    "options": [
+      "15",
+      "undefined",
+      "Promise { 15 }",
+      "Error"
+    ],
+    "answer": "undefined",
+    "explanation": "res is the response, the parcel, not the menu inside it. A parcel has no chai key, so you get undefined, with no crash. Open it first: await res.json()."
+  },
+  {
+    "id": "js-fetch-006",
+    "type": "predict",
+    "topic": "fetch",
+    "level": 2,
+    "hook": "Only one await this time. What does menu hold?",
+    "files": {
+      "index.html": "<h1>Corner Chai</h1>\n<script src=\"main.js\"></script>",
+      "menu.json": "{\"chai\": 15, \"dosa\": 40}"
+    },
+    "code": "async function load() {\n  const res =\n    await fetch('menu.json');\n  const menu = res.json();\n  console.log(menu);\n}\nload();",
+    "options": [
+      "{ chai: 15, dosa: 40 }",
+      "Promise { <pending> }",
+      "undefined",
+      "Error"
+    ],
+    "answer": "Promise { <pending> }",
+    "explanation": "res.json() hands back a promise at once, and nothing waited for it. So the log shows the token while the text is still being read. With await res.json(), menu is the menu."
+  },
+  {
+    "id": "js-fetch-007",
+    "type": "bug",
+    "topic": "fetch",
+    "level": 1,
+    "doodle": "bug",
+    "hook": "Should print 200, the OK number. It prints undefined.",
+    "files": {
+      "index.html": "<h1>Corner Chai</h1>\n<script src=\"main.js\"></script>",
+      "menu.json": "{\"chai\": 15, \"dosa\": 40}"
+    },
+    "code": "async function load(file) {\n  const res = fetch(file);\n  console.log(res.status);\n}\nload('menu.json');",
+    "fix": "async function load(file) {\n  const res = await fetch(file);\n  console.log(res.status);\n}\nload('menu.json');",
+    "output": "undefined",
+    "explanation": "Without await, res is the promise, the token, not the reply. A promise has no status, so undefined. await waits for the response, which has one: 200.",
+    "body": "A new shape: `load` takes the file's name as `file`, and the last line passes it in. It keeps the fetch line short enough for one line."
+  },
+  {
+    "id": "js-fetch-008",
+    "type": "predict",
+    "topic": "fetch",
+    "level": 2,
+    "hook": "Three logs, one fetch. In what order do they print?",
+    "files": {
+      "index.html": "<h1>Corner Chai</h1>\n<script src=\"main.js\"></script>",
+      "menu.json": "{\"chai\": 15, \"dosa\": 40}"
+    },
+    "code": "async function load(file) {\n  console.log('Loading...');\n  const res = await fetch(file);\n  console.log(await res.json());\n}\nload('menu.json');\nconsole.log('Page ready');",
+    "options": [
+      "Loading...\n{ chai: 15, dosa: 40 }\nPage ready",
+      "Loading...\nPage ready\n{ chai: 15, dosa: 40 }",
+      "Page ready\nLoading...\n{ chai: 15, dosa: 40 }",
+      "Loading...\nPage ready"
+    ],
+    "answer": "Loading...\nPage ready\n{ chai: 15, dosa: 40 }",
+    "explanation": "load starts at once and logs Loading..., then pauses at its first await. While it waits, the last line runs: Page ready. The menu arrives last."
+  },
+  {
+    "id": "js-fetch-009",
+    "type": "syntax",
+    "topic": "fetch",
+    "level": 1,
+    "doodle": "sparkle",
+    "hook": "The page says Loading... until the data turns up.",
+    "files": {
+      "index.html": "<h2>Today's special</h2>\n<p id=\"today\">Loading...</p>\n<script src=\"main.js\"></script>",
+      "today.json": "{\"special\": \"Masala chai\"}"
+    },
+    "code": "async function load(file) {\n  const res = await fetch(file);\n  const data = await res.json();\n  document.querySelector('#today')\n    .textContent = data.special;\n}\nload('today.json');",
+    "page": "<h2>Today's special</h2>\n<p id=\"today\">Masala chai</p>",
+    "body": "Real pages do this: the HTML says Loading... from the start, and the script swaps in the data once it arrives. Lines 4–5 are one statement, split before the dot to fit: find `#today`, then set its text. Look at THE PAGE NOW: Loading... is gone."
+  },
+  {
+    "id": "js-fetch-010",
+    "type": "order",
+    "topic": "fetch",
+    "level": 1,
+    "hook": "Fetch it, open it, work out the bill, show it.",
+    "files": {
+      "index.html": "<h1>Corner Chai</h1>\n<script src=\"main.js\"></script>",
+      "menu.json": "{\"chai\": 15, \"dosa\": 40}"
+    },
+    "code": "const load = async (file) => {\n  const res = await fetch(file);\n  const menu = await res.json();\n  const bill = menu.dosa * 2;\n  console.log(bill);\n};\nload('menu.json');",
+    "output": "80",
+    "explanation": "Each line needs the one before: the reply before it's opened, the menu before the maths, the bill before the log. load is made with const, so it must exist before the last line calls it."
+  },
+  {
+    "id": "js-fetch-011",
+    "type": "predict",
+    "topic": "fetch",
+    "level": 1,
+    "doodle": "question",
+    "note": "404: no such file",
+    "hook": "One file name, two letters swapped. Does the page crash?",
+    "files": {
+      "index.html": "<h1>Corner Chai</h1>\n<script src=\"main.js\"></script>",
+      "menu.json": "{\"chai\": 15, \"dosa\": 40}"
+    },
+    "code": "async function load(file) {\n  const res = await fetch(file);\n  console.log(res.ok, res.status);\n}\nload('meun.json');",
+    "options": [
+      "Error",
+      "false 404",
+      "true 200",
+      "undefined 404"
+    ],
+    "answer": "false 404",
+    "explanation": "There's no meun.json, but the server still replies: status 404, Not Found. A reply came, so fetch doesn't crash. res.ok tells you, by being false.",
+    "body": "**404** is the web's number for \"no such file\", the one behind every *Page not found*. Numbers in the 200s mean it worked. Numbers in the 400s mean the request was wrong, like asking for a file that isn't there."
+  },
+  {
+    "id": "js-fetch-012",
+    "type": "syntax",
+    "topic": "fetch",
+    "level": 1,
+    "hook": "Check res.ok before you open the reply.",
+    "files": {
+      "index.html": "<h1>Corner Chai</h1>\n<script src=\"main.js\"></script>",
+      "menu.json": "{\"chai\": 15, \"dosa\": 40}"
+    },
+    "code": "async function load(file) {\n  const res = await fetch(file);\n  if (!res.ok) {\n    console.log('Missing', file);\n  }\n}\nload('dosa.json');",
+    "output": "Missing dosa.json",
+    "body": "`!` means *not*, so `!res.ok` is true when the reply isn't OK. Check it before `res.json()`: a 404's reply holds an error message, not your JSON. On a real page you'd show a message here, like *Menu not found*, then `return` to stop."
+  },
+  {
+    "id": "js-fetch-013",
+    "type": "bug",
+    "topic": "fetch",
+    "level": 2,
+    "note": "the crash shows on line 3",
+    "hook": "Should log the menu. The console says it isn't JSON.",
+    "files": {
+      "index.html": "<h1>Corner Chai</h1>\n<script src=\"main.js\"></script>",
+      "menu.json": "{\"chai\": 15, \"dosa\": 40}"
+    },
+    "code": "async function load(file) {\n  const res = await fetch(file);\n  const menu = await res.json();\n  console.log(menu);\n}\nload('menus.json');",
+    "fix": "async function load(file) {\n  const res = await fetch(file);\n  const menu = await res.json();\n  console.log(menu);\n}\nload('menu.json');",
+    "error": "SyntaxError",
+    "explanation": "There's no menus.json, so the reply is a 404 whose text is an error message (here, Not Found), not JSON. res.json() can't read it, so line 3 crashes. The wrong name is on line 5."
+  },
+  {
+    "id": "js-fetch-014",
+    "type": "truefalse",
+    "topic": "fetch",
+    "level": 2,
+    "hook": "A try and catch around the fetch catches a missing file.",
+    "files": {
+      "index.html": "<h1>Corner Chai</h1>\n<script src=\"main.js\"></script>",
+      "menu.json": "{\"chai\": 15, \"dosa\": 40}"
+    },
+    "answer": "False",
+    "explanation": "A 404 is still a reply, so fetch doesn't fail and catch never runs. That's what res.ok is for. catch is for no reply at all, or a reply res.json() can't read.",
+    "proof": "let caught = false;\nasync function load(file) {\n  try {\n    await fetch(file);\n  } catch (error) {\n    caught = true;\n  }\n  console.log(caught);\n}\nload('dosa.json');"
+  },
+  {
+    "id": "js-fetch-015",
+    "type": "truefalse",
+    "topic": "fetch",
+    "level": 1,
+    "hook": "No internet? fetch fails, and catch can catch it.",
+    "files": {
+      "index.html": "<h1>Corner Chai</h1>\n<script src=\"main.js\"></script>"
+    },
+    "answer": "True",
+    "explanation": "With no reply at all, fetch's promise is rejected with a TypeError (Chrome says Failed to fetch). An await inside try turns that into a crash catch can catch, as in topic 15.",
+    "proof": "async function load(url) {\n  try {\n    await fetch(url);\n    console.log(false);\n  } catch (error) {\n    console.log(error.name === 'TypeError');\n  }\n}\nload('https://dosa.example/menu');"
+  },
+  {
+    "id": "js-fetch-016",
+    "type": "syntax",
+    "topic": "fetch",
+    "level": 1,
+    "doodle": "heart",
+    "hook": "Leave the browser a note. It's still there tomorrow.",
+    "files": {
+      "index.html": "<h1>Corner Chai</h1>\n<script src=\"main.js\"></script>"
+    },
+    "code": "localStorage.setItem(\n  'fav', 'chai');\nconst fav =\n  localStorage.getItem('fav');\nconsole.log(fav);",
+    "output": "chai",
+    "body": "`localStorage` is a little notebook the browser keeps for your site. `setItem` writes a value under a name, its **key**; `getItem` reads it back. Unlike a variable, it's still there after a reload, or next week. Every card starts with an empty notebook, so you see both steps in one run."
+  },
+  {
+    "id": "js-fetch-017",
+    "type": "predict",
+    "topic": "fetch",
+    "level": 1,
+    "hook": "Read a key you never saved. What comes back?",
+    "files": {
+      "index.html": "<h1>Corner Chai</h1>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const city =\n  localStorage.getItem('city');\nconsole.log(city);",
+    "options": [
+      "undefined",
+      "null",
+      "city",
+      "Error"
+    ],
+    "answer": "null",
+    "explanation": "getItem gives null when nothing's saved under that key: an empty box, like querySelector finding nothing. No crash, so a first visit is easy to spot."
+  },
+  {
+    "id": "js-fetch-018",
+    "type": "truefalse",
+    "topic": "fetch",
+    "level": 1,
+    "hook": "Save the number 2, and getItem gives back the number 2.",
+    "files": {
+      "index.html": "<h1>Corner Chai</h1>\n<script src=\"main.js\"></script>"
+    },
+    "answer": "False",
+    "explanation": "localStorage keeps only text. The 2 is saved as '2', so getItem hands back text. Turn it back with Number() before doing maths with it.",
+    "proof": "localStorage.setItem('cups', 2);\nconst cups =\n  localStorage.getItem('cups');\nconsole.log(cups === 2);"
+  },
+  {
+    "id": "js-fetch-019",
+    "type": "predict",
+    "topic": "fetch",
+    "level": 2,
+    "doodle": "samosa",
+    "hook": "Save a whole order object. What does getItem give back?",
+    "files": {
+      "index.html": "<h1>Corner Chai</h1>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const order = { dish: 'dosa' };\nlocalStorage.setItem(\n  'order', order);\nconsole.log(\n  localStorage.getItem('order'));",
+    "options": [
+      "{ dish: 'dosa' }",
+      "[object Object]",
+      "dosa",
+      "Error"
+    ],
+    "answer": "[object Object]",
+    "explanation": "localStorage keeps only text, so it turned the object into text the lazy way: [object Object]. The dish is lost. Save JSON text with JSON.stringify instead."
+  },
+  {
+    "id": "js-fetch-020",
+    "type": "syntax",
+    "topic": "fetch",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "Wrap the object in JSON, and it comes back whole.",
+    "files": {
+      "index.html": "<h1>Corner Chai</h1>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const order = { dish: 'dosa' };\nlocalStorage.setItem(\n  'order', JSON.stringify(order));\nconst saved = JSON.parse(\n  localStorage.getItem('order'));\nconsole.log(saved.dish);",
+    "output": "dosa",
+    "body": "`JSON.stringify` writes the object as JSON text, which `localStorage` can keep. Reading it back, `JSON.parse` turns the text into an object again, so `saved.dish` works. The same JSON that travels from a server can sit in the browser's notebook."
+  },
+  {
+    "id": "js-fetch-021",
+    "type": "predict",
+    "topic": "fetch",
+    "level": 1,
+    "hook": "A counter that remembers visits. What does the first visit say?",
+    "files": {
+      "index.html": "<h1>Corner Chai</h1>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const saved =\n  localStorage.getItem('visits');\nconst visits = Number(saved) + 1;\nlocalStorage.setItem(\n  'visits', visits);\nconsole.log(`Visit ${visits}`);",
+    "options": [
+      "Visit 1",
+      "Visit NaN",
+      "Visit null1",
+      "Error"
+    ],
+    "answer": "Visit 1",
+    "explanation": "On a first visit nothing's saved, so saved is null, and Number(null) is 0. 0 + 1 is 1, and that 1 is saved. Reload, and it reads '1' back and says Visit 2."
+  },
+  {
+    "id": "js-fetch-022",
+    "type": "quiz",
+    "topic": "fetch",
+    "level": 1,
+    "doodle": "question",
+    "hook": "Riya's visit count is saved. Where does it live?",
+    "options": [
+      "In Riya's browser, for this site only",
+      "On the server, beside index.html",
+      "Inside main.js",
+      "In every browser Riya uses"
+    ],
+    "answer": "In Riya's browser, for this site only",
+    "explanation": "localStorage lives in one browser on one device, kept apart for each site. The server never sees it, and Riya's phone keeps its own notebook, empty until she visits there."
+  },
+  {
+    "id": "js-fetch-023",
+    "type": "predict",
+    "topic": "fetch",
+    "level": 2,
+    "mood": "arcade",
+    "doodle": "game",
+    "hook": "Boss level: fetch the loot, open it, add a gem.",
+    "files": {
+      "index.html": "<h1>Corner Chai</h1>\n<script src=\"main.js\"></script>",
+      "loot.json": "{\"gems\": 4}"
+    },
+    "code": "async function play(file) {\n  const res = await fetch(file);\n  const loot = await res.json();\n  console.log(loot.gems + 1);\n}\nplay('loot.json');\nconsole.log('Boss fight!');",
+    "options": [
+      "5\nBoss fight!",
+      "Boss fight!\n5",
+      "Boss fight!\n41",
+      "Boss fight!\nundefined"
+    ],
+    "answer": "Boss fight!\n5",
+    "explanation": "play pauses at its first await, so Boss fight! prints first. The JSON says 4 with no quotes, a real number, so loot.gems is 4, and 4 + 1 is 5, not 41."
+  },
+  {
+    "id": "js-fetch-024",
+    "type": "syntax",
+    "topic": "fetch",
+    "level": 1,
+    "doodle": "rocket",
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: a page that loads today's special.",
+    "files": {
+      "index.html": "<h1>Corner Chai</h1>\n<p id=\"dish\">Loading...</p>\n<script src=\"main.js\"></script>",
+      "today.json": "{\"dish\": \"Masala chai\"}"
+    },
+    "code": "const dish =\n  document.querySelector('#dish');\nasync function load(file) {\n  try {\n    const res = await fetch(file);\n    const data = await res.json();\n    dish.textContent = data.dish;\n  } catch (error) {\n    dish.textContent = 'No menu';\n  }\n}\nload('today.json');",
+    "page": "<h1>Corner Chai</h1>\n<p id=\"dish\">Masala chai</p>",
+    "body": "Make a folder `chai-special/` holding these three files. Double-clicking `index.html` won't work here: it opens as a `file://` page, and Chrome blocks `fetch` there. So, in a terminal in that folder, run `npx serve` (say yes if it asks to install), then open the address it prints. Then misspell the file name, and see No menu."
+  }
+]

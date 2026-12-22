@@ -200,6 +200,26 @@
         "cobalt",
         "sindoor"
       ]
+    },
+    {
+      "id": "events",
+      "title": "Events",
+      "order": 20,
+      "colors": [
+        "peacock",
+        "gulabi",
+        "mint"
+      ]
+    },
+    {
+      "id": "fetch",
+      "title": "fetch & JSON",
+      "order": 21,
+      "colors": [
+        "neel",
+        "haldi",
+        "gulabi"
+      ]
     }
   ],
   "sprinkleTopics": [
@@ -277,6 +297,8 @@
     "cards/17-page.json",
     "cards/18-find.json",
     "cards/19-change.json",
+    "cards/20-events.json",
+    "cards/21-fetch.json",
     "cards/history.json",
     "cards/world.json",
     "cards/web.json"

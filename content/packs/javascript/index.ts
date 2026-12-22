@@ -26,13 +26,15 @@ import orders from './cards/16-projects-5-orders.json';
 import page from './cards/17-page.json';
 import find from './cards/18-find.json';
 import change from './cards/19-change.json';
+import events from './cards/20-events.json';
+import fetchCards from './cards/21-fetch.json';
 import history from './cards/history.json';
 import world from './cards/world.json';
 import web from './cards/web.json';
 
 const javascriptPack: Pack = {
   manifest: manifest as PackManifest,
-  cards: [...basics, ...variables, ...numbers, ...strings, ...comparisons, ...truthy, ...ifelse, ...arrays, ...loops, ...functions, ...objects, ...arraymethods, ...errors, ...classes, ...asyncCards, ...password, ...chaibill, ...scorecard, ...guess, ...orders, ...page, ...find, ...change, ...history, ...world, ...web] as Card[],
+  cards: [...basics, ...variables, ...numbers, ...strings, ...comparisons, ...truthy, ...ifelse, ...arrays, ...loops, ...functions, ...objects, ...arraymethods, ...errors, ...classes, ...asyncCards, ...password, ...chaibill, ...scorecard, ...guess, ...orders, ...page, ...find, ...change, ...events, ...fetchCards, ...history, ...world, ...web] as Card[],
 };
 
 export default javascriptPack;
