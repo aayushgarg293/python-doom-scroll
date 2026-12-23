@@ -5,8 +5,8 @@ this module; the card's own `code` can't, so what a learner sees always runs on
 its own. Nothing here ships in the app, and nothing here needs the internet:
 every server lives on 127.0.0.1 for the length of one proof.
 
-The chai shop is a real web server (Python's http.server) with a tiny site
-and a tiny JSON API. A
+The chai shop is a real web server (Python's http.server) with a tiny site,
+a tiny JSON API and one page browsers may cache (/specials). A
 card shows a request and the reply in two pretend files, `request.txt` and
 `response.txt`; its proof calls `replay()`, which sends the request to the
 shop over a real TCP connection and checks the reply is exactly the card's.
@@ -37,6 +37,10 @@ MOVED = {"/old-menu": "/menu"}
 # The shop's API: the same menu as data, for apps. /api/menu gives all of it,
 # /api/price?item=chai one price (or a 404 with an error, as JSON).
 PRICES = {"chai": 15, "samosa": 20}
+# Pages a browser may keep a copy of: path -> (body, version tag, seconds the copy stays fresh).
+# The reply carries Cache-Control and an ETag; a request that sends the same tag back in
+# If-None-Match gets 304 Not Modified and no body ("your copy is still good").
+CACHED = {"/specials": ("Today: masala chai 18\n", '"v7"', 60)}
 
 # Always left out of a reply: it holds the time, so it changes on every run.
 ALWAYS_HIDDEN = ("Date",)
@@ -67,6 +71,9 @@ class ChaiShop(BaseHTTPRequestHandler):
             self.send_header("Content-Length", "0")
             self.end_headers()
             return
+        if self.path in CACHED:
+            self.serve_cached(with_body)
+            return
         status, kind, text = 200, TEXT, ""
         if self.path in SITE:
             kind, text = SITE[self.path]
@@ -80,6 +87,24 @@ class ChaiShop(BaseHTTPRequestHandler):
         self.send_response(status)
         self.send_header("Content-Type", kind)
         self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        if with_body:
+            self.wfile.write(body)
+
+    def serve_cached(self, with_body: bool) -> None:
+        text, tag, fresh = CACHED[self.path]
+        if self.headers.get("If-None-Match") == tag:
+            self.send_response(304)
+            self.send_header("ETag", tag)
+            self.send_header("Cache-Control", f"max-age={fresh}")
+            self.end_headers()
+            return
+        body = text.encode("utf-8")
+        self.send_response(200)
+        self.send_header("Content-Type", TEXT)
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("ETag", tag)
+        self.send_header("Cache-Control", f"max-age={fresh}")
         self.end_headers()
         if with_body:
             self.wfile.write(body)

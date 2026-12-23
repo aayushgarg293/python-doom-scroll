@@ -117,6 +117,23 @@ class HttpExchanges(unittest.TestCase):
         errors = check({**price, "answer": "20"})
         self.assertTrue(has(errors, "but the card's answer is '20'"), errors)
 
+    def test_a_cached_page_answers_304_when_the_copy_is_current(self):
+        fresh = card(
+            type="quiz",
+            options=["200", "304"],
+            answer="304",
+            explanation="The browser's copy is still current, so no body comes back.",
+            files={
+                "request.txt": 'GET /specials HTTP/1.1\nHost: chai.example\nIf-None-Match: "v7"\n\n',
+                "response.txt": 'HTTP/1.1 304 Not Modified\nETag: "v7"\nCache-Control: max-age=60\n\n',
+            },
+            proof='from netlab import replay\nprint(replay(hide=["Server"]).split()[1])',
+        )
+        self.assertEqual(check(fresh), [])
+        old_copy = {**fresh, "files": {**fresh["files"], "request.txt": fresh["files"]["request.txt"].replace("v7", "v6")}}
+        errors = check(old_copy)
+        self.assertTrue(has(errors, "isn't what the server sends"), errors)
+
     def test_proofs_only_find_the_helpers_when_the_pack_names_them(self):
         errors = check(self.quiz(self.RESPONSE), helpers=None)
         self.assertTrue(has(errors, "ModuleNotFoundError"), errors)
