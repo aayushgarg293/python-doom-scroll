@@ -1,1 +1,376 @@
-[]
+[
+  {
+    "id": "dsa-grids-001",
+    "type": "syntax",
+    "topic": "grids",
+    "level": 2,
+    "hook": "Three rows of four. Which length counts which?",
+    "code": "field = [[2, 0, 5, 1],\n         [0, 3, 0, 4],\n         [6, 0, 2, 0]]\nprint(len(field), len(field[0]))\nprint(field[2][0])",
+    "output": "3 4\n6",
+    "body": "A **grid** is a list of lists: a list of rows, each row a list of cells. `len(field)` counts the rows; `len(field[0])`, the length of row 0, counts the columns. A cell is `field[row][col]`, always rows first, both from 0. So `field[2][0]` is the bottom row's first cell."
+  },
+  {
+    "id": "dsa-grids-002",
+    "type": "predict",
+    "topic": "grids",
+    "level": 2,
+    "note": "one row, three arrows",
+    "hook": "Mark one corner of the board. How many corners change?",
+    "code": "board = [[\".\"] * 3] * 3\nboard[0][2] = \"X\"\nfor row in board:\n    print(\"\".join(row))",
+    "options": [
+      "..X\n...\n...",
+      "..X\n..X\n..X",
+      "X..\n...\n...",
+      "Error"
+    ],
+    "answer": "..X\n..X\n..X",
+    "explanation": "* 3 on the outer list repeats the arrow to one row, never copying it. All three rows are that one list, so one change shows three times.",
+    "memory": {
+      "names": {
+        "board": 1
+      },
+      "objects": [
+        {
+          "type": "list",
+          "items": [
+            "#2",
+            "#2",
+            "#2"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "'.'",
+            "'.'",
+            "'X'"
+          ]
+        }
+      ]
+    },
+    "body": "The picture shows it: one row box, three arrows into it. The fix builds a new row on every turn: `[[\".\"] * 3 for _ in range(3)]`. The inner `[\".\"] * 3` is safe, since its items are text, which can't be changed in place."
+  },
+  {
+    "id": "dsa-grids-003",
+    "type": "order",
+    "topic": "grids",
+    "level": 2,
+    "hook": "Ones down the diagonal, every row its own. Rebuild it.",
+    "code": "n = 3\ngrid = [[0] * n for _ in range(n)]\nfor i in range(n):\n    grid[i][i] = 1\nfor row in grid:\n    print(row)",
+    "output": "[1, 0, 0]\n[0, 1, 0]\n[0, 0, 1]",
+    "explanation": "The comprehension builds a fresh row on each turn, so grid[i][i] = 1 changes one cell, and the loop must fill before the printing starts."
+  },
+  {
+    "id": "dsa-grids-004",
+    "type": "syntax",
+    "topic": "grids",
+    "level": 2,
+    "hook": "Count the free seats: every row, then every seat in it.",
+    "code": "bus = [\"x.x.\", \"..x.\", \"xx..\"]\nfree = 0\nfor r in range(len(bus)):\n    for c in range(len(bus[0])):\n        if bus[r][c] == \".\":\n            free += 1\nprint(free)",
+    "output": "7",
+    "body": "Walking a grid is two loops: the outer one picks a row, the inner one walks across it. Every cell gets one visit, so the cost is O(rows \u00d7 cols). A row can be plain text, like `\"x.x.\"`, as long as you only read it: `bus[r][c]` still picks one letter."
+  },
+  {
+    "id": "dsa-grids-005",
+    "type": "predict",
+    "topic": "grids",
+    "level": 2,
+    "hook": "Columns on the outside loop this time. What order?",
+    "code": "seats = [\"AB\", \"CD\", \"EF\"]\nfor c in range(2):\n    for r in range(3):\n        print(seats[r][c], end=\"\")",
+    "options": [
+      "ACEBDF",
+      "ABCDEF",
+      "BDFACE",
+      "Error"
+    ],
+    "answer": "ACEBDF",
+    "explanation": "The outer loop holds a column still while the inner loop runs down all three rows, so it reads down column 0, then column 1."
+  },
+  {
+    "id": "dsa-grids-006",
+    "type": "bug",
+    "topic": "grids",
+    "level": 2,
+    "note": "rows first!",
+    "hook": "Three rows, four columns. So why go looking for row 3?",
+    "code": "field = [[2, 0, 5, 1],\n         [0, 3, 0, 4],\n         [6, 0, 2, 0]]\nfor r in range(3):\n    for c in range(4):\n        print(field[c][r])",
+    "fix": "field = [[2, 0, 5, 1],\n         [0, 3, 0, 4],\n         [6, 0, 2, 0]]\nfor r in range(3):\n    for c in range(4):\n        print(field[r][c])",
+    "error": "IndexError",
+    "explanation": "field[c][r] puts the column first. c reaches 3, but only rows 0 to 2 exist. A cell is always field[row][col].",
+    "body": "On a square grid this slip never crashes: it quietly reads the grid flipped on its side, and the answers come out wrong. Say \"row, then column\" as you type the brackets."
+  },
+  {
+    "id": "dsa-grids-007",
+    "type": "quiz",
+    "topic": "grids",
+    "level": 2,
+    "hook": "A phone photo, 1,000 by 1,000 dots. Brighten every one: cost?",
+    "options": [
+      "O(rows \u00d7 cols): a million steps",
+      "O(rows + cols): two thousand steps",
+      "O(rows): a thousand steps",
+      "O((rows \u00d7 cols)\u00b2): a million million"
+    ],
+    "answer": "O(rows \u00d7 cols): a million steps",
+    "explanation": "Every dot is one cell, and each needs its own visit: 1,000 rows of 1,000 cells. Two loops, O(rows \u00d7 cols).",
+    "body": "A photo really is a grid. Each dot, a **pixel**, is a few numbers for how much red, green and blue it holds. Brightening, blurring or turning a photo is a walk over that grid, which is why a big photo takes a phone a moment."
+  },
+  {
+    "id": "dsa-grids-008",
+    "type": "bug",
+    "topic": "grids",
+    "level": 2,
+    "note": "-1 is the last row",
+    "hook": "Seat (0, 1) has two taken neighbours. The code counts three.",
+    "files": {
+      "moves.py": "def around(r, c):\n    moves = [(-1, 0), (1, 0),\n             (0, -1), (0, 1)]\n    return [(r + dr, c + dc)\n            for dr, dc in moves]\n"
+    },
+    "code": "from moves import around\nseats = [\"x.x\", \"...\", \"xx.\"]\ntaken = []\nfor i, j in around(0, 1):\n    if i < 3 and j < 3:\n        taken.append(seats[i][j])\nprint(taken.count(\"x\"))",
+    "fix": "from moves import around\nseats = [\"x.x\", \"...\", \"xx.\"]\ntaken = []\nfor i, j in around(0, 1):\n    if 0 <= i < 3 and 0 <= j < 3:\n        taken.append(seats[i][j])\nprint(taken.count(\"x\"))",
+    "output": "3",
+    "explanation": "The move up lands on row -1, and Python reads seats[-1] as the last row, so a seat from the far side counts. Check both ends: 0 <= i < 3.",
+    "body": "`around` adds the four moves (up, down, left, right) to a cell and hands back where they land, edges or not. The bounds check decides which of those spots are real. Off the bottom, row 3 would crash; off the top, row -1 quietly wraps round, which is worse."
+  },
+  {
+    "id": "dsa-grids-009",
+    "type": "predict",
+    "topic": "grids",
+    "level": 2,
+    "hook": "Two rows of marks go in. What comes out?",
+    "code": "marks = [[70, 80, 90],\n         [60, 75, 85]]\nfor col in zip(*marks):\n    print(col)",
+    "options": [
+      "(70, 60)\n(80, 75)\n(90, 85)",
+      "(70, 80, 90)\n(60, 75, 85)",
+      "(70, 80)\n(90, 60)\n(75, 85)",
+      "Error"
+    ],
+    "answer": "(70, 60)\n(80, 75)\n(90, 85)",
+    "explanation": "*marks hands each row to zip on its own, and zip pairs their first items, then their second, then their third: each column comes out as a tuple.",
+    "body": "Turning rows into columns is a **transpose**: a 2 \u00d7 3 grid becomes 3 \u00d7 2. Here each tuple is one subject's marks. zip gives tuples, so use `[list(c) for c in zip(*marks)]` when you need lists. It touches every cell once: O(rows \u00d7 cols)."
+  },
+  {
+    "id": "dsa-grids-010",
+    "type": "order",
+    "topic": "grids",
+    "level": 2,
+    "hook": "A quarter turn clockwise: columns first, then flip. Rebuild it.",
+    "code": "grid = [[1, 2], [3, 4], [5, 6]]\ncols = zip(*grid)\nfor col in cols:\n    row = col[::-1]\n    print(*row)",
+    "output": "5 3 1\n6 4 2",
+    "explanation": "Transposing makes each column a row; reversing it puts the bottom cell first. Together that's a 90\u00b0 turn clockwise, O(rows \u00d7 cols)."
+  },
+  {
+    "id": "dsa-grids-011",
+    "type": "truefalse",
+    "topic": "grids",
+    "level": 2,
+    "hook": "Four quarter turns, and a grid is back as it was.",
+    "answer": "True",
+    "explanation": "Four quarter turns make one full turn. The proof turns a 2 \u00d7 3 grid four times (transpose, then reverse each row) and compares it with the start.",
+    "proof": "pic = [[1, 2, 3], [4, 5, 6]]\ng = pic\nfor _ in range(4):\n    g = [list(c)[::-1]\n         for c in zip(*g)]\nprint(g == pic)"
+  },
+  {
+    "id": "dsa-grids-012",
+    "type": "syntax",
+    "topic": "grids",
+    "level": 3,
+    "hook": "Read a grid like a snail shell: round and round, inward.",
+    "code": "grid = [\"abcd\", \"efgh\", \"ijkl\"]\nout = []\nwhile grid:\n    out += grid.pop(0)\n    grid = list(zip(*grid))[::-1]\nprint(\"\".join(out))",
+    "output": "abcdhlkjiefg",
+    "body": "**Spiral order**, the short way: peel off the top row, then give the rest a quarter turn anticlockwise (transpose, then flip the rows). The right column is now on top, ready to peel. Repeat till empty. Short to write, but each turn copies what's left. In a round, name the faster way: walk the edges inward, O(rows \u00d7 cols)."
+  },
+  {
+    "id": "dsa-grids-013",
+    "type": "quiz",
+    "topic": "grids",
+    "level": 3,
+    "hook": "Every row and column is sorted. Where should a search start?",
+    "code": "grid = [[1, 4, 7, 11],\n        [2, 5, 8, 12],\n        [3, 6, 9, 16]]",
+    "options": [
+      "The top-right corner",
+      "The top-left corner",
+      "The middle cell",
+      "Any cell works the same"
+    ],
+    "answer": "The top-right corner",
+    "explanation": "From the top-right, left is always smaller and down is always bigger, so each look tells you which way to go. From the top-left both ways get bigger.",
+    "body": "Bottom-left works too, for the same reason. Each look rules out a whole row or a whole column, so the walk is at most rows + cols steps: O(rows + cols), not O(rows \u00d7 cols) for checking every cell."
+  },
+  {
+    "id": "dsa-grids-014",
+    "type": "syntax",
+    "topic": "grids",
+    "level": 3,
+    "note": "left smaller, down bigger",
+    "hook": "Find 8 in a sorted grid by walking a staircase.",
+    "files": {
+      "table.py": "grid = [[1, 4, 7, 11],\n        [2, 5, 8, 12],\n        [3, 6, 9, 16]]\n"
+    },
+    "code": "from table import grid\nr, c = 0, len(grid[0]) - 1\nwhile r < len(grid) and c >= 0:\n    if grid[r][c] == 8: break\n    if grid[r][c] > 8: c -= 1\n    else: r += 1\nprint(r, c)",
+    "output": "1 2",
+    "body": "Start top-right at 11. Too big: everything below it is bigger still, so that whole column is out: step left. 7 is too small: the rest of its row is smaller, so step down. 8, found at row 1, column 2. If the walk falls off the grid, 8 isn't there. At most rows + cols steps: O(rows + cols)."
+  },
+  {
+    "id": "dsa-grids-015",
+    "type": "trace",
+    "topic": "grids",
+    "level": 3,
+    "hook": "Hunting for 6 from the top-right. Where's r now?",
+    "files": {
+      "table.py": "grid = [[1, 4, 7, 11],\n        [2, 5, 8, 12],\n        [3, 6, 9, 16]]\n"
+    },
+    "code": "from table import grid\nr, c = 0, len(grid[0]) - 1\nv = grid[r][c]\nwhile v != 6:\n    if v > 6: c -= 1\n    else: r += 1\n    v = grid[r][c]",
+    "watch": [
+      "r",
+      "c",
+      "v"
+    ],
+    "rows": [
+      [
+        "0",
+        "3",
+        "11"
+      ],
+      [
+        "0",
+        "2",
+        "7"
+      ],
+      [
+        "0",
+        "1",
+        "4"
+      ],
+      [
+        "1",
+        "1",
+        "5"
+      ],
+      [
+        "2",
+        "1",
+        "6"
+      ]
+    ],
+    "blank": [
+      3,
+      0
+    ],
+    "options": [
+      "1",
+      "0",
+      "2",
+      "3"
+    ],
+    "answer": "1",
+    "explanation": "4 is smaller than 6, and the rest of row 0 is smaller still, so the row is ruled out: r steps down to 1."
+  },
+  {
+    "id": "dsa-grids-016",
+    "type": "syntax",
+    "topic": "grids",
+    "level": 3,
+    "hook": "Any rectangle's total from just four numbers in a table.",
+    "files": {
+      "field.py": "field = [[3, 1, 4],\n         [1, 5, 9],\n         [2, 6, 5]]\n",
+      "sums.py": "from itertools import accumulate\ndef run(xs):\n    return [0, *accumulate(xs)]\ndef build(g):\n    g = [run(r) for r in g]\n    g = [run(c) for c in zip(*g)]\n    return list(zip(*g))\n"
+    },
+    "code": "from field import field\nfrom sums import build\nP = build(field)\nfor row in P: print(*row)\nprint(P[3][3] - P[1][3]\n      - P[3][1] + P[1][1])",
+    "output": "0 0 0 0\n0 3 4 8\n0 4 10 23\n0 6 18 36\n25",
+    "body": "A **2D prefix sum**: `P[r][c]` totals every cell above and left of row r, column c, with an extra row and column of 0s. `build` runs totals along each row, then down each column: O(rows \u00d7 cols), once. Any rectangle is then the big corner, minus the strip above and the strip left, plus the corner taken off twice: 25."
+  },
+  {
+    "id": "dsa-grids-017",
+    "type": "predict",
+    "topic": "grids",
+    "level": 3,
+    "hook": "Four lookups, one rectangle. What does it add up to?",
+    "files": {
+      "field.py": "field = [[3, 1, 4],\n         [1, 5, 9],\n         [2, 6, 5]]\n",
+      "sums.py": "from itertools import accumulate\ndef run(xs):\n    return [0, *accumulate(xs)]\ndef build(g):\n    g = [run(r) for r in g]\n    g = [run(c) for c in zip(*g)]\n    return list(zip(*g))\n"
+    },
+    "code": "from field import field\nfrom sums import build\nP = build(field)\nprint(P[2][3] - P[0][3]\n      - P[2][1] + P[0][1])",
+    "options": [
+      "19",
+      "23",
+      "15",
+      "25"
+    ],
+    "answer": "19",
+    "explanation": "P[2][3] covers rows 0\u20131, all columns: 23. Taking away column 0 (P[2][1], which is 4) leaves rows 0\u20131, columns 1\u20132: 1 + 4 + 5 + 9 = 19."
+  },
+  {
+    "id": "dsa-grids-018",
+    "type": "truefalse",
+    "topic": "grids",
+    "level": 3,
+    "hook": "A huge rectangle's total costs no more than a tiny one's.",
+    "answer": "True",
+    "explanation": "Once the table is built, O(rows \u00d7 cols), every rectangle takes the same four lookups: O(1). The proof checks every rectangle of a 3 \u00d7 4 grid against adding it up by hand.",
+    "proof": "g = [[3, 1, 4, 1], [5, 9, 2, 6], [5, 3, 5, 8]]\nP = [[0] * 5 for _ in range(4)]\nfor r in range(3):\n    for c in range(4):\n        P[r+1][c+1] = g[r][c] + P[r][c+1] + P[r+1][c] - P[r][c]\ndef box(a, b, c, d):\n    return P[c][d] - P[a][d] - P[c][b] + P[a][b]\ndef slow(a, b, c, d):\n    return sum(g[r][k] for r in range(a, c) for k in range(b, d))\nprint(all(box(a, b, c, d) == slow(a, b, c, d) for a in range(3) for c in range(a + 1, 4) for b in range(4) for d in range(b + 1, 5)))"
+  },
+  {
+    "id": "dsa-grids-019",
+    "type": "trace",
+    "topic": "grids",
+    "level": 3,
+    "mood": "arcade",
+    "note": "peel, then turn",
+    "hook": "Boss level: peel the snail shell. What's in out now?",
+    "code": "grid = [\"123\", \"456\", \"789\"]\nout = \"\"\nwhile grid:\n    row = \"\".join(grid.pop(0))\n    out += row\n    grid = list(zip(*grid))[::-1]",
+    "watch": [
+      "row",
+      "out"
+    ],
+    "rows": [
+      [
+        "\u2013",
+        "''"
+      ],
+      [
+        "'123'",
+        "'123'"
+      ],
+      [
+        "'69'",
+        "'12369'"
+      ],
+      [
+        "'87'",
+        "'1236987'"
+      ],
+      [
+        "'4'",
+        "'12369874'"
+      ],
+      [
+        "'5'",
+        "'123698745'"
+      ]
+    ],
+    "blank": [
+      3,
+      1
+    ],
+    "options": [
+      "'1236987'",
+      "'1236978'",
+      "'1239876'",
+      "'1236987456'"
+    ],
+    "answer": "'1236987'",
+    "explanation": "After 123 the turn brings 69 to the top, then 87 (the bottom row, read right to left). Next come 4 and 5."
+  },
+  {
+    "id": "dsa-grids-020",
+    "type": "syntax",
+    "topic": "grids",
+    "level": 2,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: give a tiny picture a quarter turn.",
+    "code": "pic = [\"#...\",\n       \"#...\",\n       \"####\"]\ndef show(rows):\n    for row in rows:\n        print(\"\".join(row))\nshow(pic)\nprint()\nturned = [col[::-1]\n          for col in zip(*pic)]\nshow(turned)",
+    "output": "#...\n#...\n####\n\n###\n#..\n#..\n#..",
+    "body": "Now type it in a real file. Each row is text; `zip(*pic)` reads the columns, and `[::-1]` puts each column's bottom cell first: a quarter turn clockwise, O(rows \u00d7 cols). Then draw your own picture, or turn it four times and check it comes back."
+  }
+]
