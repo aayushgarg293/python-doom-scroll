@@ -1,0 +1,254 @@
+[
+  {
+    "id": "net-tcpudp-001",
+    "type": "quiz",
+    "topic": "tcpudp",
+    "level": 2,
+    "hook": "Two ways to send data. Which one is like a phone call?",
+    "options": [
+      "TCP",
+      "UDP"
+    ],
+    "answer": "TCP",
+    "explanation": "TCP sets up a connection first, keeps everything in order and resends what's lost, like a call where you check you were heard.",
+    "body": "**TCP** (Transmission Control Protocol) and **UDP** (User Datagram Protocol) both ride on IP. Apps choose one, depending on whether they need every byte or need speed.",
+    "source": "RFC 9293, section 2.2 (a reliable, in-order connection); RFC 768"
+  },
+  {
+    "id": "net-tcpudp-002",
+    "type": "quiz",
+    "topic": "tcpudp",
+    "level": 2,
+    "hook": "A file download loses one packet. Who notices?",
+    "options": [
+      "TCP",
+      "UDP",
+      "Nobody"
+    ],
+    "answer": "TCP",
+    "explanation": "TCP numbers every byte and resends anything that never got an answer, so the file arrives whole.",
+    "source": "RFC 9293, section 3.8.1 (retransmission timeout)"
+  },
+  {
+    "id": "net-tcpudp-003",
+    "type": "quiz",
+    "topic": "tcpudp",
+    "level": 2,
+    "hook": "UDP messages are a lot like sending...",
+    "options": [
+      "Postcards",
+      "A phone call",
+      "A signed contract",
+      "A live video"
+    ],
+    "answer": "Postcards",
+    "explanation": "Each UDP message travels alone, with no connection and no promise it arrives, like postcards in the post.",
+    "source": "RFC 768 (no connection; delivery not guaranteed)"
+  },
+  {
+    "id": "net-tcpudp-004",
+    "type": "truefalse",
+    "topic": "tcpudp",
+    "level": 2,
+    "hook": "UDP checks that every message arrived.",
+    "answer": "False",
+    "explanation": "UDP sends and forgets. If a message is lost, the app has to notice and ask again by itself.",
+    "source": "RFC 768: 'delivery and duplicate protection are not guaranteed'"
+  },
+  {
+    "id": "net-tcpudp-005",
+    "type": "quiz",
+    "topic": "tcpudp",
+    "level": 2,
+    "hook": "Your video call loses one packet. What's better?",
+    "options": [
+      "Skip it and keep going",
+      "Freeze until it's resent"
+    ],
+    "answer": "Skip it and keep going",
+    "explanation": "A late video frame is useless in a live call. That's why calls and games often use UDP: speed beats perfect.",
+    "source": "RFC 3550, section 1 (real-time media over UDP); RFC 768"
+  },
+  {
+    "id": "net-tcpudp-006",
+    "type": "quiz",
+    "topic": "tcpudp",
+    "level": 2,
+    "hook": "You're downloading an app. TCP or UDP?",
+    "options": [
+      "TCP",
+      "UDP"
+    ],
+    "answer": "TCP",
+    "explanation": "Every byte must arrive, in order, or the app won't install. TCP promises exactly that.",
+    "source": "RFC 9293, section 2.2 (reliable, in-order delivery)"
+  },
+  {
+    "id": "net-tcpudp-007",
+    "type": "truefalse",
+    "topic": "tcpudp",
+    "level": 2,
+    "hook": "UDP can send a message without saying hello first.",
+    "answer": "True",
+    "explanation": "UDP just puts an address on each message and sends it. No connection, no handshake.",
+    "proof": "import socket\ninbox = socket.socket(type=socket.SOCK_DGRAM)\ninbox.bind((\"127.0.0.1\", 0))\nsender = socket.socket(type=socket.SOCK_DGRAM)\nsender.sendto(b\"chai?\", inbox.getsockname())\nprint(inbox.recv(100) == b\"chai?\")",
+    "source": "RFC 768"
+  },
+  {
+    "id": "net-tcpudp-008",
+    "type": "order",
+    "topic": "tcpudp",
+    "level": 2,
+    "hook": "Put TCP's three-step hello in order.",
+    "code": "hello = \"SYN\"\nreply = hello + \"-ACK\"\ndone = reply[-3:]\nprint(hello, reply, done)",
+    "output": "SYN SYN-ACK ACK",
+    "explanation": "Your side says SYN, the server answers SYN-ACK, and your side confirms with ACK. Each step answers the one before.",
+    "body": "It's called the **three-way handshake**. Only after it can data flow, which is why opening a TCP connection costs a round trip before anything useful happens.",
+    "source": "RFC 9293, section 3.5 (establishing a connection)"
+  },
+  {
+    "id": "net-tcpudp-009",
+    "type": "quiz",
+    "topic": "tcpudp",
+    "level": 2,
+    "hook": "What does a SYN say?",
+    "options": [
+      "Let's talk, I'll start counting at this number",
+      "Goodbye",
+      "Your data arrived",
+      "Please slow down"
+    ],
+    "answer": "Let's talk, I'll start counting at this number",
+    "explanation": "SYN (short for synchronise) asks to open a connection and shares the number your side will count its bytes from.",
+    "source": "RFC 9293, sections 3.4 and 3.5 (sequence numbers and the handshake)"
+  },
+  {
+    "id": "net-tcpudp-010",
+    "type": "quiz",
+    "topic": "tcpudp",
+    "level": 2,
+    "hook": "How does the receiver know a packet went missing?",
+    "options": [
+      "A gap in the byte numbers",
+      "The router sends a note",
+      "It never finds out",
+      "The packet calls back"
+    ],
+    "answer": "A gap in the byte numbers",
+    "explanation": "TCP numbers every byte. If bytes go missing, the receiver keeps acknowledging only up to the gap, and the sender resends.",
+    "source": "RFC 9293, sections 3.4 and 3.8.1 (sequence numbers, retransmission)"
+  },
+  {
+    "id": "net-tcpudp-011",
+    "type": "predict",
+    "topic": "tcpudp",
+    "level": 2,
+    "hook": "TCP numbers bytes. Where does the next packet start?",
+    "code": "first = 1000\nsize = 500\nprint(first + size)",
+    "options": [
+      "1000",
+      "1001",
+      "1500",
+      "1501"
+    ],
+    "answer": "1500",
+    "explanation": "TCP counts bytes, not packets. 500 bytes from 1000 fill 1000 to 1499, so the next packet starts at 1500.",
+    "source": "RFC 9293, section 3.4 (every byte has a sequence number)"
+  },
+  {
+    "id": "net-tcpudp-012",
+    "type": "truefalse",
+    "topic": "tcpudp",
+    "level": 2,
+    "hook": "TCP hands data to your app in the order it was sent.",
+    "answer": "True",
+    "explanation": "Even if packets arrive jumbled, TCP puts the bytes back in order before your app reads them.",
+    "source": "RFC 9293, section 2.2 (an in-order byte stream)"
+  },
+  {
+    "id": "net-tcpudp-013",
+    "type": "truefalse",
+    "topic": "tcpudp",
+    "level": 2,
+    "hook": "Packets always arrive in the order they were sent.",
+    "answer": "False",
+    "explanation": "Packets can take different paths and overtake each other. Putting them back in order is TCP's job.",
+    "source": "RFC 791, section 1.4 (independent datagrams); RFC 9293, section 3.4"
+  },
+  {
+    "id": "net-tcpudp-014",
+    "type": "quiz",
+    "topic": "tcpudp",
+    "level": 2,
+    "hook": "How does one side of a TCP connection say \"I'm done\"?",
+    "options": [
+      "FIN",
+      "SYN",
+      "ACK",
+      "END"
+    ],
+    "answer": "FIN",
+    "explanation": "FIN (finish) means \"I have no more data to send\". The other side acknowledges it, and later sends its own FIN.",
+    "source": "RFC 9293, section 3.6 (closing a connection)"
+  },
+  {
+    "id": "net-tcpudp-015",
+    "type": "truefalse",
+    "topic": "tcpudp",
+    "level": 2,
+    "hook": "When the other side closes, reading gives you nothing back.",
+    "answer": "True",
+    "explanation": "TCP's FIN means \"no more data\". Python shows it as an empty read: b''.",
+    "proof": "import socket\nshop = socket.socket()\nshop.bind((\"127.0.0.1\", 0))\nshop.listen()\nphone = socket.create_connection(shop.getsockname())\nserver_side, _ = shop.accept()\nserver_side.close()\nprint(phone.recv(100) == b\"\")",
+    "source": "RFC 9293, section 3.6"
+  },
+  {
+    "id": "net-tcpudp-016",
+    "type": "quiz",
+    "topic": "tcpudp",
+    "level": 2,
+    "hook": "DNS lookups usually travel over which: TCP or UDP?",
+    "options": [
+      "UDP",
+      "TCP"
+    ],
+    "answer": "UDP",
+    "explanation": "One short question, one short answer. UDP skips the handshake, and if no reply comes, your computer simply asks again.",
+    "source": "RFC 1035, section 4.2.1 (DNS over UDP)"
+  },
+  {
+    "id": "net-tcpudp-017",
+    "type": "quiz",
+    "topic": "tcpudp",
+    "level": 2,
+    "hook": "UDP's label on each message is tiny. How many bytes?",
+    "options": [
+      "8",
+      "20",
+      "64",
+      "1500"
+    ],
+    "answer": "8",
+    "explanation": "A UDP header is just 8 bytes: two ports, a length and a checksum. TCP's is at least 20.",
+    "source": "RFC 768 (header format); RFC 9293, section 3.1 (20-byte header without options)"
+  },
+  {
+    "id": "net-tcpudp-018",
+    "type": "fact",
+    "topic": "tcpudp",
+    "level": 2,
+    "hook": "The newest version of the web rides on UDP.",
+    "body": "**HTTP/3**, used by many big websites, runs on **QUIC**, which sits on top of UDP and does its own resending, ordering and encryption. It gets started faster than TCP with TLS, because it needs fewer round trips.",
+    "source": "RFC 9000 (QUIC, over UDP); RFC 9114 (HTTP/3)"
+  },
+  {
+    "id": "net-tcpudp-019",
+    "type": "truefalse",
+    "topic": "tcpudp",
+    "level": 2,
+    "hook": "A TCP header is bigger than a UDP header.",
+    "answer": "True",
+    "explanation": "TCP's header is at least 20 bytes, UDP's exactly 8. The extra room holds byte numbers, acknowledgements and flags like SYN and FIN.",
+    "source": "RFC 9293, section 3.1; RFC 768"
+  }
+]

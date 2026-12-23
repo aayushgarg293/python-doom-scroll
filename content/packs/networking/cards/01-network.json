@@ -1,0 +1,157 @@
+[
+  {
+    "id": "net-network-001",
+    "type": "quiz",
+    "topic": "network",
+    "level": 1,
+    "hook": "What makes two computers a network?",
+    "options": [
+      "A way to send each other messages",
+      "Being the same brand",
+      "Sitting in the same room",
+      "Both having the internet"
+    ],
+    "answer": "A way to send each other messages",
+    "explanation": "A network is just devices that can pass messages, over a cable, radio waves or anything else.",
+    "body": "Two laptops joined by one cable already make a network. Your phone, TV and printer on home Wi-Fi make another. The internet is the giant version.",
+    "source": "RFC 1122, section 1.1.1 (hosts, networks and gateways)"
+  },
+  {
+    "id": "net-network-002",
+    "type": "fact",
+    "topic": "network",
+    "level": 1,
+    "hook": "The internet isn't one network. It's thousands, joined up.",
+    "body": "Your home network, your phone company's, a college's: each is separate, run by someone different. **Routers** join them at the edges, so a message can hop from one network to the next until it arrives. Hence the name: an *inter-network*.",
+    "source": "RFC 1122, section 1.1.1: 'a number of interconnected packet networks'"
+  },
+  {
+    "id": "net-network-003",
+    "type": "quiz",
+    "topic": "network",
+    "level": 1,
+    "hook": "Your long message gets chopped up before it travels. Into what?",
+    "options": [
+      "Packets",
+      "Pixels",
+      "Files",
+      "Emails"
+    ],
+    "answer": "Packets",
+    "explanation": "Networks carry data in small chunks called packets. Each one travels on its own and they're put back together at the end.",
+    "body": "A **packet** is a small chunk of data with an address label, like a parcel. Small chunks share the wires fairly: one huge video can't block everyone else while it travels.",
+    "source": "RFC 791, section 1.4 (data sent in blocks called datagrams)"
+  },
+  {
+    "id": "net-network-004",
+    "type": "syntax",
+    "topic": "network",
+    "level": 1,
+    "hook": "One message becomes three packets. Watch the cut.",
+    "code": "message = \"see-you-at-five\"\nfor at in range(0, 15, 5):\n    print(message[at:at + 5])",
+    "output": "see-y\nou-at\n-five",
+    "body": "Real networks cut data into chunks too, usually up to 1,500 bytes each on Ethernet and Wi-Fi. Each chunk gets a label saying where it goes and which piece it is, so the far end can rebuild the message.",
+    "source": "RFC 894 (Ethernet carries at most 1500 bytes of data per frame)"
+  },
+  {
+    "id": "net-network-005",
+    "type": "truefalse",
+    "topic": "network",
+    "level": 1,
+    "hook": "Every packet carries the address it's going to.",
+    "answer": "True",
+    "explanation": "Each packet has a small header with the destination address (and the sender's), so every router on the way knows where to pass it.",
+    "source": "RFC 791, section 3.1 (the header's Destination Address field)"
+  },
+  {
+    "id": "net-network-006",
+    "type": "order",
+    "topic": "network",
+    "level": 1,
+    "hook": "Packets arrive jumbled. Tap the rebuild steps in order.",
+    "code": "got = {2: \"at\", 3: \"6\", 1: \"tea\"}\norder = sorted(got)\nwords = [got[n] for n in order]\nprint(\" \".join(words))",
+    "output": "tea at 6",
+    "explanation": "Collect the pieces, sort their numbers, line the words up, then join them. Each step needs the one before it."
+  },
+  {
+    "id": "net-network-007",
+    "type": "truefalse",
+    "topic": "network",
+    "level": 1,
+    "hook": "Your message travels one fixed wire across the world.",
+    "answer": "False",
+    "explanation": "Each packet is handled on its own. Routers pass it hop by hop, and two packets of one message can even take different paths.",
+    "source": "RFC 791, section 1.4: each datagram is 'an independent entity'"
+  },
+  {
+    "id": "net-network-008",
+    "type": "quiz",
+    "topic": "network",
+    "level": 1,
+    "hook": "Both sides follow the same rules for talking. That's a...",
+    "options": [
+      "Protocol",
+      "Password",
+      "Program",
+      "Promise"
+    ],
+    "answer": "Protocol",
+    "explanation": "A protocol is an agreed set of rules: who speaks first, how a message is laid out, what each reply means.",
+    "body": "HTTP, TCP, IP, Wi-Fi: networking is protocols all the way down. Machines from different makers can talk because they follow the same published rules.",
+    "source": "RFC 2026, section 1 (internet standards are published as RFCs)"
+  },
+  {
+    "id": "net-network-009",
+    "type": "fact",
+    "topic": "network",
+    "level": 1,
+    "hook": "The internet's rulebook is thousands of free documents.",
+    "body": "They're called **RFCs**, short for *Request for Comments*. RFC 1 was written by Steve Crocker in April 1969. There are now more than 9,000, and anyone can read them. This pack names the RFC behind each idea.",
+    "source": "RFC 1 (Steve Crocker, 7 April 1969); RFC 9293 (2022) is numbered past 9,000",
+    "mood": "zine"
+  },
+  {
+    "id": "net-network-010",
+    "type": "quiz",
+    "topic": "network",
+    "level": 1,
+    "hook": "Your phone asks, a far-off computer answers. Which is the server?",
+    "options": [
+      "The one that answers",
+      "The one that asks",
+      "Whichever is bigger",
+      "Your Wi-Fi router"
+    ],
+    "answer": "The one that answers",
+    "explanation": "The client asks and the server answers. A server is any program that waits for requests and replies to them.",
+    "body": "Open an app and your phone is the **client**. The **server** is usually a computer in a data centre, answering thousands of clients. Your laptop becomes a server too if it runs a program that answers others.",
+    "source": "RFC 9110, section 3.3 (clients send requests, servers send responses)"
+  },
+  {
+    "id": "net-network-011",
+    "type": "syntax",
+    "topic": "network",
+    "level": 1,
+    "hook": "Your data travels in envelopes inside envelopes.",
+    "code": "data = \"GET /menu\"\nsegment = [\"TCP\", data]\npacket = [\"IP\", segment]\nframe = [\"Wi-Fi\", packet]\nprint(frame)",
+    "output": "['Wi-Fi', ['IP', ['TCP', 'GET /menu']]]",
+    "body": "Each layer wraps the one above it. Your app's data goes in a TCP envelope, that goes in an IP envelope, and that goes in a Wi-Fi or Ethernet one. The far end opens them in reverse. The internet's model has four layers: application, transport, internet and link.",
+    "source": "RFC 1122, section 1.1.3 (the four layers)"
+  },
+  {
+    "id": "net-network-012",
+    "type": "quiz",
+    "topic": "network",
+    "level": 1,
+    "hook": "What joins your home network to the rest of the internet?",
+    "options": [
+      "A router",
+      "A keyboard",
+      "A browser",
+      "A phone charger"
+    ],
+    "answer": "A router",
+    "explanation": "A router sits between networks and passes packets from one to the next. Your home router links your home to your internet provider's network.",
+    "source": "RFC 1812, section 1 (routers connect networks and forward packets)"
+  }
+]

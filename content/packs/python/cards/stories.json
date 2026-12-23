@@ -1,0 +1,750 @@
+[
+  {
+    "id": "py-stories-001",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "book",
+    "hook": "The first computer program was written before computers existed.",
+    "body": "In 1843, mathematician **Ada Lovelace** published steps for calculating special numbers on Charles Babbage's *Analytical Engine*, a machine that was designed but never finished. It's often called the first computer program."
+  },
+  {
+    "id": "py-stories-002",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "bug",
+    "hook": "A real moth once got stuck inside a computer.",
+    "body": "In 1947, engineers working on the Harvard Mark II found a moth trapped in a part of the machine. They taped it into their logbook as the \"first actual case of bug being found\". Engineers already said \"bug\", but the moth made it famous."
+  },
+  {
+    "id": "py-stories-003",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "Grace Hopper taught computers to understand words, not just numbers.",
+    "body": "In the 1950s, Grace Hopper built one of the first **compilers**: a program that turns human-friendly code into the numbers a machine runs. Her ideas led to COBOL, a language some banks still use today."
+  },
+  {
+    "id": "py-stories-004",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "rocket",
+    "hook": "The Moon landing code, printed out, stood taller than its author.",
+    "body": "Margaret Hamilton led the team writing software for NASA's Apollo missions. A famous 1969 photo shows her standing next to a stack of printed code as tall as she is."
+  },
+  {
+    "id": "py-stories-005",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "heart",
+    "hook": "The word \"computer\" used to be a job title.",
+    "body": "Before machines did the maths, people did. Teams of human \"computers\" worked out sums by hand for science and space flight. At NASA, Katherine Johnson's calculations helped send astronauts into orbit."
+  },
+  {
+    "id": "py-stories-006",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "star",
+    "hook": "One of the first big computers weighed as much as five elephants.",
+    "body": "ENIAC, finished in 1945, filled a large room and weighed about 27 tonnes. Six women programmed it by plugging cables and setting switches, with no screen and no keyboard."
+  },
+  {
+    "id": "py-stories-007",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "Alan Turing imagined the computer before anyone built one.",
+    "body": "In 1936, Alan Turing described a \"universal machine\" that could carry out any set of instructions you gave it. That idea is the basis of every computer and phone today."
+  },
+  {
+    "id": "py-stories-008",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "sparkle",
+    "hook": "Everything on your phone is stored as 0s and 1s.",
+    "body": "Photos, songs, this card: all of it is long rows of 0s and 1s. Each one is called a **bit**, short for *binary digit*. Mathematician John Tukey came up with the word in the 1940s."
+  },
+  {
+    "id": "py-stories-009",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "book",
+    "hook": "A byte is spelled with a y on purpose.",
+    "body": "A **byte** is a group of 8 bits, enough to store one letter. Werner Buchholz named it at IBM in 1956, and chose the y so nobody would mix up *byte* and *bit*."
+  },
+  {
+    "id": "py-stories-010",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "game",
+    "hook": "The first computer mouse was a wooden box with two wheels.",
+    "body": "Douglas Engelbart and his team built it in the 1960s. In a 1968 demo, he showed a mouse, linked pages and video calls, decades before most homes had a computer."
+  },
+  {
+    "id": "py-stories-011",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "speech",
+    "hook": "The world's first website is still online.",
+    "body": "Tim Berners-Lee made it at CERN, a science lab in Switzerland, around 1991. It explained what the World Wide Web was. You can still visit it at info.cern.ch."
+  },
+  {
+    "id": "py-stories-012",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "heart",
+    "hook": "The smiley :-) was invented on a university message board.",
+    "body": "In 1982, computer scientist Scott Fahlman suggested typing :-) to mark jokes, so people wouldn't take them seriously. Emojis grew from ideas like this."
+  },
+  {
+    "id": "py-stories-013",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "rocket",
+    "hook": "A student's hobby project now runs most of the internet.",
+    "body": "In 1991, 21-year-old Linus Torvalds started **Linux** \"just as a hobby\". Today Linux runs most web servers and supercomputers, and Android phones are built on it."
+  },
+  {
+    "id": "py-stories-014",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "tick",
+    "hook": "The tool coders use to save every version was built in weeks.",
+    "body": "In 2005, Linus Torvalds wrote **Git**, a tool that keeps a history of every change to your code. It took him a few weeks. Today almost every coding team uses it."
+  },
+  {
+    "id": "py-stories-015",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "snake",
+    "hook": "The first computer worm just said hello and moved on.",
+    "body": "In 1971, a test program called Creeper hopped between computers on ARPANET, an early network, printing \"I'M THE CREEPER: CATCH ME IF YOU CAN\". It did no harm, and another program was written to chase it."
+  },
+  {
+    "id": "py-stories-016",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "game",
+    "hook": "One of the first video games was about spaceships.",
+    "body": "In 1962, students at MIT made *Spacewar!*: two ships shooting at each other around a star. It ran on a PDP-1, a computer about the size of a few fridges."
+  },
+  {
+    "id": "py-stories-017",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "arrow",
+    "hook": "Computer chips kept doubling in power for decades.",
+    "body": "In 1965, Gordon Moore noticed that chips were fitting twice as many parts every year or two. This became known as **Moore's law**, and it held for about fifty years."
+  },
+  {
+    "id": "py-stories-018",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "bug",
+    "hook": "The year 2000 scared programmers around the world.",
+    "body": "Old programs saved years as two digits, so 1999 was 99. When 2000 arrived, 00 might look like 1900. Teams spent years fixing it, and this was called the **Y2K bug**."
+  },
+  {
+    "id": "py-stories-019",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "star",
+    "hook": "Shakuntala Devi beat computers at multiplying huge numbers.",
+    "body": "In 1980, she multiplied two 13-digit numbers in her head in 28 seconds. Her answer was right, and it earned a place in the Guinness Book of Records."
+  },
+  {
+    "id": "py-stories-020",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "circle",
+    "hook": "Every computer relies on an idea written down in India in 628.",
+    "body": "That year, the mathematician Brahmagupta set out rules for calculating with **zero** as a real number. Computers store everything using just two digits, 0 and 1, so they couldn't work without it."
+  },
+  {
+    "id": "py-stories-021",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "book",
+    "hook": "A census in 1890 helped start one of the biggest computer companies.",
+    "body": "Herman Hollerith built machines that read holes punched in cards to count the 1890 US census much faster. His company later became part of IBM."
+  },
+  {
+    "id": "py-stories-022",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "star",
+    "hook": "Babbage's calculating machine was finally built in 1991, and it worked.",
+    "body": "Charles Babbage designed it in the 1840s but never finished it. London's Science Museum built it from his drawings 150 years later. It calculates correctly."
+  },
+  {
+    "id": "py-stories-023",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "speech",
+    "hook": "The @ in email addresses was picked in 1971.",
+    "body": "Ray Tomlinson sent the first email between two computers on a network. He needed a symbol to join a person's name to their computer's, and chose @ because names never contain it."
+  },
+  {
+    "id": "py-stories-024",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "rocket",
+    "hook": "One of the first popular coding languages arrived in 1957.",
+    "body": "Before **FORTRAN**, most programs were written in the machine's own codes. John Backus's team at IBM made a language closer to maths, so scientists could write programs themselves."
+  },
+  {
+    "id": "py-stories-025",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "heart",
+    "hook": "An Indian-born scientist won computing's top prize in 1994.",
+    "body": "Raj Reddy, born in a village in Andhra Pradesh, won the Turing Award for his work on artificial intelligence, including teaching computers to understand speech. He was the first person of Asian origin to win it."
+  },
+  {
+    "id": "py-stories-026",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "rocket",
+    "hook": "India built its own supercomputer after being refused one.",
+    "body": "In the 1980s, India couldn't buy the supercomputer it wanted from the United States. So C-DAC in Pune built its own: **PARAM 8000**, finished in 1991."
+  },
+  {
+    "id": "py-stories-027",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "speech",
+    "hook": "The first text message said Merry Christmas.",
+    "body": "In December 1992, engineer Neil Papworth typed it on a computer and sent it to a colleague's mobile phone. Phones back then couldn't type messages, so the colleague couldn't even reply."
+  },
+  {
+    "id": "py-stories-028",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "question",
+    "hook": "Every letter and emoji is secretly a number.",
+    "body": "Computers store text as numbers. `A` is 65, `a` is 97, and 😀 is 128512. In Python, `ord(\"A\")` gives 65 and `chr(65)` gives back `A`."
+  },
+  {
+    "id": "py-stories-029",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "circle",
+    "hook": "The first hard drive weighed about a ton.",
+    "body": "IBM's 350 disk drive, from 1956, used fifty spinning metal discs, each about 60 cm across. It held around 3.75 megabytes: less than one photo from your phone."
+  },
+  {
+    "id": "py-stories-030",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "arrow",
+    "hook": "Your keyboard's letter order was designed for typewriters.",
+    "body": "The QWERTY layout comes from typewriters made in the 1870s. Computers kept it because people had already learnt to type on it, and it's still the layout on most keyboards today."
+  },
+  {
+    "id": "py-stories-031",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "tick",
+    "hook": "Computer passwords were invented so people could share one machine.",
+    "body": "Around 1961 at MIT, a system called CTSS let many people use one big computer. Fernando Corbató's team gave each user a password, so their files stayed private."
+  },
+  {
+    "id": "py-stories-032",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "book",
+    "hook": "The word \"software\" was first printed in 1958.",
+    "body": "Statistician John Tukey used it in a 1958 article to mean the programs that run on a computer, as opposed to the machine, the hardware. Before that, there wasn't a common word for it."
+  },
+  {
+    "id": "py-stories-033",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "game",
+    "hook": "One of the first video games was tennis on a tiny screen.",
+    "body": "In 1958, physicist William Higinbotham built *Tennis for Two* for a visitors' day at Brookhaven National Laboratory. It showed a ball bouncing over a net on a small round oscilloscope screen."
+  },
+  {
+    "id": "py-stories-034",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "Cut, copy and paste were made popular by one computer scientist.",
+    "body": "At Xerox PARC in the 1970s, Larry Tesler made cut, copy and paste easy to use in a text editor. Today almost every app has them, and coders use them all day."
+  },
+  {
+    "id": "py-stories-035",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "book",
+    "hook": "The word \"algorithm\" comes from a scholar's name.",
+    "body": "Muhammad ibn Musa al-Khwarizmi worked at the House of Wisdom in Baghdad in the 800s. His book on Indian numerals was translated into Latin, and his Latin name, Algoritmi, slowly became \"algorithm\": a step-by-step recipe for solving a problem.",
+    "mood": "zine"
+  },
+  {
+    "id": "py-stories-036",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "Python's lambda is named after a Greek letter from 1930s maths.",
+    "body": "In the 1930s the mathematician Alonzo Church wrote functions using the letter λ (lambda), before computers existed. Lisp, a language from 1958, borrowed the word, and Python borrowed it from Lisp."
+  },
+  {
+    "id": "py-stories-037",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "sparkle",
+    "hook": "Objects in code were invented in Norway in the 1960s.",
+    "body": "Ole-Johan Dahl and Kristen Nygaard built Simula to simulate things like ships and queues. Simula 67 introduced classes and objects, an idea Python uses everywhere. You will build your own classes soon."
+  },
+  {
+    "id": "py-stories-038",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "squiggle",
+    "hook": "GNU's name is a joke that never ends.",
+    "body": "GNU, a free operating system started by Richard Stallman in 1983, stands for \"GNU's Not Unix\". The G stands for GNU again, which stands for GNU's Not Unix, forever. A name that uses itself is recursive, an idea you will meet later."
+  },
+  {
+    "id": "py-stories-039",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "train",
+    "hook": "Quicksort was invented by a student translating Russian.",
+    "body": "In 1959 Tony Hoare was a British student in Moscow, working on a program to translate Russian. He needed to sort words quickly and came up with quicksort, still one of the fastest ways to sort."
+  },
+  {
+    "id": "py-stories-040",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "Alan Kay coined the term \"object-oriented\".",
+    "body": "In the late 1960s Alan Kay imagined programs as lots of small objects sending each other messages, like cells in a body. He later joked: \"I made up the term object-oriented, and I can tell you I did not have C++ in mind.\"",
+    "mood": "zine"
+  },
+  {
+    "id": "py-stories-041",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "sparkle",
+    "hook": "Steve Jobs saw the future at Xerox PARC in 1979.",
+    "body": "At Xerox PARC, Alan Kay's team built Smalltalk, an object-oriented language with windows, icons and a mouse. When Steve Jobs saw it on a visit in 1979, it shaped the Apple Lisa and the Macintosh."
+  },
+  {
+    "id": "py-stories-042",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "book",
+    "hook": "C++ started life as \"C with Classes\".",
+    "body": "In 1979 Bjarne Stroustrup, at Bell Labs, added classes to the C language and called it C with Classes. In 1983 it was renamed C++: in C, `++` means \"add one\", so the name says \"one better than C\"."
+  },
+  {
+    "id": "py-stories-043",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "train",
+    "hook": "Java was first named after a tree outside its creator's window.",
+    "body": "James Gosling's team at Sun first called their language Oak, after an oak tree outside his office. The name was already taken, so it became Java, after the coffee, and launched in 1995."
+  },
+  {
+    "id": "py-stories-044",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "star",
+    "hook": "Barbara Liskov won computing's top prize for ideas behind classes.",
+    "body": "In 1968 she became one of the first women in the US to earn a PhD in computer science. Her language CLU, from the 1970s, shaped how classes hide their insides. She won the Turing Award for 2008."
+  },
+  {
+    "id": "py-stories-045",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "bug",
+    "hook": "Java's binary search had a hidden bug for nine years.",
+    "body": "In 2006 Joshua Bloch found it: the middle was worked out as `(low + high) / 2`. With over a billion items, that sum was too big for Java's numbers and turned negative. Python's whole numbers never overflow like that."
+  },
+  {
+    "id": "py-stories-046",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "chai",
+    "hook": "The famous shortest-path algorithm was invented in 20 minutes at a café.",
+    "body": "In 1956 Edsger Dijkstra was shopping in Amsterdam with his fiancée. Resting on a café terrace, he worked out how to find the shortest route between two cities, without pencil or paper. Maps apps still use ideas from it."
+  },
+  {
+    "id": "py-stories-047",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "sparkle",
+    "hook": "A puzzle from 1883 is the classic recursion example.",
+    "body": "In the Tower of Hanoi, invented by mathematician Édouard Lucas, you move a stack of discs between three pegs, never putting a big disc on a small one. To move n discs, move n - 1 out of the way first: recursion."
+  },
+  {
+    "id": "py-stories-048",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "book",
+    "hook": "\"Fibonacci\" numbers were known in India centuries before Fibonacci.",
+    "body": "Indian scholars studying the rhythms of poetry, from Pingala to Virahanka and Hemachandra, counted patterns of short and long beats and found 1, 2, 3, 5, 8, 13… Each is the sum of the two before. Fibonacci wrote about them in 1202.",
+    "mood": "zine"
+  },
+  {
+    "id": "py-stories-049",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "star",
+    "hook": "Donald Knuth pays a reward for every mistake in his books.",
+    "body": "Donald Knuth began The Art of Computer Programming in 1962 and is still writing it. Anyone who finds an error gets $2.56, which he calls one hexadecimal dollar. For years it came as a real cheque, and many winners framed it instead of cashing it."
+  },
+  {
+    "id": "py-stories-050",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "bug",
+    "hook": "Binary search took 16 years to be printed without a bug.",
+    "body": "The idea was published in 1946, but Donald Knuth noted that the first version that worked for every list size appeared only in 1962. Halving sounds simple; getting the edges exactly right is the hard part."
+  },
+  {
+    "id": "py-stories-051",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "squiggle",
+    "hook": "Search Google for recursion and it asks: did you mean recursion?",
+    "body": "For years Google has answered a search for \"recursion\" with a suggestion to search for recursion. Click it, and you land on the same page again. A programmer joke hidden in plain sight."
+  },
+  {
+    "id": "py-stories-052",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "squiggle",
+    "hook": "Removing 11 lines of code once broke thousands of projects.",
+    "body": "In 2016 a programmer took down his tiny package `left-pad` from npm, JavaScript's version of PyPI. Huge projects depended on it without knowing, and their builds failed worldwide until it was put back."
+  },
+  {
+    "id": "py-stories-053",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "The term \"open source\" was coined in 1998.",
+    "body": "Christine Peterson suggested it at a meeting in California, as a clearer name for software whose code anyone can read, change and share. Python, and most of the add-ons on PyPI, are open source."
+  },
+  {
+    "id": "py-stories-054",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "book",
+    "hook": "Reusable code libraries are older than most programming languages.",
+    "body": "In 1951 Maurice Wilkes, David Wheeler and Stanley Gill published the first book on programming. It described a library of ready-made subroutines for the EDSAC computer in Cambridge, so nobody had to rewrite the same steps.",
+    "mood": "zine"
+  },
+  {
+    "id": "py-stories-055",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "speech",
+    "hook": "Programmers fix bugs by explaining their code to a rubber duck.",
+    "body": "The book *The Pragmatic Programmer* (1999) tells of a programmer who kept a rubber duck on the desk and explained the code to it, line by line. Saying each step out loud makes you notice the one that doesn't do what you meant. Any patient listener works.",
+    "mood": "zine"
+  },
+  {
+    "id": "py-stories-056",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "Debugging is twice as hard as writing the code.",
+    "body": "Brian Kernighan, who helped create Unix and the C book, made this point in the 1970s. So if you write code as cleverly as you possibly can, you are not clever enough to debug it. Plain, simple code is easier to fix."
+  },
+  {
+    "id": "py-stories-057",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "rocket",
+    "hook": "A rocket blew up because a number didn't fit.",
+    "body": "In 1996, 37 seconds into its first flight, Europe's Ariane 5 rocket broke apart. Its software, reused from the smaller Ariane 4, squeezed a 64-bit number into a 16-bit space. The faster rocket's number was too big, and the guidance system crashed."
+  },
+  {
+    "id": "py-stories-058",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "rocket",
+    "hook": "A Mars spacecraft was lost over a mix-up of units.",
+    "body": "In 1999 NASA's Mars Climate Orbiter flew too close to Mars and was lost. One team's software gave thruster numbers in pound-force seconds; another team's expected newton-seconds. Nobody's code crashed: it just quietly used the wrong numbers, the hardest kind of bug."
+  },
+  {
+    "id": "py-stories-059",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "bug",
+    "hook": "Old, forgotten code lost a company millions in 45 minutes.",
+    "body": "In 2012, trading firm Knight Capital updated its servers but missed one of eight. On that one, a new setting woke up old code nobody used any more. In 45 minutes it made millions of unwanted trades, losing over $400 million."
+  },
+  {
+    "id": "py-stories-060",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "Naming things is famously one of programming's hardest problems.",
+    "body": "A well-known joke, usually credited to Netscape programmer Phil Karlton: there are only two hard things in computer science, cache invalidation and naming things. A good name saves every future reader a puzzle, so it's worth a minute's thought."
+  },
+  {
+    "id": "py-stories-061",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "heart",
+    "hook": "People who indent with spaces reported higher pay than tab users.",
+    "body": "In 2017, a data scientist at Stack Overflow, David Robinson, looked at their developer survey and found that space users reported higher salaries than tab users. Nobody thinks the spaces caused it, but it made the old tabs-or-spaces argument even louder."
+  },
+  {
+    "id": "py-stories-062",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "rocket",
+    "hook": "A famous testing tool was written on a plane.",
+    "body": "In 1997 Kent Beck and Erich Gamma flew from Zurich to a conference in Atlanta and wrote JUnit on the way, pair programming on a laptop. It became Java's standard testing tool, and Python's own `unittest` was modelled on it.",
+    "mood": "zine"
+  },
+  {
+    "id": "py-stories-063",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "speech",
+    "hook": "Testing can show bugs, but never prove there are none.",
+    "body": "Computer scientist Edsger Dijkstra wrote that around 1970. Ten passing tests only mean those ten cases work. That's why testers hunt for the edges: zero, empty, one, negative, huge. Each one is a fresh chance to catch what you missed."
+  },
+  {
+    "id": "py-stories-064",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "Donald Knuth once warned: I've only proved this code correct.",
+    "body": "In a 1977 note he added: beware of bugs in the above code; I have only proved it correct, not tried it. Even a proof on paper can miss a slip. Running the code, with tests, is how you find out."
+  },
+  {
+    "id": "py-stories-065",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "book",
+    "hook": "The word refactoring caught on thanks to a 1999 book.",
+    "body": "Martin Fowler's *Refactoring* listed dozens of small, safe changes, like *Extract Function* and *Rename Variable*, each keeping behaviour the same. It also spread Kent Beck's phrase *code smell*: a hint, like a very long function, that something deserves a closer look."
+  },
+  {
+    "id": "py-stories-066",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "bug",
+    "hook": "A radiation machine's untested software hurt patients in the 1980s.",
+    "body": "The Therac-25, a cancer treatment machine, gave massive overdoses to at least six patients between 1985 and 1987. Its software had race conditions that showed up only when operators typed quickly, and it had never been properly tested on its own. It changed how safety software is checked."
+  },
+  {
+    "id": "py-stories-067",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "question",
+    "hook": "If it quacks like a duck, Python treats it as one.",
+    "body": "That's duck typing: if it walks like a duck and quacks like a duck, it's a duck. Python doesn't check what kind of thing a value is, only whether it can do what you ask. Call `.upper()`, and anything that has an `.upper()` works. The phrase spread through the Python community around 2000.",
+    "mood": "zine"
+  },
+  {
+    "id": "py-stories-068",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "speech",
+    "hook": "A type hint can be any text. Python won't mind.",
+    "body": "This line runs fine: `def chai(cups: \"how many cups?\"):`. Python stores each hint in the function's `__annotations__`, a little dictionary, then moves on without checking it. Hints are notes, not rules: Python itself never stops a value for having the wrong type."
+  },
+  {
+    "id": "py-stories-069",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "arrow",
+    "hook": "You don't have to add type hints everywhere at once.",
+    "body": "Adding hints one function at a time is called gradual typing, a name Jeremy Siek and Walid Taha gave the idea in 2006. By default, mypy doesn't check inside a function that has no hints at all. So a big project can start with one function and grow from there."
+  },
+  {
+    "id": "py-stories-070",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "speech",
+    "mood": "zine",
+    "hook": "The way most text is stored was sketched on a placemat.",
+    "body": "In September 1992, Ken Thompson and Rob Pike designed UTF-8, reportedly on a placemat in a New Jersey diner. It turns each character into bytes, small chunks of memory. An English letter takes 1 byte, but ₹ takes 3. In Python, `len(\"₹\")` is 1 character; `len(\"₹\".encode())` is 3 bytes.",
+    "note": "one character, three bytes"
+  },
+  {
+    "id": "py-stories-071",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "question",
+    "hook": "Instagram once switched off a piece of Python on purpose.",
+    "body": "Python's garbage collector finds objects stuck pointing at each other in a loop, and frees them. In 2017, Instagram's engineers wrote that turning it off on their servers made them about 10% more efficient. That was their measurement, for their servers. In your own code, leave it on."
+  },
+  {
+    "id": "py-stories-072",
+    "type": "fact",
+    "topic": "stories",
+    "level": 2,
+    "doodle": "question",
+    "mood": "zine",
+    "hook": "This surprise trips up so many people, Python answers it officially.",
+    "body": "Write `def add(item, bag=[])` and that empty list is made once, when the function is defined. Every call without a bag shares the same list, so items pile up. Python's official Programming FAQ (frequently asked questions) has an entry for it: \"Why are default values shared between objects?\"",
+    "note": "you're not alone"
+  },
+  {
+    "id": "py-stories-073",
+    "type": "fact",
+    "topic": "stories",
+    "level": 2,
+    "doodle": "sparkle",
+    "hook": "Python keeps small numbers ready-made, from -5 up to 256.",
+    "body": "CPython, the usual Python you download, keeps one ready-made object for each whole number from -5 to 256, and reuses it. That's why two names set to `7` often point at the very same object. Python's C API docs (for people extending Python in C) describe this. So compare numbers with `==`, not `is`."
+  },
+  {
+    "id": "py-stories-074",
+    "type": "fact",
+    "topic": "stories",
+    "level": 2,
+    "doodle": "squiggle",
+    "mood": "zine",
+    "hook": "In Python 2, `range(1000000)` built a million numbers at once.",
+    "body": "Python 2's `range()` made a whole list, every number stored in memory. For numbers handed out one at a time, you used `xrange()`. `map()`, `zip()` and `filter()` built whole lists too. Python 3.0, in 2008, made them all lazy: each value is made only when it's needed.",
+    "note": "lazy is good here"
+  },
+  {
+    "id": "py-stories-075",
+    "type": "fact",
+    "topic": "stories",
+    "level": 2,
+    "doodle": "tick",
+    "hook": "Python 3 gave one magic method a much clearer name.",
+    "body": "A magic method is a special name, wrapped in double underscores, that Python calls for you. When Python checks whether an object counts as true, like in `if basket:`, it looks for the object's `__bool__` method. In Python 2, that one was called `__nonzero__`. Python 3 renamed it `__bool__`."
+  },
+  {
+    "id": "py-stories-076",
+    "type": "fact",
+    "topic": "stories",
+    "level": 2,
+    "doodle": "sparkle",
+    "mood": "zine",
+    "hook": "The rulebook behind 0.1 + 0.2 was written in 1985.",
+    "body": "A floating-point number is a number with a decimal point, stored in binary (just 0s and 1s). IEEE 754, the standard for storing them, came out in 1985. William Kahan led the work, and won the 1989 Turing Award for his work on numbers in computers. It's why `0.1 + 0.2` gives `0.30000000000000004` in Python and most other languages.",
+    "note": "same surprise everywhere"
+  },
+  {
+    "id": "py-stories-077",
+    "type": "fact",
+    "topic": "stories",
+    "level": 2,
+    "hook": "A tiny error in one number grew for 100 hours.",
+    "body": "On 25 February 1991, in the Gulf War, a Patriot missile battery at Dhahran, Saudi Arabia, failed to stop an incoming Scud missile. 28 American soldiers died. The system counted time in tenths of a second, and 0.1 can't be stored exactly in binary. After about 100 hours running, the error had grown to about a third of a second."
+  },
+  {
+    "id": "py-stories-078",
+    "type": "fact",
+    "topic": "stories",
+    "level": 2,
+    "doodle": "arrow",
+    "mood": "zine",
+    "hook": "A stock index kept sinking because its decimals were chopped off.",
+    "body": "The Vancouver Stock Exchange started a new index at 1000.000 in January 1982. Each time it was recalculated, the value was cut off to three decimal places, never rounded. The tiny losses piled up. By November 1983 it read about 524.811, when the right value was about 1098.892. The fix: recalculate it properly.",
+    "note": "cut off, not rounded"
+  },
+  {
+    "id": "py-stories-079",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "speech",
+    "hook": "Why is the letter A number 65? Blame 1963.",
+    "body": "ASCII, published in 1963, gave 128 characters a number each: letters, digits and symbols. That's where `ord(\"A\") == 65` comes from. Later, Unicode, the giant list that numbers every character in the world, kept those same first 128 numbers. So plain English text is the same in both.",
+    "note": "A has been 65 since 1963"
+  },
+  {
+    "id": "py-stories-080",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "heart",
+    "hook": "Hundreds of emoji joined the world's big list of characters in 2010.",
+    "body": "Unicode is the list that gives every letter, digit and symbol its own number. A few smileys like ☺ were already in it, but version 6.0, in 2010, added emoji by the hundred. Each one is a character with its own number, just like `A` is 65. That's why Python's `ord()` works on emoji too."
+  },
+  {
+    "id": "py-stories-081",
+    "type": "fact",
+    "topic": "stories",
+    "level": 1,
+    "doodle": "star",
+    "mood": "zine",
+    "hook": "A famous art museum collects 176 tiny phone pictures.",
+    "body": "In 1999, Shigetaka Kurita designed 176 emoji for NTT DoCoMo, a Japanese phone company. They became one of the earliest and most famous emoji sets. In 2016, New York's Museum of Modern Art, known as MoMA, added the whole set to its collection.",
+    "note": "emoji in a museum"
+  }
+]

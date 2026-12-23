@@ -1,0 +1,138 @@
+[
+  {
+    "id": "net-chat-001",
+    "type": "syntax",
+    "topic": "chat",
+    "level": 3,
+    "hook": "A chat server starts by opening a door.",
+    "series": "chat",
+    "note": "port 0 = any free door",
+    "code": "import socket\nme = (\"127.0.0.1\", 0)\nsrv = socket.create_server(me)\nip, port = srv.getsockname()\nprint(\"listening on\", ip)",
+    "output": "listening on 127.0.0.1",
+    "body": "Ravi's chat begins here. `create_server` makes a listening socket (an address plus a port, as in Ports & sockets) that answers the door. Port 0 asks the system for any free port. `getsockname()` gives back the pair (address, port), split here into two names. The port changes every run, so we print only the address."
+  },
+  {
+    "id": "net-chat-002",
+    "type": "predict",
+    "topic": "chat",
+    "level": 3,
+    "hook": "Asha knocks and the server picks up. Who's calling?",
+    "series": "chat",
+    "code": "import socket\nme = (\"127.0.0.1\", 0)\nsrv = socket.create_server(me)\nasha = socket.socket()\nasha.connect(srv.getsockname())\nconn, who = srv.accept()\nprint(who[0])",
+    "added": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "options": [
+      "127.0.0.1",
+      "asha",
+      "Error"
+    ],
+    "answer": "127.0.0.1",
+    "explanation": "accept hands the server a new socket for this one call, plus the caller's address. Asha dialled 127.0.0.1, the computer's own loopback address, so her call comes from 127.0.0.1 too.",
+    "body": "`conn` is Ravi's end of the line to Asha; `srv` keeps listening. `who` is a pair (address, port), so `who[0]` is the address. The server sees an address, never a name like \"asha\". Here one program plays both Ravi and Asha; in real life they'd be two computers."
+  },
+  {
+    "id": "net-chat-003",
+    "type": "bug",
+    "topic": "chat",
+    "level": 3,
+    "hook": "Asha says hi, and the program crashes. Which line?",
+    "series": "chat",
+    "code": "from socket import socketpair\nconn, asha = socketpair()\nasha.sendall(b\"hi ravi\")\nasha.sendall(\"chai at 5?\")\nprint(conn.recv(1024))",
+    "fix": "from socket import socketpair\nconn, asha = socketpair()\nasha.sendall(b\"hi ravi\")\nasha.sendall(b\"chai at 5?\")\nprint(conn.recv(1024))",
+    "error": "TypeError",
+    "explanation": "Sockets carry bytes, not text. Line 3 has the b that turns \"hi ravi\" into bytes; line 4 forgot it, so sendall refuses plain text.",
+    "body": "From here, `socketpair()` stands in for the setup from parts 1 and 2 (the server, connect and accept): it hands you both ends of a ready connection in one line. `conn` is Ravi's end, `asha` is Asha's."
+  },
+  {
+    "id": "net-chat-004",
+    "type": "predict",
+    "topic": "chat",
+    "level": 3,
+    "hook": "Ravi's server reads the message. What does it print?",
+    "series": "chat",
+    "code": "from socket import socketpair\nconn, asha = socketpair()\nasha.sendall(b\"hi ravi\")\ngot = conn.recv(1024)\nprint(got)\nprint(got.decode())",
+    "added": [
+      4,
+      5,
+      6
+    ],
+    "options": [
+      "b'hi ravi'\nhi ravi",
+      "hi ravi\nhi ravi",
+      "b'hi ravi'\nb'hi ravi'"
+    ],
+    "answer": "b'hi ravi'\nhi ravi",
+    "explanation": "recv hands over raw bytes, which print shows with a b in front. decode turns them back into text a person can read.",
+    "body": "`recv` reads what has arrived at Ravi's end of the line. (The 1024? A size limit. A card after this series explains it.)"
+  },
+  {
+    "id": "net-chat-005",
+    "type": "predict",
+    "topic": "chat",
+    "level": 3,
+    "hook": "Ravi answers on the same line. What's the chat log?",
+    "series": "chat",
+    "code": "from socket import socketpair\nconn, asha = socketpair()\nasha.sendall(b\"asha: chai?\")\nprint(conn.recv(1024).decode())\nconn.sendall(b\"ravi: at 5!\")\nprint(asha.recv(1024).decode())",
+    "added": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "options": [
+      "asha: chai?\nravi: at 5!",
+      "asha: chai?\nError",
+      "ravi: at 5!\nasha: chai?"
+    ],
+    "answer": "asha: chai?\nravi: at 5!",
+    "explanation": "A connection carries bytes both ways, so Ravi replies on the very socket he read from. Each message starts with its sender's name: a chat log."
+  },
+  {
+    "id": "net-chat-006",
+    "type": "syntax",
+    "topic": "chat",
+    "level": 3,
+    "hook": "Now run the whole chat yourself: one tiny program.",
+    "series": "chat",
+    "tags": [
+      "try-it"
+    ],
+    "code": "import socket\nme = (\"127.0.0.1\", 0)\nsrv = socket.create_server(me)\nasha = socket.socket()\nasha.connect(srv.getsockname())\nconn, who = srv.accept()\nasha.sendall(b\"asha: chai?\")\nprint(conn.recv(1024).decode())\nconn.sendall(b\"ravi: at 5!\")\nprint(asha.recv(1024).decode())\nasha.close()\nprint(\"left:\", conn.recv(1024))",
+    "added": [
+      11,
+      12
+    ],
+    "output": "asha: chai?\nravi: at 5!\nleft: b''",
+    "body": "Type it into a file and run it. Ravi's server opens a door, Asha connects, and they swap one message each, every one starting with its sender's name. When Asha hangs up, Ravi's `recv` gets empty bytes, `b''`: that's how a server knows someone left. Then add a third message before Asha hangs up."
+  },
+  {
+    "id": "net-chat-007",
+    "type": "truefalse",
+    "topic": "chat",
+    "level": 3,
+    "hook": "Send twice, and both messages can arrive in one read.",
+    "answer": "True",
+    "explanation": "TCP carries one long stream of bytes, not separate messages. So chat programs mark where each message ends, often with a newline.",
+    "proof": "import socket\nsrv = socket.create_server((\"127.0.0.1\", 0))\nasha = socket.create_connection(srv.getsockname())\nconn, _ = srv.accept()\nasha.sendall(b\"hi\")\nasha.sendall(b\" ravi\")\nprint(conn.recv(1024) == b\"hi ravi\")",
+    "source": "RFC 9293, section 2.2 (TCP is a byte-stream service)"
+  },
+  {
+    "id": "net-chat-008",
+    "type": "quiz",
+    "topic": "chat",
+    "level": 3,
+    "hook": "recv(1024): what is the 1024 for?",
+    "options": [
+      "The most bytes to read at once",
+      "Exactly how many bytes to wait for",
+      "The port to listen on"
+    ],
+    "answer": "The most bytes to read at once",
+    "explanation": "recv returns whatever has arrived, up to that many bytes. A 2-byte \"hi\" comes back as 2 bytes, not 1,024.",
+    "proof": "import socket\na, b = socket.socketpair()\na.sendall(b\"hi\")\nsmall = b.recv(1024)\na.sendall(b\"x\" * 3000)\nbig = b.recv(1024)\nok = len(small) == 2 and len(big) == 1024\nprint(\"The most bytes to read at once\" if ok else \"?\")"
+  }
+]

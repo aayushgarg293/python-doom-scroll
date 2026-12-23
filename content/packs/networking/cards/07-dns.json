@@ -1,0 +1,305 @@
+[
+  {
+    "id": "net-dns-001",
+    "type": "quiz",
+    "topic": "dns",
+    "level": 2,
+    "hook": "You type chai.example. What does your computer need first?",
+    "options": [
+      "Its IP address",
+      "Its password",
+      "Its owner's name",
+      "A faster cable"
+    ],
+    "answer": "Its IP address",
+    "explanation": "Packets travel by address, not by name, so the name must be turned into an IP address first.",
+    "source": "RFC 1034, section 2 (DNS maps names to addresses)"
+  },
+  {
+    "id": "net-dns-002",
+    "type": "syntax",
+    "topic": "dns",
+    "level": 2,
+    "hook": "DNS is the internet's phone book. Here's a tiny one.",
+    "code": "book = {\n    \"chai.example\": \"203.0.113.7\",\n    \"dosa.example\": \"192.0.2.4\",\n}\nprint(book[\"chai.example\"])",
+    "output": "203.0.113.7",
+    "body": "People remember names; computers need numbers. **DNS**, the Domain Name System, turns names into IP addresses. The real one isn't one dictionary on one computer: it's spread across millions of servers worldwide.",
+    "source": "RFC 1034, section 2"
+  },
+  {
+    "id": "net-dns-003",
+    "type": "syntax",
+    "topic": "dns",
+    "level": 2,
+    "hook": "Ask your computer to look up a name, for real.",
+    "code": "import socket\nname = \"localhost\"\nprint(socket.gethostbyname(name))",
+    "output": "127.0.0.1",
+    "body": "`gethostbyname` turns a name into an address, the same lookup your browser does. `localhost` is answered by your own computer, so this works even offline.",
+    "source": "RFC 6761, section 6.3 (localhost always means this computer)"
+  },
+  {
+    "id": "net-dns-004",
+    "type": "quiz",
+    "topic": "dns",
+    "level": 2,
+    "hook": "Before asking DNS, your computer checks a little file. Its name?",
+    "options": [
+      "hosts",
+      "cookies",
+      "history",
+      "passwords"
+    ],
+    "answer": "hosts",
+    "explanation": "The hosts file lists names and addresses by hand. It's a leftover from before DNS existed, and it's usually checked before DNS.",
+    "body": "On Linux and Mac it's `/etc/hosts`; Windows has one too. It's where `localhost` gets its 127.0.0.1.",
+    "source": "RFC 952 (the host table format); the hosts(5) manual page"
+  },
+  {
+    "id": "net-dns-005",
+    "type": "quiz",
+    "topic": "dns",
+    "level": 2,
+    "hook": "Who answers your computer's DNS question?",
+    "options": [
+      "A resolver, often your internet provider's",
+      "The website itself",
+      "Your browser history",
+      "Your Wi-Fi password"
+    ],
+    "answer": "A resolver, often your internet provider's",
+    "explanation": "Your computer asks a resolver, which does the legwork with other DNS servers and hands back the address.",
+    "source": "RFC 1034, section 2.4 (resolvers)"
+  },
+  {
+    "id": "net-dns-006",
+    "type": "order",
+    "topic": "dns",
+    "level": 2,
+    "hook": "Tap the stops a DNS question makes, in order.",
+    "code": "asked = [\"resolver\"]\nasked.append(\"root\")\nasked.append(\".example servers\")\nprint(\" -> \".join(asked))",
+    "output": "resolver -> root -> .example servers",
+    "explanation": "Your resolver asks a root server, which points it to the .example servers, which know chai.example's address.",
+    "source": "RFC 1034, section 5.3.3 (how a resolver follows referrals)"
+  },
+  {
+    "id": "net-dns-007",
+    "type": "quiz",
+    "topic": "dns",
+    "level": 2,
+    "hook": "At the top of DNS sit the root servers. How many names?",
+    "options": [
+      "1",
+      "13",
+      "100",
+      "1000"
+    ],
+    "answer": "13",
+    "explanation": "There are 13 root server names, a.root-servers.net to m.root-servers.net.",
+    "source": "IANA, Root Servers list (a.root-servers.net to m.root-servers.net)"
+  },
+  {
+    "id": "net-dns-008",
+    "type": "truefalse",
+    "topic": "dns",
+    "level": 2,
+    "hook": "There are only 13 root server machines in the whole world.",
+    "answer": "False",
+    "explanation": "13 names, but each is copied onto many machines in many countries. Your question goes to the nearest copy.",
+    "source": "root-servers.org (the 13 root servers run as many copies worldwide)"
+  },
+  {
+    "id": "net-dns-009",
+    "type": "quiz",
+    "topic": "dns",
+    "level": 2,
+    "hook": "In chai.example, which part is the top-level domain?",
+    "options": [
+      ".example",
+      "chai",
+      "chai.example",
+      "www"
+    ],
+    "answer": ".example",
+    "explanation": "The top-level domain is the last part, like .com, .in or .org. Here it's .example.",
+    "proof": "name = \"chai.example\"\nprint(\".\" + name.split(\".\")[-1])"
+  },
+  {
+    "id": "net-dns-010",
+    "type": "predict",
+    "topic": "dns",
+    "level": 2,
+    "hook": "DNS reads names from right to left. Watch.",
+    "code": "name = \"menu.chai.example\"\nprint(name.split(\".\")[::-1])",
+    "options": [
+      "['example', 'chai', 'menu']",
+      "['menu', 'chai', 'example']",
+      "menu.chai.example"
+    ],
+    "answer": "['example', 'chai', 'menu']",
+    "explanation": "[::-1] reverses the list. DNS looks names up in that order: example first, then chai, then menu.",
+    "body": "Names form a tree. The root sits at the top, `.example` hangs off it, `chai` off that, and `menu` off `chai`.",
+    "source": "RFC 1034, section 3.1 (the domain name space is a tree)"
+  },
+  {
+    "id": "net-dns-011",
+    "type": "quiz",
+    "topic": "dns",
+    "level": 2,
+    "hook": "Why does a site's address come back faster the second time?",
+    "options": [
+      "The answer was remembered",
+      "The site moved closer",
+      "Your Wi-Fi warmed up"
+    ],
+    "answer": "The answer was remembered",
+    "explanation": "Resolvers and your computer keep answers in a cache for as long as the record's TTL, its time to live, allows.",
+    "source": "RFC 1035, section 3.2.1 (TTL); RFC 1034, section 3.6"
+  },
+  {
+    "id": "net-dns-012",
+    "type": "predict",
+    "topic": "dns",
+    "level": 2,
+    "hook": "A DNS answer has a TTL of 3600 seconds. How many minutes?",
+    "code": "ttl = 3600\nprint(ttl // 60)",
+    "options": [
+      "1",
+      "36",
+      "60",
+      "3600"
+    ],
+    "answer": "60",
+    "explanation": "3600 seconds ÷ 60 = 60 minutes. For an hour, that answer can be reused without asking again."
+  },
+  {
+    "id": "net-dns-013",
+    "type": "truefalse",
+    "topic": "dns",
+    "level": 2,
+    "hook": "When a site changes address, everyone sees it instantly.",
+    "answer": "False",
+    "explanation": "Old answers sit in caches until their TTL runs out, so some people reach the old address for a while.",
+    "source": "RFC 1034, section 3.6 (cached records live for their TTL)"
+  },
+  {
+    "id": "net-dns-014",
+    "type": "quiz",
+    "topic": "dns",
+    "level": 2,
+    "hook": "Which DNS record holds an IPv4 address?",
+    "options": [
+      "A",
+      "AAAA",
+      "MX",
+      "CNAME"
+    ],
+    "answer": "A",
+    "explanation": "An A record (A for address) maps a name to an IPv4 address.",
+    "source": "RFC 1035, section 3.4.1 (A record)"
+  },
+  {
+    "id": "net-dns-015",
+    "type": "quiz",
+    "topic": "dns",
+    "level": 2,
+    "hook": "AAAA records hold which kind of address?",
+    "options": [
+      "IPv6",
+      "IPv4",
+      "Email",
+      "A nickname"
+    ],
+    "answer": "IPv6",
+    "explanation": "AAAA holds an IPv6 address. Four As, because IPv6 addresses are four times as long as IPv4's.",
+    "source": "RFC 3596 (the AAAA record)"
+  },
+  {
+    "id": "net-dns-016",
+    "type": "quiz",
+    "topic": "dns",
+    "level": 2,
+    "hook": "Which record says where a domain's email should go?",
+    "options": [
+      "MX",
+      "A",
+      "AAAA",
+      "CNAME"
+    ],
+    "answer": "MX",
+    "explanation": "MX stands for mail exchange: it names the server that accepts email for the domain.",
+    "source": "RFC 1035, section 3.3.9 (MX record)"
+  },
+  {
+    "id": "net-dns-017",
+    "type": "quiz",
+    "topic": "dns",
+    "level": 2,
+    "hook": "www.chai.example is another name for chai.example. Which record?",
+    "options": [
+      "CNAME",
+      "A",
+      "MX",
+      "AAAA"
+    ],
+    "answer": "CNAME",
+    "explanation": "A CNAME (canonical name) says \"this name is an alias: go and look up that one instead\".",
+    "source": "RFC 1035, section 3.3.1 (CNAME record)"
+  },
+  {
+    "id": "net-dns-018",
+    "type": "truefalse",
+    "topic": "dns",
+    "level": 2,
+    "hook": "One name can point to several IP addresses.",
+    "answer": "True",
+    "explanation": "A name can have many A records. Big sites use this to spread visitors across several servers.",
+    "source": "RFC 1034, section 3.6 (a name can own several records of one type)"
+  },
+  {
+    "id": "net-dns-019",
+    "type": "fact",
+    "topic": "dns",
+    "level": 2,
+    "hook": "Each part of a website name can be 63 characters, max.",
+    "body": "DNS splits names at the dots, and each part (a **label**) can hold up to 63 characters. Python refuses a longer one when it turns the name into DNS form.",
+    "proof": "ok = (\"a\" * 63 + \".example\").encode(\"idna\")\ntry:\n    (\"a\" * 64 + \".example\").encode(\"idna\")\n    print(False)\nexcept UnicodeError:\n    print(True)",
+    "source": "RFC 1035, section 2.3.4 (labels of 63 octets or less)"
+  },
+  {
+    "id": "net-dns-020",
+    "type": "quiz",
+    "topic": "dns",
+    "level": 2,
+    "hook": "Your browser says NXDOMAIN. What went wrong?",
+    "options": [
+      "That name doesn't exist",
+      "The site is slow",
+      "Your password expired",
+      "The page moved"
+    ],
+    "answer": "That name doesn't exist",
+    "explanation": "NXDOMAIN means \"non-existent domain\": DNS looked and found no such name. Often it's a typo.",
+    "source": "RFC 1035, section 4.1.1 (RCODE 3, name error); RFC 8020 (NXDOMAIN)"
+  },
+  {
+    "id": "net-dns-021",
+    "type": "bug",
+    "topic": "dns",
+    "level": 2,
+    "hook": "The lookup fails. Tap the line with the typo.",
+    "code": "book = {\n    \"chai.example\": \"203.0.113.7\",\n}\nsite = \"chia.example\"\nprint(book[site])",
+    "fix": "book = {\n    \"chai.example\": \"203.0.113.7\",\n}\nsite = \"chai.example\"\nprint(book[site])",
+    "error": "KeyError",
+    "explanation": "chia isn't chai. A name has to match exactly, so a typo finds nothing; a real DNS lookup would answer NXDOMAIN."
+  },
+  {
+    "id": "net-dns-022",
+    "type": "truefalse",
+    "topic": "dns",
+    "level": 2,
+    "hook": "CHAI.EXAMPLE and chai.example are the same name to DNS.",
+    "answer": "True",
+    "explanation": "DNS ignores capital letters in names, so both lead to the same address.",
+    "source": "RFC 4343 (DNS names are case-insensitive)"
+  }
+]

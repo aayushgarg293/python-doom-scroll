@@ -1,0 +1,393 @@
+[
+  {
+    "id": "py-comparisons-001",
+    "type": "syntax",
+    "topic": "comparisons",
+    "level": 1,
+    "doodle": "tick",
+    "hook": "Python has a two-word answer for every yes-or-no question.",
+    "code": "print(True)\nprint(False)",
+    "output": "True\nFalse",
+    "body": "`True` and `False` are values, just like `5` or `\"chai\"`. Python calls them **booleans** (or `bool` for short): values that can only ever be yes or no. No quotes needed, and they always start with a capital letter."
+  },
+  {
+    "id": "py-comparisons-002",
+    "type": "predict",
+    "topic": "comparisons",
+    "level": 1,
+    "hook": "One small letter, and Python forgets what true means.",
+    "note": "capital T!",
+    "code": "is_raining = true\nprint(is_raining)",
+    "error": "NameError",
+    "options": [
+      "true",
+      "True",
+      "is_raining",
+      "Error"
+    ],
+    "answer": "Error",
+    "explanation": "Python only knows True with a capital T. Lowercase true looks like a variable name nobody created, so you get a NameError."
+  },
+  {
+    "id": "py-comparisons-003",
+    "type": "syntax",
+    "topic": "comparisons",
+    "level": 1,
+    "doodle": "question",
+    "hook": "Two equals signs ask a question instead of storing.",
+    "code": "print(5 == 5)\nprint(5 == 7)",
+    "output": "True\nFalse",
+    "body": "`==` asks \"are these two equal?\" and Python answers with `True` or `False`. Don't mix it up with a single `=`, which *stores* a value in a variable. One sign stores, two signs ask."
+  },
+  {
+    "id": "py-comparisons-004",
+    "type": "predict",
+    "topic": "comparisons",
+    "level": 1,
+    "doodle": "chai",
+    "hook": "The chai costs 10. Python, is it 12?",
+    "code": "chai_price = 10\nprint(chai_price == 12)",
+    "options": [
+      "True",
+      "False",
+      "12",
+      "Error"
+    ],
+    "answer": "False",
+    "explanation": "== only checks; it doesn't change anything. 10 is not equal to 12, so Python prints False, and chai_price is still 10."
+  },
+  {
+    "id": "py-comparisons-005",
+    "type": "quiz",
+    "topic": "comparisons",
+    "level": 1,
+    "hook": "One equals sign or two? They do totally different jobs.",
+    "options": [
+      "= stores a value, == checks if equal",
+      "They do exactly the same job",
+      "== stores a value, = checks if equal",
+      "== is just a stronger ="
+    ],
+    "answer": "= stores a value, == checks if equal",
+    "explanation": "A single = puts a value into a variable. A double == compares two values and answers True or False."
+  },
+  {
+    "id": "py-comparisons-006",
+    "type": "predict",
+    "topic": "comparisons",
+    "level": 1,
+    "hook": "Ask the question with one equals sign. Does Python understand?",
+    "note": "two equals signs!",
+    "code": "print(5 = 5)",
+    "error": "SyntaxError",
+    "options": [
+      "True",
+      "5",
+      "False",
+      "Error"
+    ],
+    "answer": "Error",
+    "explanation": "A single = means \"store\", and you can't store anything inside print(). Python stops with a SyntaxError before running.",
+    "body": "Python is kind here: its error message even asks *perhaps you meant \"==\"?* Read error messages slowly. They often tell you the fix."
+  },
+  {
+    "id": "py-comparisons-007",
+    "type": "truefalse",
+    "topic": "comparisons",
+    "level": 1,
+    "hook": "In Python, 5 == 5.0 is True.",
+    "answer": "True",
+    "explanation": "5 and 5.0 are the same amount, so they count as equal. One is a whole number, one is a decimal, but == compares the value.",
+    "proof": "print(5 == 5.0)"
+  },
+  {
+    "id": "py-comparisons-008",
+    "type": "predict",
+    "topic": "comparisons",
+    "level": 1,
+    "doodle": "train",
+    "hook": "An exclamation mark that means \"not\". What does this print?",
+    "code": "train = \"Rajdhani\"\nprint(train != \"Shatabdi\")",
+    "options": [
+      "True",
+      "False",
+      "Rajdhani",
+      "Error"
+    ],
+    "answer": "True",
+    "explanation": "!= means \"not equal\". Rajdhani is not Shatabdi, so the answer to \"are they different?\" is True.",
+    "body": "Read `!=` out loud as \"is not equal to\". It's the exact opposite of `==`: whenever `==` says `True`, `!=` says `False`, and the other way round."
+  },
+  {
+    "id": "py-comparisons-009",
+    "type": "syntax",
+    "topic": "comparisons",
+    "level": 1,
+    "doodle": "cricket",
+    "hook": "Is 82 bigger than 50? Python can tell you.",
+    "code": "virat_runs = 82\nprint(virat_runs > 50)\nprint(virat_runs < 50)",
+    "output": "True\nFalse",
+    "body": "`>` means \"greater than\" and `<` means \"less than\", just like in school maths. A trick to remember: the wide open side always faces the bigger number."
+  },
+  {
+    "id": "py-comparisons-010",
+    "type": "predict",
+    "topic": "comparisons",
+    "level": 1,
+    "hook": "Exactly 40 marks. Does that count as more than 40?",
+    "note": "40 isn't more than 40",
+    "code": "exam_marks = 40\nprint(exam_marks > 40)",
+    "options": [
+      "True",
+      "False",
+      "40",
+      "Error"
+    ],
+    "answer": "False",
+    "explanation": "> means strictly bigger. 40 is equal to 40, not bigger, so the answer is False.",
+    "body": "To include the number itself, add an equals sign: `>=` means \"greater than or equal to\", and `<=` means \"less than or equal to\". So `exam_marks >= 40` would be `True`."
+  },
+  {
+    "id": "py-comparisons-011",
+    "type": "truefalse",
+    "topic": "comparisons",
+    "level": 1,
+    "hook": "You can write => instead of >= in Python.",
+    "answer": "False",
+    "explanation": "The order matters: the arrow comes first, then the equals sign. >= works, but => makes Python stop with a SyntaxError.",
+    "proof": "try:\n    compile(\"print(5 => 3)\", \"card\", \"exec\")\n    print(True)\nexcept SyntaxError:\n    print(False)"
+  },
+  {
+    "id": "py-comparisons-012",
+    "type": "syntax",
+    "topic": "comparisons",
+    "level": 1,
+    "hook": "Save Python's yes-or-no answer in a variable for later.",
+    "code": "age = 19\ncan_vote = age >= 18\nprint(can_vote)",
+    "output": "True",
+    "body": "Python works out the right side first: is 19 at least 18? Yes, so `True`. Then the `=` stores that `True` in `can_vote`. Names like `can_vote` or `is_open` read like a question, which makes your code easy to follow."
+  },
+  {
+    "id": "py-comparisons-013",
+    "type": "quiz",
+    "topic": "comparisons",
+    "level": 1,
+    "hook": "Which symbol asks \"are these two different?\"",
+    "options": [
+      "!=",
+      "=!",
+      "==",
+      "<>"
+    ],
+    "answer": "!=",
+    "explanation": "!= means \"not equal\". The exclamation mark comes first, then the equals sign."
+  },
+  {
+    "id": "py-comparisons-014",
+    "type": "predict",
+    "topic": "comparisons",
+    "level": 1,
+    "doodle": "chai",
+    "hook": "Same word, one capital letter. Equal or not?",
+    "note": "look at the C",
+    "code": "drink = \"Chai\"\nprint(drink == \"chai\")",
+    "options": [
+      "True",
+      "False",
+      "Chai",
+      "Error"
+    ],
+    "answer": "False",
+    "explanation": "For Python, capital C and small c are different letters. So \"Chai\" and \"chai\" are not equal.",
+    "body": "This trips up real apps: a user types \"Chai\" but your code checks for \"chai\". A common fix is `.lower()` first, so `drink.lower() == \"chai\"` is `True`."
+  },
+  {
+    "id": "py-comparisons-015",
+    "type": "truefalse",
+    "topic": "comparisons",
+    "level": 1,
+    "hook": "In Python, \"5\" == 5 is True.",
+    "answer": "False",
+    "explanation": "The quotes make \"5\" text, while 5 is a number. Text and numbers are never equal, even when they look the same.",
+    "proof": "print(\"5\" == 5)"
+  },
+  {
+    "id": "py-comparisons-016",
+    "type": "predict",
+    "topic": "comparisons",
+    "level": 2,
+    "hook": "You type 90. Python says it isn't 90?",
+    "code": "marks = input()\nprint(marks == 90)",
+    "stdin": "90",
+    "options": [
+      "True",
+      "False",
+      "90",
+      "Error"
+    ],
+    "answer": "False",
+    "explanation": "input() always gives back text, so marks is \"90\", not the number 90. Text and numbers are never equal.",
+    "body": "The fix is to convert first: `int(input()) == 90` gives `True`. Whenever you compare something the user typed with a number, turn it into a number before you compare."
+  },
+  {
+    "id": "py-comparisons-017",
+    "type": "predict",
+    "topic": "comparisons",
+    "level": 1,
+    "hook": "Can one word be smaller than another word?",
+    "code": "print(\"apple\" < \"banana\")",
+    "options": [
+      "True",
+      "False",
+      "Error"
+    ],
+    "answer": "True",
+    "explanation": "Python compares words in dictionary order. \"apple\" comes before \"banana\", so it counts as smaller.",
+    "body": "Python checks letter by letter, starting with the first. *a* comes before *b*, so it's decided right away. Keep it to all-lowercase words for now: capital letters follow different rules."
+  },
+  {
+    "id": "py-comparisons-018",
+    "type": "truefalse",
+    "topic": "comparisons",
+    "level": 1,
+    "hook": "In Python, 0.1 + 0.2 == 0.3 is True.",
+    "answer": "False",
+    "explanation": "Remember the decimal surprise? 0.1 + 0.2 gives 0.30000000000000004, which is a tiny bit off from 0.3, so they aren't equal.",
+    "proof": "print(0.1 + 0.2 == 0.3)",
+    "body": "When comparing decimals, round first: `round(0.1 + 0.2, 2) == 0.3` is `True`."
+  },
+  {
+    "id": "py-comparisons-019",
+    "type": "syntax",
+    "topic": "comparisons",
+    "level": 1,
+    "doodle": "train",
+    "hook": "Ticket and seat? Python checks both before saying yes.",
+    "code": "has_ticket = True\nhas_seat = False\nprint(has_ticket and has_seat)",
+    "output": "False",
+    "body": "`and` gives `True` only when **both** sides are `True`. You have a ticket but no seat, so the whole answer is `False`. One missing piece is enough to say no."
+  },
+  {
+    "id": "py-comparisons-020",
+    "type": "predict",
+    "topic": "comparisons",
+    "level": 1,
+    "hook": "No card, but cash in your pocket. Can you pay?",
+    "code": "has_card = False\nhas_cash = True\nprint(has_card or has_cash)",
+    "options": [
+      "True",
+      "False",
+      "Error"
+    ],
+    "answer": "True",
+    "explanation": "or gives True when at least one side is True. Cash is enough, so you can pay.",
+    "body": "`or` only says `False` when **both** sides are `False`. Compare it with `and`, which needs both sides to be `True`."
+  },
+  {
+    "id": "py-comparisons-021",
+    "type": "predict",
+    "topic": "comparisons",
+    "level": 1,
+    "hook": "One little word flips the answer around.",
+    "code": "is_raining = False\nprint(not is_raining)",
+    "options": [
+      "True",
+      "False",
+      "not False",
+      "Error"
+    ],
+    "answer": "True",
+    "explanation": "not turns True into False and False into True. It isn't raining, so \"not raining\" is True.",
+    "body": "`not` reads like plain English. `not is_raining` is a handy way to ask \"is it dry?\" without making a new variable."
+  },
+  {
+    "id": "py-comparisons-022",
+    "type": "quiz",
+    "topic": "comparisons",
+    "level": 1,
+    "hook": "Which word needs both sides to be True?",
+    "options": [
+      "and",
+      "or",
+      "not",
+      "=="
+    ],
+    "answer": "and",
+    "explanation": "and says True only when both sides are True. or is happy with just one, and not flips a single value."
+  },
+  {
+    "id": "py-comparisons-023",
+    "type": "syntax",
+    "topic": "comparisons",
+    "level": 1,
+    "doodle": "chai",
+    "hook": "Is one word hiding inside another? Just ask with in.",
+    "code": "order = \"masala chai\"\nprint(\"chai\" in order)",
+    "output": "True",
+    "body": "`in` checks whether some text appears anywhere inside other text. It answers `True` or `False`. Handy for searching: is \"chai\" in the order? Is \"@\" in the email address?"
+  },
+  {
+    "id": "py-comparisons-024",
+    "type": "truefalse",
+    "topic": "comparisons",
+    "level": 1,
+    "hook": "In Python, \"Chai\" in \"masala chai\" is True.",
+    "note": "spot the capital",
+    "answer": "False",
+    "explanation": "in is picky about capitals too. \"Chai\" with a big C doesn't appear in \"masala chai\", so the check gives False.",
+    "proof": "print(\"Chai\" in \"masala chai\")"
+  },
+  {
+    "id": "py-comparisons-025",
+    "type": "truefalse",
+    "topic": "comparisons",
+    "level": 1,
+    "doodle": "sparkle",
+    "hook": "In Python, True + True gives 2.",
+    "answer": "True",
+    "explanation": "Under the hood, True behaves like 1 and False like 0. So True + True is 1 + 1, which is 2.",
+    "proof": "print(True + True == 2)"
+  },
+  {
+    "id": "py-comparisons-026",
+    "type": "syntax",
+    "topic": "comparisons",
+    "level": 1,
+    "hook": "Between 20 and 30? One line checks both ends.",
+    "code": "temperature = 28\nprint(20 < temperature < 30)",
+    "output": "True",
+    "body": "Python lets you chain comparisons, just like in maths. This asks two questions at once: is 20 less than 28, **and** is 28 less than 30? Both are yes, so `True`."
+  },
+  {
+    "id": "py-comparisons-027",
+    "type": "predict",
+    "topic": "comparisons",
+    "level": 2,
+    "mood": "arcade",
+    "doodle": "game",
+    "hook": "Boss level: high score, zero lives. Do you win?",
+    "code": "score = 85\nlives = 0\nprint(score > 80 and lives > 0)\nprint(score > 80 or lives > 0)",
+    "options": [
+      "False\nTrue",
+      "True\nTrue",
+      "False\nFalse",
+      "True\nFalse"
+    ],
+    "answer": "False\nTrue",
+    "explanation": "score > 80 is True, lives > 0 is False. and needs both, so False. or needs just one, so True."
+  },
+  {
+    "id": "py-comparisons-028",
+    "type": "syntax",
+    "topic": "comparisons",
+    "level": 1,
+    "doodle": "rocket",
+    "hook": "Your turn: make Python check facts about you.",
+    "code": "my_age = 20\nprint(my_age >= 18)\nprint(my_age == 20)",
+    "output": "True\nTrue",
+    "body": "Open a real `.py` file and type this in with your own age. Before you run it, guess each answer. Then add your own checks: compare your name with `==`, or look for a letter in it with `in`.",
+    "tags": [
+      "try-it"
+    ]
+  }
+]

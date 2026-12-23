@@ -1,0 +1,239 @@
+[
+  {
+    "id": "net-binary-001",
+    "type": "syntax",
+    "topic": "binary",
+    "level": 1,
+    "hook": "Computers only know two things: on and off.",
+    "code": "print(int(\"1\", 2))\nprint(int(\"10\", 2))\nprint(int(\"11\", 2))\nprint(int(\"100\", 2))",
+    "output": "1\n2\n3\n4",
+    "body": "A **bit** is one switch: 0 for off, 1 for on. Line bits up and you can count. `int(\"10\", 2)` reads text as binary (base 2) and gives the everyday number. Binary 10 is two, not ten."
+  },
+  {
+    "id": "net-binary-002",
+    "type": "predict",
+    "topic": "binary",
+    "level": 1,
+    "hook": "Eight switches, each on or off. How many patterns?",
+    "code": "print(2 ** 8)",
+    "options": [
+      "8",
+      "16",
+      "255",
+      "256"
+    ],
+    "answer": "256",
+    "explanation": "Each switch doubles the patterns: 2 × 2 × 2... eight times is 256.",
+    "body": "Eight bits make a **byte**. Its 256 patterns cover the numbers 0 to 255, which is why 255 keeps turning up in networking."
+  },
+  {
+    "id": "net-binary-003",
+    "type": "quiz",
+    "topic": "binary",
+    "level": 1,
+    "hook": "A byte is how many bits?",
+    "options": [
+      "8",
+      "2",
+      "10",
+      "16"
+    ],
+    "answer": "8",
+    "explanation": "A byte is 8 bits. Networking documents often call it an octet, which says the same thing: eight.",
+    "source": "RFC 791, section 3.1 (header fields measured in octets of 8 bits); IEC 80000-13 (byte = 8 bits)"
+  },
+  {
+    "id": "net-binary-004",
+    "type": "predict",
+    "topic": "binary",
+    "level": 1,
+    "hook": "Eight ones in a row. What number is that?",
+    "code": "print(int(\"11111111\", 2))",
+    "options": [
+      "8",
+      "128",
+      "255",
+      "256"
+    ],
+    "answer": "255",
+    "explanation": "128 + 64 + 32 + 16 + 8 + 4 + 2 + 1 = 255, the biggest number one byte can hold."
+  },
+  {
+    "id": "net-binary-005",
+    "type": "syntax",
+    "topic": "binary",
+    "level": 1,
+    "hook": "Each place in a byte is worth double the last.",
+    "code": "print([2 ** n for n in range(8)])",
+    "output": "[1, 2, 4, 8, 16, 32, 64, 128]",
+    "body": "Read a byte from the right: the places are worth 1, 2, 4, 8, 16, 32, 64 and 128. Add up the places that hold a 1. So `00000101` is 4 + 1 = 5."
+  },
+  {
+    "id": "net-binary-006",
+    "type": "predict",
+    "topic": "binary",
+    "level": 1,
+    "hook": "1010 in binary. Is that one thousand and ten?",
+    "code": "print(int(\"1010\", 2))",
+    "options": [
+      "1010",
+      "10",
+      "5",
+      "20"
+    ],
+    "answer": "10",
+    "explanation": "The 1s sit in the 8s place and the 2s place: 8 + 2 = 10."
+  },
+  {
+    "id": "net-binary-007",
+    "type": "predict",
+    "topic": "binary",
+    "level": 1,
+    "hook": "Write 5 the way a byte really stores it.",
+    "code": "print(format(5, \"08b\"))",
+    "options": [
+      "00000101",
+      "101",
+      "00000005",
+      "10100000"
+    ],
+    "answer": "00000101",
+    "explanation": "\"08b\" means binary, padded with zeros to 8 digits. 5 is 4 + 1.",
+    "body": "`format(n, \"b\")` writes a number in binary. The `08` pads it to a full byte, the way it sits in memory or in a packet."
+  },
+  {
+    "id": "net-binary-008",
+    "type": "truefalse",
+    "topic": "binary",
+    "level": 1,
+    "hook": "One byte can hold the number 256.",
+    "answer": "False",
+    "explanation": "The biggest byte is 11111111, which is 255. 256 needs a ninth bit.",
+    "proof": "print(256 <= int(\"11111111\", 2))"
+  },
+  {
+    "id": "net-binary-009",
+    "type": "bug",
+    "topic": "binary",
+    "level": 1,
+    "hook": "One of these isn't binary. Tap the line that breaks.",
+    "code": "first = int(\"1100\", 2)\nsecond = int(\"0120\", 2)\nprint(first + second)",
+    "fix": "first = int(\"1100\", 2)\nsecond = int(\"0110\", 2)\nprint(first + second)",
+    "error": "ValueError",
+    "explanation": "Binary only has the digits 0 and 1. A 2 makes int() give up with a ValueError."
+  },
+  {
+    "id": "net-binary-010",
+    "type": "quiz",
+    "topic": "binary",
+    "level": 1,
+    "hook": "Hex packs four bits into one character. Which is 255?",
+    "options": [
+      "ff",
+      "255",
+      "11",
+      "fff"
+    ],
+    "answer": "ff",
+    "explanation": "Hex counts 0 to 9, then a to f. ff is 15 × 16 + 15 = 255: a full byte in two characters.",
+    "body": "**Hexadecimal** (base 16) is binary's shorthand: each hex digit is exactly 4 bits. You'll meet it in Wi-Fi hardware addresses like `00:00:5e:00:53:01` and in IPv6.",
+    "proof": "print(format(255, \"x\"))"
+  },
+  {
+    "id": "net-binary-011",
+    "type": "predict",
+    "topic": "binary",
+    "level": 1,
+    "hook": "Ask Python for ten in hex.",
+    "code": "print(hex(10))",
+    "options": [
+      "0xa",
+      "10",
+      "0x10",
+      "a0"
+    ],
+    "answer": "0xa",
+    "explanation": "hex() writes base 16 and starts with 0x. Ten is the hex digit a.",
+    "body": "Hex digits go 0 1 2 3 4 5 6 7 8 9 a b c d e f. The `0x` in front just says \"this number is hex\"."
+  },
+  {
+    "id": "net-binary-012",
+    "type": "predict",
+    "topic": "binary",
+    "level": 1,
+    "hook": "1f is a hex number. What is it in everyday numbers?",
+    "code": "print(int(\"1f\", 16))",
+    "options": [
+      "31",
+      "116",
+      "16",
+      "25"
+    ],
+    "answer": "31",
+    "explanation": "1f is one 16 plus f, which is 15: 16 + 15 = 31."
+  },
+  {
+    "id": "net-binary-013",
+    "type": "quiz",
+    "topic": "binary",
+    "level": 1,
+    "hook": "Your plan says 100 Mbps. Megabytes per second, at best?",
+    "options": [
+      "12.5",
+      "100",
+      "800",
+      "1"
+    ],
+    "answer": "12.5",
+    "explanation": "Plans are sold in megabits. 8 bits make a byte, so 100 ÷ 8 = 12.5 megabytes a second, before any overhead.",
+    "body": "Small **b** is bits, big **B** is bytes. Internet plans use Mbps (megabits per second); files use MB (megabytes). So a 100 Mbps line moves a 25 MB photo album in about 2 seconds at best.",
+    "proof": "print(100 / 8)"
+  },
+  {
+    "id": "net-binary-014",
+    "type": "predict",
+    "topic": "binary",
+    "level": 1,
+    "hook": "Five fingers, each up or down. How high can you count?",
+    "code": "fingers = \"11111\"\nprint(int(fingers, 2))",
+    "options": [
+      "5",
+      "10",
+      "31",
+      "32"
+    ],
+    "answer": "31",
+    "explanation": "Five bits: 16 + 8 + 4 + 2 + 1 = 31. With all fingers down for zero, that's 32 patterns.",
+    "mood": "arcade",
+    "note": "try it on your hand!"
+  },
+  {
+    "id": "net-binary-015",
+    "type": "predict",
+    "topic": "binary",
+    "level": 1,
+    "hook": "How many bits does the number 1000 need?",
+    "code": "print((1000).bit_length())",
+    "options": [
+      "3",
+      "4",
+      "10",
+      "1000"
+    ],
+    "answer": "10",
+    "explanation": "2 to the 10th is 1024, the first power of two past 1000, so 10 bits are enough."
+  },
+  {
+    "id": "net-binary-016",
+    "type": "syntax",
+    "topic": "binary",
+    "level": 1,
+    "hook": "Count to seven in binary, in a real file.",
+    "code": "for n in range(8):\n    print(n, format(n, \"03b\"))",
+    "output": "0 000\n1 001\n2 010\n3 011\n4 100\n5 101\n6 110\n7 111",
+    "body": "Type this into a file and run it. Then change 8 to 16 and \"03b\" to \"04b\". Watch the right-most bit: it flips on every line.",
+    "tags": [
+      "try-it"
+    ]
+  }
+]

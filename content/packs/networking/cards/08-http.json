@@ -1,0 +1,443 @@
+[
+  {
+    "id": "net-http-001",
+    "type": "quiz",
+    "topic": "http",
+    "level": 2,
+    "hook": "Your browser and a web server talk in...",
+    "options": [
+      "Plain text you could read",
+      "Secret binary code",
+      "Morse code",
+      "Python"
+    ],
+    "answer": "Plain text you could read",
+    "explanation": "An HTTP/1.1 message is lines of ordinary text: a first line, some headers, a blank line, then the content.",
+    "body": "**HTTP** (HyperText Transfer Protocol) is how browsers ask for pages and servers send them. The next cards show a real conversation with our little test server, the chai shop.",
+    "source": "RFC 9112, section 2.1 (message format)"
+  },
+  {
+    "id": "net-http-002",
+    "type": "quiz",
+    "topic": "http",
+    "level": 2,
+    "hook": "Here's a real request. What's its method?",
+    "files": {
+      "request.txt": "GET /menu HTTP/1.1\nHost: chai.example\n\n"
+    },
+    "options": [
+      "GET",
+      "/menu",
+      "HTTP/1.1",
+      "chai.example"
+    ],
+    "answer": "GET",
+    "explanation": "The first word is the method: what you want done. GET means \"send me this\".",
+    "body": "The first line holds three things: the method (`GET`), the path you want (`/menu`) and the HTTP version.",
+    "proof": "from netlab import exchange\nrequest = open(\"request.txt\").read()\nassert exchange(request).startswith(\"HTTP/1.1 200 OK\")\nprint(request.split()[0])"
+  },
+  {
+    "id": "net-http-003",
+    "type": "quiz",
+    "topic": "http",
+    "level": 2,
+    "hook": "You asked for the menu. Which number means \"here you go\"?",
+    "files": {
+      "request.txt": "GET /menu HTTP/1.1\nHost: chai.example\n\n",
+      "response.txt": "HTTP/1.1 200 OK\nContent-Type: text/plain\nContent-Length: 18\n\nchai 15\nsamosa 20\n"
+    },
+    "options": [
+      "200",
+      "301",
+      "404",
+      "500"
+    ],
+    "answer": "200",
+    "explanation": "200 OK means the request worked and the page follows, after the blank line.",
+    "body": "This is the real reply from the chai shop test server (we hid its `Date` and `Server` lines to fit). The first line is the **status line**: version, code, and a short phrase.",
+    "proof": "from netlab import replay\nprint(replay(hide=[\"Server\"]).split()[1])"
+  },
+  {
+    "id": "net-http-004",
+    "type": "quiz",
+    "topic": "http",
+    "level": 2,
+    "hook": "Content-Length says 18. What is it counting?",
+    "files": {
+      "request.txt": "GET /menu HTTP/1.1\nHost: chai.example\n\n",
+      "response.txt": "HTTP/1.1 200 OK\nContent-Type: text/plain\nContent-Length: 18\n\nchai 15\nsamosa 20\n"
+    },
+    "options": [
+      "Bytes in the body",
+      "Lines in the reply",
+      "Seconds to wait",
+      "Items on the menu"
+    ],
+    "answer": "Bytes in the body",
+    "explanation": "\"chai 15\", \"samosa 20\" and two line breaks are 18 bytes. The browser reads exactly that many after the blank line.",
+    "proof": "from netlab import replay\nreply = replay(hide=[\"Server\"])\nhead, body = reply.split(\"\\n\\n\", 1)\nassert \"Content-Length: 18\" in head\nprint(\"Bytes in the body\" if len(body.encode()) == 18 else \"?\")"
+  },
+  {
+    "id": "net-http-005",
+    "type": "quiz",
+    "topic": "http",
+    "level": 2,
+    "hook": "You asked for a page that isn't there. What comes back?",
+    "files": {
+      "request.txt": "GET /missing HTTP/1.1\nHost: chai.example\n\n",
+      "response.txt": "HTTP/1.1 404 Not Found\nConnection: close\nContent-Type: text/plain\nContent-Length: 14\n\n404 Not Found\n"
+    },
+    "options": [
+      "200",
+      "301",
+      "404"
+    ],
+    "answer": "404",
+    "explanation": "404 means the server is fine, but it has nothing at that address.",
+    "proof": "from netlab import replay\nprint(replay(hide=[\"Server\"]).split()[1])"
+  },
+  {
+    "id": "net-http-006",
+    "type": "quiz",
+    "topic": "http",
+    "level": 2,
+    "hook": "The old menu page moved. Where does the reply send you?",
+    "files": {
+      "request.txt": "GET /old-menu HTTP/1.1\nHost: chai.example\n\n",
+      "response.txt": "HTTP/1.1 301 Moved Permanently\nServer: ChaiShop/1.0\nLocation: /menu\nContent-Length: 0\n\n"
+    },
+    "options": [
+      "/menu",
+      "/old-menu",
+      "chai.example",
+      "Nowhere"
+    ],
+    "answer": "/menu",
+    "explanation": "301 says \"moved for good\", and the Location header says where. Your browser follows it without asking you.",
+    "proof": "from netlab import replay\nlines = replay().splitlines()\nprint([line[10:] for line in lines if line.startswith(\"Location: \")][0])"
+  },
+  {
+    "id": "net-http-007",
+    "type": "truefalse",
+    "topic": "http",
+    "level": 2,
+    "hook": "A HEAD request gets the headers but no page.",
+    "answer": "True",
+    "files": {
+      "request.txt": "HEAD /menu HTTP/1.1\nHost: chai.example\n\n",
+      "response.txt": "HTTP/1.1 200 OK\nContent-Type: text/plain\nContent-Length: 18\n\n"
+    },
+    "explanation": "HEAD asks for everything GET would send except the body. Handy to check a page's size or type without downloading it.",
+    "proof": "from netlab import replay\nprint(replay(hide=[\"Server\"]).endswith(\"\\n\\n\"))"
+  },
+  {
+    "id": "net-http-008",
+    "type": "quiz",
+    "topic": "http",
+    "level": 2,
+    "hook": "Which line tells the server which website you want?",
+    "options": [
+      "Host: chai.example",
+      "GET /menu HTTP/1.1",
+      "The blank line",
+      "None of them"
+    ],
+    "answer": "Host: chai.example",
+    "explanation": "One server can host many websites on one IP address. The Host header says which one you mean.",
+    "source": "RFC 9110, section 7.2 (the Host header)"
+  },
+  {
+    "id": "net-http-009",
+    "type": "truefalse",
+    "topic": "http",
+    "level": 2,
+    "hook": "An HTTP request's headers end with an empty line.",
+    "answer": "True",
+    "explanation": "The blank line says \"headers done\". Anything after it is the body, like a form you're sending.",
+    "source": "RFC 9112, section 2.1 (headers, then an empty line, then the body)"
+  },
+  {
+    "id": "net-http-010",
+    "type": "syntax",
+    "topic": "http",
+    "level": 2,
+    "hook": "Every web reply starts with a three-digit number.",
+    "code": "from http import HTTPStatus\nfor code in (200, 301, 404, 500):\n    status = HTTPStatus(code)\n    print(code, status.phrase)",
+    "output": "200 OK\n301 Moved Permanently\n404 Not Found\n500 Internal Server Error",
+    "body": "The first digit tells the story: **2xx** worked, **3xx** look elsewhere, **4xx** your request has a problem, **5xx** the server has a problem. Python's `HTTPStatus` knows them all.",
+    "source": "RFC 9110, section 15 (status code classes)"
+  },
+  {
+    "id": "net-http-011",
+    "type": "predict",
+    "topic": "http",
+    "level": 2,
+    "hook": "Ask Python what 404 is called.",
+    "code": "from http import HTTPStatus\nprint(HTTPStatus(404).phrase)",
+    "options": [
+      "Not Found",
+      "Page Missing",
+      "Error",
+      "File Not Found"
+    ],
+    "answer": "Not Found",
+    "explanation": "404's official phrase is Not Found. Websites often show their own friendlier page with it."
+  },
+  {
+    "id": "net-http-012",
+    "type": "quiz",
+    "topic": "http",
+    "level": 2,
+    "hook": "A 4xx code means whose mistake?",
+    "options": [
+      "The client's (your request)",
+      "The server's",
+      "Nobody's, it worked",
+      "The router's"
+    ],
+    "answer": "The client's (your request)",
+    "explanation": "4xx codes say the request had a problem: a wrong address, no permission, bad wording.",
+    "proof": "from http import HTTPStatus\nprint(\"The client's (your request)\" if HTTPStatus(404).is_client_error else \"?\")",
+    "source": "RFC 9110, section 15.5 (client error 4xx)"
+  },
+  {
+    "id": "net-http-013",
+    "type": "quiz",
+    "topic": "http",
+    "level": 2,
+    "hook": "500 Internal Server Error. Who needs to fix it?",
+    "options": [
+      "The website's owners",
+      "You, by retyping",
+      "Your internet provider"
+    ],
+    "answer": "The website's owners",
+    "explanation": "5xx means the server failed at something it should have done. Nothing you typed was wrong.",
+    "proof": "from http import HTTPStatus\nprint(\"The website's owners\" if HTTPStatus(500).is_server_error else \"?\")",
+    "source": "RFC 9110, section 15.6 (server error 5xx)"
+  },
+  {
+    "id": "net-http-014",
+    "type": "predict",
+    "topic": "http",
+    "level": 2,
+    "hook": "Too many visitors and the server can't cope. Which phrase?",
+    "code": "from http import HTTPStatus\nprint(HTTPStatus(503).phrase)",
+    "options": [
+      "Service Unavailable",
+      "Too Busy",
+      "Server Full",
+      "Gateway Timeout"
+    ],
+    "answer": "Service Unavailable",
+    "explanation": "503 Service Unavailable means \"I can't take this right now, try later\"."
+  },
+  {
+    "id": "net-http-015",
+    "type": "predict",
+    "topic": "http",
+    "level": 2,
+    "hook": "201 Created: a success or a failure?",
+    "code": "from http import HTTPStatus\nprint(HTTPStatus(201).is_success)",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": "True",
+    "explanation": "Every 2xx code is a success. 201 means something new was made, like a comment you just posted."
+  },
+  {
+    "id": "net-http-016",
+    "type": "predict",
+    "topic": "http",
+    "level": 2,
+    "hook": "Some servers are teapots. Ask Python about 418.",
+    "code": "from http import HTTPStatus\nprint(HTTPStatus(418).phrase)",
+    "options": [
+      "I'm a Teapot",
+      "Not Found",
+      "Too Hot",
+      "Error"
+    ],
+    "answer": "I'm a Teapot",
+    "explanation": "418 started as an April Fools' joke in 1998, and it's so loved that Python lists it.",
+    "source": "RFC 2324 (1 April 1998); RFC 9110, section 15.5.19",
+    "mood": "arcade"
+  },
+  {
+    "id": "net-http-017",
+    "type": "quiz",
+    "topic": "http",
+    "level": 2,
+    "hook": "Which code says you need to log in first?",
+    "options": [
+      "401",
+      "403",
+      "404",
+      "200"
+    ],
+    "answer": "401",
+    "explanation": "401 Unauthorized means \"I don't know who you are yet\": log in and try again.",
+    "proof": "from http import HTTPStatus\noptions = ['401', '403', '404', '200']\nhits = [o for o in options if HTTPStatus(int(o)).phrase == \"Unauthorized\"]\nassert len(hits) == 1, hits\nprint(hits[0])",
+    "source": "RFC 9110, section 15.5.2 (401 Unauthorized)"
+  },
+  {
+    "id": "net-http-018",
+    "type": "quiz",
+    "topic": "http",
+    "level": 2,
+    "hook": "Logged in, but this page isn't for you. Which code?",
+    "options": [
+      "401",
+      "403",
+      "404",
+      "500"
+    ],
+    "answer": "403",
+    "explanation": "403 Forbidden means \"I know who you are, and the answer is no\".",
+    "proof": "from http import HTTPStatus\noptions = ['401', '403', '404', '500']\nhits = [o for o in options if HTTPStatus(int(o)).phrase == \"Forbidden\"]\nassert len(hits) == 1, hits\nprint(hits[0])",
+    "source": "RFC 9110, section 15.5.4 (403 Forbidden)"
+  },
+  {
+    "id": "net-http-019",
+    "type": "quiz",
+    "topic": "http",
+    "level": 2,
+    "hook": "You fill in a form and press Send. Which method, usually?",
+    "options": [
+      "POST",
+      "GET",
+      "HEAD"
+    ],
+    "answer": "POST",
+    "explanation": "POST sends data for the server to act on, like a sign-up form or a new comment.",
+    "source": "RFC 9110, section 9.3.3 (POST)"
+  },
+  {
+    "id": "net-http-020",
+    "type": "truefalse",
+    "topic": "http",
+    "level": 2,
+    "hook": "A GET request is only meant to read, never to change things.",
+    "answer": "True",
+    "explanation": "GET is a \"safe\" method: asking for a page shouldn't change anything on the server. Changes go by POST and friends.",
+    "source": "RFC 9110, section 9.2.1 (safe methods)"
+  },
+  {
+    "id": "net-http-021",
+    "type": "syntax",
+    "topic": "http",
+    "level": 2,
+    "hook": "Everything after the ? is extra info for the server.",
+    "code": "from urllib.parse import urlsplit\nlink = \"/menu?item=chai&qty=2\"\nprint(urlsplit(link).query)",
+    "output": "item=chai&qty=2",
+    "body": "The part after `?` is the **query string**: name=value pairs joined by `&`. A search box puts your words there, like `?q=masala+chai`."
+  },
+  {
+    "id": "net-http-022",
+    "type": "predict",
+    "topic": "http",
+    "level": 2,
+    "hook": "Python can split a query string apart. What comes out?",
+    "code": "from urllib.parse import parse_qs\nquery = \"item=chai&qty=2\"\nprint(parse_qs(query)[\"qty\"])",
+    "options": [
+      "['2']",
+      "2",
+      "['qty']",
+      "Error"
+    ],
+    "answer": "['2']",
+    "explanation": "parse_qs gives lists, because a name can appear more than once, and the values are always text."
+  },
+  {
+    "id": "net-http-023",
+    "type": "predict",
+    "topic": "http",
+    "level": 2,
+    "hook": "Content-Length counts bytes, not letters. How many here?",
+    "code": "menu = \"chai ₹15\"\nsent = menu.encode()\nprint(len(menu), len(sent))",
+    "options": [
+      "8 8",
+      "8 10",
+      "10 10",
+      "8 9"
+    ],
+    "answer": "8 10",
+    "explanation": "8 characters, but the ₹ sign takes 3 bytes when it's sent, so 10 bytes travel."
+  },
+  {
+    "id": "net-http-024",
+    "type": "quiz",
+    "topic": "http",
+    "level": 2,
+    "hook": "The first line of a reply, like HTTP/1.1 200 OK, is called...",
+    "options": [
+      "The status line",
+      "The headline",
+      "The host line",
+      "The footer"
+    ],
+    "answer": "The status line",
+    "explanation": "The status line holds the HTTP version, the status code and its phrase.",
+    "source": "RFC 9112, section 4 (status line)"
+  },
+  {
+    "id": "net-http-025",
+    "type": "truefalse",
+    "topic": "http",
+    "level": 2,
+    "hook": "HTTP remembers you between requests all by itself.",
+    "answer": "False",
+    "explanation": "Each request stands alone. Sites remember you with cookies: small notes your browser sends back every time.",
+    "source": "RFC 6265, section 1 (cookies add state to HTTP)"
+  },
+  {
+    "id": "net-http-026",
+    "type": "quiz",
+    "topic": "http",
+    "level": 2,
+    "hook": "How does a site keep you logged in from page to page?",
+    "options": [
+      "A cookie your browser sends back",
+      "It remembers your face",
+      "Your IP never changes",
+      "The Host header"
+    ],
+    "answer": "A cookie your browser sends back",
+    "explanation": "After you log in, the server sets a cookie. Your browser adds it to every later request, so the server knows it's you.",
+    "source": "RFC 6265, sections 3 and 4 (Set-Cookie and Cookie)"
+  },
+  {
+    "id": "net-http-027",
+    "type": "quiz",
+    "topic": "http",
+    "level": 2,
+    "hook": "Content-Type: text/plain tells the browser what?",
+    "options": [
+      "What kind of data the body is",
+      "Which font to use",
+      "How fast to download",
+      "Who wrote the page"
+    ],
+    "answer": "What kind of data the body is",
+    "explanation": "It says how to treat the body: text/plain is plain text, text/html a web page, image/png a picture.",
+    "source": "RFC 9110, section 8.3 (Content-Type)"
+  },
+  {
+    "id": "net-http-028",
+    "type": "quiz",
+    "topic": "http",
+    "level": 2,
+    "hook": "Pick the codes that mean \"look somewhere else\".",
+    "options": [
+      "3xx",
+      "2xx",
+      "4xx",
+      "5xx"
+    ],
+    "answer": "3xx",
+    "explanation": "3xx codes redirect: the thing you want is at another address, given in the Location header.",
+    "proof": "from http import HTTPStatus\noptions = ['3xx', '2xx', '4xx', '5xx']\nhits = [o for o in options if HTTPStatus(int(o[0]) * 100 + 1).is_redirection]\nassert len(hits) == 1, hits\nprint(hits[0])",
+    "source": "RFC 9110, section 15.4 (redirection 3xx)"
+  }
+]

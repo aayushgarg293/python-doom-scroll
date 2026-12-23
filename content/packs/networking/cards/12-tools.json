@@ -1,0 +1,167 @@
+[
+  {
+    "id": "net-tools-001",
+    "type": "quiz",
+    "topic": "tools",
+    "level": 2,
+    "hook": "ping sends a tiny message and waits for...",
+    "options": [
+      "An echo reply",
+      "A web page",
+      "An email",
+      "A password"
+    ],
+    "answer": "An echo reply",
+    "explanation": "ping sends an ICMP echo request; the other computer sends back an echo reply. No reply, no ping.",
+    "source": "RFC 792 (Echo and Echo Reply)"
+  },
+  {
+    "id": "net-tools-002",
+    "type": "quiz",
+    "topic": "tools",
+    "level": 2,
+    "hook": "ping says time=23 ms. What was timed?",
+    "options": [
+      "The round trip, there and back",
+      "One way only",
+      "The page download"
+    ],
+    "answer": "The round trip, there and back",
+    "explanation": "ping times from sending the request to getting the reply: the full round trip.",
+    "source": "RFC 792; the ping(8) manual page"
+  },
+  {
+    "id": "net-tools-003",
+    "type": "predict",
+    "topic": "tools",
+    "level": 2,
+    "hook": "Light in fibre covers about 200 km each millisecond. Mumbai to London?",
+    "code": "km = 7200\nper_ms = 200\nprint(2 * km // per_ms)",
+    "options": [
+      "36",
+      "72",
+      "200",
+      "7200"
+    ],
+    "answer": "72",
+    "explanation": "Mumbai to London is about 7,200 km. There and back is 14,400 km, ÷ 200 = 72 ms at the very least. Real cables wind about, so expect more.",
+    "source": "Light in glass moves at about two-thirds of its speed in vacuum, roughly 200,000 km/s"
+  },
+  {
+    "id": "net-tools-004",
+    "type": "truefalse",
+    "topic": "tools",
+    "level": 2,
+    "hook": "If ping gets no reply, the computer must be switched off.",
+    "answer": "False",
+    "explanation": "Many computers and firewalls are set not to answer pings at all. Silence doesn't prove anything is off.",
+    "source": "RFC 792 (echo replies are a courtesy; hosts and firewalls may drop them)"
+  },
+  {
+    "id": "net-tools-005",
+    "type": "predict",
+    "topic": "tools",
+    "level": 2,
+    "hook": "ping sent 4 packets and got 3 back. What's the loss?",
+    "code": "sent, got = 4, 3\nlost = (sent - got) / sent\nprint(f\"{lost:.0%}\")",
+    "options": [
+      "1%",
+      "3%",
+      "25%",
+      "75%"
+    ],
+    "answer": "25%",
+    "explanation": "1 lost out of 4 sent is a quarter: 25% packet loss. Video calls start to stutter well before that."
+  },
+  {
+    "id": "net-tools-006",
+    "type": "predict",
+    "topic": "tools",
+    "level": 2,
+    "hook": "ping showed four round trips. What's the average?",
+    "code": "times = [21, 23, 25, 23]\nprint(sum(times) / len(times))",
+    "options": [
+      "23.0",
+      "23",
+      "25",
+      "92"
+    ],
+    "answer": "23.0",
+    "explanation": "92 ÷ 4 = 23. Dividing with / always gives a decimal in Python, so it shows 23.0."
+  },
+  {
+    "id": "net-tools-007",
+    "type": "quiz",
+    "topic": "tools",
+    "level": 2,
+    "hook": "ping localhost answers in well under a millisecond. Why?",
+    "options": [
+      "The packet never leaves your computer",
+      "localhost is a very fast website",
+      "It's a fake answer"
+    ],
+    "answer": "The packet never leaves your computer",
+    "explanation": "localhost is 127.0.0.1, loopback: your computer answers itself, with no cables or radio in between.",
+    "source": "RFC 1122, section 3.2.1.3 (loopback)"
+  },
+  {
+    "id": "net-tools-008",
+    "type": "quiz",
+    "topic": "tools",
+    "level": 2,
+    "hook": "How does traceroute find each router on the way?",
+    "options": [
+      "TTL 1, 2, 3...: each router that drops one reveals itself",
+      "It asks DNS",
+      "It reads a map of the internet"
+    ],
+    "answer": "TTL 1, 2, 3...: each router that drops one reveals itself",
+    "explanation": "The TTL-1 packet dies at router 1, which sends back \"time exceeded\" and reveals itself. TTL 2 finds router 2, and so on.",
+    "source": "RFC 792 (Time Exceeded); the traceroute(8) manual page"
+  },
+  {
+    "id": "net-tools-009",
+    "type": "quiz",
+    "topic": "tools",
+    "level": 2,
+    "hook": "curl -I shows only headers. Which method does it send?",
+    "files": {
+      "request.txt": "HEAD /menu HTTP/1.1\nHost: chai.example\n\n",
+      "response.txt": "HTTP/1.1 200 OK\nContent-Type: text/plain\nContent-Length: 18\n\n"
+    },
+    "options": [
+      "HEAD",
+      "GET",
+      "POST"
+    ],
+    "answer": "HEAD",
+    "explanation": "-I (or --head) makes curl send HEAD, and the chai shop answers with headers and no body.",
+    "body": "**curl** fetches a URL from the terminal and prints what comes back. These files are what it would send to the chai shop and what it gets back.",
+    "proof": "from netlab import replay\nreplay(hide=[\"Server\"])\nprint(open(\"request.txt\").read().split()[0])",
+    "source": "curl(1) manual page (-I, --head: fetch the headers only)"
+  },
+  {
+    "id": "net-tools-010",
+    "type": "fact",
+    "topic": "tools",
+    "level": 2,
+    "hook": "The tools in this pack are already on your computer.",
+    "body": "`ping` and `curl` come with Windows, Mac and Linux; Windows calls traceroute `tracert`. Open a terminal and try `ping localhost`: that's your own computer answering, at 127.0.0.1.",
+    "source": "Microsoft docs (ping, tracert; curl ships with Windows 10 and later); macOS and Linux manual pages"
+  },
+  {
+    "id": "net-tools-011",
+    "type": "quiz",
+    "topic": "tools",
+    "level": 2,
+    "hook": "Which tool would show you the routers between you and a site?",
+    "options": [
+      "traceroute",
+      "ping",
+      "curl"
+    ],
+    "answer": "traceroute",
+    "explanation": "ping says whether something answers and how fast; curl fetches a page; traceroute lists each hop on the way.",
+    "source": "the traceroute(8), ping(8) and curl(1) manual pages"
+  }
+]

@@ -1,0 +1,381 @@
+[
+  {
+    "id": "net-subnets-001",
+    "type": "syntax",
+    "topic": "subnets",
+    "level": 1,
+    "hook": "A subnet is a block of addresses that share a start.",
+    "code": "from ipaddress import ip_network\nnet = ip_network(\"192.168.1.0/24\")\nprint(net[0])\nprint(net[-1])",
+    "output": "192.168.1.0\n192.168.1.255",
+    "body": "Every address from 192.168.1.0 to 192.168.1.255 starts with 192.168.1, so a router can treat them as one group: \"anything starting 192.168.1 goes this way\". That block is a **subnet**, short for sub-network."
+  },
+  {
+    "id": "net-subnets-002",
+    "type": "quiz",
+    "topic": "subnets",
+    "level": 1,
+    "hook": "In 192.168.1.0/24, what does the /24 count?",
+    "options": [
+      "Fixed bits at the start",
+      "Devices on the network",
+      "Hours the address lasts",
+      "Routers on the way"
+    ],
+    "answer": "Fixed bits at the start",
+    "explanation": "/24 says the first 24 of the 32 bits belong to the network. The last 8 bits are free for its devices.",
+    "body": "This way of writing a subnet is called **CIDR** notation (say \"cider\"): an address, a slash, and how many bits at the front are fixed.",
+    "source": "RFC 4632, section 3.1 (prefix length after the slash)"
+  },
+  {
+    "id": "net-subnets-003",
+    "type": "predict",
+    "topic": "subnets",
+    "level": 1,
+    "hook": "Your home network ends in /24. How many addresses?",
+    "code": "from ipaddress import ip_network\nnet = ip_network(\"192.168.1.0/24\")\nprint(net.num_addresses)",
+    "options": [
+      "24",
+      "254",
+      "256",
+      "1024"
+    ],
+    "answer": "256",
+    "explanation": "/24 fixes the first 24 bits, leaving 8 free: 2 to the 8th is 256."
+  },
+  {
+    "id": "net-subnets-004",
+    "type": "predict",
+    "topic": "subnets",
+    "level": 1,
+    "hook": "One more fixed bit: /25. How many addresses now?",
+    "code": "from ipaddress import ip_network\nnet = ip_network(\"192.168.1.0/25\")\nprint(net.num_addresses)",
+    "options": [
+      "25",
+      "128",
+      "255",
+      "512"
+    ],
+    "answer": "128",
+    "explanation": "/25 leaves 7 free bits: 2 to the 7th is 128, half of a /24."
+  },
+  {
+    "id": "net-subnets-005",
+    "type": "predict",
+    "topic": "subnets",
+    "level": 1,
+    "hook": "/30 is about as small as networks get. How many addresses?",
+    "code": "from ipaddress import ip_network\nnet = ip_network(\"10.0.0.0/30\")\nprint(net.num_addresses)",
+    "options": [
+      "2",
+      "4",
+      "8",
+      "30"
+    ],
+    "answer": "4",
+    "explanation": "32 − 30 leaves 2 free bits: 2 × 2 = 4 addresses.",
+    "body": "A /30 fits two devices once the two reserved addresses are taken out, which is exactly right for a cable between two routers.",
+    "source": "RFC 3021 (point-to-point links between two routers; /30 was the usual size)"
+  },
+  {
+    "id": "net-subnets-006",
+    "type": "syntax",
+    "topic": "subnets",
+    "level": 1,
+    "hook": "Add one to the slash, halve the addresses.",
+    "code": "for size in (24, 25, 26, 27):\n    print(size, 2 ** (32 - size))",
+    "output": "24 256\n25 128\n26 64\n27 32",
+    "body": "The number after the slash counts fixed bits; the rest are free. 32 − 24 leaves 8 free bits, and 2 to the 8th is 256. Each extra fixed bit halves the room."
+  },
+  {
+    "id": "net-subnets-007",
+    "type": "truefalse",
+    "topic": "subnets",
+    "level": 1,
+    "hook": "A /16 holds 256 times as many addresses as a /24.",
+    "answer": "True",
+    "explanation": "/16 leaves 16 free bits, /24 leaves 8. Eight more free bits means 2 to the 8th, 256, times as many.",
+    "proof": "from ipaddress import ip_network\nbig = ip_network(\"10.0.0.0/16\").num_addresses\nsmall = ip_network(\"10.0.0.0/24\").num_addresses\nprint(big == 256 * small)"
+  },
+  {
+    "id": "net-subnets-008",
+    "type": "predict",
+    "topic": "subnets",
+    "level": 1,
+    "hook": "A /24 has 256 addresses. How many devices can use them?",
+    "code": "from ipaddress import ip_network\nnet = ip_network(\"192.168.1.0/24\")\nprint(len(list(net.hosts())))",
+    "options": [
+      "256",
+      "255",
+      "254",
+      "24"
+    ],
+    "answer": "254",
+    "explanation": "The first address names the network and the last one is for broadcasts, so devices get 256 − 2 = 254.",
+    "body": "`hosts()` lists only the addresses a device can take. A **host** is any device on a network: a laptop, a phone, a printer."
+  },
+  {
+    "id": "net-subnets-009",
+    "type": "quiz",
+    "topic": "subnets",
+    "level": 1,
+    "hook": "Which address in 192.168.1.0/24 can't go to a device?",
+    "options": [
+      "192.168.1.1",
+      "192.168.1.100",
+      "192.168.1.254",
+      "192.168.1.255"
+    ],
+    "answer": "192.168.1.255",
+    "explanation": "The last address is the broadcast address: a message sent to it goes to every device on the subnet.",
+    "body": "The first address, 192.168.1.0, is taken too: it's the name of the network itself.",
+    "proof": "from ipaddress import ip_address, ip_network\noptions = ['192.168.1.1', '192.168.1.100', '192.168.1.254', '192.168.1.255']\ndef ok(o):\n    return ip_address(o) not in ip_network('192.168.1.0/24').hosts()\nhits = [o for o in options if ok(o)]\nassert len(hits) == 1, hits\nprint(hits[0])"
+  },
+  {
+    "id": "net-subnets-010",
+    "type": "predict",
+    "topic": "subnets",
+    "level": 1,
+    "hook": "Where's the broadcast address of this tiny network?",
+    "code": "from ipaddress import ip_network\nnet = ip_network(\"10.0.0.0/30\")\nprint(net.broadcast_address)",
+    "options": [
+      "10.0.0.3",
+      "10.0.0.4",
+      "10.0.0.30",
+      "10.0.0.255"
+    ],
+    "answer": "10.0.0.3",
+    "explanation": "A /30 holds 10.0.0.0 to 10.0.0.3. The broadcast address is always the last one."
+  },
+  {
+    "id": "net-subnets-011",
+    "type": "syntax",
+    "topic": "subnets",
+    "level": 1,
+    "hook": "Is my phone on this network? Python can tell.",
+    "code": "from ipaddress import ip_address\nfrom ipaddress import ip_network\nnet = ip_network(\"192.168.1.0/24\")\nphone = ip_address(\"192.168.1.42\")\nprint(phone in net)",
+    "output": "True",
+    "body": "`in` checks whether an address falls inside a subnet. Your laptop asks the same question before sending: if the address is on its own subnet it sends straight there, and if not it hands the packet to the router.",
+    "source": "RFC 1122, section 3.3.1.1 (local or remote destination)"
+  },
+  {
+    "id": "net-subnets-012",
+    "type": "predict",
+    "topic": "subnets",
+    "level": 1,
+    "hook": "One number different. Same network?",
+    "code": "from ipaddress import ip_address\nfrom ipaddress import ip_network\nnet = ip_network(\"192.168.1.0/24\")\ntv = ip_address(\"192.168.2.7\")\nprint(tv in net)",
+    "options": [
+      "True",
+      "False",
+      "Error"
+    ],
+    "answer": "False",
+    "explanation": "A /24 fixes the first three numbers. The TV's third number is 2, not 1, so it's on another network."
+  },
+  {
+    "id": "net-subnets-013",
+    "type": "predict",
+    "topic": "subnets",
+    "level": 1,
+    "hook": "Same TV, bigger network. Inside now?",
+    "code": "from ipaddress import ip_address\nfrom ipaddress import ip_network\nnet = ip_network(\"192.168.0.0/16\")\ntv = ip_address(\"192.168.2.7\")\nprint(tv in net)",
+    "options": [
+      "True",
+      "False",
+      "Error"
+    ],
+    "answer": "True",
+    "explanation": "A /16 only fixes the first two numbers, 192.168. Anything after that is inside."
+  },
+  {
+    "id": "net-subnets-014",
+    "type": "syntax",
+    "topic": "subnets",
+    "level": 1,
+    "hook": "255.255.255.0 is just /24 in disguise.",
+    "code": "from ipaddress import ip_network\nnet = ip_network(\"192.168.1.0/24\")\nprint(net.netmask)",
+    "output": "255.255.255.0",
+    "body": "Older settings screens show a **subnet mask** instead of a slash. Each 255 is a byte of eight 1s, so three of them make 24 fixed bits: the same as /24. Your Wi-Fi settings may still show one."
+  },
+  {
+    "id": "net-subnets-015",
+    "type": "predict",
+    "topic": "subnets",
+    "level": 1,
+    "hook": "What mask matches a /26?",
+    "code": "from ipaddress import ip_network\nnet = ip_network(\"192.168.1.0/26\")\nprint(net.netmask)",
+    "options": [
+      "255.255.255.26",
+      "255.255.255.64",
+      "255.255.255.128",
+      "255.255.255.192"
+    ],
+    "answer": "255.255.255.192",
+    "explanation": "/26 is 24 bits of 1s plus two more: 11000000 in the last byte, which is 128 + 64 = 192."
+  },
+  {
+    "id": "net-subnets-016",
+    "type": "quiz",
+    "topic": "subnets",
+    "level": 1,
+    "hook": "Which slash matches the mask 255.255.0.0?",
+    "options": [
+      "/8",
+      "/16",
+      "/24",
+      "/255"
+    ],
+    "answer": "/16",
+    "explanation": "Two bytes of 1s: 8 + 8 = 16 fixed bits.",
+    "proof": "from ipaddress import ip_network\nnet = ip_network(\"10.0.0.0/255.255.0.0\")\nprint(\"/\" + str(net.prefixlen))"
+  },
+  {
+    "id": "net-subnets-017",
+    "type": "syntax",
+    "topic": "subnets",
+    "level": 1,
+    "hook": "Cut one network into two halves.",
+    "code": "from ipaddress import ip_network\noffice = ip_network(\"10.0.0.0/24\")\nfor half in office.subnets():\n    print(half)",
+    "output": "10.0.0.0/25\n10.0.0.128/25",
+    "body": "`subnets()` splits a network into equal smaller ones, one bit longer each. An office might give one half to staff laptops and the other to guests, so each group gets its own rules."
+  },
+  {
+    "id": "net-subnets-018",
+    "type": "predict",
+    "topic": "subnets",
+    "level": 1,
+    "hook": "Split a /24 into /26 pieces. How many pieces?",
+    "code": "from ipaddress import ip_network\nnet = ip_network(\"10.0.0.0/24\")\ncut = net.subnets(new_prefix=26)\nprint(len(list(cut)))",
+    "options": [
+      "2",
+      "4",
+      "26",
+      "64"
+    ],
+    "answer": "4",
+    "explanation": "Each /26 holds 64 addresses, and 256 ÷ 64 = 4."
+  },
+  {
+    "id": "net-subnets-019",
+    "type": "bug",
+    "topic": "subnets",
+    "level": 1,
+    "hook": "Python refuses this subnet plan. Tap the line it chokes on.",
+    "code": "from ipaddress import ip_network\nshop = ip_network(\"10.0.0.0/24\")\ngarage = ip_network(\"10.0.1.0/23\")\nprint(shop.overlaps(garage))",
+    "fix": "from ipaddress import ip_network\nshop = ip_network(\"10.0.0.0/24\")\ngarage = ip_network(\"10.0.2.0/23\")\nprint(shop.overlaps(garage))",
+    "error": "ValueError",
+    "explanation": "A /23 is 512 addresses and must start where a block of 512 starts. 10.0.1.0 is halfway into one, so Python refuses it."
+  },
+  {
+    "id": "net-subnets-020",
+    "type": "bug",
+    "topic": "subnets",
+    "level": 1,
+    "hook": "These two subnets must not overlap. Find the clash.",
+    "code": "from ipaddress import ip_network\nguests = ip_network(\"10.0.1.0/24\")\ncams = ip_network(\"10.0.1.128/25\")\nprint(guests.overlaps(cams))",
+    "fix": "from ipaddress import ip_network\nguests = ip_network(\"10.0.1.0/24\")\ncams = ip_network(\"10.0.2.128/25\")\nprint(guests.overlaps(cams))",
+    "output": "True",
+    "explanation": "10.0.1.128/25 sits inside 10.0.1.0/24, so guests and cameras would share addresses. Moving the cameras to 10.0.2.128/25 fixes it."
+  },
+  {
+    "id": "net-subnets-021",
+    "type": "quiz",
+    "topic": "subnets",
+    "level": 1,
+    "hook": "Which subnet fits inside 10.0.0.0/16?",
+    "options": [
+      "10.0.5.0/24",
+      "10.1.0.0/24",
+      "192.168.0.0/24"
+    ],
+    "answer": "10.0.5.0/24",
+    "explanation": "10.0.0.0/16 holds every address starting 10.0. Only 10.0.5.0/24 starts that way.",
+    "proof": "from ipaddress import ip_address, ip_network\noptions = ['10.0.5.0/24', '10.1.0.0/24', '192.168.0.0/24']\ndef ok(o):\n    return ip_network(o).subnet_of(ip_network('10.0.0.0/16'))\nhits = [o for o in options if ok(o)]\nassert len(hits) == 1, hits\nprint(hits[0])"
+  },
+  {
+    "id": "net-subnets-022",
+    "type": "predict",
+    "topic": "subnets",
+    "level": 1,
+    "hook": "Ask a network for its address number 10.",
+    "code": "from ipaddress import ip_network\nnet = ip_network(\"192.168.1.0/24\")\nprint(net[10])",
+    "options": [
+      "192.168.1.9",
+      "192.168.1.10",
+      "192.168.1.11",
+      "Error"
+    ],
+    "answer": "192.168.1.10",
+    "explanation": "Counting starts at 0, the network's own address, so net[10] is 192.168.1.10."
+  },
+  {
+    "id": "net-subnets-023",
+    "type": "quiz",
+    "topic": "subnets",
+    "level": 1,
+    "hook": "You need room for 50 devices. Smallest block that fits?",
+    "options": [
+      "/24",
+      "/26",
+      "/27",
+      "/30"
+    ],
+    "answer": "/26",
+    "explanation": "A /26 has 64 addresses, 62 for devices. A /27 has only 30 usable, too few.",
+    "proof": "needed = 50\nfor size in range(32, 0, -1):\n    if 2 ** (32 - size) - 2 >= needed:\n        print(\"/\" + str(size))\n        break",
+    "mood": "arcade"
+  },
+  {
+    "id": "net-subnets-024",
+    "type": "truefalse",
+    "topic": "subnets",
+    "level": 1,
+    "hook": "A /32 is a network of exactly one address.",
+    "answer": "True",
+    "explanation": "All 32 bits are fixed, so nothing is left to vary. A /32 names one single address.",
+    "proof": "from ipaddress import ip_network\nprint(ip_network(\"203.0.113.7/32\").num_addresses == 1)"
+  },
+  {
+    "id": "net-subnets-025",
+    "type": "predict",
+    "topic": "subnets",
+    "level": 1,
+    "hook": "/0 fixes no bits at all. How big is it?",
+    "code": "from ipaddress import ip_network\nnet = ip_network(\"0.0.0.0/0\")\nprint(net.num_addresses)",
+    "options": [
+      "0",
+      "1",
+      "256",
+      "4294967296"
+    ],
+    "answer": "4294967296",
+    "explanation": "/0 leaves all 32 bits free: that's every IPv4 address there is."
+  },
+  {
+    "id": "net-subnets-026",
+    "type": "predict",
+    "topic": "subnets",
+    "level": 1,
+    "hook": "An IPv6 home network is usually a /64. How big?",
+    "code": "from ipaddress import ip_network\nlan = ip_network(\"2001:db8::/64\")\nprint(lan.num_addresses)",
+    "options": [
+      "64",
+      "4294967296",
+      "18446744073709551616"
+    ],
+    "answer": "18446744073709551616",
+    "explanation": "64 free bits: 2 to the 64th, about 18 billion billion addresses, for one network.",
+    "body": "That's over 4 billion copies of the whole IPv4 internet, for your fridge and phone. IPv6 isn't short of room.",
+    "source": "RFC 4291, section 2.5.1 (64-bit interface IDs, so subnets are /64)"
+  },
+  {
+    "id": "net-subnets-027",
+    "type": "order",
+    "topic": "subnets",
+    "level": 1,
+    "hook": "Tap the lines in order to find the second half.",
+    "code": "from ipaddress import ip_network\nnet = ip_network(\"10.0.0.0/24\")\nhalves = list(net.subnets())\nprint(halves[1])",
+    "output": "10.0.0.128/25",
+    "explanation": "Import first, then make the network, split it, and print. Each line uses what the line before made."
+  }
+]

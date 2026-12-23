@@ -1,0 +1,348 @@
+[
+  {
+    "id": "sql-transactions-001",
+    "type": "syntax",
+    "topic": "transactions",
+    "level": 2,
+    "doodle": "chai",
+    "hook": "Riya pays Arjun 30 rupees. Two changes, one bundle.",
+    "setup": "CREATE TABLE wallets (id INTEGER PRIMARY KEY, name VARCHAR(30) NOT NULL, cash INTEGER NOT NULL);\nINSERT INTO wallets (id, name, cash) VALUES (1, 'Riya', 100), (2, 'Arjun', 20);",
+    "tables": {
+      "wallets": "id | name | cash\n1 | Riya | 100\n2 | Arjun | 20"
+    },
+    "code": "BEGIN;\nUPDATE wallets\nSET cash = cash - 30 WHERE id = 1;\nUPDATE wallets\nSET cash = cash + 30 WHERE id = 2;\nCOMMIT;\nSELECT * FROM wallets ORDER BY id;",
+    "output": "id | name | cash\n1 | Riya | 70\n2 | Arjun | 50",
+    "body": "Each student keeps money on a canteen wallet. Paying takes two changes: Riya's cash down, Arjun's up. Half of that would be a disaster. `BEGIN` opens a **transaction**: a bundle of changes that happen together or not at all (Jim Gray's idea). `COMMIT` closes the bundle and saves all of it for good."
+  },
+  {
+    "id": "sql-transactions-002",
+    "type": "quiz",
+    "topic": "transactions",
+    "level": 2,
+    "doodle": "question",
+    "hook": "No BEGIN, and the power cuts out between the two UPDATEs.",
+    "code": "UPDATE wallets\nSET cash = cash - 30 WHERE id = 1;\n-- the power cuts out here\nUPDATE wallets\nSET cash = cash + 30 WHERE id = 2;",
+    "setup": "CREATE TABLE wallets (id INTEGER PRIMARY KEY, name VARCHAR(30) NOT NULL, cash INTEGER NOT NULL);\nINSERT INTO wallets (id, name, cash) VALUES (1, 'Riya', 100), (2, 'Arjun', 20);",
+    "tables": {
+      "wallets": "id | name | cash\n1 | Riya | 100\n2 | Arjun | 20"
+    },
+    "options": [
+      "Riya is 30 down, and Arjun never got it",
+      "Both UPDATEs are undone",
+      "The database finishes the second one later"
+    ],
+    "answer": "Riya is 30 down, and Arjun never got it",
+    "explanation": "Without BEGIN, the first UPDATE was saved the moment it ran, and nothing knew a second one was coming. Inside a transaction, the unfinished bundle would have been thrown away: no change at all."
+  },
+  {
+    "id": "sql-transactions-003",
+    "type": "truefalse",
+    "topic": "transactions",
+    "level": 2,
+    "hook": "Without BEGIN, every statement is saved the moment it runs.",
+    "answer": "True",
+    "explanation": "On its own, each statement is a tiny transaction that commits itself. That's called autocommit. BEGIN holds the saving back until you say COMMIT or ROLLBACK."
+  },
+  {
+    "id": "sql-transactions-004",
+    "type": "syntax",
+    "topic": "transactions",
+    "level": 2,
+    "doodle": "tick",
+    "note": "the undo button",
+    "hook": "Forgot the WHERE again? Inside a transaction, ROLLBACK rescues you.",
+    "code": "BEGIN;\nUPDATE menu SET price = 18;\nROLLBACK;\nSELECT item, price FROM menu\nWHERE id <= 3 ORDER BY id;",
+    "output": "item | price\nChai | 15\nSamosa | 20\nVada Pav | 25",
+    "body": "Remember the menu where everything suddenly cost 18? Here it happens inside a transaction. `ROLLBACK` throws away every change since `BEGIN`, as if it never ran, so the old prices come back. A good habit: BEGIN before a risky UPDATE or DELETE, check the result, then COMMIT or ROLLBACK."
+  },
+  {
+    "id": "sql-transactions-005",
+    "type": "predict",
+    "topic": "transactions",
+    "level": 2,
+    "doodle": "samosa",
+    "hook": "Jalebi joins the menu, then ROLLBACK. How many dishes now?",
+    "code": "BEGIN;\nINSERT INTO menu\n  (id, item, category, price)\nVALUES (7, 'Jalebi', 'Sweet', 35);\nROLLBACK;\nSELECT COUNT(*) AS dishes\nFROM menu;",
+    "options": [
+      "dishes\n6",
+      "dishes\n7",
+      "dishes\n0",
+      "Error"
+    ],
+    "answer": "dishes\n6",
+    "explanation": "The INSERT really did add Jalebi, but only inside the transaction. ROLLBACK undoes INSERTs too, so the menu is back to its six dishes."
+  },
+  {
+    "id": "sql-transactions-006",
+    "type": "predict",
+    "topic": "transactions",
+    "level": 2,
+    "hook": "BEGIN came one line too late. Can ROLLBACK still help?",
+    "code": "UPDATE menu SET price = 18;\nBEGIN;\nROLLBACK;\nSELECT item, price FROM menu\nWHERE id <= 2 ORDER BY id;",
+    "options": [
+      "item | price\nChai | 18\nSamosa | 18",
+      "item | price\nChai | 15\nSamosa | 20",
+      "item | price\nChai | 18\nSamosa | 20",
+      "Error"
+    ],
+    "answer": "item | price\nChai | 18\nSamosa | 18",
+    "explanation": "The UPDATE ran before BEGIN, so it saved itself at once. The transaction held nothing, and ROLLBACK had nothing to undo. BEGIN has to come before the risky change."
+  },
+  {
+    "id": "sql-transactions-007",
+    "type": "syntax",
+    "topic": "transactions",
+    "level": 2,
+    "note": "no COMMIT yet!",
+    "hook": "Before COMMIT, your change is real, but only for you.",
+    "code": "BEGIN;\nUPDATE menu SET price = 18\nWHERE id = 1;\nSELECT item, price FROM menu\nWHERE id = 1;",
+    "output": "item | price\nChai | 18",
+    "body": "Inside a transaction you see your own changes straight away: Chai already says 18. Anyone else using the database still sees 15 until you `COMMIT`, so nobody ever sees a half-done bundle. That's the I in ACID: **isolated**. ROLLBACK now, and no one would ever know."
+  },
+  {
+    "id": "sql-transactions-008",
+    "type": "truefalse",
+    "topic": "transactions",
+    "level": 2,
+    "hook": "Changed your mind after COMMIT? ROLLBACK can still undo it.",
+    "answer": "False",
+    "explanation": "COMMIT is final: the changes are saved for good. ROLLBACK only undoes what's still open since BEGIN. To fix a committed mistake, run a new UPDATE, or restore a backup.",
+    "quirk": "ROLLBACK with nothing open: SQLite gives an error, PostgreSQL a warning, MySQL does nothing. None of them undo the COMMIT."
+  },
+  {
+    "id": "sql-transactions-009",
+    "type": "bug",
+    "topic": "transactions",
+    "level": 2,
+    "doodle": "bug",
+    "hook": "Every order deleted by mistake. Why didn't the undo work?",
+    "code": "BEGIN;\nDELETE FROM orders;\nCOMMIT;\nSELECT COUNT(*) AS orders_left\nFROM orders;",
+    "fix": "BEGIN;\nDELETE FROM orders;\nROLLBACK;\nSELECT COUNT(*) AS orders_left\nFROM orders;",
+    "output": "orders_left\n0",
+    "explanation": "COMMIT means keep it: the empty table is now saved for good. ROLLBACK is the undo word, and with it all 7 orders come back."
+  },
+  {
+    "id": "sql-transactions-010",
+    "type": "predict",
+    "topic": "transactions",
+    "level": 2,
+    "hook": "Riya pays a wallet that doesn't exist, then ROLLBACK. Who has what?",
+    "setup": "CREATE TABLE wallets (id INTEGER PRIMARY KEY, name VARCHAR(30) NOT NULL, cash INTEGER NOT NULL);\nINSERT INTO wallets (id, name, cash) VALUES (1, 'Riya', 100), (2, 'Arjun', 20);",
+    "tables": {
+      "wallets": "id | name | cash\n1 | Riya | 100\n2 | Arjun | 20"
+    },
+    "code": "BEGIN;\nUPDATE wallets\nSET cash = cash - 30 WHERE id = 1;\nUPDATE wallets\nSET cash = cash + 30 WHERE id = 9;\nROLLBACK;\nSELECT * FROM wallets ORDER BY id;",
+    "options": [
+      "id | name | cash\n1 | Riya | 100\n2 | Arjun | 20",
+      "id | name | cash\n1 | Riya | 70\n2 | Arjun | 20",
+      "id | name | cash\n1 | Riya | 70\n2 | Arjun | 50",
+      "Error"
+    ],
+    "answer": "id | name | cash\n1 | Riya | 100\n2 | Arjun | 20",
+    "explanation": "There's no wallet 9, so the second UPDATE quietly changed 0 rows: no error, and Riya's 30 went nowhere. ROLLBACK undid the whole bundle: all or nothing."
+  },
+  {
+    "id": "sql-transactions-011",
+    "type": "quiz",
+    "topic": "transactions",
+    "level": 2,
+    "hook": "Halfway through a transfer, the second UPDATE fails. What's the safe move?",
+    "options": [
+      "ROLLBACK, so neither change is kept",
+      "COMMIT, to keep the half that worked",
+      "Nothing: the error undoes both UPDATEs"
+    ],
+    "answer": "ROLLBACK, so neither change is kept",
+    "explanation": "All or nothing is the A in ACID: atomic. On an error, some databases cancel the bundle, others wait for you to decide. ROLLBACK is right in both."
+  },
+  {
+    "id": "sql-transactions-012",
+    "type": "order",
+    "topic": "transactions",
+    "level": 2,
+    "doodle": "cricket",
+    "hook": "Every innings deleted. Undo that, then delete only innings 7.",
+    "code": "BEGIN;\nDELETE FROM matches;\nROLLBACK;\nDELETE FROM matches\nWHERE id = 7;\nSELECT COUNT(*) AS innings\nFROM matches",
+    "output": "innings\n6",
+    "explanation": "BEGIN comes first, so the slip can be undone. ROLLBACK brings all 7 innings back; then the DELETE with WHERE removes innings 7 alone, saved at once."
+  },
+  {
+    "id": "sql-transactions-013",
+    "type": "quiz",
+    "topic": "transactions",
+    "level": 2,
+    "doodle": "book",
+    "hook": "A 500-page cookbook. Fastest way to find the samosa recipe?",
+    "options": [
+      "Look up samosa in the index at the back",
+      "Read every page from the start",
+      "Open it somewhere in the middle and hope"
+    ],
+    "answer": "Look up samosa in the index at the back",
+    "explanation": "A book's index lists words in order, each with its page. A database index does the same for a column: it finds Delhi's rows without reading every row.",
+    "body": "Without an index, the database reads the whole table, row by row. For 6 students that's nothing; for 6 million it's slow. An index keeps a column's values sorted, each pointing at its row, usually in a B-tree (the Boeing invention from the history cards)."
+  },
+  {
+    "id": "sql-transactions-014",
+    "type": "syntax",
+    "topic": "transactions",
+    "level": 2,
+    "hook": "Give the city column an index. The answer stays the same.",
+    "code": "CREATE INDEX idx_city\nON students (city);\nSELECT name FROM students\nWHERE city = 'Delhi'\nORDER BY name;",
+    "output": "name\nArjun\nDev",
+    "body": "`CREATE INDEX` builds a sorted list of every city, each pointing at its rows. `idx_city` is just the index's name. The query itself doesn't change: the database decides on its own when to use the index. And it keeps the index up to date as rows are added and changed."
+  },
+  {
+    "id": "sql-transactions-015",
+    "type": "predict",
+    "topic": "transactions",
+    "level": 2,
+    "note": "faster, never different",
+    "hook": "An index on marks. Does the same question get a new answer?",
+    "code": "CREATE INDEX idx_marks\nON students (marks);\nSELECT COUNT(*) AS toppers\nFROM students\nWHERE marks > 80;",
+    "options": [
+      "toppers\n3",
+      "toppers\n0",
+      "toppers\n6",
+      "Error"
+    ],
+    "answer": "toppers\n3",
+    "explanation": "An index changes how the rows are found, never which rows. Riya (82), Meera (91) and Dev (88) are above 80, index or no index."
+  },
+  {
+    "id": "sql-transactions-016",
+    "type": "quiz",
+    "topic": "transactions",
+    "level": 2,
+    "hook": "Indexes speed up searches. So why not index every column?",
+    "options": [
+      "Each one takes space and slows down changes",
+      "A table can only have one index",
+      "Too many indexes change query results"
+    ],
+    "answer": "Each one takes space and slows down changes",
+    "explanation": "Every index is an extra sorted copy of its column. Each new row, and each change to an indexed column, must be filed into it too. Index what you search by."
+  },
+  {
+    "id": "sql-transactions-017",
+    "type": "syntax",
+    "topic": "transactions",
+    "level": 2,
+    "doodle": "idea",
+    "hook": "The canteen app looks up orders by student all day. Index that.",
+    "code": "CREATE INDEX idx_student\nON orders (student_id);\nSELECT id, qty FROM orders\nWHERE student_id = 3\nORDER BY id;",
+    "output": "id | qty\n3 | 1\n6 | 2",
+    "body": "Choose indexes by the questions you keep asking. If the app asks \"what did student 3 order?\" all day, the column in that WHERE, `student_id`, is the one to index. A column you never search, sort or join by gains nothing from one. Foreign keys are often good picks, since JOINs match on them."
+  },
+  {
+    "id": "sql-transactions-018",
+    "type": "syntax",
+    "topic": "transactions",
+    "level": 3,
+    "hook": "One index, two columns: sorted by subject, then by score.",
+    "code": "CREATE INDEX idx_subject_score\nON exams (subject, score);\nSELECT student_id, score\nFROM exams\nWHERE subject = 'Maths'\nORDER BY score DESC, student_id;",
+    "output": "student_id | score\n3 | 92\n6 | 92\n1 | 78\n2 | 70",
+    "body": "Like a phone book sorted by surname, then first name, this index sorts by subject, then by score inside each subject. It helps searches that start with subject, like this one. A search on score alone gets little help from it, just as a phone book is no help finding everyone called Riya."
+  },
+  {
+    "id": "sql-transactions-019",
+    "type": "truefalse",
+    "topic": "transactions",
+    "level": 2,
+    "hook": "students.id already has an index, though nobody typed CREATE INDEX.",
+    "answer": "True",
+    "explanation": "Databases index every primary key on their own, so finding a row by id is quick and each new id is checked for repeats in a blink. UNIQUE columns get one too."
+  },
+  {
+    "id": "sql-transactions-020",
+    "type": "predict",
+    "topic": "transactions",
+    "level": 2,
+    "hook": "Names must now be unique. A second Riya tries to join.",
+    "code": "CREATE UNIQUE INDEX idx_name\nON students (name);\nINSERT INTO students VALUES\n  (7, 'Riya', 'Goa', 70, NULL);\nSELECT COUNT(*) AS riyas\nFROM students WHERE name = 'Riya';",
+    "options": [
+      "riyas\n2",
+      "riyas\n1",
+      "riyas\n0",
+      "Error"
+    ],
+    "answer": "Error",
+    "error": "UNIQUE constraint",
+    "explanation": "A UNIQUE index refuses repeats, just like the UNIQUE rule in CREATE TABLE (which quietly builds one). There's already a Riya, so the INSERT is refused."
+  },
+  {
+    "id": "sql-transactions-021",
+    "type": "bug",
+    "topic": "transactions",
+    "level": 2,
+    "doodle": "bug",
+    "hook": "Make every city unique? The database won't even build that.",
+    "code": "CREATE UNIQUE INDEX idx_city\nON students (city);\nSELECT name FROM students\nWHERE city = 'Pune'\nORDER BY name;",
+    "fix": "CREATE INDEX idx_city\nON students (city);\nSELECT name FROM students\nWHERE city = 'Pune'\nORDER BY name;",
+    "error": "UNIQUE constraint",
+    "explanation": "Riya and Kabir both live in Pune. A UNIQUE index can't be built over data that already repeats. Cities are meant to repeat, so a plain index is the right one."
+  },
+  {
+    "id": "sql-transactions-022",
+    "type": "quiz",
+    "topic": "transactions",
+    "level": 2,
+    "doodle": "question",
+    "hook": "Put EXPLAIN in front of a query. What comes back?",
+    "options": [
+      "The plan: how it will find the rows",
+      "The rows, with a note on each one",
+      "How many seconds the query took"
+    ],
+    "answer": "The plan: how it will find the rows",
+    "explanation": "EXPLAIN shows the database's plan without running the query: read the whole table, or jump in through an index. It's how you check an index is really used.",
+    "quirk": "Each database words it differently: PostgreSQL says Seq Scan or Index Scan, SQLite (EXPLAIN QUERY PLAN) SCAN or SEARCH, MySQL fills a table."
+  },
+  {
+    "id": "sql-transactions-023",
+    "type": "quiz",
+    "topic": "transactions",
+    "level": 3,
+    "hook": "There's an index on city, yet the plan reads every row. Why?",
+    "code": "CREATE INDEX idx_city\nON students (city);\nSELECT name FROM students\nWHERE marks > 80\nORDER BY name;",
+    "options": [
+      "The index is on city; this search is on marks",
+      "Indexes only work on numbers",
+      "An index only helps the day it's made"
+    ],
+    "answer": "The index is on city; this search is on marks",
+    "explanation": "An index on city only helps find rows by city. To find marks above 80, the database has to check every student's marks. An index on marks could help here."
+  },
+  {
+    "id": "sql-transactions-024",
+    "type": "predict",
+    "topic": "transactions",
+    "level": 3,
+    "mood": "arcade",
+    "doodle": "game",
+    "hook": "Boss round: one COMMIT, one ROLLBACK. What's left of Gulab Jamun?",
+    "code": "BEGIN;\nUPDATE menu SET price = price + 5;\nCOMMIT;\nBEGIN;\nDELETE FROM menu WHERE price = 35;\nROLLBACK;\nSELECT * FROM menu WHERE id = 6;",
+    "options": [
+      "id | item | category | price\n6 | Gulab Jamun | Sweet | 35",
+      "id | item | category | price\n6 | Gulab Jamun | Sweet | 30",
+      "id | item | category | price",
+      "Error"
+    ],
+    "answer": "id | item | category | price\n6 | Gulab Jamun | Sweet | 35",
+    "explanation": "COMMIT locked in the +5, so Gulab Jamun costs 35. The second bundle deleted it, but ROLLBACK only undoes back to its own BEGIN: the dish returns, still at 35."
+  },
+  {
+    "id": "sql-transactions-025",
+    "type": "syntax",
+    "topic": "transactions",
+    "level": 2,
+    "tags": [
+      "try-it"
+    ],
+    "doodle": "rocket",
+    "hook": "Make a mistake on purpose in a real database, then undo it.",
+    "code": "CREATE TABLE piggy_bank (\n  saver VARCHAR(30),\n  coins INTEGER);\nINSERT INTO piggy_bank VALUES\n('Asha', 50), ('Ravi', 80);\nBEGIN;\nUPDATE piggy_bank SET coins = 0;\nROLLBACK;\nSELECT saver, coins\nFROM piggy_bank\nORDER BY saver;",
+    "output": "saver | coins\nAsha | 50\nRavi | 80",
+    "body": "Paste this into the free `sqlite3` program on a computer, or any online SQL playground. The UPDATE forgets its WHERE and empties every piggy bank; ROLLBACK brings the coins back. Now swap ROLLBACK for COMMIT and run it again, or add `WHERE saver = 'Ravi'`. Guess each result first."
+  }
+]

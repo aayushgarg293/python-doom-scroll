@@ -1,0 +1,583 @@
+[
+  {
+    "id": "sql-history-001",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "book",
+    "hook": "The idea behind every SQL database comes from 1970.",
+    "body": "That year Edgar F. Codd, a researcher at IBM, published a paper saying data should live in simple tables of rows and columns. He called it the **relational model**: *relation* is the maths word he used for a table. Every database in this pack grew from that one paper."
+  },
+  {
+    "id": "sql-history-002",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "note": "say it either way!",
+    "hook": "SQL was first called SEQUEL, until a name clash.",
+    "body": "In 1974, Donald Chamberlin and Raymond Boyce at IBM designed a way to ask Codd's tables questions: SEQUEL, the Structured English Query Language. A **query** is a question you ask a database. Another company already owned the name SEQUEL, so it became SQL. People still say it both ways: \"S-Q-L\" or \"sequel\"."
+  },
+  {
+    "id": "sql-history-003",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "The first SQL database you could buy was \"Version 2\".",
+    "body": "In 1979 a small company, Relational Software, released Oracle Version 2, the first SQL database on sale. There was never a public Version 1. IBM, where SQL was invented, launched its own SQL product in 1981. The small company later renamed itself after its product: Oracle."
+  },
+  {
+    "id": "sql-history-004",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "star",
+    "hook": "In 1981, computing's biggest prize went to tables.",
+    "body": "Edgar Codd won the 1981 Turing Award, often called the Nobel Prize of computing, for his work on databases. Before his idea, getting data out meant knowing exactly how it was stored on disk. With tables, you just ask for what you want and the database works out how to find it."
+  },
+  {
+    "id": "sql-history-005",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "SQL got an official rulebook in 1986.",
+    "body": "In 1986 the American standards body ANSI published the first SQL standard, and the world body ISO adopted it in 1987. A **standard** is a shared rulebook that database makers agree to follow. It's why the basic queries in this pack work in many different databases."
+  },
+  {
+    "id": "sql-history-006",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "PostgreSQL's name means \"the one after Ingres\".",
+    "body": "Michael Stonebraker at the University of California, Berkeley, built Ingres, one of the first table-based databases. In the mid-1980s he started its successor, POSTGRES (post-Ingres). It grew into PostgreSQL, free for anyone to use. In 2014 Stonebraker won the Turing Award for his database work."
+  },
+  {
+    "id": "sql-history-007",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "heart",
+    "note": "My is a name!",
+    "hook": "MySQL and MariaDB are named after one dad's daughters.",
+    "body": "Michael \"Monty\" Widenius co-created MySQL, first released in 1995, and named it after his daughter My. Years later he started a spin-off of MySQL called MariaDB, named after his younger daughter, Maria. So the \"My\" in MySQL was never the word *my*."
+  },
+  {
+    "id": "sql-history-008",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "All or nothing: Jim Gray's idea keeps money transfers safe.",
+    "body": "Moving money means two changes: take it from one account, add it to another. A **transaction** bundles changes so either all happen or none do, even if the power cuts out halfway. Jim Gray's research on transactions won him the 1998 Turing Award."
+  },
+  {
+    "id": "sql-history-009",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "A whole database in one file, given away to everyone.",
+    "body": "In 2000, D. Richard Hipp wrote SQLite: a small database that keeps all its tables in a single file. He put it in the **public domain**, which means anyone may use it for anything, free, without asking. Every query in this pack is checked by running it in SQLite."
+  },
+  {
+    "id": "sql-history-010",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "bug",
+    "note": "always check typed text",
+    "hook": "Meet Little Bobby Tables, the boy who deleted a school's records.",
+    "body": "In a 2007 xkcd comic, a school's records vanish because a pupil's name is `Robert'); DROP TABLE Students;--`. When the school typed it in, the database ran that hidden command and deleted the whole table. This trick is called **SQL injection**, and programmers still share the comic as a warning."
+  },
+  {
+    "id": "sql-history-011",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "Before anyone could buy SQL, it ran in an IBM lab.",
+    "body": "In the 1970s, IBM researchers in San Jose, California, built **System R** to test whether Codd's tables could work for real. It was the first system to run SQL, and it showed a table database could be fast enough for everyday work. In 1988 its team won the ACM Software System Award."
+  },
+  {
+    "id": "sql-history-012",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "idea",
+    "note": "you say what, it finds how",
+    "hook": "You say what you want. Pat Selinger's idea works out how.",
+    "body": "In 1979, Patricia Selinger and her System R colleagues at IBM showed how a database can plan a query by itself. It guesses the cost of each way to fetch the rows, then picks the cheapest. This planner is called a **query optimizer**, and databases like PostgreSQL still work this way."
+  },
+  {
+    "id": "sql-history-013",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "IBM gave its big database a plain name: Database 2.",
+    "body": "In 1983 IBM shipped DB2, short for Database 2: a SQL database for its mainframes, the huge, room-filling computers big companies ran on. Its query planner came straight from the System R lab. Forty years later IBM still sells it, now spelled Db2."
+  },
+  {
+    "id": "sql-history-014",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "question",
+    "note": "one NULL, two meanings",
+    "hook": "The father of table databases later wanted two kinds of NULL.",
+    "body": "Edgar Codd brought nulls into his table model in the 1970s to mark a missing value. In 1986 he argued for two kinds: missing but real (a birthday nobody wrote down) and missing because it can't apply (a phone number for someone with no phone). SQL kept just one NULL for both."
+  },
+  {
+    "id": "sql-history-015",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "PostgreSQL spoke a different language before it learned SQL.",
+    "body": "Berkeley's POSTGRES project asked its questions in its own language, PostQUEL. In 1994, Andrew Yu and Jolly Chen swapped in SQL and added GROUP BY, which you're learning now. They released it as Postgres95. In 1996 it got the name PostgreSQL, to show it spoke SQL."
+  },
+  {
+    "id": "sql-history-016",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "book",
+    "hook": "SQL's rulebook didn't stop at 1986. It keeps getting new editions.",
+    "body": "Later editions of the SQL standard include 1992, 1999, 2003, 2008, 2011, 2016 and 2023. The 2016 edition added ways to handle **JSON**, a text format apps use to send data to each other. No database has every feature: PostgreSQL's manual even lists the ones it still lacks."
+  },
+  {
+    "id": "sql-history-017",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "SQLite was born on a project for US Navy warships.",
+    "body": "Around 2000, Richard Hipp was working for General Dynamics on software for US Navy destroyers. The big database it used was a hassle to set up. So he wrote a tiny one that needs no setup at all, and no separate program to start first: SQLite."
+  },
+  {
+    "id": "sql-history-018",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "question",
+    "note": "a spy project, really",
+    "hook": "Oracle, the database company, took its name from a CIA project.",
+    "body": "Before Oracle was a database, it was a codename. Larry Ellison, Bob Miner and Ed Oates had worked on a project called Oracle for the CIA, the US spy agency. When they built their own SQL database, they got permission to reuse the name. Later the company took it too."
+  },
+  {
+    "id": "sql-history-019",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "Microsoft's big database started out as another company's.",
+    "body": "In 1989 Microsoft released SQL Server 1.0, made in a deal with Sybase, a California database company. Under the hood it was Sybase's own database, adapted to run on OS/2, a system for PCs. In the 1990s the partners went separate ways, and Microsoft kept building SQL Server alone. It still sells it today."
+  },
+  {
+    "id": "sql-history-020",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "idea",
+    "note": "one fact, one place",
+    "hook": "Why do databases split everything into separate tables?",
+    "body": "In 1971 Edgar Codd described **normal forms**: rules for splitting data into linked tables so each fact is stored once. Copy a customer's city into every order, and one UPDATE can miss a copy, so the rows disagree. Store the city once, link to it, and a JOIN brings it back."
+  },
+  {
+    "id": "sql-history-021",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "book",
+    "hook": "Codd's famous 12 rules for databases are actually 13.",
+    "body": "By 1985 many companies called their products relational, Codd's word for table-based. In Computerworld magazine he set out rules a real one must follow. Rule 1: every piece of information sits as a value in a table. The rules run from 0 to 12, so there are 13."
+  },
+  {
+    "id": "sql-history-022",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "bug",
+    "hook": "On Christmas Day 1998, a hacker magazine revealed a database trick.",
+    "body": "That day the magazine Phrack printed an article by a writer called rain.forest.puppy. It showed how text typed into a web page could slip extra commands to the database behind it. It's one of the earliest public write-ups of the trick later named **SQL injection**."
+  },
+  {
+    "id": "sql-history-023",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "speech",
+    "hook": "The first \"NoSQL\" database was still made of tables.",
+    "body": "In 1998 Carlo Strozzi named his small table database NoSQL, because you asked it questions without SQL. In 2009 the name came back for a San Francisco meetup about new databases that skip tables altogether. Strozzi said those should have been called NoREL instead: not relational."
+  },
+  {
+    "id": "sql-history-024",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "heart",
+    "hook": "SQLite's code carries a blessing where a legal notice should be.",
+    "body": "Most code opens with a legal notice: who owns it and what you may do. SQLite's makers gave theirs away, so there's nothing to own. Instead, its source code opens with a blessing: \"May you do good and not evil. May you find forgiveness for yourself and forgive others. May you share freely, never taking more than you give.\""
+  },
+  {
+    "id": "sql-history-025",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "note": "same code, new home",
+    "hook": "MySQL was bought, then its buyer was bought by a rival.",
+    "body": "In 2008 Sun Microsystems bought the company behind MySQL, for about a billion US dollars. In 2010 Oracle bought Sun, so MySQL now belonged to the maker of a rival database. Monty Widenius, MySQL's co-creator, feared Oracle wouldn't look after it well. So he started MariaDB: a **fork**, meaning a copy of the code that grows on its own."
+  },
+  {
+    "id": "sql-history-026",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "tick",
+    "note": "one bundle, four promises",
+    "hook": "Four letters SQL databases live by: ACID.",
+    "body": "In 1983, Theo Härder and Andreas Reuter named four promises a **transaction** (a bundle of changes) should keep. **Atomic**: all of it happens, or none. **Consistent**: the table's rules, like NOT NULL or CHECK, always hold. **Isolated**: nobody else sees it half-done. **Durable**: once it's saved, it survives a crash."
+  },
+  {
+    "id": "sql-history-027",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "rocket",
+    "note": "space rocks, in tables",
+    "hook": "The database that became PostgreSQL once tracked asteroids.",
+    "body": "Work on Berkeley's POSTGRES, the project PostgreSQL grew from, began in 1986. PostgreSQL's manual lists what people built with it back then: a system checking how jet engines ran, a medical database, map systems, and a database for tracking asteroids. One company even turned its code into a product to sell, called Illustra."
+  },
+  {
+    "id": "sql-history-028",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "book",
+    "note": "COALESCE is a CASE!",
+    "hook": "The CASE you're learning joined SQL's rulebook in 1992.",
+    "body": "The 1992 edition of the SQL standard brought in CASE, and COALESCE with it. The rulebook even describes COALESCE as a shortcut for a CASE that picks the first value that isn't NULL. Not every database rushed to catch up: Oracle added CASE only in its version 8.1.6, years later."
+  },
+  {
+    "id": "sql-history-029",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "star",
+    "hook": "In 1988, IBM's database and its Berkeley rival shared one prize.",
+    "body": "In the 1970s, two teams built Codd's tables for real, side by side: IBM's System R, and Ingres at the University of California, Berkeley, led by Michael Stonebraker and Eugene Wong. In 1988 the ACM, a big computing society, gave its Software System Award to both. Together they'd shown a table database could be practical and fast."
+  },
+  {
+    "id": "sql-history-030",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "idea",
+    "note": "B for... nobody knows!",
+    "hook": "The shape behind most indexes was invented at Boeing.",
+    "body": "Around 1970, Rudolf Bayer and Edward McCreight, at Boeing's research labs, invented the **B-tree**: a way to keep a long sorted list on disk so any item is found in a few hops. Most database indexes still use it. What does the B stand for? Boeing? Bayer? Balanced? McCreight joked that the more you wonder, the better you understand B-trees."
+  },
+  {
+    "id": "sql-history-031",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "circle",
+    "note": "a set has no repeats",
+    "hook": "UNION, INTERSECT and EXCEPT come from school set maths.",
+    "body": "Long before databases, mathematicians combined **sets**, collections with no repeats: union (in either), intersection (in both), difference (in the first only). In the early 1970s, Edgar Codd built them into his maths for tables, and SQL took them over. That's why plain UNION drops repeats. Oracle long spelled EXCEPT as MINUS."
+  },
+  {
+    "id": "sql-history-032",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "book",
+    "hook": "Window functions took years to reach MySQL and SQLite.",
+    "body": "The 2003 edition of the SQL rulebook includes **window functions**: ranks and running totals that keep every row. Databases took their time. PostgreSQL added them in 2009, in version 8.4. MySQL and SQLite both waited until 2018: MySQL in version 8.0, SQLite in version 3.25."
+  },
+  {
+    "id": "sql-history-033",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "arrow",
+    "note": "boxes are tables",
+    "hook": "Boxes, diamonds and lines: how a database gets drawn.",
+    "body": "In 1976, Peter Chen, a computer scientist born in Taiwan, published the **entity-relationship model**. Entities are the things you store, drawn as boxes: students, dishes. Relationships are how they link, drawn as diamonds: a student *orders* a dish. Designers still sketch these ER diagrams before writing a single CREATE TABLE."
+  },
+  {
+    "id": "sql-history-034",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "squiggle",
+    "note": "it feeds itself!",
+    "hook": "Following a chain of unknown length took SQL until 1999.",
+    "body": "Some questions loop: who is my boss's boss's boss, all the way up? A plain query can't follow a chain of unknown length. The 1999 edition of the SQL rulebook added **WITH RECURSIVE**: a query that feeds its new rows back into itself until no more turn up. Oracle had long done it its own way, with CONNECT BY."
+  },
+  {
+    "id": "sql-history-035",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "question",
+    "note": "share the view, not the table",
+    "hook": "Hiding the salary column: one of the oldest jobs for views.",
+    "body": "In 1976, Patricia Griffiths and Bradford Wade described how IBM's System R decided who may see what. A table's owner could grant others the right to use it, and take it back. To show someone a table without its salaries, give them a **view**: a saved query showing only the safe columns. Databases still guard data this way."
+  },
+  {
+    "id": "sql-history-036",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "book",
+    "note": "an average has no row",
+    "hook": "One of Codd's rules is all about changing data through views.",
+    "body": "Among Codd's 1985 rules for a true table database, Rule 6 is about **views**, saved queries you use like tables. If a change to a view could clearly pass to the real table, the database should make it. A view of averages can't: no single row holds an average. PostgreSQL updates only simple views; SQLite's manual calls its views read-only."
+  },
+  {
+    "id": "sql-history-037",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "book",
+    "note": "LIMIT isn't in the rulebook",
+    "hook": "For years, every database said \"just the top 10\" its own way.",
+    "body": "The SQL rulebook long had no simple way to ask for the first few rows, so databases made up their own. MySQL, PostgreSQL and SQLite say LIMIT 10. SQL Server says TOP 10. Oracle used ROWNUM. The 2008 edition picked one: `FETCH FIRST 10 ROWS ONLY`. PostgreSQL understands it, and Oracle added it in version 12c. SQLite still says LIMIT."
+  },
+  {
+    "id": "sql-history-038",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "book",
+    "note": "biggest unit first",
+    "hook": "Why the world agreed to write dates year first.",
+    "body": "India writes 9/3/2024 for 9 March; the US reads it as 3 September. In 1988 the world standards body ISO published **ISO 8601**: year, month, day, biggest first, like `2024-03-09`. A bonus: sorted as plain text, these dates land in time order, as long as every month and day has two digits. SQLite's date functions use this format."
+  },
+  {
+    "id": "sql-history-039",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "bug",
+    "note": "00 comes before 99",
+    "hook": "Two missing digits had the whole world fixing code before 2000.",
+    "body": "Older programs often stored years as two digits, like `99`, to save precious storage. In the year 2000 that becomes `00`, which sorts before `99`: so 2000 looked older than 1999, and ages came out negative. Programmers spent years fixing this **Y2K** problem. When 1 January 2000 arrived, very little went wrong."
+  },
+  {
+    "id": "sql-history-040",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "squiggle",
+    "note": "cut is not round",
+    "hook": "A stock index lost half its value to tiny cut-off digits.",
+    "body": "In 1982 the Vancouver Stock Exchange started a new index at 1,000. It was recalculated after every trade, thousands of times a day, and each time cut to three decimals instead of rounded. Each cut lost a sliver. By late 1983 it read about 524; worked out properly, it was nearly 1,100. Small slips add up."
+  },
+  {
+    "id": "sql-history-041",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "idea",
+    "note": "each row adds the one above",
+    "hook": "The first spreadsheet app was dreamed up in a business class.",
+    "body": "At Harvard Business School, Dan Bricklin watched a professor fix one number in a table on the blackboard, then redo every number that depended on it. With Bob Frankston he built VisiCalc, released in 1979 for the Apple II. Change one cell, and every total below updates. SQL's `SUM() OVER (ORDER BY ...)` builds that same running total."
+  },
+  {
+    "id": "sql-history-042",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "book",
+    "note": "diary first, table second",
+    "hook": "Write it in the diary first: how databases survive power cuts.",
+    "body": "Before a database changes a table, it notes the change in a **log**, a diary of what it's about to do. After a power cut, it reads the diary, finishes the committed changes and undoes the rest. In 1992 C. Mohan's team at IBM published ARIES, a famous recipe for this. Microsoft says SQL Server's recovery is based on it."
+  },
+  {
+    "id": "sql-history-043",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "book",
+    "note": "sorted list, then jump",
+    "hook": "Medieval friars built a word finder for the Bible, by hand.",
+    "body": "In the 13th century, friars in Paris led by Hugh of Saint-Cher made a **concordance** of the Latin Bible: its words in alphabetical order, each with every place it appears. No more reading the whole book to find a verse. A database **index** works the same way: a sorted list of values, each pointing to the rows that hold it."
+  },
+  {
+    "id": "sql-history-044",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "question",
+    "note": "make your own id",
+    "hook": "Thousands of Americans once used the same ID number.",
+    "body": "In 1938 a US wallet maker put a sample Social Security card in its wallets. It showed a real number: its own secretary's. Many buyers used it as theirs for years. A number meant to be one per person wasn't. So designers often give each row its own made-up `id`, a **surrogate key**, instead of trusting outside numbers."
+  },
+  {
+    "id": "sql-history-045",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "speech",
+    "note": "promise first, then commit",
+    "hook": "Two generals, one risky messenger, and a puzzle with no perfect fix.",
+    "body": "Two armies must attack together, but messengers can be caught. A sends \"dawn\". Did it arrive? B replies \"got it\". Did *that* arrive? Each message needs another to confirm it, forever. In 1978 Jim Gray named this the two generals problem. Databases spread over many computers face it, using careful rules like **two-phase commit**: all promise first, then all commit."
+  },
+  {
+    "id": "sql-history-046",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "question",
+    "note": "wrong in, wrong out",
+    "hook": "Babbage was asked: put in wrong numbers, get right answers?",
+    "body": "Charles Babbage designed mechanical calculating engines in the 1800s. In his 1864 memoir he wrote that, twice, members of Parliament asked him: \"if you put into the machine wrong figures, will the right answers come out?\" He couldn't understand the muddle behind the question. A query is the same: run it on messy rows, and the report is wrong too."
+  },
+  {
+    "id": "sql-history-047",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "tick",
+    "note": "one card, one row",
+    "hook": "The 1890 US census was counted with holes punched in cards.",
+    "body": "Counting the 1880 US census by hand took years. For 1890, Herman Hollerith built machines that read **punched cards**: one card per person, holes for facts like age. The machine counted the holes, a bit like GROUP BY with COUNT. The count finished far faster. His company later merged into the one renamed IBM in 1924, where SQL was born."
+  },
+  {
+    "id": "sql-history-048",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "cricket",
+    "note": "every score, every year",
+    "hook": "Cricket's record book, Wisden, has come out every year since 1864.",
+    "body": "John Wisden, a well-known English bowler, first published *Wisden Cricketers' Almanack* in 1864. Every year since, it has printed the season's scorecards and records, so fans can look up old matches and averages. Its 150th edition came out in 2013. Cricket stats websites do the same job now, with tables you can sort and filter."
+  },
+  {
+    "id": "sql-history-049",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "rocket",
+    "note": "write the unit down",
+    "hook": "A Mars probe was lost because two teams used different units.",
+    "body": "In 1999 NASA's Mars Climate Orbiter flew too close to Mars and was lost. One team's software gave thruster numbers in pound-force seconds, an American unit; the navigation software read them as newton-seconds, the metric unit. Same column, two meanings. Data checkers still ask what unit each column holds, and often put it in the name, like `price_paise`."
+  },
+  {
+    "id": "sql-history-050",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "idea",
+    "note": "drag rows into columns",
+    "hook": "The pivot table was born on Steve Jobs's other computer.",
+    "body": "In 1991 Lotus released Improv for the NeXT, the computer Jobs's company built after he left Apple. Its big idea, credited to Pito Salas: drag a category to the rows or the columns, and the totals rearrange themselves. Excel 5 took the idea to millions and called it a **PivotTable**. In SQL, you write each column yourself: `SUM(CASE WHEN ...)`."
+  },
+  {
+    "id": "sql-history-051",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "question",
+    "note": "2 September, then the 14th",
+    "hook": "In September 1752, Britain simply skipped eleven days.",
+    "body": "Britain and its colonies used the old Julian calendar, eleven days behind the Gregorian one most of Europe used. Under a 1750 law, Wednesday 2 September 1752 was followed by Thursday 14 September. Databases use today's calendar all the way back: ask one for the day after 2 September 1752, and you get the 3rd, a day Britain never had."
+  },
+  {
+    "id": "sql-history-052",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "star",
+    "note": "a date as one number",
+    "hook": "Astronomers count days with one big number, starting in 4713 BC.",
+    "body": "In 1583 the scholar Joseph Scaliger set out a long cycle of years starting in 4713 BC, before all recorded history. Astronomers later counted days from its start: one number per day, no months or leap years. Noon on 1 January 2000 is day 2,451,545. SQLite's `julianday()` gives this number, so the gap between two dates is a subtraction."
+  },
+  {
+    "id": "sql-history-053",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "idea",
+    "note": "time zero: 1970",
+    "hook": "Many computers count time as seconds since 1 January 1970.",
+    "body": "Unix, a system built at Bell Labs, keeps time as one number: seconds since midnight on 1 January 1970, in **UTC**, the world's reference time. The first Unix manual, in 1971, counted sixtieths of a second, a counter that would fill up in just over two years. So Unix switched. Most databases can turn that number back into a date."
+  },
+  {
+    "id": "sql-history-054",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "star",
+    "note": "56, then it stopped",
+    "hook": "In 1941, one baseball player got a hit 56 games running.",
+    "body": "From 15 May to 16 July 1941, Joe DiMaggio of the New York Yankees got at least one hit in every game: 56 in a row. On 17 July, in Cleveland, the run ended. More than 80 years later, it's still the major league record. In SQL, `ROW_NUMBER()` helps find where each run starts and stops."
+  },
+  {
+    "id": "sql-history-055",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "tick",
+    "note": "one missed game ends it",
+    "hook": "Cal Ripken Jr. played 2,632 baseball games in a row.",
+    "body": "Lou Gehrig played 2,130 games in a row for the New York Yankees, a streak that ended in 1939. Many thought nobody would pass it. Cal Ripken Jr. of the Baltimore Orioles did, on 6 September 1995. His streak had begun on 30 May 1982. It reached 2,632 before he chose to sit out a game in September 1998."
+  },
+  {
+    "id": "sql-history-056",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "question",
+    "note": "90% fall below it",
+    "hook": "In 1884, visitors in London paid threepence to be measured.",
+    "body": "At London's International Health Exhibition in 1884, Francis Galton's laboratory measured the height, strength and eyesight of over 9,000 visitors. His 1885 report explained a new word: **percentile**. Line everyone up by one measure: the 90th percentile is the point 90% fall below. SQL's `NTILE(4)` lines rows up too, then splits them into quarters."
+  },
+  {
+    "id": "sql-history-057",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "heart",
+    "note": "one wedge per month",
+    "hook": "Florence Nightingale drew soldiers' deaths as wedges, one per month.",
+    "body": "In the Crimean War, Florence Nightingale saw far more soldiers die of preventable diseases than of wounds. In 1858 she published charts with one wedge per month, coloured by cause of death, so anyone could see it. That year she became the Statistical Society of London's first woman member. In SQL: GROUP BY month, cause."
+  },
+  {
+    "id": "sql-history-058",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "question",
+    "note": "4 pieces of land, 7 bridges",
+    "hook": "Seven bridges, one walk, and the start of graph maths.",
+    "body": "The city of Königsberg had seven bridges joining two islands and the two river banks. Could you stroll across each bridge exactly once? In 1736 Leonhard Euler proved you can't. Only one thing mattered: which land each bridge joins. That idea started **graph theory**, dots joined by lines. In SQL, a table of (from, to) pairs stores the same picture."
+  },
+  {
+    "id": "sql-history-059",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "book",
+    "note": "every group has one parent",
+    "hook": "In 1735, a Swedish botanist sorted all of nature into a tree.",
+    "body": "Carl Linnaeus's book *Systema Naturae* split nature into three kingdoms: animals, plants and minerals. Each kingdom held classes, each class held orders, and so on down to single kinds. Every group sits inside exactly one bigger group, like a worker with one boss. Give each row its parent's id, and `WITH RECURSIVE` climbs from any group up to its kingdom."
+  },
+  {
+    "id": "sql-history-060",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "train",
+    "note": "who reports to whom",
+    "hook": "In 1855, an American railway drew its staff as a tree.",
+    "body": "Daniel McCallum ran the New York and Erie Railroad's daily work. He had a chart drawn of who reported to whom: one of the earliest known org charts. It looked like a tree, with the board of directors and president at the roots and branches reaching each line's local staff. In a table, each person's `boss_id` draws the same tree."
+  },
+  {
+    "id": "sql-history-061",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "idea",
+    "note": "no pencil, no paper",
+    "hook": "A famous shortest-route method was invented in 20 minutes, at a café.",
+    "body": "In 1956 Edsger Dijkstra was shopping in Amsterdam with his fiancée. Tired, they sat down at a café, and he worked out how to find the shortest route between two cities, without pencil or paper. He later called it a twenty-minute invention. It was published in 1959. In SQL, `WITH RECURSIVE` can follow roads one step at a time."
+  }
+]

@@ -1,0 +1,114 @@
+[
+  {
+    "id": "py-projects2-contacts-01",
+    "type": "syntax",
+    "topic": "projects2",
+    "series": "contacts",
+    "level": 2,
+    "doodle": "book",
+    "hook": "Every contact book starts with a single contact.",
+    "code": "class Contact:\n    def __init__(self, name, num):\n        self.name = name\n        self.num = num\nriya = Contact(\"Riya\", \"98450\")\nprint(riya.name, riya.num)",
+    "output": "Riya 98450",
+    "body": "A `Contact` keeps a name and a phone number, `num`. The number stays text, so a leading 0 or + survives. Over the next parts this grows into a book you can search, save to a file and load back."
+  },
+  {
+    "id": "py-projects2-contacts-02",
+    "type": "truefalse",
+    "topic": "projects2",
+    "series": "contacts",
+    "level": 2,
+    "doodle": "question",
+    "hook": "Print a contact and Python shows its name and number.",
+    "answer": "False",
+    "explanation": "Python can't guess what matters, so print(riya) shows the class name and a memory address, like <__main__.Contact object at 0x…>. A __str__ method picks the text.",
+    "body": "Give the class one more method: `def __str__(self):` with `return f\"{self.name} {self.num}\"` inside. Now `print(riya)` shows `Riya 98450`. `print` asks every object for its `__str__` first.",
+    "proof": "class Contact:\n    def __init__(self, name, num):\n        self.name = name\n        self.num = num\nriya = Contact(\"Riya\", \"98450\")\nprint(\"Riya\" in str(riya) and \"98450\" in str(riya))"
+  },
+  {
+    "id": "py-projects2-contacts-03",
+    "type": "predict",
+    "topic": "projects2",
+    "series": "contacts",
+    "level": 2,
+    "doodle": "question",
+    "note": "lower() first!",
+    "hook": "Search the book for ri. Who turns up?",
+    "code": "class Contact:\n    def __init__(self, name):\n        self.name = name\nnames = [\"Riya\", \"Priya\", \"Aman\"]\nbook = [Contact(n) for n in names]\nprint([c.name for c in book\n       if \"ri\" in c.name.lower()])",
+    "options": [
+      "['Riya', 'Priya']",
+      "['Priya']",
+      "['Riya']",
+      "[]"
+    ],
+    "answer": "['Riya', 'Priya']",
+    "explanation": ".lower() turns Riya into riya before the check, so ri matches the start of Riya and the middle of Priya. Aman has no ri.",
+    "body": "A comprehension is the whole search: keep each contact `c` whose name, in small letters, holds the search text. Lowering it means typing ri finds Riya too. (The phone number is left out here to keep the code short.)"
+  },
+  {
+    "id": "py-projects2-contacts-04",
+    "type": "order",
+    "topic": "projects2",
+    "series": "contacts",
+    "level": 2,
+    "doodle": "arrow",
+    "hook": "Save the book, one contact per line, then peek inside.",
+    "code": "rows = [\"Riya,98450\",\n        \"Aman,91230\"]\nwith open(\"book.txt\", \"w\") as f:\n    for row in rows:\n        f.write(row + \"\\n\")\nwith open(\"book.txt\") as f:\n    print(f.read().strip())",
+    "output": "Riya,98450\nAman,91230",
+    "explanation": "The list comes first, since the loop walks it. The loop sits inside the \"w\" block, write inside the loop. Reading comes last, once the file is saved.",
+    "body": "Each contact becomes one line of text, its name and number joined by a comma, like `f\"{c.name},{c.num}\"`. `\"w\"` makes `book.txt` fresh, wiping anything old. `write` adds no new line by itself, hence `+ \"\\n\"`."
+  },
+  {
+    "id": "py-projects2-contacts-05",
+    "type": "bug",
+    "topic": "projects2",
+    "series": "contacts",
+    "level": 2,
+    "hook": "Aman's number is in the file. So why does nothing print?",
+    "files": {
+      "book.txt": "Riya,98450\nAman,91230\n"
+    },
+    "code": "with open(\"book.txt\") as f:\n    for row in f:\n        name, num = row.split(\",\")\n        if num == \"91230\":\n            print(\"Found\", name)",
+    "fix": "with open(\"book.txt\") as f:\n    for row in f:\n        name, num = row.split(\",\")\n        if num.strip() == \"91230\":\n            print(\"Found\", name)",
+    "output": "",
+    "explanation": "Every line read from a file ends with a hidden new line, so num is 91230 plus \\n, not 91230. strip() cuts it off before comparing."
+  },
+  {
+    "id": "py-projects2-contacts-06",
+    "type": "predict",
+    "topic": "projects2",
+    "series": "contacts",
+    "level": 2,
+    "doodle": "speech",
+    "note": "* spreads the list",
+    "hook": "A saved line turns back into a contact. What prints?",
+    "code": "class Contact:\n    def __init__(self, name, num):\n        self.name = name\n        self.num = num.strip()\nrow = \"Riya,98450\\n\"\nriya = Contact(*row.split(\",\"))\nprint(riya.num + \"!\")",
+    "options": [
+      "98450!",
+      "98450\n!",
+      "Riya,98450!",
+      "Error"
+    ],
+    "answer": "98450!",
+    "explanation": "split(\",\") gives Riya and 98450 with a new line; * hands them to Contact as name and num. strip() drops the new line, so ! sits right after.",
+    "body": "This is loading: each line of `book.txt` becomes a `Contact` again. With `.strip()` inside `__init__`, every contact cleans its own number, so the bug from the last part can't sneak back in."
+  },
+  {
+    "id": "py-projects2-contacts-07",
+    "type": "syntax",
+    "topic": "projects2",
+    "series": "contacts",
+    "level": 2,
+    "doodle": "rocket",
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your contact book: add, save, load, then search.",
+    "files": {
+      "book.txt": "Riya,98450\nAman,91230\nPriya,91111\n"
+    },
+    "stdin": "Kriti,90000",
+    "code": "class Contact:\n    def __init__(self, name, num):\n        self.name = name\n        self.num = num.strip()\nwith open(\"book.txt\", \"a\") as f:\n    f.write(input(\"Add: \") + \"\\n\")\nwith open(\"book.txt\") as f:\n    book = [Contact(*r.split(\",\"))\n            for r in f]\nfor c in book:\n    if \"ri\" in c.name.lower():\n        print(c.name, c.num)",
+    "output": "Add: Kriti,90000\nRiya 98450\nPriya 91111\nKriti 90000",
+    "body": "Make a `book.txt` with a few `name,number` lines, save this beside it as `contacts.py`, and run it a few times. Type a contact like `Dev,90123`. `\"a\"` adds it to the end, then everyone loads back and the names with ri are listed. Next: ask for the search text with `input()` too."
+  }
+]

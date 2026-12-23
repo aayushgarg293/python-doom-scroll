@@ -1,0 +1,372 @@
+[
+  {
+    "id": "sql-groupby-001",
+    "type": "syntax",
+    "topic": "groupby",
+    "level": 1,
+    "doodle": "circle",
+    "hook": "Six students, four cities. Sort them into piles.",
+    "code": "SELECT city\nFROM students\nGROUP BY city\nORDER BY city;",
+    "output": "city\nChennai\nDelhi\nMumbai\nPune",
+    "body": "`GROUP BY city` puts students who share a city into one pile, called a **group**. Each group comes back as one row: Riya and Kabir make a single Pune row. Six students, four rows. `ORDER BY city` lines the groups up A to Z. Looks like DISTINCT so far? Wait till you count the piles."
+  },
+  {
+    "id": "sql-groupby-002",
+    "type": "syntax",
+    "topic": "groupby",
+    "level": 1,
+    "note": "one row per group",
+    "hook": "Count every pile at once: students per city.",
+    "code": "SELECT city, COUNT(*) AS students\nFROM students\nGROUP BY city\nORDER BY city;",
+    "output": "city | students\nChennai | 1\nDelhi | 2\nMumbai | 1\nPune | 2",
+    "body": "On its own, `COUNT(*)` counts the whole table and says 6. With `GROUP BY`, it counts inside each group instead: Delhi's pile holds Arjun and Dev, so Delhi gets 2. One row per city, each with its own count."
+  },
+  {
+    "id": "sql-groupby-003",
+    "type": "predict",
+    "topic": "groupby",
+    "level": 1,
+    "doodle": "samosa",
+    "hook": "How many dishes in each part of the menu?",
+    "code": "SELECT category, COUNT(*) AS items\nFROM menu\nGROUP BY category\nORDER BY category;",
+    "options": [
+      "category | items\nDrink | 6\nMeal | 6\nSnack | 6\nSweet | 6",
+      "category | items\nDrink | 2\nMeal | 1\nSnack | 2\nSweet | 1",
+      "category | items\nDrink | 1\nMeal | 1\nSnack | 1\nSweet | 1",
+      "category | items\nDrink | 2\nSnack | 2"
+    ],
+    "answer": "category | items\nDrink | 2\nMeal | 1\nSnack | 2\nSweet | 1",
+    "explanation": "Each category is a pile. Drink holds Chai and Lassi, Snack holds Samosa and Vada Pav. Meal and Sweet have one dish each, and still get their row."
+  },
+  {
+    "id": "sql-groupby-004",
+    "type": "syntax",
+    "topic": "groupby",
+    "level": 1,
+    "doodle": "chai",
+    "hook": "How often was each dish ordered? Pile up the orders.",
+    "code": "SELECT item_id, COUNT(*) AS times\nFROM orders\nGROUP BY item_id\nORDER BY item_id;",
+    "output": "item_id | times\n1 | 2\n2 | 2\n3 | 1\n4 | 1\n5 | 1",
+    "body": "Each order names its dish by id: Chai is 1, Samosa 2. Grouping by `item_id` piles up the orders for each dish, and `COUNT(*)` says how often it was ordered. Gulab Jamun (6) gets no row at all: no orders, no pile. Turning ids back into names takes a JOIN, coming later."
+  },
+  {
+    "id": "sql-groupby-005",
+    "type": "predict",
+    "topic": "groupby",
+    "level": 1,
+    "doodle": "samosa",
+    "hook": "Every category's priciest dish. Which prices come back?",
+    "code": "SELECT category, MAX(price) AS top\nFROM menu\nGROUP BY category\nORDER BY category;",
+    "options": [
+      "category | top\nDrink | 15\nMeal | 60\nSnack | 20\nSweet | 30",
+      "category | top\nMeal | 60",
+      "category | top\nDrink | 40\nMeal | 60\nSnack | 25\nSweet | 30",
+      "category | top\nDrink | 55\nMeal | 60\nSnack | 45\nSweet | 30"
+    ],
+    "answer": "category | top\nDrink | 40\nMeal | 60\nSnack | 25\nSweet | 30",
+    "explanation": "MAX works inside each pile: Lassi (40) beats Chai (15), Vada Pav (25) beats Samosa (20). In a one-dish pile, that dish is the top."
+  },
+  {
+    "id": "sql-groupby-006",
+    "type": "predict",
+    "topic": "groupby",
+    "level": 1,
+    "hook": "Average marks for each city. What comes back?",
+    "code": "SELECT city, AVG(marks) AS avg\nFROM students\nGROUP BY city\nORDER BY city;",
+    "options": [
+      "city | avg\nChennai | 91\nDelhi | 77.5\nMumbai | 58\nPune | 78",
+      "city | avg\nChennai | 91\nDelhi | 155\nMumbai | 58\nPune | 156",
+      "city | avg\nDelhi | 77.5\nPune | 78",
+      "city | avg\nChennai | 91\nDelhi | 78\nMumbai | 58\nPune | 77.5"
+    ],
+    "answer": "city | avg\nChennai | 91\nDelhi | 77.5\nMumbai | 58\nPune | 78",
+    "explanation": "Delhi's 67 and 88 average to 77.5; Pune's 82 and 74 to 78. Chennai and Mumbai have one student each, so their average is that one mark."
+  },
+  {
+    "id": "sql-groupby-007",
+    "type": "bug",
+    "topic": "groupby",
+    "level": 1,
+    "doodle": "cricket",
+    "note": "COUNT counts, SUM adds",
+    "hook": "Season totals per team. Why are they so tiny?",
+    "code": "SELECT team, COUNT(runs) AS total\nFROM matches\nGROUP BY team\nORDER BY team;",
+    "fix": "SELECT team, SUM(runs) AS total\nFROM matches\nGROUP BY team\nORDER BY team;",
+    "output": "team | total\nKings | 2\nRiders | 2\nTigers | 3",
+    "explanation": "COUNT counts the innings: the Tigers batted 3 times. SUM adds up the runs inside them: 172 + 160 + 149 = 481."
+  },
+  {
+    "id": "sql-groupby-008",
+    "type": "quiz",
+    "topic": "groupby",
+    "level": 1,
+    "doodle": "question",
+    "hook": "Group by city, but ask for each name. What happens?",
+    "code": "SELECT name, COUNT(*) AS students\nFROM students\nGROUP BY city\nORDER BY city;",
+    "options": [
+      "It's refused: one city's pile can hold two names",
+      "Every student gets a row, with their city's count",
+      "Each city shows its names joined together",
+      "Every count turns into 1"
+    ],
+    "answer": "It's refused: one city's pile can hold two names",
+    "explanation": "Each group becomes one row, with one box for name. Delhi's pile holds Arjun and Dev: which goes in the box? The database can't choose, so it refuses.",
+    "body": "The rule: every column after `SELECT` is either one you grouped by, or wrapped in `COUNT`, `SUM`, `AVG`, `MIN` or `MAX`. Those squeeze a whole pile into one value. `SELECT city, COUNT(*)` follows the rule; `SELECT name, COUNT(*)` breaks it.",
+    "quirk": "SQLite doesn't refuse: it shows one name per city, chosen by itself. PostgreSQL refuses, and so does MySQL as it comes set up."
+  },
+  {
+    "id": "sql-groupby-009",
+    "type": "truefalse",
+    "topic": "groupby",
+    "level": 1,
+    "hook": "With GROUP BY city, MAX(marks) is fine but plain marks isn't.",
+    "answer": "True",
+    "explanation": "Pune's pile has two marks, 82 and 74, but its row has one box. MAX(marks) squeezes them into one value, 82. Plain marks can't choose, so it's refused.",
+    "quirk": "SQLite lets plain marks through and picks one itself. PostgreSQL and MySQL (as it comes set up) refuse it."
+  },
+  {
+    "id": "sql-groupby-010",
+    "type": "syntax",
+    "topic": "groupby",
+    "level": 1,
+    "doodle": "cricket",
+    "hook": "The league table: biggest season total on top.",
+    "code": "SELECT team, SUM(runs) AS total\nFROM matches\nGROUP BY team\nORDER BY total DESC;",
+    "output": "team | total\nTigers | 481\nKings | 346\nRiders | 321",
+    "body": "`ORDER BY` sorts groups too, and it can use the name you gave with `AS`: `total`. The Tigers top the table with 481 (they did bat one extra time). `ORDER BY` comes after `GROUP BY`: the totals have to be added up before they can be sorted."
+  },
+  {
+    "id": "sql-groupby-011",
+    "type": "predict",
+    "topic": "groupby",
+    "level": 1,
+    "hook": "Who ordered the most plates? Just the winner, please.",
+    "code": "SELECT student_id,\n       SUM(qty) AS plates\nFROM orders\nGROUP BY student_id\nORDER BY plates DESC\nLIMIT 1;",
+    "options": [
+      "student_id | plates\n1 | 3",
+      "student_id | plates\n4 | 3",
+      "student_id | plates\n4 | 4",
+      "student_id | plates\n6 | 2"
+    ],
+    "answer": "student_id | plates\n4 | 4",
+    "explanation": "Add up each student's qty: student 4 has 1 + 3 = 4 plates, students 1 and 3 have 3 each, student 6 has 2. Biggest first, and LIMIT 1 keeps the top."
+  },
+  {
+    "id": "sql-groupby-012",
+    "type": "truefalse",
+    "topic": "groupby",
+    "level": 1,
+    "note": "always add ORDER BY",
+    "hook": "Leave out ORDER BY and groups still come back A to Z.",
+    "answer": "False",
+    "explanation": "Groups can come back in any order the database likes. SQLite often happens to sort them; PostgreSQL often doesn't. Want an order? Ask for it with ORDER BY."
+  },
+  {
+    "id": "sql-groupby-013",
+    "type": "syntax",
+    "topic": "groupby",
+    "level": 1,
+    "doodle": "cricket",
+    "hook": "Only teams that batted more than twice. Filter the piles.",
+    "code": "SELECT team, COUNT(*) AS innings\nFROM matches\nGROUP BY team\nHAVING COUNT(*) > 2;",
+    "output": "team | innings\nTigers | 3",
+    "body": "`HAVING` is a filter for groups. It runs after the piles are made and counted, and keeps only the piles that pass. Kings and Riders batted twice each, so they're dropped; the Tigers' 3 stays. Remember how `WHERE COUNT(*) > 2` was refused? This is how you say it."
+  },
+  {
+    "id": "sql-groupby-014",
+    "type": "predict",
+    "topic": "groupby",
+    "level": 1,
+    "doodle": "cricket",
+    "hook": "Which teams cleared 330 runs across the whole season?",
+    "code": "SELECT team, SUM(runs) AS total\nFROM matches\nGROUP BY team\nHAVING SUM(runs) > 330\nORDER BY team;",
+    "options": [
+      "team | total\nTigers | 481",
+      "team | total\nKings | 346\nTigers | 481",
+      "team | total\nKings | 346\nRiders | 321\nTigers | 481",
+      "Error"
+    ],
+    "answer": "team | total\nKings | 346\nTigers | 481",
+    "explanation": "The totals are Kings 346, Riders 321 and Tigers 481. HAVING keeps the piles over 330, so only the Riders drop out."
+  },
+  {
+    "id": "sql-groupby-015",
+    "type": "truefalse",
+    "topic": "groupby",
+    "level": 2,
+    "note": "repeat the SUM",
+    "hook": "HAVING total > 330 works in every database.",
+    "answer": "False",
+    "explanation": "PostgreSQL doesn't let HAVING use a name made with AS. Write the sum out again, HAVING SUM(runs) > 330, and every database runs it.",
+    "quirk": "SQLite and MySQL accept total in HAVING; PostgreSQL refuses. ORDER BY total works everywhere."
+  },
+  {
+    "id": "sql-groupby-016",
+    "type": "bug",
+    "topic": "groupby",
+    "level": 1,
+    "hook": "Cities with two or more students. The database won't run it.",
+    "code": "SELECT city, COUNT(*) AS students\nFROM students\nGROUP BY city\nWHERE COUNT(*) >= 2\nORDER BY city;",
+    "fix": "SELECT city, COUNT(*) AS students\nFROM students\nGROUP BY city\nHAVING COUNT(*) >= 2\nORDER BY city;",
+    "error": "syntax error",
+    "explanation": "WHERE can't come after GROUP BY, and it can't check a count anyway: it looks at one row at a time. HAVING filters whole piles. Delhi and Pune pass with 2 each."
+  },
+  {
+    "id": "sql-groupby-017",
+    "type": "quiz",
+    "topic": "groupby",
+    "level": 1,
+    "doodle": "question",
+    "hook": "Count only innings over 150. Which line throws the rest out?",
+    "options": [
+      "WHERE runs > 150",
+      "HAVING runs > 150",
+      "HAVING COUNT(*) > 150",
+      "GROUP BY runs > 150"
+    ],
+    "answer": "WHERE runs > 150",
+    "explanation": "runs belongs to each single innings, so WHERE checks it, before any piles exist. HAVING is for what you only know about a whole pile, like its count."
+  },
+  {
+    "id": "sql-groupby-018",
+    "type": "syntax",
+    "topic": "groupby",
+    "level": 1,
+    "doodle": "cricket",
+    "note": "WHERE first, then piles",
+    "hook": "Count only the big innings, team by team.",
+    "code": "SELECT team, COUNT(*) AS big_games\nFROM matches\nWHERE runs > 150\nGROUP BY team\nORDER BY team;",
+    "output": "team | big_games\nKings | 1\nRiders | 1\nTigers | 2",
+    "body": "`WHERE` goes first and throws out single rows: every innings of 150 or less. Only then does `GROUP BY` make piles from what's left. The Tigers' 149 never reaches a pile, so they count 2, not 3. Kings and Riders each keep one big innings."
+  },
+  {
+    "id": "sql-groupby-019",
+    "type": "predict",
+    "topic": "groupby",
+    "level": 1,
+    "hook": "Count the students above 70 in each city. Where's Mumbai?",
+    "code": "SELECT city, COUNT(*) AS students\nFROM students\nWHERE marks > 70\nGROUP BY city\nORDER BY city;",
+    "options": [
+      "city | students\nChennai | 1\nDelhi | 1\nMumbai | 0\nPune | 2",
+      "city | students\nChennai | 1\nDelhi | 1\nPune | 2",
+      "city | students\nChennai | 1\nDelhi | 2\nMumbai | 1\nPune | 2",
+      "Error"
+    ],
+    "answer": "city | students\nChennai | 1\nDelhi | 1\nPune | 2",
+    "explanation": "WHERE drops Arjun (67) and Zoya (58) before grouping. Zoya was Mumbai's only student, so no Mumbai pile is ever made: no row, not even a 0."
+  },
+  {
+    "id": "sql-groupby-020",
+    "type": "order",
+    "topic": "groupby",
+    "level": 1,
+    "doodle": "samosa",
+    "hook": "Dishes under 50, counted by category. Put the lines in order.",
+    "code": "SELECT category, COUNT(*) AS items\nFROM menu\nWHERE price < 50\nGROUP BY category\nORDER BY category",
+    "output": "category | items\nDrink | 2\nSnack | 2\nSweet | 1",
+    "explanation": "WHERE filters rows, so it comes before GROUP BY makes the piles. ORDER BY sorts the finished groups, so it comes last. Masala Dosa (60) never makes a pile."
+  },
+  {
+    "id": "sql-groupby-021",
+    "type": "syntax",
+    "topic": "groupby",
+    "level": 1,
+    "hook": "Filter the rows, then filter the piles. Both in one query.",
+    "code": "SELECT city, COUNT(*) AS students\nFROM students\nWHERE marks > 70\nGROUP BY city\nHAVING COUNT(*) >= 2;",
+    "output": "city | students\nPune | 2",
+    "body": "Two filters, two moments. `WHERE` checks each student first: Arjun (67) and Zoya (58) are out. `GROUP BY` piles up who's left. Then `HAVING` checks each pile: only Pune still holds two students. Delhi, down to just Dev, is dropped."
+  },
+  {
+    "id": "sql-groupby-022",
+    "type": "syntax",
+    "topic": "groupby",
+    "level": 1,
+    "doodle": "cricket",
+    "hook": "Group by two columns: one pile per team and opponent.",
+    "code": "SELECT team, opponent,\n       SUM(runs) AS total\nFROM matches\nGROUP BY team, opponent\nORDER BY team, opponent;",
+    "output": "team | opponent | total\nKings | Riders | 145\nKings | Tigers | 201\nRiders | Kings | 133\nRiders | Tigers | 188\nTigers | Kings | 321\nTigers | Riders | 160",
+    "body": "Name two columns after `GROUP BY` and rows share a pile only when both match. Tigers batting against the Kings is one pile, and Kings batting against the Tigers is another. Every column shown is grouped or summed, so this runs in every database."
+  },
+  {
+    "id": "sql-groupby-023",
+    "type": "predict",
+    "topic": "groupby",
+    "level": 1,
+    "hook": "One batting matchup happened twice. Which pair comes back?",
+    "code": "SELECT team, opponent\nFROM matches\nGROUP BY team, opponent\nHAVING COUNT(*) > 1;",
+    "options": [
+      "team | opponent\nTigers | Kings",
+      "team | opponent\nKings | Tigers",
+      "team | opponent\nKings | Tigers\nTigers | Kings",
+      "team | opponent"
+    ],
+    "answer": "team | opponent\nTigers | Kings",
+    "explanation": "The Tigers batted against the Kings twice (172 and 149). Kings against Tigers is a different pair, with team and opponent swapped, and it happened once (201)."
+  },
+  {
+    "id": "sql-groupby-024",
+    "type": "bug",
+    "topic": "groupby",
+    "level": 1,
+    "doodle": "cricket",
+    "hook": "Season totals, one row per team. Why two rows each?",
+    "code": "SELECT team, SUM(runs) AS total\nFROM matches\nGROUP BY team, opponent\nORDER BY team, total;",
+    "fix": "SELECT team, SUM(runs) AS total\nFROM matches\nGROUP BY team\nORDER BY team, total;",
+    "output": "team | total\nKings | 145\nKings | 201\nRiders | 133\nRiders | 188\nTigers | 160\nTigers | 321",
+    "explanation": "GROUP BY team, opponent makes one pile per pair, so each team is split in two. Group by team alone and all of a team's runs land in one pile."
+  },
+  {
+    "id": "sql-groupby-025",
+    "type": "order",
+    "topic": "groupby",
+    "level": 1,
+    "doodle": "cricket",
+    "hook": "Teams whose best innings beat 180. Put the clauses in order.",
+    "code": "SELECT team, MAX(runs) AS best\nFROM matches\nGROUP BY team\nHAVING MAX(runs) > 180\nORDER BY best DESC",
+    "output": "team | best\nKings | 201\nRiders | 188",
+    "explanation": "GROUP BY makes the piles, HAVING filters them, ORDER BY sorts what's left. The Tigers' best, 172, misses out."
+  },
+  {
+    "id": "sql-groupby-026",
+    "type": "order",
+    "topic": "groupby",
+    "level": 1,
+    "note": "the full lineup!",
+    "hook": "All seven clauses in one query. Put them in order.",
+    "code": "SELECT city, MAX(marks) AS best\nFROM students\nWHERE marks > 60\nGROUP BY city\nHAVING COUNT(*) = 2\nORDER BY best DESC\nLIMIT 1",
+    "output": "city | best\nDelhi | 88",
+    "explanation": "Filter rows, make piles, filter piles, sort, cut: SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY, LIMIT. Delhi and Pune keep two students each; Delhi's 88 beats Pune's 82."
+  },
+  {
+    "id": "sql-groupby-027",
+    "type": "predict",
+    "topic": "groupby",
+    "level": 2,
+    "mood": "arcade",
+    "doodle": "game",
+    "hook": "Boss round: filter rows, make piles, filter piles, sort.",
+    "code": "SELECT team, SUM(runs) AS total\nFROM matches\nWHERE runs < 190\nGROUP BY team\nHAVING SUM(runs) > 300\nORDER BY total DESC;",
+    "options": [
+      "team | total\nTigers | 481\nKings | 346\nRiders | 321",
+      "team | total\nTigers | 481",
+      "team | total\nTigers | 481\nRiders | 321",
+      "team | total\nTigers | 481\nRiders | 321\nKings | 145"
+    ],
+    "answer": "team | total\nTigers | 481\nRiders | 321",
+    "explanation": "WHERE drops the Kings' 201 first, leaving them just 145. Totals: Tigers 481, Riders 321, Kings 145. HAVING keeps those over 300, biggest first."
+  },
+  {
+    "id": "sql-groupby-028",
+    "type": "syntax",
+    "topic": "groupby",
+    "level": 1,
+    "tags": [
+      "try-it"
+    ],
+    "doodle": "rocket",
+    "hook": "Your turn: add up who paid what, friend by friend.",
+    "code": "CREATE TABLE bills (\n  friend VARCHAR(30),\n  rupees INTEGER\n);\nINSERT INTO bills\nVALUES ('Asha', 120),\n       ('Ravi', 80),\n       ('Asha', 50);\nSELECT friend, SUM(rupees) AS paid\nFROM bills\nGROUP BY friend\nORDER BY friend;",
+    "output": "friend | paid\nAsha | 170\nRavi | 80",
+    "body": "Paste this into the free `sqlite3` program on a computer, or any online SQL playground. The first lines make a tiny table of who paid what (CREATE TABLE comes later in the pack). Then play: add a row for Ravi, try `COUNT(*)` or `MAX(rupees)`, or add `HAVING SUM(rupees) > 100`. Guess first, then run."
+  }
+]

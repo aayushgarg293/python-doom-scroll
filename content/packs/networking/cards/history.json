@@ -1,0 +1,348 @@
+[
+  {
+    "id": "net-history-001",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "The first message on the internet's ancestor was \"LO\".",
+    "body": "29 October 1969: at UCLA, student Charley Kline tried to log in to a computer at SRI, hundreds of kilometres away, over the new ARPANET. He typed L, then O, and the system crashed. Soon after, the full login worked.",
+    "source": "Leonard Kleinrock's account of the first ARPANET message (UCLA, 29 October 1969)"
+  },
+  {
+    "id": "net-history-002",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "Two researchers sketched TCP/IP in a paper in 1974.",
+    "body": "Vint Cerf and Bob Kahn published *A Protocol for Packet Network Intercommunication*: a way to join different networks into one, with packets that could cross any of them. Their idea became TCP and IP, the rules your phone uses right now.",
+    "source": "V. Cerf and R. Kahn, IEEE Transactions on Communications, May 1974"
+  },
+  {
+    "id": "net-history-003",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "On one New Year's Day, the whole network switched languages.",
+    "body": "On 1 January 1983, every computer on ARPANET had to stop using its old protocol, NCP, and speak TCP/IP instead. Machines that hadn't switched were cut off. That \"flag day\" is often called the birthday of the internet.",
+    "source": "RFC 801, NCP/TCP Transition Plan (J. Postel, November 1981)"
+  },
+  {
+    "id": "net-history-004",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "You can still visit the very first website.",
+    "body": "Tim Berners-Lee, a scientist at CERN in Switzerland, invented the World Wide Web. His first website, at `info.cern.ch`, explained the web itself and ran on his NeXT computer. He announced the web to the world in August 1991.",
+    "source": "CERN, \"The birth of the Web\" (home.cern)"
+  },
+  {
+    "id": "net-history-005",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "The first .com name was registered in 1985.",
+    "body": "On 15 March 1985, a computer company called Symbolics registered `symbolics.com`. It was the first .com name ever. Today there are well over a hundred million.",
+    "source": "Verisign and Wikipedia, \".com\" (first registration, symbolics.com, 15 March 1985)"
+  },
+  {
+    "id": "net-history-006",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "The world's spare IPv4 addresses were handed out in 2011.",
+    "body": "On 3 February 2011, IANA, the body at the top of the address system, gave out its last five big blocks of IPv4 addresses, one to each regional registry. New networks have had to share addresses or use IPv6 ever since.",
+    "source": "ICANN/NRO announcement, 3 February 2011 (IANA's last five /8 blocks)"
+  },
+  {
+    "id": "net-history-007",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "Ethernet began as a memo in 1973.",
+    "body": "At Xerox PARC in California, Bob Metcalfe wrote a memo describing a way to link the lab's computers with one shared cable. He named it after the \"ether\", the imaginary stuff once thought to carry light. Ethernet still wires offices today.",
+    "source": "Bob Metcalfe's Ethernet memo, Xerox PARC, 22 May 1973 (Computer History Museum)"
+  },
+  {
+    "id": "net-history-008",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "\"Wi-Fi\" doesn't stand for anything.",
+    "body": "Many people think it means *wireless fidelity*. It doesn't: in 1999 a branding agency, Interbrand, made up the name because \"IEEE 802.11b Direct Sequence\" was hard to sell. The *wireless fidelity* line came later, as a slogan.",
+    "source": "Phil Belanger, founding member of the Wi-Fi Alliance, on the 1999 naming by Interbrand"
+  },
+  {
+    "id": "net-history-009",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "Before 1993, networks came in just three sizes.",
+    "body": "Class A had 16,777,216 addresses, class B 65,536 and class C 256. A company that needed 2,000 had to take a class B and leave most of it empty. In 1993, CIDR and its slash (/22, /27...) let blocks be any size.",
+    "source": "RFC 1519 (CIDR, September 1993)",
+    "proof": "from ipaddress import ip_network\nsizes = [ip_network(f\"10.0.0.0/{n}\").num_addresses for n in (8, 16, 24)]\nprint(sizes == [16777216, 65536, 256] and 256 < 2000 <= 65536)"
+  },
+  {
+    "id": "net-history-010",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "Some companies were handed 16 million addresses each.",
+    "body": "In the early internet, whole blocks of 16,777,216 addresses went to single organisations: Apple got everything starting 17, MIT 18, and Ford 19. Those three blocks alone hold over 50 million addresses.",
+    "source": "IANA IPv4 Address Space Registry (17/8, 18/8, 19/8)",
+    "proof": "from ipaddress import ip_network\nblocks = [ip_network(f\"{n}.0.0.0/8\") for n in (17, 18, 19)]\nprint(sum(b.num_addresses for b in blocks) > 50_000_000)"
+  },
+  {
+    "id": "net-history-011",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "SSH got port 22 because its inventor simply asked.",
+    "body": "In 1995, Finnish researcher Tatu Ylönen wrote SSH, a safe way to log in to other computers. He liked the gap between FTP (21) and telnet (23), emailed the people who hand out port numbers, and got 22.",
+    "source": "Tatu Ylönen's own account, \"SSH port\" (ssh.com)"
+  },
+  {
+    "id": "net-history-012",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "In 1988, one program jammed a big part of the internet.",
+    "body": "On 2 November 1988, the Morris worm, a student's experiment, began copying itself from computer to computer far faster than intended. Thousands of machines slowed to a crawl. It led to the internet's first emergency response team, CERT.",
+    "source": "FBI, \"The Morris Worm\" (fbi.gov history); CERT/CC, founded November 1988"
+  },
+  {
+    "id": "net-history-013",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "The @ in email addresses was picked in 1971.",
+    "body": "Ray Tomlinson sent the first email between two computers on ARPANET. He needed a symbol to split a person's name from their computer's name, and chose @: it was on the keyboard but in nobody's name. user@host stuck.",
+    "source": "Ray Tomlinson's account of the first network email (BBN, 1971)"
+  },
+  {
+    "id": "net-history-014",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "Your call to another continent probably crossed the sea floor.",
+    "body": "Almost all data between continents travels through cables on the ocean floor, not satellites. Out at sea they're about as thick as a garden hose, and thousands of kilometres long. Ships fix them when anchors or earthquakes cut them.",
+    "source": "TeleGeography, Submarine Cable FAQs"
+  },
+  {
+    "id": "net-history-015",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "hook": "Before DNS, the whole network shared one text file.",
+    "body": "In the ARPANET days, every computer's name and address sat in a single file, HOSTS.TXT, kept at SRI in California. Every computer downloaded fresh copies. As the network grew, the file couldn't keep up.",
+    "source": "RFC 952 (DoD Internet Host Table Specification, 1985); RFC 1034, section 2.1 (the history of HOSTS.TXT)"
+  },
+  {
+    "id": "net-history-016",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "hook": "DNS was invented in 1983 to replace that file.",
+    "body": "Paul Mockapetris designed the Domain Name System, published as RFC 882 and 883 in November 1983. Instead of one file, names were split into a tree, with each part looked after by its own owners. It still works that way.",
+    "source": "RFC 882 and RFC 883 (P. Mockapetris, November 1983)"
+  },
+  {
+    "id": "net-history-017",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "hook": "Every web address secretly ends in a dot.",
+    "body": "The full name of chai.example is really `chai.example.`, with a final dot standing for the root of DNS. Your browser and resolver add it quietly. Type it with the dot, and it usually still works.",
+    "source": "RFC 1034, section 3.1 (absolute names end in the root's empty label)"
+  },
+  {
+    "id": "net-history-018",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "hook": "IPv6 was written down in 1998.",
+    "body": "The IPv6 standard, RFC 2460, came out in December 1998, long before IPv4 ran out. It took years to catch on; today a large share of traffic to big websites uses it. RFC 8200 replaced it in 2017.",
+    "source": "RFC 2460 (December 1998); RFC 8200 (July 2017)"
+  },
+  {
+    "id": "net-history-019",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "hook": "For decades, one man kept the internet's numbers.",
+    "body": "Jon Postel looked after the lists of addresses, port numbers and protocol numbers, a job later called IANA. He also edited the RFCs for nearly 30 years. When he died in 1998, Vint Cerf wrote RFC 2468, \"I remember IANA\".",
+    "source": "RFC 2468 (V. Cerf, \"I remember IANA\", October 1998)"
+  },
+  {
+    "id": "net-history-020",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "hook": "A famous DNS address launched on April Fools' Day.",
+    "body": "Cloudflare opened its public DNS resolver at `1.1.1.1` on 1 April 2018, a date picked on purpose: 4/1, and the address is all 1s. It's easy to type when your provider's DNS is having a bad day.",
+    "source": "Cloudflare blog, \"Announcing 1.1.1.1\" (1 April 2018)"
+  },
+  {
+    "id": "net-history-021",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "hook": "The \"room 404\" story is a myth.",
+    "body": "A popular tale says the web's first servers sat in room 404 at CERN, so \"not found\" got that number. It isn't true. Status codes are simply grouped by their first digit, and 4 means \"there's a problem with your request\".",
+    "source": "RFC 9110, section 15 (status codes grouped by first digit); Wikipedia, \"HTTP 404\" (the room 404 story, denied by CERN staff)"
+  },
+  {
+    "id": "net-history-022",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "hook": "Error 418 was an April Fools' joke that stuck.",
+    "body": "On 1 April 1998, RFC 2324 described a protocol for controlling coffee pots. A teapot asked to brew coffee must answer 418 I'm a teapot. People loved it so much that many tools, Python included, still know the code.",
+    "source": "RFC 2324 (Hyper Text Coffee Pot Control Protocol, 1 April 1998)",
+    "proof": "from http import HTTPStatus\nprint(HTTPStatus(418).phrase == \"I'm a Teapot\")"
+  },
+  {
+    "id": "net-history-023",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "hook": "In 1991, HTTP had exactly one command: GET.",
+    "body": "The first version, later called HTTP/0.9, had no headers and no status codes: you sent `GET /page` and got the page back. Headers, status codes and versions came with HTTP/1.0, written down in RFC 1945 in 1996.",
+    "source": "Tim Berners-Lee, \"The Original HTTP as defined in 1991\" (w3.org); RFC 1945 (HTTP/1.0, May 1996)"
+  },
+  {
+    "id": "net-history-024",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "hook": "The padlock started at Netscape, in the 1990s.",
+    "body": "Netscape created SSL so people could shop safely in its browser; SSL 2.0 shipped in 1995. In 1999 it was renamed TLS and became an open standard, RFC 2246. People still say \"SSL certificate\" today.",
+    "source": "RFC 2246 (TLS 1.0, January 1999); RFC 6101 (the history of SSL 3.0)"
+  },
+  {
+    "id": "net-history-025",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "hook": "HTTPS certificates used to cost money. Then they went free.",
+    "body": "In late 2015, Let's Encrypt started handing out certificates free and automatically. Within a few years, most web pages loaded in browsers used HTTPS, up from well under half.",
+    "source": "Let's Encrypt, \"Public Beta\" announcement (December 2015); RFC 8555 (ACME, how it issues certificates)"
+  },
+  {
+    "id": "net-history-026",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "hook": "Cookies were invented in 1994, for a shopping cart.",
+    "body": "Lou Montulli, an engineer at Netscape, needed a way for a website to remember what was in your basket between pages. His answer was the cookie: a small note the site leaves in your browser, which comes back with every request.",
+    "source": "RFC 2109 (the first cookie standard, 1997) and Lou Montulli's own account (1994, Netscape)"
+  },
+  {
+    "id": "net-history-027",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "hook": "ping was written in one evening, in 1983.",
+    "body": "Mike Muuss, a programmer at a US Army research lab, wrote ping in December 1983 to chase a network problem. He named it after the sound of sonar: send a pulse, listen for the echo.",
+    "source": "Mike Muuss, \"The Story of the PING Program\" (his own page at the US Army Research Laboratory)"
+  },
+  {
+    "id": "net-history-028",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "hook": "traceroute was built on a clever trick in the late 1980s.",
+    "body": "Van Jacobson wrote traceroute by sending packets that were meant to die: TTL 1, then 2, then 3. Each router that dropped one sent back a note, and so revealed itself.",
+    "source": "the traceroute(8) manual page (credits Van Jacobson, 1988)"
+  },
+  {
+    "id": "net-history-029",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "hook": "The internet's routing protocol was first sketched on napkins.",
+    "body": "In 1989, at a meeting of internet engineers, Kirk Lougheed and Yakov Rekhter sketched a new way for networks to share routes on a few napkins. It became BGP, which still holds the internet together.",
+    "source": "RFC 1105 (BGP, June 1989); Yakov Rekhter's account of the \"three-napkin protocol\""
+  },
+  {
+    "id": "net-history-030",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "hook": "curl turned 1 in 1998 and now runs in billions of devices.",
+    "body": "Daniel Stenberg, a Swedish developer, released curl in March 1998 to fetch currency rates for a chat bot. It's now built into phones, cars, TVs and game consoles, and he still leads it.",
+    "source": "Daniel Stenberg, \"curl history\" (curl.se/docs/history.html)"
+  },
+  {
+    "id": "net-history-031",
+    "type": "fact",
+    "topic": "history",
+    "level": 3,
+    "hook": "The first webcam watched a coffee pot.",
+    "body": "At Cambridge University in 1991, researchers pointed a camera at the coffee pot down the corridor, so nobody walked over to an empty pot. In 1993 it went on the web, and people around the world watched it.",
+    "source": "Quentin Stafford-Fraser, \"The Trojan Room Coffee Pot\" (his own account, 1995)"
+  },
+  {
+    "id": "net-history-032",
+    "type": "fact",
+    "topic": "history",
+    "level": 3,
+    "hook": "The first spam email went out in 1978.",
+    "body": "On 3 May 1978, Gary Thuerk of Digital Equipment Corporation sent one advert for new computers to about 400 ARPANET users at once. Many complained, and it did sell some computers.",
+    "source": "Brad Templeton, \"Reaction to the DEC Spam of 1978\" (his collected history of spam)"
+  },
+  {
+    "id": "net-history-033",
+    "type": "fact",
+    "topic": "history",
+    "level": 3,
+    "hook": "Junk email is called spam because of Monty Python.",
+    "body": "In a Monty Python sketch, a café menu has spam in almost everything, and Vikings drown out the talk by singing \"Spam\". Early internet users borrowed it for junk that drowns out everything else. Python itself is named after Monty Python too.",
+    "source": "Brad Templeton, \"Origin of the term spam\"; the Python FAQ, \"Why is it called Python?\""
+  },
+  {
+    "id": "net-history-034",
+    "type": "fact",
+    "topic": "history",
+    "level": 3,
+    "hook": "JSON was found, not invented, says the man who named it.",
+    "body": "Douglas Crockford named and described JSON in the early 2000s. He says he discovered it: it's simply how JavaScript already wrote data. It became a standard in 2006 and now carries most of the web's API data.",
+    "source": "json.org (Douglas Crockford); RFC 4627 (2006) and RFC 8259 (2017)"
+  },
+  {
+    "id": "net-history-035",
+    "type": "fact",
+    "topic": "history",
+    "level": 3,
+    "hook": "Since 1976, two strangers can share a secret in public.",
+    "body": "Before 1976, two people had to swap a key, the secret that locks and unlocks messages, privately first: in person or by courier. Whitfield Diffie and Martin Hellman's paper *New Directions in Cryptography* showed how to agree on one over an open line, even with someone listening. Most HTTPS connections still begin this way.",
+    "source": "W. Diffie and M. Hellman, \"New Directions in Cryptography\", IEEE Transactions on Information Theory, November 1976; RFC 8446, section 4.2.8 (TLS 1.3 key shares)",
+    "proof": "p, g = 23, 5\nmeera, ravi = 6, 15\nm_says = pow(g, meera, p)\nr_says = pow(g, ravi, p)\nprint(pow(r_says, meera, p) == pow(m_says, ravi, p))"
+  },
+  {
+    "id": "net-history-036",
+    "type": "fact",
+    "topic": "history",
+    "level": 3,
+    "hook": "SHA-1 guarded files for 22 years. In 2017, it cracked.",
+    "body": "A hash should change completely when one byte changes, and nobody should ever find two files that share one. MD5 had already fallen in 2004. In February 2017, Google and CWI Amsterdam made two different PDF files with the same SHA-1 fingerprint, called SHAttered. Most of the web had already moved to safer SHA-256; this proved why.",
+    "source": "shattered.io; M. Stevens et al., \"The first collision for full SHA-1\" (CRYPTO 2017)"
+  },
+  {
+    "id": "net-history-037",
+    "type": "fact",
+    "topic": "history",
+    "level": 3,
+    "hook": "A maths professor and his student sped up the whole web.",
+    "body": "In 1998, MIT's Tom Leighton and Danny Lewin founded Akamai, one of the first big CDNs. A content delivery network keeps copies of a website on servers all over the world, so your page comes from one nearby instead of crossing oceans. The name is Hawaiian for clever.",
+    "source": "Akamai, \"Company history\" (akamai.com)"
+  },
+  {
+    "id": "net-history-038",
+    "type": "fact",
+    "topic": "history",
+    "level": 3,
+    "hook": "The first cable under the Atlantic lasted only weeks.",
+    "body": "In August 1858, a telegraph cable, which carried messages as pulses of electric current, joined Ireland to Newfoundland across the sea floor. Queen Victoria's 98-word greeting to US President James Buchanan took well over half a day to send, pulse by pulse. Within weeks, the cable went dead. A cable that lasted came in 1866.",
+    "source": "Bill Burns, atlantic-cable.com (history of the 1858 and 1866 cables); Wikipedia, \"Transatlantic telegraph cable\""
+  }
+]

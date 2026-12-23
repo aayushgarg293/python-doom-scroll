@@ -1,0 +1,106 @@
+[
+  {
+    "id": "py-projects-scorecard-01",
+    "type": "syntax",
+    "topic": "projects",
+    "series": "scorecard",
+    "level": 1,
+    "doodle": "cricket",
+    "hook": "Let's build a cricket scorecard. It starts with two lists.",
+    "code": "names = [\"Rohit\", \"Gill\", \"Virat\"]\nruns = [45, 50, 78]\nprint(names[1], \"made\", runs[1])",
+    "output": "Gill made 50",
+    "body": "A scorecard needs two lists that **line up**: the batter at each spot in `names` made the runs at the same spot in `runs`. Spots count from 0, so spot 1 is Gill and his 50. Every part of this series builds on these two lists."
+  },
+  {
+    "id": "py-projects-scorecard-02",
+    "type": "predict",
+    "topic": "projects",
+    "series": "scorecard",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "Add up the innings, then find the average. What prints?",
+    "code": "runs = [45, 50, 78]\ntotal = sum(runs)\navg = total / len(runs)\nprint(total, round(avg, 1))",
+    "added": [
+      2,
+      3,
+      4
+    ],
+    "options": [
+      "173 57.7",
+      "173 57.67",
+      "173 58",
+      "173 57.6"
+    ],
+    "answer": "173 57.7",
+    "explanation": "sum adds the runs: 173. Shared by 3 batters, that's 57.666..., and round(avg, 1) keeps one decimal place, rounding up to 57.7."
+  },
+  {
+    "id": "py-projects-scorecard-03",
+    "type": "syntax",
+    "topic": "projects",
+    "series": "scorecard",
+    "level": 2,
+    "doodle": "star",
+    "note": "same spot, same batter",
+    "hook": "Who top-scored? Find the biggest score, then find its owner.",
+    "code": "names = [\"Rohit\", \"Gill\", \"Virat\"]\nruns = [45, 50, 78]\ntop = max(runs)\nspot = runs.index(top)\nprint(\"Top:\", names[spot], top)",
+    "added": [
+      3,
+      4,
+      5
+    ],
+    "output": "Top: Virat 78",
+    "body": "`max(runs)` finds the biggest score: 78. `runs.index(78)` tells you which spot it sits in: 2. The lists line up, so `names[2]` is the batter who made it. You can also do both lookups in one go: `names[runs.index(top)]`."
+  },
+  {
+    "id": "py-projects-scorecard-04",
+    "type": "bug",
+    "topic": "projects",
+    "series": "scorecard",
+    "level": 1,
+    "hook": "Gill made exactly 50, but the scorecard forgot his fifty.",
+    "code": "runs = [45, 50, 78]\nfifties = 0\nfor score in runs:\n    if score > 50:\n        fifties += 1\nprint(fifties)",
+    "fix": "runs = [45, 50, 78]\nfifties = 0\nfor score in runs:\n    if score >= 50:\n        fifties += 1\nprint(fifties)",
+    "output": "1",
+    "explanation": "50 > 50 is False, so Gill's 50 never got counted. A fifty means 50 or more, so the check needs >=."
+  },
+  {
+    "id": "py-projects-scorecard-05",
+    "type": "predict",
+    "topic": "projects",
+    "series": "scorecard",
+    "level": 1,
+    "doodle": "arrow",
+    "note": "any team works now",
+    "hook": "Pack it into a function, then try a new team. What prints?",
+    "code": "def scorecard(names, runs):\n    top = max(runs)\n    star = names[runs.index(top)]\n    print(\"Total:\", sum(runs))\n    print(\"Top:\", star, top)\nteam = [\"Smriti\", \"Shafali\"]\nscorecard(team, [91, 9])",
+    "added": [
+      1,
+      6,
+      7
+    ],
+    "options": [
+      "Total: 100\nTop: Smriti 91",
+      "Total: 173\nTop: Virat 78",
+      "Total: 100\nTop: Shafali 9",
+      "Error"
+    ],
+    "answer": "Total: 100\nTop: Smriti 91",
+    "explanation": "Inside the function, names means team and runs means [91, 9]. So the total is 100, and the top score is Smriti's 91."
+  },
+  {
+    "id": "py-projects-scorecard-06",
+    "type": "syntax",
+    "topic": "projects",
+    "series": "scorecard",
+    "level": 1,
+    "doodle": "cricket",
+    "tags": [
+      "try-it"
+    ],
+    "hook": "The whole scorecard, ready to run. Type it in yourself!",
+    "code": "def scorecard(names, runs):\n    fifties = 0\n    for score in runs:\n        if score >= 50:\n            fifties += 1\n    top = max(runs)\n    star = names[runs.index(top)]\n    print(\"Total:\", sum(runs))\n    print(\"Top:\", star, top)\n    print(\"Fifties:\", fifties)\nteam = [\"Rohit\", \"Gill\", \"Virat\"]\nscorecard(team, [45, 50, 78])",
+    "output": "Total: 173\nTop: Virat 78\nFifties: 2",
+    "body": "Save this as `scorecard.py` and run it. Then swap in the names and runs from a match you watched. One upgrade: bring back the average from part 2. Inside the function, add `avg = sum(runs) / len(runs)` and print `round(avg, 1)`."
+  }
+]

@@ -1,0 +1,105 @@
+[
+  {
+    "id": "py-projects2-bank-01",
+    "type": "syntax",
+    "topic": "projects2",
+    "series": "bank",
+    "level": 2,
+    "doodle": "sparkle",
+    "hook": "New project: a bank account in code. It starts at zero.",
+    "code": "class BankAccount:\n    def __init__(self):\n        self.balance = 0\nriya = BankAccount()\narjun = BankAccount()\nprint(riya.balance, arjun.balance)",
+    "output": "0 0",
+    "body": "Step by step, this class will take money in, give money out, say no when you ask for too much, and keep a log. `__init__` runs once for each new account and sets its `balance` to 0. riya and arjun are two separate accounts, each with its own balance."
+  },
+  {
+    "id": "py-projects2-bank-02",
+    "type": "predict",
+    "topic": "projects2",
+    "series": "bank",
+    "level": 2,
+    "note": "no return means None",
+    "hook": "Riya deposits 500. What does the deposit call hand back?",
+    "code": "class BankAccount:\n    def __init__(self):\n        self.balance = 0\n    def deposit(self, amount):\n        self.balance += amount\nriya = BankAccount()\nprint(riya.deposit(500))",
+    "added": [
+      4,
+      5,
+      7
+    ],
+    "options": [
+      "500",
+      "None",
+      "0",
+      "Error"
+    ],
+    "answer": "None",
+    "explanation": "deposit adds 500 to riya.balance, but it has no return line, so the call hands back None. The money did arrive: print(riya.balance) shows 500."
+  },
+  {
+    "id": "py-projects2-bank-03",
+    "type": "bug",
+    "topic": "projects2",
+    "series": "bank",
+    "level": 2,
+    "hook": "Riya has 300, takes out 500, and the bank lets her.",
+    "code": "balance = 300\namount = 500\nif amount < balance:\n    print(\"Not enough!\")\nelse:\n    balance -= amount\nprint(balance)",
+    "fix": "balance = 300\namount = 500\nif amount > balance:\n    print(\"Not enough!\")\nelse:\n    balance -= amount\nprint(balance)",
+    "output": "-200",
+    "explanation": "This is withdraw's check, tested on plain variables first. It's backwards: it refuses only small amounts. Refuse when amount > balance, asking for more than she has, and 300 stays safe."
+  },
+  {
+    "id": "py-projects2-bank-04",
+    "type": "predict",
+    "topic": "projects2",
+    "series": "bank",
+    "level": 2,
+    "hook": "Give the account a __str__. Now put it in an f-string.",
+    "code": "class BankAccount:\n    def __init__(self):\n        self.balance = 0\n    def __str__(self):\n        return f\"₹{self.balance}\"\nriya = BankAccount()\nprint(f\"Riya has {riya}\")",
+    "added": [
+      4,
+      5,
+      7
+    ],
+    "options": [
+      "Riya has ₹0",
+      "Riya has 0",
+      "Riya has {riya}",
+      "Riya has None"
+    ],
+    "answer": "Riya has ₹0",
+    "explanation": "Putting riya inside an f-string turns it into text, and that calls __str__ for you. __str__ returns the rupee sign and the balance: 0 for a new account."
+  },
+  {
+    "id": "py-projects2-bank-05",
+    "type": "predict",
+    "topic": "projects2",
+    "series": "bank",
+    "level": 2,
+    "doodle": "book",
+    "hook": "Keep a log of every deposit. Then let it add itself up.",
+    "code": "class BankAccount:\n    def deposit(self, amount):\n        self.log.append(amount)\nriya = BankAccount()\nriya.log = [200]\nriya.deposit(500)\nprint(riya.log, sum(riya.log))",
+    "options": [
+      "[200, 500] 700",
+      "[500] 500",
+      "[200] 200",
+      "[200, 500] 2"
+    ],
+    "answer": "[200, 500] 700",
+    "explanation": "riya.log = [200] stands in for __init__ and an earlier deposit. deposit appends 500 to the list, and sum adds it up: 700, the balance worked out from the log.",
+    "body": "A **log** is a list of everything that happened, in order. Banks keep one so every rupee can be traced. A withdrawal could go in as a minus number, `self.log.append(-amount)`, and `sum` would still give the balance."
+  },
+  {
+    "id": "py-projects2-bank-06",
+    "type": "syntax",
+    "topic": "projects2",
+    "series": "bank",
+    "level": 2,
+    "tags": [
+      "try-it"
+    ],
+    "doodle": "sparkle",
+    "hook": "Your bank account, ready to run. Type it out and test it.",
+    "code": "class BankAccount:\n    def __init__(self):\n        self.balance = 0\n    def deposit(self, amount):\n        self.balance += amount\n    def withdraw(self, amount):\n        if amount > self.balance:\n            return \"Not enough!\"\n        self.balance -= amount\nriya = BankAccount()\nriya.deposit(500)\nprint(riya.withdraw(800))",
+    "output": "Not enough!",
+    "body": "Save it as `bank.py` and run it. withdraw says no by returning a message, so the 500 stays put. Then try `riya.withdraw(200)` and print `riya.balance`. Finish it off: add `__str__` from part 4 (Rs works if ₹ is hard to type), and a log from part 5 that both methods append to."
+  }
+]

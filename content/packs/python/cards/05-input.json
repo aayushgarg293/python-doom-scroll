@@ -1,0 +1,409 @@
+[
+  {
+    "id": "py-input-001",
+    "type": "syntax",
+    "topic": "input",
+    "level": 1,
+    "doodle": "speech",
+    "hook": "Your code can stop and wait for you to type.",
+    "code": "name = input()\nprint(\"Hello,\", name)",
+    "stdin": "Riya",
+    "output": "Hello, Riya",
+    "body": "`input()` pauses your program until the person using it types something and presses Enter. Whatever they typed comes back, so you can store it in a variable. Here, typing `Riya` puts \"Riya\" into `name`."
+  },
+  {
+    "id": "py-input-002",
+    "type": "predict",
+    "topic": "input",
+    "level": 1,
+    "doodle": "train",
+    "hook": "Python waits, you type Pune. What prints next?",
+    "code": "city = input()\nprint(\"I love\", city)",
+    "stdin": "Pune",
+    "options": [
+      "I love city",
+      "I love Pune",
+      "Pune",
+      "Error"
+    ],
+    "answer": "I love Pune",
+    "explanation": "input() hands back what you typed, so city holds \"Pune\". print shows the value, not the word city."
+  },
+  {
+    "id": "py-input-003",
+    "type": "truefalse",
+    "topic": "input",
+    "level": 1,
+    "hook": "input() keeps running without waiting for anyone to type.",
+    "answer": "False",
+    "explanation": "input() stops everything until you type and press Enter. Only then does the next line run."
+  },
+  {
+    "id": "py-input-004",
+    "type": "syntax",
+    "topic": "input",
+    "level": 1,
+    "doodle": "question",
+    "hook": "Put a question inside input() and it asks for you.",
+    "code": "name = input(\"Your name? \")\nprint(\"Hi\", name)",
+    "stdin": "Arjun",
+    "output": "Your name? Arjun\nHi Arjun",
+    "body": "The text inside `input(\"...\")` is the **prompt**: a question shown before you type. Your typing appears right after it on the same line. Put a space at the end of the prompt, so the answer doesn't stick to the question."
+  },
+  {
+    "id": "py-input-005",
+    "type": "quiz",
+    "topic": "input",
+    "level": 1,
+    "hook": "Why put words inside the brackets of input()?",
+    "options": [
+      "To show a question before the user types",
+      "To fill in the answer automatically",
+      "To give the variable its name",
+      "To turn the answer into a number"
+    ],
+    "answer": "To show a question before the user types",
+    "explanation": "The words are a prompt. They tell the person what to type, like \"Your name? \". The answer still comes from their typing."
+  },
+  {
+    "id": "py-input-006",
+    "type": "predict",
+    "topic": "input",
+    "level": 1,
+    "doodle": "chai",
+    "hook": "Type 5, then 5 again. Python adds them... right?",
+    "note": "it's text, not a number",
+    "code": "cups = input()\nmore = input()\nprint(cups + more)",
+    "stdin": "5\n5",
+    "options": [
+      "10",
+      "55",
+      "5 5",
+      "Error"
+    ],
+    "answer": "55",
+    "explanation": "input() always gives back text, even when you type digits. \"5\" + \"5\" joins two pieces of text into \"55\"."
+  },
+  {
+    "id": "py-input-007",
+    "type": "truefalse",
+    "topic": "input",
+    "level": 1,
+    "hook": "Type 42, and input() gives back the number 42.",
+    "answer": "False",
+    "explanation": "It gives back the text \"42\", not the number. input() always hands you text, whatever you type.",
+    "proof": "import io, sys\nsys.stdin = io.StringIO(\"42\\n\")\nprint(input() == 42)"
+  },
+  {
+    "id": "py-input-008",
+    "type": "syntax",
+    "topic": "input",
+    "level": 1,
+    "hook": "int() turns typed text into a real whole number.",
+    "code": "age = input()\nage = int(age)\nprint(age + 1)",
+    "stdin": "20",
+    "output": "21",
+    "body": "`int()` is short for **integer**, a whole number. It takes the text \"20\" and gives back the number 20. Turning one kind of value into another is called **converting**. Now `+ 1` does real maths."
+  },
+  {
+    "id": "py-input-009",
+    "type": "predict",
+    "topic": "input",
+    "level": 1,
+    "doodle": "samosa",
+    "hook": "Add a 10% tip to a typed bill. What's the total?",
+    "code": "bill = int(input())\ntip = bill // 10\nprint(bill + tip)",
+    "stdin": "500",
+    "options": [
+      "550",
+      "50",
+      "50050",
+      "Error"
+    ],
+    "answer": "550",
+    "explanation": "int(input()) works inside out: input() gets \"500\", then int() makes it 500. The tip is 500 // 10 = 50, and 500 + 50 = 550."
+  },
+  {
+    "id": "py-input-010",
+    "type": "predict",
+    "topic": "input",
+    "level": 1,
+    "hook": "Forget int(), then add 1 to a typed age.",
+    "code": "age = input()\nprint(age + 1)",
+    "stdin": "17",
+    "error": "TypeError",
+    "options": [
+      "18",
+      "171",
+      "17 1",
+      "Error"
+    ],
+    "answer": "Error",
+    "explanation": "age holds the text \"17\". Text plus a number makes no sense to Python, so it stops with a TypeError. int(age) + 1 would give 18."
+  },
+  {
+    "id": "py-input-011",
+    "type": "quiz",
+    "topic": "input",
+    "level": 1,
+    "hook": "Which line gives you a number you can do maths with?",
+    "options": [
+      "runs = int(input())",
+      "runs = input()",
+      "runs = \"input()\"",
+      "runs = str(input())"
+    ],
+    "answer": "runs = int(input())",
+    "explanation": "Only int() turns the typed text into a number. The others leave you with text."
+  },
+  {
+    "id": "py-input-012",
+    "type": "syntax",
+    "topic": "input",
+    "level": 1,
+    "doodle": "chai",
+    "hook": "Prices like 12.5? Reach for float() instead.",
+    "code": "price = float(input())\nprint(price * 2)",
+    "stdin": "12.5",
+    "output": "25.0",
+    "body": "`float()` turns text into a number with a decimal point, like 12.5. Use it when the answer might not be a whole number: prices, kilometres, weights. `int()` is for whole numbers only."
+  },
+  {
+    "id": "py-input-013",
+    "type": "predict",
+    "topic": "input",
+    "level": 1,
+    "hook": "Type a plain 7 into float(). What comes out?",
+    "code": "km = float(input())\nprint(km)",
+    "stdin": "7",
+    "options": [
+      "7",
+      "7.0",
+      "7.00",
+      "Error"
+    ],
+    "answer": "7.0",
+    "explanation": "float() always gives a decimal number. A plain 7 becomes 7.0, with one digit after the dot."
+  },
+  {
+    "id": "py-input-014",
+    "type": "predict",
+    "topic": "input",
+    "level": 1,
+    "doodle": "question",
+    "hook": "Someone types 45.5 where int() expects a whole number.",
+    "code": "auto_fare = int(input())\nprint(auto_fare)",
+    "stdin": "45.5",
+    "error": "ValueError",
+    "options": [
+      "45",
+      "45.5",
+      "46",
+      "Error"
+    ],
+    "answer": "Error",
+    "explanation": "int() only understands text that looks like a whole number. \"45.5\" has a dot, so Python stops with a ValueError. float() would work."
+  },
+  {
+    "id": "py-input-015",
+    "type": "truefalse",
+    "topic": "input",
+    "level": 1,
+    "hook": "int(\"abc\") quietly turns letters into some number.",
+    "answer": "False",
+    "explanation": "Letters aren't a number, so int() gives up and Python stops with a ValueError.",
+    "proof": "try:\n    int(\"abc\")\n    print(True)\nexcept ValueError:\n    print(False)"
+  },
+  {
+    "id": "py-input-016",
+    "type": "predict",
+    "topic": "input",
+    "level": 1,
+    "doodle": "cricket",
+    "hook": "int() gets 3.9. Does it round up to 4?",
+    "note": "it chops, never rounds",
+    "code": "overs = int(3.9)\nprint(overs)",
+    "options": [
+      "3",
+      "4",
+      "3.9",
+      "Error"
+    ],
+    "answer": "3",
+    "explanation": "Given a decimal number, int() just cuts off everything after the dot. 3.9 becomes 3. Use round() if you want 4."
+  },
+  {
+    "id": "py-input-017",
+    "type": "quiz",
+    "topic": "input",
+    "level": 1,
+    "hook": "The user typed 3.5. Which one works without crashing?",
+    "options": [
+      "float(\"3.5\")",
+      "int(\"3.5\")",
+      "Both of them",
+      "Neither of them"
+    ],
+    "answer": "float(\"3.5\")",
+    "explanation": "float() reads text with a decimal point. int() only reads whole-number text, so int(\"3.5\") stops with a ValueError."
+  },
+  {
+    "id": "py-input-018",
+    "type": "syntax",
+    "topic": "input",
+    "level": 1,
+    "hook": "Number back to text? str() is the return ticket.",
+    "code": "score = int(input())\nscore = score + 4\nprint(\"Score: \" + str(score))",
+    "stdin": "96",
+    "output": "Score: 100",
+    "body": "Use `int()` to do maths, then `str()` to turn the result back into text. That lets you join it to other text with `+`. Without `str()`, `\"Score: \" + 100` would stop with a TypeError."
+  },
+  {
+    "id": "py-input-019",
+    "type": "truefalse",
+    "topic": "input",
+    "level": 1,
+    "hook": "str(25) and \"25\" are exactly the same thing.",
+    "answer": "True",
+    "explanation": "str() turns the number 25 into the text \"25\", just as if you had typed it in quotes.",
+    "proof": "print(str(25) == \"25\")"
+  },
+  {
+    "id": "py-input-020",
+    "type": "syntax",
+    "topic": "input",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "Not sure if it's text or a number? Ask Python.",
+    "code": "print(type(5))\nprint(type(\"5\"))\nprint(type(5.0))",
+    "output": "<class 'int'>\n<class 'str'>\n<class 'float'>",
+    "body": "`type()` tells you what kind of value you have. Read `class` as \"kind\". `int` is a whole number, `str` (short for **string**) is text, and `float` is a decimal number. Handy when something behaves strangely."
+  },
+  {
+    "id": "py-input-021",
+    "type": "predict",
+    "topic": "input",
+    "level": 1,
+    "hook": "You type 25. What kind of value does Python get?",
+    "note": "digits can still be text",
+    "code": "age = input()\nprint(type(age))",
+    "stdin": "25",
+    "options": [
+      "<class 'int'>",
+      "<class 'str'>",
+      "<class 'float'>",
+      "25"
+    ],
+    "answer": "<class 'str'>",
+    "explanation": "input() always gives back text, and text is a str. The digits don't make it a number until you use int()."
+  },
+  {
+    "id": "py-input-022",
+    "type": "truefalse",
+    "topic": "input",
+    "level": 1,
+    "hook": "type(3.0) and type(3) give the same answer.",
+    "answer": "False",
+    "explanation": "3.0 has a decimal point, so it's a float. 3 is a whole number, an int. Same size, different kind.",
+    "proof": "print(type(3.0) == type(3))"
+  },
+  {
+    "id": "py-input-023",
+    "type": "predict",
+    "topic": "input",
+    "level": 1,
+    "doodle": "star",
+    "hook": "Type your age, and Python predicts your next birthday.",
+    "code": "age = int(input())\nprint(\"Next year:\", age + 1)",
+    "stdin": "17",
+    "options": [
+      "Next year: 18",
+      "Next year: 171",
+      "Next year: 17 + 1",
+      "Error"
+    ],
+    "answer": "Next year: 18",
+    "explanation": "int() turned \"17\" into the number 17, so age + 1 is real maths: 18."
+  },
+  {
+    "id": "py-input-024",
+    "type": "syntax",
+    "topic": "input",
+    "level": 1,
+    "hook": "Split the dinner bill fairly with two typed answers.",
+    "code": "bill = float(input())\npeople = int(input())\nprint(bill / people)",
+    "stdin": "900\n4",
+    "output": "225.0",
+    "body": "Each `input()` reads one line of typing, in order. The first gets the bill, the second gets the number of people. Convert each one, then divide. `/` always gives a decimal, hence `225.0`."
+  },
+  {
+    "id": "py-input-025",
+    "type": "predict",
+    "topic": "input",
+    "level": 1,
+    "doodle": "train",
+    "hook": "Two answers typed, one f-string. Who's from where?",
+    "code": "name = input()\ncity = input()\nprint(f\"{name} is from {city}\")",
+    "stdin": "Arjun\nKochi",
+    "options": [
+      "Arjun is from Kochi",
+      "Kochi is from Arjun",
+      "{name} is from {city}",
+      "Error"
+    ],
+    "answer": "Arjun is from Kochi",
+    "explanation": "The first typed line goes to name, the second to city. The f-string then drops each value into its {} slot."
+  },
+  {
+    "id": "py-input-026",
+    "type": "predict",
+    "topic": "input",
+    "level": 2,
+    "hook": "Two sneaky spaces before Riya. How long is it?",
+    "note": "spaces count too",
+    "code": "name = input()\nprint(len(name))",
+    "stdin": "  Riya",
+    "options": [
+      "4",
+      "5",
+      "6",
+      "Error"
+    ],
+    "answer": "6",
+    "explanation": "input() keeps everything you type, spaces included. Two spaces plus four letters makes 6."
+  },
+  {
+    "id": "py-input-027",
+    "type": "predict",
+    "topic": "input",
+    "level": 2,
+    "mood": "arcade",
+    "doodle": "game",
+    "hook": "Boss level: one typed number, two very different doubles.",
+    "code": "runs = input()\ndouble = int(runs) * 2\nprint(runs * 2, double)",
+    "stdin": "21",
+    "options": [
+      "2121 42",
+      "42 42",
+      "2121 2121",
+      "42 2121"
+    ],
+    "answer": "2121 42",
+    "explanation": "runs is the text \"21\", so runs * 2 repeats it: 2121. int(runs) is the number 21, so doubling it gives 42."
+  },
+  {
+    "id": "py-input-028",
+    "type": "syntax",
+    "topic": "input",
+    "level": 1,
+    "doodle": "rocket",
+    "hook": "Now build your own converter and type into it.",
+    "code": "km = float(input(\"Km? \"))\nprint(km * 1000, \"metres\")",
+    "stdin": "2.5",
+    "output": "Km? 2.5\n2500.0 metres",
+    "body": "Copy this into a file called `convert.py` and run it. This time *you* type the answer when it asks `Km? `. Try 2.5, then 10. Then change it: metres to km, or hours to minutes.",
+    "tags": [
+      "try-it"
+    ]
+  }
+]

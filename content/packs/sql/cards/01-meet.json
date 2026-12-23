@@ -1,0 +1,205 @@
+[
+  {
+    "id": "sql-meet-001",
+    "type": "fact",
+    "topic": "meet",
+    "level": 1,
+    "hook": "A database is just tables. Lots of very tidy tables.",
+    "body": "Not one giant spreadsheet: lots of small tables, each holding **one kind of thing**. Students in one table, the canteen menu in another, orders in a third. **SQL** is the language you use to ask those tables questions, like \"who scored over 80?\"",
+    "doodle": "star"
+  },
+  {
+    "id": "sql-meet-002",
+    "type": "quiz",
+    "topic": "meet",
+    "level": 1,
+    "hook": "In a table, what is one row?",
+    "options": [
+      "One thing, like one student",
+      "One detail, like everyone's city",
+      "The table's name"
+    ],
+    "answer": "One thing, like one student",
+    "explanation": "A row is one record: one student, one order. A column is one detail, like city, filled in for every row."
+  },
+  {
+    "id": "sql-meet-003",
+    "type": "syntax",
+    "topic": "meet",
+    "level": 1,
+    "hook": "Meet the class: one short query shows the whole table.",
+    "note": "* means every column",
+    "code": "SELECT *\nFROM students;",
+    "output": "id | name | city | marks | club\n1 | Riya | Pune | 82 | Music\n2 | Arjun | Delhi | 67 | NULL\n3 | Meera | Chennai | 91 | Coding\n4 | Kabir | Pune | 74 | Coding\n5 | Zoya | Mumbai | 58 | NULL\n6 | Dev | Delhi | 88 | Music",
+    "body": "This is a **query**: a question written in SQL. `SELECT *` asks for every column, `FROM students` says which table. Six students, five details each. `NULL` means \"no value here\": Arjun and Zoya haven't joined a club.",
+    "tables": {}
+  },
+  {
+    "id": "sql-meet-004",
+    "type": "quiz",
+    "topic": "meet",
+    "level": 1,
+    "hook": "You ask a database a question. What comes back?",
+    "options": [
+      "A new little table: the result",
+      "The whole database, every table",
+      "A changed copy of your table",
+      "Just a yes or a no"
+    ],
+    "answer": "A new little table: the result",
+    "explanation": "Every query's answer is shaped like a table, with its own columns and rows. It's called the result, and asking never changes the data.",
+    "doodle": "question"
+  },
+  {
+    "id": "sql-meet-005",
+    "type": "predict",
+    "topic": "meet",
+    "level": 1,
+    "hook": "Ask for just two columns. What comes back?",
+    "code": "SELECT team, runs\nFROM matches\nWHERE id = 5;",
+    "options": [
+      "team | runs\nKings | 201",
+      "team | runs\nTigers | 201",
+      "team | opponent | runs\nKings | Tigers | 201",
+      "id | team | opponent | runs\n5 | Kings | Tigers | 201"
+    ],
+    "answer": "team | runs\nKings | 201",
+    "explanation": "WHERE id = 5 picks match 5, and the result holds only the columns you named: Kings made 201 runs. Tigers were the opponent.",
+    "doodle": "cricket"
+  },
+  {
+    "id": "sql-meet-006",
+    "type": "syntax",
+    "topic": "meet",
+    "level": 1,
+    "hook": "The whole canteen menu, in one quick query.",
+    "code": "SELECT *\nFROM menu;",
+    "output": "id | item | category | price\n1 | Chai | Drink | 15\n2 | Samosa | Snack | 20\n3 | Vada Pav | Snack | 25\n4 | Masala Dosa | Meal | 60\n5 | Lassi | Drink | 40\n6 | Gulab Jamun | Sweet | 30",
+    "body": "Same question, different table. Swap the name after `FROM` and you're looking at the menu. Every row is one dish; the columns are its name, its category and its price in rupees.",
+    "doodle": "samosa",
+    "tables": {}
+  },
+  {
+    "id": "sql-meet-007",
+    "type": "quiz",
+    "topic": "meet",
+    "level": 1,
+    "hook": "On the menu, what kind of thing is price?",
+    "options": [
+      "A column: one detail, for every dish",
+      "A row: one dish",
+      "A table of its own",
+      "A query"
+    ],
+    "answer": "A column: one detail, for every dish",
+    "explanation": "price runs down the table, filled in for every dish: Chai 15, Samosa 20 and so on. Details that run down are columns."
+  },
+  {
+    "id": "sql-meet-008",
+    "type": "quiz",
+    "topic": "meet",
+    "level": 1,
+    "hook": "Every query here ends in a semicolon. What's it for?",
+    "options": [
+      "It marks where the query ends",
+      "It saves the result",
+      "It hides the result",
+      "It starts a new table"
+    ],
+    "answer": "It marks where the query ends",
+    "explanation": "The ; is a full stop for SQL. It tells the database \"my question ends here\", so you can write several queries one after another."
+  },
+  {
+    "id": "sql-meet-009",
+    "type": "truefalse",
+    "topic": "meet",
+    "level": 1,
+    "hook": "Lower-case select works just as well as SELECT.",
+    "answer": "True",
+    "explanation": "SQL doesn't care about the case of its keywords. Capitals are a habit: they make SELECT and FROM stand out from names like students.",
+    "proof": "select count(*) = 6 from students;",
+    "note": "a habit, not a rule"
+  },
+  {
+    "id": "sql-meet-010",
+    "type": "syntax",
+    "topic": "meet",
+    "level": 1,
+    "hook": "The orders table has no names in it. Just numbers.",
+    "code": "SELECT *\nFROM orders;",
+    "output": "id | student_id | item_id | qty\n1 | 1 | 1 | 2\n2 | 1 | 2 | 1\n3 | 3 | 4 | 1\n4 | 4 | 1 | 1\n5 | 6 | 5 | 2\n6 | 3 | 2 | 2\n7 | 4 | 3 | 3",
+    "body": "Each number points into another table. `student_id` 1 is the student whose id is 1, Riya. `item_id` 1 is Chai on the menu. So order 1 says: Riya had 2 chais. Names live in one place only, so a fix there fixes them everywhere.",
+    "doodle": "chai",
+    "tables": {}
+  },
+  {
+    "id": "sql-meet-011",
+    "type": "predict",
+    "topic": "meet",
+    "level": 1,
+    "hook": "Student number 3, please. Who steps up?",
+    "code": "SELECT name, city\nFROM students\nWHERE id = 3;",
+    "options": [
+      "name | city\nMeera | Chennai",
+      "name | city\nArjun | Delhi",
+      "name | city\nKabir | Pune",
+      "Error"
+    ],
+    "answer": "name | city\nMeera | Chennai",
+    "explanation": "The id column says who is who: id 3 belongs to Meera, from Chennai.",
+    "body": "`id` is a **key**: a column whose value is never repeated, so it points to exactly one row. Names can repeat (a class could have two Riyas), ids can't. That's why orders store a student's id, not their name.",
+    "note": "ids never repeat"
+  },
+  {
+    "id": "sql-meet-012",
+    "type": "truefalse",
+    "topic": "meet",
+    "level": 1,
+    "hook": "Two students in this table could share the same id.",
+    "answer": "False",
+    "explanation": "id is the students table's key. The database refuses a new row whose id is already taken, so every id points to just one student."
+  },
+  {
+    "id": "sql-meet-013",
+    "type": "bug",
+    "topic": "meet",
+    "level": 1,
+    "hook": "Two letters swapped, and the database stops listening.",
+    "code": "SELECT *\nFORM menu;",
+    "fix": "SELECT *\nFROM menu;",
+    "error": "syntax error",
+    "explanation": "FORM isn't a SQL word, so the database can't read the query at all. That's a syntax error. Spelt FROM, it works.",
+    "note": "FORM is not FROM"
+  },
+  {
+    "id": "sql-meet-014",
+    "type": "predict",
+    "topic": "meet",
+    "level": 2,
+    "mood": "arcade",
+    "hook": "Boss round: order 7, columns asked back to front.",
+    "code": "SELECT qty, item_id, student_id\nFROM orders\nWHERE id = 7;",
+    "options": [
+      "qty | item_id | student_id\n3 | 3 | 4",
+      "qty | item_id | student_id\n4 | 3 | 3",
+      "qty | item_id | student_id\n2 | 5 | 6",
+      "qty | item_id | student_id\n1 | 1 | 4"
+    ],
+    "answer": "qty | item_id | student_id\n3 | 3 | 4",
+    "explanation": "Order 7 is student 4, item 3, qty 3, and the result lists them in the order you asked. Student 4 is Kabir, item 3 is Vada Pav: three vada pavs!"
+  },
+  {
+    "id": "sql-meet-015",
+    "type": "syntax",
+    "topic": "meet",
+    "level": 1,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: make a tiny table and ask it a question.",
+    "code": "CREATE TABLE players (\n  name VARCHAR(30),\n  runs INTEGER\n);\nINSERT INTO players\nVALUES ('Aarav', 64),\n       ('Ishita', 91);\nSELECT *\nFROM players;",
+    "output": "name | runs\nAarav | 64\nIshita | 91",
+    "body": "Paste this into the free `sqlite3` program on a computer, or any online SQL playground. The first lines make a tiny table of your own (CREATE TABLE comes later in the pack); the last two ask it a question. Add a third player and run it again.",
+    "doodle": "rocket"
+  }
+]

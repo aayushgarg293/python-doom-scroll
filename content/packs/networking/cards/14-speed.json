@@ -1,0 +1,174 @@
+[
+  {
+    "id": "net-speed-001",
+    "type": "predict",
+    "topic": "speed",
+    "level": 3,
+    "hook": "A 600 MB film on a 40 Mbps line. Seconds?",
+    "code": "film_mb = 600\nline_mbps = 40\nbits = film_mb * 8\nprint(bits / line_mbps)",
+    "options": [
+      "15.0",
+      "120.0",
+      "4800.0",
+      "24000.0"
+    ],
+    "answer": "120.0",
+    "explanation": "600 megabytes is 4,800 megabits. At 40 megabits a second that's 120 seconds, two minutes, at the very best."
+  },
+  {
+    "id": "net-speed-002",
+    "type": "bug",
+    "topic": "speed",
+    "level": 3,
+    "hook": "This download-time sum is far too hopeful.",
+    "code": "size_mb = 50\nline_mbps = 10\nseconds = size_mb / line_mbps\nprint(seconds)",
+    "fix": "size_mb = 50\nline_mbps = 10\nseconds = size_mb * 8 / line_mbps\nprint(seconds)",
+    "output": "5.0",
+    "explanation": "Line speed counts bits, file size counts bytes. Turn bytes into bits (× 8) first: 400 ÷ 10 = 40 seconds, not 5."
+  },
+  {
+    "id": "net-speed-003",
+    "type": "quiz",
+    "topic": "speed",
+    "level": 3,
+    "hook": "Two words for \"fast\". Which one is latency?",
+    "options": [
+      "How long one message takes to arrive",
+      "How much data gets through each second",
+      "How big the file is"
+    ],
+    "answer": "How long one message takes to arrive",
+    "explanation": "Latency is delay, measured in milliseconds. Bandwidth is how much fits through each second, in Mbps. A line can be wide but slow to answer.",
+    "source": "RFC 2330, section 1 (delay and capacity are separate metrics); RFC 7679 (one-way delay)"
+  },
+  {
+    "id": "net-speed-004",
+    "type": "quiz",
+    "topic": "speed",
+    "level": 3,
+    "hook": "A wider road lets more cars through. What doesn't it change?",
+    "options": [
+      "How long one trip takes",
+      "How many cars pass each hour"
+    ],
+    "answer": "How long one trip takes",
+    "explanation": "A wider road is more bandwidth. The drive still takes as long, and that drive time is latency.",
+    "source": "RFC 2330, section 1 (capacity and delay are different metrics)"
+  },
+  {
+    "id": "net-speed-005",
+    "type": "truefalse",
+    "topic": "speed",
+    "level": 3,
+    "hook": "A faster internet plan makes every ping come back sooner.",
+    "answer": "False",
+    "explanation": "A bigger plan adds bandwidth. A ping is tiny, so its time is mostly distance and the routers on the way, which the plan doesn't change.",
+    "source": "RFC 792 (an echo is one small packet); RFC 2330, section 1"
+  },
+  {
+    "id": "net-speed-006",
+    "type": "predict",
+    "topic": "speed",
+    "level": 3,
+    "hook": "A page needs 4 round trips, 50 ms each. Minimum wait?",
+    "code": "round_trip_ms = 50\ntrips = 4\nprint(round_trip_ms * trips)",
+    "options": [
+      "54",
+      "200",
+      "50",
+      "12.5"
+    ],
+    "answer": "200",
+    "explanation": "Each round trip waits for the one before: DNS, TCP, TLS, then the page. 4 × 50 = 200 ms before the first byte arrives.",
+    "body": "This is why TLS 1.3 cut its handshake to one round trip, and why big sites put servers close to you."
+  },
+  {
+    "id": "net-speed-007",
+    "type": "quiz",
+    "topic": "speed",
+    "level": 3,
+    "hook": "Why do video calls care more about latency than bandwidth?",
+    "options": [
+      "A late reply breaks the conversation",
+      "Video uses almost no data",
+      "Calls skip the internet"
+    ],
+    "answer": "A late reply breaks the conversation",
+    "explanation": "A call needs only a few Mbps, but every delay makes people talk over each other. Under about 150 ms one way feels natural.",
+    "source": "ITU-T Recommendation G.114 (one-way delay under 150 ms suits most calls)"
+  },
+  {
+    "id": "net-speed-008",
+    "type": "predict",
+    "topic": "speed",
+    "level": 3,
+    "hook": "A satellite 35,786 km up. Shortest round trip, in ms?",
+    "code": "height_km = 35786\nlight = 300  # km per ms\nlegs = 4\ntrip = legs * height_km / light\nprint(round(trip))",
+    "options": [
+      "119",
+      "239",
+      "477",
+      "954"
+    ],
+    "answer": "477",
+    "explanation": "Your request goes up and down, then the reply goes up and down: 4 legs. At light speed that's about 477 ms, before any router adds more.",
+    "source": "Geostationary orbit: 35,786 km above the equator; light covers about 300 km per millisecond"
+  },
+  {
+    "id": "net-speed-009",
+    "type": "quiz",
+    "topic": "speed",
+    "level": 3,
+    "hook": "A big file can't travel in one piece. What's it split into?",
+    "options": [
+      "Packets of about 1,500 bytes",
+      "One giant packet",
+      "Single bits, one at a time"
+    ],
+    "answer": "Packets of about 1,500 bytes",
+    "explanation": "Ethernet and most of the internet carry at most 1,500 bytes per packet, the MTU. A film becomes millions of packets.",
+    "source": "RFC 894 (IP over Ethernet: at most 1,500 bytes of data per frame)"
+  },
+  {
+    "id": "net-speed-010",
+    "type": "predict",
+    "topic": "speed",
+    "level": 3,
+    "hook": "A 7,000-byte photo, 1,500 bytes a packet. How many packets?",
+    "code": "import math\nphoto = 7000\npacket = 1500\nprint(math.ceil(photo / packet))",
+    "options": [
+      "4",
+      "4.67",
+      "5",
+      "7000"
+    ],
+    "answer": "5",
+    "explanation": "7,000 ÷ 1,500 is 4.67, and there's no such thing as two-thirds of a packet. math.ceil rounds up: 5. (Headers take some room too, so really a touch more.)"
+  },
+  {
+    "id": "net-speed-011",
+    "type": "truefalse",
+    "topic": "speed",
+    "level": 3,
+    "hook": "Home plans often upload more slowly than they download.",
+    "answer": "True",
+    "explanation": "Most people fetch far more than they send, so many lines (ADSL, cable) give downloads the bigger share.",
+    "source": "ITU-T Recommendation G.992.1 (ADSL: \"asymmetric\" means faster down than up)"
+  },
+  {
+    "id": "net-speed-012",
+    "type": "predict",
+    "topic": "speed",
+    "level": 3,
+    "hook": "A 1 GB update took 100 seconds. What speed was that?",
+    "code": "update_mb = 1000\nseconds = 100\nprint(update_mb * 8 / seconds)",
+    "options": [
+      "10.0",
+      "80.0",
+      "100.0",
+      "800.0"
+    ],
+    "answer": "80.0",
+    "explanation": "1,000 megabytes is 8,000 megabits; over 100 seconds that's 80 Mbps. Speed tests report bits, so multiply by 8."
+  }
+]

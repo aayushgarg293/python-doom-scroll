@@ -1,0 +1,224 @@
+[
+  {
+    "id": "net-https-001",
+    "type": "quiz",
+    "topic": "https",
+    "level": 2,
+    "hook": "On café Wi-Fi, who can read a plain http:// page you load?",
+    "options": [
+      "Anyone on the path, like the Wi-Fi owner",
+      "Only you",
+      "Only the website"
+    ],
+    "answer": "Anyone on the path, like the Wi-Fi owner",
+    "explanation": "Plain HTTP is readable text. Every network it crosses, starting with the café's, could read or change it.",
+    "source": "RFC 8446, section 1 (without TLS, traffic has no confidentiality or integrity)"
+  },
+  {
+    "id": "net-https-002",
+    "type": "truefalse",
+    "topic": "https",
+    "level": 2,
+    "hook": "On http://, your password crosses the network as readable text.",
+    "answer": "True",
+    "explanation": "Without TLS, what you type travels as-is. Anyone who can see the traffic can read it.",
+    "proof": "import socket\nshop = socket.socket()\nshop.bind((\"127.0.0.1\", 0))\nshop.listen()\nphone = socket.create_connection(shop.getsockname())\nphone.sendall(b\"POST /login HTTP/1.1\\r\\n\\r\\npassword=chai123\")\nside, _ = shop.accept()\nprint(b\"chai123\" in side.recv(1000))"
+  },
+  {
+    "id": "net-https-003",
+    "type": "quiz",
+    "topic": "https",
+    "level": 2,
+    "hook": "What does the S in HTTPS stand for?",
+    "options": [
+      "Secure",
+      "Super",
+      "Server",
+      "Speed"
+    ],
+    "answer": "Secure",
+    "explanation": "HTTPS is HTTP sent through a secure, encrypted TLS connection.",
+    "source": "RFC 9110, section 4.2.2 (the https scheme)"
+  },
+  {
+    "id": "net-https-004",
+    "type": "quiz",
+    "topic": "https",
+    "level": 2,
+    "hook": "Which is better for a login form?",
+    "options": [
+      "HTTPS",
+      "HTTP"
+    ],
+    "answer": "HTTPS",
+    "explanation": "HTTPS encrypts the form, so nobody along the way can read your password or swap in their own page.",
+    "source": "RFC 8446, section 1 (confidentiality and integrity)"
+  },
+  {
+    "id": "net-https-005",
+    "type": "quiz",
+    "topic": "https",
+    "level": 2,
+    "hook": "TLS gives you three things. Which is NOT one of them?",
+    "options": [
+      "Faster downloads",
+      "Privacy",
+      "Proof of who the server is",
+      "Tamper checks"
+    ],
+    "answer": "Faster downloads",
+    "explanation": "TLS keeps data private, proves the server's identity and detects changes. It doesn't make anything faster.",
+    "body": "**TLS** (Transport Layer Security) is the lock in HTTPS. It sits between TCP and HTTP: TCP carries the bytes, TLS scrambles and checks them, HTTP is the conversation inside.",
+    "source": "RFC 8446, section 1 (authentication, confidentiality, integrity)"
+  },
+  {
+    "id": "net-https-006",
+    "type": "truefalse",
+    "topic": "https",
+    "level": 2,
+    "hook": "The padlock means the website is honest.",
+    "answer": "False",
+    "explanation": "It means the connection is encrypted and the certificate matches the name. A scam site can have a padlock too.",
+    "source": "RFC 8446, section 1 (TLS authenticates the server's name, not its intentions)"
+  },
+  {
+    "id": "net-https-007",
+    "type": "quiz",
+    "topic": "https",
+    "level": 2,
+    "hook": "How does your browser know it's really chai.example?",
+    "options": [
+      "Its certificate, signed by someone trusted",
+      "The page looks right",
+      "The IP address is long",
+      "It asks you"
+    ],
+    "answer": "Its certificate, signed by someone trusted",
+    "explanation": "The server shows a certificate naming chai.example, signed by an authority your device trusts. A fake can't produce that signature.",
+    "source": "RFC 8446, section 4.4.2 (Certificate); RFC 5280 (certificates)"
+  },
+  {
+    "id": "net-https-008",
+    "type": "quiz",
+    "topic": "https",
+    "level": 2,
+    "hook": "Who signs website certificates?",
+    "options": [
+      "Certificate authorities your device trusts",
+      "Each website, for itself",
+      "Your internet provider",
+      "Nobody"
+    ],
+    "answer": "Certificate authorities your device trusts",
+    "explanation": "Your phone and browser ship with a list of trusted certificate authorities. A certificate counts only if one of them signed it.",
+    "source": "RFC 5280, section 3 (certification authorities)"
+  },
+  {
+    "id": "net-https-009",
+    "type": "order",
+    "topic": "https",
+    "level": 2,
+    "hook": "Tap the trip's steps in order, for an https:// page.",
+    "code": "trip = [\"TCP handshake\"]\ntrip.append(\"TLS handshake\")\ntrip.append(\"HTTP request\")\nprint(\" -> \".join(trip))",
+    "output": "TCP handshake -> TLS handshake -> HTTP request",
+    "explanation": "First a TCP connection, then TLS locks it, then HTTP talks inside the lock.",
+    "source": "RFC 8446, section 1 (TLS runs over a reliable transport like TCP); RFC 9110, section 4.2.2"
+  },
+  {
+    "id": "net-https-010",
+    "type": "quiz",
+    "topic": "https",
+    "level": 2,
+    "hook": "Does HTTPS hide which website you visit from the Wi-Fi owner?",
+    "options": [
+      "No, the site's name usually still shows",
+      "Yes, completely"
+    ],
+    "answer": "No, the site's name usually still shows",
+    "explanation": "Pages and passwords are hidden, but the site's name often travels in plain view, in the TLS hello and the DNS lookup.",
+    "source": "RFC 6066, section 3 (Server Name Indication sends the name in the hello)"
+  },
+  {
+    "id": "net-https-011",
+    "type": "truefalse",
+    "topic": "https",
+    "level": 2,
+    "hook": "HTTPS hides the page path too, like /orders/42.",
+    "answer": "True",
+    "explanation": "Everything in the HTTP request, the path included, travels inside the encryption. Only the site's name tends to leak.",
+    "source": "RFC 9110, section 4.2.2; RFC 8446, section 1"
+  },
+  {
+    "id": "net-https-012",
+    "type": "syntax",
+    "topic": "https",
+    "level": 2,
+    "hook": "Python checks a site's certificate by default.",
+    "code": "import ssl\ntls = ssl.create_default_context()\nprint(tls.check_hostname)",
+    "output": "True",
+    "body": "`create_default_context()` sets up TLS the safe way: the certificate must be signed by an authority your computer trusts, and it must name the site you asked for."
+  },
+  {
+    "id": "net-https-013",
+    "type": "quiz",
+    "topic": "https",
+    "level": 2,
+    "hook": "A fresh TLS 1.3 hello takes how many round trips?",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "10"
+    ],
+    "answer": "1",
+    "explanation": "TLS 1.3 needs one round trip before data flows, after TCP's own handshake. Older TLS needed two.",
+    "source": "RFC 8446, section 2 (a full handshake in one round trip)"
+  },
+  {
+    "id": "net-https-014",
+    "type": "quiz",
+    "topic": "https",
+    "level": 2,
+    "hook": "Encrypted data can only be read by someone with the...",
+    "options": [
+      "Key",
+      "Router",
+      "IP address",
+      "Browser"
+    ],
+    "answer": "Key",
+    "explanation": "Encryption scrambles data with a key. Without the key it's noise; with it, the text comes back.",
+    "source": "RFC 8446, section 7 (keys derived in the handshake)"
+  },
+  {
+    "id": "net-https-015",
+    "type": "predict",
+    "topic": "https",
+    "level": 2,
+    "hook": "Guessing a 128-bit key: how many digits is the number of tries?",
+    "code": "print(len(str(2 ** 128)))",
+    "options": [
+      "3",
+      "16",
+      "39",
+      "128"
+    ],
+    "answer": "39",
+    "explanation": "2 to the 128th has 39 digits. At a trillion guesses a second, trying them all takes far longer than the universe has existed.",
+    "proof": "years = 2 ** 128 // 10 ** 12 // 31_557_600\nassert years > 14 * 10 ** 9\nprint(len(str(2 ** 128)))"
+  },
+  {
+    "id": "net-https-016",
+    "type": "quiz",
+    "topic": "https",
+    "level": 2,
+    "hook": "A site has a padlock, but the address is chal.example. Safe?",
+    "options": [
+      "No: check the name, not just the lock",
+      "Yes, the padlock says so"
+    ],
+    "answer": "No: check the name, not just the lock",
+    "explanation": "Anyone can get a certificate for a look-alike name. The padlock proves you reached chal.example, not chai.example.",
+    "source": "RFC 8446, section 1 (TLS proves the name you connected to)"
+  }
+]

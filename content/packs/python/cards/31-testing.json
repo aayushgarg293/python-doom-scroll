@@ -1,0 +1,448 @@
+[
+  {
+    "id": "py-testing-001",
+    "type": "syntax",
+    "topic": "testing",
+    "level": 2,
+    "doodle": "tick",
+    "hook": "Checking your code by hand gets old fast. Let code do it.",
+    "code": "def chai_bill(cups):\n    return cups * 15\nprint(chai_bill(2) == 30)\nprint(chai_bill(0) == 0)",
+    "output": "True\nTrue",
+    "body": "A **test** is code that checks other code. These two lines ask: do 2 cups cost 30? Do 0 cups cost 0? Change `chai_bill` tomorrow and you rerun the same checks in a second, instead of working the sums out in your head again. A False points straight at a bug."
+  },
+  {
+    "id": "py-testing-002",
+    "type": "syntax",
+    "topic": "testing",
+    "level": 2,
+    "hook": "assert: a check that stays silent when all is well.",
+    "code": "total = 10 + 20\nassert total == 30\nprint(\"Still running\")",
+    "output": "Still running",
+    "body": "`assert` is followed by something that should be True. If it is, nothing happens: no message, and Python moves on to the next line. That silence is the point. A check that passes has nothing to tell you, so it keeps quiet."
+  },
+  {
+    "id": "py-testing-003",
+    "type": "predict",
+    "topic": "testing",
+    "level": 2,
+    "hook": "An assert sits between two lines. What shows up?",
+    "code": "cups = 3\nassert cups * 15 == 45\nprint(cups)",
+    "options": [
+      "True\n3",
+      "3",
+      "45\n3",
+      "Error"
+    ],
+    "answer": "3",
+    "explanation": "3 cups times 15 is 45, so the assert holds and stays silent. assert never prints True; only print() prints anything."
+  },
+  {
+    "id": "py-testing-004",
+    "type": "syntax",
+    "topic": "testing",
+    "level": 2,
+    "note": "caught before anyone paid",
+    "hook": "When the claim is false, assert stops everything.",
+    "code": "def chai_bill(cups):\n    return cups * 10\nassert chai_bill(2) == 30\nprint(\"Bill checked\")",
+    "error": "AssertionError",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 3, in <module>\n    assert chai_bill(2) == 30\nAssertionError",
+    "body": "Someone typed 10 instead of 15. `chai_bill(2)` gives 20, not 30, so the assert fails: Python stops with an **AssertionError** and shows the line that failed. \"Bill checked\" never prints. A loud stop now beats a wrong bill later."
+  },
+  {
+    "id": "py-testing-005",
+    "type": "quiz",
+    "topic": "testing",
+    "level": 2,
+    "hook": "The check failed. But who's wrong: the code or the test?",
+    "code": "def chai_bill(cups):\n    return cups * 15\nassert chai_bill(0) == 0\nassert chai_bill(2) == 30\nassert chai_bill(3) == 40",
+    "error": "AssertionError",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 5, in <module>\n    assert chai_bill(3) == 40\nAssertionError",
+    "options": [
+      "The code: chai_bill is broken",
+      "The test on line 5: 3 cups cost 45",
+      "Nobody: AssertionError is normal"
+    ],
+    "answer": "The test on line 5: 3 cups cost 45",
+    "explanation": "Lines 3 and 4 passed, so chai_bill works. 3 × 15 is 45, but the test expected 40. Tests are code too: when one fails, check the test as well as the code."
+  },
+  {
+    "id": "py-testing-006",
+    "type": "syntax",
+    "topic": "testing",
+    "level": 2,
+    "note": "test_ means it's a test",
+    "hook": "Gather your checks in a function named test_something.",
+    "code": "def chai_bill(cups):\n    return cups * 15\ndef test_chai_bill():\n    assert chai_bill(2) == 30\n    assert chai_bill(0) == 0\ntest_chai_bill()\nprint(\"All tests passed\")",
+    "output": "All tests passed",
+    "body": "A **test function** holds the checks for one job. Its name starts with `test_`, so anyone can spot it. Call it at the bottom: if every assert holds, the last line prints. If one fails, you get an AssertionError instead, and never see the good news."
+  },
+  {
+    "id": "py-testing-007",
+    "type": "order",
+    "topic": "testing",
+    "level": 2,
+    "hook": "Set it up, do it, check it: one tidy test.",
+    "code": "def test_add_vada():\n    order = [\"chai\"]\n    order.append(\"vada\")\n    assert len(order) == 2\ntest_add_vada()",
+    "output": "",
+    "explanation": "Arrange: make the order. Act: append to it, which needs the order to exist. Check: assert the result, which needs the append done. Then call it. A passing test prints nothing.",
+    "body": "Most tests have three steps. **Arrange**: set up what you need. **Act**: do the thing you're testing. **Check**: assert the result. Keeping that order makes any test quick to read, even months later."
+  },
+  {
+    "id": "py-testing-008",
+    "type": "syntax",
+    "topic": "testing",
+    "level": 2,
+    "note": "bugs live at the edges",
+    "hook": "Your test tried the easy middle. The empty list didn't.",
+    "code": "def average(marks):\n    return sum(marks) / len(marks)\nprint(average([40, 60]))\nprint(average([]))",
+    "output": "50.0",
+    "error": "ZeroDivisionError",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 4, in <module>\n    print(average([]))\n  File \"main.py\", line 2, in average\n    return sum(marks) / len(marks)\nZeroDivisionError: division by zero",
+    "body": "Bugs hide at the **edges**, the odd inputs at the ends: zero, an empty list, a list of one, a negative number, a huge number. `average([40, 60])` works, but an empty list divides by `len([])`, which is 0. Test the middle once, then test each edge."
+  },
+  {
+    "id": "py-testing-009",
+    "type": "quiz",
+    "topic": "testing",
+    "level": 2,
+    "hook": "Which of these inputs makes this function crash?",
+    "code": "def cheapest(prices):\n    best = prices[0]\n    for price in prices:\n        if price < best:\n            best = price\n    return best",
+    "options": [
+      "[30, 10, 20]",
+      "[50, 40, 60]",
+      "[]",
+      "[15, 15, 15]"
+    ],
+    "answer": "[]",
+    "explanation": "An empty list has no prices[0], so line 2 raises IndexError. The other lists are everyday middle cases, and they all work. Empty is an edge worth its own test."
+  },
+  {
+    "id": "py-testing-010",
+    "type": "syntax",
+    "topic": "testing",
+    "level": 2,
+    "doodle": "tick",
+    "hook": "pytest finds your tests and runs every one for you.",
+    "code": "def chai_bill(cups):\n    return cups * 15",
+    "files": {
+      "test_bill.py": "from main import chai_bill\ndef test_two_cups():\n    assert chai_bill(2) == 30\ndef test_no_cups():\n    assert chai_bill(0) == 0\n"
+    },
+    "pytest": "2 passed",
+    "body": "**pytest** is a popular testing tool. Install it with `pip install pytest`, then type `pytest` in your project folder. It opens every file named `test_*.py`, runs every function named `test_*` and reports. No calling them yourself. Here `test_bill.py` imports the code from `main.py`. Nothing broke: 2 passed."
+  },
+  {
+    "id": "py-testing-011",
+    "type": "predict",
+    "topic": "testing",
+    "level": 2,
+    "hook": "One test, two asserts, one wrong. What does pytest report?",
+    "code": "def chai_bill(cups):\n    return cups * 10",
+    "files": {
+      "test_bill.py": "from main import chai_bill\ndef test_bill():\n    assert chai_bill(0) == 0\n    assert chai_bill(2) == 30\n"
+    },
+    "pytest": "FAILED test_bill.py::test_bill - assert 20 == 30\n1 failed",
+    "options": [
+      "1 failed",
+      "1 failed, 1 passed",
+      "2 failed"
+    ],
+    "answer": "1 failed",
+    "explanation": "pytest counts test functions, not asserts. test_bill is one test, and one false assert fails the whole thing. The 0-cup check passing doesn't earn a point."
+  },
+  {
+    "id": "py-testing-012",
+    "type": "quiz",
+    "topic": "testing",
+    "level": 2,
+    "note": "left: what the code gave",
+    "hook": "Read pytest's red line. What did the code really give?",
+    "code": "def samosa_bill(plates):\n    return plates * 20",
+    "files": {
+      "test_samosa.py": "from main import samosa_bill\ndef test_two_plates():\n    assert samosa_bill(2) == 50\n"
+    },
+    "pytest": "FAILED test_samosa.py::test_two_plates - assert 40 == 50\n1 failed",
+    "options": [
+      "40",
+      "50",
+      "2",
+      "20"
+    ],
+    "answer": "40",
+    "explanation": "pytest fills in real values: samosa_bill(2) became 40, and the test wanted 50. Samosas went up to 25 a plate, and the code never heard.",
+    "body": "A FAILED line reads left to right: the file, `::`, the test's name, then the assert that broke, with the real values filled in. The summary comes last: `1 failed`."
+  },
+  {
+    "id": "py-testing-013",
+    "type": "quiz",
+    "topic": "testing",
+    "level": 2,
+    "hook": "Two tests in the file, yet pytest says 1 passed. Why?",
+    "code": "def chai_bill(cups):\n    return cups * 15",
+    "files": {
+      "test_bill.py": "from main import chai_bill\ndef test_two_cups():\n    assert chai_bill(2) == 30\ndef check_three_cups():\n    assert chai_bill(3) == 99\n"
+    },
+    "pytest": "1 passed",
+    "options": [
+      "check_three_cups isn't named test_…",
+      "check_three_cups passed quietly",
+      "pytest runs one test per file",
+      "99 is too big for a test"
+    ],
+    "answer": "check_three_cups isn't named test_…",
+    "explanation": "pytest only runs functions whose names start with test_. check_three_cups never ran, so its wrong 99 went unnoticed. Rename it test_three_cups and it fails, as it should."
+  },
+  {
+    "id": "py-testing-014",
+    "type": "truefalse",
+    "topic": "testing",
+    "level": 2,
+    "hook": "A failing test is bad news.",
+    "answer": "False",
+    "explanation": "It's good news: the test found a bug before a user did. Fix the code, rerun, watch it pass. A test that has never failed has never caught anything."
+  },
+  {
+    "id": "py-testing-015",
+    "type": "quiz",
+    "topic": "testing",
+    "level": 2,
+    "hook": "One test passed on broken code. How did the bug sneak by?",
+    "code": "def to_paise(rupees):\n    return rupees * 10",
+    "files": {
+      "test_paise.py": "from main import to_paise\ndef test_zero():\n    assert to_paise(0) == 0\ndef test_one():\n    assert to_paise(1) == 100\n"
+    },
+    "pytest": "FAILED test_paise.py::test_one - assert 10 == 100\n1 failed, 1 passed",
+    "options": [
+      "0 times anything is 0, so the bug hid",
+      "test_zero ran before the bug",
+      "pytest skips tests about zero",
+      "test_zero has a typo"
+    ],
+    "answer": "0 times anything is 0, so the bug hid",
+    "explanation": "Zero is a good edge, but 0 × 10 and 0 × 100 are both 0, so it can't spot a wrong multiplier. test_one tried a real amount and caught it. Mix edges with ordinary values."
+  },
+  {
+    "id": "py-testing-016",
+    "type": "bug",
+    "topic": "testing",
+    "level": 2,
+    "hook": "Two marks pass the test, three marks fail it. Why?",
+    "code": "def average(marks):\n    total = sum(marks)\n    return total / 2",
+    "fix": "def average(marks):\n    total = sum(marks)\n    return total / len(marks)",
+    "files": {
+      "test_avg.py": "from main import average\ndef test_two():\n    assert average([40, 60]) == 50\ndef test_three():\n    assert average([3, 6, 9]) == 6\n"
+    },
+    "pytest": "FAILED test_avg.py::test_three - assert 9.0 == 6\n1 failed, 1 passed",
+    "explanation": "It always divides by 2, which happens to be right for two marks. Dividing by len(marks) works for any count. That's why one test is rarely enough."
+  },
+  {
+    "id": "py-testing-017",
+    "type": "bug",
+    "topic": "testing",
+    "level": 2,
+    "doodle": "train",
+    "hook": "Forward works. Going back, the train covers negative stops.",
+    "code": "def stops_apart(start, end):\n    return end - start",
+    "fix": "def stops_apart(start, end):\n    return abs(end - start)",
+    "files": {
+      "test_stops.py": "from main import stops_apart\ndef test_forward():\n    assert stops_apart(2, 5) == 3\ndef test_back():\n    assert stops_apart(5, 2) == 3\n"
+    },
+    "pytest": "FAILED test_stops.py::test_back - assert -3 == 3\n1 failed, 1 passed",
+    "explanation": "From stop 5 back to stop 2, end - start is -3. abs() drops the minus sign, so both directions give 3. Negative numbers are an edge worth a test."
+  },
+  {
+    "id": "py-testing-018",
+    "type": "syntax",
+    "topic": "testing",
+    "level": 2,
+    "hook": "Sometimes the right answer is an error. Test that too.",
+    "code": "def check_cups(cups):\n    if cups < 0:\n        raise ValueError(cups)",
+    "files": {
+      "test_cups.py": "from pytest import raises\nfrom main import check_cups\ndef test_negative():\n    with raises(ValueError):\n        check_cups(-1)\n"
+    },
+    "pytest": "1 passed",
+    "body": "`with raises(ValueError):` means: the code inside *must* raise a ValueError. If it does, pytest catches it and the test passes. If no error comes, the test fails. Handy for checking that bad input really gets refused. `raises` comes from pytest, so the file imports it; you'll also see it written `pytest.raises`."
+  },
+  {
+    "id": "py-testing-019",
+    "type": "bug",
+    "topic": "testing",
+    "level": 2,
+    "note": "where's the line?",
+    "hook": "An order for zero cups slipped through. Which line let it?",
+    "code": "def check_cups(cups):\n    if cups < 0:\n        raise ValueError(cups)",
+    "fix": "def check_cups(cups):\n    if cups <= 0:\n        raise ValueError(cups)",
+    "files": {
+      "test_cups.py": "from pytest import raises\nfrom main import check_cups\ndef test_zero():\n    with raises(ValueError):\n        check_cups(0)\n"
+    },
+    "pytest": "FAILED test_cups.py::test_zero - Failed: DID NOT RAISE ValueError\n1 failed",
+    "explanation": "0 < 0 is False, so zero got through with no error, and pytest said DID NOT RAISE. cups <= 0 refuses zero too. The spot where allowed turns into refused is where bugs live."
+  },
+  {
+    "id": "py-testing-020",
+    "type": "predict",
+    "topic": "testing",
+    "level": 2,
+    "hook": "1.1 plus 2.2 should make 3.3. Does pytest agree?",
+    "code": "def add(bill, tip):\n    return bill + tip",
+    "files": {
+      "test_add.py": "from main import add\ndef test_add():\n    assert add(1.1, 2.2) == 3.3\n"
+    },
+    "pytest": "FAILED test_add.py::test_add - assert 3.3000000000000003 == 3.3\n1 failed",
+    "options": [
+      "1 passed",
+      "1 failed",
+      "1 error"
+    ],
+    "answer": "1 failed",
+    "explanation": "Computers store most decimals a hair off, so 1.1 + 2.2 gives 3.3000000000000003. == wants an exact match, so the test fails. Remember 0.1 + 0.2?"
+  },
+  {
+    "id": "py-testing-021",
+    "type": "syntax",
+    "topic": "testing",
+    "level": 2,
+    "hook": "pytest.approx: close enough counts as equal.",
+    "code": "def add(bill, tip):\n    return bill + tip",
+    "files": {
+      "test_add.py": "import pytest\nfrom main import add\ndef test_add():\n    want = pytest.approx(3.3)\n    assert add(1.1, 2.2) == want\n"
+    },
+    "pytest": "1 passed",
+    "body": "`pytest.approx(3.3)` matches anything a tiny distance from 3.3, so 3.3000000000000003 counts. Without pytest, `round(result, 2) == 3.3` does the same job: round to 2 decimal places, then compare. Reach for one of them whenever a test checks a float (a decimal number)."
+  },
+  {
+    "id": "py-testing-022",
+    "type": "predict",
+    "topic": "testing",
+    "level": 2,
+    "hook": "100 split three ways, rounded to two places. Pass or fail?",
+    "code": "def share(bill, people):\n    return bill / people",
+    "files": {
+      "test_share.py": "from main import share\ndef test_three():\n    each = share(100, 3)\n    assert round(each, 2) == 33.33\n"
+    },
+    "pytest": "1 passed",
+    "options": [
+      "1 passed",
+      "1 failed",
+      "1 error"
+    ],
+    "answer": "1 passed",
+    "explanation": "100 / 3 is 33.333333333333336. Rounded to 2 places it's 33.33, an exact match. Round first, then compare."
+  },
+  {
+    "id": "py-testing-023",
+    "type": "syntax",
+    "topic": "testing",
+    "level": 2,
+    "doodle": "idea",
+    "hook": "Write the test before the code. Then watch it fail.",
+    "code": "def with_gst(price):\n    return 0  # not written yet",
+    "files": {
+      "test_gst.py": "from main import with_gst\ndef test_gst():\n    assert with_gst(100) == 118\n"
+    },
+    "pytest": "FAILED test_gst.py::test_gst - assert 0 == 118\n1 failed",
+    "body": "**Test-driven development** (TDD) flips the usual order. First write a test for code that doesn't exist yet: 100 plus 18% GST should be 118. Run it and watch it fail. That proves the test works: it can tell wrong from right. Only then write the real code."
+  },
+  {
+    "id": "py-testing-024",
+    "type": "syntax",
+    "topic": "testing",
+    "level": 2,
+    "hook": "Now write just enough code to turn it green.",
+    "code": "def with_gst(price):\n    return price * 118 / 100",
+    "files": {
+      "test_gst.py": "from main import with_gst\ndef test_gst():\n    assert with_gst(100) == 118\n"
+    },
+    "pytest": "1 passed",
+    "body": "Same test, real code: 1 passed. That's the TDD loop. **Red**: a failing test. **Green**: the simplest code that passes. Then tidy up while the test keeps watch. Next feature? Write its test first and go round again."
+  },
+  {
+    "id": "py-testing-025",
+    "type": "quiz",
+    "topic": "testing",
+    "level": 2,
+    "hook": "Why watch a brand-new test fail before writing the code?",
+    "options": [
+      "To prove it can catch a wrong answer",
+      "pytest needs one failure to start",
+      "Failing tests run faster",
+      "So the code writes itself"
+    ],
+    "answer": "To prove it can catch a wrong answer",
+    "explanation": "A test that passes before the code exists checks nothing. Seeing it fail first shows it can tell wrong from right, so its green later means something."
+  },
+  {
+    "id": "py-testing-026",
+    "type": "syntax",
+    "topic": "testing",
+    "level": 2,
+    "hook": "Pull the maths away from input(), and tests can reach it.",
+    "before": "cups = int(input(\"Cups? \"))\nprint(\"Bill:\", cups * 15)",
+    "code": "def chai_bill(cups):\n    return cups * 15\ncups = int(input(\"Cups? \"))\nprint(\"Bill:\", chai_bill(cups))",
+    "stdin": "3\n",
+    "output": "Cups? 3\nBill: 45",
+    "body": "A test runs with nobody at the keyboard, so code stuck behind `input()` can't be tested. Move the maths into a function that takes `cups` and returns the bill. Now a test can call `chai_bill(3)` directly. The same goes for the internet: a good test needs nothing from outside."
+  },
+  {
+    "id": "py-testing-027",
+    "type": "quiz",
+    "topic": "testing",
+    "level": 2,
+    "hook": "Which one can a test check with nobody at the keyboard?",
+    "options": [
+      "def bill(): return int(input()) * 15",
+      "def bill(cups): return cups * 15",
+      "def bill(): print(int(input()) * 15)",
+      "def bill(cups): print(cups * 15)"
+    ],
+    "answer": "def bill(cups): return cups * 15",
+    "explanation": "It takes cups and returns the bill, so a test can call bill(3) and check 45. Two wait for typing, and the print ones hand back None, leaving nothing to assert."
+  },
+  {
+    "id": "py-testing-028",
+    "type": "truefalse",
+    "topic": "testing",
+    "level": 2,
+    "hook": "If every test passes, the code has no bugs.",
+    "answer": "False",
+    "explanation": "Tests only check the cases you thought to try. A bug in a case no test tries stays hidden. Passing tests mean fewer bugs, not none."
+  },
+  {
+    "id": "py-testing-029",
+    "type": "quiz",
+    "topic": "testing",
+    "level": 3,
+    "mood": "arcade",
+    "doodle": "game",
+    "hook": "Boss: pass mark is 40. Which mark still needs a test?",
+    "code": "def has_passed(mark):\n    return mark > 40",
+    "files": {
+      "test_marks.py": "from main import has_passed\ndef test_pass():\n    assert has_passed(75)\ndef test_fail():\n    assert not has_passed(12)\n"
+    },
+    "pytest": "2 passed",
+    "options": [
+      "100",
+      "40",
+      "0",
+      "-5"
+    ],
+    "answer": "40",
+    "explanation": "A mark of exactly 40 should pass, but 40 > 40 is False. Both tests stayed far from the line. assert has_passed(40) fails, which is good news: change > to >= and it passes."
+  },
+  {
+    "id": "py-testing-030",
+    "type": "syntax",
+    "topic": "testing",
+    "level": 2,
+    "doodle": "rocket",
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: test a discount, then break it on purpose.",
+    "code": "def discount(price, percent):\n    cut = price * percent / 100\n    return price - cut",
+    "files": {
+      "test_discount.py": "from main import discount\ndef test_ten_percent():\n    assert discount(50, 10) == 45\ndef test_no_discount():\n    assert discount(50, 0) == 50\ndef test_full_discount():\n    assert discount(50, 100) == 0\n"
+    },
+    "pytest": "3 passed",
+    "body": "Save the function as `main.py` and the three tests as `test_discount.py` in one folder. Run `pip install pytest`, then `pytest`: 3 passed. Now break it: change `price - cut` to `price + cut` and run again. Read the FAILED lines: which test stayed green, and why? Put it back, and green returns."
+  }
+]

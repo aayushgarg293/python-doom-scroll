@@ -1,0 +1,115 @@
+[
+  {
+    "id": "py-projects3-fixbill-01",
+    "type": "quiz",
+    "topic": "projects3",
+    "series": "fixbill",
+    "level": 2,
+    "doodle": "chai",
+    "hook": "New project: the chai stall's bill program. It crashes.",
+    "code": "MENU = {\"chai\": 15, \"vada\": \"20\"}\norder = {\"chai\": 2, \"Vada\": 1}\ntotal = 0\nfor item, qty in order.items():\n    total += MENU[item]\nprint(\"Total:\", total)",
+    "error": "KeyError",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 5, in <module>\n    total += MENU[item]\nKeyError: 'Vada'",
+    "options": [
+      "MENU has no key called 'Vada'",
+      "Line 5 adds the prices the wrong way",
+      "The order has too many items in it"
+    ],
+    "answer": "MENU has no key called 'Vada'",
+    "explanation": "Start at the bottom: KeyError means a dictionary was asked for a key it doesn't have. The key was 'Vada'. MENU spells it vada: keys care about capital letters.",
+    "body": "Two chai and a vada should cost 50. This program has a few bugs, and over this series you'll fix them one at a time. First, read the **traceback** (Python's crash message) from the bottom up: the last line says *what* went wrong, the lines above it say *where*."
+  },
+  {
+    "id": "py-projects3-fixbill-02",
+    "type": "bug",
+    "topic": "projects3",
+    "series": "fixbill",
+    "level": 2,
+    "note": "look above the crash",
+    "hook": "Capital V fixed. A new crash, and line 5 looks innocent.",
+    "code": "MENU = {\"chai\": 15, \"vada\": \"20\"}\norder = {\"chai\": 2, \"vada\": 1}\ntotal = 0\nfor item, qty in order.items():\n    total += MENU[item]\nprint(\"Total:\", total)",
+    "fix": "MENU = {\"chai\": 15, \"vada\": 20}\norder = {\"chai\": 2, \"vada\": 1}\ntotal = 0\nfor item, qty in order.items():\n    total += MENU[item]\nprint(\"Total:\", total)",
+    "error": "TypeError",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 5, in <module>\n    total += MENU[item]\nTypeError: unsupported operand type(s) for +=: 'int' and 'str'",
+    "explanation": "Python can't add the number 15 and the text \"20\". It crashed on line 5, but the text came from line 1: the vada price sits in quotes. Drop them and it's a number."
+  },
+  {
+    "id": "py-projects3-fixbill-03",
+    "type": "predict",
+    "topic": "projects3",
+    "series": "fixbill",
+    "level": 2,
+    "doodle": "question",
+    "hook": "No crash at last. Two chai and a vada. What's the bill?",
+    "code": "MENU = {\"chai\": 15, \"vada\": 20}\norder = {\"chai\": 2, \"vada\": 1}\ntotal = 0\nfor item, qty in order.items():\n    total += MENU[item]\nprint(\"Total:\", total)",
+    "options": [
+      "Total: 50",
+      "Total: 35",
+      "Total: 20",
+      "Error"
+    ],
+    "answer": "Total: 35",
+    "explanation": "Line 5 adds each price once: 15 + 20 = 35. The bill should be 2 × 15 + 20 = 50. No crash, no message, just a wrong number: a quiet bug."
+  },
+  {
+    "id": "py-projects3-fixbill-04",
+    "type": "syntax",
+    "topic": "projects3",
+    "series": "fixbill",
+    "level": 2,
+    "doodle": "idea",
+    "hook": "Where did a chai go? Make every round report in.",
+    "code": "MENU = {\"chai\": 15, \"vada\": 20}\norder = {\"chai\": 2, \"vada\": 1}\ntotal = 0\nfor item, qty in order.items():\n    total += MENU[item]\n    print(f\"{qty=} {total=}\")\nprint(\"Total:\", total)",
+    "added": [
+      6
+    ],
+    "output": "qty=2 total=15\nqty=1 total=35\nTotal: 35",
+    "body": "A labelled print inside the loop shows each round. `f\"{qty=}\"` prints the name, then its value, so you can't mix them up. Round one: `qty=2`, two chai, yet `total` grew by just 15, the price of one. So the line that adds to `total` never uses `qty`. Fix that, then delete the print."
+  },
+  {
+    "id": "py-projects3-fixbill-05",
+    "type": "bug",
+    "topic": "projects3",
+    "series": "fixbill",
+    "level": 2,
+    "hook": "The prints gave it away. Fix the line that forgets qty.",
+    "code": "MENU = {\"chai\": 15, \"vada\": 20}\norder = {\"chai\": 2, \"vada\": 1}\ntotal = 0\nfor item, qty in order.items():\n    total += MENU[item]\nprint(\"Total:\", total)",
+    "fix": "MENU = {\"chai\": 15, \"vada\": 20}\norder = {\"chai\": 2, \"vada\": 1}\ntotal = 0\nfor item, qty in order.items():\n    total += MENU[item] * qty\nprint(\"Total:\", total)",
+    "output": "Total: 35",
+    "explanation": "Line 5 adds one price per item, however many were ordered. Times qty makes each line of the order count in full: 2 × 15 + 1 × 20 = 50."
+  },
+  {
+    "id": "py-projects3-fixbill-06",
+    "type": "predict",
+    "topic": "projects3",
+    "series": "fixbill",
+    "level": 2,
+    "doodle": "tick",
+    "note": "work it out first!",
+    "hook": "Fixed? Check it on a new order you've worked out by hand.",
+    "code": "MENU = {\"chai\": 15, \"vada\": 20}\norder = {\"chai\": 3, \"vada\": 2}\ntotal = 0\nfor item, qty in order.items():\n    total += MENU[item] * qty\nprint(\"Total:\", total)",
+    "options": [
+      "Total: 85",
+      "Total: 35",
+      "Total: 50",
+      "Total: 75"
+    ],
+    "answer": "Total: 85",
+    "explanation": "3 chai at 15 is 45, 2 vada at 20 is 40, and 45 + 40 = 85. It matches the sum done by hand, so the fix works on more than the one order that broke it."
+  },
+  {
+    "id": "py-projects3-fixbill-07",
+    "type": "syntax",
+    "topic": "projects3",
+    "series": "fixbill",
+    "level": 2,
+    "doodle": "rocket",
+    "tags": [
+      "try-it"
+    ],
+    "hook": "The bill, fixed and printing a receipt. Break it, then mend it.",
+    "code": "MENU = {\"chai\": 15, \"vada\": 20}\norder = {\"chai\": 2, \"vada\": 1}\ntotal = 0\nfor item, qty in order.items():\n    cost = MENU[item] * qty\n    print(f\"{qty} {item}: {cost}\")\n    total += cost\nprint(\"Total:\", total)",
+    "output": "2 chai: 30\n1 vada: 20\nTotal: 50",
+    "body": "Save it as `bill.py` and run it. Then put the three bugs back, one at a time: `\"20\"` in quotes, `\"Vada\"` with a capital, and no `* qty`. Each time, read the traceback from the bottom, or add a labelled print for the quiet one. Then add samosa to the menu."
+  }
+]

@@ -1,0 +1,396 @@
+[
+  {
+    "id": "sql-where-001",
+    "type": "syntax",
+    "topic": "where",
+    "level": 1,
+    "doodle": "arrow",
+    "hook": "Six students, but you only want the ones from Pune.",
+    "code": "SELECT name, city\nFROM students\nWHERE city = 'Pune';",
+    "output": "name | city\nRiya | Pune\nKabir | Pune",
+    "body": "`WHERE` is a filter. The database checks every row against your condition and keeps only the rows where it's true. Riya and Kabir live in Pune, so they stay; the other four are left out. The table itself doesn't change: only the answer gets shorter."
+  },
+  {
+    "id": "sql-where-002",
+    "type": "predict",
+    "topic": "where",
+    "level": 1,
+    "doodle": "chai",
+    "hook": "Thirsty? Ask the canteen menu for drinks only.",
+    "code": "SELECT item, price\nFROM menu\nWHERE category = 'Drink';",
+    "options": [
+      "item | price\nChai | 15",
+      "item | price\nChai | 15\nLassi | 40",
+      "item | price\nChai | 15\nSamosa | 20\nLassi | 40",
+      "Error"
+    ],
+    "answer": "item | price\nChai | 15\nLassi | 40",
+    "explanation": "Two rows have Drink as their category: Chai and Lassi. Samosa is a Snack, so WHERE leaves it out."
+  },
+  {
+    "id": "sql-where-003",
+    "type": "predict",
+    "topic": "where",
+    "level": 1,
+    "hook": "Who scored more than 85?",
+    "code": "SELECT name\nFROM students\nWHERE marks > 85;",
+    "options": [
+      "name\nMeera",
+      "name\nMeera\nDev",
+      "name\nRiya\nMeera\nDev",
+      "Error"
+    ],
+    "answer": "name\nMeera\nDev",
+    "explanation": "WHERE keeps only rows where marks > 85: Meera (91) and Dev (88). Riya's 82 doesn't make it."
+  },
+  {
+    "id": "sql-where-004",
+    "type": "truefalse",
+    "topic": "where",
+    "level": 1,
+    "hook": "WHERE marks == 91 works in every database.",
+    "note": "one equals sign!",
+    "answer": "False",
+    "explanation": "SQL compares with a single =, as in WHERE marks = 91. A double == is a habit from Python and other coding languages.",
+    "body": "In Python, `=` stores a value and `==` compares two. SQL never stores anything inside `WHERE`, so it only needs one sign, and that sign compares: `WHERE marks = 91` asks \"is marks 91?\"",
+    "quirk": "SQLite quietly accepts ==, but PostgreSQL and MySQL refuse it. Write one = and it works everywhere."
+  },
+  {
+    "id": "sql-where-005",
+    "type": "quiz",
+    "topic": "where",
+    "level": 1,
+    "hook": "Four ways to ask for Delhi. Only one is right.",
+    "options": [
+      "WHERE city = 'Delhi'",
+      "WHERE city = Delhi",
+      "WHERE city == 'Delhi'",
+      "WHERE city = \"Delhi\""
+    ],
+    "answer": "WHERE city = 'Delhi'",
+    "explanation": "One = and single quotes. Without quotes, Delhi looks like a column name. == isn't standard SQL, and PostgreSQL reads \"Delhi\" in double quotes as a column name too."
+  },
+  {
+    "id": "sql-where-006",
+    "type": "predict",
+    "topic": "where",
+    "level": 1,
+    "hook": "Someone forgot the quotes around Pune. What happens?",
+    "note": "text wears quotes",
+    "code": "SELECT name\nFROM students\nWHERE city = Pune;",
+    "error": "unknown column",
+    "options": [
+      "name\nRiya\nKabir",
+      "name",
+      "Error"
+    ],
+    "answer": "Error",
+    "explanation": "Without quotes, Pune looks like a column name, and students has no column called Pune. Text needs single quotes: 'Pune'.",
+    "body": "Numbers go in bare (`marks = 91`), text goes in single quotes (`city = 'Pune'`). A word with no quotes is always read as the name of a column."
+  },
+  {
+    "id": "sql-where-007",
+    "type": "bug",
+    "topic": "where",
+    "level": 1,
+    "hook": "The filter is there. One word is missing.",
+    "code": "SELECT name\nFROM students\ncity = 'Pune';",
+    "fix": "SELECT name\nFROM students\nWHERE city = 'Pune';",
+    "error": "syntax error",
+    "explanation": "A condition can't float on its own. It needs the word WHERE in front, so the database knows a filter starts here."
+  },
+  {
+    "id": "sql-where-008",
+    "type": "syntax",
+    "topic": "where",
+    "level": 1,
+    "doodle": "squiggle",
+    "hook": "Everyone except Delhi? There's a sign for \"not equal\".",
+    "code": "SELECT name, city\nFROM students\nWHERE city <> 'Delhi';",
+    "output": "name | city\nRiya | Pune\nMeera | Chennai\nKabir | Pune\nZoya | Mumbai",
+    "body": "`<>` means \"is not equal to\". It keeps every row except the ones that match, so Arjun and Dev from Delhi drop out. `!=` means the same and works in PostgreSQL, MySQL and SQLite too; `<>` is the one the SQL standard names."
+  },
+  {
+    "id": "sql-where-009",
+    "type": "syntax",
+    "topic": "where",
+    "level": 1,
+    "doodle": "samosa",
+    "hook": "Only 25 rupees in your pocket. What can you buy?",
+    "note": "25 itself counts!",
+    "code": "SELECT item, price\nFROM menu\nWHERE price <= 25;",
+    "output": "item | price\nChai | 15\nSamosa | 20\nVada Pav | 25",
+    "body": "Four signs compare numbers, just like school maths: `<` less than, `>` more than, `<=` less than or equal to, `>=` more than or equal to. With `<=`, Vada Pav at exactly 25 makes the cut. With `<`, it wouldn't."
+  },
+  {
+    "id": "sql-where-010",
+    "type": "bug",
+    "topic": "where",
+    "level": 1,
+    "hook": "Prizes for 82 marks and up. So why is Riya missing?",
+    "code": "SELECT name, marks\nFROM students\nWHERE marks > 82;",
+    "fix": "SELECT name, marks\nFROM students\nWHERE marks >= 82;",
+    "output": "name | marks\nMeera | 91\nDev | 88",
+    "explanation": "Riya scored exactly 82, and 82 > 82 is false. \"82 and up\" needs >=, which counts 82 itself."
+  },
+  {
+    "id": "sql-where-011",
+    "type": "truefalse",
+    "topic": "where",
+    "level": 1,
+    "doodle": "cricket",
+    "hook": "WHERE runs >= 160 keeps an innings of exactly 160.",
+    "answer": "True",
+    "explanation": ">= means \"more than or equal to\", so 160 passes. The Tigers' 160 against the Riders stays in. With > alone, it would drop out.",
+    "proof": "SELECT COUNT(*) FROM matches WHERE runs >= 160 AND runs = 160;"
+  },
+  {
+    "id": "sql-where-012",
+    "type": "syntax",
+    "topic": "where",
+    "level": 1,
+    "hook": "Two conditions, and a row must pass both of them.",
+    "code": "SELECT name, marks\nFROM students\nWHERE city = 'Delhi'\nAND marks > 80;",
+    "output": "name | marks\nDev | 88",
+    "body": "`AND` joins two conditions. A row stays only if both are true. Arjun and Dev are both from Delhi, but Arjun's 67 isn't above 80, so only Dev is left."
+  },
+  {
+    "id": "sql-where-013",
+    "type": "predict",
+    "topic": "where",
+    "level": 1,
+    "hook": "Huge scores or tiny ones. Which innings come back?",
+    "code": "SELECT team, runs\nFROM matches\nWHERE runs > 180\nOR runs < 140;",
+    "options": [
+      "team | runs\nKings | 201",
+      "team | runs\nRiders | 188\nKings | 201\nRiders | 133",
+      "team | runs",
+      "Error"
+    ],
+    "answer": "team | runs\nRiders | 188\nKings | 201\nRiders | 133",
+    "explanation": "OR keeps a row when either condition is true. 188 and 201 are above 180, and 133 is below 140.",
+    "body": "`OR` is the relaxed cousin of `AND`: one true condition is enough. No row needs to pass both, which is lucky here, since no score can be above 180 and below 140 at once."
+  },
+  {
+    "id": "sql-where-014",
+    "type": "bug",
+    "topic": "where",
+    "level": 1,
+    "doodle": "train",
+    "hook": "Students from Pune and Delhi, please. Why does nobody come back?",
+    "code": "SELECT name, city\nFROM students\nWHERE city = 'Pune'\nAND city = 'Delhi';",
+    "fix": "SELECT name, city\nFROM students\nWHERE city = 'Pune'\nOR city = 'Delhi';",
+    "output": "name | city",
+    "explanation": "AND needs both to be true for the same row, and nobody lives in two cities at once. OR keeps a row from either city."
+  },
+  {
+    "id": "sql-where-015",
+    "type": "order",
+    "topic": "where",
+    "level": 1,
+    "hook": "Who scored above 80? Put the three clauses in order.",
+    "code": "SELECT name, marks\nFROM students\nWHERE marks > 80",
+    "output": "name | marks\nRiya | 82\nMeera | 91\nDev | 88",
+    "explanation": "SELECT says which columns, FROM says which table, and WHERE comes last to filter the rows. Any other order and the database refuses."
+  },
+  {
+    "id": "sql-where-016",
+    "type": "predict",
+    "topic": "where",
+    "level": 2,
+    "hook": "Pune or Delhi, above 80. Read it the way SQL does.",
+    "note": "AND goes first!",
+    "code": "SELECT name\nFROM students\nWHERE city = 'Pune'\nOR city = 'Delhi'\nAND marks > 80;",
+    "options": [
+      "name\nRiya\nDev",
+      "name\nRiya\nKabir\nDev",
+      "name\nDev",
+      "Error"
+    ],
+    "answer": "name\nRiya\nKabir\nDev",
+    "explanation": "AND is worked out before OR, like × before + in maths. SQL reads: Pune, OR (Delhi AND above 80). So Kabir from Pune sneaks in with 74.",
+    "body": "This catches out lots of people. Mixing `AND` and `OR` without brackets rarely means what you think. The next card shows the fix."
+  },
+  {
+    "id": "sql-where-017",
+    "type": "syntax",
+    "topic": "where",
+    "level": 2,
+    "doodle": "circle",
+    "hook": "Brackets tell SQL which part to check first.",
+    "code": "SELECT name, marks\nFROM students\nWHERE (city = 'Pune'\nOR city = 'Delhi')\nAND marks > 80;",
+    "output": "name | marks\nRiya | 82\nDev | 88",
+    "body": "The brackets get checked first: is the city Pune or Delhi? Only then does `AND marks > 80` apply to everyone left. Riya (82) and Dev (88) pass; Kabir's 74 and Arjun's 67 don't. When `AND` and `OR` meet, add brackets, even when you think you don't need them."
+  },
+  {
+    "id": "sql-where-018",
+    "type": "syntax",
+    "topic": "where",
+    "level": 1,
+    "hook": "One word flips any condition upside down.",
+    "code": "SELECT name, marks\nFROM students\nWHERE NOT marks > 70;",
+    "output": "name | marks\nArjun | 67\nZoya | 58",
+    "body": "`NOT` turns true into false and false into true. `marks > 70` is true for four students, so `NOT marks > 70` keeps the other two: Arjun and Zoya, who scored 70 or less."
+  },
+  {
+    "id": "sql-where-019",
+    "type": "syntax",
+    "topic": "where",
+    "level": 1,
+    "doodle": "star",
+    "hook": "Tired of typing OR again and again? Meet IN.",
+    "code": "SELECT name, city\nFROM students\nWHERE city IN ('Pune', 'Delhi');",
+    "output": "name | city\nRiya | Pune\nArjun | Delhi\nKabir | Pune\nDev | Delhi",
+    "body": "`IN` checks a value against a list in brackets. `city IN ('Pune', 'Delhi')` means the same as `city = 'Pune' OR city = 'Delhi'`, just shorter. Add a third city and it's still one line."
+  },
+  {
+    "id": "sql-where-020",
+    "type": "predict",
+    "topic": "where",
+    "level": 1,
+    "hook": "Skip the three cheapest prices. What's left on the menu?",
+    "code": "SELECT item\nFROM menu\nWHERE price NOT IN (15, 20, 25);",
+    "options": [
+      "item\nChai\nSamosa\nVada Pav",
+      "item\nMasala Dosa\nLassi\nGulab Jamun",
+      "item\nMasala Dosa",
+      "Error"
+    ],
+    "answer": "item\nMasala Dosa\nLassi\nGulab Jamun",
+    "explanation": "NOT IN keeps rows whose price isn't in the list. Chai (15), Samosa (20) and Vada Pav (25) are out; the other three stay. Numbers in a list need no quotes."
+  },
+  {
+    "id": "sql-where-021",
+    "type": "predict",
+    "topic": "where",
+    "level": 1,
+    "hook": "From 20 to 30 rupees. Are 20 and 30 included?",
+    "code": "SELECT item, price\nFROM menu\nWHERE price BETWEEN 20 AND 30;",
+    "options": [
+      "item | price\nVada Pav | 25",
+      "item | price\nSamosa | 20\nVada Pav | 25",
+      "item | price\nSamosa | 20\nVada Pav | 25\nGulab Jamun | 30",
+      "Error"
+    ],
+    "answer": "item | price\nSamosa | 20\nVada Pav | 25\nGulab Jamun | 30",
+    "explanation": "BETWEEN includes both ends, so Samosa (20) and Gulab Jamun (30) count, along with Vada Pav (25).",
+    "body": "`price BETWEEN 20 AND 30` is a short way to write `price >= 20 AND price <= 30`. The `AND` inside BETWEEN isn't a second condition: it just separates the two ends."
+  },
+  {
+    "id": "sql-where-022",
+    "type": "bug",
+    "topic": "where",
+    "level": 1,
+    "hook": "Scores from 150 to 180, please. Why is it empty?",
+    "note": "small number first",
+    "code": "SELECT team, runs\nFROM matches\nWHERE runs BETWEEN 180 AND 150;",
+    "fix": "SELECT team, runs\nFROM matches\nWHERE runs BETWEEN 150 AND 180;",
+    "output": "team | runs",
+    "explanation": "BETWEEN wants the smaller number first. Backwards, it asks for runs of at least 180 and at most 150, and no score is both."
+  },
+  {
+    "id": "sql-where-023",
+    "type": "order",
+    "topic": "where",
+    "level": 1,
+    "hook": "Food, not drinks, for 20 to 40 rupees. Build the query.",
+    "code": "SELECT item, price\nFROM menu\nWHERE price BETWEEN 20 AND 40\nAND category <> 'Drink'",
+    "output": "item | price\nSamosa | 20\nVada Pav | 25\nGulab Jamun | 30",
+    "explanation": "SELECT, then FROM, then WHERE with the first condition. AND adds the second one, so it comes after WHERE. Lassi (40) fits the price but is a drink."
+  },
+  {
+    "id": "sql-where-024",
+    "type": "syntax",
+    "topic": "where",
+    "level": 1,
+    "hook": "Find every city ending in i, without typing a single city.",
+    "note": "% means anything",
+    "code": "SELECT name, city\nFROM students\nWHERE city LIKE '%i';",
+    "output": "name | city\nArjun | Delhi\nMeera | Chennai\nZoya | Mumbai\nDev | Delhi",
+    "body": "`LIKE` matches text against a pattern. `%` stands for any run of characters, even none, so `'%i'` means \"anything, then an i at the end\". `_` stands for exactly one character. Pune doesn't end in i, so Riya and Kabir stay out."
+  },
+  {
+    "id": "sql-where-025",
+    "type": "predict",
+    "topic": "where",
+    "level": 1,
+    "hook": "An underscore is one mystery letter. Who matches?",
+    "code": "SELECT name\nFROM students\nWHERE name LIKE '_e%';",
+    "options": [
+      "name\nMeera\nDev",
+      "name\nMeera",
+      "name\nDev",
+      "name"
+    ],
+    "answer": "name\nMeera\nDev",
+    "explanation": "_ is exactly one character, then an e, then % for anything. Meera and Dev both have e as their second letter. Dev's % matches nothing at all, which is fine."
+  },
+  {
+    "id": "sql-where-026",
+    "type": "predict",
+    "topic": "where",
+    "level": 1,
+    "doodle": "question",
+    "hook": "Small p, big P. Does the database care?",
+    "code": "SELECT name\nFROM students\nWHERE city = 'pune';",
+    "options": [
+      "name",
+      "name\nRiya\nKabir",
+      "Error"
+    ],
+    "answer": "name",
+    "explanation": "The table says 'Pune' with a capital P, and 'pune' isn't the same text. So SQLite and PostgreSQL find no rows: an empty result, not an error.",
+    "quirk": "SQLite and PostgreSQL find nobody here. MySQL ignores case by default, so it finds Riya and Kabir."
+  },
+  {
+    "id": "sql-where-027",
+    "type": "truefalse",
+    "topic": "where",
+    "level": 2,
+    "hook": "LIKE 'p%' finds Pune in every database.",
+    "answer": "False",
+    "explanation": "Not in PostgreSQL: its LIKE minds capitals, so a small p never matches Pune. Write the pattern in the same case as the data, 'P%', and every database finds it.",
+    "quirk": "LIKE ignores case in SQLite and in MySQL (by default), but PostgreSQL's LIKE doesn't."
+  },
+  {
+    "id": "sql-where-028",
+    "type": "order",
+    "topic": "where",
+    "level": 1,
+    "doodle": "cricket",
+    "hook": "Kings and Riders innings under 150. Put the lines in order.",
+    "code": "SELECT team, runs\nFROM matches\nWHERE team IN ('Kings', 'Riders')\nAND runs < 150",
+    "output": "team | runs\nKings | 145\nRiders | 133",
+    "explanation": "Columns, table, then the filter: WHERE starts it, AND adds to it. Kings' 145 and Riders' 133 are the only innings under 150 from those two teams."
+  },
+  {
+    "id": "sql-where-029",
+    "type": "predict",
+    "topic": "where",
+    "level": 2,
+    "mood": "arcade",
+    "doodle": "game",
+    "hook": "Boss round: a list, a range and a NOT. Who survives?",
+    "code": "SELECT name\nFROM students\nWHERE city IN ('Pune', 'Delhi')\nAND marks NOT BETWEEN 70 AND 85;",
+    "options": [
+      "name\nArjun\nDev",
+      "name\nRiya\nKabir",
+      "name\nArjun\nZoya\nDev",
+      "name\nDev"
+    ],
+    "answer": "name\nArjun\nDev",
+    "explanation": "IN keeps Riya, Arjun, Kabir and Dev. NOT BETWEEN 70 AND 85 then drops Riya (82) and Kabir (74). Arjun (67) and Dev (88) survive."
+  },
+  {
+    "id": "sql-where-030",
+    "type": "syntax",
+    "topic": "where",
+    "level": 1,
+    "tags": ["try-it"],
+    "doodle": "rocket",
+    "hook": "Filter a table of your own. Change a number, see who's left.",
+    "code": "CREATE TABLE trains (\n  name VARCHAR(30),\n  seats INTEGER\n);\nINSERT INTO trains\nVALUES ('Rajdhani', 120),\n       ('Shatabdi', 80),\n       ('Duronto', 95);\nSELECT name, seats\nFROM trains\nWHERE seats > 90;",
+    "output": "name | seats\nRajdhani | 120\nDuronto | 95",
+    "body": "Paste this into the free `sqlite3` program on a computer, or any online SQL playground. The first lines just make a tiny table of trains (CREATE TABLE comes later in the pack). Then play with the WHERE: change 90 to 100, try `seats <= 95`, or `name LIKE 'D%'`. Guess before you run."
+  }
+]

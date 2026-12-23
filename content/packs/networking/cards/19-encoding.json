@@ -1,0 +1,222 @@
+[
+  {
+    "id": "net-encoding-001",
+    "type": "quiz",
+    "topic": "encoding",
+    "level": 3,
+    "hook": "Texts, photos, songs. On the wire, they all travel as...",
+    "options": [
+      "Bytes, numbers from 0 to 255",
+      "Letters of the alphabet",
+      "Tiny pictures",
+      "Python strings"
+    ],
+    "answer": "Bytes, numbers from 0 to 255",
+    "explanation": "A connection only carries bytes. Your app turns a message into bytes before sending, and the other side turns them back.",
+    "body": "Turning something into bytes is **encoding**; turning bytes back is **decoding**. Both sides must agree on the rules, or a message arrives as nonsense.",
+    "proof": "import socket\nshop = socket.create_server((\"127.0.0.1\", 0))\nphone = socket.create_connection(shop.getsockname())\nkitchen, _ = shop.accept()\nphone.sendall(\"one chai\".encode())\ngot = kitchen.recv(100)\nfor s in (phone, kitchen, shop):\n    s.close()\nok = type(got) is bytes and got == b\"one chai\"\nprint(\"Bytes, numbers from 0 to 255\" if ok else \"?\")",
+    "source": "RFC 9293, section 2.2 (TCP is a byte-stream service)"
+  },
+  {
+    "id": "net-encoding-002",
+    "type": "predict",
+    "topic": "encoding",
+    "level": 3,
+    "hook": "Every letter is secretly a number. Which ones?",
+    "code": "print(ord(\"A\"), ord(\"a\"))",
+    "options": [
+      "65 97",
+      "1 1",
+      "65 65",
+      "97 65"
+    ],
+    "answer": "65 97",
+    "explanation": "ord gives a character's number. ASCII, the old shared table, makes capital A 65 and small a 97: different letters, different numbers.",
+    "body": "**ASCII** (American Standard Code for Information Interchange) numbers 128 characters: letters, digits, punctuation. Every computer agreeing on it is why an email typed on one machine reads fine on another.",
+    "source": "RFC 20 (ASCII format for network interchange)"
+  },
+  {
+    "id": "net-encoding-003",
+    "type": "predict",
+    "topic": "encoding",
+    "level": 3,
+    "hook": "Bytes are often shown in hex. What does \"Hi\" look like?",
+    "code": "data = \"Hi\".encode()\nprint(data.hex())",
+    "options": [
+      "4869",
+      "72105",
+      "Hi",
+      "0x48"
+    ],
+    "answer": "4869",
+    "explanation": "H is byte 72, which is 48 in hex; i is 105, or 69. .hex() writes each byte as exactly two hex digits.",
+    "body": "You met hex in Bits & bytes. It's how tools show raw bytes: two digits per byte, always the same width, so packet viewers print data this way. Unlike `hex()`, `.hex()` adds no 0x."
+  },
+  {
+    "id": "net-encoding-014",
+    "type": "truefalse",
+    "topic": "encoding",
+    "level": 3,
+    "hook": "HTTP lines end with two invisible characters, not one.",
+    "answer": "True",
+    "explanation": "Each line ends in \\r\\n (bytes 13 and 10): carriage return, then line feed. The names come from typewriters: slide back to the start, then roll down a line.",
+    "proof": "import socket\nfrom netlab import chai_shop\nask = b\"GET / HTTP/1.1\\r\\nHost: chai.example\\r\\n\\r\\n\"\nwith chai_shop() as where:\n    c = socket.create_connection(where)\n    c.sendall(ask)\n    first = c.recv(4096).split(b\"\\n\")[0]\n    c.close()\nprint(first == b\"HTTP/1.1 200 OK\\r\")",
+    "source": "RFC 9112, section 2.1 (lines end in CRLF)"
+  },
+  {
+    "id": "net-encoding-004",
+    "type": "predict",
+    "topic": "encoding",
+    "level": 3,
+    "hook": "Base64 turns bytes into safe text. What does chai become?",
+    "code": "import base64\nword = b\"chai\"\nsafe = base64.b64encode(word)\nprint(safe.decode())",
+    "options": [
+      "Y2hhaQ==",
+      "chai",
+      "63686169",
+      "chai=="
+    ],
+    "answer": "Y2hhaQ==",
+    "explanation": "Base64 rewrites any bytes using just 64 plain characters: A-Z, a-z, 0-9, + and /. The = signs pad the end.",
+    "body": "Email and JSON were built for plain text, and raw bytes (a photo, say) can break them. **Base64** wraps those bytes in boring, safe characters, and the other side unwraps them. The `b` before a string makes bytes.",
+    "source": "RFC 4648, section 4 (the base64 alphabet and = padding)"
+  },
+  {
+    "id": "net-encoding-005",
+    "type": "predict",
+    "topic": "encoding",
+    "level": 3,
+    "hook": "A 300-byte photo, wrapped in base64. How big now?",
+    "code": "import base64\nphoto = bytes(300)\nwrapped = base64.b64encode(photo)\nprint(len(photo), len(wrapped))",
+    "options": [
+      "300 300",
+      "300 400",
+      "300 150",
+      "300 600"
+    ],
+    "answer": "300 400",
+    "explanation": "Base64 turns every 3 bytes into 4 characters, so wrapped data is about a third bigger. Safe text costs space.",
+    "body": "`bytes(300)` makes 300 zero bytes, a stand-in photo. That extra third is why email attachments travel bigger than the file on your phone.",
+    "source": "RFC 4648, section 4 (24 bits in, 4 characters out)"
+  },
+  {
+    "id": "net-encoding-006",
+    "type": "truefalse",
+    "topic": "encoding",
+    "level": 3,
+    "hook": "Base64 keeps a password secret from anyone who sees it.",
+    "answer": "False",
+    "explanation": "There's no key: anyone can decode base64 in one line. It's packaging, not a lock. Secrets need encryption, like HTTPS.",
+    "proof": "import base64\nsecret = base64.b64encode(b\"chai123\")\nback = base64.b64decode(secret)\nprint(back != b\"chai123\")",
+    "source": "RFC 4648, section 12 (base encoding gives no confidentiality)"
+  },
+  {
+    "id": "net-encoding-007",
+    "type": "predict",
+    "topic": "encoding",
+    "level": 3,
+    "hook": "A space in a web address. What does it become?",
+    "code": "from urllib.parse import quote\nprint(quote(\"masala chai\"))",
+    "options": [
+      "masala%20chai",
+      "masala+chai",
+      "masala_chai",
+      "masalachai"
+    ],
+    "answer": "masala%20chai",
+    "explanation": "quote writes an unsafe character as % plus its byte in hex. A space is byte 32, which is 20 in hex. (After a ? in a query, urlencode writes + instead; %20 works anywhere.)",
+    "body": "This is **percent-encoding**. URLs allow only a small set of characters, so anything else, a space or a ₹ sign, travels as `%` codes and is turned back on arrival.",
+    "source": "RFC 3986, section 2.1 (percent-encoding)"
+  },
+  {
+    "id": "net-encoding-008",
+    "type": "predict",
+    "topic": "encoding",
+    "level": 3,
+    "hook": "A link says %41%42. What does it spell?",
+    "code": "from urllib.parse import unquote\nprint(unquote(\"%41%42\"))",
+    "options": [
+      "AB",
+      "4142",
+      "ab",
+      "%41%42"
+    ],
+    "answer": "AB",
+    "explanation": "%41 is hex 41, which is 65: capital A in ASCII. %42 is 66, B. unquote turns the codes back into letters.",
+    "source": "RFC 3986, section 2.1 (percent-encoding)"
+  },
+  {
+    "id": "net-encoding-009",
+    "type": "bug",
+    "topic": "encoding",
+    "level": 3,
+    "hook": "This menu link gets cut short at the space.",
+    "code": "from urllib.parse import quote\nitem = \"masala chai\"\nlink = \"/menu/\" + item\nprint(link)",
+    "fix": "from urllib.parse import quote\nitem = \"masala chai\"\nlink = \"/menu/\" + quote(item)\nprint(link)",
+    "output": "/menu/masala chai",
+    "explanation": "A raw space isn't allowed in a URL: a server or chat app reading it stops at the space. quote turns it into %20, which travels safely.",
+    "source": "RFC 3986, section 2.1 (percent-encoding); RFC 9112, section 3 (the request line splits at spaces)"
+  },
+  {
+    "id": "net-encoding-010",
+    "type": "quiz",
+    "topic": "encoding",
+    "level": 3,
+    "hook": "\"chai \" written 200 times: 1,000 bytes. Squeezed, about how big?",
+    "options": [
+      "About 20 bytes",
+      "About 500 bytes",
+      "About 1,000 bytes",
+      "About 2,000 bytes"
+    ],
+    "answer": "About 20 bytes",
+    "explanation": "Compression spots repeats and writes \"go back 5 bytes and copy\" instead of the text itself. Very repetitive text shrinks to almost nothing.",
+    "body": "**Compression** squeezes data so it travels faster, and the other side unsqueezes it exactly. **Deflate**, the method inside zip, gzip and Python's `zlib`, does it by pointing back at text it has already seen.",
+    "proof": "import zlib\ntext = b\"chai \" * 200\nsize = len(zlib.compress(text))\nprint(\"About 20 bytes\" if size < 50 and len(text) == 1000 else \"?\")",
+    "source": "RFC 1951, section 2 (deflate: repeated strings point back to earlier copies)"
+  },
+  {
+    "id": "net-encoding-011",
+    "type": "truefalse",
+    "topic": "encoding",
+    "level": 3,
+    "hook": "Random-looking data squeezes down just as well as text.",
+    "answer": "False",
+    "explanation": "Compression needs repeats, and random-looking bytes have none. They barely shrink, or even grow. Photos and videos are already squeezed, so zipping them barely helps.",
+    "proof": "import zlib, hashlib\ndata = b\"\".join(hashlib.sha256(bytes([i])).digest() for i in range(64))\ntext = b\"chai \" * 400\nr = len(zlib.compress(data)) / len(data)\nt = len(zlib.compress(text)) / len(text)\nprint(r <= t)"
+  },
+  {
+    "id": "net-encoding-012",
+    "type": "predict",
+    "topic": "encoding",
+    "level": 3,
+    "hook": "Squeeze the menu, then unsqueeze it. Anything lost?",
+    "code": "import gzip\nmenu = b\"chai 15\\n\" * 100\nsmall = gzip.compress(menu)\nback = gzip.decompress(small)\nprint(back == menu, len(back))",
+    "options": [
+      "True 800",
+      "False 800",
+      "True 80",
+      "False 80"
+    ],
+    "answer": "True 800",
+    "explanation": "gzip is lossless: every byte comes back exactly. 100 lines of 8 bytes (\\n, the line break, is one byte) is 800 bytes, before and after.",
+    "body": "Web servers do this all the time. A reply with `Content-Encoding: gzip` carries a squeezed body, and your browser unsqueezes it before showing the page.",
+    "source": "RFC 1952 (gzip); RFC 9110, section 8.4 (Content-Encoding)"
+  },
+  {
+    "id": "net-encoding-013",
+    "type": "quiz",
+    "topic": "encoding",
+    "level": 3,
+    "hook": "Your browser can unsqueeze gzip. How does it tell the server?",
+    "options": [
+      "Accept-Encoding: gzip",
+      "Content-Type: gzip",
+      "Host: gzip",
+      "Content-Length: gzip"
+    ],
+    "answer": "Accept-Encoding: gzip",
+    "explanation": "Accept-Encoding lists the squeezing methods the browser understands. The server may then reply squeezed, saying so in Content-Encoding.",
+    "source": "RFC 9110, section 12.5.3 (Accept-Encoding) and section 8.4 (Content-Encoding)"
+  }
+]

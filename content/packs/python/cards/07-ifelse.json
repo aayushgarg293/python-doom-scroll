@@ -1,0 +1,393 @@
+[
+  {
+    "id": "py-ifelse-001",
+    "type": "syntax",
+    "topic": "ifelse",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "Python can make decisions. It starts with one tiny word.",
+    "code": "age = 19\nif age >= 18:\n    print(\"You can vote!\")",
+    "output": "You can vote!",
+    "body": "`if` checks a condition: a question with a True or False answer. Here, *is age 18 or more?* It's True, so Python runs the line underneath. If it were False, Python would skip that line."
+  },
+  {
+    "id": "py-ifelse-002",
+    "type": "predict",
+    "topic": "ifelse",
+    "level": 1,
+    "doodle": "chai",
+    "hook": "No chai left. Does the first print still run?",
+    "code": "chai_left = 0\nif chai_left > 0:\n    print(\"Pour a cup\")\nprint(\"Kitchen closed\")",
+    "options": [
+      "Pour a cup\nKitchen closed",
+      "Kitchen closed",
+      "Pour a cup",
+      "Error"
+    ],
+    "answer": "Kitchen closed",
+    "explanation": "0 > 0 is False, so Python skips the line inside the if. The last line isn't inside the if, so it always runs."
+  },
+  {
+    "id": "py-ifelse-003",
+    "type": "syntax",
+    "topic": "ifelse",
+    "level": 1,
+    "doodle": "cricket",
+    "hook": "Four spaces tell Python which lines belong together.",
+    "code": "runs = 120\nif runs >= 100:\n    print(\"Century!\")\n    print(\"Raise the bat\")",
+    "output": "Century!\nRaise the bat",
+    "body": "To **indent** a line means to push it right by adding spaces at the start. Every line indented under the `if` belongs to it, like items in a box. The usual habit is 4 spaces. The colon `:` at the end of the `if` line opens the box."
+  },
+  {
+    "id": "py-ifelse-004",
+    "type": "predict",
+    "topic": "ifelse",
+    "level": 1,
+    "doodle": "cricket",
+    "hook": "Two indented lines, one False condition. What survives?",
+    "code": "runs = 45\nif runs >= 100:\n    print(\"Century!\")\n    print(\"Raise the bat\")\nprint(\"Innings over\")",
+    "options": [
+      "Century!\nRaise the bat\nInnings over",
+      "Raise the bat\nInnings over",
+      "Innings over",
+      "Error"
+    ],
+    "answer": "Innings over",
+    "explanation": "Both indented lines belong to the if, so both get skipped when it's False. Only the unindented last line runs."
+  },
+  {
+    "id": "py-ifelse-005",
+    "type": "truefalse",
+    "topic": "ifelse",
+    "level": 1,
+    "hook": "The colon at the end of an if line is optional.",
+    "answer": "False",
+    "explanation": "Python needs that colon. Without it, the code won't run at all and you get a SyntaxError.",
+    "proof": "code = 'if 5 > 3\\n    print(\"Yes\")'\ntry:\n    compile(code, \"card\", \"exec\")\n    print(True)\nexcept SyntaxError:\n    print(False)"
+  },
+  {
+    "id": "py-ifelse-006",
+    "type": "predict",
+    "topic": "ifelse",
+    "level": 1,
+    "hook": "This heatwave warning has one tiny typo. What happens?",
+    "note": "spot the missing symbol",
+    "code": "temperature = 41\nif temperature > 40\n    print(\"Stay indoors!\")",
+    "error": "SyntaxError",
+    "options": [
+      "Stay indoors!",
+      "Nothing",
+      "Error"
+    ],
+    "answer": "Error",
+    "explanation": "The if line is missing its colon. Python checks the grammar before running anything, so it stops with a SyntaxError and prints nothing else."
+  },
+  {
+    "id": "py-ifelse-007",
+    "type": "quiz",
+    "topic": "ifelse",
+    "level": 1,
+    "doodle": "question",
+    "hook": "Only one of these if lines will actually work.",
+    "options": [
+      "if marks >= 40:",
+      "if marks >= 40",
+      "If marks >= 40:",
+      "if marks >= 40;"
+    ],
+    "answer": "if marks >= 40:",
+    "explanation": "It needs a lowercase if, then the condition, then a colon. Python is fussy: If with a capital I is a different word to it."
+  },
+  {
+    "id": "py-ifelse-008",
+    "type": "predict",
+    "topic": "ifelse",
+    "level": 1,
+    "hook": "A discount only kicks in above 50. What's the final price?",
+    "code": "price = 100\nif price > 50:\n    price = price - 20\nprint(price)",
+    "options": [
+      "100",
+      "80",
+      "20",
+      "Error"
+    ],
+    "answer": "80",
+    "explanation": "100 > 50 is True, so the indented line runs and price becomes 80. Then the last line prints it.",
+    "body": "An `if` block can hold any code, not just `print()`. Here it changes a variable, and the rest of the program uses the new value."
+  },
+  {
+    "id": "py-ifelse-009",
+    "type": "syntax",
+    "topic": "ifelse",
+    "level": 1,
+    "hook": "Want a plan B? That's exactly what else is for.",
+    "code": "balance = 30\nif balance >= 50:\n    print(\"Buy the ticket\")\nelse:\n    print(\"Top up first\")",
+    "output": "Top up first",
+    "body": "`else` means *otherwise*. When the `if` condition is False, Python runs the `else` block instead. It has no condition of its own, just a colon, and it lines up with the `if` above it. One of the two blocks always runs."
+  },
+  {
+    "id": "py-ifelse-010",
+    "type": "predict",
+    "topic": "ifelse",
+    "level": 1,
+    "hook": "Exactly 35 marks. Pass or fail?",
+    "note": "> or >= ?",
+    "code": "marks = 35\nif marks > 35:\n    print(\"Pass\")\nelse:\n    print(\"Fail\")",
+    "options": [
+      "Pass",
+      "Fail",
+      "Pass\nFail",
+      "Error"
+    ],
+    "answer": "Fail",
+    "explanation": "35 > 35 is False, because 35 isn't bigger than itself. So the else block runs. To include 35, you'd need >=."
+  },
+  {
+    "id": "py-ifelse-011",
+    "type": "truefalse",
+    "topic": "ifelse",
+    "level": 1,
+    "hook": "An if and its else can both run at once.",
+    "answer": "False",
+    "explanation": "It's one or the other, never both. True runs the if block, False runs the else block.",
+    "proof": "both = False\nfor cond in (True, False):\n    hits = 0\n    if cond:\n        hits += 1\n    else:\n        hits += 1\n    if hits == 2:\n        both = True\nprint(both)"
+  },
+  {
+    "id": "py-ifelse-012",
+    "type": "truefalse",
+    "topic": "ifelse",
+    "level": 1,
+    "hook": "else needs its own condition, like else marks < 40:",
+    "answer": "False",
+    "explanation": "else never takes a condition. It simply catches every case the if didn't. Writing one there is a SyntaxError.",
+    "proof": "code = 'marks = 30\\nif marks >= 40:\\n    print(\"Pass\")\\nelse marks < 40:\\n    print(\"Fail\")'\ntry:\n    compile(code, \"card\", \"exec\")\n    print(True)\nexcept SyntaxError:\n    print(False)"
+  },
+  {
+    "id": "py-ifelse-013",
+    "type": "syntax",
+    "topic": "ifelse",
+    "level": 1,
+    "hook": "One little symbol tells you if a number is even.",
+    "code": "seats = 42\nif seats % 2 == 0:\n    print(\"Even\")\nelse:\n    print(\"Odd\")",
+    "output": "Even",
+    "body": "`%` gives the **remainder** after dividing. Even numbers split into 2 with nothing left, so `% 2` gives 0. Odd numbers always leave 1. `42 % 2` is 0, so this prints Even."
+  },
+  {
+    "id": "py-ifelse-014",
+    "type": "predict",
+    "topic": "ifelse",
+    "level": 1,
+    "doodle": "samosa",
+    "hook": "Seven samosas, two friends. Can they share fairly?",
+    "code": "samosas = 7\nif samosas % 2 == 0:\n    print(\"Share equally\")\nelse:\n    print(\"One left over\")",
+    "options": [
+      "Share equally",
+      "One left over",
+      "Share equally\nOne left over",
+      "Error"
+    ],
+    "answer": "One left over",
+    "explanation": "7 % 2 is 1, the remainder after making pairs. 1 == 0 is False, so the else block runs."
+  },
+  {
+    "id": "py-ifelse-015",
+    "type": "syntax",
+    "topic": "ifelse",
+    "level": 1,
+    "hook": "More than two choices? Meet elif.",
+    "code": "temp = 28\nif temp > 35:\n    print(\"Too hot\")\nelif temp > 20:\n    print(\"Just right\")",
+    "output": "Just right",
+    "body": "`elif` is short for *else if*. Python checks it only when everything above was False. Here 28 > 35 is False, so it moves on and 28 > 20 is True. You can stack many `elif`s, and end with an `else` if you like."
+  },
+  {
+    "id": "py-ifelse-016",
+    "type": "quiz",
+    "topic": "ifelse",
+    "level": 1,
+    "hook": "Python's word for \"otherwise, check this instead\" is...",
+    "options": [
+      "elif",
+      "else if",
+      "elseif",
+      "otherwise"
+    ],
+    "answer": "elif",
+    "explanation": "Python squashes \"else if\" into one short word: elif. The other spellings cause errors."
+  },
+  {
+    "id": "py-ifelse-017",
+    "type": "predict",
+    "topic": "ifelse",
+    "level": 2,
+    "hook": "92 marks. Which message does the topper get?",
+    "note": "check the order!",
+    "code": "marks = 92\nif marks >= 40:\n    print(\"Pass\")\nelif marks >= 90:\n    print(\"Top scorer\")",
+    "options": [
+      "Pass",
+      "Top scorer",
+      "Pass\nTop scorer",
+      "Error"
+    ],
+    "answer": "Pass",
+    "explanation": "Python checks from the top and stops at the first True. 92 >= 40 is True, so the elif is never even checked.",
+    "body": "When conditions overlap, put the strictest one first. Swap the order (90 first, then 40) and the topper finally gets the right message."
+  },
+  {
+    "id": "py-ifelse-018",
+    "type": "truefalse",
+    "topic": "ifelse",
+    "level": 1,
+    "hook": "In an if/elif chain, every True condition gets its block run.",
+    "answer": "False",
+    "explanation": "Only the first True condition runs. After that, Python skips the rest of the chain, even if they're True too.",
+    "proof": "said = 0\nmarks = 92\nif marks >= 40:\n    said += 1\nelif marks >= 90:\n    said += 1\nprint(said > 1)"
+  },
+  {
+    "id": "py-ifelse-019",
+    "type": "quiz",
+    "topic": "ifelse",
+    "level": 1,
+    "hook": "An if, an elif and an else. How many blocks run?",
+    "options": [
+      "Exactly one",
+      "Every block that's True",
+      "All three",
+      "It depends on the order"
+    ],
+    "answer": "Exactly one",
+    "explanation": "Python runs the first block whose condition is True. If none are, the else runs. Either way, exactly one block runs."
+  },
+  {
+    "id": "py-ifelse-020",
+    "type": "predict",
+    "topic": "ifelse",
+    "level": 1,
+    "hook": "Old enough, but no ticket. Do they get in?",
+    "code": "age = 20\nhas_ticket = False\nif age >= 18 and has_ticket:\n    print(\"Come in!\")\nprint(\"Next, please\")",
+    "options": [
+      "Come in!\nNext, please",
+      "Next, please",
+      "Come in!",
+      "Error"
+    ],
+    "answer": "Next, please",
+    "explanation": "and needs both sides True. age >= 18 is True, but has_ticket is False, so the whole condition is False and the if is skipped."
+  },
+  {
+    "id": "py-ifelse-021",
+    "type": "truefalse",
+    "topic": "ifelse",
+    "level": 1,
+    "hook": "With or, both sides must be True for the if to run.",
+    "answer": "False",
+    "explanation": "or needs just one True side. Only and needs both. So if day == \"sat\" or day == \"sun\": runs on either day.",
+    "proof": "ran = False\nday = \"sun\"\nif day == \"sat\" or day == \"sun\":\n    ran = True\nprint(not ran)"
+  },
+  {
+    "id": "py-ifelse-022",
+    "type": "syntax",
+    "topic": "ifelse",
+    "level": 1,
+    "hook": "Let the person typing decide what your program does.",
+    "code": "age = int(input())\nif age >= 60:\n    print(\"Senior ticket\")\nelse:\n    print(\"Full ticket\")",
+    "stdin": "65",
+    "output": "Senior ticket",
+    "body": "`input()` waits for someone to type, and `int()` turns their text into a number. Then the `if` decides. Here we pretended someone typed 65. Type 30 instead and the program says Full ticket."
+  },
+  {
+    "id": "py-ifelse-023",
+    "type": "predict",
+    "topic": "ifelse",
+    "level": 1,
+    "doodle": "chai",
+    "hook": "They type YES in capitals. Does the chai still come?",
+    "code": "reply = input()\nif reply.lower() == \"yes\":\n    print(\"Chai coming up!\")\nelse:\n    print(\"Water, then\")",
+    "stdin": "YES",
+    "options": [
+      "Chai coming up!",
+      "Water, then",
+      "Error"
+    ],
+    "answer": "Chai coming up!",
+    "explanation": ".lower() turns YES into yes before comparing. So it matches, whether they type yes, Yes or YES."
+  },
+  {
+    "id": "py-ifelse-024",
+    "type": "predict",
+    "topic": "ifelse",
+    "level": 2,
+    "hook": "Someone types 21. Do they get the welcome?",
+    "note": "what does input give?",
+    "code": "age = input()\nif age >= 18:\n    print(\"Welcome!\")",
+    "stdin": "21",
+    "error": "TypeError",
+    "options": [
+      "Welcome!",
+      "Nothing",
+      "Error"
+    ],
+    "answer": "Error",
+    "explanation": "input() always gives text, so age is \"21\", not 21. Python can't compare text with the number 18, so it crashes with a TypeError.",
+    "body": "The fix: `age = int(input())`. Now age is a real number and the comparison works."
+  },
+  {
+    "id": "py-ifelse-025",
+    "type": "truefalse",
+    "topic": "ifelse",
+    "level": 1,
+    "doodle": "cricket",
+    "hook": "if wickets = 10: checks whether wickets is 10.",
+    "answer": "False",
+    "explanation": "A single = stores a value; it doesn't compare. Python refuses to run it with a SyntaxError. To check, write ==.",
+    "proof": "code = 'wickets = 10\\nif wickets = 10:\\n    print(\"All out!\")'\ntry:\n    compile(code, \"card\", \"exec\")\n    print(True)\nexcept SyntaxError:\n    print(False)"
+  },
+  {
+    "id": "py-ifelse-026",
+    "type": "predict",
+    "topic": "ifelse",
+    "level": 1,
+    "hook": "This code looks fine at a glance. Look again.",
+    "code": "chai_left = 3\nif chai_left > 0:\nprint(\"Pour a cup\")",
+    "error": "IndentationError",
+    "options": [
+      "Pour a cup",
+      "Nothing",
+      "Error"
+    ],
+    "answer": "Error",
+    "explanation": "The print line isn't indented, so the if has nothing inside it. Python stops with an IndentationError: a mistake in the spaces at the start of a line."
+  },
+  {
+    "id": "py-ifelse-027",
+    "type": "predict",
+    "topic": "ifelse",
+    "level": 2,
+    "mood": "arcade",
+    "doodle": "train",
+    "hook": "Final boss: a 3-year-old boards the metro. What's the fare?",
+    "code": "age = int(input())\nif age < 5 or age >= 60:\n    print(\"Free ride\")\nelif age < 12:\n    print(\"Half fare\")",
+    "stdin": "3",
+    "options": [
+      "Free ride",
+      "Half fare",
+      "Free ride\nHalf fare",
+      "Error"
+    ],
+    "answer": "Free ride",
+    "explanation": "3 < 5 is True, so the or condition is True and the first block runs. 3 < 12 is also True, but Python already stopped at the first match."
+  },
+  {
+    "id": "py-ifelse-028",
+    "type": "syntax",
+    "topic": "ifelse",
+    "level": 1,
+    "hook": "Your turn: build a pass-or-fail checker.",
+    "code": "marks = int(input())\nif marks >= 40:\n    print(\"Pass\")\nelse:\n    print(\"Try again\")",
+    "stdin": "55",
+    "output": "Pass",
+    "body": "Save this as `marks.py` and run it. Type different marks: 55, 12, then exactly 40. Bonus: add an `elif` that prints Top scorer for 90 and above. Think about where it has to go!",
+    "tags": [
+      "try-it"
+    ]
+  }
+]

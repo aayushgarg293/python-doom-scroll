@@ -1,0 +1,499 @@
+[
+  {
+    "id": "py-iterators-001",
+    "type": "syntax",
+    "topic": "iterators",
+    "level": 2,
+    "hook": "A for loop hides two tiny helpers. Meet them.",
+    "code": "menu = [\"chai\", \"vada\", \"dosa\"]\nit = iter(menu)\nprint(next(it))\nprint(next(it))\nprint(next(it))",
+    "output": "chai\nvada\ndosa",
+    "body": "`iter(menu)` gives you an **iterator**: a bookmark in the list that hands out one item at a time. Each `next(it)` takes the next item and moves the bookmark on. The list itself doesn't change. A `for` loop does exactly this for you, out of sight."
+  },
+  {
+    "id": "py-iterators-002",
+    "type": "predict",
+    "topic": "iterators",
+    "level": 2,
+    "hook": "One snack, two next() calls. What does the second one give?",
+    "code": "it = iter([\"chai\"])\nnext(it)\nprint(next(it))",
+    "options": [
+      "chai",
+      "None",
+      "Error"
+    ],
+    "answer": "Error",
+    "error": "StopIteration",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 3, in <module>\n    print(next(it))\nStopIteration",
+    "explanation": "The first next() took chai, so nothing is left. A used-up iterator doesn't hand back None: next() raises StopIteration, an error that means \"no more items\"."
+  },
+  {
+    "id": "py-iterators-003",
+    "type": "trace",
+    "topic": "iterators",
+    "level": 2,
+    "hook": "next() with a spare value ends this loop. Fill the gap.",
+    "code": "it = iter([\"chai\", \"vada\"])\nsnack = next(it, None)\ncount = 0\nwhile snack is not None:\n    count += 1\n    snack = next(it, None)",
+    "watch": [
+      "snack",
+      "count"
+    ],
+    "rows": [
+      [
+        "'chai'",
+        "0"
+      ],
+      [
+        "'vada'",
+        "1"
+      ],
+      [
+        "None",
+        "2"
+      ]
+    ],
+    "blank": [
+      2,
+      0
+    ],
+    "options": [
+      "None",
+      "'vada'",
+      "'chai'",
+      "StopIteration"
+    ],
+    "answer": "None",
+    "explanation": "Give next() a second value and it hands that back instead of crashing when the items run out. After vada, next(it, None) gave None, so the while check stopped the loop.",
+    "body": "This is how `for` works inside: it calls `iter()` once, then `next()` before every pass, and when `StopIteration` comes it stops quietly. Here we did the same by hand, with `None` as the \"no more\" signal."
+  },
+  {
+    "id": "py-iterators-004",
+    "type": "predict",
+    "topic": "iterators",
+    "level": 2,
+    "note": "one bookmark, two tags",
+    "hook": "Two names, one bookmark. Which snack does the second print give?",
+    "code": "menu = [\"chai\", \"vada\", \"dosa\"]\nfirst = iter(menu)\nsecond = first\nprint(next(first))\nprint(next(second))",
+    "options": [
+      "chai\nchai",
+      "chai\nvada",
+      "vada\nchai",
+      "Error"
+    ],
+    "answer": "chai\nvada",
+    "explanation": "second = first copies nothing: both names point at the same iterator. The first next() moved its bookmark past chai, so the second one gets vada."
+  },
+  {
+    "id": "py-iterators-005",
+    "type": "trace",
+    "topic": "iterators",
+    "level": 3,
+    "hook": "A next() inside the for loop. Which price comes next?",
+    "code": "it = iter([10, 20, 30, 40])\ntotal = 0\nfor price in it:\n    total += price\n    next(it)",
+    "watch": [
+      "price",
+      "total"
+    ],
+    "rows": [
+      [
+        "–",
+        "0"
+      ],
+      [
+        "10",
+        "10"
+      ],
+      [
+        "30",
+        "40"
+      ]
+    ],
+    "blank": [
+      2,
+      0
+    ],
+    "options": [
+      "20",
+      "30",
+      "40",
+      "10"
+    ],
+    "answer": "30",
+    "explanation": "The for loop and the next() inside pull from the same iterator. Pass 1 took 10, then next(it) quietly took 20, so pass 2 gets 30. The 20 and 40 are skipped."
+  },
+  {
+    "id": "py-iterators-006",
+    "type": "syntax",
+    "topic": "iterators",
+    "level": 2,
+    "hook": "Read a zip once and it's empty forever.",
+    "code": "names = [\"Rohit\", \"Gill\"]\nruns = [45, 50]\npairs = zip(names, runs)\nprint(list(pairs))\nprint(list(pairs))",
+    "output": "[('Rohit', 45), ('Gill', 50)]\n[]",
+    "body": "`zip()` doesn't build a list of pairs. It hands back an iterator that makes each pair when asked. The first `list()` asked for all of them, so the bookmark sits at the end and the second gets nothing. `map`, `filter` and `enumerate` work the same: one trip only."
+  },
+  {
+    "id": "py-iterators-007",
+    "type": "predict",
+    "topic": "iterators",
+    "level": 2,
+    "hook": "Add up the tipped bills, then list them. What prints?",
+    "code": "bills = [100, 200]\npaid = map(lambda b: b + 5, bills)\ntotal = sum(paid)\nprint(total, list(paid))",
+    "options": [
+      "310 [105, 205]",
+      "310 []",
+      "300 []",
+      "Error"
+    ],
+    "answer": "310 []",
+    "explanation": "sum() walked the map to the end to add 105 and 205. list() then found it used up, so it got nothing. The bills list is fine; only the map is spent."
+  },
+  {
+    "id": "py-iterators-008",
+    "type": "bug",
+    "topic": "iterators",
+    "level": 2,
+    "hook": "Two batters printed, then it says 0 batters.",
+    "code": "names = [\"Rohit\", \"Gill\"]\nruns = [45, 50]\npairs = zip(names, runs)\nfor name, run in pairs:\n    print(name, run)\nprint(len(list(pairs)), \"batters\")",
+    "fix": "names = [\"Rohit\", \"Gill\"]\nruns = [45, 50]\npairs = list(zip(names, runs))\nfor name, run in pairs:\n    print(name, run)\nprint(len(list(pairs)), \"batters\")",
+    "output": "Rohit 45\nGill 50\n0 batters",
+    "explanation": "The for loop used up the zip, so the count found nothing left. Turn it into a list once, at the start, and you can read it as often as you like."
+  },
+  {
+    "id": "py-iterators-009",
+    "type": "syntax",
+    "topic": "iterators",
+    "level": 2,
+    "hook": "Swap return for yield and a function hands out a stream.",
+    "code": "def snacks():\n    yield \"chai\"\n    yield \"vada\"\nfor s in snacks():\n    print(s)",
+    "output": "chai\nvada",
+    "body": "A `def` with `yield` inside is a **generator function**. Calling it doesn't run it: it gives a **generator**, an iterator you write yourself. Each time the loop asks for an item, the function runs to the next `yield`, hands out that value and pauses, keeping its place until asked again."
+  },
+  {
+    "id": "py-iterators-010",
+    "type": "predict",
+    "topic": "iterators",
+    "level": 2,
+    "hook": "We call the generator function. Does the kitchen open?",
+    "code": "def menu():\n    print(\"kitchen opens\")\n    yield \"chai\"\norder = menu()\nprint(\"ordered\")",
+    "options": [
+      "ordered",
+      "kitchen opens\nordered",
+      "ordered\nkitchen opens",
+      "kitchen opens\nchai\nordered"
+    ],
+    "answer": "ordered",
+    "explanation": "Calling menu() only made a generator, paused before its first line. Nothing inside runs until someone asks with next() or a loop, and here nobody asks."
+  },
+  {
+    "id": "py-iterators-011",
+    "type": "syntax",
+    "topic": "iterators",
+    "level": 2,
+    "note": "frozen at the yield",
+    "hook": "One next() runs the function up to the first yield.",
+    "code": "def chai():\n    print(\"boil water\")\n    yield \"step 1\"\n    print(\"add leaves\")\n    yield \"step 2\"\nit = chai()\nprint(next(it))",
+    "output": "boil water\nstep 1",
+    "body": "`next(it)` runs the body from where it paused: here the very top. It prints, reaches `yield \"step 1\"`, hands that out and freezes on the spot. \"add leaves\" waits for a second `next()`. Every name inside keeps its value while it waits. That pausing is the whole trick of a generator."
+  },
+  {
+    "id": "py-iterators-012",
+    "type": "trace",
+    "topic": "iterators",
+    "level": 2,
+    "hook": "The generator doubles on every resume. When does it stop?",
+    "code": "def doubling(cups):\n    while cups < 20:\n        yield cups\n        cups *= 2\nfor c in doubling(3):\n    print(c)",
+    "watch": [
+      "cups"
+    ],
+    "rows": [
+      [
+        "3"
+      ],
+      [
+        "6"
+      ],
+      [
+        "12"
+      ],
+      [
+        "24"
+      ]
+    ],
+    "blank": [
+      3,
+      0
+    ],
+    "options": [
+      "12",
+      "20",
+      "24",
+      "48"
+    ],
+    "answer": "24",
+    "explanation": "After yielding 12, the generator pauses. The next pass resumes it: cups doubles to 24, the while check fails, and the generator ends, which ends the for loop."
+  },
+  {
+    "id": "py-iterators-013",
+    "type": "order",
+    "topic": "iterators",
+    "level": 2,
+    "hook": "Make a generator, skip one item, then list the rest.",
+    "code": "def overs(n):\n    for k in range(1, n + 1):\n        yield f\"over {k}\"\nmatch = overs(3)\nnext(match)\nprint(list(match))",
+    "output": "['over 2', 'over 3']",
+    "explanation": "The def comes first so overs exists, then you make the generator. next() takes over 1 and throws it away; list() collects what's left."
+  },
+  {
+    "id": "py-iterators-014",
+    "type": "quiz",
+    "topic": "iterators",
+    "level": 2,
+    "hook": "Calling a function that has yield in it gives you what?",
+    "options": [
+      "A generator, paused before its first line",
+      "The first value it yields",
+      "A list of every value",
+      "None"
+    ],
+    "answer": "A generator, paused before its first line",
+    "explanation": "The yield makes the whole def a generator function. Calling it runs nothing yet: you get a generator, and each next() runs it on to the next yield."
+  },
+  {
+    "id": "py-iterators-015",
+    "type": "bug",
+    "topic": "iterators",
+    "level": 3,
+    "hook": "We wanted every passing mark. Python says int isn't iterable.",
+    "code": "def passes(marks):\n    for m in marks:\n        if m >= 40:\n            return m\nprint(list(passes([72, 35, 90])))",
+    "fix": "def passes(marks):\n    for m in marks:\n        if m >= 40:\n            yield m\nprint(list(passes([72, 35, 90])))",
+    "error": "TypeError",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 5, in <module>\n    print(list(passes([72, 35, 90])))\nTypeError: 'int' object is not iterable",
+    "explanation": "return ends the function at the first pass, handing back one number, 72, and list() can't loop over a number. yield hands out 72, pauses, and carries on to find 90."
+  },
+  {
+    "id": "py-iterators-016",
+    "type": "syntax",
+    "topic": "iterators",
+    "level": 2,
+    "hook": "A token counter that never runs out, and never freezes.",
+    "code": "from itertools import count\nfrom itertools import islice\ntokens = count(101)\nprint(list(islice(tokens, 3)))\nprint(next(tokens))",
+    "output": "[101, 102, 103]\n104",
+    "body": "`itertools` is a module of iterator tools that comes with Python. `count(101)` counts 101, 102, 103… forever, but **lazily**: it makes each number only when asked, so endless costs nothing. `islice(tokens, 3)` takes just the first 3. Never call `list()` on `count()` alone: it would try to build an endless list."
+  },
+  {
+    "id": "py-iterators-017",
+    "type": "trace",
+    "topic": "iterators",
+    "level": 2,
+    "hook": "An endless count, stopped by a break. Fill the last total.",
+    "code": "from itertools import count\ntotal = 0\nfor n in count(1):\n    total += n\n    if total > 8:\n        break",
+    "watch": [
+      "n",
+      "total"
+    ],
+    "rows": [
+      [
+        "–",
+        "0"
+      ],
+      [
+        "1",
+        "1"
+      ],
+      [
+        "2",
+        "3"
+      ],
+      [
+        "3",
+        "6"
+      ],
+      [
+        "4",
+        "10"
+      ]
+    ],
+    "blank": [
+      4,
+      1
+    ],
+    "options": [
+      "6",
+      "8",
+      "10",
+      "15"
+    ],
+    "answer": "10",
+    "explanation": "count(1) would go on forever; the break is what ends it. 1 + 2 + 3 is 6, still not over 8, so pass 4 adds 4 to make 10 and breaks."
+  },
+  {
+    "id": "py-iterators-018",
+    "type": "truefalse",
+    "topic": "iterators",
+    "level": 2,
+    "hook": "Making a generator that never ends freezes your program at once.",
+    "answer": "False",
+    "proof": "def forever():\n    n = 0\n    while True:\n        yield n\n        n += 1\nmade = forever()\nprint(next(made) != 0)",
+    "explanation": "Making it runs nothing, and each next() runs only to the next yield. Even a while True loop inside goes round just as often as you ask."
+  },
+  {
+    "id": "py-iterators-019",
+    "type": "syntax",
+    "topic": "iterators",
+    "level": 2,
+    "hook": "A comprehension with no brackets of its own, right inside sum().",
+    "code": "prices = [20, 15, 30]\nprint(sum(p * 2 for p in prices))\nprint(any(p > 25 for p in prices))",
+    "output": "130\nTrue",
+    "body": "`p * 2 for p in prices` is a **generator expression**: a comprehension that hands its items out one at a time instead of storing them. Inside a call, the call's own brackets are enough. On its own it needs round ones: `(p * 2 for p in prices)`. Square ones would build a whole list."
+  },
+  {
+    "id": "py-iterators-020",
+    "type": "predict",
+    "topic": "iterators",
+    "level": 2,
+    "hook": "One generator, added up twice. What's the second sum?",
+    "code": "prices = [20, 15, 30]\ndoubled = (p * 2 for p in prices)\nprint(sum(doubled))\nprint(sum(doubled))",
+    "options": [
+      "130\n130",
+      "130\n0",
+      "130\n260",
+      "130\nError"
+    ],
+    "answer": "130\n0",
+    "explanation": "A generator is an iterator, so one trip uses it up. The second sum() found nothing left, and the sum of nothing is 0. With square brackets, a list, both would be 130."
+  },
+  {
+    "id": "py-iterators-021",
+    "type": "pick",
+    "topic": "iterators",
+    "level": 2,
+    "hook": "Find the first failing mark. Which way would you keep?",
+    "code": "marks = [72, 35, 90, 20]\nlow = (m for m in marks if m < 40)\nprint(next(low))",
+    "alt": "marks = [72, 35, 90, 20]\nlow = [m for m in marks if m < 40]\nprint(low[0])",
+    "answer": "A",
+    "judgement": true,
+    "output": "35",
+    "explanation": "A stops at the first mark under 40. B checks every mark and builds a whole list, only to read one item. On a long list, A does far less work."
+  },
+  {
+    "id": "py-iterators-022",
+    "type": "syntax",
+    "topic": "iterators",
+    "level": 2,
+    "note": "one line at a time",
+    "hook": "Clean a file line by line, without loading it all.",
+    "files": {
+      "orders.txt": "chai\n\n  vada \ndosa\n\nchai\n"
+    },
+    "code": "def lines(path):\n    with open(path) as f:\n        for line in f:\n            yield line.strip()\nraw = lines(\"orders.txt\")\nnames = (n for n in raw if n)\nprint(list(names))",
+    "output": "['chai', 'vada', 'dosa', 'chai']",
+    "body": "A **pipeline**: generators chained together. `lines()` reads one line and strips its spaces; the generator expression drops the empty ones. Each line flows through both before the next is read. A file can be a million lines long and only one sits in memory. `f.readlines()` would load all of them into a list first."
+  },
+  {
+    "id": "py-iterators-023",
+    "type": "trace",
+    "topic": "iterators",
+    "level": 3,
+    "hook": "Two generators hand n along.",
+    "files": {
+      "prices.txt": "20\n\n35\n"
+    },
+    "code": "with open(\"prices.txt\") as f:\n    bare = (p.strip() for p in f)\n    full = (p for p in bare if p)\n    for n in full:\n        print(int(n) * 2)",
+    "watch": [
+      "n"
+    ],
+    "rows": [
+      [
+        "–"
+      ],
+      [
+        "'20'"
+      ],
+      [
+        "'35'"
+      ]
+    ],
+    "blank": [
+      2,
+      0
+    ],
+    "options": [
+      "'35'",
+      "35",
+      "''",
+      "'20'"
+    ],
+    "answer": "'35'",
+    "explanation": "Each pass, the for asks full, full asks bare, and bare reads one line. The blank line became '' and full dropped it. n is still text, '35': int() only makes a number to print."
+  },
+  {
+    "id": "py-iterators-024",
+    "type": "predict",
+    "topic": "iterators",
+    "level": 2,
+    "hook": "Take one numbered batter, then list the rest. What prints?",
+    "code": "team = [\"Rohit\", \"Gill\"]\nnumbered = enumerate(team, 1)\nprint(next(numbered))\nprint(list(numbered))",
+    "options": [
+      "(1, 'Rohit')\n[(1, 'Rohit'), (2, 'Gill')]",
+      "(1, 'Rohit')\n[(2, 'Gill')]",
+      "(0, 'Rohit')\n[(1, 'Gill')]",
+      "Error"
+    ],
+    "answer": "(1, 'Rohit')\n[(2, 'Gill')]",
+    "explanation": "enumerate is lazy too: an iterator that makes each numbered pair on demand. next() took the first pair, so list() only gets what's left."
+  },
+  {
+    "id": "py-iterators-025",
+    "type": "truefalse",
+    "topic": "iterators",
+    "level": 2,
+    "hook": "Unlike a zip, a range gives its numbers every time you loop.",
+    "answer": "True",
+    "proof": "seats = range(3)\nfirst = list(seats)\nsecond = list(seats)\nprint(first == second == [0, 1, 2])",
+    "explanation": "A range is lazy, working out each number when asked, but it isn't an iterator. Every loop asks it for a fresh iterator, which starts again at the first number."
+  },
+  {
+    "id": "py-iterators-026",
+    "type": "quiz",
+    "topic": "iterators",
+    "level": 3,
+    "hook": "A range is lazy. So what does next(range(3)) do?",
+    "options": [
+      "Gives 0",
+      "Gives 1",
+      "Raises a TypeError",
+      "Raises StopIteration"
+    ],
+    "answer": "Raises a TypeError",
+    "explanation": "next() only works on an iterator, and a range is a recipe for numbers, not a bookmark. Python says 'range' object is not an iterator. next(iter(range(3))) gives 0."
+  },
+  {
+    "id": "py-iterators-027",
+    "type": "quiz",
+    "topic": "iterators",
+    "level": 3,
+    "mood": "arcade",
+    "hook": "Boss: the kitchen cooks on demand. What's printed third?",
+    "code": "def kitchen():\n    for plate in range(1, 4):\n        print(\"cook\", plate)\n        yield plate\norders = kitchen()\nprint(\"serve\", next(orders))\nprint(\"serve\", next(orders))",
+    "options": [
+      "cook 2",
+      "cook 3",
+      "serve 1",
+      "serve 2"
+    ],
+    "explanation": "It goes cook 1, serve 1, cook 2, serve 2. Each next() runs the loop only to the next yield, so plate 3 is never cooked.",
+    "output": "cook 1\nserve 1\ncook 2\nserve 2",
+    "answer": "cook 2"
+  },
+  {
+    "id": "py-iterators-028",
+    "type": "syntax",
+    "topic": "iterators",
+    "level": 2,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Write your own countdown generator, then launch it.",
+    "code": "def countdown(n):\n    while n > 0:\n        yield n\n        n -= 1\n\nfor sec in countdown(5):\n    print(sec)\nprint(\"Liftoff!\")\n\nlaunch = countdown(3)\nprint(next(launch), next(launch))",
+    "output": "5\n4\n3\n2\n1\nLiftoff!\n3 2",
+    "body": "Type this into `countdown.py` and run it. Then play: add a `print` just before the `yield` and watch when it runs. Try `list(countdown(4))`, or a third `next(launch)` and a fourth. What happens once it reaches 0?"
+  }
+]

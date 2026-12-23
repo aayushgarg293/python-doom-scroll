@@ -1,0 +1,354 @@
+[
+  {
+    "id": "sql-aggregates-001",
+    "type": "syntax",
+    "topic": "aggregates",
+    "level": 1,
+    "doodle": "tick",
+    "hook": "How many dishes on the menu? Let SQL do the counting.",
+    "code": "SELECT COUNT(*) AS dishes\nFROM menu;",
+    "output": "dishes\n6",
+    "body": "`COUNT(*)` counts rows. The `*` means \"whole rows\", so every dish counts once: 6. The answer comes back as a tiny table with one row and one column, and `AS dishes` names that column."
+  },
+  {
+    "id": "sql-aggregates-002",
+    "type": "truefalse",
+    "topic": "aggregates",
+    "level": 1,
+    "note": "one row, one number",
+    "hook": "SELECT COUNT(*) FROM students gives back six rows.",
+    "answer": "False",
+    "explanation": "COUNT(*) squeezes all six student rows into a single row holding the number 6. Counting always boils many rows down to one answer.",
+    "proof": "SELECT COUNT(*) = 6\nFROM (SELECT COUNT(*) AS n FROM students) AS t;"
+  },
+  {
+    "id": "sql-aggregates-003",
+    "type": "syntax",
+    "topic": "aggregates",
+    "level": 1,
+    "doodle": "samosa",
+    "hook": "One of everything on the menu. What's the damage?",
+    "code": "SELECT SUM(price) AS total\nFROM menu;",
+    "output": "total\n190",
+    "body": "`SUM` adds up a column: 15 + 20 + 25 + 60 + 40 + 30 = 190. Put the column's name inside the brackets. `COUNT`, `SUM` and their friends are called **aggregates**: they take many rows and hand back one answer."
+  },
+  {
+    "id": "sql-aggregates-004",
+    "type": "predict",
+    "topic": "aggregates",
+    "level": 1,
+    "hook": "Seven orders came in. How many plates went out?",
+    "code": "SELECT SUM(qty) AS plates\nFROM orders;",
+    "options": [
+      "plates\n12",
+      "plates\n7",
+      "plates\n3",
+      "Error"
+    ],
+    "answer": "plates\n12",
+    "explanation": "SUM adds up the qty column: 2 + 1 + 1 + 1 + 2 + 2 + 3 = 12. COUNT(*) would say 7, one for each order row."
+  },
+  {
+    "id": "sql-aggregates-005",
+    "type": "syntax",
+    "topic": "aggregates",
+    "level": 1,
+    "doodle": "cricket",
+    "hook": "The league's average innings, worked out in one word.",
+    "code": "SELECT AVG(runs) AS average\nFROM matches;",
+    "output": "average\n164",
+    "body": "`AVG` finds the average: it adds the column up and divides by the number of rows. Seven innings made 1148 runs, and 1148 ÷ 7 = 164. So the Kings' 201 was a great day, and the Riders' 133 wasn't."
+  },
+  {
+    "id": "sql-aggregates-006",
+    "type": "syntax",
+    "topic": "aggregates",
+    "level": 1,
+    "hook": "Cheapest and priciest dish, side by side in one row.",
+    "code": "SELECT MIN(price) AS cheapest,\n       MAX(price) AS priciest\nFROM menu;",
+    "output": "cheapest | priciest\n15 | 60",
+    "body": "`MIN` finds the smallest value in a column, `MAX` the biggest: Chai's 15 and Masala Dosa's 60. Put a comma between them to ask for both at once. They share one row of answers."
+  },
+  {
+    "id": "sql-aggregates-007",
+    "type": "predict",
+    "topic": "aggregates",
+    "level": 1,
+    "hook": "Lowest mark in class. Do you get a name or a number?",
+    "code": "SELECT MIN(marks) AS lowest\nFROM students;",
+    "options": [
+      "lowest\n58",
+      "lowest\nZoya",
+      "lowest\n91",
+      "Error"
+    ],
+    "answer": "lowest\n58",
+    "explanation": "MIN hands back the smallest value in the marks column: 58. It doesn't say whose it is (Zoya's), since it only looks at the column you named."
+  },
+  {
+    "id": "sql-aggregates-008",
+    "type": "syntax",
+    "topic": "aggregates",
+    "level": 1,
+    "note": "AVG first, then ROUND",
+    "hook": "The class average never ends. Snip the extra decimals.",
+    "code": "SELECT ROUND(AVG(marks), 1)\n       AS average\nFROM students;",
+    "output": "average\n76.7",
+    "body": "Six students scored 460 in all, and 460 ÷ 6 = 76.6666… forever. `ROUND(value, 1)` keeps one digit after the decimal point, rounding the last one: 76.7. Use `2` for two digits. A function can sit inside another: `AVG` works first, then `ROUND` tidies its answer."
+  },
+  {
+    "id": "sql-aggregates-009",
+    "type": "predict",
+    "topic": "aggregates",
+    "level": 1,
+    "hook": "Average menu price, kept to one decimal. Up or down?",
+    "code": "SELECT ROUND(AVG(price), 1)\n       AS avg_price\nFROM menu;",
+    "options": [
+      "avg_price\n31.7",
+      "avg_price\n31.6",
+      "avg_price\n32",
+      "Error"
+    ],
+    "answer": "avg_price\n31.7",
+    "explanation": "190 ÷ 6 = 31.666… The digit after the kept one is a 6, so it rounds up to 31.7. Getting 32 would take ROUND(…, 0)."
+  },
+  {
+    "id": "sql-aggregates-010",
+    "type": "syntax",
+    "topic": "aggregates",
+    "level": 1,
+    "hook": "Count only the Pune students. WHERE does the picking.",
+    "code": "SELECT COUNT(*) AS pune_students\nFROM students\nWHERE city = 'Pune';",
+    "output": "pune_students\n2",
+    "body": "`WHERE` works first: it keeps only the rows from Pune, Riya's and Kabir's. Then `COUNT(*)` counts what's left: 2. Every aggregate works this way, on just the rows that pass the filter."
+  },
+  {
+    "id": "sql-aggregates-011",
+    "type": "order",
+    "topic": "aggregates",
+    "level": 1,
+    "doodle": "chai",
+    "hook": "Chai is item 1. How many cups were sold? Build it.",
+    "code": "SELECT SUM(qty) AS chai_cups\nFROM orders\nWHERE item_id = 1",
+    "output": "chai_cups\n3",
+    "explanation": "SELECT says what to work out, FROM names the table, WHERE keeps the chai orders. SUM then adds their qty: 2 + 1 = 3."
+  },
+  {
+    "id": "sql-aggregates-012",
+    "type": "predict",
+    "topic": "aggregates",
+    "level": 1,
+    "doodle": "samosa",
+    "hook": "One of every snack, please. How much is the bill?",
+    "code": "SELECT SUM(price) AS bill\nFROM menu\nWHERE category = 'Snack';",
+    "options": [
+      "bill\n45",
+      "bill\n190",
+      "bill\n2",
+      "Error"
+    ],
+    "answer": "bill\n45",
+    "explanation": "Only Samosa (20) and Vada Pav (25) are snacks. WHERE keeps those two rows, then SUM adds their prices: 45."
+  },
+  {
+    "id": "sql-aggregates-013",
+    "type": "bug",
+    "topic": "aggregates",
+    "level": 1,
+    "doodle": "cricket",
+    "note": "COUNT counts, SUM adds",
+    "hook": "The Tigers scored way more than 3 runs. What went wrong?",
+    "code": "SELECT COUNT(runs) AS total\nFROM matches\nWHERE team = 'Tigers';",
+    "fix": "SELECT SUM(runs) AS total\nFROM matches\nWHERE team = 'Tigers';",
+    "output": "total\n3",
+    "explanation": "COUNT(runs) counts the Tigers' rows: 3 innings. To add up the runs inside them, use SUM: 172 + 160 + 149 = 481."
+  },
+  {
+    "id": "sql-aggregates-014",
+    "type": "predict",
+    "topic": "aggregates",
+    "level": 1,
+    "hook": "Delhi's students: how many, and how many marks altogether?",
+    "code": "SELECT COUNT(*) AS students,\n       SUM(marks) AS total\nFROM students\nWHERE city = 'Delhi';",
+    "options": [
+      "students | total\n2 | 155",
+      "students | total\n1 | 67\n1 | 88",
+      "students | total\n6 | 460",
+      "Error"
+    ],
+    "answer": "students | total\n2 | 155",
+    "explanation": "WHERE keeps Arjun (67) and Dev (88). Both aggregates squeeze those two rows into one: 2 students, 155 marks."
+  },
+  {
+    "id": "sql-aggregates-015",
+    "type": "quiz",
+    "topic": "aggregates",
+    "level": 1,
+    "doodle": "question",
+    "hook": "Every name beside the head count, in one query. Will it work?",
+    "code": "SELECT name,\n       COUNT(*) AS students\nFROM students;",
+    "options": [
+      "PostgreSQL and MySQL refuse it",
+      "Six rows, each name beside 6",
+      "Six rows, each name beside 1",
+      "One row: just the number 6"
+    ],
+    "answer": "PostgreSQL and MySQL refuse it",
+    "explanation": "COUNT(*) squeezes six rows into one, but six names can't fit in one row. So the database refuses. Ask for the names and the count in two separate queries.",
+    "quirk": "SQLite runs it anyway and quietly shows just one of the names. PostgreSQL refuses, and so does MySQL as it comes set up."
+  },
+  {
+    "id": "sql-aggregates-016",
+    "type": "syntax",
+    "topic": "aggregates",
+    "level": 1,
+    "note": "A to Z, like a dictionary",
+    "hook": "MIN and MAX work on words too. The alphabet decides.",
+    "code": "SELECT MIN(item) AS first_item,\n       MAX(item) AS last_item\nFROM menu;",
+    "output": "first_item | last_item\nChai | Vada Pav",
+    "body": "On text, `MIN` picks the word that comes first in A to Z order, and `MAX` the one that comes last. Chai leads the menu alphabetically, Vada Pav brings up the rear. Prices don't come into it: only the column you name counts."
+  },
+  {
+    "id": "sql-aggregates-017",
+    "type": "predict",
+    "topic": "aggregates",
+    "level": 1,
+    "hook": "Students above 80. Which name does MIN pick?",
+    "code": "SELECT MIN(name) AS first_in_line\nFROM students\nWHERE marks > 80;",
+    "options": [
+      "first_in_line\nDev",
+      "first_in_line\nMeera",
+      "first_in_line\nRiya",
+      "Error"
+    ],
+    "answer": "first_in_line\nDev",
+    "explanation": "Riya (82), Meera (91) and Dev (88) pass the WHERE. MIN on names goes by the alphabet, not by marks: D comes before M and R, so Dev."
+  },
+  {
+    "id": "sql-aggregates-018",
+    "type": "order",
+    "topic": "aggregates",
+    "level": 1,
+    "doodle": "cricket",
+    "hook": "The Tigers' innings count and best score. Put it together.",
+    "code": "SELECT COUNT(*) AS innings,\n       MAX(runs) AS best\nFROM matches\nWHERE team = 'Tigers'",
+    "output": "innings | best\n3 | 172",
+    "explanation": "Both aggregates sit in SELECT, split by a comma. FROM names the table, and WHERE keeps only the Tigers' rows before anything is counted."
+  },
+  {
+    "id": "sql-aggregates-019",
+    "type": "syntax",
+    "topic": "aggregates",
+    "level": 1,
+    "doodle": "train",
+    "hook": "Six students live in how many different cities?",
+    "code": "SELECT COUNT(DISTINCT city)\n       AS cities\nFROM students;",
+    "output": "cities\n4",
+    "body": "Put `DISTINCT` inside the brackets and `COUNT` skips repeats. Pune and Delhi turn up twice each but count once: Chennai, Delhi, Mumbai and Pune make 4. Plain `COUNT(city)` would say 6."
+  },
+  {
+    "id": "sql-aggregates-020",
+    "type": "predict",
+    "topic": "aggregates",
+    "level": 1,
+    "hook": "Seven orders. How many different students placed them?",
+    "code": "SELECT COUNT(DISTINCT student_id)\n       AS customers\nFROM orders;",
+    "options": [
+      "customers\n4",
+      "customers\n7",
+      "customers\n6",
+      "Error"
+    ],
+    "answer": "customers\n4",
+    "explanation": "Students 1, 3 and 4 ordered twice each, and student 6 once. DISTINCT counts each id once: 4. The other two students never ordered."
+  },
+  {
+    "id": "sql-aggregates-021",
+    "type": "bug",
+    "topic": "aggregates",
+    "level": 1,
+    "doodle": "cricket",
+    "hook": "Only three teams in the league. Why does this count 7?",
+    "code": "SELECT COUNT(team)\n       AS teams\nFROM matches;",
+    "fix": "SELECT COUNT(DISTINCT team)\n       AS teams\nFROM matches;",
+    "output": "teams\n7",
+    "explanation": "COUNT(team) counts every row that has a team in it: 7 innings. DISTINCT inside the brackets counts each team once: Tigers, Kings and Riders make 3."
+  },
+  {
+    "id": "sql-aggregates-022",
+    "type": "truefalse",
+    "topic": "aggregates",
+    "level": 1,
+    "hook": "Two students have no club. COUNT(*) still counts them.",
+    "answer": "True",
+    "explanation": "Arjun's and Zoya's club is NULL, meaning \"no value here\". COUNT(*) counts whole rows, not what's inside them, so all 6 students count.",
+    "proof": "SELECT COUNT(*) = 6\nFROM students;"
+  },
+  {
+    "id": "sql-aggregates-023",
+    "type": "predict",
+    "topic": "aggregates",
+    "level": 1,
+    "note": "NULLs don't get counted",
+    "hook": "Count everyone, then count club members. Same number?",
+    "code": "SELECT COUNT(*) AS everyone,\n       COUNT(club) AS in_club\nFROM students;",
+    "options": [
+      "everyone | in_club\n6 | 4",
+      "everyone | in_club\n6 | 6",
+      "everyone | in_club\n4 | 4",
+      "everyone | in_club\n6 | 2"
+    ],
+    "answer": "everyone | in_club\n6 | 4",
+    "explanation": "COUNT(*) counts rows: 6. COUNT(club) counts only rows that have a club, skipping Arjun's and Zoya's NULLs: 4."
+  },
+  {
+    "id": "sql-aggregates-024",
+    "type": "predict",
+    "topic": "aggregates",
+    "level": 1,
+    "doodle": "bug",
+    "hook": "Which teams batted more than twice? This one tries WHERE.",
+    "code": "SELECT team\nFROM matches\nWHERE COUNT(*) > 2;",
+    "options": [
+      "team\nTigers",
+      "team\nTigers\nTigers\nTigers",
+      "team\nKings\nRiders\nTigers",
+      "Error"
+    ],
+    "answer": "Error",
+    "error": "aggregate misuse",
+    "explanation": "WHERE checks one row at a time, before anything gets counted, so it can't use COUNT(*). Counting each team and filtering those counts takes GROUP BY and HAVING: next topic."
+  },
+  {
+    "id": "sql-aggregates-025",
+    "type": "predict",
+    "topic": "aggregates",
+    "level": 2,
+    "mood": "arcade",
+    "doodle": "game",
+    "hook": "Boss round: count, add up and alphabetise, all at once.",
+    "code": "SELECT COUNT(*) AS dishes,\n       SUM(price) AS total,\n       MIN(item) AS first_item\nFROM menu\nWHERE price > 20;",
+    "options": [
+      "dishes | total | first_item\n4 | 155 | Gulab Jamun",
+      "dishes | total | first_item\n4 | 155 | Vada Pav",
+      "dishes | total | first_item\n5 | 175 | Gulab Jamun",
+      "dishes | total | first_item\n4 | 155 | Chai"
+    ],
+    "answer": "dishes | total | first_item\n4 | 155 | Gulab Jamun",
+    "explanation": "Over 20 leaves Vada Pav, Masala Dosa, Lassi and Gulab Jamun: 4 dishes, 155 rupees. MIN(item) goes by the alphabet, so Gulab Jamun wins, not the cheapest."
+  },
+  {
+    "id": "sql-aggregates-026",
+    "type": "syntax",
+    "topic": "aggregates",
+    "level": 1,
+    "doodle": "rocket",
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: split a dinner bill with a few aggregates.",
+    "code": "CREATE TABLE bills (\n  friend VARCHAR(30),\n  amount INTEGER\n);\nINSERT INTO bills\nVALUES ('Kiran', 120),\n       ('Tanvi', 80),\n       ('Rohan', 100);\nSELECT COUNT(*) AS friends,\n       SUM(amount) AS total,\n       AVG(amount) AS average\nFROM bills;",
+    "output": "friends | total | average\n3 | 300 | 100",
+    "body": "Paste this into the free `sqlite3` program on a computer, or any online SQL playground. The first lines make a tiny bills table and fill it. Then play: add a friend, swap `AVG` for `MIN` or `MAX`, add `WHERE amount > 90`. Guess each answer before you run it."
+  }
+]

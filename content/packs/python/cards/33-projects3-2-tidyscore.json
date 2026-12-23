@@ -1,0 +1,99 @@
+[
+  {
+    "id": "py-projects3-tidyscore-01",
+    "type": "syntax",
+    "topic": "projects3",
+    "series": "tidyscore",
+    "level": 2,
+    "doodle": "cricket",
+    "hook": "Your stage 1 scorecard works. Now make it read well.",
+    "before": "runs = [45, 50, 78]\nfifties = 0\nfor score in runs:\n    if score >= 50:\n        fifties += 1\nprint(\"Fifties:\", fifties)",
+    "code": "runs = [45, 50, 78]\nfifties = len([r for r in runs\n               if r >= 50])\nprint(\"Fifties:\", fifties)",
+    "output": "Fifties: 2",
+    "body": "Back in stage 1 you built a cricket scorecard that prints `Total: 173`, `Top: Virat 78` and `Fifties: 2`. This series tidies it one step at a time, and after every step the output must stay exactly the same. Step one: the counting loop becomes a list of the fifties, and `len` counts it."
+  },
+  {
+    "id": "py-projects3-tidyscore-02",
+    "type": "pick",
+    "topic": "projects3",
+    "series": "tidyscore",
+    "level": 2,
+    "judgement": true,
+    "hook": "The counting moves into a function. Which kind of function?",
+    "code": "def count_fifties(runs):\n    return len([r for r in runs\n                if r >= 50])\nprint(count_fifties([45, 50, 78]))",
+    "alt": "def count_fifties(runs):\n    print(len([r for r in runs\n               if r >= 50]))\ncount_fifties([45, 50, 78])",
+    "output": "2",
+    "answer": "A",
+    "explanation": "A hands the count back, so the caller can print it, add it up or test it. B can only print: once 2 is on the screen, the program can't use it."
+  },
+  {
+    "id": "py-projects3-tidyscore-03",
+    "type": "syntax",
+    "topic": "projects3",
+    "series": "tidyscore",
+    "level": 2,
+    "doodle": "circle",
+    "note": "one place to change it",
+    "hook": "Why 50? Give the number a name the whole file can see.",
+    "before": "def count_fifties(runs):\n    return len([r for r in runs\n                if r >= 50])\nprint(count_fifties([45, 50, 78]))",
+    "code": "FIFTY = 50\ndef count_fifties(runs):\n    return len([r for r in runs\n                if r >= FIFTY])\nprint(count_fifties([45, 50, 78]))",
+    "added": [
+      1,
+      4
+    ],
+    "output": "2",
+    "body": "`50` on its own is a magic number: a reader has to guess it means a fifty. `FIFTY = 50` at the top says it, in UPPER_CASE because it never changes. Want to count hundreds too? Add `HUNDRED = 100` the same way."
+  },
+  {
+    "id": "py-projects3-tidyscore-04",
+    "type": "predict",
+    "topic": "projects3",
+    "series": "tidyscore",
+    "level": 3,
+    "doodle": "question",
+    "hook": "Two batters on 78. Does the shortcut find the same star?",
+    "code": "team = [\"Rohit\", \"Gill\", \"Virat\"]\nruns = [78, 50, 78]\nold = team[runs.index(max(runs))]\nnew = max(zip(runs, team))[1]\nprint(old, new)",
+    "options": [
+      "Rohit Virat",
+      "Rohit Rohit",
+      "Virat Virat",
+      "Error"
+    ],
+    "answer": "Rohit Virat",
+    "explanation": "index finds the first 78: Rohit. max compares (runs, name) pairs, and when the runs tie it compares the names: \"Virat\" comes after \"Rohit\", so it wins. Same output on most days, a different star on a tie.",
+    "body": "`zip(runs, team)` makes pairs like `(78, \"Rohit\")`, and `max` compares pairs item by item: the runs first, and the names only when the runs tie. Lesson: before you trust a refactor, run old and new on tricky input too, like a tie, and compare what they print."
+  },
+  {
+    "id": "py-projects3-tidyscore-05",
+    "type": "syntax",
+    "topic": "projects3",
+    "series": "tidyscore",
+    "level": 3,
+    "doodle": "star",
+    "hook": "A tidy top scorer that keeps Rohit, even on a tie.",
+    "before": "team = [\"Rohit\", \"Gill\", \"Virat\"]\nruns = [78, 50, 78]\ntop = max(runs)\nstar = team[runs.index(top)]\nprint(\"Top:\", star, top)",
+    "code": "team = [\"Rohit\", \"Gill\", \"Virat\"]\nruns = [78, 50, 78]\ncard = dict(zip(team, runs))\nstar = max(card, key=card.get)\nprint(\"Top:\", star, card[star])",
+    "added": [
+      3,
+      4,
+      5
+    ],
+    "output": "Top: Rohit 78",
+    "body": "`dict(zip(team, runs))` pairs each name with its runs: `{\"Rohit\": 78, \"Gill\": 50, \"Virat\": 78}`. `max(card, key=card.get)` looks up each name's runs and compares those; on a tie it keeps the first, just as `index` did. No more two lists that must line up. Checked on the tie: same output."
+  },
+  {
+    "id": "py-projects3-tidyscore-06",
+    "type": "syntax",
+    "topic": "projects3",
+    "series": "tidyscore",
+    "level": 2,
+    "doodle": "rocket",
+    "tags": [
+      "try-it"
+    ],
+    "hook": "The tidy scorecard, same three lines as stage 1. Type it out!",
+    "code": "FIFTY = 50\ndef count_fifties(runs):\n    return len([r for r in runs\n                if r >= FIFTY])\nteam = [\"Rohit\", \"Gill\", \"Virat\"]\nruns = [45, 50, 78]\ncard = dict(zip(team, runs))\nstar = max(card, key=card.get)\nfifties = count_fifties(runs)\nprint(\"Total:\", sum(runs))\nprint(\"Top:\", star, card[star])\nprint(\"Fifties:\", fifties)",
+    "output": "Total: 173\nTop: Virat 78\nFifties: 2",
+    "body": "Type the stage 1 version into `old.py` and this one into `scorecard.py`. Run both: the three lines must match exactly. Then try a tie, `[78, 50, 78]`, in both. Next step: move the star into a function too, `top_scorer(card)`, that returns the name for the caller to print."
+  }
+]

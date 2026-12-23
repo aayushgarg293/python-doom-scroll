@@ -1,0 +1,130 @@
+[
+  {
+    "id": "net-wifi-001",
+    "type": "quiz",
+    "topic": "wifi",
+    "level": 2,
+    "hook": "Wi-Fi carries your data using...",
+    "options": [
+      "Radio waves",
+      "Light through glass",
+      "Sound",
+      "Magnets"
+    ],
+    "answer": "Radio waves",
+    "explanation": "Wi-Fi is radio, like FM but at much higher frequencies. Your router and laptop each have a small radio.",
+    "source": "IEEE 802.11 (Wi-Fi) (radio in the 2.4, 5 and 6 GHz bands)"
+  },
+  {
+    "id": "net-wifi-002",
+    "type": "quiz",
+    "topic": "wifi",
+    "level": 2,
+    "hook": "2.4 GHz or 5 GHz: which reaches further through walls?",
+    "options": [
+      "2.4 GHz",
+      "5 GHz"
+    ],
+    "answer": "2.4 GHz",
+    "explanation": "Lower frequencies pass through walls and floors with less loss, so 2.4 GHz reaches further rooms.",
+    "source": "Wi-Fi Alliance, consumer guidance on 2.4 GHz and 5 GHz bands"
+  },
+  {
+    "id": "net-wifi-003",
+    "type": "quiz",
+    "topic": "wifi",
+    "level": 2,
+    "hook": "Close to the router, which band is usually faster?",
+    "options": [
+      "5 GHz",
+      "2.4 GHz"
+    ],
+    "answer": "5 GHz",
+    "explanation": "5 GHz has wider, less crowded channels, so it's faster up close, though it fades sooner through walls.",
+    "source": "Wi-Fi Alliance, consumer guidance on 2.4 GHz and 5 GHz bands"
+  },
+  {
+    "id": "net-wifi-004",
+    "type": "predict",
+    "topic": "wifi",
+    "level": 2,
+    "hook": "Every network card has a hardware address. Count its bits.",
+    "code": "mac = \"00:00:5e:00:53:01\"\nparts = mac.split(\":\")\nprint(len(parts), len(parts) * 8)",
+    "options": [
+      "6 48",
+      "6 12",
+      "17 48",
+      "48 6"
+    ],
+    "answer": "6 48",
+    "explanation": "Six pairs of hex digits, each pair one byte: 6 × 8 = 48 bits.",
+    "body": "A **MAC address** names the hardware itself, set at the factory. Wi-Fi and Ethernet deliver to MAC addresses within one network; IP addresses get packets across networks.",
+    "source": "RFC 7042 (48-bit MAC addresses; 00:00:5e:00:53:xx kept for examples)"
+  },
+  {
+    "id": "net-wifi-005",
+    "type": "quiz",
+    "topic": "wifi",
+    "level": 2,
+    "hook": "You take your laptop to a café. Which address changes?",
+    "options": [
+      "Its IP address",
+      "Its MAC address",
+      "Neither"
+    ],
+    "answer": "Its IP address",
+    "explanation": "The IP address comes from whichever network you join. The MAC belongs to the hardware (though phones often disguise it per network).",
+    "source": "RFC 2131 (IP addresses come from the network); IEEE 802 (MAC addresses)"
+  },
+  {
+    "id": "net-wifi-006",
+    "type": "quiz",
+    "topic": "wifi",
+    "level": 2,
+    "hook": "Your laptop knows the router's IP. How does it find its MAC?",
+    "options": [
+      "ARP: it asks the network",
+      "DNS",
+      "DHCP",
+      "HTTP"
+    ],
+    "answer": "ARP: it asks the network",
+    "explanation": "ARP shouts \"who has 192.168.1.1?\" and the router answers with its MAC address.",
+    "source": "RFC 826 (Address Resolution Protocol)"
+  },
+  {
+    "id": "net-wifi-007",
+    "type": "truefalse",
+    "topic": "wifi",
+    "level": 2,
+    "hook": "Devices on one Wi-Fi channel take turns to talk.",
+    "answer": "True",
+    "explanation": "Radio is shared, so each device listens first and waits for quiet. More busy devices means more waiting.",
+    "source": "IEEE 802.11 (Wi-Fi) (CSMA/CA: listen before talking)"
+  },
+  {
+    "id": "net-wifi-008",
+    "type": "truefalse",
+    "topic": "wifi",
+    "level": 2,
+    "hook": "A network cable is usually steadier than Wi-Fi.",
+    "answer": "True",
+    "explanation": "A cable is yours alone and isn't bothered by walls, neighbours' Wi-Fi or microwaves, so speed and delay stay even.",
+    "source": "IEEE 802.3 (Ethernet); IEEE 802.11 (Wi-Fi) (a shared radio channel)"
+  },
+  {
+    "id": "net-wifi-009",
+    "type": "quiz",
+    "topic": "wifi",
+    "level": 2,
+    "hook": "Why can a running microwave oven slow your Wi-Fi?",
+    "options": [
+      "It leaks radio noise near 2.4 GHz",
+      "It uses up your internet plan",
+      "It changes your password"
+    ],
+    "answer": "It leaks radio noise near 2.4 GHz",
+    "explanation": "Microwave ovens work at about 2.45 GHz, right inside Wi-Fi's 2.4 GHz band. A little leaks out and drowns the signal.",
+    "source": "ITU Radio Regulations (2.45 GHz ISM band for ovens); IEEE 802.11 (2.4 GHz band)"
+  }
+]

@@ -1,0 +1,428 @@
+[
+  {
+    "id": "py-dictionaries-001",
+    "type": "syntax",
+    "topic": "dictionaries",
+    "level": 1,
+    "doodle": "chai",
+    "note": "curly brackets this time!",
+    "hook": "A list finds things by position. This finds them by name.",
+    "code": "menu = {\"chai\": 15, \"samosa\": 20}\nprint(menu)",
+    "output": "{'chai': 15, 'samosa': 20}",
+    "body": "This is a **dictionary**: a collection of **pairs**. Each pair has a **key** (the name you search by, like `\"chai\"`) and a **value** (what belongs to it, like `15`). A colon joins them, commas separate the pairs, and curly brackets `{ }` hold it all. Just like a real menu: item, then price."
+  },
+  {
+    "id": "py-dictionaries-002",
+    "type": "quiz",
+    "topic": "dictionaries",
+    "level": 1,
+    "hook": "In {\"chai\": 15}, which part is the key?",
+    "options": [
+      "\"chai\"",
+      "15",
+      "The colon",
+      "The curly brackets"
+    ],
+    "answer": "\"chai\"",
+    "explanation": "The key comes before the colon, and it's what you search by. 15 is its value: the thing stored under that key."
+  },
+  {
+    "id": "py-dictionaries-003",
+    "type": "syntax",
+    "topic": "dictionaries",
+    "level": 1,
+    "doodle": "samosa",
+    "hook": "Say the name, get the price. No positions to count.",
+    "code": "menu = {\"chai\": 15, \"samosa\": 20}\nprint(menu[\"samosa\"])",
+    "output": "20",
+    "body": "Put a key in square brackets after the dictionary's name, and you get its value back. This is called **looking up** a key. A list asks *which position?* A dictionary asks *which name?* It doesn't matter where samosa sits."
+  },
+  {
+    "id": "py-dictionaries-004",
+    "type": "predict",
+    "topic": "dictionaries",
+    "level": 1,
+    "hook": "The stall has no vada pav. What happens if you ask?",
+    "code": "menu = {\"chai\": 15, \"samosa\": 20}\nprint(menu[\"vada pav\"])",
+    "options": [
+      "0",
+      "None",
+      "Error",
+      "vada pav"
+    ],
+    "answer": "Error",
+    "error": "KeyError",
+    "explanation": "Looking up a key that isn't there crashes with a KeyError. Python won't guess a price for you."
+  },
+  {
+    "id": "py-dictionaries-005",
+    "type": "truefalse",
+    "topic": "dictionaries",
+    "level": 1,
+    "hook": "menu[0] gives you the first item on the menu.",
+    "answer": "False",
+    "explanation": "Dictionaries don't use positions. Python treats 0 as a key, and there's no key called 0, so it crashes with a KeyError.",
+    "proof": "menu = {\"chai\": 15, \"samosa\": 20}\ntry:\n    menu[0]\n    print(True)\nexcept KeyError:\n    print(False)"
+  },
+  {
+    "id": "py-dictionaries-006",
+    "type": "bug",
+    "topic": "dictionaries",
+    "level": 1,
+    "hook": "This should print Bihar's capital. It crashes instead.",
+    "code": "capitals = {\n    \"Goa\": \"Panaji\",\n    \"Bihar\": \"Patna\",\n}\nprint(capitals[\"bihar\"])",
+    "fix": "capitals = {\n    \"Goa\": \"Panaji\",\n    \"Bihar\": \"Patna\",\n}\nprint(capitals[\"Bihar\"])",
+    "error": "KeyError",
+    "explanation": "Keys must match exactly, capital letters included. \"bihar\" and \"Bihar\" are two different keys, and only \"Bihar\" is in the dictionary."
+  },
+  {
+    "id": "py-dictionaries-007",
+    "type": "syntax",
+    "topic": "dictionaries",
+    "level": 1,
+    "doodle": "question",
+    "hook": "Not sure the key is there? Ask with .get() instead.",
+    "code": "menu = {\"chai\": 15}\nprint(menu.get(\"vada\"))\nprint(menu.get(\"vada\", 0))\nprint(menu.get(\"chai\", 0))",
+    "output": "None\n0\n15",
+    "body": "`.get()` looks up a key without crashing. If the key is missing, you get `None` (Python's word for *nothing*). Give it a second value, a **default**, and you get that instead. If the key is there, the default is ignored."
+  },
+  {
+    "id": "py-dictionaries-008",
+    "type": "predict",
+    "topic": "dictionaries",
+    "level": 1,
+    "hook": "Chai is on the menu. Does .get() still hand back 0?",
+    "code": "menu = {\"chai\": 15, \"poha\": 30}\nprice = menu.get(\"chai\", 0)\nprint(price)",
+    "options": [
+      "15",
+      "0",
+      "None",
+      "Error"
+    ],
+    "answer": "15",
+    "explanation": "The 0 is only a backup for missing keys. \"chai\" is there, so .get() returns its real value, 15."
+  },
+  {
+    "id": "py-dictionaries-009",
+    "type": "quiz",
+    "topic": "dictionaries",
+    "level": 1,
+    "hook": "Which line gives 0 for a snack that isn't listed?",
+    "options": [
+      "menu[\"vada\"]",
+      "menu.get(\"vada\", 0)",
+      "menu.get(0, \"vada\")",
+      "menu.get(\"vada\")"
+    ],
+    "answer": "menu.get(\"vada\", 0)",
+    "explanation": "Key first, default second. menu[\"vada\"] crashes, and menu.get(\"vada\") gives None, not 0."
+  },
+  {
+    "id": "py-dictionaries-010",
+    "type": "bug",
+    "topic": "dictionaries",
+    "level": 1,
+    "hook": "Unlisted snacks should cost 0. Instead the whole stall crashes.",
+    "code": "menu = {\"chai\": 15, \"samosa\": 20}\ndef price_of(item):\n    return menu[item]\nprint(price_of(\"vada\"))",
+    "fix": "menu = {\"chai\": 15, \"samosa\": 20}\ndef price_of(item):\n    return menu.get(item, 0)\nprint(price_of(\"vada\"))",
+    "error": "KeyError",
+    "explanation": "Square brackets crash on a missing key. menu.get(item, 0) returns 0 instead, so the function always hands back a price."
+  },
+  {
+    "id": "py-dictionaries-011",
+    "type": "syntax",
+    "topic": "dictionaries",
+    "level": 1,
+    "doodle": "sparkle",
+    "hook": "New snack, new price: one line does both jobs.",
+    "code": "menu = {\"chai\": 15}\nmenu[\"vada pav\"] = 20\nmenu[\"chai\"] = 18\nprint(menu)",
+    "output": "{'chai': 18, 'vada pav': 20}",
+    "body": "`menu[key] = value` stores a value under a key. If the key is new, the pair is added at the end. If the key is already there, its old value is replaced. Same line, two jobs: add or change."
+  },
+  {
+    "id": "py-dictionaries-012",
+    "type": "truefalse",
+    "topic": "dictionaries",
+    "level": 1,
+    "hook": "Every key must be typed in when the dictionary is first made.",
+    "answer": "False",
+    "explanation": "You can start with an empty dictionary, {}, and add pairs later, one line at a time, just as you append to an empty list.",
+    "proof": "marks = {}\nmarks[\"maths\"] = 90\nprint(marks == {})"
+  },
+  {
+    "id": "py-dictionaries-013",
+    "type": "predict",
+    "topic": "dictionaries",
+    "level": 1,
+    "doodle": "cricket",
+    "hook": "Virat's name shows up twice. What does Python keep?",
+    "code": "scores = {\n    \"Virat\": 50,\n    \"Rohit\": 30,\n    \"Virat\": 80,\n}\nprint(scores)",
+    "options": [
+      "{'Virat': 80, 'Rohit': 30}",
+      "{'Virat': 50, 'Rohit': 30}",
+      "{'Rohit': 30, 'Virat': 80}",
+      "{'Virat': 50, 'Rohit': 30, 'Virat': 80}"
+    ],
+    "answer": "{'Virat': 80, 'Rohit': 30}",
+    "explanation": "A key can appear only once. The later 80 replaces 50, but Virat keeps his first spot in the order."
+  },
+  {
+    "id": "py-dictionaries-014",
+    "type": "bug",
+    "topic": "dictionaries",
+    "level": 1,
+    "hook": "Riya, then Arjun, booked seats. Why is Arjun missing?",
+    "code": "seats = {}\nseats[\"Riya\"] = \"A1\"\nseats[\"Riya\"] = \"A2\"\nprint(seats)",
+    "fix": "seats = {}\nseats[\"Riya\"] = \"A1\"\nseats[\"Arjun\"] = \"A2\"\nprint(seats)",
+    "output": "{'Riya': 'A2'}",
+    "explanation": "Arjun's line was copied from Riya's, but the key was never changed. So it replaced Riya's seat instead of adding Arjun. Each key holds one value."
+  },
+  {
+    "id": "py-dictionaries-015",
+    "type": "predict",
+    "topic": "dictionaries",
+    "level": 1,
+    "note": "keys only!",
+    "hook": "Chai costs 15. So is 15 in the menu?",
+    "code": "menu = {\"chai\": 15, \"samosa\": 20}\nprint(\"chai\" in menu)\nprint(15 in menu)",
+    "options": [
+      "True\nFalse",
+      "True\nTrue",
+      "False\nTrue",
+      "False\nFalse"
+    ],
+    "answer": "True\nFalse",
+    "explanation": "On a dictionary, in only checks the keys. \"chai\" is a key, so True. 15 is a value, not a key, so False."
+  },
+  {
+    "id": "py-dictionaries-016",
+    "type": "predict",
+    "topic": "dictionaries",
+    "level": 1,
+    "hook": "del sounds like delete. How many snacks are left?",
+    "code": "menu = {\"chai\": 15, \"poha\": 30}\nmenu[\"vada\"] = 20\ndel menu[\"poha\"]\nprint(len(menu))",
+    "options": [
+      "2",
+      "3",
+      "1",
+      "4"
+    ],
+    "answer": "2",
+    "explanation": "Two pairs, plus vada makes three. del menu[\"poha\"] removes that key and its value, leaving two. len() counts the pairs."
+  },
+  {
+    "id": "py-dictionaries-017",
+    "type": "quiz",
+    "topic": "dictionaries",
+    "level": 1,
+    "hook": "menu.pop(\"samosa\") removes samosa. What does it hand back?",
+    "options": [
+      "20, its price",
+      "\"samosa\", its key",
+      "The smaller menu",
+      "None"
+    ],
+    "answer": "20, its price",
+    "explanation": "Like .pop() on a list, it takes something out and hands it to you. On a dictionary, you name the key and get its value back."
+  },
+  {
+    "id": "py-dictionaries-018",
+    "type": "truefalse",
+    "topic": "dictionaries",
+    "level": 1,
+    "hook": "len({\"chai\": 15, \"poha\": 30}) is 4: two keys, two values.",
+    "answer": "False",
+    "explanation": "len() counts pairs. A key and its value count as one, so two pairs give 2.",
+    "proof": "print(len({\"chai\": 15, \"poha\": 30}) == 4)"
+  },
+  {
+    "id": "py-dictionaries-019",
+    "type": "predict",
+    "topic": "dictionaries",
+    "level": 1,
+    "note": "keys, not values",
+    "hook": "Loop over a dictionary. Do you get the names or the marks?",
+    "code": "marks = {\"maths\": 90, \"art\": 75}\nfor subject in marks:\n    print(subject)",
+    "options": [
+      "maths\nart",
+      "90\n75",
+      "maths 90\nart 75",
+      "Error"
+    ],
+    "answer": "maths\nart",
+    "explanation": "A for loop over a dictionary hands you its keys, one per round. Need the mark too? Look it up: marks[subject]."
+  },
+  {
+    "id": "py-dictionaries-020",
+    "type": "syntax",
+    "topic": "dictionaries",
+    "level": 1,
+    "doodle": "cricket",
+    "hook": "Just the values, or both halves of every pair at once.",
+    "code": "scores = {\"Virat\": 82, \"Gill\": 45}\nprint(sum(scores.values()))\nfor name, runs in scores.items():\n    print(name, \"made\", runs)",
+    "output": "127\nVirat made 82\nGill made 45",
+    "body": "`.values()` gives only the values, so `sum()` can add them up. `.items()` gives each pair, key and value together. Write two names after `for`, like with `enumerate`: the first gets the key, the second its value."
+  },
+  {
+    "id": "py-dictionaries-021",
+    "type": "quiz",
+    "topic": "dictionaries",
+    "level": 1,
+    "hook": "You want to loop over only the prices. Which one?",
+    "options": [
+      "menu",
+      "menu.values()",
+      "menu.items()",
+      "menu.get()"
+    ],
+    "answer": "menu.values()",
+    "explanation": "Looping over menu gives keys, and .items() gives key and value together. .values() hands you just the prices."
+  },
+  {
+    "id": "py-dictionaries-022",
+    "type": "bug",
+    "topic": "dictionaries",
+    "level": 1,
+    "hook": "Samosa costs 20, yet this says nothing costs 20.",
+    "code": "menu = {\"chai\": 15, \"samosa\": 20}\nif 20 in menu:\n    print(\"Something costs 20\")\nelse:\n    print(\"Nothing costs 20\")",
+    "fix": "menu = {\"chai\": 15, \"samosa\": 20}\nif 20 in menu.values():\n    print(\"Something costs 20\")\nelse:\n    print(\"Nothing costs 20\")",
+    "output": "Nothing costs 20",
+    "explanation": "in on a dictionary checks only the keys, and 20 isn't a key. To search the prices, check in menu.values()."
+  },
+  {
+    "id": "py-dictionaries-023",
+    "type": "predict",
+    "topic": "dictionaries",
+    "level": 1,
+    "hook": "A function adds up any menu. What's the bill?",
+    "code": "def total(prices):\n    bill = 0\n    for item in prices:\n        bill += prices[item]\n    return bill\nmenu = {\"chai\": 15, \"poha\": 30}\nprint(total(menu))",
+    "options": [
+      "45",
+      "Error",
+      "chaipoha",
+      "0"
+    ],
+    "answer": "45",
+    "explanation": "The loop hands over each key, and prices[item] looks up its price. 15 plus 30 makes 45."
+  },
+  {
+    "id": "py-dictionaries-024",
+    "type": "syntax",
+    "topic": "dictionaries",
+    "level": 2,
+    "doodle": "tick",
+    "hook": "Who wants chai, who wants lassi? Let a dictionary count.",
+    "code": "votes = [\"chai\", \"lassi\", \"chai\"]\ntally = {}\nfor drink in votes:\n    if drink not in tally:\n        tally[drink] = 0\n    tally[drink] += 1\nprint(tally)",
+    "output": "{'chai': 2, 'lassi': 1}",
+    "body": "This is how you count with a dictionary. `not in` is `in` flipped: True when the key is missing. Each new drink gets a key starting at 0, then every vote adds 1. Skip the `if` and `+= 1` on a missing key crashes with a KeyError."
+  },
+  {
+    "id": "py-dictionaries-025",
+    "type": "bug",
+    "topic": "dictionaries",
+    "level": 2,
+    "hook": "Two chais were ordered. The counter insists on one.",
+    "code": "counts = {\"chai\": 0, \"vada\": 0}\norders = [\"chai\", \"vada\", \"chai\"]\nfor item in orders:\n    counts[item] = 1\nprint(counts)",
+    "fix": "counts = {\"chai\": 0, \"vada\": 0}\norders = [\"chai\", \"vada\", \"chai\"]\nfor item in orders:\n    counts[item] += 1\nprint(counts)",
+    "output": "{'chai': 1, 'vada': 1}",
+    "explanation": "= 1 sets the count to 1 every time, so it never climbs past 1. += 1 adds one to whatever was there before."
+  },
+  {
+    "id": "py-dictionaries-026",
+    "type": "predict",
+    "topic": "dictionaries",
+    "level": 2,
+    "hook": "Count every letter in papaya. Which dictionary comes out?",
+    "code": "counts = {}\nfor letter in \"papaya\":\n    if letter not in counts:\n        counts[letter] = 0\n    counts[letter] += 1\nprint(counts)",
+    "options": [
+      "{'p': 2, 'a': 3, 'y': 1}",
+      "{'a': 3, 'p': 2, 'y': 1}",
+      "{'p': 1, 'a': 1, 'y': 1}",
+      "{'p': 2, 'a': 3, 'p': 2, 'a': 3, 'y': 1}"
+    ],
+    "answer": "{'p': 2, 'a': 3, 'y': 1}",
+    "explanation": "Each letter becomes a key once, in the order it first shows up: p, a, y. Every repeat adds 1 to its count."
+  },
+  {
+    "id": "py-dictionaries-027",
+    "type": "syntax",
+    "topic": "dictionaries",
+    "level": 1,
+    "doodle": "book",
+    "note": "like a contact card",
+    "hook": "All about one person, every fact with a label.",
+    "code": "riya = {\n    \"name\": \"Riya\",\n    \"age\": 16,\n    \"city\": \"Pune\",\n}\nprint(riya[\"city\"])",
+    "output": "Pune",
+    "body": "A dictionary makes a neat **record**: everything about one thing, each fact under a clear label. With a list, you'd have to remember that position 2 means city. Here you just ask for `\"city\"`. Long dictionaries can be spread over lines, one pair per line."
+  },
+  {
+    "id": "py-dictionaries-028",
+    "type": "predict",
+    "topic": "dictionaries",
+    "level": 1,
+    "hook": "A team is a list of player records. Who's second?",
+    "code": "team = [\n    {\"name\": \"Riya\", \"runs\": 40},\n    {\"name\": \"Arjun\", \"runs\": 25},\n]\nprint(team[1][\"name\"])",
+    "options": [
+      "Arjun",
+      "Riya",
+      "25",
+      "Error"
+    ],
+    "answer": "Arjun",
+    "explanation": "team[1] is the second item in the list, Arjun's dictionary. Then [\"name\"] looks up a key inside it."
+  },
+  {
+    "id": "py-dictionaries-029",
+    "type": "truefalse",
+    "topic": "dictionaries",
+    "level": 1,
+    "doodle": "cricket",
+    "hook": "A dictionary's value can be a whole list.",
+    "answer": "True",
+    "explanation": "Values can be anything: numbers, text, even lists. {\"CSK\": [\"Dhoni\", \"Jadeja\"]} stores a whole squad under one key.",
+    "proof": "teams = {\"CSK\": [\"Dhoni\", \"Jadeja\"]}\nprint(teams[\"CSK\"][0] == \"Dhoni\")"
+  },
+  {
+    "id": "py-dictionaries-030",
+    "type": "truefalse",
+    "topic": "dictionaries",
+    "level": 2,
+    "hook": "A list like [\"Riya\", \"Arjun\"] can be a dictionary key.",
+    "answer": "False",
+    "explanation": "Keys must be values that can't change, like text and numbers. A list can change, so Python refuses with a TypeError. Lists are fine as values.",
+    "proof": "try:\n    seats = {[\"Riya\", \"Arjun\"]: \"A1\"}\n    print(True)\nexcept TypeError:\n    print(False)"
+  },
+  {
+    "id": "py-dictionaries-031",
+    "type": "predict",
+    "topic": "dictionaries",
+    "level": 2,
+    "mood": "arcade",
+    "doodle": "game",
+    "hook": "Boss round: four balls, two batters. Who made what?",
+    "code": "runs = {\"Pant\": 0, \"Gill\": 0}\nballs = [[\"Pant\", 4], [\"Gill\", 6],\n         [\"Pant\", 1], [\"Gill\", 1]]\nfor name, hit in balls:\n    runs[name] += hit\nprint(runs)",
+    "options": [
+      "{'Pant': 5, 'Gill': 7}",
+      "{'Pant': 1, 'Gill': 1}",
+      "{'Pant': 2, 'Gill': 2}",
+      "{'Pant': 7, 'Gill': 5}"
+    ],
+    "answer": "{'Pant': 5, 'Gill': 7}",
+    "explanation": "Each ball is a small list: who batted, then the runs. name looks up the batter and += adds the runs. Pant: 4 + 1. Gill: 6 + 1."
+  },
+  {
+    "id": "py-dictionaries-032",
+    "type": "syntax",
+    "topic": "dictionaries",
+    "level": 1,
+    "doodle": "rocket",
+    "hook": "Your turn: run a chai stall that adds up the bill.",
+    "code": "menu = {\"chai\": 15, \"samosa\": 20}\norder = input(\"Order: \").split()\ntotal = 0\nfor item in order:\n    total += menu.get(item, 0)\nprint(\"Total:\", total)",
+    "stdin": "chai samosa chai",
+    "output": "Order: chai samosa chai\nTotal: 50",
+    "body": "Save this as `stall.py` and run it. Type your order with spaces between items. Add your own snacks and prices to the menu. Bonus: inside the loop, use `if item not in menu:` to print a warning for anything that isn't sold here.",
+    "tags": [
+      "try-it"
+    ]
+  }
+]

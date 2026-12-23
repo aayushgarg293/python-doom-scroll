@@ -1,0 +1,108 @@
+[
+  {
+    "id": "py-projects2-reverseguess-01",
+    "type": "syntax",
+    "topic": "projects2",
+    "series": "reverseguess",
+    "level": 2,
+    "mood": "arcade",
+    "doodle": "game",
+    "hook": "Flip the game: you pick a number, the computer guesses.",
+    "code": "low = 1\nhigh = 100\nmid = (low + high) // 2\nsaid = input(f\"Is it {mid}? \")\nprint(\"You said:\", said)",
+    "stdin": "higher",
+    "output": "Is it 50? higher\nYou said: higher",
+    "body": "Think of a number from 1 to 100, and keep it secret. The computer's best first guess is the middle: `(1 + 100) // 2` is 50, because `//` drops the .5. You answer higher, lower or yes. That one answer rules out half of the numbers."
+  },
+  {
+    "id": "py-projects2-reverseguess-02",
+    "type": "order",
+    "topic": "projects2",
+    "series": "reverseguess",
+    "level": 2,
+    "mood": "arcade",
+    "hook": "Guess the middle, hear lower, then shrink the range.",
+    "code": "low, high = 1, 100\nmid = (low + high) // 2\nsaid = input(f\"Is it {mid}? \")\nif said == \"lower\":\n    high = mid - 1\nprint(low, high)",
+    "stdin": "lower",
+    "output": "Is it 50? lower\n1 49",
+    "explanation": "mid needs low and high, the question needs mid, and the if needs your answer. Lower means 50 and everything above it are out, so high drops to 49."
+  },
+  {
+    "id": "py-projects2-reverseguess-03",
+    "type": "syntax",
+    "topic": "projects2",
+    "series": "reverseguess",
+    "level": 2,
+    "mood": "arcade",
+    "note": "lower comes back later",
+    "hook": "Keep guessing in a loop until you say yes.",
+    "code": "low, high = 1, 100\nsaid = \"\"\nwhile said != \"yes\":\n    mid = (low + high) // 2\n    said = input(f\"Is it {mid}? \")\n    if said == \"higher\":\n        low = mid + 1",
+    "added": [
+      2,
+      3,
+      6,
+      7
+    ],
+    "stdin": "higher\nhigher\nyes",
+    "output": "Is it 50? higher\nIs it 75? higher\nIs it 88? yes",
+    "body": "`said = \"\"` gives said a start value, so the first check works. Each round guesses the middle of what's left. Higher moves low just past the guess, so 51 to 100 leaves 75 as the new middle. The loop ends the moment you type yes."
+  },
+  {
+    "id": "py-projects2-reverseguess-04",
+    "type": "predict",
+    "topic": "projects2",
+    "series": "reverseguess",
+    "level": 2,
+    "mood": "arcade",
+    "doodle": "question",
+    "hook": "Each answer halves what's left. How many guesses, at most?",
+    "code": "left = 100\ntries = 1\nwhile left > 1:\n    left = left // 2\n    tries += 1\nprint(tries)",
+    "options": [
+      "7",
+      "6",
+      "50",
+      "100"
+    ],
+    "answer": "7",
+    "explanation": "100, 50, 25, 12, 6, 3, 1: six halvings leave one number, and one last guess hits it. tries starts at 1 for that final guess. Never more than seven, whatever you picked."
+  },
+  {
+    "id": "py-projects2-reverseguess-05",
+    "type": "predict",
+    "topic": "projects2",
+    "series": "reverseguess",
+    "level": 2,
+    "mood": "arcade",
+    "hook": "You type lowr by mistake. What does the computer do?",
+    "code": "low, high = 1, 100\nsaid = \"\"\nwhile said != \"yes\":\n    mid = (low + high) // 2\n    said = input(f\"Is it {mid}? \")\n    if said == \"lower\":\n        high = mid - 1",
+    "added": [
+      6,
+      7
+    ],
+    "stdin": "lowr\nlower\nyes",
+    "options": [
+      "Is it 50? lowr\nIs it 50? lower\nIs it 25? yes",
+      "Is it 50? lowr\nIs it 25? lower\nIs it 12? yes",
+      "Is it 50? lowr\nIs it 75? lower\nIs it 62? yes",
+      "Is it 50? lowr\nError"
+    ],
+    "answer": "Is it 50? lowr\nIs it 50? lower\nIs it 25? yes",
+    "explanation": "lowr isn't lower, so the if skips and low and high stay put. It isn't yes either, so the loop runs again with the same middle: the same question."
+  },
+  {
+    "id": "py-projects2-reverseguess-06",
+    "type": "syntax",
+    "topic": "projects2",
+    "series": "reverseguess",
+    "level": 2,
+    "mood": "arcade",
+    "tags": [
+      "try-it"
+    ],
+    "doodle": "game",
+    "hook": "The full mind reader. Pick 77 and watch it close in.",
+    "code": "low, high = 1, 100\ntries = 0\nsaid = \"\"\nwhile said != \"yes\":\n    mid = (low + high) // 2\n    said = input(f\"Is it {mid}? \")\n    tries += 1\n    if said == \"higher\":\n        low = mid + 1\n    elif said == \"lower\":\n        high = mid - 1\nprint(f\"Got it in {tries} tries!\")",
+    "stdin": "higher\nhigher\nlower\nlower\nlower\nhigher\nyes",
+    "output": "Is it 50? higher\nIs it 75? higher\nIs it 88? lower\nIs it 81? lower\nIs it 78? lower\nIs it 76? higher\nIs it 77? yes\nGot it in 7 tries!",
+    "body": "77 is one of the hardest picks, and it still falls in 7 tries, as part 4 promised. Save it as `mind_reader.py` and try to beat it. It can't lose unless you fib! A typo asks again but counts as a try: can you fix that?"
+  }
+]

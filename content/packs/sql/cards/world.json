@@ -1,0 +1,578 @@
+[
+  {
+    "id": "sql-world-001",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "hook": "Your phone holds hundreds of little databases right now.",
+    "body": "Every Android phone and every iPhone comes with SQLite built in. Apps use it to save their data in small database files, and a single phone holds hundreds of them. So you've been using SQL databases for years without knowing it."
+  },
+  {
+    "id": "sql-world-002",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "sparkle",
+    "hook": "There may be over a trillion SQLite databases out there.",
+    "body": "That's the SQLite team's own estimate. Over 4 billion smartphones are in use, and each holds hundreds of SQLite files. Multiply, and you pass one trillion: more than a hundred for every person on Earth."
+  },
+  {
+    "id": "sql-world-003",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "note": "close the browser first",
+    "hook": "Your browser history is a database you could query.",
+    "body": "Chrome keeps the sites you've visited in a SQLite file called `History`, and Firefox in one called `places.sqlite`. Inside are ordinary tables: Chrome's has one called `urls`, so a single SELECT could list your most visited sites."
+  },
+  {
+    "id": "sql-world-004",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "hook": "A spreadsheet runs out of rows at 1,048,576.",
+    "body": "That's the most rows one Excel sheet can hold, beside 16,384 columns. A busy shop or app can collect more rows than that in a week. Databases are built for far more, even billions of rows, and you still get answers by asking in SQL."
+  },
+  {
+    "id": "sql-world-005",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "speech",
+    "hook": "About half of all developers say they use SQL.",
+    "body": "In Stack Overflow's 2024 survey of developers, 51% said they use SQL, level with Python. Only JavaScript and HTML/CSS, the languages of web pages, scored higher. Not bad for a language from the 1970s."
+  },
+  {
+    "id": "sql-world-006",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "hook": "The database developers use most is free.",
+    "body": "In that same 2024 survey, PostgreSQL was the most used database, picked by 49% of developers, for the second year in a row. It's **open source**: anyone can download it, read its code and use it at no cost. The standard SQL in this pack works in it too."
+  },
+  {
+    "id": "sql-world-007",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "You don't have to be a programmer to write SQL.",
+    "body": "Data analysts write queries all day to answer questions like \"which city ordered the most?\". Backend developers, who build the hidden side of apps, use SQL to save and fetch data. Plenty of product managers and marketers learn just enough to pull their own numbers."
+  },
+  {
+    "id": "sql-world-008",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "heart",
+    "hook": "MySQL's dolphin has a name. So does PostgreSQL's elephant.",
+    "body": "MySQL's dolphin logo is called Sakila, picked from a \"Name the Dolphin\" contest. The winning idea came from a software developer in Eswatini, in southern Africa. PostgreSQL's elephant is called Slonik, from the Russian for \"little elephant\"."
+  },
+  {
+    "id": "sql-world-009",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "tick",
+    "hook": "SQLite has about 590 lines of tests for every line of code.",
+    "body": "In 2023 SQLite itself was about 156,000 lines of code. Its tests added up to roughly 590 times that: over 92 million lines. They even fake crashes, power cuts and running out of memory, to check that your data survives."
+  },
+  {
+    "id": "sql-world-010",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "book",
+    "hook": "A national library picked SQLite to keep data safe for decades.",
+    "body": "The US Library of Congress lists SQLite as a **recommended storage format** for datasets. That means its experts think a SQLite file has one of the best chances of still opening far in the future. It sits on that list beside CSV, the plain comma-separated text that spreadsheets can save as."
+  },
+  {
+    "id": "sql-world-011",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "rocket",
+    "note": "same one as in your phone",
+    "hook": "Some passenger jets carry SQLite in their flight software.",
+    "body": "SQLite keeps a list of well-known users on its website. On it, Airbus confirms that SQLite is used in the flight software of its A350 XWB family of airliners. So the same small database that saves your app data also goes up in the air."
+  },
+  {
+    "id": "sql-world-012",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "hook": "SQLite's makers plan to look after it until 2050.",
+    "body": "SQLite's team says it plans as if it will support SQLite through the year 2050. They also promise new versions will keep opening old database files. So they write code they hope programmers who aren't born yet can still read and fix."
+  },
+  {
+    "id": "sql-world-013",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "snake",
+    "hook": "Python comes with a SQL database already inside.",
+    "body": "Every copy of Python since version 2.5 includes SQLite, through a module called `sqlite3`. A **module** is a ready-made toolbox you load with `import`. So if Python is on your computer, you can make tables and practise this pack's queries with nothing extra to download."
+  },
+  {
+    "id": "sql-world-014",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "sparkle",
+    "hook": "One SQLite file can grow to about 281 terabytes.",
+    "body": "That's SQLite's own limit, with its largest settings. A **terabyte** is 1,000 gigabytes. On paper, one table could hold over 18 quintillion rows, but the file fills up first: at most about 20 trillion rows, and only if each row is tiny. Our practice tables have a handful."
+  },
+  {
+    "id": "sql-world-015",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "speech",
+    "note": "real data, free to query",
+    "hook": "You can run SQL on Wikipedia's own tables, for free.",
+    "body": "Wikipedia runs on MariaDB, a spin-off of MySQL; it began switching over in 2013. Anyone with a free Wikimedia account can query copies of its tables, kept up to date with private details removed, on a website called Quarry."
+  },
+  {
+    "id": "sql-world-016",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "tick",
+    "note": "yes, it spells crud",
+    "hook": "Most apps do just four things with your data.",
+    "body": "Programmers call them **CRUD**: create, read, update, delete. In SQL that's INSERT, SELECT, UPDATE and DELETE, the four you're learning now. A shopping app adds your order, shows it, changes the address, cancels it. Under all those buttons, it's mostly CRUD."
+  },
+  {
+    "id": "sql-world-017",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "question",
+    "note": "real name, real option",
+    "hook": "MySQL has a real safety switch called i-am-a-dummy.",
+    "body": "A DELETE or UPDATE with no WHERE changes every row in the table. So MySQL's command-line tool has an option for beginners, `--safe-updates`, which refuses those unless the WHERE picks rows by a key, like an id, or a LIMIT caps them. Its other name: `--i-am-a-dummy`."
+  },
+  {
+    "id": "sql-world-018",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "snake",
+    "note": "Python and SQL, together",
+    "hook": "Early Instagram kept its facts in a SQL database.",
+    "body": "In 2011, Instagram's engineers wrote that most of its data, like users and photo details, lived in PostgreSQL. The photo files sat elsewhere; the database kept the facts about them. And the app's server code? Python, using a web toolkit called Django."
+  },
+  {
+    "id": "sql-world-019",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "sparkle",
+    "hook": "GitHub runs on MySQL: more than 1,200 database computers of it.",
+    "body": "In 2023 GitHub's engineers wrote that their MySQL fleet had over 1,200 **servers**, computers that answer other computers' requests. Together they held over 300 terabytes and answered 5.5 million queries every second. Moving all of them to a newer MySQL version took over a year."
+  },
+  {
+    "id": "sql-world-020",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "hook": "Stack Overflow ran on just four database machines.",
+    "body": "In 2016 Stack Overflow engineer Nick Craver described the site's setup: its questions and answers lived in Microsoft SQL Server, on four machines in two pairs. Other tools, like search, copied their data from SQL Server, which held the one true copy."
+  },
+  {
+    "id": "sql-world-021",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "hook": "Uber once swapped PostgreSQL for MySQL, and wrote down why.",
+    "body": "Uber's early server code was written in Python and kept its data in PostgreSQL. In 2016 its engineers explained their move to MySQL. One big reason: PostgreSQL handles an UPDATE by adding a new version of the row, not changing it in place. At Uber's size, that meant lots of extra work."
+  },
+  {
+    "id": "sql-world-022",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "question",
+    "note": "papers in a safe!",
+    "hook": "Anyone may copy SQLite. Hardly anyone may add code to it.",
+    "body": "SQLite is **open source**: you can copy it and change your copy however you like. But its makers say it's \"not open-contribution\". To keep it owned by nobody, they only take code from people who've signed papers giving their work to the public domain. Those signed papers are kept in a fireproof safe."
+  },
+  {
+    "id": "sql-world-023",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "speech",
+    "note": "Postgres for short",
+    "hook": "Even PostgreSQL's makers admit its name is a mouthful.",
+    "body": "Its official FAQ says to say it \"Post-Gres-Q-L\". But its manual admits people find **Postgres** easier to say, and calls that a widely accepted nickname. It's the name of Berkeley's original project, from before SQL joined. So whichever you hear, it's the same database."
+  },
+  {
+    "id": "sql-world-024",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "tick",
+    "hook": "A database named after a pet duck double-checks this pack.",
+    "body": "DuckDB was built at CWI, a research institute in Amsterdam, by Mark Raasveldt and Hannes Mühleisen, and first shown in 2019. It's made for analysis: crunching big tables into totals and averages, fast. Its name comes from Hannes's pet duck, Wilbur. Before most cards reach you, their SQL runs in SQLite, then again in DuckDB, to check the two agree."
+  },
+  {
+    "id": "sql-world-025",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "idea",
+    "note": "try it in a sheet",
+    "hook": "Google Sheets hides a little SQL inside one formula.",
+    "body": "Type `=QUERY(A1:C20, \"select A, C where C > 50\")` into a cell, and Sheets answers like a tiny database. It uses Google's own query language, a smaller cousin of SQL with select, where, group by and order by. One twist: columns go by their letters, like A and C, not their names."
+  },
+  {
+    "id": "sql-world-026",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "sparkle",
+    "note": "the 3 is SQLite 3",
+    "hook": "Every SQLite database file opens with the same hidden greeting.",
+    "body": "SQLite's file format says every database file begins with the same 16 bytes: the words `SQLite format 3`, then one zero byte. A **byte** is one tiny slot of computer storage, enough for one letter. Open a database file in a plain text editor, and that's the first thing you'll see."
+  },
+  {
+    "id": "sql-world-027",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "bug",
+    "note": "add NOT NULL anyway",
+    "hook": "SQLite kept an old bug on purpose, so old apps keep working.",
+    "body": "The SQL rulebook says a PRIMARY KEY column, the one that tells rows apart, can never hold NULL. In SQLite it often can, because of a bug in early versions. Fixing it now could break apps built on the old behaviour, so SQLite's manual explains the bug and keeps it. The cure: write NOT NULL too."
+  },
+  {
+    "id": "sql-world-028",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "book",
+    "note": "a post is a row",
+    "hook": "Behind every WordPress post sits a row in a table.",
+    "body": "WordPress, the free tool behind millions of websites, keeps its content in a MySQL or MariaDB database. Each post and each page is a row in a table called `wp_posts`. Every reader's comment is a row in `wp_comments`. So writing a new post adds a row."
+  },
+  {
+    "id": "sql-world-029",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "tick",
+    "note": "BEGIN, many rows, COMMIT",
+    "hook": "SQLite saves rows fast but transactions slowly. Bundle them.",
+    "body": "SQLite's own FAQ says it can easily do 50,000 INSERTs a second, but only a few dozen **transactions**. Each transaction waits until the disk confirms the data is truly saved. On its own, every INSERT is a transaction. Wrap a thousand of them in one BEGIN and COMMIT, and the slow wait happens once."
+  },
+  {
+    "id": "sql-world-030",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "bug",
+    "note": "test your backups",
+    "hook": "GitLab once wiped its main database, then streamed the rescue.",
+    "body": "In January 2017, a GitLab engineer working late meant to wipe a copy of its PostgreSQL database, but deleted the main one. Several backup methods turned out to be broken. A six-hour-old copy saved the day, but issues and comments from those hours were lost. GitLab streamed the repair live and wrote it all up."
+  },
+  {
+    "id": "sql-world-031",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "idea",
+    "note": "V for vertical",
+    "hook": "Spreadsheet fans already know a JOIN. It's called VLOOKUP.",
+    "body": "In Excel or Google Sheets, `VLOOKUP` takes a value, finds it in the first column of another table and brings back one column from that row. That's a tiny JOIN. The differences: VLOOKUP stops at the first match and fetches one column at a time. A JOIN brings every matching row, with as many columns as you like."
+  },
+  {
+    "id": "sql-world-032",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "book",
+    "note": "a table about tables",
+    "hook": "Every SQLite database keeps a table listing its own tables.",
+    "body": "It's called `sqlite_schema` (older versions say `sqlite_master`), and you can SELECT from it like any table. Each row describes one table, index or view, with the exact CREATE statement that made it. PostgreSQL and MySQL keep the same kind of list too, under the name `information_schema`."
+  },
+  {
+    "id": "sql-world-033",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "star",
+    "note": "a tie skips the next place",
+    "hook": "Two golds, no silver: the Olympics rank ties like RANK().",
+    "body": "At the Tokyo 2020 Olympics, high jumpers Mutaz Essa Barshim and Gianmarco Tamberi tied, and chose to share the gold. No silver was given; the next jumper got bronze. That's **standard competition ranking**: 1, 1, 3. SQL's RANK() counts the same way. DENSE_RANK() closes the gap instead: 1, 1, 2."
+  },
+  {
+    "id": "sql-world-034",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "game",
+    "note": "next column breaks the tie",
+    "hook": "A football league table is just ORDER BY with tie-breakers.",
+    "body": "England's Premier League sorts teams by points. Level on points? Goal difference decides, then goals scored. In SQL that's `ORDER BY points DESC, goal_diff DESC, goals_for DESC`: each extra column only matters where the ones before it tie. Cricket tables often break ties on points with net run rate, the same way."
+  },
+  {
+    "id": "sql-world-035",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "speech",
+    "hook": "Stack Overflow has a whole tag for one puzzle: top per group.",
+    "body": "The best mark in each subject. The newest order from each customer. Programmers call this puzzle **greatest-n-per-group**, and Stack Overflow has a tag with that very name, full of questions. Before window functions, the answers needed tricky joins. Now ROW_NUMBER() OVER (PARTITION BY ...) in a WITH, then a WHERE on that number, does it."
+  },
+  {
+    "id": "sql-world-036",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "game",
+    "note": "one query, whole puzzle",
+    "hook": "SQLite's manual has one query that solves a Sudoku.",
+    "body": "SQLite's page on WITH ends with some deliberately over-the-top examples of WITH RECURSIVE. One query draws the Mandelbrot set, a famous swirly pattern from maths, as text art. Another solves a Sudoku, trying digits square by square until every one fits. The same trick that counts from 1 to 5 can crack a whole puzzle."
+  },
+  {
+    "id": "sql-world-037",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "snake",
+    "note": "? keeps text as text",
+    "hook": "Python's own manual warns you not to glue text into SQL.",
+    "body": "Python's `sqlite3` manual says building queries with string tools invites SQL injection. Instead you write a **placeholder**, `?`, where a value goes: `WHERE name = ?`, then pass the value separately. The database gets the query and the value apart, so whatever someone typed is only ever data, never a command. Other databases work the same way."
+  },
+  {
+    "id": "sql-world-038",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "bug",
+    "note": "the fix: parameters",
+    "hook": "Security experts ranked injection the top web risk, three times running.",
+    "body": "OWASP, an open community of security experts, publishes a list of the ten biggest risks for web apps. Injection, SQL injection included, was number one in the 2010, 2013 and 2017 editions, and third in 2021. Its main advice: **parameterised queries**, where values travel separately from the SQL, so typed text can't become a command."
+  },
+  {
+    "id": "sql-world-039",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "chai",
+    "note": "₹500 is 50000 paise",
+    "hook": "Payment apps count your money in paise, not rupees.",
+    "body": "Razorpay and Stripe both take amounts in the smallest unit of money: to charge ₹500, an app sends 50000 paise. Why? Computers can't store most decimals, like 0.1, exactly, so sums of them can drift by tiny amounts. Whole numbers add up exactly. In a database, keep money as whole paise, or in a DECIMAL column, never FLOAT."
+  },
+  {
+    "id": "sql-world-040",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "question",
+    "note": "text should stay text",
+    "hook": "Scientists renamed human genes because Excel kept turning them into dates.",
+    "body": "Genes have short names like SEPT1 and MARCH1. Type those into Excel and it helpfully changes them to dates: 1 September, 1 March. A 2016 study found such mix-ups in about a fifth of papers that shared gene lists in Excel files. In 2020 the official naming committee gave up and renamed them, to SEPTIN1 and MARCHF1."
+  },
+  {
+    "id": "sql-world-041",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "tick",
+    "note": "half done means undone",
+    "hook": "Money gone but no cash? Indian banks must give it back.",
+    "body": "Sometimes an ATM takes money from your account, then jams before the notes come out: half a transfer. In 2019 India's central bank, the RBI, set a rule: the bank must put the money back within five days, or pay the customer ₹100 for each day late. In a database, a **transaction** undoes a half-done change with ROLLBACK."
+  },
+  {
+    "id": "sql-world-042",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "bug",
+    "note": "SELECT before you DELETE",
+    "hook": "A cleanup script got the wrong IDs and deleted whole company sites.",
+    "body": "In April 2022, Atlassian, maker of Jira, ran a script to remove an old app's data. It was handed the IDs of customers' whole sites instead of the app's. Hundreds of companies lost access, some for up to two weeks, while backups were restored. Atlassian published a long review. The lesson for every DELETE: SELECT the exact rows first."
+  },
+  {
+    "id": "sql-world-043",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "book",
+    "note": "outside numbers can change",
+    "hook": "In 2007, every book's ID number grew three digits longer.",
+    "body": "An **ISBN** is the number by a book's barcode, one per edition. In 2007 it grew from 10 digits to 13: old numbers gained `978` in front and a new last digit. A shop keyed on ISBN had to change every key, and every row elsewhere pointing to one. A table's own `id` never has to change."
+  },
+  {
+    "id": "sql-world-044",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "bug",
+    "note": "check which engine",
+    "hook": "For years, MySQL quietly ignored the foreign keys you wrote.",
+    "body": "Until 2010, MySQL stored tables with an engine called MyISAM by default. It accepted FOREIGN KEY in CREATE TABLE, then simply ignored it, so orders could point at students who didn't exist. It had no transactions either: no ROLLBACK. MySQL 5.5 switched the default to InnoDB, which keeps both promises. Old tutorials can still catch you out."
+  },
+  {
+    "id": "sql-world-045",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "bug",
+    "note": "old format, row limit",
+    "hook": "England's COVID figures once missed thousands of cases: a full spreadsheet.",
+    "body": "In October 2020, nearly 16,000 positive tests went missing from England's daily figures. Public Health England had loaded lab results into Excel's old XLS format, which holds only 65,536 rows a sheet. Rows past that were simply cut off, and contact tracing for those people was delayed. A quick health check, counting rows in and rows out, catches this."
+  },
+  {
+    "id": "sql-world-046",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "tick",
+    "note": "no rows means pass",
+    "hook": "Data teams test their tables with checks called unique and not_null.",
+    "body": "Many data analysts build their tables with a tool called **dbt**, writing each one as a SELECT. It comes with four ready-made tests: `unique`, `not_null`, `accepted_values` and `relationships` (every key points at a real row). Each test is a query that hunts for bad rows. No rows back means the test passes. It's a data health check, often run daily."
+  },
+  {
+    "id": "sql-world-047",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "cricket",
+    "note": "two records must agree",
+    "hook": "Cricket's laws make umpires check the scorers' sums at each interval.",
+    "body": "The Laws of Cricket say scorers must acknowledge every umpire's signal. The umpires must also agree the runs, wickets and overs with the scorers at least at every interval except drinks breaks, and at the end of the match. Two records, checked against each other. In SQL, a total that matches a second count is a good sign."
+  },
+  {
+    "id": "sql-world-048",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "question",
+    "note": "count your rows",
+    "hook": "A student checked two famous economists' spreadsheet and found missing rows.",
+    "body": "In 2010, Harvard economists Carmen Reinhart and Kenneth Rogoff published a much-quoted study of government debt. In 2013 Thomas Herndon, a student at UMass Amherst, tried to repeat it for a class. He found one average in their spreadsheet left out five countries' rows. The authors admitted it. An average is only as good as the rows it covers."
+  },
+  {
+    "id": "sql-world-049",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "sparkle",
+    "note": "store UTC, show IST",
+    "hook": "India is nearly 3,000 km wide, yet runs on one clock.",
+    "body": "Indian Standard Time is UTC+5:30: five and a half hours ahead of the world's reference time. It's set by a line of longitude passing near Mirzapur, in Uttar Pradesh. So by the same clock, the sun rises about two hours earlier in Arunachal Pradesh than in Gujarat. Databases often store times in UTC and add 5:30 only when showing them."
+  },
+  {
+    "id": "sql-world-050",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "bug",
+    "note": "the next Y2K",
+    "hook": "In January 2038, some computers' clocks could jump back to 1901.",
+    "body": "Many older systems store Unix time, seconds since 1970, in a **32-bit** whole number, whose largest value is 2,147,483,647. The count reaches it at 03:14:07 UTC on 19 January 2038. One second later, the number wraps round to its most negative value, which reads as December 1901. Newer systems use 64-bit numbers, as SQLite does, which last billions of years."
+  },
+  {
+    "id": "sql-world-051",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "bug",
+    "note": "check before you divide",
+    "hook": "One zero typed into a database stopped a US Navy warship.",
+    "body": "In September 1997 the cruiser USS Yorktown was testing computers meant to run it with a smaller crew. Off Virginia, a crew member entered a zero into a database field. The software divided by it and crashed, taking the ship's network down. The ship sat stopped for nearly three hours. In SQL, `NULLIF(total, 0)` keeps zeros out of divisions."
+  },
+  {
+    "id": "sql-world-052",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "question",
+    "note": "1900 was no leap year",
+    "hook": "Excel thinks 29 February 1900 happened. It didn't.",
+    "body": "Excel stores each date as a day number: 1 January 1900 is day 1. It counts 29 February 1900 as day 60, though 1900 wasn't a leap year. Lotus 1-2-3, the leading spreadsheet of the 1980s, had this bug, and Microsoft copied it on purpose so day numbers matched. Databases get it right: after 28 February 1900 comes 1 March."
+  },
+  {
+    "id": "sql-world-053",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "arrow",
+    "note": "one wild day barely counts",
+    "hook": "Traders watch one smoothed line: the 200-day moving average.",
+    "body": "A share price jumps about every day. So many stock charts add a **moving average**: for each day, the average closing price over the last 200 trading days. One wild day barely moves it, so the trend shows through. In SQL: `AVG(price) OVER (ORDER BY day ROWS BETWEEN 199 PRECEDING AND CURRENT ROW)`, this row plus 199 before."
+  },
+  {
+    "id": "sql-world-054",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "sparkle",
+    "note": "normal moves every ten years",
+    "hook": "What counts as \"normal\" weather? A 30-year average, swapped each decade.",
+    "body": "\"Hotter than normal\" means hotter than a **climate normal**: a 30-year average, under World Meteorological Organization rules. Since 2021 the standard one is 1991 to 2020. After 2030 it moves to 2001 to 2030: a moving average stepping a decade at a time. For long-term warming, scientists also keep 1961 to 1990 as a fixed yardstick."
+  },
+  {
+    "id": "sql-world-055",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "heart",
+    "note": "not a score out of 100",
+    "hook": "A baby on the 75th percentile isn't scoring 75 out of 100.",
+    "body": "Doctors check a young child's height and weight against curves called percentiles. A child on the 75th is bigger than about 75 in 100 children of the same age and sex. The WHO charts for under-fives, released in 2006, came from about 8,500 children in six countries, Delhi among the sites. SQL's `NTILE(100)` sorts rows into 100 groups like these."
+  },
+  {
+    "id": "sql-world-056",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "cricket",
+    "note": "159 Tests, no gaps",
+    "hook": "One England batter never missed a Test for twelve years.",
+    "body": "From May 2006 until he retired in September 2018, Alastair Cook played every one of England's Test matches: 159 in a row, the longest run ever. He passed Allan Border, who played 153 in a row for Australia, 1979 to 1994. To count a streak in SQL, `LAG()` checks that each match follows the one before with no gap."
+  },
+  {
+    "id": "sql-world-057",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "squiggle",
+    "note": "see: recursion",
+    "hook": "Search Google for \"recursion\" and it asks if you meant recursion.",
+    "body": "For years, typing *recursion* into Google has brought up a suggestion above the results: \"Did you mean: recursion\". Click it, and you land on the same page again. It's a joke: **recursion** means something defined using itself. A recursive SQL query does it on purpose, feeding its new rows back in until no more turn up."
+  },
+  {
+    "id": "sql-world-058",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "arrow",
+    "note": "starts with 11? Delhi",
+    "hook": "India's six-digit PIN code is a tree, read left to right.",
+    "body": "India Post brought in PIN (Postal Index Number) codes on 15 August 1972. The first digit names a zone: 1 to 8 are regions, 9 is the Army Postal Service. The first two digits pick a postal circle, the first three a sorting district, the last three a post office. Each digit goes one branch deeper, like a recursive query."
+  },
+  {
+    "id": "sql-world-059",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "bug",
+    "note": "try it, then COMMIT",
+    "hook": "One missed server cost a trading firm $440 million in 45 minutes.",
+    "body": "On 1 August 2012, Knight Capital put new trading code on eight servers, but missed one. A reused setting woke forgotten code on that server. In 45 minutes it made over 4 million trades and lost about $440 million. Trades can't be undone. A big UPDATE can: run it after BEGIN, check it with a SELECT, then COMMIT or ROLLBACK."
+  },
+  {
+    "id": "sql-world-060",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "heart",
+    "note": "test the restore",
+    "hook": "Toy Story 2's files were deleted. A copy at home saved them.",
+    "body": "In 1998, a delete command run by mistake on Pixar's computers began wiping the files for Toy Story 2. The backups had been failing, and nobody had noticed. Galyn Susman, working from home after having a baby, had a copy on her home computer. A backup only counts once you've tried restoring it. Database teams practise that."
+  }
+]

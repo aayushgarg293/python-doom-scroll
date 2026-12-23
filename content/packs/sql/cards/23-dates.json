@@ -1,0 +1,310 @@
+[
+  {
+    "id": "sql-dates-001",
+    "type": "syntax",
+    "topic": "dates",
+    "level": 3,
+    "doodle": "chai",
+    "hook": "Riya's canteen top-ups, oldest first. The dates are just text.",
+    "code": "SELECT day, amount\nFROM topups\nWHERE student_id = 1\nORDER BY day;",
+    "output": "day | amount\n2026-07-03 | 100\n2026-07-28 | 150\n2026-09-01 | 70",
+    "body": "Meet `topups`: money added to canteen wallets, one row per top-up. Its `day` is plain text written `YYYY-MM-DD`, like the fest dates earlier. The biggest part comes first, so sorting the text sorts the days: July 3, July 28, then September 1. No special date type needed."
+  },
+  {
+    "id": "sql-dates-002",
+    "type": "syntax",
+    "topic": "dates",
+    "level": 3,
+    "note": "up to, not including",
+    "hook": "All of July, without knowing how many days July has.",
+    "code": "SELECT id, day, amount\nFROM topups\nWHERE day >= '2026-07-01'\n  AND day < '2026-08-01'\nORDER BY id;",
+    "output": "id | day | amount\n1 | 2026-07-03 | 100\n2 | 2026-07-03 | 200\n3 | 2026-07-15 | 50\n4 | 2026-07-28 | 150",
+    "body": "Start at the first of the month with `>=`, and stop just before the first of the next month with `<`. Every July day lands in between, whether July ends on the 30th or the 31st. The same pattern works for any month, or any year: `>= '2026-01-01' AND < '2027-01-01'`."
+  },
+  {
+    "id": "sql-dates-003",
+    "type": "predict",
+    "topic": "dates",
+    "level": 3,
+    "hook": "Top-ups after 3 July. Does 3 July itself count?",
+    "code": "SELECT COUNT(*) AS later\nFROM topups\nWHERE day > '2026-07-03';",
+    "options": [
+      "later\n6",
+      "later\n7",
+      "later\n8",
+      "later\n0"
+    ],
+    "answer": "later\n6",
+    "explanation": "> means strictly after, so both top-ups on 2026-07-03 (Riya's and Meera's) are left out. The other 6 come later. Write >= to keep the day itself."
+  },
+  {
+    "id": "sql-dates-004",
+    "type": "bug",
+    "topic": "dates",
+    "level": 4,
+    "note": "times hide after the date",
+    "hook": "Every July swipe, up to 31 July. So why only one?",
+    "setup": "CREATE TABLE swipes (id INTEGER, paid_at VARCHAR(16));\nINSERT INTO swipes (id, paid_at) VALUES (1, '2026-07-02 09:10'), (2, '2026-07-31 08:30'), (3, '2026-07-31 19:05'), (4, '2026-08-01 10:00');",
+    "tables": {
+      "swipes": "id | paid_at\n1 | 2026-07-02 09:10\n2 | 2026-07-31 08:30\n3 | 2026-07-31 19:05\n4 | 2026-08-01 10:00"
+    },
+    "code": "SELECT COUNT(*) AS july\nFROM swipes\nWHERE paid_at >= '2026-07-01'\n  AND paid_at <= '2026-07-31';",
+    "fix": "SELECT COUNT(*) AS july\nFROM swipes\nWHERE paid_at >= '2026-07-01'\n  AND paid_at < '2026-08-01';",
+    "output": "july\n1",
+    "explanation": "'2026-07-31 08:30' starts like '2026-07-31' but is longer, so it sorts after it: both 31 July swipes miss. Stopping before '2026-08-01' catches every time on the 31st."
+  },
+  {
+    "id": "sql-dates-005",
+    "type": "syntax",
+    "topic": "dates",
+    "level": 3,
+    "hook": "Chop a date down to its month: keep seven characters.",
+    "code": "SELECT DISTINCT\n  SUBSTRING(day, 1, 7) AS month\nFROM topups\nORDER BY month;",
+    "output": "month\n2026-07\n2026-08\n2026-09",
+    "body": "In `2026-07-15` the year is characters 1 to 4, the dash is 5, and the month is 6 and 7. So `SUBSTRING(day, 1, 7)` keeps `2026-07`: the year and the month, which still sort in time order. Every top-up in July becomes the same `2026-07`, so `DISTINCT` shows each month once."
+  },
+  {
+    "id": "sql-dates-006",
+    "type": "predict",
+    "topic": "dates",
+    "level": 3,
+    "doodle": "question",
+    "hook": "One character short. What happens to the three months?",
+    "code": "SELECT DISTINCT\n  SUBSTRING(day, 1, 6) AS month\nFROM topups;",
+    "options": [
+      "month\n2026-0",
+      "month\n2026-07\n2026-08\n2026-09",
+      "month\n2026-7\n2026-8\n2026-9",
+      "Error"
+    ],
+    "answer": "month\n2026-0",
+    "explanation": "Six characters stop after the 0 of the month: July, August and September all become '2026-0'. DISTINCT then leaves one row. A month needs all 7."
+  },
+  {
+    "id": "sql-dates-007",
+    "type": "quiz",
+    "topic": "dates",
+    "level": 3,
+    "hook": "From '2026-07-15', which one cuts out just the 15?",
+    "options": [
+      "SUBSTRING(day, 9, 2)",
+      "SUBSTRING(day, 8, 2)",
+      "SUBSTRING(day, 6, 2)",
+      "SUBSTRING(day, 1, 2)"
+    ],
+    "answer": "SUBSTRING(day, 9, 2)",
+    "explanation": "Count along: 2026 is 1 to 4, a dash, 07 is 6 and 7, another dash at 8, then 15 at 9 and 10. Start at 9, take 2. (6, 2) gives the month, '07'."
+  },
+  {
+    "id": "sql-dates-008",
+    "type": "syntax",
+    "topic": "dates",
+    "level": 3,
+    "doodle": "star",
+    "hook": "How much money came in each month? Group by the cut.",
+    "code": "SELECT SUBSTRING(day, 1, 7)\n    AS month,\n  SUM(amount) AS total\nFROM topups\nGROUP BY month\nORDER BY month;",
+    "output": "month | total\n2026-07 | 500\n2026-08 | 260\n2026-09 | 70",
+    "body": "Cut each day down to its month, then `GROUP BY` that month: all of July's top-ups fall into one group, August's into another. `SUM` adds up each group. July's four top-ups make 500; August's three, 260; September's one, 70."
+  },
+  {
+    "id": "sql-dates-009",
+    "type": "predict",
+    "topic": "dates",
+    "level": 3,
+    "hook": "Riya's top-ups per month. What does August show?",
+    "code": "SELECT SUBSTRING(day, 1, 7)\n    AS month, COUNT(*) AS times\nFROM topups\nWHERE student_id = 1\nGROUP BY month\nORDER BY month;",
+    "options": [
+      "month | times\n2026-07 | 2\n2026-09 | 1",
+      "month | times\n2026-07 | 2\n2026-08 | 0\n2026-09 | 1",
+      "month | times\n2026-07 | 2\n2026-08 | NULL\n2026-09 | 1",
+      "month | times\n2026-07 | 3"
+    ],
+    "answer": "month | times\n2026-07 | 2\n2026-09 | 1",
+    "explanation": "Riya topped up on 3 and 28 July, then 1 September. GROUP BY only makes groups from rows that exist, so August gets no row at all, not even a 0."
+  },
+  {
+    "id": "sql-dates-010",
+    "type": "predict",
+    "topic": "dates",
+    "level": 3,
+    "hook": "Meera's first and last top-up. Can MIN and MAX read text dates?",
+    "code": "SELECT MIN(day) AS first_day,\n  MAX(day) AS last_day\nFROM topups\nWHERE student_id = 3;",
+    "options": [
+      "first_day | last_day\n2026-07-03 | 2026-08-02",
+      "first_day | last_day\n2026-08-02 | 2026-07-03",
+      "first_day | last_day\n2026-07-03 | 2026-07-03",
+      "Error"
+    ],
+    "answer": "first_day | last_day\n2026-07-03 | 2026-08-02",
+    "explanation": "On text, MIN picks what sorts first and MAX what sorts last. Year-first dates sort in time order, so Meera's 3 July comes first and 2 August last."
+  },
+  {
+    "id": "sql-dates-011",
+    "type": "quiz",
+    "topic": "dates",
+    "level": 3,
+    "doodle": "question",
+    "hook": "The very first top-up: ORDER BY day, LIMIT 1. Whose comes back?",
+    "options": [
+      "Riya's or Meera's: it isn't fixed",
+      "Riya's, since her row has the smaller id",
+      "Meera's, since 200 is the bigger amount",
+      "Both, since they share the first day"
+    ],
+    "answer": "Riya's or Meera's: it isn't fixed",
+    "explanation": "Both topped up on 2026-07-03. ORDER BY day says nothing about ties, so the database may hand back either one, and LIMIT 1 keeps just one."
+  },
+  {
+    "id": "sql-dates-012",
+    "type": "syntax",
+    "topic": "dates",
+    "level": 3,
+    "note": "id breaks the tie",
+    "hook": "Two top-ups on one day? Tell the database who goes first.",
+    "code": "SELECT id, day, amount\nFROM topups\nORDER BY day, id\nLIMIT 3;",
+    "output": "id | day | amount\n1 | 2026-07-03 | 100\n2 | 2026-07-03 | 200\n3 | 2026-07-15 | 50",
+    "body": "`ORDER BY day, id` sorts by day, and only when two rows share a day does it look at `id`, which never repeats. Now 3 July always lists Riya's top-up (id 1) before Meera's (id 2), so `LIMIT` gets the same rows every time, in every database."
+  },
+  {
+    "id": "sql-dates-013",
+    "type": "order",
+    "topic": "dates",
+    "level": 3,
+    "hook": "Who topped up the most since 1 August? Build the report.",
+    "code": "SELECT student_id,\n  SUM(amount) AS total\nFROM topups\nWHERE day >= '2026-08-01'\nGROUP BY student_id\nORDER BY total DESC",
+    "output": "student_id | total\n6 | 120\n3 | 80\n1 | 70\n2 | 60",
+    "explanation": "WHERE drops July before the groups form, GROUP BY makes one group per student, and ORDER BY sorts the totals. The clauses are always written in this order."
+  },
+  {
+    "id": "sql-dates-014",
+    "type": "syntax",
+    "topic": "dates",
+    "level": 4,
+    "doodle": "idea",
+    "hook": "October had no top-ups. Make it show up anyway, with 0.",
+    "setup": "CREATE TABLE months (month VARCHAR(7));\nINSERT INTO months (month) VALUES ('2026-07'), ('2026-08'), ('2026-09'), ('2026-10');",
+    "tables": {
+      "months": "month\n2026-07\n2026-08\n2026-09\n2026-10"
+    },
+    "code": "SELECT m.month,\n  COUNT(t.id) AS times\nFROM months AS m\nLEFT JOIN topups AS t ON m.month =\n  SUBSTRING(t.day, 1, 7)\nGROUP BY m.month\nORDER BY m.month;",
+    "output": "month | times\n2026-07 | 4\n2026-08 | 3\n2026-09 | 1\n2026-10 | 0",
+    "body": "A month with no rows can't make a group. So keep a little table of the months you want, and LEFT JOIN the top-ups to it: every month stays, matched or not. October matches nothing, so its `t.id` is NULL, and `COUNT(t.id)` skips NULLs: 0."
+  },
+  {
+    "id": "sql-dates-015",
+    "type": "predict",
+    "topic": "dates",
+    "level": 4,
+    "hook": "August to October this time, adding up the money. October's total?",
+    "setup": "CREATE TABLE months (month VARCHAR(7));\nINSERT INTO months (month) VALUES ('2026-08'), ('2026-09'), ('2026-10');",
+    "tables": {
+      "months": "month\n2026-08\n2026-09\n2026-10"
+    },
+    "code": "SELECT m.month,\n  SUM(t.amount) AS total\nFROM months AS m\nLEFT JOIN topups AS t ON m.month =\n  SUBSTRING(t.day, 1, 7)\nGROUP BY m.month\nORDER BY m.month;",
+    "options": [
+      "month | total\n2026-08 | 260\n2026-09 | 70\n2026-10 | NULL",
+      "month | total\n2026-08 | 260\n2026-09 | 70\n2026-10 | 0",
+      "month | total\n2026-08 | 260\n2026-09 | 70",
+      "Error"
+    ],
+    "answer": "month | total\n2026-08 | 260\n2026-09 | 70\n2026-10 | NULL",
+    "explanation": "October's only amount is NULL, and SUM of nothing but NULLs is NULL, not 0. COUNT gives 0, SUM doesn't. Wrap it: COALESCE(SUM(t.amount), 0)."
+  },
+  {
+    "id": "sql-dates-016",
+    "type": "syntax",
+    "topic": "dates",
+    "level": 3,
+    "hook": "Five days after 28 July? Text can't count, but SQLite can.",
+    "code": "SELECT day,\n  DATE(day, '+5 days') AS later\nFROM topups\nWHERE id = 4;",
+    "output": "day | later\n2026-07-28 | 2026-08-02",
+    "body": "Text knows nothing about calendars. SQLite's `DATE` function reads `YYYY-MM-DD` text as a real date, adds 5 days, and knows July has 31, so it rolls into August. Real databases store dates in a **DATE** column, and each spells this its own way: see the heads-up.",
+    "quirk": "This is SQLite. PostgreSQL writes day + 5 on a DATE column; MySQL writes DATE_ADD(day, INTERVAL 5 DAY)."
+  },
+  {
+    "id": "sql-dates-017",
+    "type": "truefalse",
+    "topic": "dates",
+    "level": 3,
+    "hook": "Subtract one date from another, and PostgreSQL tells you the days between.",
+    "answer": "True",
+    "explanation": "On DATE values, PostgreSQL's 2 August minus 28 July is 5, a plain whole number of days. MySQL and SQLite count the gap with functions instead.",
+    "quirk": "PostgreSQL: d2 - d1. MySQL: DATEDIFF(d2, d1). SQLite: JULIANDAY(d2) - JULIANDAY(d1), which gives a decimal, 5.0."
+  },
+  {
+    "id": "sql-dates-018",
+    "type": "quiz",
+    "topic": "dates",
+    "level": 3,
+    "doodle": "tick",
+    "hook": "A real DATE column. Which finds July 2026 in all three databases?",
+    "options": [
+      "day >= '2026-07-01' AND day < '2026-08-01'",
+      "EXTRACT(MONTH FROM day) = 7",
+      "MONTH(day) = 7",
+      "STRFTIME('%m', day) = '07'"
+    ],
+    "answer": "day >= '2026-07-01' AND day < '2026-08-01'",
+    "explanation": "PostgreSQL and MySQL read 'YYYY-MM-DD' text as a date when you compare, and SQLite compares the text. The other three are each missing somewhere, and they'd match July of any year.",
+    "quirk": "EXTRACT works in PostgreSQL and MySQL, not SQLite. MONTH() is MySQL's only, STRFTIME() SQLite's only."
+  },
+  {
+    "id": "sql-dates-019",
+    "type": "truefalse",
+    "topic": "dates",
+    "level": 3,
+    "doodle": "sparkle",
+    "hook": "SELECT CURRENT_DATE gives the same answer every time you run it.",
+    "answer": "False",
+    "explanation": "CURRENT_DATE is today's date, read from the computer's clock, so tomorrow it says something else. That's why no card in this pack can show what it prints.",
+    "note": "today, every day"
+  },
+  {
+    "id": "sql-dates-020",
+    "type": "quiz",
+    "topic": "dates",
+    "level": 3,
+    "doodle": "train",
+    "hook": "A top-up at 1 am, 4 July, in Delhi. London's date?",
+    "options": [
+      "3 July: London's clocks are behind",
+      "4 July: a date is a date",
+      "5 July: London's clocks are ahead",
+      "It depends on the amount"
+    ],
+    "answer": "3 July: London's clocks are behind",
+    "explanation": "In July, London is 4 and a half hours behind India: it's 8:30 pm on 3 July there. One moment, two dates. Apps often save times on one world clock, UTC, then convert."
+  },
+  {
+    "id": "sql-dates-021",
+    "type": "predict",
+    "topic": "dates",
+    "level": 4,
+    "mood": "arcade",
+    "doodle": "game",
+    "hook": "Boss round: count, biggest and a date cut-off, month by month.",
+    "code": "SELECT SUBSTRING(day, 6, 2)\n    AS month, COUNT(*) AS ups,\n  MAX(amount) AS big\nFROM topups\nWHERE day > '2026-07-03'\nGROUP BY month\nORDER BY month;",
+    "options": [
+      "month | ups | big\n07 | 2 | 150\n08 | 3 | 120\n09 | 1 | 70",
+      "month | ups | big\n07 | 4 | 200\n08 | 3 | 120\n09 | 1 | 70",
+      "month | ups | big\n07 | 2 | 200\n08 | 3 | 260\n09 | 1 | 70",
+      "Error"
+    ],
+    "answer": "month | ups | big\n07 | 2 | 150\n08 | 3 | 120\n09 | 1 | 70",
+    "explanation": "> drops both 3 July top-ups, leaving 15 and 28 July: 2, biggest 150. August keeps all three (120 tops). (6, 2) keeps only the month number: fine while every row is 2026."
+  },
+  {
+    "id": "sql-dates-022",
+    "type": "syntax",
+    "topic": "dates",
+    "level": 3,
+    "tags": [
+      "try-it"
+    ],
+    "doodle": "rocket",
+    "hook": "Keep a spending diary and total each month yourself.",
+    "code": "CREATE TABLE diary (\n  spent_on VARCHAR(10),\n  amount INTEGER);\nINSERT INTO diary VALUES\n('2026-01-05', 120),\n('2026-01-20', 80),\n('2026-02-03', 45);\nSELECT SUBSTRING(spent_on, 1, 7)\n    AS month, SUM(amount) AS total\nFROM diary GROUP BY month\nORDER BY month;",
+    "output": "month | total\n2026-01 | 200\n2026-02 | 45",
+    "body": "Paste this into the free `sqlite3` program on a computer, or any online SQL playground. Then add your own spends, dates written year first, and run it again. Try `MAX(amount)` for each month's biggest spend, or a `WHERE` that keeps only January."
+  }
+]

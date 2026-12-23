@@ -1,0 +1,310 @@
+[
+  {
+    "id": "sql-with-001",
+    "type": "syntax",
+    "topic": "with",
+    "level": 2,
+    "doodle": "samosa",
+    "note": "name it, then use it",
+    "hook": "Give a query a name, then use it like a table.",
+    "code": "WITH snacks AS (\n  SELECT item, price\n  FROM menu\n  WHERE category = 'Snack'\n)\nSELECT MAX(price) AS top\nFROM snacks;",
+    "output": "top\n25",
+    "body": "`WITH snacks AS (...)` runs the query in brackets and calls its result **snacks**: Samosa (20) and Vada Pav (25). The query below then reads snacks like any table and finds the top price. A named step like this is called a **CTE**, short for common table expression. The name lasts for this one query only."
+  },
+  {
+    "id": "sql-with-002",
+    "type": "predict",
+    "topic": "with",
+    "level": 2,
+    "doodle": "cricket",
+    "hook": "Each team's best innings first. Then the lowest of those?",
+    "code": "WITH best AS (\n  SELECT team, MAX(runs) AS high\n  FROM matches\n  GROUP BY team\n)\nSELECT MIN(high) AS low\nFROM best;",
+    "options": [
+      "low\n133",
+      "low\n172",
+      "low\n201",
+      "Error"
+    ],
+    "answer": "low\n172",
+    "explanation": "best holds each team's top innings: Tigers 172, Kings 201, Riders 188. The lowest of those three is 172. The 133 is the lowest innings of all, but best never kept it."
+  },
+  {
+    "id": "sql-with-003",
+    "type": "syntax",
+    "topic": "with",
+    "level": 2,
+    "note": "same answer, nicer order",
+    "hook": "The plates-per-buyer subquery again, now reading top to bottom.",
+    "code": "WITH plates AS (\n  SELECT SUM(qty) AS total\n  FROM orders\n  GROUP BY student_id\n)\nSELECT AVG(total) AS avg_plates\nFROM plates;",
+    "output": "avg_plates\n3",
+    "body": "Remember averaging plates per buyer with a subquery in FROM? This is the same query, with the inner part moved up top and named **plates**. Same answer: 3. But now you read it in order: first make plates, then average it. No more reading from the inside out."
+  },
+  {
+    "id": "sql-with-004",
+    "type": "quiz",
+    "topic": "with",
+    "level": 2,
+    "doodle": "question",
+    "hook": "WITH and a FROM subquery agree. So why pick WITH?",
+    "options": [
+      "Each step gets a name and reads top to bottom",
+      "WITH finds rows a subquery misses",
+      "Only WITH can use GROUP BY",
+      "WITH keeps its result for tomorrow"
+    ],
+    "answer": "Each step gets a name and reads top to bottom",
+    "explanation": "Both give the same rows, and GROUP BY works in either. WITH just lays the steps out in order, each with a name, like a recipe. And it's gone once the query ends."
+  },
+  {
+    "id": "sql-with-005",
+    "type": "bug",
+    "topic": "with",
+    "level": 2,
+    "doodle": "chai",
+    "hook": "Only the drinks were wanted. Why is the whole menu here?",
+    "code": "WITH drinks AS (\n  SELECT item, price\n  FROM menu\n  WHERE category = 'Drink'\n)\nSELECT item FROM menu\nORDER BY price;",
+    "fix": "WITH drinks AS (\n  SELECT item, price\n  FROM menu\n  WHERE category = 'Drink'\n)\nSELECT item FROM drinks\nORDER BY price;",
+    "output": "item\nChai\nSamosa\nVada Pav\nGulab Jamun\nLassi\nMasala Dosa",
+    "explanation": "The step is named drinks, but the main query still reads menu, the full table. A step only helps if the query uses its name: FROM drinks gives just Chai and Lassi."
+  },
+  {
+    "id": "sql-with-006",
+    "type": "order",
+    "topic": "with",
+    "level": 2,
+    "hook": "Lowest Maths score, in a named step. Put it in order.",
+    "code": "WITH maths AS (\n  SELECT score\n  FROM exams\n  WHERE subject = 'Maths'\n)\nSELECT MIN(score) AS low\nFROM maths",
+    "output": "low\n70",
+    "explanation": "WITH comes first: the name, AS, then the step in brackets. The main query starts after the closing bracket and reads from maths. Arjun's 70 is the lowest Maths score."
+  },
+  {
+    "id": "sql-with-007",
+    "type": "syntax",
+    "topic": "with",
+    "level": 2,
+    "doodle": "arrow",
+    "hook": "Two steps in one WITH. The second one reads the first.",
+    "code": "WITH totals AS (\n  SELECT SUM(score) AS total\n  FROM exams GROUP BY student_id\n), big AS (\n  SELECT * FROM totals\n  WHERE total > 160\n) SELECT COUNT(*) AS n FROM big;",
+    "output": "n\n3",
+    "body": "One WITH can hold many steps, split by commas. **totals** adds up each student's two exams: 166, 151, 173, 167. **big** reads totals and keeps those over 160. The main query counts the rows in big: 3. Each step may use any step written above it."
+  },
+  {
+    "id": "sql-with-008",
+    "type": "bug",
+    "topic": "with",
+    "level": 2,
+    "note": "comma, not WITH!",
+    "hook": "Two steps, two WITHs, and the database won't even start.",
+    "code": "WITH best AS (\n  SELECT team, MAX(runs) AS high\n  FROM matches GROUP BY team\n) WITH big AS (\n  SELECT * FROM best\n  WHERE high > 180\n) SELECT COUNT(*) AS n FROM big;",
+    "fix": "WITH best AS (\n  SELECT team, MAX(runs) AS high\n  FROM matches GROUP BY team\n), big AS (\n  SELECT * FROM best\n  WHERE high > 180\n) SELECT COUNT(*) AS n FROM big;",
+    "error": "syntax error",
+    "explanation": "One WITH holds every step. After the first step's bracket, a comma brings in the next: `), big AS (`. With that, it finds 2 teams whose best beat 180: Kings and Riders."
+  },
+  {
+    "id": "sql-with-009",
+    "type": "truefalse",
+    "topic": "with",
+    "level": 3,
+    "hook": "A WITH step can be read twice in the same query.",
+    "answer": "True",
+    "explanation": "A step acts like a table, so the query may read it as often as it likes, even join it to itself. A subquery in FROM would have to be written out twice.",
+    "proof": "WITH pune AS (SELECT id FROM students WHERE city = 'Pune') SELECT COUNT(*) = 4 FROM pune AS a CROSS JOIN pune AS b;"
+  },
+  {
+    "id": "sql-with-010",
+    "type": "predict",
+    "topic": "with",
+    "level": 2,
+    "hook": "Can the next query use the same WITH step?",
+    "code": "WITH drinks AS (\n  SELECT * FROM menu\n  WHERE category = 'Drink'\n)\nSELECT item FROM drinks;\nSELECT MAX(price) AS dearest\nFROM drinks;",
+    "options": [
+      "dearest\n40",
+      "dearest\n60",
+      "dearest\n15",
+      "Error"
+    ],
+    "answer": "Error",
+    "error": "unknown table",
+    "explanation": "A WITH step belongs to the one query it's written on. The semicolon ends that query, and drinks vanishes with it, so the second query finds no table called drinks."
+  },
+  {
+    "id": "sql-with-011",
+    "type": "quiz",
+    "topic": "with",
+    "level": 2,
+    "doodle": "idea",
+    "hook": "Keep the drinks step for every future query. How?",
+    "options": [
+      "Save it as a view with CREATE VIEW",
+      "End the WITH with a semicolon",
+      "Give the WITH step a longer name"
+    ],
+    "answer": "Save it as a view with CREATE VIEW",
+    "explanation": "A WITH vanishes after its query. CREATE VIEW stores the query itself in the database under a name, so any later query can read it like a table."
+  },
+  {
+    "id": "sql-with-012",
+    "type": "syntax",
+    "topic": "with",
+    "level": 2,
+    "doodle": "star",
+    "note": "a saved question",
+    "hook": "Save a query for good, and it behaves like a table.",
+    "code": "CREATE VIEW toppers AS\nSELECT name, marks\nFROM students\nWHERE marks > 80;\nSELECT *\nFROM toppers;",
+    "output": "name | marks\nRiya | 82\nMeera | 91\nDev | 88",
+    "body": "`CREATE VIEW toppers AS` saves the query after it in the database, under the name toppers. A saved query like this is a **view**. From then on, `FROM toppers` works like any table: in this query, tomorrow, or next month. The name stays until you drop it."
+  },
+  {
+    "id": "sql-with-013",
+    "type": "predict",
+    "topic": "with",
+    "level": 2,
+    "doodle": "train",
+    "hook": "Only the Delhi students among the toppers. Who's left?",
+    "code": "CREATE VIEW toppers AS\nSELECT name, city\nFROM students\nWHERE marks > 80;\nSELECT name\nFROM toppers\nWHERE city = 'Delhi';",
+    "options": [
+      "name\nDev",
+      "name\nArjun\nDev",
+      "name",
+      "Error"
+    ],
+    "answer": "name\nDev",
+    "explanation": "toppers holds Riya, Meera and Dev, the ones over 80. Of those, only Dev lives in Delhi. Arjun is from Delhi too, but his 67 kept him out of the view."
+  },
+  {
+    "id": "sql-with-014",
+    "type": "syntax",
+    "topic": "with",
+    "level": 2,
+    "hook": "Hide a whole JOIN behind one short name.",
+    "code": "CREATE VIEW sales AS\nSELECT m.item, o.qty\nFROM orders AS o\nJOIN menu AS m\nON m.id = o.item_id;\nSELECT item FROM sales\nWHERE qty > 2;",
+    "output": "item\nVada Pav",
+    "body": "The view **sales** does the JOIN, so its rows show dish names, not item numbers. Anyone can now ask about sales in two short lines and never write that JOIN again. Here, Kabir's 3 Vada Pav is the only order bigger than 2."
+  },
+  {
+    "id": "sql-with-015",
+    "type": "predict",
+    "topic": "with",
+    "level": 2,
+    "note": "not a copy!",
+    "hook": "Kabir's marks go up after the view was made. Is he in?",
+    "code": "CREATE VIEW toppers AS\nSELECT name FROM students\nWHERE marks > 80;\nUPDATE students\nSET marks = 85\nWHERE name = 'Kabir';\nSELECT * FROM toppers;",
+    "options": [
+      "name\nRiya\nMeera\nDev",
+      "name\nRiya\nMeera\nKabir\nDev",
+      "name\nKabir",
+      "Error"
+    ],
+    "answer": "name\nRiya\nMeera\nKabir\nDev",
+    "explanation": "A view keeps its query, not its rows. Every read runs the query afresh, so Kabir's new 85 counts, and he joins Riya, Meera and Dev."
+  },
+  {
+    "id": "sql-with-016",
+    "type": "quiz",
+    "topic": "with",
+    "level": 2,
+    "doodle": "book",
+    "hook": "What does the database actually keep for a view?",
+    "options": [
+      "Just its query, run again on every read",
+      "A copy of the rows it first showed",
+      "Both the query and a copy of its rows"
+    ],
+    "answer": "Just its query, run again on every read",
+    "explanation": "A view is a saved SELECT. Its rows are worked out from the real tables every time, so it takes almost no space and is never out of date.",
+    "body": "PostgreSQL also has *materialized* views, made with `CREATE MATERIALIZED VIEW`. Those do keep a copy of the rows, and you refresh it yourself with `REFRESH MATERIALIZED VIEW`. MySQL and SQLite don't have them. A plain view, the kind this topic uses, never stores rows."
+  },
+  {
+    "id": "sql-with-017",
+    "type": "predict",
+    "topic": "with",
+    "level": 2,
+    "hook": "Drop the toppers view. How many students are left?",
+    "code": "CREATE VIEW toppers AS\nSELECT name\nFROM students\nWHERE marks > 80;\nDROP VIEW toppers;\nSELECT COUNT(*) AS students_left\nFROM students;",
+    "options": [
+      "students_left\n6",
+      "students_left\n3",
+      "students_left\n0",
+      "Error"
+    ],
+    "answer": "students_left\n6",
+    "explanation": "DROP VIEW throws away the saved query and nothing else. The view never held rows of its own, so all six students are still in their table."
+  },
+  {
+    "id": "sql-with-018",
+    "type": "syntax",
+    "topic": "with",
+    "level": 3,
+    "doodle": "squiggle",
+    "note": "stops at 5",
+    "hook": "Count from 1 to 5 with a step that reads itself.",
+    "code": "WITH RECURSIVE nums (n) AS (\n  SELECT 1\n  UNION ALL\n  SELECT n + 1 FROM nums\n  WHERE n < 5\n)\nSELECT n FROM nums ORDER BY n;",
+    "output": "n\n1\n2\n3\n4\n5",
+    "body": "**RECURSIVE** lets a step read its own rows. `(n)` names its one column. `SELECT 1` makes the first row. Then the part after UNION ALL runs again and again on the row just made: 1 gives 2, 2 gives 3. Once n is 5, `WHERE n < 5` lets nothing through, and it stops."
+  },
+  {
+    "id": "sql-with-019",
+    "type": "predict",
+    "topic": "with",
+    "level": 3,
+    "hook": "Same counter, but it jumps by 2. Where does it stop?",
+    "code": "WITH RECURSIVE nums (n) AS (\n  SELECT 1\n  UNION ALL\n  SELECT n + 2 FROM nums\n  WHERE n < 5\n)\nSELECT n FROM nums ORDER BY n;",
+    "options": [
+      "n\n1\n3\n5",
+      "n\n1\n3",
+      "n\n1\n3\n5\n7",
+      "n\n2\n4"
+    ],
+    "answer": "n\n1\n3\n5",
+    "explanation": "WHERE checks the row it builds from, not the new one. 1 gives 3, 3 gives 5. Then 5 < 5 is false, so nothing comes after 5, and 7 never appears."
+  },
+  {
+    "id": "sql-with-020",
+    "type": "quiz",
+    "topic": "with",
+    "level": 3,
+    "doodle": "question",
+    "hook": "Delete the WHERE n < 5 line. What does the counter do?",
+    "options": [
+      "Keeps counting, with nothing to stop it",
+      "Stops at 5 anyway",
+      "Returns only the first row, 1",
+      "Refuses to start"
+    ],
+    "answer": "Keeps counting, with nothing to stop it",
+    "explanation": "Each round adds one more row, and nothing says stop. PostgreSQL and SQLite keep going until you cancel or memory runs out. MySQL halts it with an error after about 1,000 rounds.",
+    "body": "So every recursive step needs a stop: a WHERE that, sooner or later, lets no row through. Check it before you run the query."
+  },
+  {
+    "id": "sql-with-021",
+    "type": "predict",
+    "topic": "with",
+    "level": 3,
+    "mood": "arcade",
+    "doodle": "game",
+    "hook": "Boss round: whose worst innings beats every other team's worst?",
+    "code": "WITH worst AS (\n  SELECT team, MIN(runs) AS low\n  FROM matches GROUP BY team\n), best AS (\n  SELECT MAX(low) AS hi FROM worst\n) SELECT team FROM worst\nJOIN best ON low = hi;",
+    "options": [
+      "team\nTigers",
+      "team\nKings",
+      "team\nRiders",
+      "Error"
+    ],
+    "answer": "team\nTigers",
+    "explanation": "worst holds each team's lowest innings: Tigers 149, Kings 145, Riders 133. best takes the highest of those, 149. The JOIN keeps the team whose low matches it: Tigers."
+  },
+  {
+    "id": "sql-with-022",
+    "type": "syntax",
+    "topic": "with",
+    "level": 2,
+    "tags": [
+      "try-it"
+    ],
+    "doodle": "rocket",
+    "hook": "Total up a bill in steps, in a real database.",
+    "code": "CREATE TABLE bill\n(dish VARCHAR(30), cost INTEGER);\nINSERT INTO bill VALUES\n('Idli', 40), ('Chai', 15),\n('Idli', 40), ('Dosa', 70),\n('Chai', 15);\nWITH totals AS (\n  SELECT dish, SUM(cost) AS spent\n  FROM bill GROUP BY dish\n)\nSELECT * FROM totals\nWHERE spent > 50 ORDER BY dish;",
+    "output": "dish | spent\nDosa | 70\nIdli | 80",
+    "body": "Paste this into the free `sqlite3` program on a computer, or any online SQL playground. totals adds up each dish: Idli 80, Dosa 70, Chai 30. The main query keeps the ones over 50. Then play: add a second step after a comma, or save totals as a view and query it twice."
+  }
+]

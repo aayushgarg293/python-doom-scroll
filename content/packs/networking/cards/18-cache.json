@@ -1,0 +1,217 @@
+[
+  {
+    "id": "net-cache-001",
+    "type": "quiz",
+    "topic": "cache",
+    "level": 3,
+    "hook": "The chai shop's page appears instantly. Where did it come from?",
+    "options": [
+      "Your browser kept a copy",
+      "The server got bigger",
+      "The page got smaller"
+    ],
+    "answer": "Your browser kept a copy",
+    "explanation": "The browser saved the page the first time, so it can show that copy without waiting for the whole trip again.",
+    "body": "A **cache** is a store of copies kept to be used again. You met one in DNS; your browser keeps one for whole pages, and so do many servers along the way.",
+    "source": "RFC 9111, section 1 (a cache stores responses to reuse them, cutting delay and traffic)"
+  },
+  {
+    "id": "net-cache-002",
+    "type": "predict",
+    "topic": "cache",
+    "level": 3,
+    "hook": "A cache as a dictionary. How often does it ask the server?",
+    "code": "cache = {}\nasks = 0\nfor visit in range(3):\n    if \"/menu\" not in cache:\n        asks += 1\n        cache[\"/menu\"] = \"page\"\nprint(asks)",
+    "options": [
+      "0",
+      "1",
+      "3"
+    ],
+    "answer": "1",
+    "explanation": "The first visit misses and asks the server, then saves the page. Visits two and three find it in the dictionary: hits, no asking.",
+    "body": "A **hit** means the copy was there; a **miss** means asking the server and saving what comes back."
+  },
+  {
+    "id": "net-cache-003",
+    "type": "quiz",
+    "topic": "cache",
+    "level": 3,
+    "hook": "The shop sends today's special. How long may you reuse it?",
+    "files": {
+      "request.txt": "GET /specials HTTP/1.1\nHost: chai.example\n\n",
+      "response.txt": "HTTP/1.1 200 OK\nContent-Length: 22\nETag: \"v7\"\nCache-Control: max-age=60\n\nToday: masala chai 18\n"
+    },
+    "options": [
+      "60 seconds",
+      "60 minutes",
+      "22 seconds",
+      "Forever"
+    ],
+    "answer": "60 seconds",
+    "explanation": "Cache-Control: max-age=60 says the copy stays fresh for 60 seconds. After that, the browser must check before using it.",
+    "body": "This is the chai shop's real reply (its `Date`, `Server` and `Content-Type` lines hidden to fit). Content-Length, 22, counts bytes, not seconds.",
+    "proof": "from netlab import replay\nreply = replay(hide=[\"Server\", \"Content-Type\"])\nfor line in reply.splitlines():\n    if line.startswith(\"Cache-Control:\"):\n        print(line.split(\"=\")[1], \"seconds\")",
+    "source": "RFC 9111, section 5.2.2.1 (max-age, in seconds)"
+  },
+  {
+    "id": "net-cache-004",
+    "type": "predict",
+    "topic": "cache",
+    "level": 3,
+    "hook": "The copy is 75 seconds old, max-age is 60. Now what?",
+    "code": "max_age = 60\nage = 75\nif age < max_age:\n    print(\"use the copy\")\nelse:\n    print(\"ask the server\")",
+    "options": [
+      "use the copy",
+      "ask the server",
+      "Error"
+    ],
+    "answer": "ask the server",
+    "explanation": "A copy is fresh only while its age is under max-age. At 75 seconds it's stale, so the browser checks with the server first.",
+    "source": "RFC 9111, section 4.2 (fresh while the freshness lifetime exceeds the age)"
+  },
+  {
+    "id": "net-cache-005",
+    "type": "quiz",
+    "topic": "cache",
+    "level": 3,
+    "hook": "The reply says ETag: \"v7\". What is that tag for?",
+    "options": [
+      "Naming this version of the page",
+      "Counting the shop's visitors",
+      "Locking the page with a password"
+    ],
+    "answer": "Naming this version of the page",
+    "explanation": "An ETag (entity tag) is a label for one version of a page. When the page changes, the server gives it a new tag.",
+    "source": "RFC 9110, section 8.8.3 (ETag: a validator that tells versions apart)"
+  },
+  {
+    "id": "net-cache-006",
+    "type": "quiz",
+    "topic": "cache",
+    "level": 3,
+    "hook": "The special hasn't changed. You ask with tag \"v7\". What comes back?",
+    "files": {
+      "request.txt": "GET /specials HTTP/1.1\nHost: chai.example\nIf-None-Match: \"v7\"\n\n"
+    },
+    "options": [
+      "304 Not Modified",
+      "200 OK",
+      "404 Not Found"
+    ],
+    "answer": "304 Not Modified",
+    "explanation": "If-None-Match sends your tag back. It still matches, so the shop answers 304 Not Modified: nothing has changed.",
+    "body": "`If-None-Match` means \"send the page only if its tag isn't this one\".",
+    "proof": "from netlab import exchange\nask = open(\"request.txt\").read()\nreply = exchange(ask, hide=[\"Server\"])\nprint(reply.splitlines()[0][9:])",
+    "source": "RFC 9110, sections 13.1.2 (If-None-Match) and 15.4.5 (304)"
+  },
+  {
+    "id": "net-cache-007",
+    "type": "truefalse",
+    "topic": "cache",
+    "level": 3,
+    "hook": "A 304 reply sends the page to you all over again.",
+    "answer": "False",
+    "explanation": "A 304 is only a status line and headers, with no body. The browser shows the copy it already has, so far fewer bytes travel.",
+    "proof": "from netlab import exchange\nask = \"GET /specials HTTP/1.1\\nHost: chai.example\\n\"\nask += \"If-None-Match: \\\"v7\\\"\\n\\n\"\nreply = exchange(ask)\nassert reply.startswith(\"HTTP/1.1 304\")\nprint(reply.split(\"\\n\\n\", 1)[1] != \"\")",
+    "source": "RFC 9110, section 15.4.5 (a 304 response cannot contain content)"
+  },
+  {
+    "id": "net-cache-008",
+    "type": "truefalse",
+    "topic": "cache",
+    "level": 3,
+    "hook": "Shop is on \"v7\". Asking with \"v6\" gets the whole page.",
+    "files": {
+      "request.txt": "GET /specials HTTP/1.1\nHost: chai.example\nIf-None-Match: \"v6\"\n\n"
+    },
+    "answer": "True",
+    "explanation": "Your tag \"v6\" doesn't match the shop's \"v7\", so it answers 200 OK with the whole new page and its new tag.",
+    "proof": "from netlab import exchange\nreply = exchange(open(\"request.txt\").read())\nfresh = reply.startswith(\"HTTP/1.1 200\")\npage = \"\\n\\nToday: masala chai 18\\n\"\nprint(fresh and 'ETag: \"v7\"' in reply\n      and reply.endswith(page))",
+    "source": "RFC 9110, section 13.1.2 (If-None-Match)"
+  },
+  {
+    "id": "net-cache-009",
+    "type": "bug",
+    "topic": "cache",
+    "level": 3,
+    "hook": "This cache never remembers anything. Find the slip.",
+    "code": "cache = {}\ndef get(path):\n    if path in cache:\n        return \"hit\"\n    cache[\"path\"] = \"page\"\n    return \"miss\"\nprint(get(\"/menu\"), get(\"/menu\"))",
+    "fix": "cache = {}\ndef get(path):\n    if path in cache:\n        return \"hit\"\n    cache[path] = \"page\"\n    return \"miss\"\nprint(get(\"/menu\"), get(\"/menu\"))",
+    "output": "miss miss",
+    "explanation": "The quotes make \"path\" the word itself, so the copy is saved under the wrong key. Without quotes it's saved as \"/menu\", and the second visit hits."
+  },
+  {
+    "id": "net-cache-010",
+    "type": "order",
+    "topic": "cache",
+    "level": 3,
+    "hook": "Fetch, keep, check again: tap the cache's story in order.",
+    "code": "steps = [\"get page and ETag\"]\nsteps.append(\"keep a copy\")\nsteps.append(\"copy goes stale\")\nsteps.append(\"ask with the tag\")\nsteps.append(\"304: reuse copy\")\nprint(\"\\n\".join(steps))",
+    "output": "get page and ETag\nkeep a copy\ncopy goes stale\nask with the tag\n304: reuse copy",
+    "explanation": "You need the page and its tag before you can keep them, and a copy goes stale before you check. Only then does the server say 304.",
+    "source": "RFC 9111, sections 4.2 (freshness) and 4.3 (validation)"
+  },
+  {
+    "id": "net-cache-011",
+    "type": "quiz",
+    "topic": "cache",
+    "level": 3,
+    "hook": "The special changed, but you still see the old one. Why?",
+    "options": [
+      "Your browser is showing its saved copy",
+      "The shop's server is broken",
+      "Your screen is too small"
+    ],
+    "answer": "Your browser is showing its saved copy",
+    "explanation": "While a copy is fresh, the browser uses it without asking. A hard refresh skips the copy and asks the server.",
+    "source": "RFC 9111, section 4.2 (fresh copies are reused); MDN Web Docs, \"HTTP caching\" (reload and force reload)"
+  },
+  {
+    "id": "net-cache-012",
+    "type": "quiz",
+    "topic": "cache",
+    "level": 3,
+    "hook": "Why does a big site keep copies all over the world?",
+    "options": [
+      "So you get files from a nearby server",
+      "So each country sees other prices",
+      "Because one server can't hold a photo"
+    ],
+    "answer": "So you get files from a nearby server",
+    "explanation": "That's a CDN, a content delivery network: copies of pictures, videos and pages on servers close to people. Shorter trips mean faster pages.",
+    "source": "MDN Web Docs glossary, \"CDN\" (servers in many places hold copies, and the one closest to you answers)"
+  },
+  {
+    "id": "net-cache-013",
+    "type": "predict",
+    "topic": "cache",
+    "level": 3,
+    "hook": "Through fibre: how many ms does a nearby copy save?",
+    "code": "fibre = 200  # km per ms\nfar = 2 * 6000 / fibre\nnear = 2 * 100 / fibre\nprint(far - near)",
+    "options": [
+      "1.0",
+      "59.0",
+      "60.0",
+      "5900.0"
+    ],
+    "answer": "59.0",
+    "explanation": "The server 6,000 km away takes 60 ms there and back; a CDN copy 100 km away takes 1 ms. That saves 59 ms on every round trip.",
+    "source": "Light in optical fibre travels at about two-thirds of its speed in a vacuum (about 200,000 km per second)",
+    "body": "Same rule as Mumbai to London: about 200 km per millisecond in fibre, there and back. A copy nearby cuts the trip, and the saving repeats on every round trip."
+  },
+  {
+    "id": "net-cache-014",
+    "type": "quiz",
+    "topic": "cache",
+    "level": 3,
+    "hook": "Which of these should a cache never keep a copy of?",
+    "options": [
+      "Your bank balance",
+      "The site's logo",
+      "A public photo of a cat"
+    ],
+    "answer": "Your bank balance",
+    "explanation": "It's private and changes all the time. A server can send Cache-Control: no-store, which tells every cache not to keep it.",
+    "source": "RFC 9111, section 5.2.2.5 (no-store)"
+  }
+]

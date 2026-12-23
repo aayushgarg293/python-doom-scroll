@@ -1,0 +1,272 @@
+{
+  "id": "networking",
+  "name": "Networking",
+  "tagline": "How the internet really works, from IP to HTTPS",
+  "colors": [
+    "peacock",
+    "mint",
+    "neel"
+  ],
+  "runner": "python",
+  "proofHelpers": "proofs",
+  "sourceRequired": true,
+  "idPrefix": "net-",
+  "sprinkleEvery": 5,
+  "topics": [
+    {
+      "id": "network",
+      "title": "What a network is",
+      "order": 1,
+      "colors": [
+        "peacock",
+        "haldi",
+        "gulabi"
+      ]
+    },
+    {
+      "id": "binary",
+      "title": "Bits, bytes & binary",
+      "order": 2,
+      "colors": [
+        "neel",
+        "mint",
+        "gulabi"
+      ]
+    },
+    {
+      "id": "ip",
+      "title": "IP addresses",
+      "order": 3,
+      "colors": [
+        "cobalt",
+        "haldi",
+        "mint"
+      ]
+    },
+    {
+      "id": "subnets",
+      "title": "Subnets & CIDR",
+      "order": 4,
+      "colors": [
+        "sindoor",
+        "peacock",
+        "haldi"
+      ]
+    },
+    {
+      "id": "ports",
+      "title": "Ports & sockets",
+      "order": 5,
+      "colors": [
+        "gulabi",
+        "neel",
+        "mint"
+      ]
+    },
+    {
+      "id": "tcpudp",
+      "title": "TCP & UDP",
+      "order": 6,
+      "colors": [
+        "haldi",
+        "cobalt",
+        "sindoor"
+      ]
+    },
+    {
+      "id": "dns",
+      "title": "DNS",
+      "order": 7,
+      "colors": [
+        "mint",
+        "neel",
+        "gulabi"
+      ]
+    },
+    {
+      "id": "http",
+      "title": "HTTP & status codes",
+      "order": 8,
+      "colors": [
+        "peacock",
+        "gulabi",
+        "haldi"
+      ]
+    },
+    {
+      "id": "https",
+      "title": "HTTPS & TLS",
+      "order": 9,
+      "colors": [
+        "neel",
+        "mint",
+        "sindoor"
+      ]
+    },
+    {
+      "id": "routing",
+      "title": "Routing & NAT",
+      "order": 10,
+      "colors": [
+        "cobalt",
+        "gulabi",
+        "mint"
+      ]
+    },
+    {
+      "id": "wifi",
+      "title": "Wi-Fi & Ethernet",
+      "order": 11,
+      "colors": [
+        "haldi",
+        "peacock",
+        "neel"
+      ]
+    },
+    {
+      "id": "tools",
+      "title": "ping, traceroute & curl",
+      "order": 12,
+      "colors": [
+        "ink",
+        "haldi",
+        "mint"
+      ]
+    },
+    {
+      "id": "url",
+      "title": "Type a URL, press Enter",
+      "order": 13,
+      "colors": [
+        "sindoor",
+        "cobalt",
+        "haldi"
+      ]
+    },
+    {
+      "id": "speed",
+      "title": "Speed: bandwidth & latency",
+      "order": 14,
+      "colors": [
+        "neel",
+        "haldi",
+        "mint"
+      ]
+    },
+    {
+      "id": "api",
+      "title": "APIs & JSON",
+      "order": 15,
+      "colors": [
+        "gulabi",
+        "cobalt",
+        "haldi"
+      ]
+    },
+    {
+      "id": "email",
+      "title": "Email",
+      "order": 16,
+      "colors": [
+        "sindoor",
+        "peacock",
+        "mint"
+      ]
+    },
+    {
+      "id": "safety",
+      "title": "Firewalls, VPNs & staying safe",
+      "order": 17,
+      "colors": [
+        "ink",
+        "gulabi",
+        "cobalt"
+      ]
+    },
+    {
+      "id": "cache",
+      "title": "Caching & CDNs",
+      "order": 18,
+      "colors": [
+        "mint",
+        "sindoor",
+        "neel"
+      ]
+    },
+    {
+      "id": "encoding",
+      "title": "Encoding & compression",
+      "order": 19,
+      "colors": [
+        "haldi",
+        "cobalt",
+        "gulabi"
+      ]
+    },
+    {
+      "id": "hashes",
+      "title": "Hashes, passwords & keys",
+      "order": 20,
+      "colors": [
+        "peacock",
+        "ink",
+        "haldi"
+      ]
+    },
+    {
+      "id": "chat",
+      "title": "Build a tiny chat server",
+      "order": 21,
+      "colors": [
+        "cobalt",
+        "mint",
+        "sindoor"
+      ]
+    }
+  ],
+  "sprinkleTopics": [
+    {
+      "id": "history",
+      "title": "Internet stories",
+      "colors": [
+        "cobalt",
+        "sindoor"
+      ],
+      "mood": "zine"
+    }
+  ],
+  "series": [
+    {
+      "id": "url",
+      "title": "Type a URL, press Enter"
+    },
+    {
+      "id": "chat",
+      "title": "Build a tiny chat server"
+    }
+  ],
+  "cardFiles": [
+    "cards/01-network.json",
+    "cards/02-binary.json",
+    "cards/03-ip.json",
+    "cards/04-subnets.json",
+    "cards/05-ports.json",
+    "cards/06-tcpudp.json",
+    "cards/07-dns.json",
+    "cards/08-http.json",
+    "cards/09-https.json",
+    "cards/10-routing.json",
+    "cards/11-wifi.json",
+    "cards/12-tools.json",
+    "cards/13-url.json",
+    "cards/14-speed.json",
+    "cards/15-api.json",
+    "cards/16-email.json",
+    "cards/17-safety.json",
+    "cards/18-cache.json",
+    "cards/19-encoding.json",
+    "cards/20-hashes.json",
+    "cards/21-chat.json",
+    "cards/history.json"
+  ]
+}
