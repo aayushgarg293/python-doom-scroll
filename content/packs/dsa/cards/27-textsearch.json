@@ -1,1 +1,373 @@
-[]
+[
+  {
+    "id": "dsa-textsearch-001",
+    "type": "syntax",
+    "topic": "textsearch",
+    "level": 2,
+    "hook": "Python can already find a word in a sentence. Three ways.",
+    "code": "text = \"tea, chai, more chai\"\nprint(\"chai\" in text)\nprint(text.find(\"chai\"))\nprint(text.find(\"coffee\"))\nprint(text.count(\"chai\"))",
+    "output": "True\n5\n-1\n2",
+    "body": "`in` answers yes or no. `find` gives the index where the word first starts, or -1 if it's missing. `count` says how many times it appears. In an interview it's fine to say \"in real code I'd use `in`\". Then comes the real question: how does it work inside?"
+  },
+  {
+    "id": "dsa-textsearch-002",
+    "type": "predict",
+    "topic": "textsearch",
+    "level": 2,
+    "hook": "How many times does ana sit inside banana?",
+    "code": "fruit = \"banana\"\nprint(fruit.count(\"ana\"))",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "0"
+    ],
+    "answer": "1",
+    "explanation": "count jumps past each match it finds, so the second ana, which shares the middle a, is skipped. Trying every start by hand finds both, at 1 and 3.",
+    "note": "overlaps don't count"
+  },
+  {
+    "id": "dsa-textsearch-003",
+    "type": "predict",
+    "topic": "textsearch",
+    "level": 2,
+    "hook": "find gives the first Asha. How do you reach the second?",
+    "code": "team = \"Asha, Ravi, Asha\"\nat = team.find(\"Asha\")\nprint(team.find(\"Asha\", at + 1))",
+    "options": [
+      "12",
+      "0",
+      "-1",
+      "11"
+    ],
+    "answer": "12",
+    "explanation": "find's second number says where to start looking. Starting one past the first Asha skips it, and the next one begins at index 12."
+  },
+  {
+    "id": "dsa-textsearch-004",
+    "type": "syntax",
+    "topic": "textsearch",
+    "level": 2,
+    "hook": "Find a word by hand: try every starting spot.",
+    "code": "text, word = \"goa to agra\", \"agra\"\nn, m = len(text), len(word)\nfor i in range(n - m + 1):\n    if text[i:i + m] == word:\n        print(\"found at\", i)",
+    "output": "found at 7",
+    "body": "Line the word up at each start `i` and compare its m letters (the slice comparison stops at the first difference). There are `n - m + 1` starts: the last one leaves room for exactly m letters. Up to m checks at about n starts makes this **O(n × m)** in the worst case."
+  },
+  {
+    "id": "dsa-textsearch-005",
+    "type": "bug",
+    "topic": "textsearch",
+    "level": 3,
+    "hook": "goa sits right at the end. This search never sees it.",
+    "code": "text, word = \"tea in goa\", \"goa\"\nn, m = len(text), len(word)\nspots = []\nfor i in range(n - m):\n    if text[i:i + m] == word:\n        spots.append(i)\nprint(spots)",
+    "fix": "text, word = \"tea in goa\", \"goa\"\nn, m = len(text), len(word)\nspots = []\nfor i in range(n - m + 1):\n    if text[i:i + m] == word:\n        spots.append(i)\nprint(spots)",
+    "output": "[]",
+    "explanation": "With n = 10 and m = 3 the last start is 7, but range(7) stops at 6. The + 1 keeps the last window, and goa is found at 7.",
+    "note": "the last window counts"
+  },
+  {
+    "id": "dsa-textsearch-006",
+    "type": "order",
+    "topic": "textsearch",
+    "level": 3,
+    "hook": "Rebuild Python's find by hand. Tap the lines in order.",
+    "code": "def find(text, word):\n    n, m = len(text), len(word)\n    for i in range(n - m + 1):\n        if text[i:i + m] == word:\n            return i\n    return -1\nprint(find(\"off to puri\", \"puri\"))",
+    "output": "7",
+    "explanation": "Return the first start that matches; only after every start fails does it return -1, just like text.find. Worst case O(n × m)."
+  },
+  {
+    "id": "dsa-textsearch-007",
+    "type": "predict",
+    "topic": "textsearch",
+    "level": 3,
+    "hook": "Search for aab in aaaaaaab. How many letter checks?",
+    "files": {
+      "steps.py": "def compare(a, b):\n    steps = 0\n    for x, y in zip(a, b):\n        steps += 1\n        if x != y:\n            break\n    return steps\n"
+    },
+    "code": "from steps import compare\ntext, word = \"aaaaaaab\", \"aab\"\nm, total = len(word), 0\nfor i in range(len(text) - m + 1):\n    part = text[i:i + m]\n    total += compare(part, word)\nprint(total)",
+    "options": [
+      "18",
+      "6",
+      "8",
+      "3"
+    ],
+    "answer": "18",
+    "explanation": "Every start almost matches, so all 6 starts check all 3 letters: 6 × 3 = 18. That's the worst case, about n × m, O(n × m).",
+    "body": "`compare` counts how many letters it looks at before it knows. Ordinary text usually differs at the first or second letter, so the plain search is quick in practice. Long runs of the same letter, like DNA or `aaaa…ab`, are what make it slow."
+  },
+  {
+    "id": "dsa-textsearch-008",
+    "type": "syntax",
+    "topic": "textsearch",
+    "level": 3,
+    "hook": "Turn a whole word into one number. Then compare numbers.",
+    "files": {
+      "sumhash.py": "def h(s):\n    return sum(ord(c) for c in s)\n"
+    },
+    "code": "from sumhash import h\nprint(h(\"ai\"), h(\"ch\"))\nprint(h(\"chai\"))",
+    "output": "202 203\n405",
+    "body": "A **hash** turns text into a number, like the one a dict uses to pick a shelf (topic 4). This tiny one just adds the letters' codes from `ord`. Comparing two numbers is one step; comparing two words is up to m. That's the idea behind the Rabin–Karp search."
+  },
+  {
+    "id": "dsa-textsearch-009",
+    "type": "syntax",
+    "topic": "textsearch",
+    "level": 3,
+    "hook": "Slide one letter along without adding everything up again.",
+    "files": {
+      "sumhash.py": "def h(s):\n    return sum(ord(c) for c in s)\n"
+    },
+    "code": "from sumhash import h\ntext, m = \"chai\", 2\nnow = h(text[:m])\nnow += ord(text[m]) - ord(text[0])\nprint(now, h(text[1:m + 1]))",
+    "output": "201 201",
+    "body": "Moving the window from ch to ha, take away the letter that leaves (c) and add the one that arrives (a). That's two steps however long the window is: a **rolling hash**. Sliding it over the whole text costs O(n + m) instead of O(n × m)."
+  },
+  {
+    "id": "dsa-textsearch-010",
+    "type": "truefalse",
+    "topic": "textsearch",
+    "level": 3,
+    "hook": "Rebuild each window's hash from scratch, and the speed-up is gone.",
+    "answer": "True",
+    "explanation": "Adding up m letters for each of about n windows is O(n × m) again, no better than comparing letters. Rolling it is O(1) a step."
+  },
+  {
+    "id": "dsa-textsearch-011",
+    "type": "predict",
+    "topic": "textsearch",
+    "level": 3,
+    "hook": "Hunting for ai inside india. What does the hash say?",
+    "files": {
+      "sumhash.py": "def h(s):\n    return sum(ord(c) for c in s)\n"
+    },
+    "code": "from sumhash import h\ntext, word = \"india\", \"ai\"\ngoal, m = h(word), len(word)\nfor i in range(len(text) - m + 1):\n    if h(text[i:i + m]) == goal:\n        print(\"match at\", i)\nprint(word in text)",
+    "options": [
+      "match at 3\nFalse",
+      "False",
+      "match at 3\nTrue",
+      "match at 4\nFalse"
+    ],
+    "answer": "match at 3\nFalse",
+    "explanation": "i + a and a + i add up to the same 202, so the window ia shares ai's number. A matching hash only means \"maybe\": check the letters before you say found.",
+    "body": "Real Rabin–Karp hashes weigh each letter by its place, so ia and ai get different numbers. But there are far more possible windows than numbers in the range, so two different windows can still clash. That's why every hash match is checked letter by letter.",
+    "note": "same number, different words"
+  },
+  {
+    "id": "dsa-textsearch-012",
+    "type": "quiz",
+    "topic": "textsearch",
+    "level": 3,
+    "hook": "Find any 10-letter piece that shows up twice. Best plan?",
+    "options": [
+      "Roll a hash, keep a set",
+      "Compare every pair of pieces",
+      "Call count on every piece",
+      "Sort the letters first"
+    ],
+    "answer": "Roll a hash, keep a set",
+    "explanation": "Each window's number rolls in O(1) and a set spots a repeat in O(1), so about O(n), checking letters on a match. Every pair is O(n² × m).",
+    "body": "The interview cue for a rolling hash: lots of windows of one length, as in \"repeated piece\" questions or searching for many words of the same length at once. For one word in one text, just use `in`."
+  },
+  {
+    "id": "dsa-textsearch-013",
+    "type": "trace",
+    "topic": "textsearch",
+    "level": 3,
+    "hook": "How much of abab's start is also its end?",
+    "files": {
+      "border.py": "def border(s):\n    best = 0\n    for k in range(1, len(s)):\n        if s[:k] == s[-k:]:\n            best = k\n    return best\n"
+    },
+    "code": "from border import border\np = \"abab\"\ntable = []\nfor i in range(len(p)):\n    s = p[:i + 1]\n    table.append(border(s))",
+    "watch": [
+      "s",
+      "table"
+    ],
+    "rows": [
+      [
+        "–",
+        "[]"
+      ],
+      [
+        "'a'",
+        "[0]"
+      ],
+      [
+        "'ab'",
+        "[0, 0]"
+      ],
+      [
+        "'aba'",
+        "[0, 0, 1]"
+      ],
+      [
+        "'abab'",
+        "[0, 0, 1, 2]"
+      ]
+    ],
+    "blank": [
+      4,
+      1
+    ],
+    "options": [
+      "[0, 0, 1, 2]",
+      "[0, 0, 1, 1]",
+      "[0, 1, 2, 3]",
+      "[0, 0, 0, 2]"
+    ],
+    "answer": "[0, 0, 1, 2]",
+    "explanation": "abab starts with ab and ends with ab, so its number is 2 (the whole piece doesn't count). The table takes O(m) to build the fast way, and the search is then O(n + m).",
+    "body": "This is the **prefix table** of the KMP search (Knuth, Morris, Pratt). Say abab matched and the next letter fails. The text's last two letters are ab, which is also the word's start, so KMP keeps them and carries on. It never steps back in the text."
+  },
+  {
+    "id": "dsa-textsearch-014",
+    "type": "trace",
+    "topic": "textsearch",
+    "level": 3,
+    "hook": "Build the table for aabaa fast. What happens at the b?",
+    "code": "p = \"aabaa\"\ntable, k = [0], 0\nfor ch in p[1:]:\n    while k > 0 and ch != p[k]:\n        k = table[k - 1]\n    k += ch == p[k]\n    table.append(k)",
+    "watch": [
+      "ch",
+      "k",
+      "table"
+    ],
+    "rows": [
+      [
+        "–",
+        "0",
+        "[0]"
+      ],
+      [
+        "'a'",
+        "1",
+        "[0, 1]"
+      ],
+      [
+        "'b'",
+        "0",
+        "[0, 1, 0]"
+      ],
+      [
+        "'a'",
+        "1",
+        "[0, 1, 0, 1]"
+      ],
+      [
+        "'a'",
+        "2",
+        "[0, 1, 0, 1, 2]"
+      ]
+    ],
+    "blank": [
+      2,
+      1
+    ],
+    "options": [
+      "0",
+      "1",
+      "2",
+      "3"
+    ],
+    "answer": "0",
+    "explanation": "b doesn't follow the a matched so far, so k falls back to table[0], which is 0, and b doesn't start aabaa either. Each fall-back reuses work, so the build is O(m).",
+    "body": "`k` is how much of the word's start ends here. `ch == p[k]` adds 1 when it's True. On a mismatch, k doesn't jump straight to 0: it falls back to the next shorter start that still fits, read from the table. KMP's search does the same with the text."
+  },
+  {
+    "id": "dsa-textsearch-015",
+    "type": "truefalse",
+    "topic": "textsearch",
+    "level": 3,
+    "hook": "When a match breaks, KMP restarts from the word's first letter.",
+    "answer": "False",
+    "explanation": "It keeps whatever part is still a start of the word, as the prefix table says, so it never re-reads the text: O(n + m) instead of O(n × m)."
+  },
+  {
+    "id": "dsa-textsearch-016",
+    "type": "quiz",
+    "topic": "textsearch",
+    "level": 3,
+    "hook": "At work: is this word in the text? What do you write?",
+    "options": [
+      "word in text",
+      "A loop over every start",
+      "A rolling hash",
+      "KMP, written by hand"
+    ],
+    "answer": "word in text",
+    "explanation": "Python's own search is built in, tested and tuned for real text. Write one by hand only when an interviewer asks how it works."
+  },
+  {
+    "id": "dsa-textsearch-017",
+    "type": "trace",
+    "topic": "textsearch",
+    "level": 3,
+    "mood": "arcade",
+    "doodle": "game",
+    "hook": "Boss level: roll the hash across chaichai, hunting for ai.",
+    "code": "s, p = \"chaichai\", \"ai\"\nm = len(p)\ngoal = sum(ord(c) for c in p)\nh = sum(ord(c) for c in s[:m])\nfor i in range(m, len(s)):\n    h += ord(s[i]) - ord(s[i - m])\n    hit = h == goal",
+    "watch": [
+      "i",
+      "h",
+      "hit"
+    ],
+    "rows": [
+      [
+        "–",
+        "203",
+        "–"
+      ],
+      [
+        "2",
+        "201",
+        "False"
+      ],
+      [
+        "3",
+        "202",
+        "True"
+      ],
+      [
+        "4",
+        "204",
+        "False"
+      ],
+      [
+        "5",
+        "203",
+        "False"
+      ],
+      [
+        "6",
+        "201",
+        "False"
+      ],
+      [
+        "7",
+        "202",
+        "True"
+      ]
+    ],
+    "blank": [
+      3,
+      1
+    ],
+    "options": [
+      "204",
+      "202",
+      "200",
+      "206"
+    ],
+    "answer": "204",
+    "explanation": "c (99) comes in and a (97) leaves: 202 + 2 = 204. Each slide is O(1), so the whole run is O(n + m); the two hits still get their letters checked."
+  },
+  {
+    "id": "dsa-textsearch-018",
+    "type": "syntax",
+    "topic": "textsearch",
+    "level": 3,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: find every place a word appears, then ask find.",
+    "code": "def find_all(text, word):\n    n, m = len(text), len(word)\n    spots = []\n    for i in range(n - m + 1):\n        if text[i:i + m] == word:\n            spots.append(i)\n    return spots\n\nline = \"I said tea, she said tea\"\nprint(find_all(line, \"tea\"))\nprint(line.find(\"tea\"))\nprint(line.find(\"tea\", 8))",
+    "output": "[7, 21]\n7\n21",
+    "body": "Now type it into a real file. Check each spot against `text.find`, starting just past the last one. Then try banana and ana: your search finds 2, `count` says 1. Bonus: count the letter checks, as on the aaaaaaab card."
+  }
+]
