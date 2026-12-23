@@ -212,6 +212,8 @@ def check_fields(card: dict, where: str, report) -> None:
         for label in labels:
             if len(label) > MAX_LABEL_CHARS:
                 report.error(where, f"chart label {label!r} is {len(label)} characters (max {MAX_LABEL_CHARS}): shorten it")
+        if any(isinstance(y, str) for y in ys):
+            report.error(where, f"a {mark['kind']} has text for heights: the app draws numbers up the side (put the text along the bottom)")
         if any(y is None for y in ys):
             report.error(where, f"a {mark['kind']} has a gap (NaN): the app draws whole data only")
     title = chart.get("title")

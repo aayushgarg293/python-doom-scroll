@@ -83,6 +83,8 @@ class Checks(unittest.TestCase):
         self.assertTrue(any("can't draw" in e for e in field_errors(pie)))
         long_label = {"marks": [{"kind": "bar", "x": ["Wednesday"], "y": [1]}]}
         self.assertTrue(any("Wednesday" in e for e in field_errors({"type": "syntax", "code": PLT, "chart": long_label})))
+        upright = {"marks": [{"kind": "line", "x": [20, 35], "y": ["Mon", "Tue"]}]}
+        self.assertTrue(any("text for heights" in e for e in field_errors({"type": "syntax", "code": PLT, "chart": upright})))
         self.assertTrue(any("is for" in e for e in field_errors({"type": "order", "code": PLT, "chart": {}})))
 
 
