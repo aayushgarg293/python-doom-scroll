@@ -1,0 +1,179 @@
+[
+  {
+    "id": "js-builds-todo-01",
+    "type": "syntax",
+    "topic": "builds",
+    "series": "todo",
+    "level": 1,
+    "doodle": "tick",
+    "hook": "A to-do list is a list. Every task is one item.",
+    "files": {
+      "index.html": "<h1>To do</h1>\n<ul></ul>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const task = 'Buy milk';\nconst li =\n  document.createElement('li');\nli.textContent = task;\ndocument.querySelector('ul')\n  .append(li);",
+    "page": "<h1>To do</h1>\n<ul>\n  <li>Buy milk</li>\n</ul>",
+    "body": "Over the next parts this grows into a real to-do page. Each task is an `<li>`: `createElement` makes one, `textContent` gives it words, `append` puts it in the `<ul>`. `task` is fixed for now; next part it comes from a box you type in."
+  },
+  {
+    "id": "js-builds-todo-02",
+    "type": "predict",
+    "topic": "builds",
+    "series": "todo",
+    "level": 1,
+    "doodle": "speech",
+    "hook": "Type Milk, then click Add. What does the console show?",
+    "files": {
+      "index.html": "<form>\n  <input id=\"task\">\n  <button>Add</button>\n</form>\n<ul></ul>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const box =\n  document.querySelector('input');\ndocument.addEventListener(\n  'submit', (event) => {\n    event.preventDefault();\n    console.log('Add', box.value);\n  });",
+    "actions": [
+      {
+        "type": "Milk",
+        "into": "#task"
+      },
+      {
+        "click": "button"
+      }
+    ],
+    "options": [
+      "Add Milk",
+      "Add M\nAdd Mi\nAdd Mil\nAdd Milk",
+      "Add undefined"
+    ],
+    "answer": "Add Milk",
+    "explanation": "submit fires once, when the button sends the form. By then all four letters are in the box, so box.value is Milk. It's input that fires per letter.",
+    "body": "Why a `<form>` around the box? It gives you Enter for free: press Enter in the box and the form sends itself, just like clicking Add. `preventDefault()` keeps the page from reloading. The listener sits on `document`, since a form's submit travels up to it, as a click does. Next: empty the box once a task is in."
+  },
+  {
+    "id": "js-builds-todo-03",
+    "type": "order",
+    "topic": "builds",
+    "series": "todo",
+    "level": 1,
+    "doodle": "arrow",
+    "hook": "Keep the task, then empty the box. Tap them in order.",
+    "files": {
+      "index.html": "<input id=\"task\" value=\"Buy milk\">\n<script src=\"main.js\"></script>"
+    },
+    "code": "const box =\n  document.querySelector('input');\nconst task = box.value;\nbox.value = '';\nconsole.log([task, box.value]);",
+    "added": [
+      3,
+      4,
+      5
+    ],
+    "output": "[ 'Buy milk', '' ]",
+    "explanation": "Copy the box's text into task first, then empty the box for the next one. Empty it first, and task copies the empty text: you'd add a blank task."
+  },
+  {
+    "id": "js-builds-todo-04",
+    "type": "bug",
+    "topic": "builds",
+    "series": "todo",
+    "level": 1,
+    "note": "spaces aren't nothing",
+    "hook": "Three spaces in the box still make a task.",
+    "files": {
+      "index.html": "<input id=\"task\" value=\"   \">\n<script src=\"main.js\"></script>"
+    },
+    "code": "const box =\n  document.querySelector('input');\nconst task = box.value;\nif (task) {\n  console.log('Added a task');\n}",
+    "fix": "const box =\n  document.querySelector('input');\nconst task = box.value.trim();\nif (task) {\n  console.log('Added a task');\n}",
+    "output": "Added a task",
+    "explanation": "Spaces are still text, and any text that isn't empty counts as true. trim() cuts spaces off both ends, leaving '', empty text, which counts as false, so nothing is added."
+  },
+  {
+    "id": "js-builds-todo-05",
+    "type": "predict",
+    "topic": "builds",
+    "series": "todo",
+    "level": 2,
+    "doodle": "tick",
+    "hook": "One listener on the whole list. Click Call Riya: what's logged?",
+    "files": {
+      "index.html": "<ul>\n  <li>Buy milk</li>\n  <li id=\"riya\">Call Riya</li>\n</ul>\n<script src=\"main.js\"></script>"
+    },
+    "code": "document.querySelector('ul')\n  .addEventListener(\n    'click', (event) => {\n      const li = event.target;\n      li.classList.toggle('done');\n      console.log(li.textContent);\n    });",
+    "actions": [
+      {
+        "click": "#riya"
+      }
+    ],
+    "options": [
+      "Call Riya",
+      "Buy milk\nCall Riya",
+      "Buy milk",
+      "undefined"
+    ],
+    "answer": "Call Riya",
+    "page": "<ul>\n  <li>Buy milk</li>\n  <li id=\"riya\" class=\"done\">\n    Call Riya\n  </li>\n</ul>",
+    "explanation": "The click lands on the li, then travels up to the ul, which hears it. event.target is still where it landed, Call Riya, so only that task gets the done label.",
+    "body": "`toggle('done')` sticks the label on, and a second click peels it off, so a slip is easy to undo. The page's CSS can then draw a line through anything marked `.done`."
+  },
+  {
+    "id": "js-builds-todo-06",
+    "type": "quiz",
+    "topic": "builds",
+    "series": "todo",
+    "level": 1,
+    "doodle": "question",
+    "hook": "Where should the cross-off listener go?",
+    "options": [
+      "On the ul that holds the tasks",
+      "On each li, when the script starts",
+      "On document, to hear every click",
+      "On the Add button"
+    ],
+    "answer": "On the ul that holds the tasks",
+    "explanation": "The ul hears clicks on every task in it, even tasks added later. Listeners put on each li miss the new ones, and document would cross off the Add button too."
+  },
+  {
+    "id": "js-builds-todo-07",
+    "type": "truefalse",
+    "topic": "builds",
+    "series": "todo",
+    "level": 2,
+    "doodle": "squiggle",
+    "note": "ask again!",
+    "hook": "Save the tasks with querySelectorAll, add one, and its length grows.",
+    "files": {
+      "index.html": "<ul>\n  <li>Buy milk</li>\n  <li>Call Riya</li>\n</ul>\n<script src=\"main.js\"></script>"
+    },
+    "answer": "False",
+    "proof": "const items =\n  document.querySelectorAll('li');\nconst li =\n  document.createElement('li');\ndocument.querySelector('ul')\n  .append(li);\nconsole.log(items.length === 3);",
+    "explanation": "querySelectorAll hands you the matches at that moment. A task added later isn't in it, so length stays 2. Ask again after each change.",
+    "body": "So count fresh each time: `document.querySelectorAll('li').length` for every task, `'.done'` for the crossed-off ones, and the difference is what's left to do. Run it after every add and every click."
+  },
+  {
+    "id": "js-builds-todo-08",
+    "type": "syntax",
+    "topic": "builds",
+    "series": "todo",
+    "level": 1,
+    "doodle": "rocket",
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: a to-do page you can really use.",
+    "files": {
+      "index.html": "<form>\n  <input id=\"task\">\n  <button>Add</button>\n</form>\n<ul></ul>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const box =\n  document.querySelector('input');\ndocument.addEventListener(\n  'submit', (event) => {\n    event.preventDefault();\n    const li = document\n      .createElement('li');\n    li.textContent = box.value;\n    document.querySelector('ul')\n      .append(li);\n    box.value = '';\n  });",
+    "actions": [
+      {
+        "type": "Buy milk",
+        "into": "#task"
+      },
+      {
+        "click": "button"
+      },
+      {
+        "type": "Call Riya",
+        "into": "#task"
+      },
+      {
+        "click": "button"
+      }
+    ],
+    "page": "<form>\n  <input id=\"task\">\n  <button>Add</button>\n</form>\n<ul>\n  <li>Buy milk</li>\n  <li>Call Riya</li>\n</ul>",
+    "body": "Make a folder `todo-page/` with `index.html` (the page above) and `main.js` (this code). Double-click `index.html`, type a task, press Enter. Then paste part 5's code at the end, and add `<style>.done { text-decoration: line-through; }</style>` to the page: a click crosses a task off."
+  }
+]

@@ -220,6 +220,16 @@
         "haldi",
         "gulabi"
       ]
+    },
+    {
+      "id": "builds",
+      "title": "Page projects",
+      "order": 22,
+      "colors": [
+        "sindoor",
+        "mint",
+        "cobalt"
+      ]
     }
   ],
   "sprinkleTopics": [
@@ -271,6 +281,18 @@
     {
       "id": "orders",
       "title": "Chai order tracker"
+    },
+    {
+      "id": "tipcalc",
+      "title": "Tip calculator page"
+    },
+    {
+      "id": "todo",
+      "title": "To-do list page"
+    },
+    {
+      "id": "menupage",
+      "title": "Chai menu page"
     }
   ],
   "cardFiles": [
@@ -299,6 +321,9 @@
     "cards/19-change.json",
     "cards/20-events.json",
     "cards/21-fetch.json",
+    "cards/22-builds-1-tipcalc.json",
+    "cards/22-builds-2-todo.json",
+    "cards/22-builds-3-menupage.json",
     "cards/history.json",
     "cards/world.json",
     "cards/web.json"
