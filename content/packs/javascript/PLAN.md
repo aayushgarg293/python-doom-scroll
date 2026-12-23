@@ -7,10 +7,11 @@ this file, so change it here first.
 **Status:** plan approved by Aayush. Stage 1 (waves 1–5) is written: topics
 1–16 (483 cards, including the five project series, 33 parts), with "Node
 says" (rule 11) on 30 cards and six trace cards (rule 12). Stage 2, the
-browser, is under way: waves 6 and 7 are written, topics 17–21 (131 cards:
-Meet the page 24, Find things 27, Change the page 28, Events 28, fetch &
-JSON 24), every one run on a page in jsdom. With 117 facts, the pack has
-731 cards. Next: wave 8, the browser mini projects (topic 22).
+browser, is written too (waves 6–8): topics 17–22, 154 cards (Meet the page
+24, Find things 27, Change the page 28, Events 28, fetch & JSON 24, and
+three page projects, 23 parts: a tip calculator, a to-do list and a chai
+menu loaded from `menu.json`), every one run on a page in jsdom. With 121
+facts, the pack has 758 cards.
 
 ## Who it's for
 
@@ -610,7 +611,10 @@ it; `localStorage` to remember a value between visits.
 
 A tip calculator page, a to-do list, and a chai menu that loads from
 `menu.json`. Each ends with a try-it card: make `index.html` and `main.js`,
-open the page in a browser.
+open the page in a browser. As written: the 12-line finale left no room for
+tip buttons, for crossing tasks off in the to-do finale (its body says to
+paste part 5 in), or for a `res.ok` check in the menu finale (its body asks
+for it); those ideas are parts of their own or are in topics 20–21.
 
 ### Waves
 
