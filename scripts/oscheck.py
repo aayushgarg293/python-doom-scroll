@@ -19,7 +19,8 @@ a fresh home for Riya at /home/riya, the same cleaning of the output) and adds:
         %N %s %F %h (no inode numbers: they differ on every run); `ls -i`; `kill` except on $!, $$ or a job (%1), or with -l;
       - refused variables, except as what kill or wait act on: $$, $!, $PPID,
         $BASHPID, $RANDOM, $SECONDS, $UID, $HOSTNAME and friends;
-      - /proc only as /proc/self/comm, cmdline, status or fd; /dev/null is fine;
+      - /proc only as /proc/self/comm, cmdline, status or fd; /dev/null, /dev/zero and
+        /dev/urandom are fine (random bytes still fail the two-runs check);
       - refused output: a job-control line ("[1] 813", "[1]+ Done"), a ps-style
         column header (PID, TIME, RSS...), two or more lines that start with a
         bare number then a name (a PID list), a clock time, a date, a weekday, a
@@ -89,7 +90,7 @@ OS_BANNED = {
     "readlink": "the paths it prints differ between machines",
 }
 PROC_ALLOWED = re.compile(r"/proc/self/(?:comm|cmdline|status|fd)\b/?")
-SAFE_PATHS = re.compile(r"/proc/self/(?:comm|cmdline|status|fd)\b/?|/dev/null\b")
+SAFE_PATHS = re.compile(r"/proc/self/(?:comm|cmdline|status|fd)\b/?|/dev/(?:null|zero|urandom)\b")
 VOLATILE_VAR = re.compile(
     r"\$(?:\$|!|\{?(?:PPID|BASHPID|RANDOM|SRANDOM|SECONDS|EPOCHSECONDS|EPOCHREALTIME|UID|EUID|GROUPS|"
     r"HOSTNAME|HOSTTYPE|MACHTYPE|OSTYPE|BASH_VERSION|BASH_VERSINFO)\b\}?)"
@@ -136,8 +137,8 @@ def _option_value(words: list[str], short: str, long_: str) -> list[str]:
 
 
 def lint_code(code: str, *, typed: bool = True) -> list[str]:
-    """Problems with commands an OS card runs: termcheck's rules (with /proc/self and /dev/null
-    allowed) plus the OS rules above."""
+    """Problems with commands an OS card runs: termcheck's rules (with /proc/self, /dev/null,
+    /dev/zero and /dev/urandom allowed) plus the OS rules above."""
     masked = SAFE_PATHS.sub("/home/riya/x", code)
     problems = termcheck.lint_code(masked, typed=typed)
     for n, line in enumerate(code.split("\n"), 1):

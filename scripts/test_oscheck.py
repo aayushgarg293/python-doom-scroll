@@ -65,7 +65,8 @@ class Lint(unittest.TestCase):
     def test_allowed(self):
         for code in ["stat -c %A notes.txt", "stat -c '%a %n' notes.txt", "kill -l 9", "kill -TERM $!",
                      "(sleep 30 & kill $!; wait $!; echo $?)", "cat /proc/self/comm", "grep Threads /proc/self/status",
-                     "ls nowhere 2> /dev/null", "ps -o comm=", "echo $?", "type -t cd", "stat -c %h shop", "ls -a", "[ a -ef b ]"]:
+                     "ls nowhere 2> /dev/null", "ps -o comm=", "echo $?", "type -t cd", "stat -c %h shop", "ls -a", "[ a -ef b ]",
+                     "head -c 5 /dev/zero | wc -c", "head -c 8 /dev/urandom | wc -c"]:
             self.ok(code)
 
     def test_refused(self):
