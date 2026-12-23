@@ -1,0 +1,124 @@
+[
+  {
+    "id": "os-save-001",
+    "type": "predict",
+    "topic": "save",
+    "series": "save",
+    "level": 1,
+    "hook": "Riya saves a shorter note over a longer one. What's left?",
+    "files": {
+      "notes.txt": "buy samosas\n",
+      "save.py": "import os\nflags = os.O_WRONLY\nfd = os.open(\"notes.txt\", flags)\nos.write(fd, b\"buy chai\\n\")\nos.close(fd)\n"
+    },
+    "code": "python3 save.py\ncat notes.txt",
+    "options": [
+      "buy chai\nas",
+      "buy chai",
+      "buy samosas\nbuy chai",
+      "buy chai\nbuy samosas"
+    ],
+    "answer": "buy chai\nas",
+    "explanation": "write puts its 9 bytes at the start of the file, over the first 9 old ones. Nothing told the kernel to drop the rest, so the last 3 (as and a newline) stay.",
+    "body": "You met **open** and **write** in the system-call cards. Pressing Save starts with them: `os.O_WRONLY` opens notes.txt for writing only, and writing starts at byte 0. Add `os.O_TRUNC` (truncate: cut the file to length 0) and open empties it first. save.py will from here on.",
+    "source": "man 2 open (O_TRUNC); man 2 write",
+    "note": "count the bytes",
+    "doodle": "samosa"
+  },
+  {
+    "id": "os-save-002",
+    "type": "predict",
+    "topic": "save",
+    "series": "save",
+    "level": 1,
+    "hook": "Python says saved. The disk may not know yet. What shows?",
+    "files": {
+      "notes.txt": "buy samosas\n",
+      "save.py": "import os\nflags = os.O_WRONLY | os.O_TRUNC\nfd = os.open(\"notes.txt\", flags)\nos.write(fd, b\"buy chai\\n\")\nos.close(fd)\nprint(\"saved\")\n"
+    },
+    "code": "python3 save.py\ncat notes.txt",
+    "options": [
+      "saved\nbuy chai",
+      "saved\nbuy samosas",
+      "saved\nbuy chai\nas",
+      "saved"
+    ],
+    "answer": "saved\nbuy chai",
+    "explanation": "cat asks the kernel, not the disk. The kernel still holds the new bytes in memory, so it hands them over. A read after a write has returned gets the new data.",
+    "body": "write copies your bytes into the kernel's **page cache**, a stash of file pieces in memory, and returns right away. close usually doesn't wait for the disk either. Some 5 to 30 seconds later, the kernel writes them out, often many together. Fast, but a power cut before then loses the note.",
+    "source": "OSTEP ch. 40, File System Implementation (40.7 Caching and Buffering); man 2 write (NOTES); man 2 close (CAVEATS)",
+    "doodle": "chai"
+  },
+  {
+    "id": "os-save-003",
+    "type": "syntax",
+    "topic": "save",
+    "series": "save",
+    "level": 1,
+    "hook": "One more line, and the note really lands on the disk.",
+    "files": {
+      "notes.txt": "buy samosas\n",
+      "save.py": "import os\nflags = os.O_WRONLY | os.O_TRUNC\nfd = os.open(\"notes.txt\", flags)\nos.write(fd, b\"buy chai\\n\")\nos.fsync(fd)\nos.close(fd)\n"
+    },
+    "code": "python3 save.py\ncat notes.txt",
+    "output": "buy chai",
+    "body": "`os.fsync(fd)` asks the kernel to push everything waiting for this file to the disk now: the new bytes and the file's own record (its **inode**). It returns only once the disk reports the job done. So it's slow, but after it a power cut can't take the note. Databases rely on it.",
+    "source": "man 2 fsync; OSTEP ch. 39, Interlude: Files and Directories (39.7)",
+    "note": "slow but safe",
+    "doodle": "tick"
+  },
+  {
+    "id": "os-save-004",
+    "type": "truefalse",
+    "topic": "save",
+    "series": "save",
+    "level": 1,
+    "hook": "The note gets a fresh block on disk. Only that block changes.",
+    "picture": " a tiny disk:\n [bitmap][inodes][data][data]...\n bitmap: one bit per data block,\n         1 = in use, 0 = free\n inode:  a file's record: size\n         and which blocks it uses",
+    "answer": "False",
+    "explanation": "Three spots change: the data block gets the bytes, the inode records that block and the new size, and the bitmap flips the block's bit to 1, so no other file takes it.",
+    "body": "OSTEP counts five disk trips for one such write: read and write the bitmap, read and write the inode, then write the block itself. The three writes land in different places, one after another. So what if the power cuts between them? Next card.",
+    "source": "OSTEP ch. 40, File System Implementation (Writing A File To Disk); OSTEP ch. 42, Crash Consistency: FSCK and Journaling",
+    "doodle": "squiggle"
+  },
+  {
+    "id": "os-save-005",
+    "type": "quiz",
+    "topic": "save",
+    "series": "save",
+    "level": 2,
+    "hook": "Power cut mid-save. On restart, what does the file system do?",
+    "picture": " 1. plan noted in the journal,\n    a log on the disk:\n [begin][inode][bitmap][data][end]\n 2. then the real spots:\n   inode    written\n   bitmap   -- power cut! --\n   data     not yet",
+    "options": [
+      "Replays the plan into the real spots",
+      "Throws the whole save away",
+      "Leaves the half-done save as is",
+      "Scans every block on the disk"
+    ],
+    "answer": "Replays the plan into the real spots",
+    "explanation": "The plan reached its end mark, so it counts. On restart the file system replays it, writing all three blocks to their real spots. Writing the inode a second time does no harm.",
+    "body": "Writing the plan down first is **journaling** (write-ahead logging). Had the power cut before the end mark, the unfinished plan would just be skipped. Without a journal, an inode could point at a block the bitmap calls free, and a tool called **fsck** had to scan the whole disk for such mismatches. Linux's ext3 and ext4 keep a journal.",
+    "source": "OSTEP ch. 42, Crash Consistency: FSCK and Journaling (42.1-42.3)",
+    "note": "write the plan first",
+    "doodle": "book"
+  },
+  {
+    "id": "os-save-006",
+    "type": "syntax",
+    "topic": "save",
+    "series": "save",
+    "level": 1,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Now try it in your own terminal: the careful save.",
+    "files": {
+      "notes.txt": "buy samosas\n",
+      "save.py": "import os\nflags = os.O_WRONLY | os.O_TRUNC\nfd = os.open(\"notes.tmp\", flags)\nos.write(fd, b\"buy chai\\n\")\nos.fsync(fd)\nos.close(fd)\n"
+    },
+    "code": "touch notes.tmp\npython3 save.py\ncat notes.txt\nmv notes.tmp notes.txt\ncat notes.txt\nls",
+    "output": "buy samosas\nbuy chai\nnotes.txt  save.py",
+    "body": "The careful way to save: write the new note to a **temporary file**, fsync it, then rename it over the old one. `mv` calls **rename**, which swaps the name over atomically: anyone opening notes.txt finds the old note or the new one, never half of each. Extra careful? fsync the folder too, so the new name itself reaches the disk.",
+    "source": "OSTEP ch. 39, Interlude: Files and Directories (39.7, 39.8); man 2 rename; man 2 fsync",
+    "doodle": "rocket"
+  }
+]
