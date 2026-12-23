@@ -1,0 +1,223 @@
+[
+  {
+    "id": "git-env-001",
+    "type": "syntax",
+    "topic": "env",
+    "level": 1,
+    "hook": "Your terminal already knows your name and your home folder.",
+    "code": "echo $HOME\necho $USER",
+    "output": "/home/riya\nriya",
+    "body": "Some variables are made by the shell before you type a thing. `$HOME` is your home folder, where `cd` on its own (or `~`) takes you. `$USER` is the name you log in with. Yours will show your own folder and name. These shell-made variables are written in capitals; your own can be lower case.",
+    "quirk": "On a Mac, $HOME is /Users/riya. In Git Bash on Windows it looks like /c/Users/riya.",
+    "note": "it knows you!",
+    "doodle": "heart"
+  },
+  {
+    "id": "git-env-002",
+    "type": "predict",
+    "topic": "env",
+    "level": 1,
+    "start": "shop-week",
+    "hook": "Riya is inside chai-shop. Where does cd $HOME land her?",
+    "code": "cd $HOME\nls",
+    "options": [
+      "chai-shop",
+      "menu.txt  mon.txt  prices.txt  tue.txt  wed.txt",
+      "bash: cd: $HOME: No such file or directory"
+    ],
+    "answer": "chai-shop",
+    "explanation": "Bash swaps $HOME for /home/riya before cd runs, so cd goes home, one level up from chai-shop. There, ls shows the one folder.",
+    "body": "`$HOME` works inside longer paths too: `cd $HOME/chai-shop` goes straight back, wherever you are. Scripts use it to find your files without guessing your name.",
+    "doodle": "arrow"
+  },
+  {
+    "id": "git-env-003",
+    "type": "predict",
+    "topic": "env",
+    "level": 1,
+    "hook": "A variable, then a brand-new bash. Does the variable come along?",
+    "code": "SHOP=chai\nbash -c 'echo \"[$SHOP]\"'",
+    "options": [
+      "[]",
+      "[chai]",
+      "[$SHOP]",
+      "bash: SHOP: command not found"
+    ],
+    "answer": "[]",
+    "explanation": "bash -c starts a second bash, a child, to run one command and quit. A plain variable stays in the terminal that made it, so the child's $SHOP is empty.",
+    "body": "The single quotes hand `echo \"[$SHOP]\"` to the child untouched, so the child fills in `$SHOP` itself. The square brackets are only there to make an empty answer visible: `[]` means nothing came through.",
+    "note": "[] = nothing inside",
+    "doodle": "question"
+  },
+  {
+    "id": "git-env-004",
+    "type": "syntax",
+    "topic": "env",
+    "level": 1,
+    "hook": "export: hand a variable down to every program you start.",
+    "code": "SHOP=chai\nexport SHOP\nbash -c 'echo \"[$SHOP]\"'",
+    "output": "[chai]",
+    "body": "`export` marks a variable to be passed on. Every program you start after that gets a copy. Those passed-on copies are the **environment**, and the variables in it are **environment variables**. `export SHOP=chai` makes and marks it in one go. A copy is a copy: if the child changes it, your terminal's `SHOP` stays `chai`.",
+    "note": "pass it on",
+    "doodle": "train"
+  },
+  {
+    "id": "git-env-005",
+    "type": "bug",
+    "topic": "env",
+    "level": 1,
+    "files": {
+      "open.sh": "echo \"Open: $SHOP\"\n"
+    },
+    "hook": "The script greets any shop, but it can't see this one.",
+    "code": "SHOP=chai\nbash open.sh",
+    "fix": "export SHOP=chai\nbash open.sh",
+    "output": "Open:",
+    "explanation": "bash open.sh runs the script in a child bash, which only gets exported variables. export SHOP=chai passes a copy down, so the script prints Open: chai.",
+    "body": "Scripts read settings this way all the time: the script names `$SHOP`, and whoever runs it decides the value. Forget the `export` and there's no error, just a blank where the value should be.",
+    "doodle": "bug"
+  },
+  {
+    "id": "git-env-006",
+    "type": "order",
+    "topic": "env",
+    "level": 1,
+    "hook": "Export it, a child sees it, unset it, the child sees nothing.",
+    "code": "export SHOP=chai\nbash -c 'echo \"[$SHOP]\"'\nunset SHOP\nbash -c 'echo \"[$SHOP]\"'",
+    "output": "[chai]\n[]",
+    "explanation": "unset deletes a variable, exported or not. The first child got a copy of chai; after unset there's nothing left to copy, so the second child prints [].",
+    "body": "Write `unset SHOP` without a `$`: you're naming the variable, not asking for its value. Closing the terminal clears its variables too, so `unset` is for when you want one gone now.",
+    "doodle": "squiggle"
+  },
+  {
+    "id": "git-env-007",
+    "type": "quiz",
+    "topic": "env",
+    "level": 1,
+    "hook": "Riya types chia. Where did bash look before giving up?",
+    "options": [
+      "In each folder listed in a variable called PATH",
+      "In every folder on the whole computer",
+      "Only in the folder she's in right now"
+    ],
+    "answer": "In each folder listed in a variable called PATH",
+    "explanation": "PATH holds a list of folders. Bash checks each one, in order, for a program named chia. None has it, so it says command not found, with exit status 127.",
+    "body": "Run `echo $PATH` and you'll see folders joined by colons, something like `/usr/local/bin:/usr/bin:/bin` (yours will be longer). That's why your own scripts need `./` in front: this folder isn't on the list. Leave PATH alone for now; break it and even `ls` goes missing until you open a new terminal.",
+    "note": "a list of folders",
+    "doodle": "book"
+  },
+  {
+    "id": "git-env-008",
+    "type": "predict",
+    "topic": "env",
+    "level": 1,
+    "hook": "Is cd a program sitting in some folder? Ask bash with type.",
+    "code": "type cd",
+    "options": [
+      "cd is a shell builtin",
+      "cd is /usr/bin/cd",
+      "bash: type: cd: not found"
+    ],
+    "answer": "cd is a shell builtin",
+    "explanation": "cd is part of bash itself: a builtin. It has to be. A separate program could only change its own folder, never your terminal's, just as a child can't change your variables.",
+    "body": "`type` says what a name really is. Most commands are **programs**: files in one of PATH's folders, so `type grep` answers with a path such as `grep is /usr/bin/grep` (yours may differ). `echo`, `export`, `alias` and `type` itself are builtins, like `cd`.",
+    "note": "built into bash",
+    "doodle": "idea"
+  },
+  {
+    "id": "git-env-009",
+    "type": "syntax",
+    "topic": "env",
+    "level": 1,
+    "hook": "Tired of typing ls -a? Give it a short nickname.",
+    "code": "alias ll='ls -a'\nll\nunalias ll\nll",
+    "output": ".  ..  menu.txt  mon.txt  prices.txt  tue.txt  wed.txt\nbash: ll: command not found",
+    "body": "`alias` makes a nickname: from the next line on, typing `ll` runs `ls -a`. Quote the command, with no spaces around `=` (as with variables). `alias` on its own lists your nicknames, and `unalias ll` removes one, so `ll` is unknown again.",
+    "quirk": "Git Bash on Windows already has an ll alias (ls -l). Yours replaces it until the window closes.",
+    "note": "ll = ls -a",
+    "doodle": "star",
+    "start": "shop-week"
+  },
+  {
+    "id": "git-env-010",
+    "type": "predict",
+    "topic": "env",
+    "level": 1,
+    "hook": "Riya makes the nickname and uses it, all on one line.",
+    "code": "alias ll='ls -a'; ll",
+    "options": [
+      "bash: ll: command not found",
+      ".  ..  menu.txt  mon.txt  prices.txt  tue.txt  wed.txt",
+      "ls -a"
+    ],
+    "answer": "bash: ll: command not found",
+    "explanation": "Bash swaps nicknames in while it reads a line, before running any of it. When it read ll, the alias didn't exist yet. Press Enter between the two and it works.",
+    "doodle": "bug",
+    "start": "shop-week"
+  },
+  {
+    "id": "git-env-011",
+    "type": "truefalse",
+    "topic": "env",
+    "level": 1,
+    "hook": "An alias you make today still works in tomorrow's terminal.",
+    "answer": "False",
+    "explanation": "Aliases, like variables, live only in the terminal that made them. Close the window and they're gone. To keep one, save the alias line in a file the shell reads every time it starts.",
+    "body": "That file is `.bashrc` in your home folder on Linux and in Git Bash, or `.zshrc` on a Mac. It's a script that runs whenever a terminal opens: add a line like `alias ll='ls -a'` or `export SHOP=chai`, then open a new terminal. Its name starts with a dot, so only `ls -a` shows it.",
+    "proof": "alias ll='ls -a'\nbash -c 'type ll' > /dev/null 2>&1 && echo True || echo False",
+    "note": "saved in .bashrc",
+    "doodle": "sparkle"
+  },
+  {
+    "id": "git-env-012",
+    "type": "syntax",
+    "topic": "env",
+    "level": 1,
+    "setup": "echo \"TOKEN=not-a-real-token\" > .env",
+    "scene": "A secret .env file here holds one line: TOKEN=not-a-real-token.",
+    "hook": "The key stays in .env, and source brings it into the terminal.",
+    "code": "echo \"[$TOKEN]\"\nsource .env\necho \"[$TOKEN]\"",
+    "output": "[]\n[not-a-real-token]",
+    "body": "`source .env` runs the file's lines right here, as if you typed them, so `TOKEN` becomes a variable in this terminal. Scripts then say `$TOKEN` and never hold the key itself: the code can be shared and committed, while `.env` stays in `.gitignore`. With a real token, skip the `echo`: screens get seen and screenshotted.",
+    "note": "secret stays out of code",
+    "doodle": "tick"
+  },
+  {
+    "id": "git-env-013",
+    "type": "predict",
+    "topic": "env",
+    "level": 2,
+    "mood": "arcade",
+    "files": {
+      "check.sh": "if [ -z \"$TOKEN\" ]; then\n  echo \"No token\"\nelse\n  echo \"Token ready\"\nfi\n"
+    },
+    "setup": "echo \"TOKEN=not-a-real-token\" > .env",
+    "scene": "Also here: a .env file holding TOKEN=not-a-real-token.",
+    "hook": "Boss round: source the secret, then ask a script for it.",
+    "code": "bash check.sh\nsource .env\nbash check.sh\nexport TOKEN\nbash check.sh",
+    "options": [
+      "No token\nNo token\nToken ready",
+      "No token\nToken ready\nToken ready",
+      "No token\nNo token\nNo token",
+      "Token ready\nToken ready\nToken ready"
+    ],
+    "answer": "No token\nNo token\nToken ready",
+    "explanation": "source made TOKEN a plain variable in this terminal only. bash check.sh runs in a child, so it still saw nothing. After export TOKEN, each child gets a copy.",
+    "body": "That's why many `.env` files write `export` in front of each line: `export TOKEN=...`. Then one `source .env` sets them up for every script you run from that terminal.",
+    "doodle": "game"
+  },
+  {
+    "id": "git-env-014",
+    "type": "syntax",
+    "topic": "env",
+    "level": 1,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: meet your environment, export a variable, make an alias.",
+    "code": "mkdir env-test\ncd env-test\necho \"Hi $USER\"\necho $HOME\nSHOP=chai\nbash -c 'echo \"[$SHOP]\"'\nexport SHOP\nbash -c 'echo \"[$SHOP]\"'\nunset SHOP\nalias ll='ls -a'\nll\nunalias ll",
+    "output": "Hi riya\n/home/riya\n[]\n[chai]\n.  ..",
+    "body": "Open a terminal (Terminal on a Mac, Git Bash on Windows) and type these one at a time. Your own name and home folder show up in the first two answers. Then close the window, open a new one and type `ll`: the nickname is gone, unless you save it in `.bashrc` or `.zshrc`.",
+    "doodle": "rocket"
+  }
+]
