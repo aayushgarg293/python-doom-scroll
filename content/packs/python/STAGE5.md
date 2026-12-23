@@ -6,7 +6,7 @@ The reader now knows Python itself, inside and out. Stage 5 is why most people l
 
 Everything stays checkable: every array, table and chart a card shows comes from actually running the code. The writers work from this file, so make changes here first.
 
-**Status:** approved by Aayush as planned: the full nine topics, charts drawn by the app, no `requests` or `pygame` code (described in words only). Wave 18 (library pins and checks, cards checked four at a time, topics 43–44, 8 facts), wave 19 (topics 45–46, pandas, 8 facts) and wave 20 (topics 47–48, asking a table questions and JSON, 8 facts) bring the pack to 1,547 cards.
+**Status:** approved by Aayush as planned: the full nine topics, charts drawn by the app, no `requests` or `pygame` code (described in words only). Wave 18 (library pins and checks, cards checked four at a time, topics 43–44, 8 facts), wave 19 (topics 45–46, pandas, 8 facts), wave 20 (topics 47–48, asking a table questions and JSON, 8 facts) and wave 21 (the `chart` field, topics 49–50, 8 facts) bring the pack to 1,604 cards.
 
 ## What stays the same
 
