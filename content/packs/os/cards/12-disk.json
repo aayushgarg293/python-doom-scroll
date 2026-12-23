@@ -1,0 +1,393 @@
+[
+  {
+    "id": "os-disk-001",
+    "type": "fact",
+    "topic": "disk",
+    "level": 1,
+    "hook": "Your disk is one long row of same-size boxes.",
+    "picture": " a tiny disk: 64 blocks, 4 KB each\n +--+--+--+--+--+--+--+--+--+\n | 0| 1| 2| 3| 4| 5| 6| 7| 8|...\n +--+--+--+--+--+--+--+--+--+\n   ... all the way to block 63",
+    "body": "A disk is split into **blocks**: same-size boxes, numbered from 0. OSTEP's tiny example has 64 blocks of 4 KB each. The **file system**, the part of the OS that organises a disk, decides what each block holds. Most hold the bytes inside your files. A few at the front keep the books; the next cards open them.",
+    "source": "OSTEP ch. 40, File System Implementation",
+    "doodle": "book"
+  },
+  {
+    "id": "os-disk-002",
+    "type": "fact",
+    "topic": "disk",
+    "level": 1,
+    "hook": "Every file has a record card, called an inode.",
+    "picture": " +--- inode 12 ----------+\n | type:   regular file  |\n | size:   12 bytes      |\n | owner:  riya          |\n | mode:   rw-r--r--     |\n | links:  1             |\n +--- blocks: 20 --------+",
+    "body": "An **inode** (short for index node) holds almost everything the OS knows about a file: its type, size, owner, permissions, how many names it has (**links**) and which blocks hold its bytes. Each inode has a number. They sit side by side in a table near the front of the disk, so inode 12 is quick to find.",
+    "source": "OSTEP ch. 40, File System Implementation",
+    "note": "a file's ID card",
+    "doodle": "idea"
+  },
+  {
+    "id": "os-disk-003",
+    "type": "fact",
+    "topic": "disk",
+    "level": 1,
+    "hook": "The first few blocks keep the whole disk's books.",
+    "picture": " block 0 1 2 3 ... 7 8 ...... 63\n       S i d I ... I D ...... D\n\n S    superblock\n i d  bitmaps: inodes, data\n I    the inode table\n D    data blocks",
+    "body": "In OSTEP's tiny file system, block 0 is the **superblock**: facts about the whole file system, like how many inodes and blocks it has. Then come two **bitmaps**, rows of bits with one bit per inode (i) or data block (d): 1 means used, 0 free. Then the inode table, then the data.",
+    "source": "OSTEP ch. 40, File System Implementation",
+    "doodle": "squiggle"
+  },
+  {
+    "id": "os-disk-004",
+    "type": "quiz",
+    "topic": "disk",
+    "level": 1,
+    "hook": "An inode knows nearly everything about a file. Where's its name?",
+    "picture": " riya's disk\n S i d I I I I I D D D D D D ...\n\n /home/riya/menu.txt\n            ^^^^^^^^\n            stored where?",
+    "options": [
+      "In a data block of its folder",
+      "Inside the file's inode",
+      "In the superblock",
+      "In the inode bitmap"
+    ],
+    "answer": "In a data block of its folder",
+    "explanation": "A folder is a file too, and its data blocks hold a list of pairs: a name and an inode number. The inode itself has no name field.",
+    "body": "That's why one inode can have two names, or be renamed without being touched. The next cards try both.",
+    "source": "OSTEP ch. 40, File System Implementation",
+    "doodle": "question"
+  },
+  {
+    "id": "os-disk-005",
+    "type": "syntax",
+    "topic": "disk",
+    "level": 1,
+    "hook": "A brand-new folder is already linked from two places.",
+    "picture": " home (inode 25)   shop (inode 37)\n menu.txt -> 12   .   -> 37\n shop     -> 37   ..  -> 25",
+    "code": "mkdir shop\nstat -c %h shop",
+    "output": "2",
+    "body": "`%h` is the **link count**: how many folder entries point at this inode. You met `.` and `..` with `ls -a`: they're entries too. The name `shop` in your home folder is one link, and shop's own `.` is the other.",
+    "quirk": "On a Mac, stat uses -f, and %l is the link count: stat -f %l shop",
+    "source": "OSTEP ch. 40, File System Implementation",
+    "doodle": "circle"
+  },
+  {
+    "id": "os-disk-006",
+    "type": "syntax",
+    "topic": "disk",
+    "level": 1,
+    "hook": "One file, two names, and not a byte copied.",
+    "code": "echo chai > a.txt\nln a.txt b.txt\nstat -c %h a.txt b.txt",
+    "output": "2\n2",
+    "body": "`ln old new` adds a second entry pointing at the same inode: a **hard link**. Now the inode's link count is 2, whichever name you ask through. Neither name is the original any more: both are equal ways in.",
+    "quirk": "On a Mac, stat uses -f, and %l is the link count: stat -f %l a.txt",
+    "source": "OSTEP ch. 39, Interlude: Files and Directories",
+    "note": "same inode, two names",
+    "doodle": "arrow"
+  },
+  {
+    "id": "os-disk-007",
+    "type": "bug",
+    "topic": "disk",
+    "level": 1,
+    "hook": "Riya wants a second name, tea.txt, for her menu.",
+    "files": {
+      "menu.txt": "chai\nsamosa\n"
+    },
+    "code": "ln tea.txt menu.txt\ncat tea.txt",
+    "fix": "ln menu.txt tea.txt\ncat tea.txt",
+    "output": "ln: failed to access 'tea.txt': No such file or directory\ncat: tea.txt: No such file or directory",
+    "explanation": "ln wants the file that already exists first, then the new name. Riya swapped them, so ln went looking for a tea.txt that wasn't there.",
+    "source": "man 1 ln",
+    "doodle": "bug"
+  },
+  {
+    "id": "os-disk-008",
+    "type": "predict",
+    "topic": "disk",
+    "level": 1,
+    "hook": "Riya adds a line through one name. Now read the other.",
+    "code": "echo chai > a.txt\nln a.txt b.txt\necho samosa >> b.txt\ncat a.txt",
+    "options": [
+      "chai\nsamosa",
+      "chai",
+      "samosa\nchai",
+      "cat: a.txt: No such file or directory"
+    ],
+    "answer": "chai\nsamosa",
+    "explanation": "a.txt and b.txt lead to one inode, so to one set of data blocks. Adding samosa through b.txt changed the only copy there is.",
+    "source": "OSTEP ch. 39, Interlude: Files and Directories",
+    "doodle": "samosa"
+  },
+  {
+    "id": "os-disk-009",
+    "type": "syntax",
+    "topic": "disk",
+    "level": 1,
+    "hook": "Same file, or just a copy? Ask the shell.",
+    "code": "echo chai > a.txt\nln a.txt b.txt\ncp a.txt c.txt\n[ a.txt -ef b.txt ] && echo same\n[ a.txt -ef c.txt ] || echo copy",
+    "output": "same\ncopy",
+    "body": "`cp` (copy) makes a new file with an inode of its own. `[ ... ]` is a test: it succeeds or fails, and `&&` or `||` then decide whether the next command runs, as with exit codes. `-ef` succeeds when two names lead to the same inode on the same disk.",
+    "source": "man 1 bash (CONDITIONAL EXPRESSIONS)",
+    "doodle": "tick"
+  },
+  {
+    "id": "os-disk-010",
+    "type": "predict",
+    "topic": "disk",
+    "level": 1,
+    "hook": "Riya deletes the first name. What about the second?",
+    "code": "echo chai > a.txt\nln a.txt b.txt\nrm a.txt\ncat b.txt\nstat -c %h b.txt",
+    "options": [
+      "chai\n1",
+      "chai\n2",
+      "chai\n0"
+    ],
+    "answer": "chai\n1",
+    "explanation": "rm only takes the name a.txt out of the folder, using the unlink system call, and the count drops to 1. The inode and its blocks stay while any name is left.",
+    "body": "That's why the system call is called **unlink**, not delete: it cuts one link between a name and an inode.",
+    "source": "man 2 unlink",
+    "doodle": "heart"
+  },
+  {
+    "id": "os-disk-011",
+    "type": "predict",
+    "topic": "disk",
+    "level": 2,
+    "hook": "A program deletes a file it's still reading. Then what?",
+    "files": {
+      "menu.txt": "chai\n",
+      "keep.py": "import os\nf = open(\"menu.txt\")\nos.remove(\"menu.txt\")\nprint(os.path.exists(\"menu.txt\"))\nprint(f.read(), end=\"\")\n"
+    },
+    "code": "python3 keep.py",
+    "options": [
+      "False\nchai",
+      "True\nchai",
+      "False",
+      "Error"
+    ],
+    "answer": "False\nchai",
+    "explanation": "os.remove took away the last name, so exists says False. But Python still had the file open, and the kernel keeps an open file until its last file descriptor (fd) is closed.",
+    "body": "`os.remove` calls unlink. A file's space is freed only when its link count is 0 **and** no process has it open.",
+    "source": "man 2 unlink",
+    "note": "open files hang on",
+    "doodle": "snake"
+  },
+  {
+    "id": "os-disk-012",
+    "type": "truefalse",
+    "topic": "disk",
+    "level": 1,
+    "hook": "Deleting a file wipes its bytes off the disk.",
+    "picture": " home folder: menu.txt -> 12\n inode 12:    links 1, block 20\n block 20:    chai samosa\n data bitmap: block 20 = 1 (used)\n\n $ rm menu.txt",
+    "answer": "False",
+    "explanation": "rm takes away the name. With no names left and no process holding it open, the inode and block 20 are only marked free in the bitmaps, ready for reuse. Nothing scrubs the old bytes.",
+    "source": "man 2 unlink; OSTEP ch. 40, File System Implementation",
+    "doodle": "squiggle"
+  },
+  {
+    "id": "os-disk-013",
+    "type": "syntax",
+    "topic": "disk",
+    "level": 1,
+    "hook": "A tiny file that holds nothing but a path.",
+    "files": {
+      "menu.txt": "chai\n"
+    },
+    "code": "ln -s menu.txt link\ncat link\nstat -c %N link",
+    "output": "chai\n'link' -> 'menu.txt'",
+    "body": "`ln -s` makes a **symbolic link** (a soft link): a small file of its own type whose contents are a path. Open it, and the kernel follows that path to menu.txt. `stat -c %N` shows the link's name and the path stored inside.",
+    "source": "man 2 symlink; OSTEP ch. 39, Interlude: Files and Directories",
+    "doodle": "arrow"
+  },
+  {
+    "id": "os-disk-014",
+    "type": "predict",
+    "topic": "disk",
+    "level": 1,
+    "hook": "How many bytes does the shortcut itself take up?",
+    "files": {
+      "menu.txt": "chai\n"
+    },
+    "code": "ln -s menu.txt link\nstat -c %s menu.txt link",
+    "options": [
+      "5\n8",
+      "5\n5",
+      "5\n0",
+      "5\n4096"
+    ],
+    "answer": "5\n8",
+    "explanation": "A symbolic link keeps its path as its contents: menu.txt is 8 letters, so 8 bytes. stat looks at the link itself, not where it leads. chai and a line break are menu.txt's 5.",
+    "quirk": "On a Mac, stat uses -f instead of -c: stat -f %z menu.txt link",
+    "source": "OSTEP ch. 39, Interlude: Files and Directories",
+    "note": "count the path's letters",
+    "doodle": "star"
+  },
+  {
+    "id": "os-disk-015",
+    "type": "predict",
+    "topic": "disk",
+    "level": 1,
+    "hook": "Riya deletes menu.txt but keeps the shortcut to it.",
+    "files": {
+      "menu.txt": "chai\n"
+    },
+    "code": "ln -s menu.txt link\nrm menu.txt\ncat link",
+    "options": [
+      "cat: link: No such file or directory",
+      "chai",
+      "cat: menu.txt: No such file or directory",
+      "menu.txt"
+    ],
+    "answer": "cat: link: No such file or directory",
+    "explanation": "The link still holds the path menu.txt, but that name is gone. cat follows the link, finds nothing, and complains about the name it was given: link.",
+    "body": "A symbolic link to a missing file is called a **dangling** link. Make a menu.txt again, and the very same link works once more.",
+    "source": "man 2 symlink",
+    "doodle": "question"
+  },
+  {
+    "id": "os-disk-016",
+    "type": "truefalse",
+    "topic": "disk",
+    "level": 1,
+    "hook": "A symbolic link adds one to the file's link count.",
+    "answer": "False",
+    "explanation": "The count only counts folder entries that point at the inode: hard links. A symbolic link is a file with its own inode that just holds the name a.txt, so the count stays 1.",
+    "source": "man 7 inode",
+    "doodle": "circle",
+    "picture": " $ echo chai > a.txt\n $ ln -s a.txt s.txt\n\n a.txt's link count: 1 -> ?",
+    "proof": "import os\nopen(\"a.txt\", \"w\").write(\"chai\\n\")\nos.symlink(\"a.txt\", \"s.txt\")\nprint(os.stat(\"a.txt\").st_nlink == 2)"
+  },
+  {
+    "id": "os-disk-017",
+    "type": "bug",
+    "topic": "disk",
+    "level": 2,
+    "hook": "Riya's shortcut inside shop leads nowhere.",
+    "files": {
+      "menu.txt": "chai\n"
+    },
+    "code": "mkdir shop\nln -s menu.txt shop/menu\ncat shop/menu",
+    "fix": "mkdir shop\nln -s ../menu.txt shop/menu\ncat shop/menu",
+    "output": "cat: shop/menu: No such file or directory",
+    "explanation": "A relative path inside a link is followed from the link's own folder. From shop, menu.txt means shop/menu.txt, which doesn't exist. ../menu.txt steps up a level first.",
+    "source": "man 1 ln; man 2 symlink",
+    "note": "paths start at the link",
+    "doodle": "bug"
+  },
+  {
+    "id": "os-disk-018",
+    "type": "syntax",
+    "topic": "disk",
+    "level": 2,
+    "hook": "Folders refuse a second hard name. A shortcut is fine.",
+    "code": "mkdir shop\nln shop door\nln -s shop door\nstat -c %F door",
+    "output": "ln: shop: hard link not allowed for directory\nsymbolic link",
+    "body": "A hard link to a folder could let the tree loop back into itself, so Linux refuses one. A symbolic link to a folder is allowed: it's only a path, and programs can tell it apart from a real folder.",
+    "source": "OSTEP ch. 39, Interlude: Files and Directories; man 2 link",
+    "doodle": "train"
+  },
+  {
+    "id": "os-disk-019",
+    "type": "quiz",
+    "topic": "disk",
+    "level": 2,
+    "hook": "Why can't a hard link reach a file on a USB stick?",
+    "picture": "  laptop disk        USB stick\n +-------------+   +-------------+\n | S i d I D D |   | S i d I D D |\n +-------------+   +-------------+",
+    "options": [
+      "Inode numbers only mean something on their own disk",
+      "A USB stick has no folders to hold names",
+      "Hard links can only point at folders",
+      "Only the root user may make hard links"
+    ],
+    "answer": "Inode numbers only mean something on their own disk",
+    "explanation": "A hard link is a name plus an inode number. Each file system numbers its own inodes, so a number from the laptop's disk means nothing on the stick. A symbolic link holds a path, so it can cross.",
+    "source": "OSTEP ch. 39, Interlude: Files and Directories",
+    "doodle": "idea"
+  },
+  {
+    "id": "os-disk-020",
+    "type": "predict",
+    "topic": "disk",
+    "level": 1,
+    "hook": "mv gives a file a new name. Is it the same file?",
+    "code": "echo chai > a.txt\nln a.txt b.txt\nmv a.txt c.txt\nstat -c %h c.txt",
+    "options": [
+      "2",
+      "1",
+      "3"
+    ],
+    "answer": "2",
+    "explanation": "mv (move) calls rename: the entry a.txt goes, an entry c.txt points at the same inode. No bytes move, so b.txt and c.txt are still two names for one file.",
+    "body": "So moving even a huge video within one disk copies no bytes. Between two disks rename can't work, so mv falls back to copying, then deleting.",
+    "source": "man 2 rename; man 1 mv; OSTEP ch. 39, Interlude: Files and Directories",
+    "doodle": "train"
+  },
+  {
+    "id": "os-disk-021",
+    "type": "predict",
+    "topic": "disk",
+    "level": 2,
+    "hook": "Riya adds a subfolder and a file to shop. Count again.",
+    "code": "mkdir shop\nmkdir shop/old\ntouch shop/menu.txt\nstat -c %h shop",
+    "options": [
+      "3",
+      "2",
+      "4",
+      "5"
+    ],
+    "answer": "3",
+    "explanation": "The new folder old has its own .. entry, which points back at shop: one more link. menu.txt is a plain file with no .. entry, so it adds nothing.",
+    "source": "OSTEP ch. 40, File System Implementation",
+    "doodle": "cricket"
+  },
+  {
+    "id": "os-disk-022",
+    "type": "quiz",
+    "topic": "disk",
+    "level": 1,
+    "hook": "A 3-byte file, 4 KB blocks: how much disk does it take?",
+    "picture": " a simple file system\n block size: 4 KB\n notes.txt: abc (3 bytes)\n free blocks: 20 21 22 23 ...",
+    "options": [
+      "One whole 4 KB block",
+      "Exactly 3 bytes",
+      "None until it fills 4 KB",
+      "Half of one block"
+    ],
+    "answer": "One whole 4 KB block",
+    "explanation": "A simple file system hands out space in whole blocks, and a data block belongs to one file. The other 4,093 bytes of that block sit unused.",
+    "body": "`stat -c %s` still says 3: size counts the file's bytes, not the space it takes on disk.",
+    "source": "OSTEP ch. 40, File System Implementation",
+    "note": "rounded up to a block",
+    "doodle": "chai"
+  },
+  {
+    "id": "os-disk-023",
+    "type": "predict",
+    "topic": "disk",
+    "level": 2,
+    "mood": "arcade",
+    "hook": "Boss round: one hard link, one soft link, one rm.",
+    "code": "echo chai > a.txt\nln a.txt b.txt\nln -s a.txt c.txt\nrm a.txt\ncat b.txt c.txt",
+    "options": [
+      "chai\ncat: c.txt: No such file or directory",
+      "chai\nchai",
+      "cat: b.txt: No such file or directory\nchai",
+      "chai"
+    ],
+    "answer": "chai\ncat: c.txt: No such file or directory",
+    "explanation": "b.txt is a second name for the inode, so the file lives on. c.txt only holds the path a.txt, and that name is gone, so it dangles.",
+    "source": "OSTEP ch. 39, Interlude: Files and Directories",
+    "doodle": "game"
+  },
+  {
+    "id": "os-disk-024",
+    "type": "syntax",
+    "topic": "disk",
+    "level": 1,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Now try it in your own terminal: hard and soft links.",
+    "code": "echo chai > menu.txt\nln menu.txt hard.txt\nln -s menu.txt soft.txt\nstat -c %h menu.txt\nstat -c %N soft.txt\nrm menu.txt\ncat hard.txt\ncat soft.txt",
+    "output": "2\n'soft.txt' -> 'menu.txt'\nchai\ncat: soft.txt: No such file or directory",
+    "body": "Then bring the link back to life: `echo tea > menu.txt` and `cat soft.txt` again. On your own machine, `readlink soft.txt` prints just the stored path, and `ls -li` shows each name's inode number in the first column: hard links share one.",
+    "quirk": "On a Mac, use stat -f %l menu.txt for the link count.",
+    "doodle": "rocket"
+  }
+]

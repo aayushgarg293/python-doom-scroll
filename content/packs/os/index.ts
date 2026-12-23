@@ -15,13 +15,17 @@ import concurrency from './cards/08-concurrency.json';
 import syscalls from './cards/09-syscalls.json';
 import boot from './cards/10-boot.json';
 import environment from './cards/11-environment.json';
-import run from './cards/12-run.json';
+import disk from './cards/12-disk.json';
+import devices from './cards/13-devices.json';
+import save from './cards/14-save.json';
+import vms from './cards/15-vms.json';
+import run from './cards/16-run.json';
 import history from './cards/history.json';
 import world from './cards/world.json';
 
 const osPack: Pack = {
   manifest: manifest as PackManifest,
-  cards: [...os, ...files, ...processes, ...signals, ...scheduling, ...threads, ...memory, ...paging, ...concurrency, ...syscalls, ...boot, ...environment, ...run, ...history, ...world] as Card[],
+  cards: [...os, ...files, ...processes, ...signals, ...scheduling, ...threads, ...memory, ...paging, ...concurrency, ...syscalls, ...boot, ...environment, ...disk, ...devices, ...save, ...vms, ...run, ...history, ...world] as Card[],
 };
 
 export default osPack;

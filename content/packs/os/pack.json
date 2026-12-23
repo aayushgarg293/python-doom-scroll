@@ -153,9 +153,50 @@
       ]
     },
     {
+      "id": "disk",
+      "title": "Files on disk",
+      "order": 12,
+      "colors": [
+        "haldi",
+        "cobalt",
+        "gulabi"
+      ]
+    },
+    {
+      "id": "devices",
+      "title": "Devices & I/O",
+      "order": 13,
+      "colors": [
+        "sindoor",
+        "peacock",
+        "haldi"
+      ],
+      "simulated": true
+    },
+    {
+      "id": "save",
+      "title": "Pressing Save",
+      "order": 14,
+      "colors": [
+        "neel",
+        "haldi",
+        "mint"
+      ]
+    },
+    {
+      "id": "vms",
+      "title": "Virtual machines & containers",
+      "order": 15,
+      "colors": [
+        "gulabi",
+        "neel",
+        "mint"
+      ]
+    },
+    {
       "id": "run",
       "title": "Running python3 main.py",
-      "order": 12,
+      "order": 16,
       "colors": [
         "ink",
         "mint",
@@ -187,6 +228,10 @@
     {
       "id": "runpy",
       "title": "What happens when you run python3 main.py"
+    },
+    {
+      "id": "save",
+      "title": "What happens when you press Save"
     }
   ],
   "cardFiles": [
@@ -202,7 +247,11 @@
     "cards/09-syscalls.json",
     "cards/10-boot.json",
     "cards/11-environment.json",
-    "cards/12-run.json",
+    "cards/12-disk.json",
+    "cards/13-devices.json",
+    "cards/14-save.json",
+    "cards/15-vms.json",
+    "cards/16-run.json",
     "cards/history.json",
     "cards/world.json"
   ]
