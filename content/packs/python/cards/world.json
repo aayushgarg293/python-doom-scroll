@@ -647,5 +647,32 @@
     "hook": "Matplotlib once changed its colours so more people could read charts.",
     "body": "A colour map is a range of colours that stands for a range of numbers. Matplotlib 2.0, in 2017, changed its default one, the one you get without asking, to \"viridis\". Its colours were chosen so their order still reads correctly for people with colour blindness, and even when printed in black and white.",
     "note": "kind to every eye"
+  },
+  {
+    "id": "py-world-072",
+    "type": "fact",
+    "topic": "world",
+    "level": 2,
+    "doodle": "tick",
+    "hook": "Write Python in a browser tab, with nothing to install.",
+    "body": "A notebook is a page where you write code in small boxes and see each box's result right below it. In 2017, Google made Colaboratory, or \"Colab\", public: free Python notebooks that run in a web browser. NumPy, pandas and Matplotlib come already installed, so nothing has to be set up."
+  },
+  {
+    "id": "py-world-073",
+    "type": "fact",
+    "topic": "world",
+    "level": 2,
+    "doodle": "star",
+    "hook": "Coding notebooks won an award once given to the World Wide Web.",
+    "body": "A notebook mixes code, its results and notes on one page. Project Jupyter builds the Jupyter notebooks. In 2017, it won the ACM Software System Award, from a big society of computer scientists. The same award went earlier to Unix, an early operating system, the World Wide Web and Java."
+  },
+  {
+    "id": "py-world-074",
+    "type": "fact",
+    "topic": "world",
+    "level": 2,
+    "doodle": "rocket",
+    "hook": "pandas has a younger rival for tables of data.",
+    "body": "pandas isn't the only Python library for tables of data. Polars, started in 2020 by Ritchie Vink, is written in Rust, another programming language, for speed. You can still use it from Python, much like pandas."
   }
 ]
