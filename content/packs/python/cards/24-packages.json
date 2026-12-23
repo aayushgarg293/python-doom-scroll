@@ -1,0 +1,333 @@
+[
+  {
+    "id": "py-packages-001",
+    "type": "syntax",
+    "topic": "packages",
+    "level": 2,
+    "note": "no .py after import",
+    "hook": "Any .py file you write can become a module.",
+    "files": {
+      "chai_menu.py": "price = 10\ndef bill(cups):\n    return cups * price\n"
+    },
+    "code": "import chai_menu\nprint(chai_menu.price)\nprint(chai_menu.bill(3))",
+    "output": "10\n30",
+    "body": "A **module** is just a `.py` file. Save chai_menu.py in the same folder as main.py, the file you run. Then `import chai_menu` (no `.py`) loads it, and everything inside is reached with a dot: `chai_menu.price`, `chai_menu.bill(3)`. `import random` works the same way: random is a .py file too."
+  },
+  {
+    "id": "py-packages-002",
+    "type": "predict",
+    "topic": "packages",
+    "level": 2,
+    "hook": "chai_menu is imported. Can main.py just call bill(3)?",
+    "files": {
+      "chai_menu.py": "price = 10\ndef bill(cups):\n    return cups * price\n"
+    },
+    "code": "import chai_menu\nprint(bill(3))",
+    "options": [
+      "30",
+      "Error",
+      "None"
+    ],
+    "answer": "Error",
+    "error": "NameError",
+    "explanation": "import chai_menu brings in one name: chai_menu. bill stays inside it, so on its own Python doesn't know it: NameError. Write chai_menu.bill(3)."
+  },
+  {
+    "id": "py-packages-003",
+    "type": "syntax",
+    "topic": "packages",
+    "level": 2,
+    "hook": "Pull bill straight out of the module. No dot needed.",
+    "files": {
+      "chai_menu.py": "price = 10\ndef bill(cups):\n    return cups * price\n"
+    },
+    "code": "from chai_menu import bill, price\nprint(bill(2))\nprint(price)",
+    "output": "20\n10",
+    "body": "`from chai_menu import bill, price` brings those names right into main.py, so you call `bill(2)` with no `chai_menu.` in front. List as many names as you need, split by commas. Only the names you list come in; the rest stay inside the module."
+  },
+  {
+    "id": "py-packages-004",
+    "type": "bug",
+    "topic": "packages",
+    "level": 2,
+    "hook": "One wrong letter, and Python can't find your file.",
+    "files": {
+      "chai_menu.py": "price = 10\ndef bill(cups):\n    return cups * price\n"
+    },
+    "code": "from chai_manu import bill\nprint(bill(2))",
+    "error": "ModuleNotFoundError",
+    "fix": "from chai_menu import bill\nprint(bill(2))",
+    "explanation": "Python looks for a file called chai_manu.py, finds none, and stops with ModuleNotFoundError. The name after from or import must match the file's name exactly."
+  },
+  {
+    "id": "py-packages-005",
+    "type": "predict",
+    "topic": "packages",
+    "level": 2,
+    "doodle": "question",
+    "hook": "The file is found. But is there a Bill inside it?",
+    "files": {
+      "chai_menu.py": "price = 10\ndef bill(cups):\n    return cups * price\n"
+    },
+    "code": "import chai_menu\nprint(chai_menu.Bill(2))",
+    "options": [
+      "20",
+      "Error",
+      "None"
+    ],
+    "answer": "Error",
+    "error": "AttributeError",
+    "explanation": "Capitals count: the module has bill, not Bill. Python found the file but not that name inside it, so it stops with an AttributeError.",
+    "body": "Two different crashes. **ModuleNotFoundError**: Python couldn't find the file at all. **AttributeError**: it found the module, but the name after the dot isn't in it. Either way, check the spelling and the capitals."
+  },
+  {
+    "id": "py-packages-006",
+    "type": "order",
+    "topic": "packages",
+    "level": 2,
+    "hook": "Bring in bill, work out a bill, add a tip, show it.",
+    "files": {
+      "chai_menu.py": "price = 10\ndef bill(cups):\n    return cups * price\n"
+    },
+    "code": "from chai_menu import bill\ntotal = bill(3)\nwith_tip = total + 5\nprint(with_tip)",
+    "output": "35",
+    "explanation": "bill must be imported before it can be called. with_tip needs total, and print needs with_tip, so each line waits for the one above it."
+  },
+  {
+    "id": "py-packages-007",
+    "type": "syntax",
+    "topic": "packages",
+    "level": 2,
+    "hook": "Import a module and its code runs. But only once.",
+    "files": {
+      "chai_menu.py": "print(\"Menu loaded\")\nprice = 10\n"
+    },
+    "code": "import chai_menu\nimport chai_menu\nprint(\"Price:\", chai_menu.price)",
+    "output": "Menu loaded\nPrice: 10",
+    "body": "On the first `import`, Python runs the module's file from top to bottom: that's what makes `price` exist. A `print` at the top level (not inside a function) runs too. Python then remembers the module, so a second `import` just reuses it and nothing runs again."
+  },
+  {
+    "id": "py-packages-008",
+    "type": "syntax",
+    "topic": "packages",
+    "level": 2,
+    "note": "say it: dunder name",
+    "hook": "Every file knows its own name, kept in __name__.",
+    "files": {
+      "chai_menu.py": "print(\"Module:\", __name__)\n"
+    },
+    "code": "import chai_menu\nprint(\"Main:\", __name__)",
+    "output": "Module: chai_menu\nMain: __main__",
+    "body": "`__name__` (say *dunder name*) is a variable Python sets in every file. In a module you import, it holds the module's name. In the file you run, it's always `\"__main__\"`, meaning *the file in charge*. So a file can tell whether it was run or imported."
+  },
+  {
+    "id": "py-packages-009",
+    "type": "truefalse",
+    "topic": "packages",
+    "level": 2,
+    "hook": "When you run main.py, its __name__ is \"main\".",
+    "answer": "False",
+    "proof": "print(__name__ == \"main\")",
+    "explanation": "The file you run always gets the name \"__main__\", whatever its file is called. Only imported modules get their own file's name."
+  },
+  {
+    "id": "py-packages-010",
+    "type": "syntax",
+    "topic": "packages",
+    "level": 2,
+    "hook": "A file can keep a demo that runs only when run directly.",
+    "code": "def bill(cups):\n    return cups * 10\nif __name__ == \"__main__\":\n    print(\"Demo:\", bill(2))",
+    "output": "Demo: 20",
+    "body": "Run this file itself and `__name__` is `\"__main__\"`, so the demo prints. Import it from another file and `__name__` is the module's name, so the `if` skips the demo. Modules use this to test themselves without bothering anyone who imports them."
+  },
+  {
+    "id": "py-packages-011",
+    "type": "predict",
+    "topic": "packages",
+    "level": 2,
+    "hook": "main.py imports a module that has a demo. What prints?",
+    "files": {
+      "chai_menu.py": "def bill(cups):\n    return cups * 10\nif __name__ == \"__main__\":\n    print(\"Demo:\", bill(2))\n"
+    },
+    "code": "import chai_menu\nprint(chai_menu.bill(5))",
+    "options": [
+      "50",
+      "Demo: 20\n50",
+      "Demo: 20",
+      "Error"
+    ],
+    "answer": "50",
+    "explanation": "Inside the imported module, __name__ is \"chai_menu\", not \"__main__\". So its if is False and the demo is skipped. Only main.py's print runs."
+  },
+  {
+    "id": "py-packages-012",
+    "type": "bug",
+    "topic": "packages",
+    "level": 2,
+    "note": "count the underscores",
+    "hook": "Run directly, this file should show its demo. Nothing appears.",
+    "code": "def bill(cups):\n    return cups * 10\nif __name__ == \"main\":\n    print(\"Demo:\", bill(2))",
+    "output": "",
+    "fix": "def bill(cups):\n    return cups * 10\nif __name__ == \"__main__\":\n    print(\"Demo:\", bill(2))",
+    "explanation": "The file you run is named \"__main__\", with two underscores on each side. \"main\" never matches, so the demo never runs, not even when it should."
+  },
+  {
+    "id": "py-packages-013",
+    "type": "order",
+    "topic": "packages",
+    "level": 2,
+    "hook": "Write bill, work out a total, then show it only when run.",
+    "code": "def bill(cups):\n    return cups * 10\ntotal = bill(4)\nif __name__ == \"__main__\":\n    print(total)",
+    "output": "40",
+    "explanation": "bill must exist before total can call it, and its return belongs inside it. The guard comes after total, and print sits inside the guard, so it shows 40 only when this file is run.",
+    "body": "Many programs put their whole demo in a function called `main` and call it under the guard: `if __name__ == \"__main__\": main()`. Same idea, just tidier."
+  },
+  {
+    "id": "py-packages-014",
+    "type": "predict",
+    "topic": "packages",
+    "level": 2,
+    "doodle": "bug",
+    "hook": "Your folder has a file called random.py. Now roll a dice.",
+    "files": {
+      "random.py": "def roll():\n    return 6\n"
+    },
+    "code": "import random\nprint(random.randint(1, 6))",
+    "options": [
+      "A number from 1 to 6",
+      "6",
+      "Error"
+    ],
+    "answer": "Error",
+    "error": "AttributeError",
+    "explanation": "Python checks your folder first, so import random loads your random.py. It has roll but no randint: AttributeError.",
+    "body": "This bites a lot of beginners who name their dice game `random.py`. Your file hides the real module. Never name a file after a module you use (`random`, `math`, `turtle`). Call it `dice.py` instead."
+  },
+  {
+    "id": "py-packages-015",
+    "type": "quiz",
+    "topic": "packages",
+    "level": 2,
+    "hook": "Modules grow up. What do you call a folder of them?",
+    "options": [
+      "A package",
+      "A class",
+      "A virtual environment",
+      "One big module"
+    ],
+    "answer": "A package",
+    "explanation": "A package is a folder of modules that belong together. You reach a module inside it with a dot, like import shop.menu.",
+    "body": "Say a folder `shop` holds `menu.py` and `bill.py`. Then `import shop.menu` loads menu from inside shop, and you use `shop.menu.price`. It usually holds a file called `__init__.py` too, often empty, marking it as a package. Big add-ons like NumPy are packages with hundreds of modules."
+  },
+  {
+    "id": "py-packages-016",
+    "type": "predict",
+    "topic": "packages",
+    "level": 2,
+    "hook": "You put an install command inside your Python file. Run it.",
+    "code": "pip install requests",
+    "options": [
+      "requests gets installed",
+      "Error",
+      "Nothing happens"
+    ],
+    "answer": "Error",
+    "error": "SyntaxError",
+    "explanation": "pip is a terminal command, not Python. Python reads pip install requests as three names in a row and stops with a SyntaxError.",
+    "body": "Type `pip install requests` in the **terminal** (Terminal, Command Prompt or PowerShell), not in a .py file or after `>>>`. `pip list` then shows everything installed, each with a **version number** like `2.32.3`: which release you have, higher meaning newer. After that, `import requests` works in your code."
+  },
+  {
+    "id": "py-packages-017",
+    "type": "syntax",
+    "topic": "packages",
+    "level": 2,
+    "doodle": "book",
+    "hook": "One small text file lists every add-on a project needs.",
+    "files": {
+      "requirements.txt": "requests==2.32.3\nnumpy==2.1.3\n"
+    },
+    "code": "reqs = \"requirements.txt\"\nfor line in open(reqs):\n    name, ver = line.split(\"==\")\n    print(name, \"->\", ver.strip())",
+    "output": "requests -> 2.32.3\nnumpy -> 2.1.3",
+    "body": "Each line of **requirements.txt** names an add-on and, after `==`, the exact version. It's plain text, so Python reads it like any file. Share it with your project, and a friend installs everything in one go: `pip install -r requirements.txt`. `pip freeze > requirements.txt` writes it for you."
+  },
+  {
+    "id": "py-packages-018",
+    "type": "quiz",
+    "topic": "packages",
+    "level": 2,
+    "note": "one box per project",
+    "hook": "Two projects need different versions of one add-on. Now what?",
+    "options": [
+      "Give each project its own virtual environment",
+      "Install both versions in the same Python",
+      "Copy the add-on's code into your file",
+      "Give up on one project"
+    ],
+    "answer": "Give each project its own virtual environment",
+    "explanation": "A virtual environment is a private box of add-ons for one project. Each box holds its own versions, so the projects never clash.",
+    "body": "In the terminal, inside your project folder, `python -m venv .venv` makes the box: a folder called `.venv` with its own Python. **Activate** it (`source .venv/bin/activate` on Mac or Linux, `.venv\\Scripts\\activate` on Windows), and every `pip install` lands in that box only."
+  },
+  {
+    "id": "py-packages-019",
+    "type": "truefalse",
+    "topic": "packages",
+    "level": 2,
+    "hook": "Add-ons installed in one virtual environment show up in all of them.",
+    "answer": "False",
+    "explanation": "Each environment is a separate box. What you install while one is active lands only there, which is the whole point."
+  },
+  {
+    "id": "py-packages-020",
+    "type": "quiz",
+    "topic": "packages",
+    "level": 2,
+    "hook": "pip install worked. Yet import says ModuleNotFoundError. Why?",
+    "options": [
+      "pip installed it for a different Python",
+      "Add-ons vanish after you install them",
+      "import only works for Python's own modules",
+      "You must restart the computer first"
+    ],
+    "answer": "pip installed it for a different Python",
+    "explanation": "One computer can hold several Pythons, each with its own add-ons. pip filled one, but your code ran on another that never got it.",
+    "body": "It happens when your editor runs a different Python than your terminal, or when the venv isn't active. The safe habit: `python -m pip install requests`. That uses the pip that belongs to the very same `python` you run your code with."
+  },
+  {
+    "id": "py-packages-021",
+    "type": "predict",
+    "topic": "packages",
+    "level": 3,
+    "mood": "arcade",
+    "doodle": "game",
+    "hook": "Boss level: two imports, one guard. Trace every line printed.",
+    "files": {
+      "chai_menu.py": "print(\"Menu\", __name__)\nprice = 10\nif __name__ == \"__main__\":\n    print(\"Demo\", price)\n"
+    },
+    "code": "print(\"Start\")\nimport chai_menu\nimport chai_menu\nprint(\"Bill\", chai_menu.price * 2)",
+    "options": [
+      "Start\nMenu chai_menu\nBill 20",
+      "Menu chai_menu\nStart\nBill 20",
+      "Start\nMenu __main__\nDemo 10\nBill 20",
+      "Start\nMenu chai_menu\nMenu chai_menu\nBill 20"
+    ],
+    "answer": "Start\nMenu chai_menu\nBill 20",
+    "explanation": "Start prints first. The first import runs the module once: its __name__ is chai_menu, so the demo is skipped. The second import runs nothing. Then Bill 20."
+  },
+  {
+    "id": "py-packages-022",
+    "type": "syntax",
+    "topic": "packages",
+    "level": 2,
+    "doodle": "cricket",
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: build a cricket module and use it.",
+    "files": {
+      "cricket.py": "def rate(runs, balls):\n    return runs * 100 // balls\nif __name__ == \"__main__\":\n    print(\"Demo:\", rate(50, 40))\n"
+    },
+    "code": "import cricket\nvirat = cricket.rate(82, 53)\ngill = cricket.rate(45, 30)\nprint(\"Virat:\", virat)\nprint(\"Gill:\", gill)",
+    "output": "Virat: 154\nGill: 150",
+    "body": "Save cricket.py and main.py in one folder and run main.py: the demo stays quiet. `rate` gives a strike rate, runs per 100 balls. Now run cricket.py itself and watch `Demo: 125` appear. Then add a second function to cricket.py and use it from main.py."
+  }
+]

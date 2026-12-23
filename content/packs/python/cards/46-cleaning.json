@@ -1,0 +1,442 @@
+[
+  {
+    "id": "py-cleaning-001",
+    "type": "syntax",
+    "topic": "cleaning",
+    "level": 2,
+    "note": "commas become columns",
+    "hook": "A spreadsheet saved as plain text. pandas reads it back.",
+    "files": {
+      "sales.csv": "item,price,qty\nchai,20,3\nvada,15,5\ndosa,40,1\n"
+    },
+    "code": "import pandas as pd\ndf = pd.read_csv(\"sales.csv\")\nprint(df)",
+    "output": "   item  price  qty\n0  chai     20    3\n1  vada     15    5\n2  dosa     40    1",
+    "body": "A **CSV** file (comma-separated values) is plain text: one row per line, commas between the values, and the column names on the first line. Spreadsheets and websites save data this way. `pd.read_csv` reads one into a DataFrame, the table from last topic, numbering the rows 0, 1, 2 as its index."
+  },
+  {
+    "id": "py-cleaning-002",
+    "type": "predict",
+    "topic": "cleaning",
+    "level": 2,
+    "hook": "Five lines in the file. How many rows in the table?",
+    "files": {
+      "trains.csv": "coach,booked\nS1,72\nS2,68\nS3,70\nB1,40\n"
+    },
+    "code": "import pandas as pd\ndf = pd.read_csv(\"trains.csv\")\nprint(len(df))\nprint(df.shape)",
+    "options": [
+      "4\n(4, 2)",
+      "5\n(5, 2)",
+      "4\n(2, 4)",
+      "5\n(4, 2)"
+    ],
+    "answer": "4\n(4, 2)",
+    "explanation": "The first line, coach,booked, gives the column names, so it isn't a row. That leaves four coaches: 4 rows of 2 columns, rows first."
+  },
+  {
+    "id": "py-cleaning-003",
+    "type": "syntax",
+    "topic": "cleaning",
+    "level": 2,
+    "note": "NaN = not a number",
+    "hook": "One empty cell, and every qty grows a .0",
+    "files": {
+      "sales.csv": "item,price,qty\nchai,20,3\nvada,15,\ndosa,40,1\n"
+    },
+    "code": "import pandas as pd\ndf = pd.read_csv(\"sales.csv\")\nprint(df)",
+    "output": "   item  price  qty\n0  chai     20  3.0\n1  vada     15  NaN\n2  dosa     40  1.0",
+    "body": "Vada's qty is empty: nothing after the last comma. pandas marks a **missing value** (a gap) as **NaN**, short for \"not a number\". NaN is a float, and a column holds one kind of number, like a NumPy array. So the other qtys become floats too: 3.0 and 1.0."
+  },
+  {
+    "id": "py-cleaning-004",
+    "type": "predict",
+    "topic": "cleaning",
+    "level": 2,
+    "hook": "Pull out the gappy column as a plain list.",
+    "files": {
+      "sales.csv": "item,price,qty\nchai,20,3\nvada,15,\ndosa,40,1\n"
+    },
+    "code": "import pandas as pd\ndf = pd.read_csv(\"sales.csv\")\nprint(df[\"qty\"].tolist())",
+    "options": [
+      "[3.0, nan, 1.0]",
+      "[3, None, 1]",
+      "[3, 0, 1]",
+      "[3.0, 1.0]"
+    ],
+    "answer": "[3.0, nan, 1.0]",
+    "explanation": "The whole column became floats, so 3 is 3.0. The gap stays a gap: Python writes a float NaN as nan. It is never quietly turned into 0 or dropped."
+  },
+  {
+    "id": "py-cleaning-005",
+    "type": "truefalse",
+    "topic": "cleaning",
+    "level": 2,
+    "hook": "pandas reads an empty cell as a zero.",
+    "files": {
+      "sales.csv": "item,price,qty\nchai,20,3\nvada,15,\ndosa,40,1\n"
+    },
+    "answer": "False",
+    "proof": "import pandas as pd\ndf = pd.read_csv(\"sales.csv\")\nprint(df.loc[1, \"qty\"] == 0)",
+    "explanation": "Nobody wrote vada's qty down, and that isn't the same as selling none. pandas keeps it as NaN, so you decide what the gap means."
+  },
+  {
+    "id": "py-cleaning-006",
+    "type": "syntax",
+    "topic": "cleaning",
+    "level": 2,
+    "hook": "Count every gap in the table, then fill them in.",
+    "files": {
+      "sales.csv": "item,price,qty\nchai,20,3\nvada,15,\ndosa,40,1\n"
+    },
+    "code": "import pandas as pd\ndf = pd.read_csv(\"sales.csv\")\nprint(df.isna().sum())\nprint(df.fillna(0))",
+    "output": "item     0\nprice    0\nqty      1\ndtype: int64\n   item  price  qty\n0  chai     20  3.0\n1  vada     15  0.0\n2  dosa     40  1.0",
+    "body": "`.isna()` asks every cell \"are you missing?\", like a mask, and `.sum()` counts the Trues in each column: one gap, in qty. `.fillna(0)` hands back a new table with each gap filled with 0 (0.0, still a float). `df` itself keeps its gap unless you store it: `df = df.fillna(0)`."
+  },
+  {
+    "id": "py-cleaning-007",
+    "type": "predict",
+    "topic": "cleaning",
+    "level": 2,
+    "hook": "dropna throws out rows with a gap. Which labels are left?",
+    "files": {
+      "sales.csv": "item,price,qty\nchai,20,3\nvada,15,\ndosa,40,1\n"
+    },
+    "code": "import pandas as pd\ndf = pd.read_csv(\"sales.csv\")\nfull = df.dropna()\nprint(full.index.tolist())",
+    "options": [
+      "[0, 2]",
+      "[0, 1]",
+      "[1, 2]",
+      "[0, 1, 2]"
+    ],
+    "answer": "[0, 2]",
+    "explanation": "dropna removes vada's row, label 1. The rows that stay keep their old labels, just as after a filter, so 0 and 2. .index is the row labels."
+  },
+  {
+    "id": "py-cleaning-008",
+    "type": "predict",
+    "topic": "cleaning",
+    "level": 2,
+    "hook": "Two qtys and a gap. What's the average?",
+    "files": {
+      "sales.csv": "item,price,qty\nchai,20,3\nvada,15,\ndosa,40,1\n"
+    },
+    "code": "import pandas as pd\ndf = pd.read_csv(\"sales.csv\")\nprint(df[\"qty\"].sum())\nprint(df[\"qty\"].mean())",
+    "options": [
+      "4.0\n2.0",
+      "4.0\n1.3333333333333333",
+      "nan\nnan"
+    ],
+    "answer": "4.0\n2.0",
+    "explanation": "Both skip the gap. sum adds the real qtys, 3 + 1. mean divides by how many values are there, 2, not by all 3 rows.",
+    "body": "That's usually what you want, but not always. If the gap really means \"sold none\", fill it first with `fillna(0)`, and the average becomes 4 / 3. `.count()` tells you how many real values a column has: here 2, while `len(df)` is 3."
+  },
+  {
+    "id": "py-cleaning-009",
+    "type": "quiz",
+    "topic": "cleaning",
+    "level": 2,
+    "hook": "The gap means none sold. Which line averages all three rows?",
+    "files": {
+      "sales.csv": "item,price,qty\nchai,20,3\nvada,15,\ndosa,40,1\n"
+    },
+    "code": "import pandas as pd\ndf = pd.read_csv(\"sales.csv\")",
+    "options": [
+      "df[\"qty\"].fillna(0).mean()",
+      "df[\"qty\"].mean()",
+      "df[\"qty\"].dropna().mean()",
+      "df[\"qty\"].sum() / 2"
+    ],
+    "answer": "df[\"qty\"].fillna(0).mean()",
+    "explanation": "fillna(0) turns the gap into a real 0 first, so mean divides 4 by 3 rows. The other three all leave the gap out and divide by 2."
+  },
+  {
+    "id": "py-cleaning-010",
+    "type": "pick",
+    "topic": "cleaning",
+    "level": 2,
+    "hook": "Both count vada's missing qty. Which one says what it means?",
+    "files": {
+      "sales.csv": "item,price,qty\nchai,20,3\nvada,15,\ndosa,40,1\n"
+    },
+    "code": "import pandas as pd\ndf = pd.read_csv(\"sales.csv\")\ngaps = df[\"qty\"].isna().sum()\nprint(gaps)",
+    "alt": "import pandas as pd\ndf = pd.read_csv(\"sales.csv\")\ngaps = len(df) - df[\"qty\"].count()\nprint(gaps)",
+    "answer": "A",
+    "output": "1",
+    "judgement": true,
+    "explanation": "A asks the question straight out: which cells are missing? B works it out backwards from rows minus real values, which a reader has to stop and check."
+  },
+  {
+    "id": "py-cleaning-011",
+    "type": "predict",
+    "topic": "cleaning",
+    "level": 2,
+    "hook": "One price says 15 rs. Now add up the column.",
+    "files": {
+      "menu.csv": "item,price\nchai,20\nsamosa,15 rs\nvada,10\n"
+    },
+    "code": "import pandas as pd\nm = pd.read_csv(\"menu.csv\")\nprint(m[\"price\"].sum())",
+    "options": [
+      "2015 rs10",
+      "45",
+      "30",
+      "Error"
+    ],
+    "answer": "2015 rs10",
+    "explanation": "One cell isn't a number, so pandas reads the whole price column as text. sum on text glues it end to end, as + does with strings. No error, just nonsense."
+  },
+  {
+    "id": "py-cleaning-012",
+    "type": "syntax",
+    "topic": "cleaning",
+    "level": 2,
+    "note": "clean first, then convert",
+    "hook": "Snip off the rs, then turn the text into numbers.",
+    "files": {
+      "menu.csv": "item,price\nchai,20\nsamosa,15 rs\nvada,10\n"
+    },
+    "code": "import pandas as pd\nm = pd.read_csv(\"menu.csv\")\nt = m[\"price\"]\nprint(t.tolist())\nt = t.str.replace(\" rs\", \"\")\nm[\"price\"] = t.astype(int)\nprint(m[\"price\"].sum())",
+    "output": "['20', '15 rs', '10']\n45",
+    "body": "Every price was read as text. `.str` lets you use a string method on every cell at once: `.str.replace(\" rs\", \"\")` swaps \" rs\" for nothing, all down the column. `.astype(int)` then turns each cell into an int, and the column can do maths again. **Cleaning** data means fixing it like this before you trust it."
+  },
+  {
+    "id": "py-cleaning-013",
+    "type": "predict",
+    "topic": "cleaning",
+    "level": 2,
+    "hook": "Skip the cleaning and ask for numbers straight away?",
+    "files": {
+      "menu.csv": "item,price\nchai,20\nsamosa,15 rs\nvada,10\n"
+    },
+    "code": "import pandas as pd\nm = pd.read_csv(\"menu.csv\")\nprice = m[\"price\"].astype(int)\nprint(price.sum())",
+    "options": [
+      "Error",
+      "45",
+      "30",
+      "2015 rs10"
+    ],
+    "answer": "Error",
+    "error": "ValueError",
+    "explanation": "astype(int) won't guess. '15 rs' isn't a whole number, so it stops with a ValueError: invalid literal for int() with base 10: '15 rs'."
+  },
+  {
+    "id": "py-cleaning-014",
+    "type": "quiz",
+    "topic": "cleaning",
+    "level": 2,
+    "hook": "What does coerce do to the 15 rs?",
+    "files": {
+      "menu.csv": "item,price\nchai,20\nsamosa,15 rs\nvada,10\n"
+    },
+    "code": "import pandas as pd\nm = pd.read_csv(\"menu.csv\")\np = pd.to_numeric(m[\"price\"],\n    errors=\"coerce\")",
+    "options": [
+      "It becomes NaN",
+      "It becomes 15",
+      "Its row is dropped"
+    ],
+    "answer": "It becomes NaN",
+    "explanation": "To coerce is to force. Each cell that can't be read as a number becomes a gap, NaN, giving [20.0, nan, 10.0]: a float column with a hole where the bad price was.",
+    "body": "`pd.to_numeric` turns a text column into numbers. On its own it crashes on '15 rs', like `astype(int)`. With `errors=\"coerce\"` it never crashes, but it throws the bad value away: then `.isna().sum()` shows how many prices were lost. Snipping off the \" rs\" saves them instead."
+  },
+  {
+    "id": "py-cleaning-015",
+    "type": "bug",
+    "topic": "cleaning",
+    "level": 2,
+    "hook": "The code says the rs is gone. The crash disagrees.",
+    "files": {
+      "menu.csv": "item,price\nchai,20\nsamosa,15 rs\nvada,10\n"
+    },
+    "code": "import pandas as pd\nm = pd.read_csv(\"menu.csv\")\nt = m[\"price\"]\nt = t.str.replace(\" Rs\", \"\")\nprint(t.astype(int).sum())",
+    "fix": "import pandas as pd\nm = pd.read_csv(\"menu.csv\")\nt = m[\"price\"]\nt = t.str.replace(\" rs\", \"\")\nprint(t.astype(int).sum())",
+    "error": "ValueError",
+    "explanation": "replace looks for exactly that text, capitals included. The file says rs, small, so \" Rs\" matched nothing, and '15 rs' was still there for astype(int) to choke on."
+  },
+  {
+    "id": "py-cleaning-016",
+    "type": "syntax",
+    "topic": "cleaning",
+    "level": 2,
+    "hook": "Chai, chai and a sneaky space. Make them one name.",
+    "files": {
+      "orders.csv": "item,qty\n Chai,2\nchai,3\nVada,1\n"
+    },
+    "code": "import pandas as pd\nm = pd.read_csv(\"orders.csv\")\nprint(m[\"item\"].tolist())\ns = m[\"item\"].str.strip()\nm[\"item\"] = s.str.lower()\nprint(m[\"item\"].tolist())",
+    "output": "[' Chai', 'chai', 'Vada']\n['chai', 'chai', 'vada']",
+    "body": "To Python, ' Chai' and 'chai' are different text, so a count would see two dishes. `.str.strip()` removes spaces from both ends of every cell, and `.str.lower()` makes every letter small. Store the clean column back into `m[\"item\"]`, and every chai finally matches."
+  },
+  {
+    "id": "py-cleaning-017",
+    "type": "predict",
+    "topic": "cleaning",
+    "level": 2,
+    "hook": "Lowercase every name. Are the two chais twins now?",
+    "files": {
+      "orders.csv": "item,qty\n Chai,2\nchai,3\nVada,1\n"
+    },
+    "code": "import pandas as pd\nm = pd.read_csv(\"orders.csv\")\nnames = m[\"item\"].str.lower()\nprint(names.tolist())",
+    "options": [
+      "[' chai', 'chai', 'vada']",
+      "['chai', 'chai', 'vada']",
+      "[' Chai', 'chai', 'Vada']",
+      "['chai', 'vada']"
+    ],
+    "answer": "[' chai', 'chai', 'vada']",
+    "explanation": "lower only changes letters. The space in front of the first chai is still there, so it still doesn't match. That needs .str.strip() as well."
+  },
+  {
+    "id": "py-cleaning-018",
+    "type": "syntax",
+    "topic": "cleaning",
+    "level": 2,
+    "hook": "How many orders for each dish? One method counts them all.",
+    "files": {
+      "orders.csv": "item,qty\n Chai,2\nchai,3\nVada,1\n"
+    },
+    "code": "import pandas as pd\nm = pd.read_csv(\"orders.csv\")\ns = m[\"item\"].str.strip()\nm[\"item\"] = s.str.lower()\nprint(m[\"item\"].value_counts())",
+    "output": "item\nchai    2\nvada    1\nName: count, dtype: int64",
+    "body": "`.value_counts()` counts how often each value appears in a column, biggest count first. It hands back a Series: the top line is the column it counted, and the footer names the counts `count`. It counts rows, one per order, not the qty inside them."
+  },
+  {
+    "id": "py-cleaning-019",
+    "type": "truefalse",
+    "topic": "cleaning",
+    "level": 2,
+    "hook": "Left uncleaned, value_counts still counts ' Chai' and 'chai' together.",
+    "files": {
+      "orders.csv": "item,qty\n Chai,2\nchai,3\nVada,1\n"
+    },
+    "answer": "False",
+    "proof": "import pandas as pd\nm = pd.read_csv(\"orders.csv\")\ncounts = m[\"item\"].value_counts()\nprint(len(counts) == 2)",
+    "explanation": "value_counts compares the text exactly. ' Chai', 'chai' and 'Vada' are three different values, each counted once. Clean first, then count."
+  },
+  {
+    "id": "py-cleaning-020",
+    "type": "predict",
+    "topic": "cleaning",
+    "level": 2,
+    "hook": "Three chai rows, one at a new price. Drop the repeats.",
+    "files": {
+      "menu.csv": "item,price\nchai,20\nvada,15\nchai,20\nchai,25\n"
+    },
+    "code": "import pandas as pd\nm = pd.read_csv(\"menu.csv\")\nu = m.drop_duplicates()\nprint(len(u))",
+    "options": [
+      "3",
+      "2",
+      "4",
+      "1"
+    ],
+    "answer": "3",
+    "explanation": "A row is a repeat only if every column matches an earlier row. The second chai,20 goes; chai,25 has its own price, so it stays. 4 rows become 3.",
+    "body": "`.drop_duplicates()` hands back the table without its repeated rows, keeping the first of each. Saved twice by mistake is a common way data gets messy. To judge by one column only, name it: `m.drop_duplicates(\"item\")` keeps one row per dish."
+  },
+  {
+    "id": "py-cleaning-021",
+    "type": "syntax",
+    "topic": "cleaning",
+    "level": 2,
+    "hook": "Give a column a better name, and throw one away.",
+    "files": {
+      "sales.csv": "item,price,qty\nchai,20,3\nvada,15,5\ndosa,40,1\n"
+    },
+    "code": "import pandas as pd\ndf = pd.read_csv(\"sales.csv\")\nnew = {\"item\": \"dish\"}\ndf = df.rename(columns=new)\ndf = df.drop(columns=[\"qty\"])\nprint(df)",
+    "output": "   dish  price\n0  chai     20\n1  vada     15\n2  dosa     40",
+    "body": "`.rename(columns=...)` takes a dict of old name to new name. `.drop(columns=[...])` takes a list of columns to leave out. Both hand back a **new** table, so store it back in `df` to keep the change, the same way as `fillna` and `sort_values`."
+  },
+  {
+    "id": "py-cleaning-022",
+    "type": "quiz",
+    "topic": "cleaning",
+    "level": 2,
+    "hook": "Turn the dish column back into item. Which dict does it?",
+    "files": {
+      "sales.csv": "item,price,qty\nchai,20,3\nvada,15,5\ndosa,40,1\n"
+    },
+    "code": "import pandas as pd\ndf = pd.read_csv(\"sales.csv\")\nold = {\"item\": \"dish\"}\ndf = df.rename(columns=old)",
+    "options": [
+      "{\"dish\": \"item\"}",
+      "{\"item\": \"dish\"}",
+      "[\"dish\", \"item\"]",
+      "{\"item\"}"
+    ],
+    "answer": "{\"dish\": \"item\"}",
+    "explanation": "rename's dict reads old name: new name. The column is now called dish, so dish goes on the left and item, the name you want, on the right."
+  },
+  {
+    "id": "py-cleaning-023",
+    "type": "bug",
+    "topic": "cleaning",
+    "level": 2,
+    "hook": "The rename ran. So why can't pandas find dish?",
+    "files": {
+      "sales.csv": "item,price,qty\nchai,20,3\nvada,15,5\ndosa,40,1\n"
+    },
+    "code": "import pandas as pd\ndf = pd.read_csv(\"sales.csv\")\nnew = {\"item\": \"dish\"}\ndf.rename(columns=new)\nprint(df[\"dish\"].tolist())",
+    "fix": "import pandas as pd\ndf = pd.read_csv(\"sales.csv\")\nnew = {\"item\": \"dish\"}\ndf = df.rename(columns=new)\nprint(df[\"dish\"].tolist())",
+    "error": "KeyError",
+    "explanation": "rename hands back a renamed copy and leaves df alone. Nobody stored that copy, so df still has item, and df[\"dish\"] is a KeyError. Store it: df = df.rename(...)."
+  },
+  {
+    "id": "py-cleaning-024",
+    "type": "syntax",
+    "topic": "cleaning",
+    "level": 2,
+    "note": "index=False: no row numbers",
+    "hook": "Clean data deserves a file. Write the table back out.",
+    "files": {
+      "sales.csv": "item,price,qty\nchai,20,3\nvada,15,5\ndosa,40,1\n"
+    },
+    "code": "import pandas as pd\ndf = pd.read_csv(\"sales.csv\")\nt = df[\"price\"] * df[\"qty\"]\ndf[\"total\"] = t\ndf.to_csv(\"out.csv\", index=False)\ntext = open(\"out.csv\").read()\nprint(text.strip())",
+    "output": "item,price,qty,total\nchai,20,3,60\nvada,15,5,75\ndosa,40,1,40",
+    "body": "`.to_csv(\"out.csv\")` writes the table as a CSV file, so a spreadsheet, a teammate or your next program can open it. `index=False` leaves out the row labels 0, 1, 2: they aren't data, just pandas' numbering. The original `sales.csv` stays as it was."
+  },
+  {
+    "id": "py-cleaning-025",
+    "type": "bug",
+    "topic": "cleaning",
+    "level": 3,
+    "hook": "Save, read back, and a stranger column moves in.",
+    "files": {
+      "sales.csv": "item,price\nchai,20\nvada,15\n"
+    },
+    "code": "import pandas as pd\ndf = pd.read_csv(\"sales.csv\")\ndf.to_csv(\"out.csv\")\nback = pd.read_csv(\"out.csv\")\nprint(list(back.columns))",
+    "fix": "import pandas as pd\ndf = pd.read_csv(\"sales.csv\")\ndf.to_csv(\"out.csv\", index=False)\nback = pd.read_csv(\"out.csv\")\nprint(list(back.columns))",
+    "output": "['Unnamed: 0', 'item', 'price']",
+    "explanation": "Without index=False, to_csv also writes the row labels, as a first column with no name. Reading it back, pandas calls that nameless column Unnamed: 0.",
+    "body": "The file began `,item,price`, then `0,chai,20`: a blank name, then the labels. Save and reload a few times and you collect `Unnamed: 0.1` too. `index=False` when writing is the cure."
+  },
+  {
+    "id": "py-cleaning-026",
+    "type": "predict",
+    "topic": "cleaning",
+    "level": 3,
+    "mood": "arcade",
+    "hook": "Boss: messy names and a gap. How many chais, what average?",
+    "files": {
+      "sales.csv": "item,qty\n Chai,4\nchai,2\nVada,5\nCHAI,\n"
+    },
+    "code": "import pandas as pd\nm = pd.read_csv(\"sales.csv\")\ns = m[\"item\"].str.strip()\nis_chai = s.str.lower() == \"chai\"\nq = m[\"qty\"][is_chai]\nprint(len(q), q.mean())",
+    "options": [
+      "3 3.0",
+      "3 2.0",
+      "1 2.0",
+      "2 3.0"
+    ],
+    "answer": "3 3.0",
+    "explanation": "After strip and lower, ' Chai', 'chai' and 'CHAI' all match: 3 rows. Their qtys are 4, 2 and a gap; mean skips the gap, so 6 / 2 = 3.0."
+  },
+  {
+    "id": "py-cleaning-027",
+    "type": "syntax",
+    "topic": "cleaning",
+    "level": 2,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: take a messy sales file and clean it properly.",
+    "files": {
+      "sales.csv": "item,price,qty\n Chai,20,3\nchai,20 rs,2\nVada,15,\ndosa,40,1\n"
+    },
+    "code": "import pandas as pd\nm = pd.read_csv(\"sales.csv\")\ns = m[\"item\"].str.strip()\nm[\"item\"] = s.str.lower()\nm[\"qty\"] = m[\"qty\"].fillna(0)\np = m[\"price\"]\np = p.str.replace(\" rs\", \"\")\nm[\"price\"] = p.astype(int)\nprint(m[\"item\"].value_counts())\ntakings = m[\"price\"] * m[\"qty\"]\nprint(\"Takings:\", takings.sum())\nm.to_csv(\"clean.csv\", index=False)",
+    "output": "item\nchai    2\nvada    1\ndosa    1\nName: count, dtype: int64\nTakings: 140.0",
+    "body": "Make `sales.csv` with these five lines, then type this into `clean.py` beside it and run it. Open `clean.csv` afterwards: tidy names, no gaps, real numbers. Then add `print(m.isna().sum())` before the cleaning, rename `item` to `dish`, or add a row saying \"40 rs\" and watch your cleaning cope."
+  }
+]

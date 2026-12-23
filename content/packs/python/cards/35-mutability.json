@@ -1,0 +1,433 @@
+[
+  {
+    "id": "py-mutability-001",
+    "type": "syntax",
+    "topic": "mutability",
+    "level": 2,
+    "doodle": "idea",
+    "hook": "Some things can change after they're made. Some never can.",
+    "code": "team = [\"Gill\", \"Pant\"]\nteam.append(\"Rahul\")\nscore = 250\nscore = score + 4\nprint(team, score)",
+    "output": "['Gill', 'Pant', 'Rahul'] 254",
+    "memory": {
+      "names": {
+        "team": 1,
+        "score": 2
+      },
+      "objects": [
+        {
+          "type": "list",
+          "items": [
+            "'Gill'",
+            "'Pant'",
+            "'Rahul'"
+          ]
+        },
+        {
+          "type": "int",
+          "value": "254"
+        }
+      ]
+    },
+    "body": "`.append()` changed this list in place: same list, one item more. Objects that can change are **mutable**: lists, dicts, sets. Objects that never change are **immutable**: ints, floats, strings, tuples, True and False. `score + 4` didn't touch 250. It made a new 254 and moved the name `score` onto it."
+  },
+  {
+    "id": "py-mutability-002",
+    "type": "quiz",
+    "topic": "mutability",
+    "level": 2,
+    "hook": "Which of these can be changed after it's made?",
+    "options": [
+      "A string: \"chai vada\"",
+      "A tuple: (\"chai\", \"vada\")",
+      "A list: [\"chai\", \"vada\"]",
+      "A number: 250"
+    ],
+    "answer": "A list: [\"chai\", \"vada\"]",
+    "explanation": "A list is mutable: append, remove or swap items and it's still the same list. Strings, tuples and numbers are immutable: any \"change\" really builds a new object."
+  },
+  {
+    "id": "py-mutability-003",
+    "type": "truefalse",
+    "topic": "mutability",
+    "level": 2,
+    "hook": "score += 1 turns the 250 object itself into 251.",
+    "answer": "False",
+    "proof": "score = 250\nold = score\nscore += 1\nprint(old == 251)",
+    "explanation": "Numbers are immutable. score += 1 builds a new 251 and moves the name score onto it. old still points at the 250, untouched."
+  },
+  {
+    "id": "py-mutability-004",
+    "type": "syntax",
+    "topic": "mutability",
+    "level": 2,
+    "note": "a new string every time",
+    "hook": "String methods never change the string. They hand you a new one.",
+    "code": "dish = \"masala dosa\"\nloud = dish.upper()\nprint(dish)\nprint(loud)",
+    "output": "masala dosa\nMASALA DOSA",
+    "memory": {
+      "names": {
+        "dish": 1,
+        "loud": 2
+      },
+      "objects": [
+        {
+          "type": "str",
+          "value": "'masala dosa'"
+        },
+        {
+          "type": "str",
+          "value": "'MASALA DOSA'"
+        }
+      ]
+    },
+    "body": "Strings are immutable, so `.upper()`, `.replace()`, `.strip()` and friends can't touch the original. Each builds a *new* string and hands it back. Keep it under a name (`loud = ...`), or put it back under the old one (`dish = dish.upper()`). Called on a line by itself, the new string is simply thrown away."
+  },
+  {
+    "id": "py-mutability-005",
+    "type": "predict",
+    "topic": "mutability",
+    "level": 2,
+    "hook": "Two string methods, one name. Which one stuck?",
+    "code": "city = \"Pune\"\ncity.replace(\"P\", \"D\")\ncity = city.lower()\nprint(city)",
+    "options": [
+      "Pune",
+      "pune",
+      "Dune",
+      "dune"
+    ],
+    "answer": "pune",
+    "explanation": "Line 2 built \"Dune\" and threw it away, since nothing kept it. Line 3 kept its new string by putting it back under city. Only .lower() stuck."
+  },
+  {
+    "id": "py-mutability-006",
+    "type": "bug",
+    "topic": "mutability",
+    "level": 2,
+    "note": "brackets show the spaces",
+    "hook": "strip() was called. So why are the spaces still there?",
+    "code": "order = \"  chai  \"\norder.strip()\nprint(f\"[{order}]\")",
+    "fix": "order = \"  chai  \"\norder = order.strip()\nprint(f\"[{order}]\")",
+    "output": "[  chai  ]",
+    "explanation": ".strip() can't change order, since strings are immutable. It hands back a new, trimmed string, and line 2 threw it away. Keep it: order = order.strip()."
+  },
+  {
+    "id": "py-mutability-007",
+    "type": "syntax",
+    "topic": "mutability",
+    "level": 2,
+    "hook": "Swap one letter of a string in place? Python says no.",
+    "code": "name = \"Ravi\"\nname[0] = \"K\"",
+    "error": "TypeError",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 2, in <module>\n    name[0] = \"K\"\nTypeError: 'str' object does not support item assignment",
+    "body": "Immutable means no part of a string can change, not even one letter. Build a new string instead: `name = \"K\" + name[1:]` gives `\"Kavi\"`. A list allows `team[0] = \"Kohli\"`, because lists are mutable."
+  },
+  {
+    "id": "py-mutability-008",
+    "type": "syntax",
+    "topic": "mutability",
+    "level": 2,
+    "hook": "+= on a tuple can't grow it. So what does it do?",
+    "code": "scores = (4, 6)\nsame = scores\nscores += (1,)\nprint(same, scores)",
+    "output": "(4, 6) (4, 6, 1)",
+    "memory": {
+      "names": {
+        "scores": 1,
+        "same": 2
+      },
+      "objects": [
+        {
+          "type": "tuple",
+          "items": [
+            "4",
+            "6",
+            "1"
+          ]
+        },
+        {
+          "type": "tuple",
+          "items": [
+            "4",
+            "6"
+          ]
+        }
+      ]
+    },
+    "body": "On a list, `+=` grows the shared list in place. A tuple can never change, so `+=` does the only thing it can: builds a new tuple, `(4, 6, 1)`, and moves `scores` onto it. `same` keeps the old one. Two boxes now. (`(1,)` is a tuple of one item: the comma makes it a tuple.)"
+  },
+  {
+    "id": "py-mutability-009",
+    "type": "predict",
+    "topic": "mutability",
+    "level": 2,
+    "hook": "Same move, but on a string. Does the second name see it?",
+    "code": "word = \"chai\"\nsame = word\nword += \" latte\"\nprint(same)",
+    "options": [
+      "chai",
+      "chai latte",
+      "Error"
+    ],
+    "answer": "chai",
+    "memory": {
+      "names": {
+        "word": 1,
+        "same": 2
+      },
+      "objects": [
+        {
+          "type": "str",
+          "value": "'chai latte'"
+        },
+        {
+          "type": "str",
+          "value": "'chai'"
+        }
+      ]
+    },
+    "explanation": "A string can't change, so += can't grow \"chai\". It builds a new \"chai latte\" and moves word onto it. same still points at the old \"chai\"."
+  },
+  {
+    "id": "py-mutability-010",
+    "type": "quiz",
+    "topic": "mutability",
+    "level": 3,
+    "hook": "Both names share one list. Which line changes it for both?",
+    "code": "team = [\"Gill\"]\nsquad = team",
+    "options": [
+      "squad = squad + [\"Pant\"]",
+      "squad += [\"Pant\"]",
+      "squad = [\"Gill\", \"Pant\"]"
+    ],
+    "answer": "squad += [\"Pant\"]",
+    "explanation": "+= on a list changes it in place, so team sees Pant too. The other two build a new list and only move squad onto it. team keeps the old one.",
+    "body": "On a string or a tuple, `+=` can't work in place, so it builds a new object, just like `+`. Only mutable things, like lists, change where they stand."
+  },
+  {
+    "id": "py-mutability-011",
+    "type": "syntax",
+    "topic": "mutability",
+    "level": 2,
+    "note": "the arrows are fixed",
+    "hook": "A tuple can't change. The list inside it can.",
+    "code": "match = (\"IND\", [\"Gill\", \"Pant\"])\nmatch[1].append(\"Rahul\")\nprint(match)",
+    "output": "('IND', ['Gill', 'Pant', 'Rahul'])",
+    "memory": {
+      "names": {
+        "match": 1
+      },
+      "objects": [
+        {
+          "type": "tuple",
+          "items": [
+            "'IND'",
+            "#2"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "'Gill'",
+            "'Pant'",
+            "'Rahul'"
+          ]
+        }
+      ]
+    },
+    "body": "A tuple holds arrows to its items, and those arrows can never move: no swapping, adding or removing. But one arrow here leads to a list, and a list is mutable. `.append()` changes that list, and the tuple still points at the very same list. Frozen arrows, not frozen contents."
+  },
+  {
+    "id": "py-mutability-012",
+    "type": "truefalse",
+    "topic": "mutability",
+    "level": 2,
+    "hook": "Once a tuple is made, nothing inside it can ever change.",
+    "answer": "False",
+    "proof": "trip = (\"Goa\", [\"towel\"])\ntrip[1].append(\"cap\")\nprint(trip[1] == [\"towel\"])",
+    "explanation": "A tuple only fixes which objects it holds. If one of them is a list, that list can still change: trip becomes ('Goa', ['towel', 'cap'])."
+  },
+  {
+    "id": "py-mutability-013",
+    "type": "predict",
+    "topic": "mutability",
+    "level": 3,
+    "hook": "Grow the idli list, then swap the chutney. What prints?",
+    "code": "plate = ([\"idli\"], \"chutney\")\nplate[0].append(\"vada\")\nplate[1] = \"sambar\"\nprint(plate)",
+    "options": [
+      "(['idli', 'vada'], 'sambar')",
+      "(['idli', 'vada'], 'chutney')",
+      "Error"
+    ],
+    "answer": "Error",
+    "error": "TypeError",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 3, in <module>\n    plate[1] = \"sambar\"\nTypeError: 'tuple' object does not support item assignment",
+    "explanation": "Line 2 is fine: it changes the list inside. Line 3 tries to swap one of the tuple's own items, and a tuple can't change. TypeError, before anything prints."
+  },
+  {
+    "id": "py-mutability-014",
+    "type": "predict",
+    "topic": "mutability",
+    "level": 3,
+    "hook": "Two calls, two bags handed back. Or is it one bag?",
+    "code": "def add(item, bag=[]):\n    bag.append(item)\n    return bag\nriya = add(\"chai\")\narjun = add(\"vada\")\nprint(riya is arjun)",
+    "options": [
+      "True",
+      "False",
+      "Error"
+    ],
+    "answer": "True",
+    "memory": {
+      "names": {
+        "riya": 1,
+        "arjun": 1
+      },
+      "objects": [
+        {
+          "type": "list",
+          "items": [
+            "'chai'",
+            "'vada'"
+          ]
+        }
+      ]
+    },
+    "explanation": "bag=[] was built once, when def ran. Both calls used that one list and returned it, so riya and arjun are two names on one list.",
+    "body": "That's why the fix from the functions topic works: default to `bag=None`, then `bag = []` inside the function. That line runs on every call, so every call gets a fresh list."
+  },
+  {
+    "id": "py-mutability-015",
+    "type": "predict",
+    "topic": "mutability",
+    "level": 3,
+    "note": "before any call!",
+    "hook": "The default calls a function. How many times does it run?",
+    "code": "def new_bag():\n    print(\"new bag\")\n    return []\ndef add(item, bag=new_bag()):\n    bag.append(item)\nadd(\"chai\")\nadd(\"vada\")",
+    "options": [
+      "new bag\nnew bag",
+      "new bag",
+      "Nothing"
+    ],
+    "answer": "new bag",
+    "explanation": "A default is worked out once, when def runs, before any call. new_bag() ran right then, a single time. Both calls share the one bag it made."
+  },
+  {
+    "id": "py-mutability-016",
+    "type": "syntax",
+    "topic": "mutability",
+    "level": 2,
+    "hook": "A tuple makes a fine dict key. A list makes a crash.",
+    "code": "seats = {(\"A\", 12): \"Riya\"}\nprint(seats[(\"A\", 12)])\nseats[[\"B\", 3]] = \"Arjun\"",
+    "output": "Riya",
+    "error": "TypeError",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 3, in <module>\n    seats[[\"B\", 3]] = \"Arjun\"\nTypeError: unhashable type: 'list'",
+    "body": "Dict keys and set items must be **hashable**: Python files each one by its value, like a shelf sorted by title. A key that changed later would sit on the wrong shelf. So only immutable things are hashable: numbers, strings, tuples. Lists, dicts and sets aren't."
+  },
+  {
+    "id": "py-mutability-017",
+    "type": "quiz",
+    "topic": "mutability",
+    "level": 2,
+    "hook": "Python refuses to make this set. What's it telling you?",
+    "code": "idli = [\"idli\", \"vada\"]\ndosa = [\"dosa\", \"chutney\"]\nplates = {idli, dosa}",
+    "error": "TypeError",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 3, in <module>\n    plates = {idli, dosa}\nTypeError: unhashable type: 'list'",
+    "options": [
+      "A set can't hold two items",
+      "The items are lists, and lists can change",
+      "idli is a reserved word",
+      "Sets only hold strings"
+    ],
+    "answer": "The items are lists, and lists can change",
+    "explanation": "unhashable type: 'list' means a list can't go in a set: it could change after going in. Make each plate a tuple, (\"idli\", \"vada\"), and the set works."
+  },
+  {
+    "id": "py-mutability-018",
+    "type": "truefalse",
+    "topic": "mutability",
+    "level": 3,
+    "hook": "A tuple can always be used as a dict key.",
+    "answer": "False",
+    "proof": "key = (\"Goa\", [\"towel\"])\ntry:\n    trips = {key: 500}\n    print(True)\nexcept TypeError:\n    print(False)",
+    "explanation": "A tuple is hashable only if everything inside it is. This one holds a list, which could change, so Python refuses: unhashable type: 'list'."
+  },
+  {
+    "id": "py-mutability-019",
+    "type": "predict",
+    "topic": "mutability",
+    "level": 2,
+    "hook": "+= inside a function. Does the caller's list feel it?",
+    "code": "def add_tip(bill):\n    bill += [20]\norder = [150, 40]\nadd_tip(order)\nprint(order)",
+    "options": [
+      "[150, 40]",
+      "[150, 40, 20]",
+      "Error"
+    ],
+    "answer": "[150, 40, 20]",
+    "explanation": "bill and order are two names on one list. += on a list changes it in place, so the caller's order grows. Hand over a string instead and it could never change.",
+    "body": "This is why immutable values are safe to share: no function can change them behind your back. A mutable one needs care. A function that changes a list it was handed surprises whoever handed it over."
+  },
+  {
+    "id": "py-mutability-020",
+    "type": "bug",
+    "topic": "mutability",
+    "level": 2,
+    "hook": "The two lowest marks, found. But the class list got shuffled.",
+    "code": "def low_two(marks):\n    marks.sort()\n    return marks[:2]\nscores = [72, 95, 64, 88]\nprint(low_two(scores), scores)",
+    "fix": "def low_two(marks):\n    marks = sorted(marks)\n    return marks[:2]\nscores = [72, 95, 64, 88]\nprint(low_two(scores), scores)",
+    "output": "[64, 72] [64, 72, 88, 95]",
+    "explanation": ".sort() changes the list in place, and marks is the caller's list. sorted() builds a new sorted list, and marks = moves only the function's name onto it. scores keeps its order."
+  },
+  {
+    "id": "py-mutability-021",
+    "type": "order",
+    "topic": "mutability",
+    "level": 2,
+    "hook": "Sort a new list, then add a mark to the old one.",
+    "code": "marks = [72, 95, 64]\nranked = sorted(marks)\nmarks.append(88)\nprint(ranked, marks)",
+    "output": "[64, 72, 95] [72, 95, 64, 88]",
+    "explanation": "sorted() needs marks to exist. It builds a new list, so ranked is made before 88 arrives and never gets it. Append first, and ranked would hold 88 too."
+  },
+  {
+    "id": "py-mutability-022",
+    "type": "pick",
+    "topic": "mutability",
+    "level": 2,
+    "hook": "Both hand back one order. Which default is safe to share?",
+    "code": "def add(item, bag=()):\n    return list(bag) + [item]\nprint(add(\"chai\"))",
+    "alt": "def add(item, bag=[]):\n    bag.append(item)\n    return bag\nprint(add(\"chai\"))",
+    "answer": "A",
+    "output": "['chai']",
+    "rule": "B006",
+    "explanation": "A list default is made once and shared by every call, so orders pile up. A tuple can't change, so sharing it is safe, and list(bag) builds a fresh list each call."
+  },
+  {
+    "id": "py-mutability-023",
+    "type": "predict",
+    "topic": "mutability",
+    "level": 3,
+    "mood": "arcade",
+    "doodle": "game",
+    "hook": "Boss: the tuple says no. Did the list change anyway?",
+    "code": "order = ([\"chai\"], 2)\ntry:\n    order[0] += [\"vada\"]\nexcept TypeError:\n    print(\"TypeError!\")\nprint(order)",
+    "options": [
+      "TypeError!\n(['chai'], 2)",
+      "TypeError!\n(['chai', 'vada'], 2)",
+      "(['chai', 'vada'], 2)"
+    ],
+    "answer": "TypeError!\n(['chai', 'vada'], 2)",
+    "explanation": "+= does two steps. First the list adds vada in place: that works. Then Python tries to put the list back in the tuple's slot: TypeError. The change already happened.",
+    "body": "A famous puzzle, even among experts. The safe way is `order[0].append(\"vada\")`: it changes the list and never asks the tuple to change."
+  },
+  {
+    "id": "py-mutability-024",
+    "type": "syntax",
+    "topic": "mutability",
+    "level": 2,
+    "doodle": "rocket",
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: write a function that never changes what it's handed.",
+    "code": "def add_item(order, item):\n    return order + [item]\n\nlunch = [\"dal\", \"rice\"]\nbigger = add_item(lunch, \"papad\")\nprint(bigger)\nprint(lunch)\nassert lunch == [\"dal\", \"rice\"]\nprint(\"lunch untouched\")",
+    "output": "['dal', 'rice', 'papad']\n['dal', 'rice']\nlunch untouched",
+    "body": "Save it as `main.py` and run it. `+` builds a new list, so `lunch` stays as it was, and the `assert` proves it. Now break it on purpose: make the function do `order.append(item)`, then `return order`. Run it again. The assert crashes: the function changed the caller's list."
+  }
+]

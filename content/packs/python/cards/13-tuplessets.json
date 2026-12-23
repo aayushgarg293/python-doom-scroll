@@ -1,0 +1,312 @@
+[
+  {
+    "id": "py-tuplessets-001",
+    "type": "syntax",
+    "topic": "tuplessets",
+    "level": 1,
+    "doodle": "cricket",
+    "note": "round brackets this time",
+    "hook": "Round brackets, not square. Meet the list that's locked.",
+    "code": "score = (250, 7)\nprint(score)\nprint(score[0])",
+    "output": "(250, 7)\n250",
+    "body": "This is a **tuple**: a list that can't change. It uses round brackets `( )` instead of square ones. Positions still start at 0, so `score[0]` is 250. Use a tuple for things that belong together and should stay put: runs and wickets, a city's spot on the map, a date."
+  },
+  {
+    "id": "py-tuplessets-002",
+    "type": "predict",
+    "topic": "tuplessets",
+    "level": 1,
+    "hook": "The team loses a wicket. Can the tuple keep up?",
+    "code": "score = (250, 7)\nscore[1] = 8\nprint(score)",
+    "options": [
+      "(250, 8)",
+      "(250, 7)",
+      "(8, 7)",
+      "Error"
+    ],
+    "answer": "Error",
+    "error": "TypeError",
+    "explanation": "A tuple can't be changed once it's made. Replacing an item crashes with a TypeError. For a score that keeps changing, use a list."
+  },
+  {
+    "id": "py-tuplessets-003",
+    "type": "truefalse",
+    "topic": "tuplessets",
+    "level": 1,
+    "hook": "len() and [0] work on a tuple, just like on a list.",
+    "answer": "True",
+    "explanation": "Reading a tuple works just like reading a list: positions, len(), in, for loops. Only changing it is off limits.",
+    "proof": "city = (\"Pune\", 18.5, 73.9)\nok = len(city) == 3\nok = ok and city[0] == \"Pune\"\nprint(ok)"
+  },
+  {
+    "id": "py-tuplessets-004",
+    "type": "bug",
+    "topic": "tuplessets",
+    "level": 1,
+    "hook": "This seat chart needs updating. The first change crashes it.",
+    "code": "seats = (\"Riya\", \"Arjun\", \"Meera\")\nseats[0] = \"Kabir\"\nprint(seats)",
+    "fix": "seats = [\"Riya\", \"Arjun\", \"Meera\"]\nseats[0] = \"Kabir\"\nprint(seats)",
+    "error": "TypeError",
+    "explanation": "Round brackets made a tuple, and a tuple can't change. Something you plan to update belongs in a list, with square brackets."
+  },
+  {
+    "id": "py-tuplessets-005",
+    "type": "predict",
+    "topic": "tuplessets",
+    "level": 1,
+    "hook": "Brackets around one word. Is that a tuple of one?",
+    "code": "order = (\"chai\")\nprint(len(order))",
+    "options": [
+      "1",
+      "4",
+      "6",
+      "Error"
+    ],
+    "answer": "4",
+    "explanation": "Without a comma, the brackets do nothing, like (2 + 3) in maths. order is just the text \"chai\", and len() counts its 4 letters."
+  },
+  {
+    "id": "py-tuplessets-006",
+    "type": "truefalse",
+    "topic": "tuplessets",
+    "level": 1,
+    "note": "watch that comma",
+    "hook": "It's the comma, not the brackets, that makes a tuple.",
+    "answer": "True",
+    "explanation": "(\"chai\",) is a tuple of one item. Even order = \"chai\", with a comma and no brackets makes one. The brackets just keep things tidy.",
+    "proof": "order = \"chai\",\nprint(len(order) == 1)"
+  },
+  {
+    "id": "py-tuplessets-007",
+    "type": "bug",
+    "topic": "tuplessets",
+    "level": 1,
+    "hook": "One topping should print once. It comes out letter by letter.",
+    "code": "toppings = (\"paneer\")\nfor item in toppings:\n    print(item)",
+    "fix": "toppings = (\"paneer\",)\nfor item in toppings:\n    print(item)",
+    "output": "p\na\nn\ne\ne\nr",
+    "explanation": "Without a comma, (\"paneer\") is just text, so the loop walks through its letters. (\"paneer\",) is a tuple holding one topping."
+  },
+  {
+    "id": "py-tuplessets-008",
+    "type": "syntax",
+    "topic": "tuplessets",
+    "level": 1,
+    "doodle": "sparkle",
+    "hook": "One line, two names, both filled at once.",
+    "code": "score = (250, 7)\nruns, wickets = score\nprint(runs, \"for\", wickets)\nname, age = \"Riya\", 20\nprint(name, age)",
+    "output": "250 for 7\nRiya 20",
+    "body": "This is **unpacking**: put several names on the left, and Python hands out the tuple's items in order, one per name. You've met it before in `for name, runs in scores.items():`. Values with commas between them, like `\"Riya\", 20`, make a tuple even without brackets."
+  },
+  {
+    "id": "py-tuplessets-009",
+    "type": "predict",
+    "topic": "tuplessets",
+    "level": 1,
+    "hook": "A date has three parts. What if you catch only two?",
+    "code": "date = (15, 8, 1947)\nday, month = date\nprint(day)",
+    "options": [
+      "15",
+      "8",
+      "(15, 8)",
+      "Error"
+    ],
+    "answer": "Error",
+    "error": "ValueError",
+    "explanation": "Unpacking needs exactly one name per item. Three items, two names: Python crashes with a ValueError instead of guessing which one to drop."
+  },
+  {
+    "id": "py-tuplessets-010",
+    "type": "syntax",
+    "topic": "tuplessets",
+    "level": 1,
+    "doodle": "chai",
+    "hook": "Swap two drinks in one line. No spare cup needed.",
+    "code": "left = \"chai\"\nright = \"coffee\"\nleft, right = right, left\nprint(left, right)",
+    "output": "coffee chai",
+    "body": "Python works out the right side first: a tuple of the two current values, `(\"coffee\", \"chai\")`. Then it unpacks that tuple into `left` and `right`. Both values are safely held before anything changes, so nothing gets lost."
+  },
+  {
+    "id": "py-tuplessets-011",
+    "type": "predict",
+    "topic": "tuplessets",
+    "level": 2,
+    "hook": "Swapping the old way, in two lines. Does it work?",
+    "code": "first = \"Rohit\"\nsecond = \"Gill\"\nfirst = second\nsecond = first\nprint(first, second)",
+    "options": [
+      "Gill Rohit",
+      "Gill Gill",
+      "Rohit Rohit",
+      "Rohit Gill"
+    ],
+    "answer": "Gill Gill",
+    "explanation": "Line 3 replaces Rohit before line 4 can copy him, so both end up Gill. That's why first, second = second, first is so handy."
+  },
+  {
+    "id": "py-tuplessets-012",
+    "type": "predict",
+    "topic": "tuplessets",
+    "level": 1,
+    "hook": "A function hands back two things. What does print show?",
+    "code": "def chai_bill(cups):\n    return cups, cups * 15\nprint(chai_bill(3))",
+    "options": [
+      "(3, 45)",
+      "3 45",
+      "45",
+      "[3, 45]"
+    ],
+    "answer": "(3, 45)",
+    "explanation": "return with a comma hands back one tuple holding both values. To use them apart, unpack it: cups, cost = chai_bill(3)."
+  },
+  {
+    "id": "py-tuplessets-013",
+    "type": "syntax",
+    "topic": "tuplessets",
+    "level": 1,
+    "doodle": "tick",
+    "note": "no repeats allowed",
+    "hook": "Riya signed up twice. This collection quietly drops the repeat.",
+    "code": "guests = [\"Riya\", \"Arjun\", \"Riya\"]\nunique = set(guests)\nprint(len(guests), len(unique))\nprint(sorted(unique))",
+    "output": "3 2\n['Arjun', 'Riya']",
+    "body": "A **set** keeps each value only once. A **duplicate** (a repeat of something already there) is simply dropped. `set()` turns a list into a set. You can also write one in curly brackets: `{\"Riya\", \"Arjun\"}`. Sets have no fixed order, so `sorted()` makes a neat list to print."
+  },
+  {
+    "id": "py-tuplessets-014",
+    "type": "predict",
+    "topic": "tuplessets",
+    "level": 1,
+    "doodle": "cricket",
+    "hook": "Five balls, but how many different shots?",
+    "code": "shots = {4, 6, 4, 1, 6}\nprint(len(shots))",
+    "options": [
+      "5",
+      "3",
+      "2",
+      "Error"
+    ],
+    "answer": "3",
+    "explanation": "Curly brackets with plain values (no colons) make a set, and a set keeps each value once. The repeat 4 and 6 drop out, leaving 4, 6 and 1."
+  },
+  {
+    "id": "py-tuplessets-015",
+    "type": "truefalse",
+    "topic": "tuplessets",
+    "level": 1,
+    "hook": "Add paneer twice to a set, and you get two paneers.",
+    "answer": "False",
+    "explanation": ".add() puts a value into a set, but only if it's new. Paneer was already there, so the set stays the same.",
+    "proof": "toppings = {\"onion\", \"paneer\"}\ntoppings.add(\"paneer\")\nprint(len(toppings) == 3)"
+  },
+  {
+    "id": "py-tuplessets-016",
+    "type": "predict",
+    "topic": "tuplessets",
+    "level": 1,
+    "hook": "Every list has a first item. Does a set?",
+    "code": "toppings = {\"onion\", \"corn\"}\nprint(toppings[0])",
+    "options": [
+      "onion",
+      "corn",
+      "{'onion'}",
+      "Error"
+    ],
+    "answer": "Error",
+    "error": "TypeError",
+    "explanation": "A set has no order, so it has no positions to count. Asking for item 0 crashes with a TypeError. Use in to check what's inside."
+  },
+  {
+    "id": "py-tuplessets-017",
+    "type": "truefalse",
+    "topic": "tuplessets",
+    "level": 1,
+    "hook": "Empty curly brackets, {}, make an empty set.",
+    "answer": "False",
+    "explanation": "Dictionaries got {} first, so {} is an empty dictionary. For an empty set, write set().",
+    "proof": "basket = {}\nprint(basket == set())"
+  },
+  {
+    "id": "py-tuplessets-018",
+    "type": "bug",
+    "topic": "tuplessets",
+    "level": 1,
+    "hook": "Each visitor should be counted once. It crashes instead.",
+    "code": "names = [\"Riya\", \"Arjun\", \"Riya\"]\nvisitors = {}\nfor name in names:\n    visitors.add(name)\nprint(len(visitors))",
+    "fix": "names = [\"Riya\", \"Arjun\", \"Riya\"]\nvisitors = set()\nfor name in names:\n    visitors.add(name)\nprint(len(visitors))",
+    "error": "AttributeError",
+    "explanation": "{} makes an empty dictionary, and a dictionary has no .add(). set() makes an empty set, which does. Then Riya is counted once: 2."
+  },
+  {
+    "id": "py-tuplessets-019",
+    "type": "syntax",
+    "topic": "tuplessets",
+    "level": 1,
+    "doodle": "train",
+    "hook": "Two travel lists. Which cities did you both visit?",
+    "code": "riya = {\"Goa\", \"Agra\", \"Pune\"}\narjun = {\"Agra\", \"Ooty\", \"Goa\"}\nboth = riya & arjun\nprint(sorted(both))\nprint(len(riya | arjun))",
+    "output": "['Agra', 'Goa']\n4",
+    "body": "`&` gives a new set of the items found in **both** sets: what they have in common. `|` joins two sets into one, with every item from either, each counted once. Here that's Goa, Agra, Pune and Ooty: 4 cities."
+  },
+  {
+    "id": "py-tuplessets-020",
+    "type": "quiz",
+    "topic": "tuplessets",
+    "level": 1,
+    "hook": "riya and arjun are snack sets. Which finds their shared favourites?",
+    "options": [
+      "riya & arjun",
+      "riya | arjun",
+      "riya + arjun",
+      "riya and arjun"
+    ],
+    "answer": "riya & arjun",
+    "explanation": "& keeps only what's in both sets. | gives everything from either one, + doesn't work on sets, and riya and arjun just gives back arjun."
+  },
+  {
+    "id": "py-tuplessets-021",
+    "type": "quiz",
+    "topic": "tuplessets",
+    "level": 1,
+    "hook": "A birthday never changes. Which one should hold it?",
+    "options": [
+      "A tuple: (15, 8, 2010)",
+      "A list: [15, 8, 2010]",
+      "A set: {15, 8, 2010}",
+      "A dictionary: {}"
+    ],
+    "answer": "A tuple: (15, 8, 2010)",
+    "explanation": "A tuple keeps its order and can't be changed by accident. A set would lose the order, and a list invites changes a birthday never needs."
+  },
+  {
+    "id": "py-tuplessets-022",
+    "type": "predict",
+    "topic": "tuplessets",
+    "level": 2,
+    "mood": "arcade",
+    "doodle": "game",
+    "hook": "Boss round: six balls, a set and a tuple. What prints?",
+    "code": "def stats(balls):\n    kinds = set(balls)\n    return sum(balls), len(kinds)\nover = [4, 6, 4, 1, 4, 0]\nruns, shots = stats(over)\nprint(runs, shots)",
+    "options": [
+      "19 4",
+      "11 4",
+      "19 6",
+      "(19, 4)"
+    ],
+    "answer": "19 4",
+    "explanation": "sum() adds all six balls: 19. The set drops the repeat 4s, leaving 4, 6, 1 and 0: four kinds. The returned tuple unpacks into runs and shots."
+  },
+  {
+    "id": "py-tuplessets-023",
+    "type": "syntax",
+    "topic": "tuplessets",
+    "level": 1,
+    "doodle": "heart",
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: find the friends you and a pal share.",
+    "code": "mine = input(\"Mine: \").split()\nyours = input(\"Yours: \").split()\nboth = set(mine) & set(yours)\nprint(\"Shared:\", sorted(both))",
+    "stdin": "Riya Arjun Meera\nKabir Riya Arjun",
+    "output": "Mine: Riya Arjun Meera\nYours: Kabir Riya Arjun\nShared: ['Arjun', 'Riya']",
+    "body": "Save this as `friends.py` and run it. Type your friends' names with spaces between them, then a pal's list. Bonus: print `len(set(mine) | set(yours))` to count everyone you know between you, each person once."
+  }
+]

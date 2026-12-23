@@ -1,0 +1,844 @@
+[
+  {
+    "id": "py-history-001",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "snake",
+    "hook": "Python is named after a comedy show, not a snake.",
+    "body": "Its creator, Guido van Rossum, was reading scripts from *Monty Python's Flying Circus*, a 1970s British comedy show. He wanted a name that was short, unique and slightly mysterious. The snake logo came later."
+  },
+  {
+    "id": "py-history-002",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "Python started as a Christmas holiday side project.",
+    "body": "In December 1989, Guido van Rossum began writing Python to keep himself busy over the holidays. The first public version came out in February 1991."
+  },
+  {
+    "id": "py-history-003",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "Python is older than Java and JavaScript.",
+    "body": "Python's first release was in 1991. Java and JavaScript both arrived in 1995. Python just took longer to become famous, and today it's one of the most used languages in the world."
+  },
+  {
+    "id": "py-history-004",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "book",
+    "hook": "Type one secret line and Python shares its philosophy.",
+    "body": "Run `import this` and Python prints *The Zen of Python*: 19 short rules written by Tim Peters. Two favourites: \"Simple is better than complex\" and \"Readability counts.\""
+  },
+  {
+    "id": "py-history-005",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "Python once broke its own code on purpose.",
+    "body": "Python 3 arrived in 2008 and fixed old design mistakes, but most Python 2 code wouldn't run on it. The switch took over ten years; Python 2 was retired in 2020. Even `print` changed: it got its brackets."
+  },
+  {
+    "id": "py-history-006",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "Python's creator had a funny job title for decades.",
+    "body": "Guido van Rossum was known as Python's \"Benevolent Dictator For Life\": he had the final say on every change. He stepped down in 2018, and a five-person steering council now guides Python."
+  },
+  {
+    "id": "py-history-007",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "speech",
+    "hook": "\"Hello, world\" is older than Python itself.",
+    "body": "Printing \"hello, world\" as a first program was made famous by a 1978 book about the C language, by Brian Kernighan and Dennis Ritchie. Programmers in almost every language still start this way."
+  },
+  {
+    "id": "py-history-008",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "speech",
+    "hook": "Python's first public release was posted on a message board.",
+    "body": "In February 1991, Guido van Rossum shared version 0.9.0 on Usenet, an early internet discussion board. Anyone could download it. Version 1.0 followed in January 1994."
+  },
+  {
+    "id": "py-history-009",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "book",
+    "hook": "Python grew out of a language almost nobody remembers.",
+    "body": "Before Python, Guido helped build a teaching language called **ABC** at a research institute in Amsterdam. ABC never caught on, but Python borrowed its best ideas, like using indentation to group lines."
+  },
+  {
+    "id": "py-history-010",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "samosa",
+    "hook": "Python's examples talk about spam and eggs.",
+    "body": "Many coding tutorials use made-up names like *foo* and *bar*. Python's own tutorial uses *spam* and *eggs* instead, a nod to a famous Monty Python sketch where a café serves spam with everything."
+  },
+  {
+    "id": "py-history-011",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "question",
+    "hook": "The Zen of Python has a missing twentieth rule.",
+    "body": "In 1999, programmer Tim Peters wrote down the guiding ideas behind Python. He said there were 20 of them, but wrote only 19, leaving the last one for Guido to fill in. It's still blank."
+  },
+  {
+    "id": "py-history-012",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "star",
+    "hook": "Python's way of sorting was so good that Java borrowed it.",
+    "body": "In 2002, Tim Peters designed **Timsort** for Python. It's quick on real-life data, which is often partly in order already. Java and Android later adopted it too."
+  },
+  {
+    "id": "py-history-013",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "Every big change to Python starts as a written proposal.",
+    "body": "Ideas for Python are written up as a **PEP**, a Python Enhancement Proposal, and discussed in public. PEP 8 is the style guide: it's why Python names look like `chai_count`."
+  },
+  {
+    "id": "py-history-014",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "heart",
+    "hook": "Python is now steered by an elected group of five.",
+    "body": "In 2018, Guido stepped down as Python's final decision-maker. Since 2019, the Python community elects a five-person **Steering Council** to make the big calls together."
+  },
+  {
+    "id": "py-history-015",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "rocket",
+    "hook": "Python's creator came out of retirement to join Microsoft.",
+    "body": "Guido worked at Google and then Dropbox. He retired in 2019, got bored within a year, and joined Microsoft in 2020 to help make Python faster."
+  },
+  {
+    "id": "py-history-016",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "sparkle",
+    "hook": "One silly import line opens a comic in your browser.",
+    "body": "Type `import antigravity` and run it. Python opens a famous xkcd web comic in which a stick figure learns Python and flies away. Python's makers love a hidden joke."
+  },
+  {
+    "id": "py-history-017",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "speech",
+    "hook": "Ask Python for curly brackets and it answers: not a chance.",
+    "body": "Many languages group lines with `{ }`. Python uses indentation instead. Run `from __future__ import braces` and Python replies with an error that says *not a chance*. It's a joke built into the language."
+  },
+  {
+    "id": "py-history-018",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "book",
+    "hook": "Python 2 was officially retired on New Year's Day 2020.",
+    "body": "Python 3 came out in 2008, but moving old code took years. Python's team kept fixing Python 2 until 1 January 2020, then stopped for good. Everything you learn here is Python 3."
+  },
+  {
+    "id": "py-history-019",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "Python comes with \"batteries included\".",
+    "body": "That's the Python motto for its huge built-in toolbox, called the **standard library**. Maths, dates, random numbers, files, even web pages: lots of it works straight away, with nothing extra to download."
+  },
+  {
+    "id": "py-history-020",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "sparkle",
+    "hook": "f-strings are a newer Python trick than you might think.",
+    "body": "The `f\"...{name}\"` style you learned arrived in Python 3.6, in December 2016. Before that, people glued text with `+` or used older, clunkier ways to fill in values."
+  },
+  {
+    "id": "py-history-021",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "speech",
+    "hook": "print used to work without brackets.",
+    "body": "In Python 2, you wrote `print \"Hi\"`. Python 3 turned print into a normal function, so now it needs brackets: `print(\"Hi\")`. Old tutorials online still show the bracket-free way."
+  },
+  {
+    "id": "py-history-022",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "question",
+    "hook": "Python had no True or False for its first ten years.",
+    "body": "Early Python used 1 for yes and 0 for no. True and False were added in 2002. That's why `True + True` is still 2: under the hood, True behaves like 1."
+  },
+  {
+    "id": "py-history-023",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "heart",
+    "hook": "India's own Python conference began in 2009.",
+    "body": "The first PyCon India was held in Bengaluru in 2009. Today it's one of the biggest yearly gatherings of Python programmers in the country, run by volunteers."
+  },
+  {
+    "id": "py-history-024",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "speech",
+    "hook": "One argument about a tiny symbol made Guido step down.",
+    "body": "In 2018, a heated debate over adding the `:=` operator to Python wore Guido van Rossum out. After it was accepted, he gave up his role as Python's final decision-maker."
+  },
+  {
+    "id": "py-history-025",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "book",
+    "hook": "Python 3 arrived in 2008, then took a decade to win.",
+    "body": "Python 3.0 came out in December 2008. It broke some old code, so many teams stayed on Python 2 for years. Only around 2020, when Python 2 was retired, did nearly everyone switch."
+  },
+  {
+    "id": "py-history-026",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "samosa",
+    "hook": "Python's add-on shop was once nicknamed the Cheese Shop.",
+    "body": "PyPI, the free library of add-ons you install with `pip`, was long nicknamed **the Cheese Shop**. It's another Monty Python joke: a famous sketch about a cheese shop that has no cheese at all."
+  },
+  {
+    "id": "py-history-027",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "star",
+    "hook": "A new Python version now arrives every October.",
+    "body": "Since Python 3.9 in October 2020, a new version comes out once a year, each October. Every version then gets fixes and security updates for about five years."
+  },
+  {
+    "id": "py-history-028",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "circle",
+    "hook": "Python 3.14 got a nickname fans had waited years for.",
+    "body": "Its version number, 3.14, matches the first digits of pi. So fans called it **Pi-thon**. It came out in October 2025."
+  },
+  {
+    "id": "py-history-029",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "speech",
+    "hook": "Python's own rules say errors should never pass silently.",
+    "body": "It's a line in the Zen of Python (type `import this`): *Errors should never pass silently, unless explicitly silenced.* If something goes wrong, let it show, unless you chose on purpose to catch it."
+  },
+  {
+    "id": "py-history-030",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "Python coders have a motto: ask forgiveness, not permission.",
+    "body": "Python's official glossary calls it **EAFP**: just try the risky thing, and catch the error if it fails, instead of checking everything first. The saying is usually credited to Grace Hopper."
+  },
+  {
+    "id": "py-history-031",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "snake",
+    "hook": "The Python you download is mostly written in C.",
+    "body": "The standard Python, called **CPython**, is a program written mostly in the C language. It reads your code and runs it. Other versions exist too, such as PyPy, which is written in Python itself."
+  },
+  {
+    "id": "py-history-032",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "speech",
+    "hook": "The first big Python conference, PyCon, began in 2003.",
+    "body": "The first PyCon was held in Washington, D.C., in 2003. Today there are PyCons all over the world, run by volunteers, where people share talks, projects and their first code."
+  },
+  {
+    "id": "py-history-033",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "List comprehensions joined Python in the year 2000.",
+    "body": "Python 2.0 came out in October 2000 with list comprehensions, the one-line list builders you are learning now. The idea was borrowed from Haskell, a language loved by mathematicians."
+  },
+  {
+    "id": "py-history-034",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "question",
+    "hook": "Python's creator once tried to delete lambda, map and filter.",
+    "body": "In 2005 Guido van Rossum suggested dropping them from Python 3, since comprehensions read better. Many coders pushed back. In the end lambda, map and filter stayed, and only `reduce` moved out into a module called `functools`."
+  },
+  {
+    "id": "py-history-035",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "star",
+    "hook": "sorted() only arrived in Python 2.4, in 2004.",
+    "body": "Before that, you copied a list and called `.sort()` on the copy. The same release added `key=`, so you could sort by length or by score instead of writing your own comparison."
+  },
+  {
+    "id": "py-history-036",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "book",
+    "hook": "Dictionary comprehensions were turned down once, then came back.",
+    "body": "A proposal for them was written in 2001, then withdrawn, because other tricks already did the job. Years later they finally arrived, in Python 3.0 (2008) and Python 2.7 (2010)."
+  },
+  {
+    "id": "py-history-037",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "snake",
+    "hook": "Python had classes from its very first public version.",
+    "body": "Python 0.9.0, posted online in February 1991, already had classes with inheritance, along with lists, dictionaries and error handling. Objects were part of the plan from day one."
+  },
+  {
+    "id": "py-history-038",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "sparkle",
+    "hook": "In Python, everything is an object. Even a function.",
+    "body": "Numbers, text, lists, functions, even classes themselves: each is an object with a type and its own methods. Guido wanted every value to be a \"first-class citizen\", so anything can be stored, passed around or returned."
+  },
+  {
+    "id": "py-history-039",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "question",
+    "hook": "self isn't a keyword. You could call it anything.",
+    "body": "Python only needs the first parameter of a method to be there; its name is up to you. Everyone writes `self` by agreement. In 2008 Guido explained in a blog post why that explicit self has to stay."
+  },
+  {
+    "id": "py-history-040",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "star",
+    "hook": "@dataclass only arrived in Python 3.7, in 2018.",
+    "body": "Before that, every small class needed its own `__init__` and its own way to print. Data classes write those for you from a list of fields, and they quickly became a favourite."
+  },
+  {
+    "id": "py-history-041",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "question",
+    "hook": "Python's creator said no to a famous recursion trick.",
+    "body": "Some languages reuse memory when a function's last step is calling itself, so recursion never runs out of room. In 2009 Guido explained why Python won't: error messages would lose the trail of calls that helps you find bugs."
+  },
+  {
+    "id": "py-history-042",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "book",
+    "hook": "Python has binary search built in, in a module called bisect.",
+    "body": "`import bisect` gives you ready-made, well-tested functions that find where a value belongs in a sorted list, halving each time. Writing your own is great practice; for real work, use the one that's already there."
+  },
+  {
+    "id": "py-history-043",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "rocket",
+    "hook": "One line above a function can make recursion thousands of times faster.",
+    "body": "`@lru_cache`, from the `functools` module since Python 3.2 (2011), remembers every answer a function has already worked out. A recursive Fibonacci that repeats the same work millions of times then does each step just once."
+  },
+  {
+    "id": "py-history-044",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "rocket",
+    "hook": "pip, the tool that installs add-ons, began in 2008.",
+    "body": "Ian Bicking wrote it to replace an older, clumsier installer. Since Python 3.4 (2014), pip comes with Python itself, so `pip install` works right after you install Python."
+  },
+  {
+    "id": "py-history-045",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "book",
+    "hook": "Virtual environments joined Python itself in 2012.",
+    "body": "A tool called virtualenv had given each project its own box of add-ons since 2007. Python 3.3 built the idea in as `venv`, so `python -m venv .venv` works with nothing extra to install."
+  },
+  {
+    "id": "py-history-046",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "speech",
+    "hook": "Python 3.10 started suggesting fixes for your typos.",
+    "body": "Since Python 3.10 (2021), a misspelt name gets a hint: `NameError: name 'pirnt' is not defined. Did you mean: 'print'?`. The same release pointed at brackets left open. Pablo Galindo Salgado, one of Python's core developers, led much of this work."
+  },
+  {
+    "id": "py-history-047",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "arrow",
+    "hook": "Python 3.11 learned to point at the exact broken piece.",
+    "body": "Before 2022, a traceback named only the line. Python 3.11 added little `^^^^` marks under the exact part that failed, handy when one line does three things. This app leaves those marks out to keep cards tidy, but your own terminal shows them."
+  },
+  {
+    "id": "py-history-048",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "bug",
+    "hook": "Python has a built-in pause button for hunting bugs.",
+    "body": "Python ships with a debugger called `pdb`: it pauses your program so you can look at every variable, then step one line at a time. Since Python 3.7 (2018), one word starts it: put `breakpoint()` on a line and run the program."
+  },
+  {
+    "id": "py-history-049",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "book",
+    "hook": "Python's style guide was written in 2001, and still rules.",
+    "body": "PEP 8, by Guido van Rossum and Barry Warsaw, sets how Python code should look: snake_case names, 4-space indents, spaces around `=`. Its main reason fits in one line: code is read much more often than it is written."
+  },
+  {
+    "id": "py-history-050",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "speech",
+    "hook": "Python's style guide tells you when to break it.",
+    "body": "One section of PEP 8 is called *A Foolish Consistency is the Hobgoblin of Little Minds*, after a line by the writer Ralph Waldo Emerson. If following a rule would make your code harder to read, the guide says, don't follow it.",
+    "mood": "zine"
+  },
+  {
+    "id": "py-history-051",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "tick",
+    "hook": "The `with` statement only arrived in 2006.",
+    "body": "Before Python 2.5, closing a file safely took a `try`/`finally` block every time. PEP 343 added `with`, which tidies up for you, even when an error happens halfway through. Today `with open(...)` is how almost everyone opens files."
+  },
+  {
+    "id": "py-history-052",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "arrow",
+    "hook": "A style checker had to change its name at Guido's request.",
+    "body": "A popular tool that checked code against PEP 8 was simply called `pep8`. People mixed up the tool with the guide itself, so in 2016 Guido asked for a new name. It became `pycodestyle`, and its rule codes, like E225, live on inside ruff."
+  },
+  {
+    "id": "py-history-053",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "snake",
+    "hook": "Python 3 refuses to mix tabs and spaces.",
+    "body": "Python 2 quietly counted a tab as up to 8 spaces, so code could look lined up and still mean something else. Python 3 stops with a `TabError` when the two are mixed in a confusing way. PEP 8's advice: use 4 spaces, always."
+  },
+  {
+    "id": "py-history-054",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "tick",
+    "hook": "Python's built-in testing kit was copied from Java.",
+    "body": "Steve Purcell wrote PyUnit, a Python version of Java's JUnit, and it joined Python 2.1 in 2001 as the `unittest` module. That's why it uses classes and names like `assertEqual`, which feel more Java than Python."
+  },
+  {
+    "id": "py-history-055",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "book",
+    "hook": "Some of Python's tests hide inside docstrings.",
+    "body": "Tim Peters, author of the Zen of Python, wrote `doctest`: it finds examples in docstrings that look like a Python session (`>>> add(2, 3)` then `5`), runs them and checks the answers. So a function's examples can never quietly go out of date."
+  },
+  {
+    "id": "py-history-056",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "star",
+    "hook": "pytest began as one part of a bigger toolbox.",
+    "body": "Around 2004 Holger Krekel and others built `py`, a library of handy tools, and `py.test` was one of them. It let you test with a plain `assert` instead of special methods. It grew into pytest, today the most popular way to test Python code."
+  },
+  {
+    "id": "py-history-057",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "Python ignores type hints. So why did it add them?",
+    "body": "A type hint is a note saying what kind of value something should be, like `bill: int`. Hints arrived in Python 3.5, in 2015, through a proposal called PEP 484 by Guido van Rossum, Jukka Lehtosalo and Łukasz Langa. When your code runs, Python ignores them. They're for readers, and for checking tools."
+  },
+  {
+    "id": "py-history-058",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "book",
+    "hook": "mypy, a Python type checker, began as a PhD project.",
+    "body": "Jukka Lehtosalo started mypy as research for his PhD at the University of Cambridge. At first it was its own language that looked like Python. Later it became a checker for ordinary Python code: it reads your type hints and points out values that don't match them."
+  },
+  {
+    "id": "py-history-059",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "tick",
+    "hook": "Variables got their own type hints a year later.",
+    "body": "Hints on variables, like `count: int = 0`, came in Python 3.6, through PEP 526. Read it as: `count` should hold an `int`, a whole number, and starts at 0. The `: int` is the hint; `= 0` is the ordinary assignment you already know."
+  },
+  {
+    "id": "py-history-060",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "arrow",
+    "hook": "Simple type hints used to need an import first.",
+    "body": "Since Python 3.9 you can write `list[int]`, a list of whole numbers, with no import (PEP 585). Since Python 3.10, `int | None` means an int or nothing (PEP 604). Before that, people imported `List` and `Optional` from the `typing` module. Older code still shows them."
+  },
+  {
+    "id": "py-history-061",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "circle",
+    "hook": "Python tidies memory by counting. Loops broke the count.",
+    "body": "Python counts how many names, lists and so on point at each object. When the count drops to zero, the object is freed at once. But two objects pointing at each other in a loop never reach zero. So Python 2.0, in 2000, added a garbage collector: a cleaner that finds those loops and frees them."
+  },
+  {
+    "id": "py-history-062",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "book",
+    "mood": "zine",
+    "hook": "Dicts started remembering their order almost by accident.",
+    "body": "In CPython 3.6 (CPython is the usual Python you download), a new, faster design for dicts happened to keep keys in the order you added them. At first that was just a side effect, not a promise. In Python 3.7 it became an official rule of the language.",
+    "note": "a happy accident"
+  },
+  {
+    "id": "py-history-063",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "rocket",
+    "hook": "One Python upgrade made the same code noticeably faster.",
+    "body": "Python 3.11, from 2022, was the first result of the Faster CPython project (CPython is the usual Python you download). Its official notes say it runs 10 to 60% faster than 3.10, depending on the task. On their set of test programs, it was about 1.25 times as fast on average."
+  },
+  {
+    "id": "py-history-064",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "idea",
+    "mood": "zine",
+    "hook": "Who first taught a computer to clean up its own memory?",
+    "body": "John McCarthy, around 1959, while creating Lisp, a programming language. He came up with garbage collection: memory that cleans up after itself. Garbage here means objects nothing uses any more. The language finds them and frees their space, so you don't have to. Python does this for you too.",
+    "note": "the first tidy-up crew"
+  },
+  {
+    "id": "py-history-065",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "book",
+    "hook": "Python still tidies memory with a trick described in 1960.",
+    "body": "It's reference counting: keeping a count of how many things point at each piece of memory. George Collins described it in 1960. In Python, every object keeps a count of the names, lists and so on that refer to it. When the count reaches zero, nothing can use the object, so Python frees it."
+  },
+  {
+    "id": "py-history-066",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "star",
+    "hook": "Since Python 3.12, some objects can never be thrown away.",
+    "body": "Python usually frees an object once nothing points at it. But PEP 683, a proposal that arrived in Python 3.12, made some objects immortal: `None`, `True`, `False` and small numbers. Python never changes their count and never frees them. On Python 3.13, `sys.getrefcount(None)` gives 4294967295.",
+    "note": "they live forever"
+  },
+  {
+    "id": "py-history-067",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "idea",
+    "mood": "zine",
+    "hook": "`yield` came to Python with ideas from two older languages.",
+    "body": "Generators, functions that hand back values one at a time with `yield`, arrived in Python 2.2, in 2001. The proposal, PEP 255, was written by Neil Schemenauer, Tim Peters and Magnus Lie Hetland. It credits ideas from Icon and CLU, two earlier programming languages.",
+    "note": "ideas travel between languages"
+  },
+  {
+    "id": "py-history-068",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "arrow",
+    "hook": "Your `for` loop has used the same hidden plan since 2001.",
+    "body": "A `for` loop first calls `iter()` to get an iterator, an object that hands out items one by one. Then it asks for each next item with `__next__`, until none are left. This agreed plan, the iterator protocol, came in Python 2.1, in 2001, from PEP 234 by Ka-Ping Yee and Guido van Rossum."
+  },
+  {
+    "id": "py-history-069",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "sparkle",
+    "hook": "Comprehensions without square brackets only arrived in 2004.",
+    "body": "`sum(price * 2 for price in prices)` uses a generator expression: like a list comprehension in round brackets, it hands out values one at a time instead of building a whole list first. Raymond Hettinger proposed them in PEP 289, and they arrived in Python 2.4, in 2004."
+  },
+  {
+    "id": "py-history-070",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "bug",
+    "hook": "A hidden stop signal once ended loops early, without a word.",
+    "body": "When an iterator runs out, it raises `StopIteration`, the signal that tells a `for` loop to stop. If one leaked out by mistake inside a generator, the loop just quietly ended, hiding the bug. PEP 479, accepted in 2014, turns it into a `RuntimeError` instead. That's the default since Python 3.7.",
+    "note": "errors should never pass silently"
+  },
+  {
+    "id": "py-history-071",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "speech",
+    "hook": "In Python 2, `\"chai\"` and `u\"chai\"` were different kinds of text.",
+    "body": "Unicode is the giant list that gives every letter and emoji in the world its own number. In Python 2, a plain string was a string of bytes, small chunks of memory, and Unicode text needed a `u` before the quotes: `u\"chai\"`. Python 3, in 2008, made every string Unicode text by default.",
+    "note": "goodbye, little u"
+  },
+  {
+    "id": "py-history-072",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "rocket",
+    "hook": "Since Python 3.13, a hidden option turns busy code into machine code.",
+    "body": "Python first turns your code into bytecode: simple steps for its own engine to follow. Machine code is what the computer's chip understands directly. Python 3.13, out in October 2024, added an experimental JIT (\"just-in-time\") compiler, from PEP 744. It can turn often-run bytecode into machine code while your program runs. It's off by default.",
+    "note": "still an experiment"
+  },
+  {
+    "id": "py-history-073",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "book",
+    "hook": "That `__pycache__` folder in your project only appeared in 2011.",
+    "body": "A `.pyc` file holds bytecode: your code already translated into simple steps for Python's engine. Since Python 3.2, in 2011, those files go into a `__pycache__` folder. That came from PEP 3147, by Barry Warsaw. Before that, `.pyc` files sat right next to your `.py` files."
+  },
+  {
+    "id": "py-history-074",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "sparkle",
+    "hook": "Python 2 had two kinds of whole numbers. Python 3 kept one.",
+    "body": "In Python 2, a whole number was an `int`, but big ones were a `long`, written with an L at the end: `10L`. PEP 237, a proposal, began merging the two. In Python 3.0, in 2008, there is just one `int`, with no size limit. So `2 ** 100` simply works.",
+    "note": "goodbye, little L"
+  },
+  {
+    "id": "py-history-075",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "arrow",
+    "hook": "Since 2012, one generator can hand its work to another.",
+    "body": "A generator is a function that hands back values one at a time with `yield`. Since Python 3.3, in 2012, `yield from` lets one generator hand over to another: every value the other one gives is passed along, then the first carries on. It came from PEP 380, by Greg Ewing."
+  },
+  {
+    "id": "py-history-076",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "idea",
+    "hook": "`async` and `await` grew out of Python's pause button, `yield`.",
+    "body": "The `async` and `await` keywords arrived in Python 3.5, in 2015, through PEP 492, by Yury Selivanov. An async function can pause, say while it waits for a download, and be resumed later. That idea grew out of generators: functions that pause at each `yield` and carry on when asked.",
+    "note": "pause now, carry on later"
+  },
+  {
+    "id": "py-history-077",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "idea",
+    "hook": "Python's number crunching began with a student's project in 1995.",
+    "body": "In 1995, Jim Hugunin, then a student at MIT, wrote Numeric: Python's first big library for arrays of numbers. A library is ready-made code you can import. An array is a row, or grid, of numbers worked on all at once. Hugunin later created Jython and IronPython, versions of Python that run on Java and .NET."
+  },
+  {
+    "id": "py-history-078",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "heart",
+    "mood": "zine",
+    "hook": "Two rival libraries split Python's scientists. Then one person joined them.",
+    "body": "In the early 2000s, Python had two rival libraries for arrays (rows of numbers worked on together): Numeric and Numarray. The community was split between them. Travis Oliphant merged the two into one library, and called it NumPy. NumPy 1.0 came out in October 2006.",
+    "note": "two became one"
+  },
+  {
+    "id": "py-history-079",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "sparkle",
+    "hook": "NumPy waited eighteen years to reach version 2.",
+    "body": "NumPy 1.0 came out in 2006, and NumPy 2.0 only in June 2024. A big version number means some old code may need small changes. One you'll see on these cards: NumPy 2 shows its numbers inside a list as `np.int64(30)`, not just `30`, so you can tell them from Python's own.",
+    "note": "version 2, at last"
+  },
+  {
+    "id": "py-history-080",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "idea",
+    "hook": "pandas began at an investment firm, not a university.",
+    "body": "pandas is a Python library for tables of data: rows and columns, like a spreadsheet. A library is ready-made code you can import. Wes McKinney started it in 2008, while working at AQR Capital, an investment firm. He wanted better tools for data in Python, so he built them.",
+    "note": "built the tool he needed"
+  },
+  {
+    "id": "py-history-081",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "star",
+    "mood": "zine",
+    "hook": "Python's favourite table tool first arrived on Christmas Day.",
+    "body": "PyPI, the Python Package Index, is the online shelf where free Python libraries wait, ready to install. pandas, the library for tables of data, put its very first release there, version 0.1, on 25 December 2009.",
+    "note": "a Christmas present for data"
+  },
+  {
+    "id": "py-history-082",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "sparkle",
+    "hook": "pandas took more than ten years to reach version 1.0.",
+    "body": "pandas, Python's library for tables of data, reached version 1.0 in January 2020. pandas 3.0, in January 2026, made two big changes. Text columns got their own type. And copying got safer by default, called \"copy-on-write\": a filtered table never changes the table it came from."
+  },
+  {
+    "id": "py-history-083",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "idea",
+    "mood": "zine",
+    "hook": "JSON's most famous champion says he found it, not invented it.",
+    "body": "JSON is a plain-text way to write data, like `{\"price\": 20}`, that any program can read. Douglas Crockford made it popular in the early 2000s and set up the website json.org in 2002. But he says he \"discovered\" JSON: it was already a piece of JavaScript, the language of web pages.",
+    "note": "found, not invented"
+  },
+  {
+    "id": "py-history-084",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "snake",
+    "hook": "Python's json module started life as somebody else's library.",
+    "body": "JSON is a plain-text way to write data that any program can read. Python's `json` module, for reading and writing it, arrived in Python 2.6, in 2008. It was based on simplejson, a library by Bob Ippolito. A library is ready-made code you can import."
+  },
+  {
+    "id": "py-history-085",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "arrow",
+    "hook": "Joining two tables is an idea from 1970.",
+    "body": "In 1970, Edgar F. Codd, at IBM, described the \"relational model\". Data lives in tables: rows and columns, like a spreadsheet. Tables link to each other through shared values, like the same customer name in both. When pandas' `merge` joins two tables on a shared column, it's using Codd's idea."
+  },
+  {
+    "id": "py-history-086",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "idea",
+    "hook": "The bar chart and line chart were invented in the same book.",
+    "body": "William Playfair, a Scottish engineer, invented the line chart and the bar chart in 1786. He drew them for a book about England's trade. In 1801, he added one more: the pie chart. The bar and line charts you'll soon draw with Matplotlib began with him."
+  },
+  {
+    "id": "py-history-087",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "heart",
+    "mood": "zine",
+    "hook": "A nurse drew a chart that cleaned up army hospitals.",
+    "body": "In 1858, Florence Nightingale, the nurse, drew a \"rose\" diagram about the Crimean War. It showed that most soldiers died of diseases that could have been prevented, not of battle wounds. The chart helped persuade the government to clean up army hospitals.",
+    "note": "drawn by a nurse"
+  },
+  {
+    "id": "py-history-088",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "circle",
+    "hook": "A doctor tracked down a deadly disease with dots on a map.",
+    "body": "In 1854, the doctor John Snow marked cholera deaths on a map of a London neighbourhood. Cholera is a deadly disease. The deaths clustered around one water pump, on Broad Street. He got the pump's handle removed. His map became famous as an early proof that cholera spreads through water.",
+    "note": "look at the pump!"
+  },
+  {
+    "id": "py-history-089",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "book",
+    "mood": "zine",
+    "hook": "In 1900, colourful charts told Paris how Black Americans lived.",
+    "body": "A sociologist studies how people live together. For the 1900 Paris Exposition, a world's fair, the sociologist W. E. B. Du Bois and his students at Atlanta University made dozens of hand-drawn, colourful charts. They showed the lives of Black Americans: their jobs, homes, schooling and wealth.",
+    "note": "every one drawn by hand"
+  },
+  {
+    "id": "py-history-090",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "bug",
+    "hook": "A student re-checked a famous paper and found a spreadsheet slip.",
+    "body": "An economist studies how countries earn, spend and owe money. In 2010, Harvard economists Carmen Reinhart and Kenneth Rogoff published a famous paper on government debt. In 2013, Thomas Herndon, a graduate student, tried to repeat their results. In their spreadsheet, a grid of rows and columns, he found a mistake: an average that left out several countries' rows."
+  },
+  {
+    "id": "py-history-091",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "question",
+    "hook": "Excel believes in a day that never happened.",
+    "body": "A leap year gets an extra day: 29 February. Microsoft Excel, a spreadsheet program, treats 1900 as a leap year. So it believes in a 29 February 1900 that never happened. Microsoft keeps the mistake on purpose: Lotus 1-2-3, an older spreadsheet program, had it, and files had to match.",
+    "note": "29 February 1900?"
+  }
+]

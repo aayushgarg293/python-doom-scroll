@@ -1,0 +1,122 @@
+[
+  {
+    "id": "py-projects-chaibill-01",
+    "type": "syntax",
+    "topic": "projects",
+    "series": "chaibill",
+    "level": 1,
+    "doodle": "chai",
+    "note": "prices in rupees",
+    "hook": "Every chai stall bill starts with a menu.",
+    "code": "menu = {\n    \"chai\": 15,\n    \"samosa\": 20,\n    \"vada pav\": 25,\n}\nprice = menu[\"vada pav\"]\nprint(\"Vada pav:\", price)",
+    "output": "Vada pav: 25",
+    "body": "A dictionary pairs each item with its price, so it makes a perfect menu. Square brackets look up a price by the item's name. Spread over a few lines like this, the menu is easy to read and easy to add to."
+  },
+  {
+    "id": "py-projects-chaibill-02",
+    "type": "predict",
+    "topic": "projects",
+    "series": "chaibill",
+    "level": 1,
+    "doodle": "samosa",
+    "hook": "Three snacks ordered. Add up the bill.",
+    "code": "menu = {\"chai\": 15, \"samosa\": 20}\norder = [\"chai\", \"samosa\", \"chai\"]\ntotal = 0\nfor item in order:\n    total += menu[item]\nprint(\"Total:\", total)",
+    "added": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "options": [
+      "Total: 35",
+      "Total: 50",
+      "Total: 3",
+      "Error"
+    ],
+    "answer": "Total: 50",
+    "explanation": "The loop visits every item in the order, chai twice. Each price is added to total: 15 + 20 + 15 = 50."
+  },
+  {
+    "id": "py-projects-chaibill-03",
+    "type": "bug",
+    "topic": "projects",
+    "series": "chaibill",
+    "level": 1,
+    "hook": "Three snacks, yet the bill says just 15.",
+    "code": "menu = {\"chai\": 15, \"samosa\": 20}\norder = [\"chai\", \"samosa\", \"chai\"]\ntotal = 0\nfor item in order:\n    total = menu[item]\nprint(\"Total:\", total)",
+    "fix": "menu = {\"chai\": 15, \"samosa\": 20}\norder = [\"chai\", \"samosa\", \"chai\"]\ntotal = 0\nfor item in order:\n    total += menu[item]\nprint(\"Total:\", total)",
+    "output": "Total: 15",
+    "explanation": "A plain = replaces total with each price, so only the last chai is left. += adds the price on top of what's already there."
+  },
+  {
+    "id": "py-projects-chaibill-04",
+    "type": "quiz",
+    "topic": "projects",
+    "series": "chaibill",
+    "level": 1,
+    "doodle": "question",
+    "hook": "Someone orders dosa. Which line keeps the stall running?",
+    "options": [
+      "total += menu[item]",
+      "total += menu.get(item, 0)",
+      "total += menu.get(item)",
+      "total += item"
+    ],
+    "answer": "total += menu.get(item, 0)",
+    "explanation": "Dosa isn't on the menu, so menu[item] crashes with a KeyError. .get(item, 0) gives 0 instead. Plain .get gives None, and adding None crashes too."
+  },
+  {
+    "id": "py-projects-chaibill-05",
+    "type": "syntax",
+    "topic": "projects",
+    "series": "chaibill",
+    "level": 2,
+    "note": "money needs round()",
+    "hook": "Add a 10% tip. Python's answer looks odd.",
+    "code": "total = 50\npay = total * 1.1\nprint(pay)\nprint(round(pay, 2))",
+    "added": [
+      2,
+      3,
+      4
+    ],
+    "output": "55.00000000000001\n55.0",
+    "body": "Times `1.1` means the total plus 10% more. Computers store decimal numbers in a way that leaves tiny crumbs, like that 1 at the end. `round(pay, 2)` keeps just 2 digits after the point, which is perfect for money."
+  },
+  {
+    "id": "py-projects-chaibill-06",
+    "type": "predict",
+    "topic": "projects",
+    "series": "chaibill",
+    "level": 1,
+    "hook": "Print a neat bill. What does the customer see?",
+    "code": "total = 50\npay = round(total * 1.1, 2)\nprint(f\"Food: {total} rupees\")\nprint(f\"Pay: {pay} rupees\")",
+    "added": [
+      3,
+      4
+    ],
+    "options": [
+      "Food: 50 rupees\nPay: 55.0 rupees",
+      "Food: 50 rupees\nPay: 55 rupees",
+      "Food: 50 rupees\nPay: 55.00000000000001 rupees",
+      "Food: {total} rupees\nPay: {pay} rupees"
+    ],
+    "answer": "Food: 50 rupees\nPay: 55.0 rupees",
+    "explanation": "The f fills each {} with its value. round() cleared the crumbs, but pay is still a decimal number, so it shows as 55.0."
+  },
+  {
+    "id": "py-projects-chaibill-07",
+    "type": "syntax",
+    "topic": "projects",
+    "series": "chaibill",
+    "level": 1,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "The whole chai stall bill. Take some orders!",
+    "code": "menu = {\"chai\": 15, \"samosa\": 20,\n        \"vada pav\": 25}\ntyped = input(\"Order? \")\ntotal = 0\nfor item in typed.split(\", \"):\n    price = menu.get(item, 0)\n    print(f\"{item}: {price}\")\n    total += price\npay = round(total * 1.1, 2)\nprint(f\"Food: {total} rupees\")\nprint(f\"With tip: {pay} rupees\")",
+    "stdin": "chai, vada pav, chai",
+    "output": "Order? chai, vada pav, chai\nchai: 15\nvada pav: 25\nchai: 15\nFood: 55 rupees\nWith tip: 60.5 rupees",
+    "body": "Type this into `chai_bill.py` and run it. Order with a comma and a space between items. `.split(\", \")` cuts there, so \"vada pav\" stays one item. Try ordering a dosa too. Then grow it: add your favourite snack to the menu, or print how many items were ordered."
+  }
+]

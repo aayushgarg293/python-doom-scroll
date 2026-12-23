@@ -1,0 +1,386 @@
+[
+  {
+    "id": "py-classes2-001",
+    "type": "quiz",
+    "topic": "classes2",
+    "level": 2,
+    "hook": "print(riya) on a plain Student object. What shows up?",
+    "options": [
+      "Something like <__main__.Student object at 0x7f3a…>",
+      "Riya",
+      "Student",
+      "Nothing at all"
+    ],
+    "answer": "Something like <__main__.Student object at 0x7f3a…>",
+    "explanation": "Python can't guess which details matter, so it shows the class name and a memory address, the 0x… part. That number changes every run. Not much help!",
+    "body": "Here `riya = Student(\"Riya\")`, made from a class with just `__init__`. The fix is coming up next: a special method that tells print what to show."
+  },
+  {
+    "id": "py-classes2-002",
+    "type": "syntax",
+    "topic": "classes2",
+    "level": 2,
+    "note": "print calls it for you",
+    "hook": "Teach your object what print should show.",
+    "code": "class Student:\n    def __init__(self, name):\n        self.name = name\n    def __str__(self):\n        return \"I am \" + self.name\nriya = Student(\"Riya\")\nprint(riya)",
+    "output": "I am Riya",
+    "body": "`__str__` (two underscores each side, like `__init__`) decides how an object looks as text. You never call it yourself: `print(riya)` and `str(riya)` call it for you. It must **return** a string, which is what gets shown."
+  },
+  {
+    "id": "py-classes2-003",
+    "type": "predict",
+    "topic": "classes2",
+    "level": 2,
+    "hook": "An f-string meets your object. What shows up?",
+    "code": "class Dish:\n    def __init__(self, name):\n        self.name = name\n    def __str__(self):\n        return self.name.upper()\ndosa = Dish(\"dosa\")\nprint(f\"Order: {dosa}\")",
+    "options": [
+      "Order: DOSA",
+      "Order: dosa",
+      "Order: Dish",
+      "Error"
+    ],
+    "answer": "Order: DOSA",
+    "explanation": "An f-string turns the object into text the same way print does: by calling __str__. Here __str__ returns the name in capitals."
+  },
+  {
+    "id": "py-classes2-004",
+    "type": "bug",
+    "topic": "classes2",
+    "level": 2,
+    "hook": "__str__ is written, yet print(riya) still crashes.",
+    "code": "class Student:\n    def __init__(self, name):\n        self.name = name\n    def __str__(self):\n        print(\"I am \" + self.name)\nriya = Student(\"Riya\")\nprint(riya)",
+    "fix": "class Student:\n    def __init__(self, name):\n        self.name = name\n    def __str__(self):\n        return \"I am \" + self.name\nriya = Student(\"Riya\")\nprint(riya)",
+    "error": "TypeError",
+    "explanation": "print inside __str__ shows the text but hands back nothing, None. print(riya) needs text back, so it crashes with a TypeError. __str__ must return the text."
+  },
+  {
+    "id": "py-classes2-005",
+    "type": "truefalse",
+    "topic": "classes2",
+    "level": 2,
+    "hook": "__str__ can hand back a number instead of text.",
+    "answer": "False",
+    "explanation": "__str__ must return a string. Return 42 and print crashes with a TypeError. Wrap it as text instead: return str(42), or use an f-string.",
+    "proof": "class Score:\n    def __str__(self):\n        return 42\ntry:\n    str(Score())\n    print(True)\nexcept TypeError:\n    print(False)"
+  },
+  {
+    "id": "py-classes2-006",
+    "type": "predict",
+    "topic": "classes2",
+    "level": 3,
+    "hook": "Two tickets, same seat number. Are they equal?",
+    "code": "class Ticket:\n    def __init__(self, seat):\n        self.seat = seat\nmine = Ticket(12)\nyours = Ticket(12)\nprint(mine == yours)",
+    "options": [
+      "True",
+      "False",
+      "Error"
+    ],
+    "answer": "False",
+    "explanation": "Each Ticket(12) builds a separate object. For a plain class, == asks \"is this the very same object?\", not \"is the data the same?\". Twins, but two of them.",
+    "body": "To compare the data, compare the attributes: `mine.seat == yours.seat` is True. Later in this topic you'll meet a kind of class whose == does compare the data."
+  },
+  {
+    "id": "py-classes2-007",
+    "type": "predict",
+    "topic": "classes2",
+    "level": 3,
+    "note": "one ticket, two names",
+    "hook": "Your friend changes seats. What happens to yours?",
+    "code": "class Ticket:\n    def __init__(self, seat):\n        self.seat = seat\nmine = Ticket(12)\nfriend = mine\nfriend.seat = 30\nprint(mine.seat, friend is mine)",
+    "options": [
+      "12 False",
+      "30 True",
+      "12 True",
+      "30 False"
+    ],
+    "answer": "30 True",
+    "explanation": "friend = mine makes no copy. It gives the same ticket a second name. Change it through either name and both see 30, and is confirms it's one object.",
+    "body": "`is` asks: are these two names pointing at the very same object? You met it in `bag is None`. Only `Ticket(...)` makes a new object; a plain `=` never does."
+  },
+  {
+    "id": "py-classes2-008",
+    "type": "syntax",
+    "topic": "classes2",
+    "level": 2,
+    "hook": "One value shared by every car: a class attribute.",
+    "code": "class Car:\n    wheels = 4\n    def __init__(self, owner):\n        self.owner = owner\nswift = Car(\"Riya\")\nnexon = Car(\"Kabir\")\nprint(swift.wheels, nexon.wheels)",
+    "output": "4 4",
+    "body": "A variable written straight inside the class, outside any method, is a **class attribute**. It's stored once, on the class, and every object shares it. Each car still has its own owner, set in `__init__`. You can read it as `Car.wheels` too."
+  },
+  {
+    "id": "py-classes2-009",
+    "type": "truefalse",
+    "topic": "classes2",
+    "level": 2,
+    "hook": "Change Car.wheels, and every car sees the new number.",
+    "answer": "True",
+    "explanation": "A car with no wheels of its own reads the class's value. Change it on the class itself, and every such car sees it right away.",
+    "proof": "class Car:\n    wheels = 4\nswift = Car()\nnexon = Car()\nCar.wheels = 6\nprint(swift.wheels == nexon.wheels == 6)"
+  },
+  {
+    "id": "py-classes2-010",
+    "type": "predict",
+    "topic": "classes2",
+    "level": 3,
+    "note": "swift got its own wheels",
+    "hook": "Change wheels on just one car. Does the other notice?",
+    "code": "class Car:\n    wheels = 4\nswift = Car()\nnexon = Car()\nswift.wheels = 3\nprint(swift.wheels, nexon.wheels)",
+    "options": [
+      "3 3",
+      "3 4",
+      "4 4",
+      "Error"
+    ],
+    "answer": "3 4",
+    "explanation": "swift.wheels = 3 gives swift its own wheels, stored on that one object. The class's wheels stays 4, and nexon still reads that."
+  },
+  {
+    "id": "py-classes2-011",
+    "type": "predict",
+    "topic": "classes2",
+    "level": 2,
+    "hook": "Every new order bumps a shared counter. What's the count?",
+    "code": "class Order:\n    count = 0\n    def __init__(self):\n        Order.count += 1\nchai = Order()\ndosa = Order()\nprint(Order.count)",
+    "options": [
+      "0",
+      "1",
+      "2",
+      "Error"
+    ],
+    "answer": "2",
+    "explanation": "count lives on the class, so there's only one. Each new Order runs __init__, which adds 1 to Order.count. Two orders, so 2."
+  },
+  {
+    "id": "py-classes2-012",
+    "type": "bug",
+    "topic": "classes2",
+    "level": 3,
+    "hook": "Two orders placed, but the counter still says 0.",
+    "code": "class Order:\n    count = 0\n    def __init__(self):\n        self.count += 1\ntea = Order()\nvada = Order()\nprint(Order.count)",
+    "fix": "class Order:\n    count = 0\n    def __init__(self):\n        Order.count += 1\ntea = Order()\nvada = Order()\nprint(Order.count)",
+    "output": "0",
+    "explanation": "self.count += 1 reads the shared 0, then saves 1 on that one object. The class's count never moves. Write Order.count to change the shared one."
+  },
+  {
+    "id": "py-classes2-013",
+    "type": "syntax",
+    "topic": "classes2",
+    "level": 2,
+    "note": "the brackets name the parent",
+    "hook": "A new class can borrow everything from an old one.",
+    "code": "class Bike:\n    def ring(self):\n        return \"Tring tring\"\nclass EBike(Bike):\n    pass\nride = EBike()\nprint(ride.ring())",
+    "output": "Tring tring",
+    "body": "The brackets in `class EBike(Bike):` make EBike a **child** of Bike, its **parent**. The child gets every method the parent has, for free. This is called **inheritance**. `pass` just means *nothing more to add here*."
+  },
+  {
+    "id": "py-classes2-014",
+    "type": "order",
+    "topic": "classes2",
+    "level": 2,
+    "hook": "An e-bike borrows its parent's bell and rings twice.",
+    "code": "class Bike:\n    def ring(self):\n        return \"Tring\"\nclass EBike(Bike):\n    def alarm(self):\n        return self.ring() * 2\nprint(EBike().alarm())",
+    "output": "TringTring",
+    "explanation": "EBike(Bike) needs Bike to exist first. Each def needs its return line right under it. alarm reaches ring through self, and print comes last, once both classes are ready."
+  },
+  {
+    "id": "py-classes2-015",
+    "type": "predict",
+    "topic": "classes2",
+    "level": 2,
+    "hook": "Parent and child both have horn(). Which one sounds?",
+    "code": "class Bike:\n    def horn(self):\n        return \"Tring\"\nclass EBike(Bike):\n    def horn(self):\n        return \"Beep beep\"\nprint(EBike().horn())",
+    "options": [
+      "Tring",
+      "Beep beep",
+      "Tring\nBeep beep",
+      "Error"
+    ],
+    "answer": "Beep beep",
+    "explanation": "Python looks in the object's own class first, then the parent. EBike has its own horn, so that one wins. This is called overriding.",
+    "body": "**Overriding** means the child writes a method with the same name as the parent's, to do it its own way. Everything else is still borrowed from the parent."
+  },
+  {
+    "id": "py-classes2-016",
+    "type": "quiz",
+    "topic": "classes2",
+    "level": 2,
+    "hook": "EBike overrides horn(). What does a plain Bike's horn say now?",
+    "options": [
+      "Tring: Bike's own method is untouched",
+      "Beep beep: the child changed it",
+      "Error: horn now belongs to EBike"
+    ],
+    "answer": "Tring: Bike's own method is untouched",
+    "explanation": "Overriding only changes things for EBike objects. Bike's horn still returns Tring for every plain Bike. A child never changes its parent."
+  },
+  {
+    "id": "py-classes2-017",
+    "type": "bug",
+    "topic": "classes2",
+    "level": 2,
+    "hook": "This e-bike should beep. Why does it still go Tring?",
+    "code": "class Bike:\n    def horn(self):\n        return \"Tring\"\nclass EBike(Bike):\n    def horns(self):\n        return \"Beep\"\nprint(EBike().horn())",
+    "fix": "class Bike:\n    def horn(self):\n        return \"Tring\"\nclass EBike(Bike):\n    def horn(self):\n        return \"Beep\"\nprint(EBike().horn())",
+    "output": "Tring",
+    "explanation": "The child's method is called horns, not horn, so it overrides nothing. EBike().horn() finds Bike's horn instead. To override, the names must match exactly."
+  },
+  {
+    "id": "py-classes2-018",
+    "type": "syntax",
+    "topic": "classes2",
+    "level": 2,
+    "note": "super means my parent",
+    "hook": "super() lets a child run its parent's setup.",
+    "code": "class Vehicle:\n    def __init__(self, wheels):\n        self.wheels = wheels\nclass Auto(Vehicle):\n    def __init__(self):\n        super().__init__(3)\nprint(Auto().wheels)",
+    "output": "3",
+    "body": "Auto writes its own `__init__`, which replaces Vehicle's. `super()` means *my parent class*, so `super().__init__(3)` runs Vehicle's setup with 3 wheels. Every auto gets `self.wheels` without copying Vehicle's code."
+  },
+  {
+    "id": "py-classes2-019",
+    "type": "predict",
+    "topic": "classes2",
+    "level": 3,
+    "hook": "Auto sets its fare but skips one line. What prints?",
+    "code": "class Vehicle:\n    def __init__(self, wheels):\n        self.wheels = wheels\nclass Auto(Vehicle):\n    def __init__(self):\n        self.fare = 30\nprint(Auto().wheels)",
+    "options": [
+      "30",
+      "None",
+      "Error"
+    ],
+    "answer": "Error",
+    "error": "AttributeError",
+    "explanation": "Auto's own __init__ replaces Vehicle's, and nothing calls super().__init__. So self.wheels is never set, and asking for it crashes with an AttributeError.",
+    "body": "The fix: start Auto's `__init__` with `super().__init__(3)`, then set the fare. The child does its parent's setup first, then adds its own."
+  },
+  {
+    "id": "py-classes2-020",
+    "type": "order",
+    "topic": "classes2",
+    "level": 2,
+    "hook": "E-bikes go 10 faster. Build one and check its speed.",
+    "code": "class Bike:\n    def __init__(self, top):\n        self.top = top\nclass EBike(Bike):\n    def __init__(self, top):\n        super().__init__(top + 10)\nprint(EBike(25).top)",
+    "output": "35",
+    "explanation": "EBike(Bike) needs Bike defined first. EBike's __init__ hands top + 10 to Bike's setup through super(), which stores it. Only then can print read .top."
+  },
+  {
+    "id": "py-classes2-021",
+    "type": "predict",
+    "topic": "classes2",
+    "level": 2,
+    "hook": "isinstance asks where an object came from. What prints?",
+    "code": "class Bike:\n    pass\nclass Car:\n    pass\nride = Bike()\nprint(isinstance(ride, Bike))\nprint(isinstance(ride, Car))",
+    "options": [
+      "True\nFalse",
+      "True\nTrue",
+      "Bike\nCar",
+      "Error"
+    ],
+    "answer": "True\nFalse",
+    "explanation": "isinstance(object, class) answers True or False: was this object made from that class? ride came from Bike, not Car.",
+    "body": "It works on everyday values too: `isinstance(5, int)` is True and `isinstance(\"5\", int)` is False. Handy for checking what you were given before using it."
+  },
+  {
+    "id": "py-classes2-022",
+    "type": "truefalse",
+    "topic": "classes2",
+    "level": 2,
+    "hook": "An EBike object also counts as a Bike.",
+    "answer": "True",
+    "explanation": "A child's objects are a kind of the parent, just as every e-bike is still a bike. The reverse is False: a plain Bike is not an EBike.",
+    "proof": "class Bike:\n    pass\nclass EBike(Bike):\n    pass\nprint(isinstance(EBike(), Bike))"
+  },
+  {
+    "id": "py-classes2-023",
+    "type": "truefalse",
+    "topic": "classes2",
+    "level": 2,
+    "hook": "Name it _balance, and Python stops anyone changing it.",
+    "answer": "False",
+    "explanation": "A leading underscore is only a polite sign: inside use, please don't touch. Python still lets you change it. Coders simply respect the sign.",
+    "body": "Use the class's own methods, like `deposit()`, to change `_balance`. Those methods can check things first, such as refusing a negative amount.",
+    "proof": "class Account:\n    def __init__(self):\n        self._balance = 100\nmine = Account()\nmine._balance = 5\nprint(mine._balance == 100)"
+  },
+  {
+    "id": "py-classes2-024",
+    "type": "syntax",
+    "topic": "classes2",
+    "level": 2,
+    "note": "the @ line does the work",
+    "hook": "Let Python write __init__ and __str__ for you.",
+    "code": "from dataclasses import dataclass\n@dataclass\nclass Student:\n    name: str\n    marks: int\nriya = Student(\"Riya\", 80)\nprint(riya)",
+    "output": "Student(name='Riya', marks=80)",
+    "body": "`@dataclass`, on the line above a class, writes the boring parts for you: an `__init__` that stores each value, and a print that shows them. Just list each attribute with its type: `str` is text, `int` a whole number. Import it from `dataclasses` first."
+  },
+  {
+    "id": "py-classes2-025",
+    "type": "order",
+    "topic": "classes2",
+    "level": 2,
+    "hook": "Describe a dish with a dataclass, then price two plates.",
+    "code": "from dataclasses import dataclass\n@dataclass\nclass Dish:\n    name: str\n    price: int\ndosa = Dish(\"Dosa\", 60)\nprint(dosa.price * 2)",
+    "output": "120",
+    "explanation": "dataclass is imported before its @ line, which sits right on the class. The fields fix the order Dish(\"Dosa\", 60) fills: name, then price. print needs dosa made."
+  },
+  {
+    "id": "py-classes2-026",
+    "type": "predict",
+    "topic": "classes2",
+    "level": 2,
+    "hook": "The same two tickets, but as a dataclass. Equal now?",
+    "code": "from dataclasses import dataclass\n@dataclass\nclass Ticket:\n    seat: int\nmine = Ticket(12)\nyours = Ticket(12)\nprint(mine == yours)",
+    "options": [
+      "True",
+      "False",
+      "Error"
+    ],
+    "answer": "True",
+    "explanation": "A dataclass also writes == for you, and it compares the data. Same seat, so equal. A plain class compares objects instead, which gave False earlier."
+  },
+  {
+    "id": "py-classes2-027",
+    "type": "quiz",
+    "topic": "classes2",
+    "level": 2,
+    "hook": "Which of these jobs really needs a class?",
+    "options": [
+      "Adding up a list of prices",
+      "Storing one dish's name and price",
+      "Many bank accounts, each with a balance and deposit()",
+      "Turning Celsius into Fahrenheit"
+    ],
+    "answer": "Many bank accounts, each with a balance and deposit()",
+    "explanation": "A class shines when data and actions belong together, and you need many of them. One calculation is a function. Data with no actions fits a dictionary."
+  },
+  {
+    "id": "py-classes2-028",
+    "type": "predict",
+    "topic": "classes2",
+    "level": 3,
+    "mood": "arcade",
+    "doodle": "game",
+    "hook": "Boss level: the e-bike calls its parent mid-print. Trace it.",
+    "code": "class Bike:\n    def go(self):\n        print(\"Pedal\")\nclass EBike(Bike):\n    def go(self):\n        print(\"Zip\", super().go())\nEBike().go()",
+    "options": [
+      "Zip\nPedal",
+      "Pedal\nZip None",
+      "Zip Pedal",
+      "Zip None\nPedal"
+    ],
+    "answer": "Pedal\nZip None",
+    "explanation": "print works out its values before showing anything. super().go() runs Bike's go, which prints Pedal and returns None. Only then does print show Zip None."
+  },
+  {
+    "id": "py-classes2-029",
+    "type": "syntax",
+    "topic": "classes2",
+    "level": 2,
+    "tags": [
+      "try-it"
+    ],
+    "doodle": "heart",
+    "hook": "Your turn: a pet, and a dog that speaks its own way.",
+    "code": "class Pet:\n    def __init__(self, name):\n        self.name = name\n    def speak(self):\n        print(self.name, \"chirps\")\nclass Dog(Pet):\n    def speak(self):\n        print(self.name, \"barks\")\nmithu = Pet(\"Mithu\")\nbruno = Dog(\"Bruno\")\nfor pet in [mithu, bruno]:\n    pet.speak()",
+    "output": "Mithu chirps\nBruno barks",
+    "body": "Type this into a real file and run it. Dog borrows `__init__` from Pet and overrides `speak`. Then add a `Cat(Pet)` that meows, give Pet a `__str__`, and check `isinstance(bruno, Pet)`."
+  }
+]
