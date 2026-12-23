@@ -321,5 +321,37 @@
     "body": "Newer PCs use **UEFI**, the firmware that replaced the BIOS. With **Secure Boot** on, it loads only bootloaders and drivers carrying an accepted **digital signature**, a seal proving who made the code and that nobody changed it. Windows has supported it since Windows 8. Linux versions such as Fedora and Ubuntu start with **shim**, a small signed bootloader.",
     "doodle": "circle",
     "source": "Wikipedia UEFI"
+  },
+  {
+    "id": "os-world-027",
+    "type": "fact",
+    "topic": "world",
+    "level": 2,
+    "hook": "In the 1990s, virtual machines on a PC seemed impractical.",
+    "body": "A **virtual machine** is a pretend computer, with its own OS, run by a **hypervisor** program. IBM built hypervisors for mainframes in the 1960s. A PC's x86 chip had 17 instructions acting differently in kernel and user mode without alerting the hypervisor. VMware, founded in 1998, rewrote them on the fly. Its first product, Workstation, followed in May 1999.",
+    "doodle": "idea",
+    "source": "Wikipedia VMware; Wikipedia Hypervisor"
+  },
+  {
+    "id": "os-world-028",
+    "type": "fact",
+    "topic": "world",
+    "level": 2,
+    "hook": "Docker didn't invent containers. It packaged two Linux kernel features.",
+    "body": "Docker was shown at PyCon, a Python conference, in 2013. On Linux it uses **namespaces**, which give a group of programs its own view of processes, network and files, and **cgroups**, which limit how much CPU and memory they use. Google engineers started cgroups in 2006 as \"process containers\", renamed in late 2007 because \"container\" already meant too many things.",
+    "doodle": "train",
+    "source": "Wikipedia Docker (software); Wikipedia Cgroups"
+  },
+  {
+    "id": "os-world-029",
+    "type": "truefalse",
+    "topic": "world",
+    "level": 1,
+    "hook": "Flash memory got its name from a camera's flash.",
+    "answer": "True",
+    "explanation": "Fujio Masuoka invented flash memory at Toshiba in 1980. His colleague Shōji Ariizumi suggested the name: wiping the chip's contents reminded him of a camera's flash.",
+    "body": "Flash keeps data with the power off and has no moving parts. Phones and many laptops store files on it, in an **SSD** (solid-state drive), instead of a spinning hard disk. In 1991, SanDisk's first product was a 20 MB SSD for IBM laptops, priced around $1,000.",
+    "doodle": "sparkle",
+    "source": "Wikipedia Flash memory; Wikipedia Solid-state drive"
   }
 ]

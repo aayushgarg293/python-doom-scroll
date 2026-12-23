@@ -350,6 +350,17 @@
     "source": "Wikipedia Banker's algorithm; Wikipedia Edsger W. Dijkstra; OSTEP ch. 32, Common Concurrency Problems"
   },
   {
+    "id": "os-history-043",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "Early Unix sent its disk's reader on long, wasted trips.",
+    "picture": "old:  [inodes][data data data...]\nFFS:  [i data][i data][i data]",
+    "body": "The first Unix file system kept every file's **inode** (its record: size, owner, where its data sits) in one clump, far from the data. As disks grew, the **head**, the part that reads, shuttled between them. Berkeley student Marshall Kirk McKusick split the disk into **cylinder groups**, each with its own inodes beside its data: 4.2BSD's Fast File System.",
+    "doodle": "arrow",
+    "source": "Wikipedia Unix File System"
+  },
+  {
     "id": "os-history-031",
     "type": "fact",
     "topic": "history",
@@ -357,6 +368,17 @@
     "hook": "A race condition in a radiation machine hurt real patients.",
     "body": "Between 1985 and 1987, the **Therac-25**, a computer-controlled radiation therapy machine, gave at least six overdoses. Some patients died. One fault: if an operator picked X-ray mode, then switched to electron mode within 8 seconds, the beam could fire at X-ray strength without its target in place. Older models had hardware safety locks; this one relied on software.",
     "source": "Wikipedia Therac-25; Wikipedia Race condition"
+  },
+  {
+    "id": "os-history-042",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "The first hard disk needed a forklift to move.",
+    "body": "On 14 September 1956, IBM announced the 305 RAMAC, the first computer sold with a hard disk. Its IBM 350 disk stacked fifty platters, each 24 inches across, and held five million characters, about 3.75 MB: roughly one photo today. It was about the size of two large fridges, and renting the system cost $3,200 a month.",
+    "note": "one photo's worth",
+    "doodle": "circle",
+    "source": "Wikipedia IBM 305 RAMAC; Wikipedia Hard disk drive"
   },
   {
     "id": "os-history-032",
@@ -407,6 +429,37 @@
     "body": "**BIOS** means Basic Input/Output System: the **firmware** (software built into the motherboard) that wakes up the hardware when a PC switches on. Gary Kildall coined the term for his operating system **CP/M**, where it first appeared in 1975. There, it named the machine-specific part loaded during boot that talks directly to the hardware.",
     "doodle": "idea",
     "source": "Wikipedia BIOS"
+  },
+  {
+    "id": "os-history-044",
+    "type": "quiz",
+    "topic": "history",
+    "level": 1,
+    "hook": "Of these four, which first kept a journal on its disk?",
+    "picture": "A journal: before changing the\ndisk, write down the plan.\nCrash halfway? Read the plan,\nfinish the job.",
+    "options": [
+      "IBM's AIX",
+      "Windows NT",
+      "Apple's Mac",
+      "Linux"
+    ],
+    "answer": "IBM's AIX",
+    "explanation": "IBM's JFS file system, in AIX 3.1 in 1990, kept a journal. Windows NT's NTFS followed in 1993. Apple's HFS Plus and Linux's ext3 came later.",
+    "body": "Stephen Tweedie's ext3 joined Linux in November 2001. Its journal meant a crash no longer forced a check of the whole file system at the next start, and an old ext2 disk could be upgraded in place, with no backup. The idea is older still: OSTEP names a system called Cedar as the first file system to do it.",
+    "doodle": "book",
+    "source": "Wikipedia Journaling file system; Wikipedia Ext3; OSTEP ch. 42, Crash Consistency: FSCK and Journaling"
+  },
+  {
+    "id": "os-history-045",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "hook": "Containers grew out of a 1979 trick for hiding files.",
+    "picture": "1979  chroot   Unix V7\n2000  jails    FreeBSD\n2005  Zones    Solaris\n2008  LXC      Linux\n2013  Docker   built on LXC",
+    "body": "Unix's **chroot** makes one folder look like `/`, the top of all files, for a program and every program it starts, so it can't name anything outside. FreeBSD grew it into **jails**, and Sun's Solaris Zones were called \"chroot on steroids\". By 2008, Linux's LXC called them **containers**.",
+    "note": "a fake top folder",
+    "doodle": "squiggle",
+    "source": "Wikipedia Chroot; man 2 chroot"
   },
   {
     "id": "os-history-036",
