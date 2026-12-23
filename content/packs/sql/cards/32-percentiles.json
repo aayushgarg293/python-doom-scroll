@@ -1,1 +1,320 @@
-[]
+[
+  {
+    "id": "sql-percentiles-001",
+    "type": "syntax",
+    "topic": "percentiles",
+    "level": 4,
+    "doodle": "arrow",
+    "hook": "Skip the bottom two, skip the top two: meet the middle.",
+    "code": "SELECT name, marks\nFROM students\nORDER BY marks\nLIMIT 2 OFFSET 2;",
+    "output": "name | marks\nKabir | 74\nRiya | 82",
+    "body": "Line the six marks up, smallest first, and look at the middle. That middle value is the **median**. Six is even, so there are two middles, Kabir's 74 and Riya's 82, and the median is halfway between them: 78. Half the class scored below it, half above."
+  },
+  {
+    "id": "sql-percentiles-002",
+    "type": "quiz",
+    "topic": "percentiles",
+    "level": 4,
+    "note": "sort first, then point",
+    "hook": "Chai costs 10, 12, 15, 18 and 95. What's the median?",
+    "options": [
+      "15",
+      "30",
+      "18",
+      "95"
+    ],
+    "answer": "15",
+    "explanation": "Sorted, the middle of five prices is the third: 15. The average is 30 (150 shared by 5), pulled up by that one 95 chai. The median doesn't care how big 95 is."
+  },
+  {
+    "id": "sql-percentiles-003",
+    "type": "truefalse",
+    "topic": "percentiles",
+    "level": 4,
+    "hook": "The class average is the mark sitting right in the middle.",
+    "answer": "False",
+    "explanation": "The average is 76.7: add all six marks, share them out. The middle is 78, halfway between Kabir's 74 and Riya's 82. Two different questions, two different answers.",
+    "proof": "SELECT AVG(marks) = 78\nFROM students;"
+  },
+  {
+    "id": "sql-percentiles-004",
+    "type": "predict",
+    "topic": "percentiles",
+    "level": 4,
+    "doodle": "samosa",
+    "hook": "Arjun orders 30 Gulab Jamuns for a party. The average plates?",
+    "setup": "INSERT INTO orders (id, student_id, item_id, qty)\nVALUES (8, 2, 6, 30);",
+    "tables": {
+      "orders": "id | qty\n1 | 2\n2 | 1\n3 | 1\n4 | 1\n5 | 2\n6 | 2\n7 | 3\n8 | 30"
+    },
+    "code": "SELECT AVG(qty) AS avg_plates\nFROM orders;",
+    "options": [
+      "avg_plates\n5.25",
+      "avg_plates\n2",
+      "avg_plates\n1.71",
+      "Error"
+    ],
+    "answer": "avg_plates\n5.25",
+    "explanation": "42 plates over 8 orders is 5.25, yet seven of the eight orders are 3 plates or fewer. One huge order drags the average up. The median, the middle, stays at 2."
+  },
+  {
+    "id": "sql-percentiles-005",
+    "type": "syntax",
+    "topic": "percentiles",
+    "level": 4,
+    "doodle": "book",
+    "hook": "Number the marks, count them, and the middle is easy.",
+    "code": "SELECT name, marks,\n  ROW_NUMBER() OVER (\n  ORDER BY marks) AS rn,\n  COUNT(*) OVER () AS n\nFROM students\nORDER BY rn;",
+    "output": "name | marks | rn | n\nZoya | 58 | 1 | 6\nArjun | 67 | 2 | 6\nKabir | 74 | 3 | 6\nRiya | 82 | 4 | 6\nDev | 88 | 5 | 6\nMeera | 91 | 6 | 6",
+    "body": "Step one of a median that works in every database. `ROW_NUMBER()` numbers the marks smallest first, and `COUNT(*) OVER ()` writes how many there are on every row: 6. With 6 rows, the middle pair is rows 3 and 4. With 7, it would be row 4 alone."
+  },
+  {
+    "id": "sql-percentiles-006",
+    "type": "syntax",
+    "topic": "percentiles",
+    "level": 4,
+    "note": "no MEDIAN() needed",
+    "hook": "A median from plain SQL, with no special function at all.",
+    "code": "WITH r AS (\n  SELECT marks, ROW_NUMBER()\n  OVER (ORDER BY marks) AS rn,\n  COUNT(*) OVER () AS n\n  FROM students)\nSELECT AVG(marks) AS median FROM r\nWHERE 2 * rn BETWEEN n AND n + 2;",
+    "output": "median\n78",
+    "body": "Step two keeps the middle row(s) and averages them. The test `2 * rn BETWEEN n AND n + 2` reads: twice the row number lands between n and n + 2. For 6 rows that's 6 to 8: rows 3 and 4, and AVG of 74 and 82 is 78. For 7 rows, 7 to 9: only row 4."
+  },
+  {
+    "id": "sql-percentiles-007",
+    "type": "quiz",
+    "topic": "percentiles",
+    "level": 4,
+    "hook": "Ten rows, sorted. Which ones hold the median?",
+    "options": [
+      "Rows 5 and 6",
+      "Row 5 only",
+      "Row 6 only",
+      "Rows 4 to 7"
+    ],
+    "answer": "Rows 5 and 6",
+    "explanation": "Ten is even, so there are two middles, with four rows on each side: rows 5 and 6. The median is their average. The test agrees: 2 × rn between 10 and 12 means rn is 5 or 6."
+  },
+  {
+    "id": "sql-percentiles-008",
+    "type": "predict",
+    "topic": "percentiles",
+    "level": 4,
+    "doodle": "question",
+    "hook": "Seven salaries, so just one in the middle. Which one?",
+    "code": "WITH r AS (\n  SELECT salary, ROW_NUMBER()\n  OVER (ORDER BY salary) AS rn,\n  COUNT(*) OVER () AS n FROM pay)\nSELECT AVG(salary) AS median\nFROM r\nWHERE 2 * rn BETWEEN n AND n + 2;",
+    "options": [
+      "median\n85000",
+      "median\n80000",
+      "median\n87500",
+      "median\n90000"
+    ],
+    "answer": "median\n85000",
+    "explanation": "Seven is odd: 2 × rn between 7 and 9 keeps only row 4. Sorted, that's 85,000 (Ms Rao): three salaries below it, three above. The average is lower, 80,000."
+  },
+  {
+    "id": "sql-percentiles-009",
+    "type": "bug",
+    "topic": "percentiles",
+    "level": 5,
+    "hook": "Worked on seven salaries. On six marks, the median vanishes.",
+    "code": "WITH r AS (\n  SELECT marks, ROW_NUMBER()\n  OVER (ORDER BY marks) AS rn,\n  COUNT(*) OVER () AS n\n  FROM students)\nSELECT AVG(marks) AS median FROM r\nWHERE 2 * rn = n + 1;",
+    "fix": "WITH r AS (\n  SELECT marks, ROW_NUMBER()\n  OVER (ORDER BY marks) AS rn,\n  COUNT(*) OVER () AS n\n  FROM students)\nSELECT AVG(marks) AS median FROM r\nWHERE 2 * rn BETWEEN n AND n + 2;",
+    "output": "median\nNULL",
+    "explanation": "2 × rn = n + 1 finds the one middle row when n is odd. With 6 rows it asks for row 3.5, which doesn't exist, so AVG gets no rows: NULL. BETWEEN catches both middles."
+  },
+  {
+    "id": "sql-percentiles-010",
+    "type": "syntax",
+    "topic": "percentiles",
+    "level": 4,
+    "doodle": "sparkle",
+    "hook": "From 0 to 1: where does each mark sit in the class?",
+    "code": "SELECT name, marks,\n  ROUND(PERCENT_RANK() OVER (\n  ORDER BY marks), 2) AS pr\nFROM students\nORDER BY marks;",
+    "output": "name | marks | pr\nZoya | 58 | 0\nArjun | 67 | 0.2\nKabir | 74 | 0.4\nRiya | 82 | 0.6\nDev | 88 | 0.8\nMeera | 91 | 1",
+    "body": "`PERCENT_RANK()` gives the share of the *other* rows below this one: 0 for the lowest, 1 for the highest. Dev beats 4 of the other 5: 0.8. Times 100, that's a **percentile**: Dev is at the 80th, ahead of 80% of the others. It's a long decimal, so ROUND it."
+  },
+  {
+    "id": "sql-percentiles-011",
+    "type": "predict",
+    "topic": "percentiles",
+    "level": 4,
+    "hook": "Only Pune and Delhi students now. Where does Riya sit?",
+    "code": "SELECT name, ROUND(PERCENT_RANK()\n  OVER (ORDER BY marks), 2) AS pr\nFROM students\nWHERE city IN ('Pune', 'Delhi')\nORDER BY marks;",
+    "options": [
+      "name | pr\nArjun | 0\nKabir | 0.33\nRiya | 0.67\nDev | 1",
+      "name | pr\nArjun | 0.2\nKabir | 0.4\nRiya | 0.6\nDev | 0.8",
+      "name | pr\nArjun | 0.25\nKabir | 0.5\nRiya | 0.75\nDev | 1",
+      "Error"
+    ],
+    "answer": "name | pr\nArjun | 0\nKabir | 0.33\nRiya | 0.67\nDev | 1",
+    "explanation": "WHERE runs before the window, so PERCENT_RANK only sees these four. Riya (82) beats 2 of the other 3: 0.67. Dev beats all 3 others: 1."
+  },
+  {
+    "id": "sql-percentiles-012",
+    "type": "syntax",
+    "topic": "percentiles",
+    "level": 4,
+    "doodle": "circle",
+    "hook": "Count yourself in: the share of marks at or below yours.",
+    "code": "SELECT name, marks,\n  ROUND(CUME_DIST() OVER (\n  ORDER BY marks), 2) AS cd\nFROM students\nORDER BY marks;",
+    "output": "name | marks | cd\nZoya | 58 | 0.17\nArjun | 67 | 0.33\nKabir | 74 | 0.5\nRiya | 82 | 0.67\nDev | 88 | 0.83\nMeera | 91 | 1",
+    "body": "`CUME_DIST()` (short for *cumulative distribution*) gives the share of all rows at or below this one, the row itself included. Kabir: 3 of 6 marks are 74 or less, so 0.5. It never reaches 0, since even Zoya counts herself: 1 of 6. PERCENT_RANK leaves the row out; CUME_DIST counts it."
+  },
+  {
+    "id": "sql-percentiles-013",
+    "type": "predict",
+    "topic": "percentiles",
+    "level": 5,
+    "note": "ties change everything",
+    "hook": "Three scores over 85, and two of them tie. Which numbers?",
+    "code": "SELECT score,\n  ROUND(PERCENT_RANK() OVER (\n  ORDER BY score), 2) AS pr,\n  ROUND(CUME_DIST() OVER (\n  ORDER BY score), 2) AS cd\nFROM exams WHERE score > 85\nORDER BY score;",
+    "options": [
+      "score | pr | cd\n88 | 0 | 0.33\n92 | 0.5 | 1\n92 | 0.5 | 1",
+      "score | pr | cd\n88 | 0 | 0.33\n92 | 0.5 | 0.67\n92 | 1 | 1",
+      "score | pr | cd\n88 | 0 | 0.33\n92 | 1 | 1\n92 | 1 | 1",
+      "score | pr | cd\n88 | 0 | 0.33\n92 | 0.67 | 1\n92 | 0.67 | 1"
+    ],
+    "answer": "score | pr | cd\n88 | 0 | 0.33\n92 | 0.5 | 1\n92 | 0.5 | 1",
+    "explanation": "Meera and Dev's 92s tie, so they share. PERCENT_RANK counts the others strictly below: 1 of 2, 0.5. CUME_DIST counts every row at or below, the twin included: 3 of 3, 1."
+  },
+  {
+    "id": "sql-percentiles-014",
+    "type": "quiz",
+    "topic": "percentiles",
+    "level": 4,
+    "hook": "Five rows. The lowest gets PERCENT_RANK 0. Its CUME_DIST?",
+    "options": [
+      "0",
+      "0.2",
+      "0.25",
+      "1"
+    ],
+    "answer": "0.2",
+    "explanation": "CUME_DIST counts the row itself: 1 of 5 rows is at or below it, 0.2. PERCENT_RANK looks only at the other 4, and none is below: 0."
+  },
+  {
+    "id": "sql-percentiles-015",
+    "type": "bug",
+    "topic": "percentiles",
+    "level": 4,
+    "hook": "Percentiles where the top scorer gets 0. Spot the flipped line.",
+    "code": "SELECT name, ROUND(PERCENT_RANK()\n  OVER (ORDER BY marks DESC), 2)\n  AS pr\nFROM students\nORDER BY marks;",
+    "fix": "SELECT name, ROUND(PERCENT_RANK()\n  OVER (ORDER BY marks), 2)\n  AS pr\nFROM students\nORDER BY marks;",
+    "output": "name | pr\nZoya | 1\nArjun | 0.8\nKabir | 0.6\nRiya | 0.4\nDev | 0.2\nMeera | 0",
+    "explanation": "PERCENT_RANK counts from the first row in the window's own order. Sorted high to low, Meera comes first and gets 0. Sort low to high, and 1 goes to the best mark."
+  },
+  {
+    "id": "sql-percentiles-016",
+    "type": "predict",
+    "topic": "percentiles",
+    "level": 4,
+    "doodle": "squiggle",
+    "hook": "Split the class into quarters. Who's in the bottom one?",
+    "code": "WITH q AS (\n  SELECT name, NTILE(4) OVER (\n  ORDER BY marks) AS quarter\n  FROM students)\nSELECT name FROM q\nWHERE quarter = 1\nORDER BY name;",
+    "options": [
+      "name\nZoya",
+      "name\nArjun\nZoya",
+      "name\nArjun\nKabir\nZoya",
+      "Error"
+    ],
+    "answer": "name\nArjun\nZoya",
+    "explanation": "Six rows into four piles go 2, 2, 1, 1, the first piles taking the spare rows. So the bottom quarter, or quartile, holds Zoya and Arjun: a third of the class. On six rows, quartiles are only rough."
+  },
+  {
+    "id": "sql-percentiles-017",
+    "type": "syntax",
+    "topic": "percentiles",
+    "level": 4,
+    "doodle": "star",
+    "hook": "The top 10% of salaries, in words and then in SQL.",
+    "code": "WITH p AS (\n  SELECT staff_id, salary,\n  PERCENT_RANK() OVER (\n  ORDER BY salary) AS pr\n  FROM pay)\nSELECT staff_id, salary FROM p\nWHERE pr >= 0.9;",
+    "output": "staff_id | salary\n1 | 120000",
+    "body": "In words, the **top 10%** are the rows ahead of at least 90% of the others. In SQL: PERCENT_RANK in a WITH step (WHERE can't hold a window function), then keep `pr >= 0.9`. With seven salaries, each step is about 0.17, so only Mrs Iyer (staff 1) makes it. Ms Pillai's 0.83 falls short."
+  },
+  {
+    "id": "sql-percentiles-018",
+    "type": "order",
+    "topic": "percentiles",
+    "level": 4,
+    "hook": "The top quarter of innings, by percent rank. Put it in order.",
+    "code": "WITH p AS (SELECT id, runs,\n  PERCENT_RANK() OVER (\n  ORDER BY runs) AS pr\n  FROM matches)\nSELECT id, runs FROM p\nWHERE pr >= 0.75\nORDER BY runs DESC",
+    "output": "id | runs\n5 | 201\n3 | 188",
+    "explanation": "The WITH step works out each innings' percent rank first. Then the main query keeps pr of 0.75 or more, the top quarter: 201 (1) and 188 (0.83). Its ORDER BY comes last, as always."
+  },
+  {
+    "id": "sql-percentiles-019",
+    "type": "predict",
+    "topic": "percentiles",
+    "level": 5,
+    "hook": "The dearest half of the menu, picked with CUME_DIST. Which dishes?",
+    "code": "WITH c AS (\n  SELECT item, price, CUME_DIST()\n  OVER (ORDER BY price DESC) AS cd\n  FROM menu)\nSELECT item FROM c\nWHERE cd <= 0.5\nORDER BY price DESC;",
+    "options": [
+      "item\nMasala Dosa\nLassi\nGulab Jamun",
+      "item\nMasala Dosa\nLassi",
+      "item\nMasala Dosa\nLassi\nGulab Jamun\nVada Pav",
+      "Error"
+    ],
+    "answer": "item\nMasala Dosa\nLassi\nGulab Jamun",
+    "explanation": "Sorted dearest first, CUME_DIST counts the rows up to and including this one: Dosa 1/6, Lassi 2/6, Gulab Jamun 3/6, exactly 0.5. It counts itself, so Gulab Jamun makes the top half."
+  },
+  {
+    "id": "sql-percentiles-020",
+    "type": "syntax",
+    "topic": "percentiles",
+    "level": 4,
+    "doodle": "cricket",
+    "hook": "Rank each innings only against its own team's innings.",
+    "code": "SELECT team, runs,\n  ROUND(PERCENT_RANK() OVER (\n  PARTITION BY team\n  ORDER BY runs), 2) AS pr\nFROM matches\nORDER BY team, runs;",
+    "output": "team | runs | pr\nKings | 145 | 0\nKings | 201 | 1\nRiders | 133 | 0\nRiders | 188 | 1\nTigers | 149 | 0\nTigers | 160 | 0.5\nTigers | 172 | 1",
+    "body": "`PARTITION BY team` gives each team its own little league, as it did for RANK. Now 188 scores a perfect 1, the best Riders innings, though Kings' 201 is bigger. Tigers have three innings, so their middle one, 160, sits at 0.5. A percentile within each group: per class, per city, per shop."
+  },
+  {
+    "id": "sql-percentiles-021",
+    "type": "quiz",
+    "topic": "percentiles",
+    "level": 4,
+    "doodle": "speech",
+    "hook": "PostgreSQL has no MEDIAN(). How does it find the middle?",
+    "options": [
+      "PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY marks)",
+      "MIDDLE(marks)",
+      "AVG(marks) OVER (ORDER BY marks)",
+      "It can't, so nobody uses it"
+    ],
+    "answer": "PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY marks)",
+    "quirk": "DuckDB and Oracle have MEDIAN(marks). PostgreSQL writes PERCENTILE_CONT(0.5). MySQL has neither: number the rows, as this topic does.",
+    "explanation": "PERCENTILE_CONT(0.5) means \"the value halfway up\", blending the two middles when the count is even, just like our AVG of rows 3 and 4. Numbering the rows works everywhere."
+  },
+  {
+    "id": "sql-percentiles-022",
+    "type": "predict",
+    "topic": "percentiles",
+    "level": 5,
+    "mood": "arcade",
+    "doodle": "game",
+    "hook": "Boss round: eight exam scores, two middles, done by hand.",
+    "code": "WITH r AS (\n  SELECT score, ROW_NUMBER()\n  OVER (ORDER BY score) AS rn,\n  COUNT(*) OVER () AS n\n  FROM exams)\nSELECT AVG(score) AS median FROM r\nWHERE 2 * rn BETWEEN n AND n + 2;",
+    "options": [
+      "median\n81",
+      "median\n79.5",
+      "median\n85",
+      "median\nNULL"
+    ],
+    "answer": "median\n81",
+    "explanation": "Sorted: 70, 75, 78, 81, 81, 88, 92, 92. Eight is even, so rows 4 and 5 are the middles, and both are 81 (Arjun and Meera's Science tie). Their average: 81."
+  },
+  {
+    "id": "sql-percentiles-023",
+    "type": "syntax",
+    "topic": "percentiles",
+    "level": 4,
+    "tags": [
+      "try-it"
+    ],
+    "doodle": "rocket",
+    "hook": "Find the percentile of every one of your own test scores.",
+    "code": "CREATE TABLE my_tests (\n  test VARCHAR(30), mark INTEGER);\nINSERT INTO my_tests VALUES\n('Maths', 72), ('Art', 93),\n('English', 64), ('History', 85),\n('Science', 78);\nSELECT test, mark,\n  ROUND(100 * PERCENT_RANK()\n  OVER (ORDER BY mark))\n  AS percentile\nFROM my_tests\nORDER BY mark;",
+    "output": "test | mark | percentile\nEnglish | 64 | 0\nMaths | 72 | 25\nScience | 78 | 50\nHistory | 85 | 75\nArt | 93 | 100",
+    "body": "Paste this into the free `sqlite3` program on a computer, or any online SQL playground. Each percentile says what share of your other tests this one beat. Then make it yours: type in your real marks, swap in `CUME_DIST()`, or add a few tests and find their median by hand."
+  }
+]
