@@ -1,1 +1,164 @@
-[]
+[
+  {
+    "id": "js-builds-tipcalc-01",
+    "type": "syntax",
+    "topic": "builds",
+    "series": "tipcalc",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "New project: a page that works out the tip for you.",
+    "files": {
+      "index.html": "<h1>Tip calculator</h1>\n<input id=\"bill\" value=\"200\">\n<p>To pay, with a 10% tip:</p>\n<p id=\"pay\">0.00</p>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const bill =\n  document.querySelector('#bill');\nconsole.log(bill.value);\nconsole.log(typeof bill.value);",
+    "output": "200\nstring",
+    "body": "Over the next parts this page grows into a tip calculator: type a bill, see the total. The box's `value=\"200\"` stands in for typing until then. Step one: read the box. Its `.value` is the bill, but as text, `'200'`, since everything on a page is text. Keep that in mind."
+  },
+  {
+    "id": "js-builds-tipcalc-02",
+    "type": "predict",
+    "topic": "builds",
+    "series": "tipcalc",
+    "level": 2,
+    "note": "* and + disagree",
+    "hook": "Work out a 10% tip from the box. Then add it on.",
+    "files": {
+      "index.html": "<h1>Tip calculator</h1>\n<input id=\"bill\" value=\"200\">\n<p>To pay, with a 10% tip:</p>\n<p id=\"pay\">0.00</p>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const bill =\n  document.querySelector('#bill');\nconst tip = bill.value * 0.1;\nconsole.log(tip);\nconsole.log(bill.value + tip);",
+    "added": [
+      3,
+      4,
+      5
+    ],
+    "options": [
+      "20\n220",
+      "20\n20020",
+      "NaN\nNaN",
+      "Error"
+    ],
+    "answer": "20\n20020",
+    "explanation": "* only works on numbers, so it turns '200' into 200 and the tip is 20. But + sees text and joins: '200' and 20 make 20020.",
+    "body": "Half right is the worst kind of wrong: the tip looks fine, so you trust the total. The cure is to turn the box's text into a number **once**, as soon as you read it, with `Number()`. Then every sign after it does maths. That's the next part."
+  },
+  {
+    "id": "js-builds-tipcalc-03",
+    "type": "syntax",
+    "topic": "builds",
+    "series": "tipcalc",
+    "level": 1,
+    "hook": "Turn the text into a number, then put the total up.",
+    "files": {
+      "index.html": "<h1>Tip calculator</h1>\n<input id=\"bill\" value=\"200\">\n<p>To pay, with a 10% tip:</p>\n<p id=\"pay\">0.00</p>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const bill =\n  document.querySelector('#bill');\nconst pay =\n  document.querySelector('#pay');\nconst sum = Number(bill.value);\npay.textContent =\n  (sum * 1.1).toFixed(2);",
+    "added": [
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "page": "<h1>Tip calculator</h1>\n<input id=\"bill\" value=\"200\">\n<p>To pay, with a 10% tip:</p>\n<p id=\"pay\">220.00</p>",
+    "body": "`Number()` makes `sum` the number 200. Times `1.1` is the bill plus 10% in one step: `220.00000000000003`, with a tiny decimal crumb. `.toFixed(2)` rounds it to two decimals, the way money is written, and the page shows 220.00. But it's worked out once, as the script runs. Next: keep up with typing."
+  },
+  {
+    "id": "js-builds-tipcalc-04",
+    "type": "quiz",
+    "topic": "builds",
+    "series": "tipcalc",
+    "level": 1,
+    "doodle": "question",
+    "hook": "The total should follow your typing. Where does the box get read?",
+    "options": [
+      "Inside the input handler",
+      "At the top, before the listener",
+      "After the listener, at the end",
+      "Anywhere: sum updates by itself"
+    ],
+    "answer": "Inside the input handler",
+    "explanation": "The script's own lines run once, before you type. Only the handler runs again, on every change, so reading bill.value in there gets what's in the box right now."
+  },
+  {
+    "id": "js-builds-tipcalc-05",
+    "type": "predict",
+    "topic": "builds",
+    "series": "tipcalc",
+    "level": 2,
+    "hook": "Type 40 into the box. What does the handler log?",
+    "files": {
+      "index.html": "<h1>Tip calculator</h1>\n<input id=\"bill\">\n<p>To pay, with a 10% tip:</p>\n<p id=\"pay\">0.00</p>\n<script src=\"main.js\"></script>"
+    },
+    "code": "document.addEventListener(\n  'input', (event) => {\n    const sum = Number(\n      event.target.value);\n    console.log(sum * 1.1);\n  });",
+    "actions": [
+      {
+        "type": "40",
+        "into": "#bill"
+      }
+    ],
+    "options": [
+      "4.4\n44",
+      "44",
+      "0\n4.4\n44",
+      "4.40\n44.00"
+    ],
+    "answer": "4.4\n44",
+    "explanation": "input fires on every change: once for 4, once for 40. Each time the handler reads the box fresh, so it logs 4 × 1.1, then 40 × 1.1. Nothing runs before you type.",
+    "body": "The listener sits on `document`, which hears typing anywhere on the page, and `event.target` is the box you typed in. `Number(` breaks after its bracket to fit. Before the total goes on the page, one worry: what if the box is empty?"
+  },
+  {
+    "id": "js-builds-tipcalc-06",
+    "type": "truefalse",
+    "topic": "builds",
+    "series": "tipcalc",
+    "level": 1,
+    "hook": "An empty bill box turns into NaN, Not a Number.",
+    "files": {
+      "index.html": "<h1>Tip calculator</h1>\n<input id=\"bill\">\n<p>To pay, with a 10% tip:</p>\n<p id=\"pay\">0.00</p>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const bill =\n  document.querySelector('#bill');\nconst sum = Number(bill.value);",
+    "answer": "False",
+    "explanation": "An empty box's value is '', and Number('') is 0, not NaN. So a cleared box shows 0.00, as if the meal were free. Words like 'abc' do give NaN.",
+    "proof": "const bill =\n  document.querySelector('#bill');\nconst sum = Number(bill.value);\nconsole.log(Number.isNaN(sum));"
+  },
+  {
+    "id": "js-builds-tipcalc-07",
+    "type": "bug",
+    "topic": "builds",
+    "series": "tipcalc",
+    "level": 2,
+    "note": "NaN never equals NaN",
+    "hook": "Someone typed abc. It should ask for a bill, but says NaN.",
+    "files": {
+      "index.html": "<h1>Tip calculator</h1>\n<input id=\"bill\" value=\"abc\">\n<p>To pay, with a 10% tip:</p>\n<p id=\"pay\">0.00</p>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const bill =\n  document.querySelector('#bill');\nconst sum = Number(bill.value);\nconsole.log(sum !== NaN\n  ? (sum * 1.1).toFixed(2)\n  : 'Type a bill');",
+    "fix": "const bill =\n  document.querySelector('#bill');\nconst sum = Number(bill.value);\nconsole.log(sum > 0\n  ? (sum * 1.1).toFixed(2)\n  : 'Type a bill');",
+    "output": "NaN",
+    "explanation": "NaN is never equal to anything, not even NaN, so sum !== NaN is always true. sum > 0 is false for NaN and for 0, the empty box, so both get the message."
+  },
+  {
+    "id": "js-builds-tipcalc-08",
+    "type": "syntax",
+    "topic": "builds",
+    "series": "tipcalc",
+    "level": 1,
+    "doodle": "rocket",
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: a tip calculator page that keeps up as you type.",
+    "files": {
+      "index.html": "<h1>Tip calculator</h1>\n<input id=\"bill\">\n<p>To pay, with a 10% tip:</p>\n<p id=\"pay\">Type a bill</p>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const pay =\n  document.querySelector('#pay');\ndocument.addEventListener(\n  'input', (event) => {\n    const sum = Number(\n      event.target.value);\n    pay.textContent = sum > 0\n      ? (sum * 1.1).toFixed(2)\n      : 'Type a bill';\n  });",
+    "actions": [
+      {
+        "type": "450",
+        "into": "#bill"
+      }
+    ],
+    "page": "<h1>Tip calculator</h1>\n<input id=\"bill\">\n<p>To pay, with a 10% tip:</p>\n<p id=\"pay\">495.00</p>",
+    "body": "Make a folder `tip-page/` with `index.html` (the page above) and `main.js` (this code). Double-click `index.html` and type a bill: the total keeps up, letter by letter. Try abc, or clear the box. Then make it a 20% tip, and add a line that shows the tip on its own."
+  }
+]
