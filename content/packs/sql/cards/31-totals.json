@@ -1,1 +1,336 @@
-[]
+[
+  {
+    "id": "sql-totals-001",
+    "type": "predict",
+    "topic": "totals",
+    "level": 4,
+    "doodle": "cricket",
+    "hook": "Team totals sorted by runs. Where does the All row land?",
+    "code": "SELECT team,\n  SUM(runs) AS runs\nFROM matches GROUP BY team\nUNION ALL\nSELECT 'All', SUM(runs)\nFROM matches\nORDER BY runs;",
+    "options": [
+      "team | runs\nRiders | 321\nKings | 346\nTigers | 481\nAll | 1148",
+      "team | runs\nAll | 1148\nRiders | 321\nKings | 346\nTigers | 481",
+      "team | runs\nAll | 1148\nKings | 346\nRiders | 321\nTigers | 481",
+      "team | runs\nTigers | 481\nKings | 346\nRiders | 321\nAll | 1148"
+    ],
+    "answer": "team | runs\nRiders | 321\nKings | 346\nTigers | 481\nAll | 1148",
+    "explanation": "ORDER BY sorts the whole stack, total row too. All the runs together (1148) beat any one team, so the total sinks to the bottom. Lucky, this time."
+  },
+  {
+    "id": "sql-totals-002",
+    "type": "predict",
+    "topic": "totals",
+    "level": 4,
+    "doodle": "question",
+    "hook": "Label the total 'Overall' and sort by name. Where does it go?",
+    "code": "SELECT title, COUNT(*) AS places\nFROM enrolments JOIN courses\n  ON course_id = id\nGROUP BY title\nUNION ALL SELECT 'Overall',\n  COUNT(*) FROM enrolments\nORDER BY title;",
+    "options": [
+      "title | places\nChess | 2\nOverall | 8\nPython | 3\nSQL | 3",
+      "title | places\nChess | 2\nPython | 3\nSQL | 3\nOverall | 8",
+      "title | places\nOverall | 8\nChess | 2\nPython | 3\nSQL | 3",
+      "Error"
+    ],
+    "answer": "title | places\nChess | 2\nOverall | 8\nPython | 3\nSQL | 3",
+    "explanation": "The total row is sorted like any other: O comes after C and before P, so Overall lands between Chess and Python. A label can't hold a row in place."
+  },
+  {
+    "id": "sql-totals-003",
+    "type": "syntax",
+    "topic": "totals",
+    "level": 4,
+    "doodle": "arrow",
+    "note": "0 = rows, 1 = total",
+    "hook": "One extra column pins the total row to the bottom.",
+    "code": "SELECT 0 AS part, category,\n  SUM(price) AS total\nFROM menu GROUP BY category\nUNION ALL\nSELECT 1, 'All', SUM(price)\nFROM menu\nORDER BY part, category;",
+    "output": "part | category | total\n0 | Drink | 55\n0 | Meal | 60\n0 | Snack | 45\n0 | Sweet | 30\n1 | All | 190",
+    "body": "Give every row a sort number: `0` for the category rows, `1` for the total. `ORDER BY part, category` sorts by that number first, so the total comes last whatever its label says, and the categories stay A to Z above it. The `part` column shows too: after a UNION, ORDER BY can only use the result's columns."
+  },
+  {
+    "id": "sql-totals-004",
+    "type": "bug",
+    "topic": "totals",
+    "level": 4,
+    "doodle": "bug",
+    "note": "the first column wins",
+    "hook": "A sort column, yet the total row still jumps to the top.",
+    "code": "SELECT 0 AS part, city,\n  COUNT(*) AS students\nFROM students GROUP BY city\nUNION ALL\nSELECT 1, 'All', COUNT(*)\nFROM students\nORDER BY city, part;",
+    "fix": "SELECT 0 AS part, city,\n  COUNT(*) AS students\nFROM students GROUP BY city\nUNION ALL\nSELECT 1, 'All', COUNT(*)\nFROM students\nORDER BY part, city;",
+    "output": "part | city | students\n1 | All | 6\n0 | Chennai | 1\n0 | Delhi | 2\n0 | Mumbai | 1\n0 | Pune | 2",
+    "explanation": "ORDER BY sorts by its first column first. Here that's city, and All beats Chennai A to Z; part only breaks ties. Put part first."
+  },
+  {
+    "id": "sql-totals-005",
+    "type": "truefalse",
+    "topic": "totals",
+    "level": 4,
+    "hook": "After UNION, ORDER BY may sort by a column the result lacks.",
+    "answer": "False",
+    "explanation": "ORDER BY sorts the stacked result, so it can only name that result's columns. That's why part sits in the SELECT and shows. To hide it, wrap the stack in FROM (...) AS t and sort outside."
+  },
+  {
+    "id": "sql-totals-006",
+    "type": "order",
+    "topic": "totals",
+    "level": 4,
+    "hook": "Team runs, then a total that stays last. Put it in order.",
+    "code": "SELECT 0 AS part, team,\n  SUM(runs) AS runs\nFROM matches GROUP BY team\nUNION ALL\nSELECT 1, 'All', SUM(runs)\nFROM matches\nORDER BY part, team",
+    "output": "part | team | runs\n0 | Kings | 346\n0 | Riders | 321\n0 | Tigers | 481\n1 | All | 1148",
+    "explanation": "Top half: one row per team, part 0. Then UNION ALL and the one-row total, part 1. A single ORDER BY at the very end sorts the whole stack."
+  },
+  {
+    "id": "sql-totals-007",
+    "type": "syntax",
+    "topic": "totals",
+    "level": 4,
+    "doodle": "samosa",
+    "hook": "Each stall's items, then that stall's subtotal right underneath.",
+    "setup": "CREATE TABLE fest (stall VARCHAR(30), item VARCHAR(30), sold INTEGER);\nINSERT INTO fest (stall, item, sold) VALUES ('Chaat', 'Pani Puri', 40), ('Chaat', 'Bhel', 25), ('Tea', 'Chai', 30), ('Tea', 'Coffee', 15);",
+    "tables": {
+      "fest": "stall | item | sold\nChaat | Pani Puri | 40\nChaat | Bhel | 25\nTea | Chai | 30\nTea | Coffee | 15"
+    },
+    "code": "SELECT stall, item, sold, 0 AS p\nFROM fest\nUNION ALL\nSELECT stall, 'All', SUM(sold), 1\nFROM fest GROUP BY stall\nORDER BY stall, p, item;",
+    "output": "stall | item | sold | p\nChaat | Bhel | 25 | 0\nChaat | Pani Puri | 40 | 0\nChaat | All | 65 | 1\nTea | Chai | 30 | 0\nTea | Coffee | 15 | 0\nTea | All | 45 | 1",
+    "body": "Plates and cups sold at two college fest stalls. The top half lists every item as it is; the bottom half adds one **subtotal** per stall: a total for just that group. Sorting by stall first keeps each stall together, then `p` puts its subtotal under its items."
+  },
+  {
+    "id": "sql-totals-008",
+    "type": "quiz",
+    "topic": "totals",
+    "level": 4,
+    "doodle": "idea",
+    "hook": "With UNION ALL: items, subtotals, grand total. How many SELECTs?",
+    "options": [
+      "Three, stacked with two UNION ALLs",
+      "One: GROUP BY stall gives the total too",
+      "Two: one for the items, one for both totals"
+    ],
+    "answer": "Three, stacked with two UNION ALLs",
+    "explanation": "Each level is its own query: the items, the subtotals (GROUP BY stall) and the one-row grand total. To stay last, the grand total needs a sort column of its own, sorted first."
+  },
+  {
+    "id": "sql-totals-009",
+    "type": "syntax",
+    "topic": "totals",
+    "level": 4,
+    "doodle": "tick",
+    "hook": "Do the parts add up to the whole? Ask the database.",
+    "code": "SELECT SUM(total) AS parts,\n  (SELECT SUM(price)\n   FROM menu) AS whole\nFROM (SELECT SUM(price) AS total\n  FROM menu\n  GROUP BY category) AS t;",
+    "output": "parts | whole\n190 | 190",
+    "body": "Reports get edited: a filter added here, a join there. A **check query** adds up the report's own rows and puts the true grand total beside them. 190 and 190: the four categories cover the whole menu. If the two numbers ever differ, rows went missing or got counted twice."
+  },
+  {
+    "id": "sql-totals-010",
+    "type": "bug",
+    "topic": "totals",
+    "level": 4,
+    "doodle": "bug",
+    "note": "same WHERE in both halves",
+    "hook": "Two passes plus three passes. The total row says eight.",
+    "code": "SELECT 0 AS part, subject,\n  COUNT(*) AS passed\nFROM exams WHERE score > 80\nGROUP BY subject UNION ALL\nSELECT 1, 'All', COUNT(*)\nFROM exams\nORDER BY part, subject;",
+    "fix": "SELECT 0 AS part, subject,\n  COUNT(*) AS passed\nFROM exams WHERE score > 80\nGROUP BY subject UNION ALL\nSELECT 1, 'All', COUNT(*)\nFROM exams WHERE score > 80\nORDER BY part, subject;",
+    "output": "part | subject | passed\n0 | Maths | 2\n0 | Science | 3\n1 | All | 8",
+    "explanation": "The top half counts only scores over 80, but the total half counts every exam. Give both halves the same WHERE and the total says 5, matching 2 + 3."
+  },
+  {
+    "id": "sql-totals-011",
+    "type": "truefalse",
+    "topic": "totals",
+    "level": 4,
+    "doodle": "tick",
+    "hook": "Total marks per club add up to the whole class's total.",
+    "answer": "True",
+    "explanation": "GROUP BY makes a pile for NULL too: Arjun and Zoya, with no club. Coding 165, Music 170, no club 125: 460, the class total.",
+    "proof": "SELECT (SELECT SUM(t) FROM (SELECT SUM(marks) AS t FROM students GROUP BY club) AS x) = (SELECT SUM(marks) FROM students);"
+  },
+  {
+    "id": "sql-totals-012",
+    "type": "predict",
+    "topic": "totals",
+    "level": 5,
+    "doodle": "book",
+    "note": "Riya counts three times",
+    "hook": "Python 3, SQL 3, Chess 2. How many students is that?",
+    "code": "SELECT COUNT(*) AS places,\n  COUNT(DISTINCT student_id)\n    AS students\nFROM enrolments;",
+    "options": [
+      "places | students\n8 | 4",
+      "places | students\n8 | 8",
+      "places | students\n8 | 6",
+      "places | students\n4 | 4"
+    ],
+    "answer": "places | students\n8 | 4",
+    "explanation": "Eight course places, but only four different students: Riya takes three courses, Meera and Dev two each. A count of different people isn't the sum of the groups' counts."
+  },
+  {
+    "id": "sql-totals-013",
+    "type": "syntax",
+    "topic": "totals",
+    "level": 4,
+    "doodle": "idea",
+    "hook": "Every salary, the whole pay bill beside it, and its share.",
+    "code": "SELECT staff_id, salary,\n  SUM(salary) OVER () AS bill,\n  ROUND(100.0 * salary /\n    SUM(salary) OVER (), 1) AS pct\nFROM pay\nORDER BY staff_id;",
+    "output": "staff_id | salary | bill | pct\n1 | 120000 | 560000 | 21.4\n2 | 90000 | 560000 | 16.1\n3 | 85000 | 560000 | 15.2\n4 | 70000 | 560000 | 12.5\n5 | 95000 | 560000 | 17\n6 | 40000 | 560000 | 7.1\n7 | 60000 | 560000 | 10.7",
+    "body": "`SUM(salary) OVER ()` is review: the total of every row, written on every row, without squashing them like GROUP BY would. That puts the whole (560,000 a month) beside each part, ready for a share: Mrs Iyer's 120,000 is 21.4%. The seven shares add up to 100."
+  },
+  {
+    "id": "sql-totals-014",
+    "type": "predict",
+    "topic": "totals",
+    "level": 4,
+    "doodle": "circle",
+    "note": "WHERE goes first!",
+    "hook": "WHERE keeps three salaries. What total does OVER () see?",
+    "code": "SELECT salary,\n  SUM(salary) OVER () AS bill\nFROM pay\nWHERE salary < 80000\nORDER BY salary;",
+    "options": [
+      "salary | bill\n40000 | 170000\n60000 | 170000\n70000 | 170000",
+      "salary | bill\n40000 | 560000\n60000 | 560000\n70000 | 560000",
+      "salary | bill\n40000 | 40000\n60000 | 100000\n70000 | 170000",
+      "Error"
+    ],
+    "answer": "salary | bill\n40000 | 170000\n60000 | 170000\n70000 | 170000",
+    "explanation": "WHERE goes first and drops the four salaries of 80,000 or more. OVER () then totals only the rows that are left: 40,000 + 60,000 + 70,000 = 170,000."
+  },
+  {
+    "id": "sql-totals-015",
+    "type": "syntax",
+    "topic": "totals",
+    "level": 4,
+    "doodle": "samosa",
+    "hook": "Each dish beside its own category's total, not the whole menu's.",
+    "code": "SELECT category, item, price,\n  SUM(price) OVER (\n    PARTITION BY category)\n    AS subtotal\nFROM menu\nORDER BY category, item;",
+    "output": "category | item | price | subtotal\nDrink | Chai | 15 | 55\nDrink | Lassi | 40 | 55\nMeal | Masala Dosa | 60 | 60\nSnack | Samosa | 20 | 45\nSnack | Vada Pav | 25 | 45\nSweet | Gulab Jamun | 30 | 30",
+    "body": "`PARTITION BY category` splits the rows into piles, and SUM works inside each pile: both drinks show 55, both snacks 45. Unlike GROUP BY, no row disappears, so a dish sits right beside its group's subtotal: Lassi is 40 of the drinks' 55."
+  },
+  {
+    "id": "sql-totals-016",
+    "type": "bug",
+    "topic": "totals",
+    "level": 4,
+    "doodle": "bug",
+    "hook": "Each dish should show its category total. The numbers keep climbing.",
+    "code": "SELECT category, item,\n  SUM(price) OVER (\n    ORDER BY category)\n    AS subtotal\nFROM menu\nORDER BY category, item;",
+    "fix": "SELECT category, item,\n  SUM(price) OVER (\n    PARTITION BY category)\n    AS subtotal\nFROM menu\nORDER BY category, item;",
+    "output": "category | item | subtotal\nDrink | Chai | 55\nDrink | Lassi | 55\nMeal | Masala Dosa | 115\nSnack | Samosa | 160\nSnack | Vada Pav | 160\nSweet | Gulab Jamun | 190",
+    "explanation": "ORDER BY inside OVER makes a running total, so each category adds on to the ones before it. PARTITION BY makes separate piles, each with its own total."
+  },
+  {
+    "id": "sql-totals-017",
+    "type": "syntax",
+    "topic": "totals",
+    "level": 4,
+    "doodle": "chai",
+    "hook": "Orders, plates and big orders, all counted in one trip.",
+    "code": "SELECT COUNT(*) AS orders,\n  SUM(qty) AS plates,\n  SUM(CASE WHEN qty > 1\n    THEN 1 ELSE 0 END) AS big\nFROM orders;",
+    "output": "orders | plates | big\n7 | 12 | 4",
+    "body": "One pass through the table, three totals. COUNT(*) counts rows, SUM(qty) adds up plates, and the CASE inside SUM (review from the pivot cards) adds 1 only for orders of 2 or more plates: four of the seven. One query beats three, and its numbers can't drift apart."
+  },
+  {
+    "id": "sql-totals-018",
+    "type": "predict",
+    "topic": "totals",
+    "level": 4,
+    "doodle": "star",
+    "hook": "Same CASE, once inside COUNT, once inside SUM. What comes back?",
+    "code": "SELECT\n  COUNT(CASE WHEN amount >= 100\n    THEN amount END) AS big,\n  SUM(CASE WHEN amount >= 100\n    THEN amount END) AS big_total\nFROM topups;",
+    "options": [
+      "big | big_total\n4 | 570",
+      "big | big_total\n570 | 570",
+      "big | big_total\n4 | 830",
+      "big | big_total\n8 | 570"
+    ],
+    "answer": "big | big_total\n4 | 570",
+    "explanation": "The CASE gives the amount for top-ups of 100 or more, NULL for the rest. COUNT counts the four that aren't NULL; SUM adds them: 100 + 200 + 150 + 120 = 570."
+  },
+  {
+    "id": "sql-totals-019",
+    "type": "quiz",
+    "topic": "totals",
+    "level": 4,
+    "doodle": "question",
+    "hook": "GROUP BY ROLLUP (category). What does ROLLUP add?",
+    "options": [
+      "One more row: the grand total",
+      "A running total column",
+      "A second copy of every row"
+    ],
+    "answer": "One more row: the grand total",
+    "explanation": "ROLLUP adds a total row for the whole table, with NULL in the category column. It saves writing the UNION ALL, in the databases that have it.",
+    "body": "In PostgreSQL, `SELECT category, SUM(price) AS total FROM menu GROUP BY ROLLUP (category);` gives the four category rows and a fifth: `NULL | 190`. ROLLUP (*roll up* the groups into a total) can take several columns too: `ROLLUP (stall, item)` gives items, stall subtotals and a grand total.",
+    "quirk": "PostgreSQL writes GROUP BY ROLLUP (category); MySQL GROUP BY category WITH ROLLUP. SQLite has no ROLLUP, so these cards use UNION ALL."
+  },
+  {
+    "id": "sql-totals-020",
+    "type": "truefalse",
+    "topic": "totals",
+    "level": 4,
+    "doodle": "sparkle",
+    "hook": "GROUPING SETS makes category rows and the grand total together.",
+    "answer": "True",
+    "explanation": "GROUP BY GROUPING SETS ((category), ()) asks for two groupings at once: by category, and () for everything. ROLLUP (category) is a shorter way to write the same.",
+    "quirk": "PostgreSQL, SQL Server, Oracle and DuckDB have GROUPING SETS. SQLite doesn't: there, stack the totals with UNION ALL."
+  },
+  {
+    "id": "sql-totals-021",
+    "type": "predict",
+    "topic": "totals",
+    "level": 4,
+    "doodle": "speech",
+    "hook": "The no-club pile needs a name. What does COALESCE give it?",
+    "code": "SELECT COALESCE(club, 'No club')\n    AS club_name,\n  COUNT(*) AS students\nFROM students\nGROUP BY club\nORDER BY club_name;",
+    "options": [
+      "club_name | students\nCoding | 2\nMusic | 2\nNo club | 2",
+      "club_name | students\nCoding | 2\nMusic | 2",
+      "club_name | students\nNULL | 2\nCoding | 2\nMusic | 2",
+      "club_name | students\nCoding | 2\nMusic | 2\nNo club | 6"
+    ],
+    "answer": "club_name | students\nCoding | 2\nMusic | 2\nNo club | 2",
+    "explanation": "GROUP BY puts Arjun and Zoya in a pile of their own, labelled NULL. COALESCE swaps that NULL for 'No club', so the report says what it means and sorts after Music."
+  },
+  {
+    "id": "sql-totals-022",
+    "type": "quiz",
+    "topic": "totals",
+    "level": 5,
+    "doodle": "question",
+    "hook": "ROLLUP by club shows two NULL rows. Which one is the total?",
+    "options": [
+      "The one counting 6: everyone",
+      "The one counting 2",
+      "Neither: ROLLUP drops the NULL club"
+    ],
+    "answer": "The one counting 6: everyone",
+    "explanation": "Arjun and Zoya's no-club pile is NULL too, with 2. Only the row counting all 6 is the total. GROUPING(club) tells them apart: it's 1 on the total row, 0 elsewhere.",
+    "body": "In PostgreSQL, `SELECT club, COUNT(*) AS students FROM students GROUP BY ROLLUP (club);` gives Coding 2, Music 2, NULL 2 and NULL 6. A plain COALESCE would call both 'No club'. Label the total with `CASE WHEN GROUPING(club) = 1 THEN 'All' ELSE COALESCE(club, 'No club') END`.",
+    "quirk": "SQLite has neither ROLLUP nor GROUPING(). PostgreSQL and MySQL 8 have both (MySQL writes WITH ROLLUP)."
+  },
+  {
+    "id": "sql-totals-023",
+    "type": "bug",
+    "topic": "totals",
+    "level": 5,
+    "mood": "arcade",
+    "doodle": "game",
+    "hook": "Boss round: every subtotal jumped above its items. Find the slip.",
+    "setup": "CREATE TABLE fest (stall VARCHAR(30), item VARCHAR(30), sold INTEGER);\nINSERT INTO fest (stall, item, sold) VALUES ('Chaat', 'Pani Puri', 40), ('Chaat', 'Bhel', 25), ('Tea', 'Chai', 30), ('Tea', 'Coffee', 15);",
+    "tables": {
+      "fest": "stall | item | sold\nChaat | Pani Puri | 40\nChaat | Bhel | 25\nTea | Chai | 30\nTea | Coffee | 15"
+    },
+    "code": "SELECT stall, item, sold, 0 AS p\nFROM fest\nUNION ALL\nSELECT stall, 'All', SUM(sold), 0\nFROM fest GROUP BY stall\nORDER BY stall, p, item;",
+    "fix": "SELECT stall, item, sold, 0 AS p\nFROM fest\nUNION ALL\nSELECT stall, 'All', SUM(sold), 1\nFROM fest GROUP BY stall\nORDER BY stall, p, item;",
+    "output": "stall | item | sold | p\nChaat | All | 65 | 0\nChaat | Bhel | 25 | 0\nChaat | Pani Puri | 40 | 0\nTea | All | 45 | 0\nTea | Chai | 30 | 0\nTea | Coffee | 15 | 0",
+    "explanation": "The subtotals get p = 0, the same as the items, so p can't split them and item decides: All beats Bhel and Chai A to Z. Give the subtotal half a 1."
+  },
+  {
+    "id": "sql-totals-024",
+    "type": "syntax",
+    "topic": "totals",
+    "level": 4,
+    "tags": [
+      "try-it"
+    ],
+    "doodle": "rocket",
+    "hook": "Total your own spending by kind, in a real database.",
+    "code": "CREATE TABLE spends (\n  kind VARCHAR(30),\n  cost INTEGER);\nINSERT INTO spends VALUES\n  ('Food', 20), ('Food', 60),\n  ('Bus', 30), ('Bus', 15);\nSELECT 0 AS part, kind,\n  SUM(cost) AS total\nFROM spends GROUP BY kind\nUNION ALL SELECT 1, 'All',\n  SUM(cost) FROM spends\nORDER BY part, kind;",
+    "output": "part | kind | total\n0 | Bus | 45\n0 | Food | 80\n1 | All | 125",
+    "body": "Paste this into the free `sqlite3` program on a computer, or any online SQL playground. It makes a little table of spends, then one subtotal per kind and the grand total, kept last by `part`. Then play: add your own week's spends, a new kind like 'Books', or each kind's share of the whole."
+  }
+]
