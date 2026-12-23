@@ -1,1 +1,393 @@
-[]
+[
+  {
+    "id": "dsa-maths-001",
+    "type": "syntax",
+    "topic": "maths",
+    "level": 1,
+    "hook": "Two tiny symbols take any number apart, one digit at a time.",
+    "note": "remainder = last digit",
+    "code": "pin_code = 560034\nprint(pin_code % 10)\nprint(pin_code // 10)\nprint(pin_code % 100)",
+    "output": "4\n56003\n34",
+    "body": "Online placement tests, the first round at most companies, ask maths like this a lot. `%` is **modulo**: the remainder after dividing. So `n % 10` is the last digit and `n % 100` the last two, while `n // 10` (divide, drop the remainder) chops the last digit off."
+  },
+  {
+    "id": "dsa-maths-002",
+    "type": "predict",
+    "topic": "maths",
+    "level": 2,
+    "hook": "Peel off the last digit until nothing is left. What's the total?",
+    "code": "roll_no = 4725\ntotal = 0\nwhile roll_no > 0:\n    total += roll_no % 10\n    roll_no //= 10\nprint(total)",
+    "options": [
+      "18",
+      "4725",
+      "4",
+      "9"
+    ],
+    "answer": "18",
+    "explanation": "Each pass adds the last digit (5, 2, 7, then 4) and chops it off: 5 + 2 + 7 + 4 = 18. One pass per digit, so O(digits)."
+  },
+  {
+    "id": "dsa-maths-003",
+    "type": "trace",
+    "topic": "maths",
+    "level": 2,
+    "hook": "Build 1234 backwards, one digit per pass. Fill in the gap.",
+    "code": "n, rev = 1234, 0\nwhile n > 0:\n    rev = rev * 10 + n % 10\n    n //= 10",
+    "watch": [
+      "n",
+      "rev"
+    ],
+    "rows": [
+      [
+        "1234",
+        "0"
+      ],
+      [
+        "123",
+        "4"
+      ],
+      [
+        "12",
+        "43"
+      ],
+      [
+        "1",
+        "432"
+      ],
+      [
+        "0",
+        "4321"
+      ]
+    ],
+    "blank": [
+      3,
+      1
+    ],
+    "options": [
+      "432",
+      "4321",
+      "234",
+      "43"
+    ],
+    "answer": "432",
+    "explanation": "Times 10 makes room on the right, then n's last digit drops in: 43 × 10 + 2 = 432. Tests often say \"no strings\", and this needs none."
+  },
+  {
+    "id": "dsa-maths-004",
+    "type": "predict",
+    "topic": "maths",
+    "level": 2,
+    "hook": "Same forwards and backwards? Two numbers, checked with digit maths.",
+    "code": "def mirror(n):\n    m, rev = n, 0\n    while m > 0:\n        rev = rev * 10 + m % 10\n        m //= 10\n    return rev == n\nprint(mirror(12321), mirror(120))",
+    "options": [
+      "True False",
+      "True True",
+      "False False",
+      "False True"
+    ],
+    "answer": "True False",
+    "explanation": "120 backwards is 021, and as a number that's just 21, not 120. The loop uses up the copy m, so n is still there to compare.",
+    "body": "A number that reads the same both ways, like 12321, is a **palindrome**. Tests ask for it with no strings allowed. The trap: if the loop ate n itself, `rev == n` would compare with 0."
+  },
+  {
+    "id": "dsa-maths-005",
+    "type": "syntax",
+    "topic": "maths",
+    "level": 2,
+    "hook": "Is 10007 prime? You don't need to try 10,000 divisors.",
+    "code": "for n in [97, 10007]:\n    d, steps = 2, 0\n    while d * d <= n:\n        steps += 1\n        if n % d == 0: break\n        d += 1\n    print(n, steps, \"steps\")",
+    "output": "97 8 steps\n10007 99 steps",
+    "body": "A **prime** has exactly two divisors: 1 and itself. Divisors come in pairs, like 100 = 4 × 25. A divisor bigger than √n always pairs with one smaller than √n, so if nothing up to √n divides n, nothing will. `d * d <= n` stops there, no square roots needed: O(√n), not O(n)."
+  },
+  {
+    "id": "dsa-maths-006",
+    "type": "quiz",
+    "topic": "maths",
+    "level": 2,
+    "hook": "Checking 221 for divisors. What's the last one you'd ever need?",
+    "options": [
+      "14",
+      "15",
+      "110",
+      "220"
+    ],
+    "answer": "14",
+    "explanation": "15 × 15 is 225, past 221, so 14 is the last: any bigger divisor pairs with a smaller one (221 = 13 × 17)."
+  },
+  {
+    "id": "dsa-maths-007",
+    "type": "bug",
+    "topic": "maths",
+    "level": 2,
+    "hook": "9973 is prime. Proving it shouldn't take 9,971 steps.",
+    "code": "n, d, steps = 9973, 2, 0\nwhile d < n:\n    steps += 1\n    if n % d == 0: break\n    d += 1\nprint(steps, \"steps\")",
+    "fix": "n, d, steps = 9973, 2, 0\nwhile d * d <= n:\n    steps += 1\n    if n % d == 0: break\n    d += 1\nprint(steps, \"steps\")",
+    "output": "9971 steps",
+    "explanation": "`d < n` tries every number below n: O(n), and on a big n a test times out. A bigger divisor pairs with a smaller one, so `d * d <= n` is enough: 98 steps, O(√n)."
+  },
+  {
+    "id": "dsa-maths-008",
+    "type": "bug",
+    "topic": "maths",
+    "level": 2,
+    "hook": "7 is prime and 1 isn't. This check calls both prime.",
+    "code": "for n in [7, 1]:\n    d, ok = 2, True\n    while d * d <= n:\n        if n % d == 0: ok = False\n        d += 1\n    print(n, ok)",
+    "fix": "for n in [7, 1]:\n    d, ok = 2, n > 1\n    while d * d <= n:\n        if n % d == 0: ok = False\n        d += 1\n    print(n, ok)",
+    "output": "7 True\n1 True",
+    "explanation": "A prime needs exactly two divisors, and 1 has only one. The loop never runs for 1 (2 × 2 > 1), so start `ok` as `n > 1`."
+  },
+  {
+    "id": "dsa-maths-009",
+    "type": "syntax",
+    "topic": "maths",
+    "level": 2,
+    "hook": "Every prime up to 20 at once, just by crossing numbers out.",
+    "note": "start at i * i",
+    "code": "keep = [True] * 21\nfor i in range(2, 5):\n    if not keep[i]: continue\n    for j in range(i * i, 21, i):\n        keep[j] = False\nprint([n for n in range(2, 21)\n       if keep[n]])",
+    "output": "[2, 3, 5, 7, 11, 13, 17, 19]",
+    "body": "The **sieve of Eratosthenes**. `keep[n]` says if n is still standing. For each number still standing, cross out its multiples, starting at `i * i`: smaller ones like 2 × 3 were crossed out already. Stop once `i * i` passes 20. About O(n log log n), close to O(n), for every prime at once."
+  },
+  {
+    "id": "dsa-maths-010",
+    "type": "syntax",
+    "topic": "maths",
+    "level": 2,
+    "hook": "Find the biggest number dividing both, without trying them all.",
+    "code": "import math\na, b = 84, 36\nwhile b > 0:\n    a, b = b, a % b\n    print(a, b)\nprint(math.gcd(84, 36))",
+    "output": "36 12\n12 0\n12",
+    "body": "The **GCD** (greatest common divisor) of 84 and 36 is 12. Euclid's trick: swap in the remainder until it hits 0, and whatever is left in `a` is the GCD. Remainders shrink fast, so it takes O(log n) rounds. In a test, just call `math.gcd`."
+  },
+  {
+    "id": "dsa-maths-011",
+    "type": "order",
+    "topic": "maths",
+    "level": 2,
+    "hook": "Buses every 12 and 18 minutes. When do they leave together again?",
+    "code": "a, b = 12, 18\nproduct = a * b\nwhile b > 0:\n    a, b = b, a % b\nprint(product // a)",
+    "output": "36",
+    "explanation": "LCM = a × b ÷ GCD, so save the product before Euclid's loop changes a and b: 216 ÷ 6 = 36 minutes.",
+    "body": "The **LCM** (least common multiple) is the first number both divide: 36 is 3 × 12 and 2 × 18. Python 3.9 and later also has `math.lcm`."
+  },
+  {
+    "id": "dsa-maths-012",
+    "type": "truefalse",
+    "topic": "maths",
+    "level": 2,
+    "hook": "GCD times LCM always equals the two numbers multiplied.",
+    "answer": "True",
+    "explanation": "The GCD holds what the two share and the LCM the rest, so together they make a × b (for positive whole numbers). That's why lcm = a * b // gcd.",
+    "proof": "from math import gcd, lcm\nok = True\nfor a, b in [(12, 18), (9, 6), (7, 5)]:\n    g, m = gcd(a, b), lcm(a, b)\n    ok = ok and g * m == a * b\nprint(ok)"
+  },
+  {
+    "id": "dsa-maths-013",
+    "type": "syntax",
+    "topic": "maths",
+    "level": 2,
+    "hook": "Why do tests want the answer \"modulo 10**9 + 7\"?",
+    "note": "it's a prime, too",
+    "code": "MOD = 10**9 + 7\nbig = 2 ** 1000\nprint(len(str(big)), \"digits\")\nans = 1\nfor step in range(1000):\n    ans = ans * 2 % MOD\nprint(ans == big % MOD, ans)",
+    "output": "302 digits\nTrue 688423210",
+    "body": "Counting answers can run to hundreds of digits (2¹⁰⁰⁰ has 302), too big for C or Java's number types. So tests ask for the remainder after dividing by 10**9 + 7, a prime just over a billion: at most 10 digits. Take `%` after every multiply and your numbers stay small, yet the remainder comes out the same."
+  },
+  {
+    "id": "dsa-maths-014",
+    "type": "predict",
+    "topic": "maths",
+    "level": 2,
+    "hook": "Minus 7, shared out in threes. What remainder does Python give?",
+    "code": "print(-7 % 3, -7 // 3)",
+    "options": [
+      "2 -3",
+      "-1 -2",
+      "1 -3",
+      "-2 -2"
+    ],
+    "answer": "2 -3",
+    "explanation": "Python's `//` rounds down, to -3, and `%` makes up the rest: -3 × 3 + 2 = -7. C and Java say -1 and -2.",
+    "body": "So in Python, `x % m` is never negative when m is positive. Handy under 10**9 + 7: `(a - b) % MOD` comes out between 0 and MOD - 1, with no fix needed."
+  },
+  {
+    "id": "dsa-maths-015",
+    "type": "bug",
+    "topic": "maths",
+    "level": 2,
+    "hook": "Right answer, but the number swelled to 1,135 digits on the way.",
+    "code": "MOD = 10**9 + 7\nways, big = 1, 0\nfor n in range(1, 501):\n    ways = ways * n\n    big = max(big, len(str(ways)))\nprint(ways % MOD, big, \"digits\")",
+    "fix": "MOD = 10**9 + 7\nways, big = 1, 0\nfor n in range(1, 501):\n    ways = ways * n % MOD\n    big = max(big, len(str(ways)))\nprint(ways % MOD, big, \"digits\")",
+    "output": "688653593 1135 digits",
+    "explanation": "With `%` only at the end, the ways to line up 500 people grow to 1,135 digits and every multiply gets slower. Take `%` each time and it never passes 10 digits; the remainder is the same."
+  },
+  {
+    "id": "dsa-maths-016",
+    "type": "truefalse",
+    "topic": "maths",
+    "level": 2,
+    "hook": "Taking % after every step changes the final answer.",
+    "answer": "False",
+    "explanation": "A remainder only depends on remainders: (a × b) % m equals ((a % m) × (b % m)) % m, and the same goes for +. So trim at every step.",
+    "proof": "MOD = 10**9 + 7\nslow, fast = 1, 1\nfor n in range(1, 101):\n    slow = slow * n\n    fast = fast * n % MOD\nprint(slow % MOD != fast)"
+  },
+  {
+    "id": "dsa-maths-017",
+    "type": "predict",
+    "topic": "maths",
+    "level": 3,
+    "hook": "7 times itself 100 times. What's the very last digit?",
+    "code": "print(pow(7, 100, 10))",
+    "options": [
+      "1",
+      "7",
+      "9",
+      "3"
+    ],
+    "answer": "1",
+    "explanation": "The last digit is the remainder after dividing by 10. Powers of 7 end in 7, 9, 3, 1, then repeat; 100 is a multiple of 4, so 1.",
+    "body": "`pow(base, exp, mod)` is fast power, built in: it squares (2¹⁰ is 2⁵ squared, from the recursion topic) and takes `%` at every step, so it never builds 7¹⁰⁰'s 85 digits. For a big n, never write `7 ** n % MOD`."
+  },
+  {
+    "id": "dsa-maths-018",
+    "type": "trace",
+    "topic": "maths",
+    "level": 3,
+    "hook": "Square, halve, repeat: 3 to the 13th in four passes.",
+    "code": "b, e, ans = 3, 13, 1\nwhile e > 0:\n    if e % 2 == 1:\n        ans = ans * b % 1000\n    b = b * b % 1000\n    e //= 2",
+    "watch": [
+      "e",
+      "b",
+      "ans"
+    ],
+    "rows": [
+      [
+        "13",
+        "3",
+        "1"
+      ],
+      [
+        "6",
+        "9",
+        "3"
+      ],
+      [
+        "3",
+        "81",
+        "3"
+      ],
+      [
+        "1",
+        "561",
+        "243"
+      ],
+      [
+        "0",
+        "721",
+        "323"
+      ]
+    ],
+    "blank": [
+      3,
+      2
+    ],
+    "options": [
+      "243",
+      "81",
+      "27",
+      "729"
+    ],
+    "answer": "243",
+    "explanation": "e is 3, odd, so ans takes in b: 3 × 81 = 243. Each pass halves e, so 13 needs only 4 passes: O(log n).",
+    "body": "This is how `pow(3, 13, 1000)` works inside. 13 is 1101 in binary (8 + 4 + 1), so ans collects b on the passes where e is odd, while b goes 3, 9, 81, 561 (3⁸ ends in 561)."
+  },
+  {
+    "id": "dsa-maths-019",
+    "type": "quiz",
+    "topic": "maths",
+    "level": 3,
+    "hook": "Fast power, with the power set to a billion. How many rounds?",
+    "options": [
+      "About 30",
+      "About 1,000",
+      "About 31,623",
+      "About a billion"
+    ],
+    "answer": "About 30",
+    "explanation": "Each round halves the power, and a billion halves down to 0 in 30 rounds (2³⁰ is about a billion): O(log n)."
+  },
+  {
+    "id": "dsa-maths-020",
+    "type": "predict",
+    "topic": "maths",
+    "level": 3,
+    "hook": "50 guests, every pair shakes hands once. How many handshakes?",
+    "doodle": "heart",
+    "code": "from math import comb\nshakes = 0\nfor a in range(50):\n    for b in range(a + 1, 50):\n        shakes += 1\nprint(shakes, comb(50, 2))",
+    "options": [
+      "1225 1225",
+      "2500 1225",
+      "2450 2450",
+      "1225 2450"
+    ],
+    "answer": "1225 1225",
+    "explanation": "b starts after a, so each pair counts once: 49 + 48 + … + 1 = 1225. `comb(50, 2)` gets it from a formula, 50 × 49 ÷ 2: one step, not O(n²).",
+    "body": "`math.comb(n, k)`, \"n choose k\", counts the ways to pick k things from n when order doesn't matter: an 11-player team from a 15-player squad is `comb(15, 11)`, 1365. Tests love \"how many ways\" questions, and a formula beats listing every way."
+  },
+  {
+    "id": "dsa-maths-021",
+    "type": "trace",
+    "topic": "maths",
+    "level": 3,
+    "mood": "arcade",
+    "hook": "Boss level: sieve up to 30. How many are still standing?",
+    "code": "keep = [True] * 31\nfor i in range(2, 6):\n    if not keep[i]: continue\n    for j in range(i * i, 31, i):\n        keep[j] = False\n    left = sum(keep[2:])",
+    "watch": [
+      "i",
+      "left"
+    ],
+    "rows": [
+      [
+        "–",
+        "–"
+      ],
+      [
+        "2",
+        "15"
+      ],
+      [
+        "3",
+        "11"
+      ],
+      [
+        "4",
+        "11"
+      ],
+      [
+        "5",
+        "10"
+      ]
+    ],
+    "blank": [
+      2,
+      1
+    ],
+    "options": [
+      "11",
+      "15",
+      "10",
+      "7"
+    ],
+    "answer": "11",
+    "explanation": "3 starts at 9 and crosses out 9, 15, 21 and 27; its other multiples went with 2. 4 is already out, and 5 takes only 25, leaving the 10 primes."
+  },
+  {
+    "id": "dsa-maths-022",
+    "type": "syntax",
+    "topic": "maths",
+    "level": 2,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: every prime under 100, and how many there are.",
+    "code": "from math import isqrt\nn = 100\nkeep = [True] * n\nkeep[0] = keep[1] = False\nfor i in range(2, isqrt(n) + 1):\n    if not keep[i]: continue\n    for j in range(i * i, n, i):\n        keep[j] = False\nprimes = [p for p in range(n)\n          if keep[p]]\nprint(primes)\nprint(len(primes), \"primes\")",
+    "output": "[2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97]\n25 primes",
+    "body": "Type it in a real file. `isqrt(n)` is √n rounded down, so the sieve stops at 10. 0 and 1 are crossed out by hand, since they aren't prime. Then try `n = 1000` (168 primes), or count how many times `keep[j] = False` runs."
+  }
+]
