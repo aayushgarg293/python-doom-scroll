@@ -279,5 +279,34 @@
     "doodle": "rocket",
     "hook": "Thank a patent problem for the .gz on your archives.",
     "body": "A popular older squeezing tool, `compress`, used a method called **LZW**, and companies including Unisys held patents on it. So Jean-loup Gailly and Mark Adler wrote a free replacement for the GNU Project, **gzip**, first released on 31 October 1992. The `z` in `tar czf` asks tar to squeeze through gzip, which is why archives often end in `.tar.gz`."
+  },
+  {
+    "id": "git-world-031",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "idea",
+    "hook": "Every running program has a number. Number 1 starts the rest.",
+    "body": "Each running program, a **process**, gets an ID number: its **PID**. When a Linux computer starts up, the first program it starts gets PID 1. It's called **init**, and its job is to start everything else and look after it until the computer shuts down. On most Linux computers today, PID 1 is a program called **systemd**."
+  },
+  {
+    "id": "git-world-032",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "note": "9 can't be ignored",
+    "doodle": "speech",
+    "hook": "kill doesn't really kill. It sends a numbered message.",
+    "body": "`kill` sends a program a **signal**, a tiny numbered message. By default it's TERM (15): please finish up and quit. A program can catch it and tidy up first. `kill -9` sends KILL, which no program can catch or ignore: the system ends it on the spot. Pressing Ctrl+C sends another signal, INT, short for *interrupt*."
+  },
+  {
+    "id": "git-world-033",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "note": "2038, not 2000",
+    "doodle": "bug",
+    "hook": "On 19 January 2038, some older computers' clocks run out.",
+    "body": "Unix time counts seconds since 1 January 1970. Many older systems keep that count in a number 32 binary digits (**bits**) long, with room for about 2.1 billion seconds. It fills up at 03:14:07 UTC on 19 January 2038, and one second later wraps round to 1901. Newer systems use 64 bits, but old devices linger."
   }
 ]

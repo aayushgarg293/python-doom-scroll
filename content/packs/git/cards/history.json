@@ -363,5 +363,35 @@
     "doodle": "idea",
     "hook": "Adding two numbers in a script once meant calling another program.",
     "body": "The 1979 Bourne shell treated every variable as text, so it couldn't do sums by itself. Scripts called a separate program, `expr`, to work out something like `n - 1`, which was slow. In the 1980s, David Korn's **Korn shell** brought maths inside the shell, and its `$(( ))` joined **POSIX**, the shared rulebook for shells. Bash has it too."
+  },
+  {
+    "id": "git-history-040",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "note": "one tiny switch",
+    "doodle": "idea",
+    "hook": "A Unix creator patented one tiny switch, then gave it away.",
+    "body": "Some programs must do things their user can't, like updating the file of everyone's passwords. Dennis Ritchie's answer was the **setuid** bit: a switch on a program file that makes it run with its owner's permissions. Bell Labs applied for a patent on it in 1973. It was granted in 1979, then given to the public, free for anyone."
+  },
+  {
+    "id": "git-history-041",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "note": "rc = run commands",
+    "doodle": "book",
+    "hook": "The rc in .bashrc is a fossil from the 1960s.",
+    "body": "`.bashrc` is a file of commands bash runs when a new terminal starts: a handy home for aliases. Its `rc` is usually read as *run commands*. It goes back to **RUNCOM**, a tool Louis Pouzin wrote in the 1960s for **CTSS**, an early shared computer system at MIT. RUNCOM ran a whole file of commands, like a script."
+  },
+  {
+    "id": "git-history-042",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "note": "tick, tick, tick",
+    "doodle": "squiggle",
+    "hook": "Unix's clock first started counting on New Year's Day 1971.",
+    "body": "Computers keep time by counting up from a starting moment. Unix's first manual, from November 1971, counted sixtieths of a second from 1 January 1971, and admitted the count would fill up in about two and a half years. So Unix soon switched to seconds from 1 January 1970, the **Unix epoch**. Most computers still count from there."
   }
 ]
