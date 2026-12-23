@@ -6,6 +6,7 @@ import { actionsText, isBrowserCard } from '../engine/page';
 import { typedLines } from '../engine/typed';
 import type { Card } from '../engine/types';
 import { fonts, type Skin } from '../theme';
+import { ChartBlock } from './ChartBlock';
 import { MypyBlock, OutputBlock, PageBlock, PytestBlock, TracebackBlock } from './CodeBlock';
 import { MemoryBlock } from './MemoryBlock';
 
@@ -19,6 +20,8 @@ interface Props {
   compact?: boolean;
   /** The margin note, placed under the code like on other cards. */
   note?: React.ReactNode;
+  /** The card is on screen (a chart's line draws itself in then). */
+  active?: boolean;
 }
 
 const RIGHT_ROW = 'rgba(52,211,153,0.30)';
@@ -29,7 +32,7 @@ const WRONG_ROW = 'rgba(255,90,79,0.30)';
  * and after an answer, the fixed line. Answering only adds things below the
  * code; the lines themselves never move.
  */
-export function BugCode({ card, skin, language, chosen, onAnswer, compact, note }: Props) {
+export function BugCode({ card, skin, language, chosen, onAnswer, compact, note, active }: Props) {
   const c = skin.code;
   const broken = bugLine(card);
   const answered = chosen !== undefined;
@@ -113,6 +116,9 @@ export function BugCode({ card, skin, language, chosen, onAnswer, compact, note 
           compact={compact}
           says={isBrowserCard(card) ? 'The console says' : undefined}
         />
+      ) : card.chart && !card.error && !card.output ? (
+        // The broken code's chart is the symptom.
+        <ChartBlock chart={card.chart} skin={skin} compact={compact} play={active} label={skin.name === 'arcade' ? '> WHAT IT DRAWS' : 'WHAT IT DRAWS'} />
       ) : (
         <OutputBlock label="WHAT HAPPENS" output={card.error ? undefined : card.output} error={card.error} skin={skin} compact={compact} />
       )}

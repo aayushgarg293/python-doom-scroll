@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
 import { Animated, Easing, LayoutAnimation, Pressable, StyleSheet, Text, View } from 'react-native';
 
+import type { Chart } from '../engine/chart';
 import type { MemoryPicture } from '../engine/memory';
 import { fonts, pickFor, type Skin } from '../theme';
+import { ChartBlock } from './ChartBlock';
 import { MypyBlock, PageBlock, PytestBlock, TracebackBlock } from './CodeBlock';
 import { Doodle } from './Doodle';
 import { MemoryBlock } from './MemoryBlock';
@@ -29,6 +31,8 @@ interface Props {
   page?: string;
   /** Who printed the crash message, when not the pack's runner: "The console says" on a browser card. */
   says?: string;
+  /** The chart the code draws, for a predict card about a chart (shown once answered). */
+  chart?: Chart;
   language?: string;
   body?: string;
   /** Right answers in a row, shown from 2 up. */
@@ -51,6 +55,7 @@ export function Verdict({
   pytest,
   mypy,
   memory,
+  chart,
   page,
   says,
   language,
@@ -106,6 +111,7 @@ export function Verdict({
       {mypy ? <MypyBlock report={mypy} skin={skin} compact={compact} /> : null}
       {memory ? <MemoryBlock picture={memory} skin={skin} language={language} compact={compact} /> : null}
       {page ? <PageBlock page={page} skin={skin} compact={compact} /> : null}
+      {chart ? <ChartBlock chart={chart} skin={skin} compact={compact} /> : null}
       {traceback ? (
         <TracebackBlock traceback={traceback} skin={skin} compact={compact} says={says} />
       ) : error ? (

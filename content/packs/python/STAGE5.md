@@ -47,7 +47,8 @@ The stage's signature card, like memory pictures in stage 4. The card shows the 
   ```
 - Kinds: `line`, `bar`, `scatter` and `hist`. Limits: one chart, up to 3 marks, 12 points each, labels of 8 characters or fewer. The y-range is stored only when the code sets it (`plt.ylim(...)`), for the "misleading axis" cards.
 - **The app draws the chart itself** (react-native-svg, already in the app) in the card's poster style: hard-shadow bars in the topic colours, a hand-drawn line that draws itself in like the doodles, and Kalam labels. Question 2 asks if that's the right call, rather than showing Matplotlib's own picture.
-- Where it shows: under the code on syntax, quiz and true/false cards; after the answer on predict cards ("which day's bar is tallest?"); on bug cards, the broken chart is the symptom and the fix's chart shows after.
+- Where it shows: under the code on syntax, quiz and true/false cards; after the answer on predict cards ("which day's bar is tallest?"); on bug cards, the broken chart is the symptom (the fix's line is enough to see the change, so the fix's chart isn't stored).
+- **Built (wave 21):** `scripts/chartcheck.py` reads the chart back (pandas' text labels too, rounding past a pandas slip that drops a label from a two-point line chart, so give pandas line charts 3+ rows); `src/components/ChartBlock.tsx` draws it: cream graph panel with a hard shadow at home, neon in arcade, paper in zine; lines draw themselves in.
 
 ### Data in files
 
