@@ -554,6 +554,16 @@
         "sindoor",
         "mint"
       ]
+    },
+    {
+      "id": "cherry",
+      "title": "git cherry-pick",
+      "order": 55,
+      "colors": [
+        "gulabi",
+        "haldi",
+        "neel"
+      ]
     }
   ],
   "sprinkleTopics": [
@@ -707,6 +717,7 @@
     "cards/52-procs.json",
     "cards/53-closeup.json",
     "cards/54-reflog.json",
+    "cards/55-cherry.json",
     "cards/history.json",
     "cards/world.json"
   ]
