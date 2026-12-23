@@ -191,7 +191,8 @@ class Rules(unittest.TestCase):
     def test_median_needs_a_quirk(self):
         code = "SELECT MEDIAN(marks) AS mid\nFROM students;"
         self.assertTrue(has(syntax(code, "mid\n78"), "PERCENTILE_CONT"))
-        self.assertEqual(syntax(code, "mid\n78", quirk="PostgreSQL and MySQL have no MEDIAN."), [])
+        # With a quirk the rule is quiet. (Whether the code then runs depends on how SQLite was built.)
+        self.assertFalse(has(syntax(code, "mid\n78", quirk="PostgreSQL and MySQL have no MEDIAN."), "PERCENTILE_CONT"))
 
     def test_rollup_is_refused_even_with_a_quirk(self):
         code = "SELECT category, SUM(price) AS total\nFROM menu\nGROUP BY ROLLUP (category);"
