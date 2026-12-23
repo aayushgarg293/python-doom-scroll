@@ -10,7 +10,7 @@ bulk**, SQL's **sharp corners**, and a look **inside** the database at how a
 query really runs. It ends with mini projects. The writers work from this
 file, so change it here first.
 
-**Status:** approved (open questions answered with the defaults below). Waves 10–13 are written: topics 22–29 (184 cards) and 32 facts, 836 cards in the pack. Wave 14 (the projects) is next.
+**Status:** approved (open questions answered with the defaults below). Stage 3 is written: waves 10–14, topics 22–30 (216 cards, the projects as four series of 8 parts) and 40 facts, 876 cards in the pack. Only the cover card waits, on its picture.
 
 ## What stays the same
 
@@ -352,6 +352,11 @@ critique of isolation levels (063), Ariane 5's overflow (064), PostgreSQL
 6.5 and MVCC (065), Oracle's '' as NULL (world-061), the NULL number plate
 (062), MySQL's quiet cut and strict mode (063), PostgreSQL's genetic join
 planner (064).
+
+Told in wave 14: Pacioli's double-entry bookkeeping (history-066), Soundex
+(067), Fellegi and Sunter's record linkage (068), the Peter Principle (069),
+GitHub's streak counters (world-065), India's April financial year (066),
+Aadhaar's biometric duplicate check (067), Null Island (068).
 
 ## Not in stage 3
 

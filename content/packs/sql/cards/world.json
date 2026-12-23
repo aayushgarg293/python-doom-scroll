@@ -614,5 +614,45 @@
     "note": "good plan, not always best",
     "hook": "PostgreSQL plans its biggest joins the way evolution works.",
     "body": "For a join of a few tables, PostgreSQL's planner searches the possible orders and picks the cheapest. But 12 tables can be lined up in over 479 million orders, too many to try. So when a query lists 12 or more, by default, it switches to a **genetic** method: make random join orders, keep the cheapest, mix them, repeat."
+  },
+  {
+    "id": "sql-world-065",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "star",
+    "note": "a run of days, no gaps",
+    "hook": "GitHub once showed coders' streaks, then took the counters away.",
+    "body": "GitHub profiles show a grid of squares, one per day. Below it sat your current and longest **streak**: days in a row with work done. In May 2016 GitHub removed both counts. A 2021 study found long streaks grew rarer afterwards, as did one-contribution days. In SQL, a streak is a run of dates with no gap."
+  },
+  {
+    "id": "sql-world-066",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "chai",
+    "note": "April to March",
+    "hook": "Why does India's money year start in April, not January?",
+    "body": "India's financial year runs from 1 April to 31 March. It was adopted in 1867, to match the British government's year; before that, it began on 1 May. So FY 2024-25 means April 2024 to March 2025. Group by calendar year and each FY splits in two. In SQL, a CASE can count January to March with the year before."
+  },
+  {
+    "id": "sql-world-067",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "tick",
+    "note": "one person, one number",
+    "hook": "To stop duplicate IDs, Aadhaar checks every new person's fingers and eyes.",
+    "body": "Aadhaar, India's 12-digit ID number, was first issued in September 2010. Names repeat and get spelled many ways, so they can't stop one person enrolling twice. Instead, each new person's ten fingerprints and both irises are compared with everyone already enrolled. Only then is a number given. In SQL, a UNIQUE column refuses repeats, but only exact ones."
+  },
+  {
+    "id": "sql-world-068",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "circle",
+    "note": "unknown? NULL, not 0",
+    "hook": "Bad map data piles up on an island that doesn't exist.",
+    "body": "Latitude 0, longitude 0 is open sea in the Gulf of Guinea, off West Africa. When software can't find a place, it often fills in 0, 0, so mapping mistakes pile up there. By 2011 Natural Earth, a free map dataset, had drawn a tiny joke island on the spot: **Null Island**. Store an unknown place as NULL, never 0."
   }
 ]
