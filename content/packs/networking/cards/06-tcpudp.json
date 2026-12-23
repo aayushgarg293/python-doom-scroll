@@ -12,7 +12,7 @@
     "answer": "TCP",
     "explanation": "TCP sets up a connection first, keeps everything in order and resends what's lost, like a call where you check you were heard.",
     "body": "**TCP** (Transmission Control Protocol) and **UDP** (User Datagram Protocol) both ride on IP. Apps choose one, depending on whether they need every byte or need speed.",
-    "source": "RFC 9293, section 1 (a reliable, in-order connection); RFC 768"
+    "source": "RFC 9293, section 2.2 (a reliable, in-order connection); RFC 768"
   },
   {
     "id": "net-tcpudp-002",
@@ -81,7 +81,7 @@
     ],
     "answer": "TCP",
     "explanation": "Every byte must arrive, in order, or the app won't install. TCP promises exactly that.",
-    "source": "RFC 9293, section 1 (reliable, in-order delivery)"
+    "source": "RFC 9293, section 2.2 (reliable, in-order delivery)"
   },
   {
     "id": "net-tcpudp-007",
@@ -163,7 +163,7 @@
     "hook": "TCP hands data to your app in the order it was sent.",
     "answer": "True",
     "explanation": "Even if packets arrive jumbled, TCP puts the bytes back in order before your app reads them.",
-    "source": "RFC 9293, section 1 (an in-order byte stream)"
+    "source": "RFC 9293, section 2.2 (an in-order byte stream)"
   },
   {
     "id": "net-tcpudp-013",

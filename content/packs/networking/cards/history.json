@@ -307,5 +307,42 @@
     "hook": "JSON was found, not invented, says the man who named it.",
     "body": "Douglas Crockford named and described JSON in the early 2000s. He says he discovered it: it's simply how JavaScript already wrote data. It became a standard in 2006 and now carries most of the web's API data.",
     "source": "json.org (Douglas Crockford); RFC 4627 (2006) and RFC 8259 (2017)"
+  },
+  {
+    "id": "net-history-035",
+    "type": "fact",
+    "topic": "history",
+    "level": 3,
+    "hook": "Since 1976, two strangers can share a secret in public.",
+    "body": "Before 1976, two people had to swap a key, the secret that locks and unlocks messages, privately first: in person or by courier. Whitfield Diffie and Martin Hellman's paper *New Directions in Cryptography* showed how to agree on one over an open line, even with someone listening. Most HTTPS connections still begin this way.",
+    "source": "W. Diffie and M. Hellman, \"New Directions in Cryptography\", IEEE Transactions on Information Theory, November 1976; RFC 8446, section 4.2.8 (TLS 1.3 key shares)",
+    "proof": "p, g = 23, 5\nmeera, ravi = 6, 15\nm_says = pow(g, meera, p)\nr_says = pow(g, ravi, p)\nprint(pow(r_says, meera, p) == pow(m_says, ravi, p))"
+  },
+  {
+    "id": "net-history-036",
+    "type": "fact",
+    "topic": "history",
+    "level": 3,
+    "hook": "SHA-1 guarded files for 22 years. In 2017, it cracked.",
+    "body": "A hash should change completely when one byte changes, and nobody should ever find two files that share one. MD5 had already fallen in 2004. In February 2017, Google and CWI Amsterdam made two different PDF files with the same SHA-1 fingerprint, called SHAttered. Most of the web had already moved to safer SHA-256; this proved why.",
+    "source": "shattered.io; M. Stevens et al., \"The first collision for full SHA-1\" (CRYPTO 2017)"
+  },
+  {
+    "id": "net-history-037",
+    "type": "fact",
+    "topic": "history",
+    "level": 3,
+    "hook": "A maths professor and his student sped up the whole web.",
+    "body": "In 1998, MIT's Tom Leighton and Danny Lewin founded Akamai, one of the first big CDNs. A content delivery network keeps copies of a website on servers all over the world, so your page comes from one nearby instead of crossing oceans. The name is Hawaiian for clever.",
+    "source": "Akamai, \"Company history\" (akamai.com)"
+  },
+  {
+    "id": "net-history-038",
+    "type": "fact",
+    "topic": "history",
+    "level": 3,
+    "hook": "The first cable under the Atlantic lasted only weeks.",
+    "body": "In August 1858, a telegraph cable, which carried messages as pulses of electric current, joined Ireland to Newfoundland across the sea floor. Queen Victoria's 98-word greeting to US President James Buchanan took well over half a day to send, pulse by pulse. Within weeks, the cable went dead. A cable that lasted came in 1866.",
+    "source": "Bill Burns, atlantic-cable.com (history of the 1858 and 1866 cables); Wikipedia, \"Transatlantic telegraph cable\""
   }
 ]

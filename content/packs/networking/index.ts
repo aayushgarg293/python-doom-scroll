@@ -21,11 +21,15 @@ import speed from './cards/14-speed.json';
 import api from './cards/15-api.json';
 import email from './cards/16-email.json';
 import safety from './cards/17-safety.json';
+import cache from './cards/18-cache.json';
+import encoding from './cards/19-encoding.json';
+import hashes from './cards/20-hashes.json';
+import chat from './cards/21-chat.json';
 import history from './cards/history.json';
 
 const networkingPack: Pack = {
   manifest: manifest as PackManifest,
-  cards: [...network, ...binary, ...ip, ...subnets, ...ports, ...tcpudp, ...dns, ...http, ...https, ...routing, ...wifi, ...tools, ...url, ...speed, ...api, ...email, ...safety, ...history] as Card[],
+  cards: [...network, ...binary, ...ip, ...subnets, ...ports, ...tcpudp, ...dns, ...http, ...https, ...routing, ...wifi, ...tools, ...url, ...speed, ...api, ...email, ...safety, ...cache, ...encoding, ...hashes, ...chat, ...history] as Card[],
 };
 
 export default networkingPack;

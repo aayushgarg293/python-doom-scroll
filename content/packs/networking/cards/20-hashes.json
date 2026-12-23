@@ -1,0 +1,214 @@
+[
+  {
+    "id": "net-hash-001",
+    "type": "predict",
+    "topic": "hashes",
+    "level": 3,
+    "hook": "The SHA-256 fingerprint of the word chai. How many characters?",
+    "code": "import hashlib\nword = b\"chai\"\nh = hashlib.sha256(word)\nprint(len(h.hexdigest()))",
+    "options": [
+      "4",
+      "8",
+      "64",
+      "256"
+    ],
+    "answer": "64",
+    "explanation": "SHA-256 always makes 256 bits. Written in hex, each character holds 4 bits, so that's 64 characters.",
+    "body": "A **hash** is a short, fixed-size fingerprint of any data. SHA-256 is the most common one today. The `b` before `\"chai\"` makes bytes, the raw form hashlib reads.",
+    "source": "FIPS 180-4, section 1 (SHA-256 gives a 256-bit message digest)"
+  },
+  {
+    "id": "net-hash-002",
+    "type": "truefalse",
+    "topic": "hashes",
+    "level": 3,
+    "hook": "A film's hash and a word's hash are the same length.",
+    "answer": "True",
+    "explanation": "SHA-256 gives 64 hex characters for any input: one word or five million bytes. That fixed size is what makes it a handy fingerprint.",
+    "proof": "from hashlib import sha256\nfilm = b\"frame\" * 1_000_000\nword = b\"chai\"\na = len(sha256(film).hexdigest())\nb = len(sha256(word).hexdigest())\nprint(a == b)",
+    "source": "FIPS 180-4, section 1 (the digest length is fixed for each algorithm)"
+  },
+  {
+    "id": "net-hash-003",
+    "type": "syntax",
+    "topic": "hashes",
+    "level": 3,
+    "hook": "Make one letter a capital. Watch the whole fingerprint change.",
+    "code": "from hashlib import sha256\na = sha256(b\"chai\").hexdigest()\nb = sha256(b\"Chai\").hexdigest()\nprint(a[:8])\nprint(b[:8])",
+    "output": "ca9cfcfa\nb1e160b3",
+    "body": "Here are the first 8 of 64 characters. One letter changed and nothing looks alike. But hash `chai` again tomorrow and you get exactly `ca9cfcfa…` again: same input, same hash, every time.",
+    "note": "not even close!"
+  },
+  {
+    "id": "net-hash-004",
+    "type": "truefalse",
+    "topic": "hashes",
+    "level": 3,
+    "hook": "From a hash, you can work back to the original text.",
+    "answer": "False",
+    "explanation": "A hash has no undo. The only way back is guessing texts and hashing each one, which is why short, common passwords are risky.",
+    "source": "FIPS 180-4, abstract (finding a message from its digest is computationally infeasible)"
+  },
+  {
+    "id": "net-hash-005",
+    "type": "quiz",
+    "topic": "hashes",
+    "level": 3,
+    "hook": "A site keeps your login safe. What should it store?",
+    "options": [
+      "A hash of each password",
+      "Each password, exactly as typed",
+      "Each password, written backwards"
+    ],
+    "answer": "A hash of each password",
+    "explanation": "If the database leaks, thieves get fingerprints, not passwords. The site hashes what you type at login and compares fingerprints.",
+    "source": "NIST SP 800-63B-4, section 3.1.1.2 (password verifiers): store passwords salted and hashed, never as plain text"
+  },
+  {
+    "id": "net-hash-006",
+    "type": "bug",
+    "topic": "hashes",
+    "level": 3,
+    "hook": "The right password typed, yet this login check says False.",
+    "code": "from hashlib import sha256\ndef hash_of(pw):\n    return sha256(pw).hexdigest()\nsaved = hash_of(b\"chai42\")\ntyped = b\"chai42\"\nprint(typed == saved)",
+    "fix": "from hashlib import sha256\ndef hash_of(pw):\n    return sha256(pw).hexdigest()\nsaved = hash_of(b\"chai42\")\ntyped = b\"chai42\"\nprint(hash_of(typed) == saved)",
+    "output": "False",
+    "explanation": "saved holds a fingerprint, not the password. Hash what was typed first, then compare fingerprints: same password, same hash."
+  },
+  {
+    "id": "net-hash-007",
+    "type": "predict",
+    "topic": "hashes",
+    "level": 3,
+    "hook": "Riya and Amit chose the same password. Do their hashes match?",
+    "code": "from hashlib import sha256\npw = b\"chai123\"\nriya = b\"k3\" + pw\namit = b\"q9\" + pw\nr = sha256(riya).hexdigest()\na = sha256(amit).hexdigest()\nprint(r == a)",
+    "options": [
+      "True",
+      "False",
+      "Error"
+    ],
+    "answer": "False",
+    "explanation": "Each user gets their own salt, mixed in before hashing. Same password, different salt, different hash, so a leak doesn't show who shares a password.",
+    "body": "A **salt** is a few random bytes stored beside each hash. Real sites make a fresh one per user with `secrets.token_bytes(16)`; these are fixed so the card prints the same every time.",
+    "source": "RFC 8018, section 4.1 (salt); NIST SP 800-63B-4, section 3.1.1.2 (password verifiers)"
+  },
+  {
+    "id": "net-hash-008",
+    "type": "quiz",
+    "topic": "hashes",
+    "level": 3,
+    "hook": "Good password hashes are slow on purpose. Why?",
+    "options": [
+      "Each guess costs an attacker time too",
+      "Slow hashes are harder to read",
+      "So the site can undo them later"
+    ],
+    "answer": "Each guess costs an attacker time too",
+    "explanation": "Someone with stolen hashes tries millions of guesses. Repeating the hash 100,000 times makes each guess slow, while one login barely notices.",
+    "source": "RFC 8018, section 4.2 (iteration count); NIST SP 800-63B-4, section 3.1.1.2 (password verifiers)"
+  },
+  {
+    "id": "net-hash-009",
+    "type": "predict",
+    "topic": "hashes",
+    "level": 3,
+    "hook": "Hash the same password twice, 100,000 rounds each. Same result?",
+    "code": "from hashlib import pbkdf2_hmac\ndef slow_hash(pw, salt):\n    return pbkdf2_hmac(\"sha256\",\n        pw, salt, 100_000)\nk1 = slow_hash(b\"chai123\", b\"k3\")\nk2 = slow_hash(b\"chai123\", b\"k3\")\nprint(k1 == k2)",
+    "options": [
+      "True",
+      "False",
+      "Error"
+    ],
+    "answer": "True",
+    "explanation": "Same password, same salt, same rounds: same key every time. That's how a site can check your login.",
+    "body": "**PBKDF2** is a slow password hash built into Python. The 100,000 is how many rounds it runs; sites pick a number that keeps a login quick but guessing painful. `100_000` is just 100000; Python lets you put _ between digits so big numbers are easy to read.",
+    "source": "RFC 8018, section 5.2 (PBKDF2)"
+  },
+  {
+    "id": "net-hash-010",
+    "type": "predict",
+    "topic": "hashes",
+    "level": 3,
+    "hook": "Your download picked up one stray character. Does the check pass?",
+    "code": "from hashlib import sha256\napp = b\"chai-app v2\"\nlisted = sha256(app).hexdigest()\ngot = b\"chai-app v2!\"\nmine = sha256(got).hexdigest()\nprint(mine == listed)",
+    "options": [
+      "True",
+      "False",
+      "Error"
+    ],
+    "answer": "False",
+    "explanation": "One extra ! changes the whole fingerprint, so the check fails. You know your copy isn't the file the site published.",
+    "body": "A **checksum** is a fingerprint a site lists next to a download, here a SHA-256 hash. (UDP's header has a much simpler checksum that only catches accidental damage.) Hash your copy: if it matches, you got exactly their file."
+  },
+  {
+    "id": "net-hash-015",
+    "type": "truefalse",
+    "topic": "hashes",
+    "level": 3,
+    "hook": "Two different files can share one MD5 fingerprint.",
+    "answer": "True",
+    "explanation": "MD5 is broken: people can make two files with the same MD5 hash on purpose, so it can't prove a file is genuine. Use SHA-256 instead.",
+    "source": "RFC 6151, section 2 (MD5 collisions)",
+    "proof": "from hashlib import md5\n# Wang et al.'s 2004 collision pair\na = bytes.fromhex(\"d131dd02c5e6eec4693d9a0698aff95c2fcab58712467eab4004583eb8fb7f8955ad340609f4b30283e488832571415a085125e8f7cdc99fd91dbdf280373c5bd8823e3156348f5bae6dacd436c919c6dd53e2b487da03fd02396306d248cda0e99f33420f577ee8ce54b67080a80d1ec69821bcb6a8839396f9652b6ff72a70\")\nb = bytes.fromhex(\"d131dd02c5e6eec4693d9a0698aff95c2fcab50712467eab4004583eb8fb7f8955ad340609f4b30283e4888325f1415a085125e8f7cdc99fd91dbd7280373c5bd8823e3156348f5bae6dacd436c919c6dd53e23487da03fd02396306d248cda0e99f33420f577ee8ce54b67080280d1ec69821bcb6a8839396f965ab6ff72a70\")\nprint(a != b and md5(a).digest() == md5(b).digest())"
+  },
+  {
+    "id": "net-hash-011",
+    "type": "order",
+    "topic": "hashes",
+    "level": 3,
+    "hook": "Fingerprint chai123, fed in two pieces. Tap in order.",
+    "code": "import hashlib\nhasher = hashlib.sha256()\nhasher.update(b\"chai\")\nhasher.update(b\"123\")\nprint(hasher.hexdigest()[:8])",
+    "output": "38e5d047",
+    "explanation": "Make the hasher, feed it chai, then 123, then read the fingerprint. Feeding 123 first would hash 123chai, a different text with a different hash.",
+    "body": "`update()` lets you hash a big file piece by piece, so it never has to fit in memory at once."
+  },
+  {
+    "id": "net-hash-012",
+    "type": "predict",
+    "topic": "hashes",
+    "level": 3,
+    "hook": "Someone edits pay 15 into pay 99. Does the tag still match?",
+    "code": "import hmac\nkey = b\"shop-secret\"\ndef sign(msg):\n    return hmac.digest(\n        key, msg, \"sha256\")\ntag = sign(b\"pay 15\")\nprint(sign(b\"pay 99\") == tag)",
+    "options": [
+      "True",
+      "False",
+      "Error"
+    ],
+    "answer": "False",
+    "explanation": "The tag fits only pay 15. A new message needs a new tag, and without the secret key the attacker can't make it, so the shop says no.",
+    "body": "**HMAC** is a hash mixed with a secret key. Its result, a **tag** (nothing to do with a cache's ETag), travels with the message. Only someone holding the key can make a tag that matches. Real code checks tags with `hmac.compare_digest()`, which takes the same time whether they match or not.",
+    "source": "RFC 2104, section 1 (HMAC: message authentication with a secret key)"
+  },
+  {
+    "id": "net-hash-013",
+    "type": "quiz",
+    "topic": "hashes",
+    "level": 3,
+    "hook": "Meera locks a note with a key. What opens it for Ravi?",
+    "options": [
+      "The very same key",
+      "Any key Ravi makes himself",
+      "Meera's IP address"
+    ],
+    "answer": "The very same key",
+    "explanation": "The key that locked the note is the one that opens it. So Meera must get Ravi a copy without anyone overhearing.",
+    "source": "RFC 4949 (Internet Security Glossary), \"symmetric cryptography\"",
+    "body": "One shared key that both locks and unlocks is called **symmetric** encryption. It's fast, but both sides need the key first."
+  },
+  {
+    "id": "net-hash-014",
+    "type": "quiz",
+    "topic": "hashes",
+    "level": 3,
+    "hook": "TLS needs a shared secret key with a stranger. How?",
+    "options": [
+      "Public-key maths during the handshake",
+      "The browser just sends one in the open",
+      "Your router hands one out"
+    ],
+    "answer": "Public-key maths during the handshake",
+    "explanation": "Sent in the open, anyone listening could copy it. Public-key maths lets two strangers agree on a secret over an open network. Then fast shared-key encryption protects everything after.",
+    "body": "**Public-key** cryptography uses a pair: a public key anyone may see and a private key its owner keeps. TLS uses it to meet safely, then switches to one shared key for speed.",
+    "source": "RFC 8446, section 1 (the handshake sets up shared keys) and section 4.2.8 (key share); RFC 4949, \"asymmetric cryptography\"; Diffie and Hellman, \"New Directions in Cryptography\" (1976)"
+  }
+]

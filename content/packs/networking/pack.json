@@ -145,7 +145,7 @@
     },
     {
       "id": "speed",
-      "title": "Speed: bandwidth and latency",
+      "title": "Speed: bandwidth & latency",
       "order": 14,
       "colors": [
         "neel",
@@ -155,7 +155,7 @@
     },
     {
       "id": "api",
-      "title": "APIs and JSON",
+      "title": "APIs & JSON",
       "order": 15,
       "colors": [
         "gulabi",
@@ -175,12 +175,52 @@
     },
     {
       "id": "safety",
-      "title": "Firewalls, VPNs and staying safe",
+      "title": "Firewalls, VPNs & staying safe",
       "order": 17,
       "colors": [
         "ink",
         "gulabi",
         "cobalt"
+      ]
+    },
+    {
+      "id": "cache",
+      "title": "Caching & CDNs",
+      "order": 18,
+      "colors": [
+        "mint",
+        "sindoor",
+        "neel"
+      ]
+    },
+    {
+      "id": "encoding",
+      "title": "Encoding & compression",
+      "order": 19,
+      "colors": [
+        "haldi",
+        "cobalt",
+        "gulabi"
+      ]
+    },
+    {
+      "id": "hashes",
+      "title": "Hashes, passwords & keys",
+      "order": 20,
+      "colors": [
+        "peacock",
+        "ink",
+        "haldi"
+      ]
+    },
+    {
+      "id": "chat",
+      "title": "Build a tiny chat server",
+      "order": 21,
+      "colors": [
+        "cobalt",
+        "mint",
+        "sindoor"
       ]
     }
   ],
@@ -199,6 +239,10 @@
     {
       "id": "url",
       "title": "Type a URL, press Enter"
+    },
+    {
+      "id": "chat",
+      "title": "Build a tiny chat server"
     }
   ],
   "cardFiles": [
@@ -219,6 +263,10 @@
     "cards/15-api.json",
     "cards/16-email.json",
     "cards/17-safety.json",
+    "cards/18-cache.json",
+    "cards/19-encoding.json",
+    "cards/20-hashes.json",
+    "cards/21-chat.json",
     "cards/history.json"
   ]
 }

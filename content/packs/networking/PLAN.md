@@ -8,7 +8,8 @@ it here first.
 
 **Status:** plan approved by Aayush. Waves 1–5 cover topics 1–13 (the URL
 series included); wave 6 adds topics 14–17 (speed, APIs & JSON, email,
-staying safe). 34 facts, 301 cards, on the pack picker. Built with it: the
+staying safe); wave 7 adds topics 18–21 (caching, encoding, hashes, and a
+second series, a tiny chat server). 38 facts, 356 cards, on the pack picker. Built with it: the
 checker's `proof` on any card type, `source` on concept cards, the offline
 guard, and the pack's proof helper (`proofs/netlab.py`).
 
@@ -18,7 +19,7 @@ wave 1's `source` fields are cited from memory of the RFCs and histories. The
 facts written are only well-documented ones; details that are often disputed
 (the time of the "LO" message, exact traffic shares) were left out. To confirm
 before a public launch: every `net-history-*` card, and the RFC section numbers
-in topics 1, 3–17 (waves 2–6 were cited the same way). Allowing rfc-editor.org (and home.cern, wikipedia.org) for
+in topics 1, 3–21 (waves 2–7 were cited the same way). Allowing rfc-editor.org (and home.cern, wikipedia.org) for
 this environment would let a later wave check them for real.
 
 ## Who it's for
@@ -290,13 +291,13 @@ the whole trip against itself on 127.0.0.1.
 
 Plus an order card: "DNS, TCP, TLS, HTTP: put the trip in order".
 
-### 14. Speed: bandwidth and latency (≈12 cards; maths)
+### 14. Speed: bandwidth & latency (≈12 cards; maths)
 Bandwidth (how much a second) vs latency (how long one trip takes): download
 times (bytes × 8 ÷ Mbps), round trips adding up, a geostationary satellite's
 round trip, why calls care about delay, packets of at most 1,500 bytes
 (`math.ceil`). Sources: RFC 2330, ITU-T G.114, RFC 894.
 
-### 15. APIs and JSON (≈13 cards; watch + maths)
+### 15. APIs & JSON (≈13 cards; watch + maths)
 The chai shop grows an API: `/api/menu` and `/api/price?item=chai` answer in
 JSON (`proofs/netlab.py`), so exchange cards replay it like topic 8's.
 `json.loads`/`json.dumps`, double quotes only, `true`/`null`, a dict in a
@@ -308,12 +309,41 @@ header names ignore case (`email.message`), why From is easy to fake, SPF,
 DKIM and DMARC, port 587. Sources: RFC 5321, 5322, 9051, 6409, 7208, 6376,
 7489.
 
-### 17. Firewalls, VPNs and staying safe (≈10 cards; concepts + maths)
+### 17. Firewalls, VPNs & staying safe (≈10 cards; concepts + maths)
 Firewall rules (a list check in Python), dropped vs refused, a link whose
 real host hides after an `@` (`urlsplit`), a substring check that lets a fake
 host through (bug card), what a VPN does and doesn't hide, what café Wi-Fi
 sees under HTTPS, DDoS, SSH's port 22. Sources: NIST SP 800-41, RFC 3986,
 4301, 8446, 6066, 4732, 4253.
+
+### 18. Caching & CDNs (≈14 cards; watch + concepts)
+A cache as a dictionary (hit and miss), `Cache-Control: max-age`, ETags,
+`If-None-Match` and 304 Not Modified watched on the chai shop's `/specials`
+page (`proofs/netlab.py`), stale copies and hard refreshes, CDNs and the
+milliseconds a nearby copy saves, what never to cache. Sources: RFC 9111,
+RFC 9110 (ETag, If-None-Match, 304).
+
+### 19. Encoding & compression (≈14 cards; maths + watch)
+Bytes on the wire (a real loopback send), ASCII with `ord`, `.hex()`,
+base64 (and that it's no lock), percent-encoding with `quote`/`unquote`,
+`\r\n` line ends read from the chai shop, deflate/gzip (repeats shrink,
+random-looking data doesn't, nothing lost), Accept-Encoding. Sources:
+RFC 20, 4648, 3986, 1951, 1952, 9110, 9112.
+
+### 20. Hashes, passwords & keys (≈15 cards; maths)
+SHA-256 with `hashlib`: fixed length, one letter changes everything, no way
+back; storing password hashes, salts, slow hashes (PBKDF2), checking a
+download, hashing in pieces (order card), HMAC catching an edit, symmetric
+vs public-key, MD5 collisions (a real 2004 pair in the proof). Sources:
+FIPS 180-4, NIST SP 800-63B, RFC 8018, 2104, 4949, 8446, 6151.
+
+### 21. Build a tiny chat server (a 6-part series + 2 cards; watch)
+Ravi's server and Asha's client on 127.0.0.1: open a door
+(`create_server`, port 0), accept a call, bytes not text (bug card), `recv`
+and `decode`, replies on the same line, and a 12-line try-it finale where
+an empty `recv` means someone left. After it: TCP is a stream (two sends can
+arrive in one read) and what `recv(1024)` means. `socketpair()` stands in
+for the setup in the middle parts to keep each to 7 lines.
 
 ## History and fun facts (sprinkled, zine mood, each with a source)
 
@@ -350,8 +380,9 @@ be pinned to a source isn't written.
 | 4 | 8 HTTP, 9 HTTPS & TLS + 6 facts | ≈ 50 | |
 | 5 | 10 routing & NAT, 11 Wi-Fi, 12 tools, 13 URL series + 4 facts | ≈ 50 | |
 | 6 | 14 speed, 15 APIs & JSON, 16 email, 17 staying safe + 4 facts | ≈ 49 | the chai shop gets a JSON API |
+| 7 | 18 caching, 19 encoding, 20 hashes, 21 chat series + 4 facts | ≈ 55 | the chai shop gets a cacheable page |
 
-About 300 cards in all. Levels: 1 for waves 1–2, 2 for waves 3–5, 3 for wave 6.
+About 355 cards in all. Levels: 1 for waves 1–2, 2 for waves 3–5, 3 for waves 6–7.
 
 ## Decisions so far
 
