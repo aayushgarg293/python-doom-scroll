@@ -1,0 +1,288 @@
+[
+  {
+    "id": "os-devices-001",
+    "type": "quiz",
+    "topic": "devices",
+    "level": 1,
+    "hook": "The OS asks a slow disk \"done yet?\" again and again. Cost?",
+    "picture": " OS: done yet?    disk: busy\n OS: done yet?    disk: busy\n OS: done yet?    disk: busy\n OS: done yet?    disk: done!",
+    "options": [
+      "CPU time other programs could use",
+      "Space on the disk",
+      "Wear on the disk's motor",
+      "Memory for every question"
+    ],
+    "answer": "CPU time other programs could use",
+    "explanation": "Every \"done yet?\" is work for the CPU. While it keeps asking, it runs nothing else, even when other processes are ready to go.",
+    "body": "Asking a device over and over is **polling**. The OS reads the device's **status register**, a tiny slot on the device that says busy or ready. It's simple and it works, but with a slow device most of the asking is wasted.",
+    "source": "OSTEP ch. 36, I/O Devices",
+    "doodle": "question"
+  },
+  {
+    "id": "os-devices-002",
+    "type": "quiz",
+    "topic": "devices",
+    "level": 1,
+    "hook": "Now the disk taps the OS when done. What fills the p's?",
+    "picture": " polling, one process (1):\n CPU   1 1 1 p p p p 1 1\n disk        1 1 1 1\n p = the CPU asking \"done yet?\"",
+    "options": [
+      "Another ready process",
+      "The same asking, just slower",
+      "Nothing: the CPU switches off",
+      "The disk's own program"
+    ],
+    "answer": "Another ready process",
+    "explanation": "The OS puts the waiting process to sleep and runs a ready one. When the disk finishes, its interrupt wakes the sleeper up again.",
+    "body": "You met the **timer interrupt** in the scheduling cards. Devices raise interrupts too. When the disk is done, the CPU jumps into the OS's **interrupt handler**, which finishes the request and wakes the process that was waiting. Now the CPU and the disk work at the same time.",
+    "source": "OSTEP ch. 36, I/O Devices",
+    "note": "like the timer interrupt",
+    "doodle": "speech"
+  },
+  {
+    "id": "os-devices-003",
+    "type": "truefalse",
+    "topic": "devices",
+    "level": 2,
+    "hook": "Interrupts beat polling, even for a device that finishes instantly.",
+    "picture": " a device that's done in a blink\n polling:    done yet? yes!\n interrupt:  switch to another\n             process, handle it,\n             switch back",
+    "answer": "False",
+    "explanation": "If the first \"done yet?\" usually finds the job done, polling wins. Switching processes and handling an interrupt cost more than one quick question.",
+    "body": "OSTEP's rule of thumb: poll a fast device, use interrupts for a slow one. For a device that's sometimes fast and sometimes slow, poll for a little while, and if it still isn't done, switch to interrupts.",
+    "source": "OSTEP ch. 36, I/O Devices",
+    "doodle": "circle"
+  },
+  {
+    "id": "os-devices-004",
+    "type": "quiz",
+    "topic": "devices",
+    "level": 1,
+    "hook": "Saving a big file, the CPU copies every byte itself. Better?",
+    "picture": " CPU   1 1 c c c c 2 2\n disk              1 1 1\n c = the CPU copying the file\n     from memory to the device,\n     a few bytes at a time\n 1, 2 = two processes",
+    "options": [
+      "Hand the copying to a helper chip",
+      "Let the app copy it, in user mode",
+      "Poll the disk while copying",
+      "Copy it in kernel mode instead"
+    ],
+    "answer": "Hand the copying to a helper chip",
+    "explanation": "A helper chip copies between memory and the device on its own. Meanwhile the CPU runs another process, and an interrupt says when the copy is done.",
+    "body": "The helper is a **DMA engine** (direct memory access). The OS tells it where the data sits in memory, how much to copy and which device gets it. Then the OS is free for other work. When the copy is done, the DMA engine raises an interrupt.",
+    "source": "OSTEP ch. 36, I/O Devices",
+    "doodle": "arrow"
+  },
+  {
+    "id": "os-devices-005",
+    "type": "quiz",
+    "topic": "devices",
+    "level": 1,
+    "hook": "One file system, many kinds of disk. Who knows each one's quirks?",
+    "picture": " app: open, read, write\n        |\n file system: \"read block 7\"\n        |\n generic block layer\n        |  ???\n SATA disk    USB stick",
+    "options": [
+      "A device driver for each kind",
+      "The file system itself",
+      "The app that opened the file",
+      "The bootloader"
+    ],
+    "answer": "A device driver for each kind",
+    "explanation": "A device driver is kernel code that speaks one device's language. The file system only asks for blocks; the driver turns that into the exact commands its device needs.",
+    "body": "Drivers are a big deal: studies of Linux found over 70% of its code is device drivers, since every device you might plug in needs one. On any one machine, most of that code sits unused. Driver bugs are a leading cause of kernel crashes.",
+    "source": "OSTEP ch. 36, I/O Devices",
+    "doodle": "idea"
+  },
+  {
+    "id": "os-devices-006",
+    "type": "syntax",
+    "topic": "devices",
+    "level": 1,
+    "hook": "This file never runs out of zeros.",
+    "code": "head -c 5 /dev/zero > five.bin\nstat -c %s five.bin\nhead -c 1000 /dev/zero | wc -c",
+    "output": "5\n1000",
+    "body": "You met `/dev/null` in the files cards. `/dev/zero` lives next door: read it, and the kernel hands out bytes of value zero, as many as you ask for. `head -c 5` takes the first 5 bytes, `stat -c %s` shows a file's size and `wc -c` counts bytes. Handy for filling space with zeros.",
+    "source": "man 4 null",
+    "doodle": "circle"
+  },
+  {
+    "id": "os-devices-007",
+    "type": "predict",
+    "topic": "devices",
+    "level": 1,
+    "hook": "Three questions about /dev/zero. Which ones answer yes?",
+    "picture": " test -c  a character device?\n          (bytes in, bytes out)\n test -b  a block device?\n          (blocks, like a disk)\n test -f  a plain file?",
+    "code": "test -c /dev/zero && echo c\ntest -b /dev/zero && echo b\ntest -f /dev/zero && echo f",
+    "options": [
+      "c",
+      "b",
+      "f",
+      "c\nf"
+    ],
+    "answer": "c",
+    "explanation": "/dev/zero hands out a stream of bytes: a character device. It isn't a disk, and it isn't a plain file either: nothing is stored, the kernel answers each read.",
+    "body": "Device files come in two kinds. A **block device**, like a disk, is read and written in fixed-size blocks, through the kernel's block layer. A **character device**, like `/dev/null`, `/dev/zero` or `/dev/urandom`, takes and gives bytes as a stream. `test` is the same check you met as `test -f`.",
+    "source": "man 1 bash; man 4 random; OSTEP ch. 36, I/O Devices",
+    "doodle": "question"
+  },
+  {
+    "id": "os-devices-008",
+    "type": "bug",
+    "topic": "devices",
+    "level": 1,
+    "hook": "Riya wants a file of 4 zero bytes. She gets 0.",
+    "code": "head -c 4 /dev/null > zeros.bin\nstat -c %s zeros.bin",
+    "fix": "head -c 4 /dev/zero > zeros.bin\nstat -c %s zeros.bin",
+    "output": "0",
+    "explanation": "/dev/null swallows whatever you write, but reading it gives nothing: the end of the file comes at once. /dev/zero is the one that hands out zeros.",
+    "source": "man 4 null",
+    "note": "null eats, zero gives",
+    "doodle": "bug"
+  },
+  {
+    "id": "os-devices-009",
+    "type": "quiz",
+    "topic": "devices",
+    "level": 1,
+    "hook": "A disk spins 7,200 times a minute. How long is one turn?",
+    "picture": "     .-----.\n    (   o   )====  arm + head\n     '-----'\n a platter, spinning\n RPM = turns per minute\n ms = a thousandth of a second\n 1 minute = 60,000 ms",
+    "options": [
+      "8.3 ms",
+      "4.2 ms",
+      "120 ms",
+      "0.12 ms"
+    ],
+    "answer": "8.3 ms",
+    "explanation": "60,000 ms shared by 7,200 turns is about 8.3 ms a turn. That's 120 turns every second.",
+    "body": "A hard disk keeps data on **platters**: discs coated with a magnetic film, always spinning. The data lies in rings called **tracks**. A **head** on a moving **arm** reads and writes it. Typical disks spin at 7,200 to 15,000 RPM.",
+    "proof": "from disk import rotation_ms\nprint(f\"{round(rotation_ms(7200), 1)} ms\")",
+    "source": "OSTEP ch. 37, Hard Disk Drives",
+    "doodle": "circle"
+  },
+  {
+    "id": "os-devices-010",
+    "type": "quiz",
+    "topic": "devices",
+    "level": 2,
+    "hook": "Read 4 KB from this disk. How long does it take?",
+    "picture": " Barracuda: 7,200 RPM, 105 MB/s\n 1 seek: move the arm   9 ms\n 2 wait: half a turn    ?\n 3 transfer 4 KB        ?\n one full turn: 8.3 ms",
+    "options": [
+      "13.2 ms",
+      "9 ms",
+      "17.4 ms",
+      "4.2 ms"
+    ],
+    "answer": "13.2 ms",
+    "explanation": "9 ms to seek, about 4.2 ms waiting for half a turn, and only 0.04 ms to transfer. The moving parts eat nearly all the time.",
+    "body": "Every hard-disk read pays three times: a **seek** (the arm moves to the right track), a **rotational delay** (waiting for the right spot to spin under the head) and the **transfer**. On average the spot is half a turn away. These are OSTEP's numbers for a Seagate Barracuda.",
+    "proof": "from disk import io_ms\nprint(f\"{round(io_ms(9, 7200, 4, 105), 1)} ms\")",
+    "source": "OSTEP ch. 37, Hard Disk Drives",
+    "doodle": "train"
+  },
+  {
+    "id": "os-devices-011",
+    "type": "quiz",
+    "topic": "devices",
+    "level": 1,
+    "hook": "Tiny reads all over, or one long read. How big's the gap?",
+    "picture": " Cheetah: 15,000 RPM, 4 ms seek,\n          125 MB/s\n random: 4 KB here, 4 KB there,\n   each pays a seek and a spin\n sequential: one seek, one spin,\n   then 100 MB in a row",
+    "options": [
+      "About 2 times",
+      "About 20 times",
+      "About 200 times",
+      "About 2,000 times"
+    ],
+    "answer": "About 200 times",
+    "explanation": "Each random 4 KB read waits about 6 ms for the arm and the spin, so data trickles in at about 0.65 MB/s. One long read pays that once, then streams at nearly 125 MB/s.",
+    "body": "OSTEP calls it the most obvious design tip in the history of computing: use disks **sequentially**, one stretch in order. If you can't, read in big chunks. Do it in little random pieces, and the disk crawls.",
+    "proof": "from disk import io_ms, rate_mb_s\nsize = 100 * 1024\nrandom = rate_mb_s(4, io_ms(4, 15000, 4, 125))\nsequential = rate_mb_s(size, io_ms(4, 15000, size, 125))\nprint(f\"About {round(sequential / random, -2):.0f} times\")",
+    "source": "OSTEP ch. 37, Hard Disk Drives",
+    "note": "read in order!",
+    "doodle": "rocket"
+  },
+  {
+    "id": "os-devices-012",
+    "type": "quiz",
+    "topic": "devices",
+    "level": 1,
+    "hook": "Shortest seek first: always the nearest track next. What order?",
+    "picture": " tracks:  10    50 60     90\n           *    H  *      *\n H = the head\n * = a waiting request",
+    "options": [
+      "60, 90, 10",
+      "10, 60, 90",
+      "60, 10, 90",
+      "90, 60, 10"
+    ],
+    "answer": "60, 90, 10",
+    "explanation": "From 50, track 60 is just 10 away. From 60, track 90 is 30 away but 10 is 50 away, so 90 goes next. Track 10 waits till last.",
+    "body": "Seeks are slow, so the OS picks the order of waiting requests: **disk scheduling**. **SSTF** (shortest seek time first) always goes to the nearest track. It's the same idea as shortest job first from the scheduling cards: do the quick thing next.",
+    "proof": "from disk import sstf\nprint(', '.join(map(str, sstf(50, [10, 60, 90]))))",
+    "source": "OSTEP ch. 37, Hard Disk Drives",
+    "doodle": "arrow"
+  },
+  {
+    "id": "os-devices-013",
+    "type": "quiz",
+    "topic": "devices",
+    "level": 2,
+    "hook": "The elevator: keep going one way, then turn. What order?",
+    "picture": " tracks:  10  30  50 60     90\n           *   *  H  *      *\n H = the head, moving up\n * = a waiting request",
+    "options": [
+      "60, 90, 30, 10",
+      "60, 30, 10, 90",
+      "10, 30, 60, 90",
+      "60, 90, 10, 30"
+    ],
+    "answer": "60, 90, 30, 10",
+    "explanation": "Going up, it serves 60, then 90. Only then does it turn back down for 30 and 10, like a lift that finishes its trip up first.",
+    "body": "Plain SSTF can **starve** a far request: if new requests keep landing near the head, the far one waits forever. The **elevator** (also called SCAN) sweeps back and forth across the disk, so every request gets its turn on some sweep.",
+    "proof": "from disk import elevator\nprint(', '.join(map(str, elevator(50, [10, 30, 60, 90]))))",
+    "source": "OSTEP ch. 37, Hard Disk Drives",
+    "note": "no fights in the lift",
+    "doodle": "train"
+  },
+  {
+    "id": "os-devices-014",
+    "type": "truefalse",
+    "topic": "devices",
+    "level": 1,
+    "hook": "An SSD has no moving parts, so it never wears out.",
+    "picture": " hard disk:  platters + an arm\n             seek, spin, transfer\n SSD:        flash chips\n             no moving parts\n each write: erase a block,\n             then write it",
+    "answer": "False",
+    "explanation": "No moving parts means no seek and no spin, so random reads are far faster. But each erase and rewrite wears a flash block a little, until its bits can't be told apart.",
+    "body": "Makers rate a common kind of flash block (MLC) for 10,000 erase-and-write cycles. So an SSD spreads its writes over all its blocks, called **wear leveling**, so they wear out at about the same time.",
+    "source": "OSTEP ch. 44, Flash-based SSDs",
+    "doodle": "sparkle"
+  },
+  {
+    "id": "os-devices-015",
+    "type": "quiz",
+    "topic": "devices",
+    "level": 2,
+    "mood": "arcade",
+    "hook": "Boss round: three schedulers, one queue. Which travels the fewest tracks?",
+    "picture": " tracks 0 to 99\n head at 50, moving up\n waiting, in arrival order:\n   45, 80, 20, 95, 60",
+    "options": [
+      "First come, first served",
+      "Shortest seek first",
+      "The elevator",
+      "SSTF and the elevator tie"
+    ],
+    "answer": "The elevator",
+    "explanation": "First come, first served zigzags: 210 tracks. SSTF grabs 45 first, so it must cross back to 20 at the very end: 130. The elevator goes up to 95, then sweeps down once: 120.",
+    "proof": "from disk import fcfs, sstf, elevator, distance\nq = [45, 80, 20, 95, 60]\nruns = {\n    'First come, first served': fcfs(50, q),\n    'Shortest seek first': sstf(50, q),\n    'The elevator': elevator(50, q),\n}\nprint(min(runs, key=lambda k: distance(50, runs[k])))",
+    "source": "OSTEP ch. 37, Hard Disk Drives",
+    "doodle": "game"
+  },
+  {
+    "id": "os-devices-016",
+    "type": "syntax",
+    "topic": "devices",
+    "level": 1,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Now try it in your own terminal: poke at /dev.",
+    "code": "head -c 5 /dev/zero | wc -c\nhead -c 5 /dev/null | wc -c\nhead -c 8 /dev/urandom | wc -c\ntest -c /dev/zero && echo yes\necho gone > /dev/null",
+    "output": "5\n0\n8\nyes",
+    "body": "Type these one at a time: zeros on tap, nothing at all, random bytes from the kernel, a device check and a write that vanishes. `/dev/urandom`'s bytes change every run, so we only count them. The kernel makes them from noise it gathers, some of it from device drivers.",
+    "source": "man 4 null; man 4 random",
+    "doodle": "rocket"
+  }
+]
