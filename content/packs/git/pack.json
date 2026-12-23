@@ -534,6 +534,16 @@
         "peacock",
         "haldi"
       ]
+    },
+    {
+      "id": "closeup",
+      "title": "Close up the shop",
+      "order": 53,
+      "colors": [
+        "gulabi",
+        "cobalt",
+        "mint"
+      ]
     }
   ],
   "sprinkleTopics": [
@@ -568,6 +578,10 @@
     {
       "id": "contrib",
       "title": "A fix for someone else's project"
+    },
+    {
+      "id": "closeup",
+      "title": "Close up the shop"
     }
   ],
   "setups": [
@@ -677,6 +691,7 @@
     "cards/50-env.json",
     "cards/51-perms.json",
     "cards/52-procs.json",
+    "cards/53-closeup.json",
     "cards/history.json",
     "cards/world.json"
   ]

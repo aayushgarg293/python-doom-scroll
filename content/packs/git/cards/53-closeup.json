@@ -1,0 +1,118 @@
+[
+  {
+    "id": "git-closeup-001",
+    "type": "predict",
+    "topic": "closeup",
+    "series": "closeup",
+    "level": 1,
+    "start": "shop-week",
+    "hook": "Closing time. Riya's script counts orders in every ???.txt file.",
+    "code": "s=close.sh\necho 'for f in ???.txt' > $s\necho 'do' >> $s\necho '  wc -l $f' >> $s\necho 'done' >> $s\nbash $s",
+    "options": [
+      "4 mon.txt\n5 tue.txt\n5 wed.txt",
+      "4 menu.txt\n4 mon.txt\n5 tue.txt\n5 wed.txt",
+      "4\n5\n5",
+      "wc: ???.txt: No such file or directory"
+    ],
+    "answer": "4 mon.txt\n5 tue.txt\n5 wed.txt",
+    "explanation": "Each ? stands for exactly one character, so ???.txt matches three-letter names only: mon, tue and wed. menu has four letters and prices six, so they get no turn.",
+    "body": "Riya wants closing up to take one command, so she builds `close.sh` a piece at a time. Piece one: a `for` loop that runs `wc -l` on each day's file. Every order is one line, so the count is the number of orders. `s=close.sh` just saves typing.",
+    "quirk": "A Mac pads wc's count with spaces (       4 mon.txt), so each line starts further in.",
+    "note": "??? = three letters",
+    "doodle": "chai"
+  },
+  {
+    "id": "git-closeup-002",
+    "type": "bug",
+    "topic": "closeup",
+    "series": "closeup",
+    "level": 1,
+    "start": "shop-week",
+    "setup": "touch thu.txt",
+    "scene": "Riya made thu.txt for Thursday, but the shop was shut, so it is empty.",
+    "hook": "The shop was shut Thursday, yet close.sh still reports on it.",
+    "code": "s=close.sh\necho 'for f in ???.txt' > $s\necho 'do' >> $s\necho '[ -f $f ] && wc -l $f' >> $s\necho 'done' >> $s\nbash $s",
+    "fix": "s=close.sh\necho 'for f in ???.txt' > $s\necho 'do' >> $s\necho '[ -s $f ] && wc -l $f' >> $s\necho 'done' >> $s\nbash $s",
+    "output": "4 mon.txt\n0 thu.txt\n5 tue.txt\n5 wed.txt",
+    "explanation": "-f only asks whether the file is there, and the empty thu.txt is. -s asks whether it has something in it, so the empty day gets no line at all.",
+    "body": "Riya writes `close.sh` again from the top (its first line uses `>`), now with a test inside the loop: `[ test ] && command` runs the command only when the test passes. `[ -s thu.txt ]` means \"thu.txt is there **and** isn't empty\".",
+    "note": "-s: something inside",
+    "doodle": "bug"
+  },
+  {
+    "id": "git-closeup-003",
+    "type": "predict",
+    "topic": "closeup",
+    "series": "closeup",
+    "level": 2,
+    "mood": "arcade",
+    "files": {
+      "close.sh": "for f in ???.txt\ndo\n  [ -s $f ] && wc -l $f\ndone\nsed 's/ /: /' prices.txt\n",
+      "prices.txt": "chai 15\nsamosa 20\nvada pav 25\nlassi 40\n"
+    },
+    "setup": "mkdir chai-shop\nmv close.sh prices.txt chai-shop\ncd chai-shop\nprintf 'chai\\nsamosa\\nvada pav\\nlassi\\n' > menu.txt\nprintf 'chai\\nsamosa\\nchai\\nlassi\\n' > mon.txt\nprintf 'chai\\nvada pav\\nchai\\nsamosa\\nchai\\n' > tue.txt\nprintf 'chai\\nvada pav\\nlassi\\nsamosa\\nchai\\n' > wed.txt\ntouch thu.txt",
+    "scene": "In chai-shop with the day files (thu.txt empty), close.sh and prices.txt.",
+    "hook": "Boss round: a colon after every dish. What happens to vada pav?",
+    "code": "bash close.sh | grep pav",
+    "options": [
+      "vada: pav 25",
+      "vada pav: 25",
+      "vada: pav: 25",
+      "vada:pav:25"
+    ],
+    "answer": "vada: pav 25",
+    "explanation": "With no g at the end, sed swaps only the first space on each line. In vada pav 25 the first space sits inside the name, so the colon lands after vada.",
+    "body": "Piece three is tomorrow's price board. The `grep pav` keeps just one line of what `close.sh` prints. A name with a space trips up tools that split at spaces, so Riya keeps it simple: `tr a-z A-Z < prices.txt > board.txt` saves the board in capitals, every space left where it was.",
+    "note": "first space wins"
+  },
+  {
+    "id": "git-closeup-004",
+    "type": "order",
+    "topic": "closeup",
+    "series": "closeup",
+    "level": 1,
+    "start": "shop-week",
+    "setup": "touch thu.txt\nprintf '%s' 'for f in ???.txt\ndo\n  [ -s $f ] && wc -l $f\ndone\ntr a-z A-Z < prices.txt > board.txt\n' > close.sh",
+    "scene": "close.sh counts each day, skipping the empty thu.txt, then saves board.txt in capitals.",
+    "hook": "Set s, add a tar line, run the script, list the archive.",
+    "code": "s=close.sh\necho 'tar czf week.tar.gz *' >> $s\nbash $s\ntar tzf week.tar.gz",
+    "output": "4 mon.txt\n5 tue.txt\n5 wed.txt\nboard.txt\nclose.sh\nmenu.txt\nmon.txt\nprices.txt\nthu.txt\ntue.txt\nwed.txt",
+    "explanation": "The tar line has to be in close.sh before bash runs it, and week.tar.gz only exists once the script has run. The * caught every file in the folder, board.txt and close.sh too.",
+    "body": "Piece four packs the whole week into one file, `week.tar.gz`, so the day files can go somewhere safe. The `*` is shorter than naming every file, and it means the board and the script travel with the week. The `>>` adds the line at the end of `close.sh`.",
+    "note": "* packs the script too",
+    "doodle": "train"
+  },
+  {
+    "id": "git-closeup-005",
+    "type": "syntax",
+    "topic": "closeup",
+    "series": "closeup",
+    "level": 1,
+    "start": "shop-week",
+    "setup": "touch thu.txt\nprintf '%s' '#!/bin/bash\nif [ -z \"$1\" ]; then\n  echo \"Usage: ./close.sh week\"\n  exit 1\nfi\nfor f in ???.txt\ndo\n  [ -s $f ] && wc -l $f\ndone\ntr a-z A-Z < prices.txt > board.txt\ntar czf \"$1.tar.gz\" *\n' > close.sh",
+    "scene": "close.sh now opens with #!/bin/bash and a check that a week name was given.",
+    "hook": "One command closes the shop, once it knows which week.",
+    "code": "head -5 close.sh\nchmod +x close.sh\n./close.sh\n./close.sh week1\nls",
+    "output": "#!/bin/bash\nif [ -z \"$1\" ]; then\n  echo \"Usage: ./close.sh week\"\n  exit 1\nfi\nUsage: ./close.sh week\n4 mon.txt\n5 tue.txt\n5 wed.txt\nboard.txt  menu.txt  prices.txt  tue.txt  week1.tar.gz\nclose.sh   mon.txt   thu.txt     wed.txt",
+    "body": "`chmod +x` lets `close.sh` run as a program, and `./` says it's right here. Whatever follows the name is `$1`, so `./close.sh week1` makes `week1.tar.gz`. With no name, the test catches the empty `$1`, says how to use it, and `exit 1` stops before tar makes a file called just `.tar.gz`, which `ls` would hide.",
+    "quirk": "In Git Bash on Windows, chmod barely changes anything: the #!/bin/bash first line is what lets ./close.sh run.",
+    "note": "$1 is week1",
+    "doodle": "tick"
+  },
+  {
+    "id": "git-closeup-006",
+    "type": "syntax",
+    "topic": "closeup",
+    "series": "closeup",
+    "level": 1,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: a closing script for your own pretend shop.",
+    "code": "mkdir close-test && cd close-test\necho chai > mon.txt\ntouch thu.txt\ns=close.sh\necho '#!/bin/bash' > $s\necho '[ -z \"$1\" ] && exit 1' >> $s\necho 'for f in ???.txt; do' >> $s\necho '[ -s $f ] && wc -l $f' >> $s\necho 'done' >> $s\necho 'tar czf $1.tar.gz *' >> $s\nchmod +x $s\n./close.sh week1 && ls",
+    "output": "1 mon.txt\nclose.sh  mon.txt  thu.txt  week1.tar.gz",
+    "body": "Open a terminal (Terminal on a Mac, Git Bash on Windows) and type these. They make a pretend week: one order on Monday, an empty Thursday. Then `close.sh` gets the closing job on short lines. Also try `./close.sh` with no name: the check quietly stops it. Out comes Monday's count, then the folder with `week1.tar.gz`.",
+    "quirk": "A Mac pads wc's count with spaces. In Git Bash, the #!/bin/bash line, not chmod, lets the script run.",
+    "doodle": "rocket"
+  }
+]

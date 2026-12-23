@@ -55,12 +55,13 @@ import difftar from './cards/49-difftar.json';
 import env from './cards/50-env.json';
 import perms from './cards/51-perms.json';
 import procs from './cards/52-procs.json';
+import closeup from './cards/53-closeup.json';
 import history from './cards/history.json';
 import world from './cards/world.json';
 
 const gitPack: Pack = {
   manifest: manifest as PackManifest,
-  cards: [...pwd, ...ls, ...cd, ...mkdir, ...touch, ...cat, ...echo, ...cp, ...mv, ...rm, ...paths, ...why, ...init, ...status, ...add, ...commit, ...log, ...diff, ...ignore, ...branches, ...merge, ...conflicts, ...undo, ...remotes, ...prs, ...teamday, ...headtail, ...wildcards, ...grep, ...pipes, ...sort, ...streams, ...find, ...scripts, ...shortcuts, ...report, ...stash, ...show, ...tags, ...fetch, ...rebase, ...habits, ...github, ...contrib, ...loops, ...tests, ...whileLoops, ...text, ...difftar, ...env, ...perms, ...procs, ...history, ...world] as Card[],
+  cards: [...pwd, ...ls, ...cd, ...mkdir, ...touch, ...cat, ...echo, ...cp, ...mv, ...rm, ...paths, ...why, ...init, ...status, ...add, ...commit, ...log, ...diff, ...ignore, ...branches, ...merge, ...conflicts, ...undo, ...remotes, ...prs, ...teamday, ...headtail, ...wildcards, ...grep, ...pipes, ...sort, ...streams, ...find, ...scripts, ...shortcuts, ...report, ...stash, ...show, ...tags, ...fetch, ...rebase, ...habits, ...github, ...contrib, ...loops, ...tests, ...whileLoops, ...text, ...difftar, ...env, ...perms, ...procs, ...closeup, ...history, ...world] as Card[],
 };
 
 export default gitPack;
