@@ -9,7 +9,7 @@ real work and for job interviews: **totals and subtotals** in one report,
 and **reading and tidying other people's SQL**. It ends with mini projects.
 The writers work from this file, so change it here first.
 
-**Status:** draft, waiting for Aayush's OK (open questions at the end).
+**Status:** approved (open questions answered with the defaults below). Wave 15 (topics 31–32) is being written.
 
 ## What stays the same
 
@@ -54,7 +54,7 @@ The writers work from this file, so change it here first.
   | 1 | 3 |
   | 3 | 1 |
   | 3 | 2 |
-  | 4 | 2 |
+  | 2 | 2 |
   | 6 | 1 |
   | 6 | 3 |
 
@@ -62,8 +62,9 @@ The writers work from this file, so change it here first.
   Chess), so "who takes them all?" has one answer, and nobody takes
   Drawing, so LEFT JOIN finds it. Pairs who share courses: Riya and Meera
   two (Python, SQL), Riya and Dev two (Python, Chess), and three pairs share
-  one (Riya and Kabir, Meera and Kabir, Meera and Dev). Arjun and Zoya take none. Python and SQL
-  have 3 each (a tie on purpose), Chess 2.
+  one (Riya and Arjun, Meera and Arjun, Meera and Dev). Kabir and Zoya
+  take none (stage 1 cards delete them, and an enrolment would block that).
+  Python and SQL have 3 each (a tie on purpose), Chess 2.
 
   **pay** (monthly salary of each staff member, in rupees, all different)
 
@@ -282,14 +283,12 @@ columns, full-text search, `LATERAL`, and running SQL from an app's code
 (stage 2 told the injection story). They may come in a separate pack (SQL for
 data engineering), where the checker would need a real PostgreSQL.
 
-## Open questions for Aayush
+## Decided
 
-1. **The theme:** an analyst's and interview toolbox, as above? The other
-   way would be data-engineering features (triggers, JSON, procedures), but
-   those differ in every database and the checker can't run them well.
-2. **The three tables** (`courses`, `enrolments`, `pay`): fine as drafted?
-3. **Two interview topics** (34 and 35), or fold them into one and add
-   another idea instead?
-4. **Stage cover:** another Codex prompt in `art/BRIEF.md`? The stage 2 and
-   stage 3 pictures are still waiting, so stage 4's would wait too.
-5. **Timing:** start wave 15 straight after your OK?
+- **The theme:** the analyst's and interview toolbox; data-engineering
+  features stay out.
+- **The three tables:** `courses`, `enrolments` and `pay`, as drafted above.
+- **Two interview topics** (34 and 35).
+- **Stage cover:** yes; the Codex prompt is in `art/BRIEF.md`, and the cover
+  card goes in once the picture exists.
+- **Timing:** wave 15 started straight away.

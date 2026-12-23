@@ -22,7 +22,10 @@
     "data/exams.sql",
     "data/practice.sql",
     "data/topups.sql",
-    "data/staff.sql"
+    "data/staff.sql",
+    "data/courses.sql",
+    "data/enrolments.sql",
+    "data/pay.sql"
   ],
   "topics": [
     {
@@ -324,6 +327,26 @@
         "gulabi",
         "haldi"
       ]
+    },
+    {
+      "id": "totals",
+      "title": "Totals and subtotals",
+      "order": 31,
+      "colors": [
+        "haldi",
+        "cobalt",
+        "sindoor"
+      ]
+    },
+    {
+      "id": "percentiles",
+      "title": "Percentiles and medians",
+      "order": 32,
+      "colors": [
+        "mint",
+        "gulabi",
+        "neel"
+      ]
     }
   ],
   "sprinkleTopics": [
@@ -383,6 +406,8 @@
     "cards/30-projects-2-wallet.json",
     "cards/30-projects-3-orgchart.json",
     "cards/30-projects-4-cleanup.json",
+    "cards/31-totals.json",
+    "cards/32-percentiles.json",
     "cards/history.json",
     "cards/world.json"
   ],

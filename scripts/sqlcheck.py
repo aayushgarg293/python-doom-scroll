@@ -26,6 +26,7 @@ using them skip the two DuckDB runs (see FK_ACTION).
 Today's date (CURRENT_DATE, NOW()) is refused on every card, quirk or not:
 its answer changes every day. A query that never finishes (a WITH RECURSIVE
 with no stop) is cut off and fails the card, without running in DuckDB.
+ROLLUP, CUBE and GROUPING SETS are refused too: SQLite has none of them.
 
 Results use one text form everywhere (card JSON, data/tables.json, the app):
 a header line of column names, then one line per row, cells joined by " | ".
@@ -98,6 +99,9 @@ LINTS: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"\bON\s+DUPLICATE\s+KEY\b", re.I), "ON DUPLICATE KEY UPDATE is MySQL-only (PostgreSQL and SQLite write ON CONFLICT)"),
     (re.compile(r"\bRETURNING\b", re.I), "RETURNING works in PostgreSQL and SQLite but not MySQL: end with a SELECT, or explain it in a quirk"),
     (re.compile(r"\bMERGE\s+INTO\b", re.I), "MERGE isn't in SQLite or MySQL: use an upsert (ON CONFLICT, with a quirk) or an UPDATE and an INSERT"),
+    (re.compile(r"\b(MEDIAN|PERCENTILE_CONT|PERCENTILE_DISC|PERCENTILE|QUANTILE\w*)\s*\(", re.I),
+     "MEDIAN and PERCENTILE_CONT aren't in every database (PostgreSQL writes PERCENTILE_CONT(0.5) WITHIN GROUP "
+     "(ORDER BY x), MySQL has neither): find the middle with ROW_NUMBER and COUNT, or explain it in a quirk"),
     (re.compile(r"\bFILTER\s*\(\s*WHERE\b", re.I),
      "FILTER (WHERE ...) isn't in MySQL: use SUM(CASE WHEN ... THEN 1 ELSE 0 END), or explain it in a quirk"),
     (re.compile(r"\bEXPLAIN\b", re.I), "EXPLAIN prints a different plan in every database: teach it in a quiz, not in code"),
@@ -275,6 +279,11 @@ def whole_number_division(masked: str) -> bool:
 TODAY = re.compile(r"\b(CURRENT_DATE|CURRENT_TIME|CURRENT_TIMESTAMP|LOCALTIME|LOCALTIMESTAMP)\b|\b(NOW|SYSDATE|CURDATE|GETDATE)\s*\(", re.I)
 TODAY_MESSAGE = ("today's date or time changes every day, so no card can say what it returns: "
                  "write the date as text ('2026-07-03'), or teach it in a quiz")
+
+# Refused even on a quirk card: SQLite (the reference) has none of these, so the card couldn't run.
+NO_ROLLUP = re.compile(r"\b(ROLLUP|CUBE)\s*\(|\bWITH\s+ROLLUP\b|\bGROUPING\s+SETS\b|\bGROUPING\s*\(", re.I)
+NO_ROLLUP_MESSAGE = ("SQLite has no ROLLUP, CUBE or GROUPING SETS, so this can't be checked: build the totals with "
+                     "UNION ALL, and teach ROLLUP in a quiz (with a quirk) whose code doesn't use it")
 
 # Dividing by zero: SQLite and MySQL give NULL, DuckDB infinity, PostgreSQL an error.
 DIVIDE_BY_ZERO_HINT = ("that looks like a division by zero (SQLite and MySQL give NULL, PostgreSQL an error, DuckDB "
@@ -728,6 +737,8 @@ def check_card(card: dict, where: str, dataset: Dataset, report, show: bool) -> 
     for sql_field in ("code", "fix", "setup"):
         if isinstance(card.get(sql_field), str) and TODAY.search(mask(card[sql_field])):
             report.error(where, f"{sql_field}: {TODAY_MESSAGE}")
+        if isinstance(card.get(sql_field), str) and NO_ROLLUP.search(mask(card[sql_field])):
+            report.error(where, f"{sql_field}: {NO_ROLLUP_MESSAGE}")
 
     for sql_field in ("code", "fix"):
         if isinstance(card.get(sql_field), str) and not card.get("quirk"):

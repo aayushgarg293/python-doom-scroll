@@ -188,6 +188,15 @@ class Rules(unittest.TestCase):
                 "SELECT MAX(depth) AS deepest FROM up;")
         self.assertEqual(syntax(code, "deepest\n4"), [])
 
+    def test_median_needs_a_quirk(self):
+        code = "SELECT MEDIAN(marks) AS mid\nFROM students;"
+        self.assertTrue(has(syntax(code, "mid\n78"), "PERCENTILE_CONT"))
+        self.assertEqual(syntax(code, "mid\n78", quirk="PostgreSQL and MySQL have no MEDIAN."), [])
+
+    def test_rollup_is_refused_even_with_a_quirk(self):
+        code = "SELECT category, SUM(price) AS total\nFROM menu\nGROUP BY ROLLUP (category);"
+        self.assertTrue(has(syntax(code, "x", quirk="SQLite has no ROLLUP."), "UNION ALL"))
+
     def test_is_distinct_from_needs_a_quirk(self):
         code = "SELECT COUNT(*) AS n FROM students\nWHERE club IS DISTINCT FROM 'Chess';"
         found = syntax(code, "n\n1")

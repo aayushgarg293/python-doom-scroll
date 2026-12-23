@@ -42,3 +42,22 @@ Prompt for Codex:
 > #2E56F5, on a flat cream #FFF9EA background, with plenty of empty space.
 > No words, letters, numbers, logos or signatures. One clear subject that
 > reads at thumbnail size.
+
+## Stage 4: "The analyst's toolbox" (`stage4-cover.png`)
+
+Not made yet. Save it here the same way; the cover card then opens topic 31.
+
+Prompt for Codex:
+
+> A square illustration for a mobile learning app, in a hand-drawn doodle
+> style. A small, friendly cartoon table (a grid of cells with thick
+> borders) wearing a tool belt, holding up a big spanner in one hand and a
+> little stack of three coins in the other, while a tiny bar chart with one
+> tall middle bar and a small star diagram (one circle joined to four
+> smaller circles by lines) float beside it like thought bubbles. A few
+> loose doodle stars and sparkles around them. Thick, even, slightly wobbly
+> near-black (#1C1410) felt-tip outlines with rounded ends; flat fills only,
+> no gradients, shading, glow or 3D. Colours: turmeric yellow #F2B630, cobalt
+> #2E56F5 and vermilion #D63A2F, on a flat cream #FFF9EA background, with
+> plenty of empty space. No words, letters, numbers, logos or signatures.
+> One clear subject that reads at thumbnail size.
