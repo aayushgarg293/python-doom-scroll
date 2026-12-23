@@ -77,7 +77,13 @@ For each pack in content/packs/<id>/ this script:
         when the installed version is the one requirements-dev.txt pins, so
         its output can't drift; a card whose output belongs to one library
         version says so with a stamp like `"version": "pandas 3.1"`, and its
-        printed lines warn past 34 characters (a table wider than a phone).
+        printed lines warn past 34 characters (a table wider than a phone);
+      - cards with `chart`: the code runs with Matplotlib's off-screen
+        backend, and the checker reads back the one chart it drew (pandas'
+        .plot too): title, axis names, each line, bar set, scatter or
+        histogram with its numbers, legend labels, and the y-range when the
+        code sets it. It must equal `chart` (see scripts/chartcheck.py). On a
+        bug card it's the broken code's chart, and the fix draws another.
 
 Cards are checked four at a time (CARD_WORKERS sets how many); --show checks
 them one by one, so what it prints stays in order.
@@ -116,6 +122,7 @@ from concurrent.futures import ThreadPoolExecutor
 from importlib import metadata
 from pathlib import Path
 
+import chartcheck
 import sqlcheck
 import tracecheck
 
@@ -143,7 +150,7 @@ REQUIRED_BY_TYPE = {
 OPTIONAL_FIELDS = {
     "body", "code", "output", "options", "answer", "explanation", "error", "stdin", "tags",
     "mood", "note", "doodle", "proof", "fix", "files", "series", "added", "seed", "image", "traceback",
-    "alt", "rule", "judgement", "before", "pytest", "mypy", "memory", "version",
+    "alt", "rule", "judgement", "before", "pytest", "mypy", "memory", "version", "chart",
     "watch", "rows", "blank",  # trace cards only
     "setup", "tables", "quirk",  # SQL packs only
 }
@@ -317,6 +324,7 @@ def run_once(
                 text=True,
                 timeout=RUN_TIMEOUT_SECONDS,
                 cwd=folder,
+                env={**os.environ, "MPLBACKEND": "Agg"},  # plt.show() opens no window
             )
         except subprocess.TimeoutExpired:
             return -1, "", f"timed out after {RUN_TIMEOUT_SECONDS}s"
@@ -503,8 +511,8 @@ def check_fields(card: dict, where: str, topic_ids: set[str], report: Report) ->
         for field in ("options", "answer"):
             if field in card:
                 report.error(where, f"bug cards have no '{field}': the answer is the line that changed in 'fix'")
-        if not any(field in card for field in ("error", "output", "pytest", "mypy")):
-            report.error(where, "a bug card needs 'error' (how it crashes), 'output' (what it wrongly prints, \"\" for nothing), 'pytest' (the tests it fails) or 'mypy' (what the type checker says)")
+        if not any(field in card for field in ("error", "output", "pytest", "mypy", "chart")):
+            report.error(where, "a bug card needs 'error' (how it crashes), 'output' (what it wrongly prints, \"\" for nothing), 'pytest' (the tests it fails), 'mypy' (what the type checker says) or 'chart' (the wrong chart it draws)")
         code, fix = card.get("code"), card.get("fix")
         if isinstance(code, str) and isinstance(fix, str):
             code_lines, fix_lines = code.split("\n"), fix.split("\n")
@@ -706,6 +714,8 @@ def check_fields(card: dict, where: str, topic_ids: set[str], report: Report) ->
                     for item in items:
                         if isinstance(item, str) and len(item) > MEMORY_WARN_ITEM_CHARS:
                             report.warn(where, f"memory cell {item!r} is {len(item)} characters (aim for {MEMORY_WARN_ITEM_CHARS} or fewer)")
+    if "chart" in card:
+        chartcheck.check_fields(card, where, report)
     if "main.py" in (card.get("files") or {}) and "traceback" not in card:
         report.error(where, "a card's code is saved as main.py, so a file can't take that name")
 
@@ -1164,7 +1174,7 @@ def check_code(card: dict, where: str, runner: list[str], report: Report, show: 
         if fix_status != 0:
             last = fix_stderr.strip().splitlines()[-1] if fix_stderr.strip() else "exit " + str(fix_status)
             report.error(where, f"the fixed code doesn't work either: {last}")
-        elif not expected_error and "pytest" not in card and "mypy" not in card and printed(fix_stdout) == shown:
+        elif not expected_error and not any(f in card for f in ("pytest", "mypy", "chart")) and printed(fix_stdout) == shown:
             report.error(where, f"the fixed code prints the same as the broken code ({shown!r}), so there's no visible bug")
 
 
@@ -1397,6 +1407,8 @@ def check_running(card: dict, where: str, runner: list[str], show: bool) -> Repo
         check_before(card, where, runner, report)
     if "memory" in card:
         check_memory(card, where, runner, report, show)
+    if "chart" in card:
+        chartcheck.check_run(card, where, runner, run_once, report, show)
     check_proof(card, where, runner, report)
     return report
 
@@ -1405,6 +1417,9 @@ def run_all(runs: list[tuple[dict, str]], runner: list[str], report: Report, sho
     """Check the cards' code several at a time (each run is its own Python process, so threads only wait),
     then add their findings in card order, so the report reads the same however the runs were spread."""
     workers = 1 if show else max(1, CARD_WORKERS)
+    if any("matplotlib" in card_libraries(card) or "chart" in card for card, _ in runs):
+        # Matplotlib builds its font cache on first import; do that once, before four runs race to.
+        subprocess.run([*runner, "import matplotlib.pyplot"], capture_output=True, env={**os.environ, "MPLBACKEND": "Agg"}, timeout=120)
     with ThreadPoolExecutor(max_workers=workers) as pool:
         for found in pool.map(lambda job: check_running(job[0], job[1], runner, show), runs):
             report.errors.extend(found.errors)

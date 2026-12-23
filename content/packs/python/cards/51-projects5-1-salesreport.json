@@ -1,0 +1,227 @@
+[
+  {
+    "id": "py-projects5-salesreport-01",
+    "type": "syntax",
+    "topic": "projects5",
+    "series": "salesreport",
+    "level": 2,
+    "doodle": "book",
+    "hook": "New project: turn a day's messy sales file into a report.",
+    "files": {
+      "sales.csv": "item,qty,price\n Chai,3,20\nvada,,15\nchai,4,20\nDosa,2,40\nvada,12,15\n"
+    },
+    "code": "import pandas as pd\ndf = pd.read_csv(\"sales.csv\")\nfor name in df[\"item\"]:\n    print(f\"[{name}]\")\nprint(df[\"qty\"].tolist())",
+    "output": "[ Chai]\n[vada]\n[chai]\n[Dosa]\n[vada]\n[3.0, nan, 4.0, 2.0, 12.0]",
+    "body": "This series builds the chai stall's end-of-day report: money per item and the best seller, as a chart. First, look before you count. Brackets around each name show the mess: a space before ` Chai`, capitals in `Dosa`, and a gap where one vada order's `qty` was never written. That gap turned every `qty` into a float."
+  },
+  {
+    "id": "py-projects5-salesreport-02",
+    "type": "predict",
+    "topic": "projects5",
+    "series": "salesreport",
+    "level": 2,
+    "note": "look at the brackets",
+    "hook": "Three dishes on the menu. How many groups does pandas make?",
+    "files": {
+      "sales.csv": "item,qty,price\n Chai,3,20\nvada,,15\nchai,4,20\nDosa,2,40\nvada,12,15\n"
+    },
+    "code": "import pandas as pd\ndf = pd.read_csv(\"sales.csv\")\ng = df.groupby(\"item\")\nprint(len(g))\ng[\"qty\"].sum().plot(kind=\"bar\")",
+    "options": [
+      "3",
+      "4",
+      "5",
+      "Error"
+    ],
+    "answer": "4",
+    "chart": {
+      "x": "item",
+      "marks": [
+        {
+          "kind": "bar",
+          "x": [
+            " Chai",
+            "Dosa",
+            "chai",
+            "vada"
+          ],
+          "y": [
+            3,
+            2,
+            4,
+            12
+          ]
+        }
+      ]
+    },
+    "explanation": "groupby compares names exactly, letter by letter. ' Chai', 'Dosa', 'chai' and 'vada' are four different words to it, so chai's sales are split over two bars."
+  },
+  {
+    "id": "py-projects5-salesreport-03",
+    "type": "predict",
+    "topic": "projects5",
+    "series": "salesreport",
+    "level": 2,
+    "hook": "Strip the spaces only. How many groups are left?",
+    "files": {
+      "sales.csv": "item,qty,price\n Chai,3,20\nvada,,15\nchai,4,20\nDosa,2,40\nvada,12,15\n"
+    },
+    "code": "import pandas as pd\ndf = pd.read_csv(\"sales.csv\")\ns = df[\"item\"]\ndf[\"item\"] = s.str.strip()\ng = df.groupby(\"item\")\nprint(len(g))\ng[\"qty\"].sum().plot(kind=\"bar\")",
+    "options": [
+      "2",
+      "3",
+      "4"
+    ],
+    "answer": "4",
+    "chart": {
+      "x": "item",
+      "marks": [
+        {
+          "kind": "bar",
+          "x": [
+            "Chai",
+            "Dosa",
+            "chai",
+            "vada"
+          ],
+          "y": [
+            3,
+            2,
+            4,
+            12
+          ]
+        }
+      ]
+    },
+    "explanation": "strip cut the space off ' Chai', but 'Chai' and 'chai' still differ by one capital letter, so groupby keeps them apart. Four groups, and chai is still split.",
+    "body": "Step two cleans the names, and one fix isn't enough. `.str.strip()` cuts spaces off both ends; `.str.lower()` makes every letter small. This data needs both, since the space and the capital each split chai. Chained, `.str.strip().str.lower()` does the two in one go."
+  },
+  {
+    "id": "py-projects5-salesreport-04",
+    "type": "bug",
+    "topic": "projects5",
+    "series": "salesreport",
+    "level": 2,
+    "note": "cleaned, but kept where?",
+    "hook": "The names were cleaned. So why are there still four bars?",
+    "files": {
+      "sales.csv": "item,qty,price\n Chai,3,20\nvada,,15\nchai,4,20\nDosa,2,40\nvada,12,15\n"
+    },
+    "code": "import pandas as pd\ndf = pd.read_csv(\"sales.csv\")\ns = df[\"item\"].str.strip()\ns.str.lower()\ng = df.groupby(\"item\").size()\ng.plot(kind=\"bar\")",
+    "fix": "import pandas as pd\ndf = pd.read_csv(\"sales.csv\")\ns = df[\"item\"].str.strip()\ndf[\"item\"] = s.str.lower()\ng = df.groupby(\"item\").size()\ng.plot(kind=\"bar\")",
+    "chart": {
+      "x": "item",
+      "marks": [
+        {
+          "kind": "bar",
+          "x": [
+            " Chai",
+            "Dosa",
+            "chai",
+            "vada"
+          ],
+          "y": [
+            1,
+            1,
+            1,
+            2
+          ]
+        }
+      ]
+    },
+    "explanation": "s.str.lower() makes a new, clean column, but nothing keeps it: the .str methods never change df. So groupby read df's old, messy column. Store the result: df[\"item\"] = s.str.lower()."
+  },
+  {
+    "id": "py-projects5-salesreport-05",
+    "type": "predict",
+    "topic": "projects5",
+    "series": "salesreport",
+    "level": 2,
+    "hook": "Price times quantity, row by row. What happens at the gap?",
+    "files": {
+      "clean.csv": "item,qty,price\nchai,3,20\nvada,,15\nchai,4,20\ndosa,2,40\nvada,12,15\n"
+    },
+    "code": "import pandas as pd\ndf = pd.read_csv(\"clean.csv\")\ndf[\"rs\"] = df[\"qty\"] * df[\"price\"]\nprint(df[\"rs\"].head(2).tolist())",
+    "options": [
+      "[60, nan]",
+      "[60.0, nan]",
+      "[60.0, 0.0]"
+    ],
+    "answer": "[60.0, nan]",
+    "explanation": "The gap made qty a float column, so every product is a float too. NaN times 15 is still NaN: a gap in, a gap out, and no crash.",
+    "body": "Step three: a money column. From here, parts read `clean.csv`: the same sales with the names already cleaned, to save lines. `rs` (short for rupees) is `qty * price` for every row at once: column maths, no loop."
+  },
+  {
+    "id": "py-projects5-salesreport-06",
+    "type": "truefalse",
+    "topic": "projects5",
+    "series": "salesreport",
+    "level": 3,
+    "hook": "Left alone, that gap turns vada's money total into NaN.",
+    "files": {
+      "clean.csv": "item,qty,price\nchai,3,20\nvada,,15\nchai,4,20\ndosa,2,40\nvada,12,15\n"
+    },
+    "code": "import pandas as pd\ndf = pd.read_csv(\"clean.csv\")\ndf[\"rs\"] = df[\"qty\"] * df[\"price\"]\ng = df.groupby(\"item\")[\"rs\"].sum()",
+    "proof": "import pandas as pd\ndf = pd.read_csv(\"clean.csv\")\ndf[\"rs\"] = df[\"qty\"] * df[\"price\"]\ng = df.groupby(\"item\")[\"rs\"].sum()\nprint(pd.isna(g[\"vada\"]))",
+    "answer": "False",
+    "explanation": "sum skips gaps, even inside groupby. Vada's total is 180.0, from its one order with a number. Filling the gap with 0 first would give the same total.",
+    "body": "Careful what that means. `sum` treats the gap as nothing, so vada's 180.0 already counts the unwritten order as 0, exactly as `fillna(0)` would. Leaving the gap doesn't avoid a guess; it only hides one. An honest report finds the real qty, or fills the gap on purpose and says so."
+  },
+  {
+    "id": "py-projects5-salesreport-07",
+    "type": "predict",
+    "topic": "projects5",
+    "series": "salesreport",
+    "level": 2,
+    "hook": "Fill the gap with 0 first. What does the gap's row earn?",
+    "files": {
+      "clean.csv": "item,qty,price\nchai,3,20\nvada,,15\nchai,4,20\ndosa,2,40\nvada,12,15\n"
+    },
+    "code": "import pandas as pd\ndf = pd.read_csv(\"clean.csv\")\nq = df[\"qty\"].fillna(0)\ndf[\"qty\"] = q.astype(int)\ndf[\"rs\"] = df[\"qty\"] * df[\"price\"]\nprint(df[\"rs\"][1])",
+    "options": [
+      "0",
+      "0.0",
+      "nan",
+      "Error"
+    ],
+    "answer": "0",
+    "explanation": "fillna(0) writes 0 into the gap, and astype(int) turns qty back into whole numbers, so row 1, the vada order, earns a whole 0: not nan, and not 0.0.",
+    "body": "Step four, the fill: a decision made out loud. Vada's total doesn't move (part 6), but now the guess sits in the code where anyone can see it, and `qty` counts whole plates again. A real report would still say that one order's qty is unknown."
+  },
+  {
+    "id": "py-projects5-salesreport-08",
+    "type": "syntax",
+    "topic": "projects5",
+    "series": "salesreport",
+    "level": 2,
+    "doodle": "rocket",
+    "tags": [
+      "try-it"
+    ],
+    "hook": "The whole sales report, from messy file to winning bar.",
+    "files": {
+      "sales.csv": "item,qty,price\n Chai,3,20\nvada,,15\nchai,4,20\nDosa,2,40\nvada,12,15\n"
+    },
+    "code": "import pandas as pd\nimport matplotlib.pyplot as plt\ndf = pd.read_csv(\"sales.csv\")\ns = df[\"item\"].str.strip()\ndf[\"item\"] = s.str.lower()\ndf[\"rs\"] = df[\"qty\"] * df[\"price\"]\ng = df.groupby(\"item\")[\"rs\"].sum()\ng = g.sort_values(ascending=False)\nbest = f\"{g.index[0]} earned most\"\ng.plot(kind=\"bar\", title=best)\nprint(best)\nplt.show()",
+    "output": "vada earned most",
+    "chart": {
+      "title": "vada earned most",
+      "x": "item",
+      "marks": [
+        {
+          "kind": "bar",
+          "x": [
+            "vada",
+            "chai",
+            "dosa"
+          ],
+          "y": [
+            180,
+            140,
+            80
+          ]
+        }
+      ]
+    },
+    "body": "Save `sales.csv` with these six lines, type this into `report.py` beside it, and run it. `sort_values` puts the biggest earner first, so `g.index[0]` names it, in the print and the title. No `fillna` line: the totals match without it (part 6). Then try a messier file, with ` DOSA ` and two more gaps."
+  }
+]

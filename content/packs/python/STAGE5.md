@@ -6,7 +6,7 @@ The reader now knows Python itself, inside and out. Stage 5 is why most people l
 
 Everything stays checkable: every array, table and chart a card shows comes from actually running the code. The writers work from this file, so make changes here first.
 
-**Status:** approved by Aayush as planned: the full nine topics, charts drawn by the app, no `requests` or `pygame` code (described in words only). Wave 18 (library pins and checks, cards checked four at a time, topics 43–44, 8 facts), wave 19 (topics 45–46, pandas, 8 facts) and wave 20 (topics 47–48, asking a table questions and JSON, 8 facts) bring the pack to 1,547 cards.
+**Status:** approved by Aayush as planned: the full nine topics, charts drawn by the app, no `requests` or `pygame` code (described in words only). Wave 18 (library pins and checks, cards checked four at a time, topics 43–44, 8 facts), wave 19 (topics 45–46, pandas, 8 facts), wave 20 (topics 47–48, asking a table questions and JSON, 8 facts) wave 21 (the `chart` field, topics 49–50, 8 facts) and wave 22 (topic 51, the four project series, 8 facts) bring the pack to 1,644 cards. Stage 5 is complete; its cover waits on a Codex image.
 
 ## What stays the same
 
@@ -47,7 +47,8 @@ The stage's signature card, like memory pictures in stage 4. The card shows the 
   ```
 - Kinds: `line`, `bar`, `scatter` and `hist`. Limits: one chart, up to 3 marks, 12 points each, labels of 8 characters or fewer. The y-range is stored only when the code sets it (`plt.ylim(...)`), for the "misleading axis" cards.
 - **The app draws the chart itself** (react-native-svg, already in the app) in the card's poster style: hard-shadow bars in the topic colours, a hand-drawn line that draws itself in like the doodles, and Kalam labels. Question 2 asks if that's the right call, rather than showing Matplotlib's own picture.
-- Where it shows: under the code on syntax, quiz and true/false cards; after the answer on predict cards ("which day's bar is tallest?"); on bug cards, the broken chart is the symptom and the fix's chart shows after.
+- Where it shows: under the code on syntax, quiz and true/false cards; after the answer on predict cards ("which day's bar is tallest?"); on bug cards, the broken chart is the symptom (the fix's line is enough to see the change, so the fix's chart isn't stored).
+- **Built (wave 21):** `scripts/chartcheck.py` reads the chart back (pandas' text labels too, rounding past a pandas slip that drops a label from a two-point line chart, so give pandas line charts 3+ rows); `src/components/ChartBlock.tsx` draws it: cream graph panel with a hard shadow at home, neon in arcade, paper in zine; lines draw themselves in.
 
 ### Data in files
 

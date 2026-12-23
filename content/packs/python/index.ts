@@ -66,6 +66,12 @@ import pandas from './cards/45-pandas.json';
 import cleaning from './cards/46-cleaning.json';
 import questions from './cards/47-questions.json';
 import jsonCards from './cards/48-json.json';
+import charts from './cards/49-charts.json';
+import plots from './cards/50-plots.json';
+import salesReport from './cards/51-projects5-1-salesreport.json';
+import season from './cards/51-projects5-2-season.json';
+import monsoon from './cards/51-projects5-3-monsoon.json';
+import marksSheet from './cards/51-projects5-4-markssheet.json';
 import history from './cards/history.json';
 import stories from './cards/stories.json';
 import world from './cards/world.json';
@@ -135,6 +141,12 @@ const pythonPack: Pack = {
     ...cleaning,
     ...questions,
     ...jsonCards,
+    ...charts,
+    ...plots,
+    ...salesReport,
+    ...season,
+    ...monsoon,
+    ...marksSheet,
     ...history,
     ...world,
     ...stories,
