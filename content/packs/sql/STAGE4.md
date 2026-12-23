@@ -276,6 +276,11 @@ among the most used languages); Hadoop and Google's MapReduce paper (2004);
 Hive bringing SQL to Hadoop (Facebook, 2008); the "SQL is dead / SQL is
 back" story of NoSQL (only documented milestones).
 
+Told in wave 15: Galton's ox and the median (history-070), Daniels'
+average airmen (071), Benford's law (072), Gray's data cube (073), the Bill
+Gates joke and median income (world-069), JEE Main percentiles (070),
+Bradman's 99.94 (071), Excel's SUBTOTAL (072).
+
 ## Not in stage 4
 
 Stored procedures, triggers, user accounts and permissions (GRANT), JSON

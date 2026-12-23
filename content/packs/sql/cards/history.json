@@ -659,5 +659,45 @@
     "note": "how many levels up?",
     "hook": "A 1969 book: people get promoted until they're bad at it.",
     "body": "In *The Peter Principle*, Laurence J. Peter and Raymond Hull wrote, half joking: \"In a hierarchy every employee tends to rise to his level of incompetence.\" Do well and you're promoted, again and again, until you land a job you don't do well. There you stay. In a table, each worker's `boss_id` builds the tree; `WITH RECURSIVE` counts its levels."
+  },
+  {
+    "id": "sql-history-070",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "tick",
+    "note": "sort, then take the middle",
+    "hook": "787 people guessed an ox's weight. The middle guess was close.",
+    "body": "At a 1906 livestock show in Plymouth, England, visitors paid to guess what a fat ox would weigh once butchered. Francis Galton sorted the 787 tickets and took the **median**, the middle guess: 1,207 pounds. The ox weighed 1,198, under 1% off. He chose the median: one wild guess can't drag it. Later checks found the average was closer still."
+  },
+  {
+    "id": "sql-history-071",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "question",
+    "note": "the average fits nobody",
+    "hook": "4,063 airmen, ten measurements: not one was average on all.",
+    "body": "In 1952 Gilbert Daniels, a US Air Force researcher, studied 4,063 airmen's body measurements. He called a man average on a measure, like height or chest, if he fell in its middle 30%. Not one man was average on all ten measures he checked. A seat built for the average fits nobody. In SQL, AVG needn't match any real row."
+  },
+  {
+    "id": "sql-history-072",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "book",
+    "note": "count the first digits",
+    "hook": "Real-life numbers start with 1 far more often than 9.",
+    "body": "In 1881 astronomer Simon Newcomb noticed that in books of logarithm tables, the pages for numbers starting with 1 were the most worn. In 1938 Frank Benford, a physicist at General Electric, checked over 20,000 numbers, from river areas to addresses: about 30% start with 1, under 5% with 9. Auditors now count first digits to spot figures worth checking."
+  },
+  {
+    "id": "sql-history-073",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "idea",
+    "note": "every subtotal in one go",
+    "hook": "Jim Gray's team turned report subtotals into one SQL word: CUBE.",
+    "body": "Reports want detail rows, subtotals and a grand total. In SQL that meant several GROUP BY queries glued together with UNION. In 1996 Jim Gray and colleagues from Microsoft and IBM proposed the **data cube**: one GROUP BY that adds every subtotal at once. SQL's 1999 rulebook took in CUBE and ROLLUP. PostgreSQL has both; SQLite still has neither."
   }
 ]
