@@ -564,6 +564,16 @@
         "haldi",
         "neel"
       ]
+    },
+    {
+      "id": "tidy",
+      "title": "Tidying commits",
+      "order": 56,
+      "colors": [
+        "peacock",
+        "gulabi",
+        "haldi"
+      ]
     }
   ],
   "sprinkleTopics": [
@@ -718,6 +728,7 @@
     "cards/53-closeup.json",
     "cards/54-reflog.json",
     "cards/55-cherry.json",
+    "cards/56-tidy.json",
     "cards/history.json",
     "cards/world.json"
   ]

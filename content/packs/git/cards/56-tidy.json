@@ -1,0 +1,203 @@
+[
+  {
+    "id": "git-tidy-001",
+    "type": "syntax",
+    "topic": "tidy",
+    "level": 1,
+    "hook": "Committed, then spotted a file left behind? Tuck it in.",
+    "start": "shop-one-commit",
+    "setup": "echo \"chai 15\" > prices.txt\necho \"Open 8 to 8\" > hours.txt\ngit add prices.txt\ngit commit -q -m \"Add prices and hours\"",
+    "scene": "Riya committed \"Add prices and hours\", but forgot to git add hours.txt.",
+    "code": "git add hours.txt\ngit commit --amend --no-edit\ngit log --format=%s",
+    "output": "[main ●●●●●●●] Add prices and hours\n Date: Mon Jan 5 10:04:00 2026 +0000\n 2 files changed, 2 insertions(+)\n create mode 100644 hours.txt\n create mode 100644 prices.txt\nAdd prices and hours\nAdd menu",
+    "body": "You already know `--amend` for a typo. It also rebuilds the last commit from what's in the box now, so `git add` the forgotten file first. `--no-edit` keeps the old message (without it, your editor opens with the message ready to change). No extra *Forgot hours.txt* commit cluttering the log: one commit, whole.",
+    "note": "add first, then amend",
+    "doodle": "tick"
+  },
+  {
+    "id": "git-tidy-002",
+    "type": "predict",
+    "topic": "tidy",
+    "level": 1,
+    "hook": "Riya amends but skips git add. Where's hours.txt now?",
+    "start": "shop-one-commit",
+    "setup": "echo \"chai 15\" > prices.txt\necho \"Open 8 to 8\" > hours.txt\ngit add prices.txt\ngit commit -q -m \"Add prices and hours\"",
+    "scene": "Riya committed \"Add prices and hours\", but forgot to git add hours.txt.",
+    "code": "git commit -q --amend --no-edit\ngit status --short",
+    "options": [
+      "?? hours.txt",
+      "A  hours.txt",
+      " M hours.txt",
+      "M  hours.txt"
+    ],
+    "answer": "?? hours.txt",
+    "explanation": "Amend rebuilds the commit from the box, and hours.txt was never put in it. The commit came out the same, and the file is still untracked.",
+    "body": "`-q` (quiet) just hides Git's report. Amend isn't magic: it can't guess which file you meant. It takes exactly what `git add` packed, like any commit. So the order is always: `git add` the file, *then* `git commit --amend --no-edit`.",
+    "doodle": "question"
+  },
+  {
+    "id": "git-tidy-003",
+    "type": "syntax",
+    "topic": "tidy",
+    "level": 1,
+    "hook": "Two half-done commits? Fold them into one with reset --soft.",
+    "start": "shop-two-commits",
+    "setup": "echo \"chai 15\" > prices.txt\ngit add prices.txt\ngit commit -q -m \"Start prices\"\necho \"samosa 20\" >> prices.txt\ngit commit -q -am \"Finish prices\"",
+    "scene": "On top, Riya made two small commits: \"Start prices\", then \"Finish prices\".",
+    "code": "git reset --soft HEAD~2\ngit status --short\ngit commit -m \"Add prices\"\ngit log --format=%s",
+    "output": "A  prices.txt\n[main ●●●●●●●] Add prices\n 1 file changed, 2 insertions(+)\n create mode 100644 prices.txt\nAdd prices\nAdd samosa\nAdd menu",
+    "body": "This is called **squashing**: squeezing several commits into one. `reset --soft HEAD~2` takes back the last *two* commits but keeps all their changes packed in the box (`A ` in the first column). One fresh commit then holds both steps, with a message that says what really happened.",
+    "note": "two in, one out",
+    "doodle": "arrow"
+  },
+  {
+    "id": "git-tidy-004",
+    "type": "predict",
+    "topic": "tidy",
+    "level": 1,
+    "hook": "Soft-reset the last two commits. Which files wait in the box?",
+    "start": "shop-history",
+    "scene": "The last two commits: \"Add masala chai\" (menu.txt) and \"Close on Thursdays\" (hours.txt).",
+    "code": "git reset --soft HEAD~2\ngit status --short",
+    "options": [
+      "M  hours.txt\nM  menu.txt",
+      "M  hours.txt",
+      " M hours.txt\n M menu.txt",
+      "M  menu.txt"
+    ],
+    "answer": "M  hours.txt\nM  menu.txt",
+    "explanation": "Both commits' changes come back, and both stay packed: the M sits in the first column, the box. One git commit would now hold them together.",
+    "body": "`HEAD~2` reaches back past both commits, so both of their changes are unpacked into the box at once. Nothing is lost and nothing is unstaged: the next `git commit` turns them into a single commit.",
+    "doodle": "circle"
+  },
+  {
+    "id": "git-tidy-005",
+    "type": "order",
+    "topic": "tidy",
+    "level": 2,
+    "hook": "Count commits, take back two softly, commit once, count again.",
+    "start": "shop-history",
+    "code": "git log --oneline | wc -l\ngit reset --soft HEAD~2\ngit commit -m \"Menu and hours\"\ngit log --oneline | wc -l",
+    "output": "8\n[main ●●●●●●●] Menu and hours\n 2 files changed, 2 insertions(+)\n7",
+    "explanation": "Eight commits to start. The soft reset takes two back with their changes packed, one commit holds both, and the count drops to seven.",
+    "body": "`git log --oneline | wc -l` is a handy before-and-after check: one line per commit. Two commits became one, so the total went down by exactly one.",
+    "doodle": "squiggle"
+  },
+  {
+    "id": "git-tidy-006",
+    "type": "quiz",
+    "topic": "tidy",
+    "level": 2,
+    "hook": "In git rebase -i's list, which word melts a commit into another?",
+    "options": [
+      "squash",
+      "pick",
+      "reword",
+      "drop"
+    ],
+    "answer": "squash",
+    "explanation": "squash melts a commit into the one listed above it and lets you write one message for both. pick keeps it, reword keeps it with a new message, drop throws it away.",
+    "body": "`git rebase -i HEAD~3` (i for **interactive**) opens your editor with a to-do list of the last three commits, **oldest at the top**, each starting with `pick`. Change the words, save and close, and Git rebuilds them that way. It's reset --soft's tidy-up with a menu. Like any rebase: only on commits you haven't pushed.",
+    "note": "oldest at the top!",
+    "doodle": "book"
+  },
+  {
+    "id": "git-tidy-007",
+    "type": "truefalse",
+    "topic": "tidy",
+    "level": 2,
+    "hook": "Drop a commit in rebase -i and its change leaves your files.",
+    "start": "shop-history",
+    "answer": "True",
+    "proof": "GIT_SEQUENCE_EDITOR=\"sed -i 1s/^pick/drop/\" git rebase -i HEAD~2 > /dev/null 2>&1\ngrep -q \"masala chai\" menu.txt && echo False || echo True",
+    "explanation": "drop rebuilds history without that commit, so its change is gone from the files too. Drop Add masala chai, and menu.txt no longer ends with masala chai.",
+    "body": "That's what makes it powerful, and risky. The dropped commit isn't gone for good just yet: `git reflog` still remembers where you were. But on pushed commits, don't: everyone else still has the old history, and you'd need a force push to replace it.",
+    "doodle": "bug"
+  },
+  {
+    "id": "git-tidy-008",
+    "type": "syntax",
+    "topic": "tidy",
+    "level": 2,
+    "hook": "A fix for an older commit? --fixup labels where it belongs.",
+    "start": "shop-history",
+    "setup": "echo \"masala chai 20\" >> prices.txt\ngit add prices.txt",
+    "scene": "Riya staged masala chai's price, which really belongs in \"Add masala chai\".",
+    "code": "git commit --fixup HEAD~1\ngit log --format=%s | head -3",
+    "output": "[main ●●●●●●●] fixup! Add masala chai\n 1 file changed, 1 insertion(+)\nfixup! Add masala chai\nClose on Thursdays\nAdd masala chai",
+    "body": "Amend only reaches the *last* commit. `--fixup HEAD~1` makes a commit named after an older one, a note saying \"fold me into that\". Later, `git rebase -i --autosquash HEAD~3` opens the list with each fixup already moved under its target and marked to melt in: just save and close. Before you push, of course.",
+    "note": "a label, not the fold",
+    "doodle": "idea"
+  },
+  {
+    "id": "git-tidy-009",
+    "type": "predict",
+    "topic": "tidy",
+    "level": 2,
+    "hook": "Riya amended a commit she'd already pushed. What does log --all list?",
+    "start": "shop-with-server",
+    "setup": "echo \"samosa 20\" > prices.txt\ngit add prices.txt\ngit commit -q --amend --no-edit",
+    "scene": "Add samosa was already pushed. Then Riya amended prices.txt into it.",
+    "code": "git log --all --format=%s",
+    "options": [
+      "Add samosa\nAdd samosa\nAdd menu",
+      "Add samosa\nAdd menu",
+      "Add samosa\nAdd menu\nAdd samosa",
+      "Add samosa price\nAdd samosa\nAdd menu"
+    ],
+    "answer": "Add samosa\nAdd samosa\nAdd menu",
+    "explanation": "Amend made a new Add samosa on main, but origin/main still points at the pushed one. --all lists both: two commits with the same name.",
+    "body": "Amend and squash never edit a commit: they make new ones. On your own computer the old one just drops out of sight. Once it's pushed, though, the server keeps it, and the two histories no longer match. Same rule as topic 41's rebase: tidy up **before** you push.",
+    "doodle": "speech"
+  },
+  {
+    "id": "git-tidy-010",
+    "type": "bug",
+    "topic": "tidy",
+    "level": 2,
+    "hook": "Riya tucked a forgotten file into a pushed commit. Push bounces.",
+    "start": "shop-with-server",
+    "setup": "echo \"samosa 20\" > prices.txt",
+    "scene": "Add samosa is pushed. Riya forgot prices.txt; it's still untracked.",
+    "code": "git add prices.txt\ngit commit --amend --no-edit\ngit push",
+    "fix": "git add prices.txt\ngit commit -m \"Add samosa price\"\ngit push",
+    "output": "[main ●●●●●●●] Add samosa\n Date: Mon Jan 5 10:04:00 2026 +0000\n 2 files changed, 2 insertions(+)\n create mode 100644 prices.txt\nTo ../server.git\n ! [rejected]        main -> main (non-fast-forward)\nerror: failed to push some refs to '../server.git'\nhint: Updates were rejected because the tip of your current branch is behind\nhint: its remote counterpart. If you want to integrate the remote changes,\nhint: use 'git pull' before pushing again.\nhint: See the 'Note about fast-forwards' in 'git push --help' for details.",
+    "explanation": "Amend replaced the pushed Add samosa with a new copy, so her main and the server's disagree. Once a commit is pushed, the forgotten file goes in a new commit of its own.",
+    "body": "Don't follow the hint: a pull would bring the old *Add samosa* back beside the new one. And forcing the push would rewrite the server under everyone else. A small extra commit is the honest, safe fix.",
+    "doodle": "bug"
+  },
+  {
+    "id": "git-tidy-011",
+    "type": "predict",
+    "topic": "tidy",
+    "level": 2,
+    "mood": "arcade",
+    "hook": "Boss round: soft-reset two, then amend. What tops the log?",
+    "start": "shop-history",
+    "code": "git reset --soft HEAD~2\ngit commit -q --amend --no-edit\ngit log --format=%s | head -2",
+    "options": [
+      "Add opening hours\nAdd lassi",
+      "Close on Thursdays\nAdd opening hours",
+      "Add masala chai\nAdd opening hours",
+      "Add lassi\nAdd vada pav"
+    ],
+    "answer": "Add opening hours\nAdd lassi",
+    "explanation": "The reset steps back to Add opening hours with the last two commits' changes packed. Amend then folds them into that commit, message kept: three commits became one.",
+    "body": "Reset and amend team up: after `reset --soft HEAD~2`, the last commit is *Add opening hours*, so `--amend --no-edit` rebuilds it with masala chai and Thursdays inside. A sneaky three-into-one squash that keeps the oldest message.",
+    "doodle": "game"
+  },
+  {
+    "id": "git-tidy-012",
+    "type": "syntax",
+    "topic": "tidy",
+    "level": 1,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: forget a file on purpose, then amend it in.",
+    "code": "mkdir tidy-test && cd tidy-test\ngit init -q\necho chai > menu.txt\ngit add menu.txt\ngit commit -q -m \"Add menu\"\necho samosa >> menu.txt\ngit commit -q -am \"Add samosa\"\necho \"samosa 20\" > prices.txt\ngit add prices.txt\ngit commit --amend --no-edit\ngit log --format=%s",
+    "output": "[main ●●●●●●●] Add samosa\n Date: Mon Jan 5 10:03:00 2026 +0000\n 2 files changed, 2 insertions(+)\n create mode 100644 prices.txt\nAdd samosa\nAdd menu",
+    "body": "Open a terminal (Terminal on a Mac, Git Bash on Windows) and type these. `-q` keeps the set-up quiet. `-a` skipped the brand-new `prices.txt`, so the amend tucks it in: still two commits. Yours may say `master` instead of `main`, with your own date. Then try `git reset --soft HEAD~1` and one fresh commit.",
+    "doodle": "rocket"
+  }
+]
