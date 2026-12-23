@@ -59,12 +59,13 @@ import closeup from './cards/53-closeup.json';
 import reflog from './cards/54-reflog.json';
 import cherry from './cards/55-cherry.json';
 import tidy from './cards/56-tidy.json';
+import bisect from './cards/57-bisect.json';
 import history from './cards/history.json';
 import world from './cards/world.json';
 
 const gitPack: Pack = {
   manifest: manifest as PackManifest,
-  cards: [...pwd, ...ls, ...cd, ...mkdir, ...touch, ...cat, ...echo, ...cp, ...mv, ...rm, ...paths, ...why, ...init, ...status, ...add, ...commit, ...log, ...diff, ...ignore, ...branches, ...merge, ...conflicts, ...undo, ...remotes, ...prs, ...teamday, ...headtail, ...wildcards, ...grep, ...pipes, ...sort, ...streams, ...find, ...scripts, ...shortcuts, ...report, ...stash, ...show, ...tags, ...fetch, ...rebase, ...habits, ...github, ...contrib, ...loops, ...tests, ...whileLoops, ...text, ...difftar, ...env, ...perms, ...procs, ...closeup, ...reflog, ...cherry, ...tidy, ...history, ...world] as Card[],
+  cards: [...pwd, ...ls, ...cd, ...mkdir, ...touch, ...cat, ...echo, ...cp, ...mv, ...rm, ...paths, ...why, ...init, ...status, ...add, ...commit, ...log, ...diff, ...ignore, ...branches, ...merge, ...conflicts, ...undo, ...remotes, ...prs, ...teamday, ...headtail, ...wildcards, ...grep, ...pipes, ...sort, ...streams, ...find, ...scripts, ...shortcuts, ...report, ...stash, ...show, ...tags, ...fetch, ...rebase, ...habits, ...github, ...contrib, ...loops, ...tests, ...whileLoops, ...text, ...difftar, ...env, ...perms, ...procs, ...closeup, ...reflog, ...cherry, ...tidy, ...bisect, ...history, ...world] as Card[],
 };
 
 export default gitPack;

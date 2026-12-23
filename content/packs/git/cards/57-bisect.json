@@ -1,0 +1,214 @@
+[
+  {
+    "id": "git-bisect-001",
+    "type": "quiz",
+    "topic": "bisect",
+    "level": 1,
+    "hook": "One bad commit hides among 1,000. How many tests to find it?",
+    "options": [
+      "About 10: each test halves the suspects",
+      "About 500: half of them, on average",
+      "1,000: one test per commit",
+      "About 100: a tenth of them"
+    ],
+    "answer": "About 10: each test halves the suspects",
+    "explanation": "Test the commit in the middle. Good means the trouble came later, bad means it came earlier: either way, half the suspects are cleared. 1,000, 500, 250 and so on reaches one in about 10 tests.",
+    "body": "That trick is called **bisecting** (cutting in two), and `git bisect` keeps the score for you. You name one commit that was **good** and one that's **bad**; it hands you the commit halfway between, you test it and say which. 16 commits take about 4 tests, a million about 20. Checking every commit one by one would take all afternoon.",
+    "note": "halve, halve, halve",
+    "doodle": "idea"
+  },
+  {
+    "id": "git-bisect-002",
+    "type": "syntax",
+    "topic": "bisect",
+    "level": 1,
+    "start": "shop-history",
+    "scene": "Samosa cost 20 at first. On main, prices.txt now says samosa 200.",
+    "hook": "Start, bad, good: three lines, and Git jumps to the middle.",
+    "code": "git bisect start\ngit bisect bad\ngit bisect good HEAD~7",
+    "output": "status: waiting for both 'good' and 'bad' commits\nstatus: waiting for 'good' commit(s), 'bad' commit known\nBisecting: 3 revisions left to test after this (roughly 2 steps)\n[●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●] Add vada pav",
+    "body": "`git bisect start` begins the hunt. `git bisect bad` with no name means \"the commit I'm on is broken\". `git bisect good HEAD~7` names the very first commit, from long before the trouble. Git then **checks out** the commit halfway between (puts its files in your folder): *Add vada pav*. The long dotted id is that commit's full name.",
+    "note": "now = bad",
+    "doodle": "arrow"
+  },
+  {
+    "id": "git-bisect-003",
+    "type": "predict",
+    "topic": "bisect",
+    "level": 1,
+    "start": "shop-history",
+    "setup": "git bisect start HEAD HEAD~7 > /dev/null 2>&1",
+    "scene": "Riya started a bisect: bad is now, good is HEAD~7. Git chose Add vada pav.",
+    "hook": "Bisect parked Riya on Add vada pav. What does samosa cost here?",
+    "code": "grep samosa prices.txt",
+    "options": [
+      "samosa 20",
+      "samosa 200",
+      "grep: prices.txt: No such file or directory"
+    ],
+    "answer": "samosa 20",
+    "explanation": "Bisect swapped the folder's files for the ones from Add vada pav, which comes before the price went up. So this commit is good, and Riya answers git bisect good.",
+    "body": "Nothing is lost: main's newest files come back when the hunt ends. While it runs, test each commit any way you like: read a file, run a script, try the program.",
+    "doodle": "samosa"
+  },
+  {
+    "id": "git-bisect-004",
+    "type": "predict",
+    "topic": "bisect",
+    "level": 1,
+    "start": "shop-history",
+    "setup": "git bisect start HEAD HEAD~7 > /dev/null 2>&1\ngit bisect good > /dev/null 2>&1",
+    "scene": "Mid-bisect, Riya answered git bisect good for Add vada pav.",
+    "hook": "git bisect view lists the suspects. After one good, how many?",
+    "code": "git bisect view --oneline | wc -l",
+    "options": [
+      "4",
+      "7",
+      "3",
+      "1"
+    ],
+    "answer": "4",
+    "explanation": "Vada pav and everything older are cleared, since the trouble came later. Left: Add lassi, Add opening hours, Add masala chai and Close on Thursdays, the bad end itself. Seven suspects became four.",
+    "body": "`git bisect view` lists the commits still under suspicion, the way `git log` would. Each answer about halves the list: 7, then 4, then 2, then 1.",
+    "quirk": "On Windows, plain git bisect view may open a window app called gitk; adding --oneline keeps the list in Git Bash.",
+    "note": "seven became four",
+    "doodle": "question"
+  },
+  {
+    "id": "git-bisect-005",
+    "type": "order",
+    "topic": "bisect",
+    "level": 2,
+    "start": "shop-history",
+    "setup": "git bisect start HEAD HEAD~7 > /dev/null 2>&1\ngit bisect good > /dev/null 2>&1",
+    "scene": "Mid-bisect: Add vada pav was good, so Git checked out Add opening hours.",
+    "hook": "Check, bad, check, bad: two more tests name the culprit.",
+    "code": "grep samosa prices.txt\ngit bisect bad\ngrep samosa prices.txt\ngit bisect bad",
+    "output": "samosa 200\nBisecting: 0 revisions left to test after this (roughly 0 steps)\n[●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●] Add lassi\nsamosa 200\n●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●● is the first 'bad' commit\ncommit ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●● (HEAD)\nAuthor: Riya Sharma <riya@example.com>\nDate:   Mon Jan 5 10:07:00 2026 +0000\n\n    Add lassi\n\n menu.txt   | 1 +\n prices.txt | 3 ++-\n 2 files changed, 3 insertions(+), 1 deletion(-)",
+    "explanation": "200 at Add opening hours, so bad, and Git steps back to Add lassi. 200 there too, so bad again. Nothing older is left to blame: Add lassi is the first bad commit.",
+    "body": "The report under it is a summary of that commit: who made it, when (your own clock) and which files it changed. Three tests for seven suspects, as halving promised.",
+    "doodle": "squiggle"
+  },
+  {
+    "id": "git-bisect-006",
+    "type": "predict",
+    "topic": "bisect",
+    "level": 1,
+    "start": "shop-history",
+    "setup": "git bisect start HEAD HEAD~7 > /dev/null 2>&1\ngit bisect good > /dev/null 2>&1\ngit bisect bad > /dev/null 2>&1\ngit bisect bad > /dev/null 2>&1",
+    "scene": "Riya's bisect just named Add lassi. On main, hours.txt has two lines.",
+    "hook": "Bisect's done but never reset. Riya reads hours.txt.",
+    "code": "cat hours.txt",
+    "options": [
+      "cat: hours.txt: No such file or directory",
+      "Open 8 to 8\nClosed on Thursdays",
+      "Open 8 to 8"
+    ],
+    "answer": "cat: hours.txt: No such file or directory",
+    "explanation": "Bisect left the folder at Add lassi, the last commit it checked out, and hours.txt only arrives later, in Add opening hours. Until the hunt is ended, Riya is standing in the past.",
+    "doodle": "train"
+  },
+  {
+    "id": "git-bisect-007",
+    "type": "syntax",
+    "topic": "bisect",
+    "level": 1,
+    "start": "shop-history",
+    "setup": "git bisect start HEAD HEAD~7 > /dev/null 2>&1\ngit bisect good > /dev/null 2>&1\ngit bisect bad > /dev/null 2>&1\ngit bisect bad > /dev/null 2>&1",
+    "scene": "Riya's bisect just named Add lassi as the first bad commit.",
+    "hook": "git bisect reset: back to main, newest files and all.",
+    "code": "cat hours.txt\ngit bisect reset\ncat hours.txt\ngrep samosa prices.txt",
+    "output": "cat: hours.txt: No such file or directory\nPrevious HEAD position was ●●●●●●● Add lassi\nSwitched to branch 'main'\nOpen 8 to 8\nClosed on Thursdays\nsamosa 200",
+    "body": "Mid-bisect you're on an old commit with no branch, so anything you commit there drifts off on its own. `git bisect reset` ends the hunt and puts you back on the branch you started from. It works halfway through too, to give up. Samosa is still 200: bisect only points at the commit; fixing it is another job.",
+    "note": "always reset",
+    "doodle": "tick"
+  },
+  {
+    "id": "git-bisect-008",
+    "type": "syntax",
+    "topic": "bisect",
+    "level": 2,
+    "files": {
+      "check.sh": "grep -q \"samosa 20$\" prices.txt\n"
+    },
+    "setup": "mkdir chai-shop\ncd chai-shop\ngit init -q\necho chai > menu.txt\ngit add menu.txt\ngit commit -q -m \"Add menu\"\necho \"chai 15\" > prices.txt\ngit add prices.txt\ngit commit -q -m \"Add prices\"\necho samosa >> menu.txt\necho \"samosa 20\" >> prices.txt\ngit commit -q -a -m \"Add samosa\"\necho \"vada pav\" >> menu.txt\necho \"vada pav 25\" >> prices.txt\ngit commit -q -a -m \"Add vada pav\"\necho lassi >> menu.txt\nprintf 'chai 15\\nsamosa 200\\nvada pav 25\\nlassi 40\\n' > prices.txt\ngit commit -q -a -m \"Add lassi\"\necho \"Open 8 to 8\" > hours.txt\ngit add hours.txt\ngit commit -q -m \"Add opening hours\"\necho \"masala chai\" >> menu.txt\ngit commit -q -a -m \"Add masala chai\"\necho \"Closed on Thursdays\" >> hours.txt\ngit commit -q -a -m \"Close on Thursdays\"\ngit bisect start HEAD HEAD~7 > /dev/null 2>&1",
+    "scene": "chai-shop: eight commits. A bisect is on: bad is now, good is HEAD~7.",
+    "hook": "git bisect run: a script answers good or bad for you.",
+    "code": "git bisect run bash ~/check.sh",
+    "output": "running 'bash' '/home/riya/check.sh'\nBisecting: 1 revision left to test after this (roughly 1 step)\n[●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●] Add opening hours\nrunning 'bash' '/home/riya/check.sh'\nBisecting: 0 revisions left to test after this (roughly 0 steps)\n[●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●] Add lassi\nrunning 'bash' '/home/riya/check.sh'\n●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●● is the first 'bad' commit\ncommit ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●\nAuthor: Riya Sharma <riya@example.com>\nDate:   Mon Jan 5 10:07:00 2026 +0000\n\n    Add lassi\n\n menu.txt   | 1 +\n prices.txt | 3 ++-\n 2 files changed, 3 insertions(+), 1 deletion(-)\nbisect found first 'bad' commit",
+    "body": "check.sh sits outside the repo and asks: is there a line reading exactly `samosa 20`? The `$` means \"the line ends here\", so *samosa 200* doesn't count. `grep -q` exits with 0 when it finds it, 1 when it doesn't, and bisect reads that score: **0 is good, 1 is bad**. Git checks out and tests each commit itself.",
+    "note": "0 good, 1 bad",
+    "doodle": "rocket"
+  },
+  {
+    "id": "git-bisect-009",
+    "type": "truefalse",
+    "topic": "bisect",
+    "level": 1,
+    "start": "shop-history",
+    "hook": "git bisect run listens for your script to print good or bad.",
+    "answer": "False",
+    "explanation": "Bisect never reads what the script prints. It reads the exit status, the number echo $? shows: 0 means good, 1 means bad.",
+    "body": "So a script can print whatever helps you, or nothing at all, as `grep -q` does. One special score: **exit 125** means \"can't test this one\" (it won't even build, say), and bisect skips that commit and tries a neighbour.",
+    "proof": "git bisect start HEAD HEAD~7 > /dev/null 2>&1\ngit bisect run bash -c 'echo good; exit 1' | grep -q \"    Add prices$\" && echo False || echo True",
+    "doodle": "speech"
+  },
+  {
+    "id": "git-bisect-010",
+    "type": "bug",
+    "topic": "bisect",
+    "level": 2,
+    "files": {
+      "check.sh": "grep -q \"samosa 20$\" prices.txt\n"
+    },
+    "setup": "mkdir chai-shop\ncd chai-shop\ngit init -q\necho chai > menu.txt\ngit add menu.txt\ngit commit -q -m \"Add menu\"\necho \"chai 15\" > prices.txt\ngit add prices.txt\ngit commit -q -m \"Add prices\"\necho samosa >> menu.txt\necho \"samosa 20\" >> prices.txt\ngit commit -q -a -m \"Add samosa\"\necho \"vada pav\" >> menu.txt\necho \"vada pav 25\" >> prices.txt\ngit commit -q -a -m \"Add vada pav\"\necho lassi >> menu.txt\nprintf 'chai 15\\nsamosa 200\\nvada pav 25\\nlassi 40\\n' > prices.txt\ngit commit -q -a -m \"Add lassi\"\necho \"Open 8 to 8\" > hours.txt\ngit add hours.txt\ngit commit -q -m \"Add opening hours\"\necho \"masala chai\" >> menu.txt\ngit commit -q -a -m \"Add masala chai\"\necho \"Closed on Thursdays\" >> hours.txt\ngit commit -q -a -m \"Close on Thursdays\"",
+    "scene": "chai-shop: eight commits, Add menu to Close on Thursdays. check.sh sits in ~.",
+    "hook": "Riya hands bisect her script. Permission denied, twice.",
+    "code": "git bisect start\ngit bisect bad\ngit bisect good HEAD~7\ngit bisect run ~/check.sh",
+    "fix": "git bisect start\ngit bisect bad\ngit bisect good HEAD~7\ngit bisect run bash ~/check.sh",
+    "output": "status: waiting for both 'good' and 'bad' commits\nstatus: waiting for 'good' commit(s), 'bad' commit known\nBisecting: 3 revisions left to test after this (roughly 2 steps)\n[●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●] Add vada pav\nrunning '/home/riya/check.sh'\n'/home/riya/check.sh': 1: /home/riya/check.sh: Permission denied\n[●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●] Add menu\nrunning '/home/riya/check.sh'\n'/home/riya/check.sh': 1: /home/riya/check.sh: Permission denied\n[●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●] Add vada pav\nerror: bogus exit code 126 for 'good' revision",
+    "explanation": "Named on its own, ~/check.sh needs permission to run, and check.sh hasn't got it. Putting bash in front runs it as a script, no permission needed. chmod +x ~/check.sh would fix it too.",
+    "body": "When the script fails on its first go, Git tries it on the good commit (*Add menu*) to see whether the script itself is broken, then stops. Exit status **126** is the shell's way of saying \"found it, but couldn't run it\": not good, not bad, just bogus.",
+    "quirk": "On a Mac or in Git Bash, the Permission denied line is worded a little differently, but it's the same refusal.",
+    "doodle": "bug"
+  },
+  {
+    "id": "git-bisect-011",
+    "type": "predict",
+    "topic": "bisect",
+    "level": 2,
+    "mood": "arcade",
+    "files": {
+      "check.sh": "grep -q \"samosa 20\" prices.txt\n"
+    },
+    "setup": "mkdir chai-shop\ncd chai-shop\ngit init -q\necho chai > menu.txt\ngit add menu.txt\ngit commit -q -m \"Add menu\"\necho \"chai 15\" > prices.txt\ngit add prices.txt\ngit commit -q -m \"Add prices\"\necho samosa >> menu.txt\necho \"samosa 20\" >> prices.txt\ngit commit -q -a -m \"Add samosa\"\necho \"vada pav\" >> menu.txt\necho \"vada pav 25\" >> prices.txt\ngit commit -q -a -m \"Add vada pav\"\necho lassi >> menu.txt\nprintf 'chai 15\\nsamosa 200\\nvada pav 25\\nlassi 40\\n' > prices.txt\ngit commit -q -a -m \"Add lassi\"\necho \"Open 8 to 8\" > hours.txt\ngit add hours.txt\ngit commit -q -m \"Add opening hours\"\necho \"masala chai\" >> menu.txt\ngit commit -q -a -m \"Add masala chai\"\necho \"Closed on Thursdays\" >> hours.txt\ngit commit -q -a -m \"Close on Thursdays\"\ngit bisect start HEAD HEAD~7 > /dev/null 2>&1",
+    "scene": "chai-shop: eight commits. A bisect is on: bad is now, good is HEAD~7.",
+    "hook": "Boss round: check.sh lost its $. Which commit takes the blame?",
+    "code": "c=~/check.sh\ngit bisect run bash $c | tail -1\ngit bisect view --format=%s",
+    "options": [
+      "bisect found first 'bad' commit\nClose on Thursdays",
+      "bisect found first 'bad' commit\nAdd lassi",
+      "bisect found first 'bad' commit\nAdd masala chai",
+      "bisect found first 'bad' commit\nAdd vada pav"
+    ],
+    "answer": "bisect found first 'bad' commit\nClose on Thursdays",
+    "explanation": "Without $, samosa 200 still contains samosa 20, so every test came back good. The only commit left was the one Riya called bad: Close on Thursdays. A wrong check blames the wrong commit, very confidently.",
+    "body": "Before a long bisect, try the check on a commit you know is bad (`bash ~/check.sh` then `echo $?` on main should print 1) and on one you know is good.",
+    "note": "test the test",
+    "doodle": "game"
+  },
+  {
+    "id": "git-bisect-012",
+    "type": "syntax",
+    "topic": "bisect",
+    "level": 1,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: plant a bad commit, then let bisect find it.",
+    "code": "git init bisect-test\ncd bisect-test\necho \"chai 15\" > menu.txt\ngit add menu.txt\ngit commit -qm \"Add chai\"\necho \"chai 99\" > menu.txt\ngit commit -qam \"Change chai\"\necho \"lassi 40\" >> menu.txt\ngit commit -qam \"Add lassi\"\ngit bisect start HEAD HEAD~2\ngit bisect run grep -q 15 menu.txt\ngit bisect reset",
+    "output": "Initialized empty Git repository in /home/riya/bisect-test/.git/\nBisecting: 0 revisions left to test after this (roughly 0 steps)\n[●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●] Change chai\nrunning 'grep' '-q' '15' 'menu.txt'\n●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●● is the first 'bad' commit\ncommit ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●\nAuthor: Riya Sharma <riya@example.com>\nDate:   Mon Jan 5 10:03:00 2026 +0000\n\n    Change chai\n\n menu.txt | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)\nbisect found first 'bad' commit\nPrevious HEAD position was ●●●●●●● Change chai\nSwitched to branch 'main'",
+    "body": "Open a terminal (Terminal on a Mac, Git Bash on Windows) and type these. `git bisect start HEAD HEAD~2` names bad, then good, in one line. Any command can be the test: here grep itself answers, 0 when it finds 15. Your folder path and dates will differ, and `master` may show instead of `main`.",
+    "doodle": "star"
+  }
+]

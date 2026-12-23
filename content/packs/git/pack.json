@@ -574,6 +574,16 @@
         "gulabi",
         "haldi"
       ]
+    },
+    {
+      "id": "bisect",
+      "title": "git bisect",
+      "order": 57,
+      "colors": [
+        "sindoor",
+        "mint",
+        "cobalt"
+      ]
     }
   ],
   "sprinkleTopics": [
@@ -729,6 +739,7 @@
     "cards/54-reflog.json",
     "cards/55-cherry.json",
     "cards/56-tidy.json",
+    "cards/57-bisect.json",
     "cards/history.json",
     "cards/world.json"
   ]
