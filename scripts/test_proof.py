@@ -101,6 +101,22 @@ class HttpExchanges(unittest.TestCase):
         errors = check(self.quiz(self.RESPONSE.replace("Not Found", "Gone")))
         self.assertTrue(has(errors, "isn't what the server sends"), errors)
 
+    def test_the_json_api_gives_a_price_and_its_proof_reads_it(self):
+        price = card(
+            type="quiz",
+            options=["15", "20"],
+            answer="15",
+            explanation="The API says chai costs 15.",
+            files={
+                "request.txt": "GET /api/price?item=chai HTTP/1.1\nHost: chai.example\n\n",
+                "response.txt": 'HTTP/1.1 200 OK\nContent-Type: application/json\nContent-Length: 30\n\n{"item": "chai", "price": 15}\n',
+            },
+            proof='import json\nfrom netlab import replay\nbody = replay(hide=["Server"]).split("\\n\\n", 1)[1]\nprint(json.loads(body)["price"])',
+        )
+        self.assertEqual(check(price), [])
+        errors = check({**price, "answer": "20"})
+        self.assertTrue(has(errors, "but the card's answer is '20'"), errors)
+
     def test_proofs_only_find_the_helpers_when_the_pack_names_them(self):
         errors = check(self.quiz(self.RESPONSE), helpers=None)
         self.assertTrue(has(errors, "ModuleNotFoundError"), errors)

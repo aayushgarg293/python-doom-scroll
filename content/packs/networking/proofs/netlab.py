@@ -5,7 +5,8 @@ this module; the card's own `code` can't, so what a learner sees always runs on
 its own. Nothing here ships in the app, and nothing here needs the internet:
 every server lives on 127.0.0.1 for the length of one proof.
 
-The chai shop is a real web server (Python's http.server) with a tiny site. A
+The chai shop is a real web server (Python's http.server) with a tiny site
+and a tiny JSON API. A
 card shows a request and the reply in two pretend files, `request.txt` and
 `response.txt`; its proof calls `replay()`, which sends the request to the
 shop over a real TCP connection and checks the reply is exactly the card's.
@@ -15,13 +16,16 @@ and a card may hide more headers to fit, as long as it says so.
 
 from __future__ import annotations
 
+import json
 import socket
 import threading
 from collections.abc import Iterator
 from contextlib import contextmanager
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import parse_qs, urlsplit
 
 TEXT = "text/plain"
+JSON = "application/json"
 
 # The chai shop's pages: path -> (content type, body).
 SITE = {
@@ -30,6 +34,9 @@ SITE = {
 }
 # Old addresses that moved: path -> where it lives now.
 MOVED = {"/old-menu": "/menu"}
+# The shop's API: the same menu as data, for apps. /api/menu gives all of it,
+# /api/price?item=chai one price (or a 404 with an error, as JSON).
+PRICES = {"chai": 15, "samosa": 20}
 
 # Always left out of a reply: it holds the time, so it changes on every run.
 ALWAYS_HIDDEN = ("Date",)
@@ -60,17 +67,31 @@ class ChaiShop(BaseHTTPRequestHandler):
             self.send_header("Content-Length", "0")
             self.end_headers()
             return
-        if self.path not in SITE:
+        status, kind, text = 200, TEXT, ""
+        if self.path in SITE:
+            kind, text = SITE[self.path]
+        elif urlsplit(self.path).path.startswith("/api/"):
+            status, data = self.api()
+            kind, text = JSON, json.dumps(data) + "\n"
+        else:
             self.send_error(404)
             return
-        kind, text = SITE[self.path]
         body = text.encode("utf-8")
-        self.send_response(200)
+        self.send_response(status)
         self.send_header("Content-Type", kind)
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
         if with_body:
             self.wfile.write(body)
+
+    def api(self) -> tuple[int, object]:
+        parts = urlsplit(self.path)
+        if parts.path == "/api/menu":
+            return 200, PRICES
+        item = parse_qs(parts.query).get("item", [""])[0]
+        if parts.path == "/api/price" and item in PRICES:
+            return 200, {"item": item, "price": PRICES[item]}
+        return 404, {"error": "no such item"}
 
     def log_message(self, format: str, *args: object) -> None:
         pass  # a proof prints only its answer
