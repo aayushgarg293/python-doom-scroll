@@ -1,1 +1,372 @@
-[]
+[
+  {
+    "id": "dsa-design-001",
+    "type": "quiz",
+    "topic": "design",
+    "level": 2,
+    "hook": "An interviewer says “design a class.” What do you say first?",
+    "options": [
+      "Its methods, and the Big O each needs",
+      "Nothing yet: start typing the class",
+      "Which Python version you'll use",
+      "A list of tests you'll run later"
+    ],
+    "answer": "Its methods, and the Big O each needs",
+    "explanation": "Saying push, pop and min are all O(1) shows your plan, and lets the interviewer correct you before you've written a line.",
+    "body": "Design questions ask for a small class whose methods must all be fast: a stack that knows its smallest, a queue built from stacks, a cache that forgets the oldest. Say the methods, each one's Big O, then the data that makes it possible. Only then write the code."
+  },
+  {
+    "id": "dsa-design-002",
+    "type": "syntax",
+    "topic": "design",
+    "level": 2,
+    "hook": "A stack that always knows its smallest, without ever searching.",
+    "files": {
+      "stack.py": "items, mins = [], [float(\"inf\")]\ndef push(x):\n    items.append(x)\n    mins.append(min(x, mins[-1]))\ndef pop():\n    mins.pop()\n    return items.pop()\n"
+    },
+    "code": "from stack import push, pop, mins\nfor price in [30, 10, 20]:\n    push(price)\nprint(mins[-1])\npop()\npop()\nprint(mins[-1])",
+    "output": "10\n30",
+    "body": "Design a stack with push, pop and min, all O(1). Searching items for the smallest would be O(n). Instead keep a second stack, `mins`: each push writes down the smallest so far, each pop takes one off both. The top of `mins` is always the answer. It starts with infinity, so the first push has something to beat."
+  },
+  {
+    "id": "dsa-design-003",
+    "type": "trace",
+    "topic": "design",
+    "level": 2,
+    "hook": "Push 5, 2 and 7, then pop twice. Fill in mins.",
+    "note": "0 means pop",
+    "files": {
+      "stack.py": "items, mins = [], [float(\"inf\")]\ndef push(x):\n    items.append(x)\n    mins.append(min(x, mins[-1]))\ndef pop():\n    mins.pop()\n    return items.pop()\n"
+    },
+    "code": "from stack import push, pop, mins\nfor price in [5, 2, 7, 0, 0]:\n    if price:\n        push(price)\n    else:\n        pop()",
+    "watch": [
+      "price",
+      "mins"
+    ],
+    "rows": [
+      [
+        "–",
+        "[inf]"
+      ],
+      [
+        "5",
+        "[inf, 5]"
+      ],
+      [
+        "2",
+        "[inf, 5, 2]"
+      ],
+      [
+        "7",
+        "[inf, 5, 2, 2]"
+      ],
+      [
+        "0",
+        "[inf, 5, 2]"
+      ],
+      [
+        "0",
+        "[inf, 5]"
+      ]
+    ],
+    "blank": [
+      3,
+      1
+    ],
+    "options": [
+      "[inf, 5, 2, 2]",
+      "[inf, 5, 2, 7]",
+      "[inf, 5, 2]",
+      "[inf, 2, 5, 7]"
+    ],
+    "answer": "[inf, 5, 2, 2]",
+    "explanation": "7 isn't smaller than 2, so mins writes 2 again. That copy is what lets popping 7 leave 2 as the minimum, in O(1)."
+  },
+  {
+    "id": "dsa-design-004",
+    "type": "predict",
+    "topic": "design",
+    "level": 2,
+    "hook": "Someone pops the items by hand. What's the minimum now?",
+    "files": {
+      "stack.py": "items, mins = [], [float(\"inf\")]\ndef push(x):\n    items.append(x)\n    mins.append(min(x, mins[-1]))\ndef pop():\n    mins.pop()\n    return items.pop()\n"
+    },
+    "code": "import stack\nstack.push(30)\nstack.push(10)\nstack.items.pop()\nprint(stack.items, stack.mins[-1])",
+    "options": [
+      "[30] 10",
+      "[30] 30",
+      "[10] 30",
+      "Error"
+    ],
+    "answer": "[30] 10",
+    "explanation": "items.pop() skipped mins, so mins still ends in 10, a price that's gone. pop() must take from both stacks, O(1) each."
+  },
+  {
+    "id": "dsa-design-005",
+    "type": "syntax",
+    "topic": "design",
+    "level": 2,
+    "hook": "A fair queue built from two stacks. Nobody jumps the line.",
+    "files": {
+      "twostacks.py": "inbox, outbox = [], []\ndef pour():\n    while inbox:\n        outbox.append(inbox.pop())\ndef pop():\n    if not outbox: pour()\n    return outbox.pop()\n"
+    },
+    "code": "from twostacks import inbox, pop\ninbox.extend([\"Asha\", \"Ravi\"])\nprint(pop())\ninbox.append(\"Meera\")\nprint(pop(), pop())",
+    "output": "Asha\nRavi Meera",
+    "body": "Joining is `inbox.append`, O(1). Leaving pops from `outbox`. When `outbox` is empty, `pour` moves all of `inbox` across, which flips the order so the oldest lands on top. A pour can be slow, but each person is poured only once. Most calls are cheap; the rare slow one is paid for by the cheap ones: **amortised O(1)**."
+  },
+  {
+    "id": "dsa-design-006",
+    "type": "order",
+    "topic": "design",
+    "level": 2,
+    "hook": "Token 103 arrives after the pour. Rebuild the queue's steps.",
+    "code": "inbox, outbox = [], []\ninbox.extend([101, 102])\nwhile inbox:\n    outbox.append(inbox.pop())\ninbox.append(103)\nprint(outbox.pop(), inbox)",
+    "output": "101 [103]",
+    "explanation": "The pour flips 101 and 102 so 101, the oldest, is on top. 103 comes later, so it waits in inbox until outbox runs dry. Each step is O(1) per token."
+  },
+  {
+    "id": "dsa-design-007",
+    "type": "truefalse",
+    "topic": "design",
+    "level": 3,
+    "hook": "Some pops move everyone, yet pops still average O(1) each.",
+    "answer": "True",
+    "explanation": "One pop poured all 1,000 people; the other 999 moved nobody. Most calls are cheap; the rare slow one is paid for by the cheap ones. That's amortised O(1).",
+    "proof": "inbox, outbox = list(range(1000)), []\nmoves = 0\nfor _ in range(1000):\n    if not outbox:\n        while inbox:\n            outbox.append(inbox.pop())\n            moves += 1\n    outbox.pop()\nprint(moves == 1000)",
+    "body": "**Amortised** means averaged over a long run of calls. A single pop can cost O(n), so don't promise every call is fast. Promise that n calls cost O(n) in all, because each person is moved across once, ever. Python's own `list.append` works the same way when the list grows."
+  },
+  {
+    "id": "dsa-design-008",
+    "type": "syntax",
+    "topic": "design",
+    "level": 2,
+    "hook": "Count the visits in the last five minutes, and forget older ones.",
+    "files": {
+      "hits.py": "from collections import deque\nhits = deque()\ndef count(t):\n    old = t - 300\n    while hits and hits[0] <= old:\n        hits.popleft()\n    return len(hits)\n"
+    },
+    "code": "from hits import hits, count\nfor t in [10, 200, 290, 320]:\n    hits.append(t)\nprint(count(320))\nprint(count(600))",
+    "output": "3\n1",
+    "body": "Design a hit counter: a visit at second `t` is `hits.append(t)`, and `count(t)` says how many came in the last 300 seconds. The deque from topic 6 keeps them oldest first, so old ones leave from the front with `popleft`, O(1). Each visit leaves once, so count is amortised O(1), and memory holds only five minutes."
+  },
+  {
+    "id": "dsa-design-009",
+    "type": "predict",
+    "topic": "design",
+    "level": 3,
+    "hook": "A visit exactly five minutes old: still counted, or gone?",
+    "files": {
+      "hits.py": "from collections import deque\nhits = deque()\ndef count(t):\n    old = t - 300\n    while hits and hits[0] <= old:\n        hits.popleft()\n    return len(hits)\n"
+    },
+    "code": "from hits import hits, count\nhits.extend([5, 60, 300, 305])\nprint(count(305), count(605))",
+    "options": [
+      "3 0",
+      "4 1",
+      "3 1",
+      "4 0"
+    ],
+    "answer": "3 0",
+    "explanation": "count drops every hit at or before t − 300: the 5 goes at 305, and everything up to 305 goes at 605. Each popleft is O(1).",
+    "body": "Edges like this are where interviewers poke. Ask: does \"the last 5 minutes\" include a visit at exactly 300 seconds ago? Here it doesn't, because of `<=`. Change it to `<` and the answer becomes 4 1. Either is fine if you say which, out loud."
+  },
+  {
+    "id": "dsa-design-010",
+    "type": "predict",
+    "topic": "design",
+    "series": "lru",
+    "level": 2,
+    "hook": "The warm shelf is full. Which dish should go?",
+    "code": "shelf = [\"tea\", \"dal\", \"roti\"]\nfor order in [\"dal\", \"tea\"]:\n    shelf.remove(order)\n    shelf.append(order)\nprint(\"Drop:\", shelf[0])",
+    "options": [
+      "Drop: roti",
+      "Drop: tea",
+      "Drop: dal",
+      "Error"
+    ],
+    "answer": "Drop: roti",
+    "explanation": "Each order moves its dish to the back: dal, then tea. Roti was used longest ago, so it's at the front, next to go.",
+    "body": "A **cache** keeps a few answers close so you needn't fetch them again; when it's full, one must go. **Least recently used** (LRU) drops the one whose last use was longest ago. Interviewers ask for an LRU cache with `get` and `put` both O(1). This list's `remove` is O(n), so the next parts fix that."
+  },
+  {
+    "id": "dsa-design-011",
+    "type": "predict",
+    "topic": "design",
+    "series": "lru",
+    "level": 2,
+    "hook": "Tea is read, then repriced. Does the dict move it?",
+    "code": "cache = {\"tea\": 8, \"dal\": 30}\nprice = cache[\"tea\"]\ncache[\"tea\"] = 9\nprint(list(cache))",
+    "options": [
+      "['tea', 'dal']",
+      "['dal', 'tea']",
+      "['dal']",
+      "Error"
+    ],
+    "answer": "['tea', 'dal']",
+    "explanation": "A dict keeps keys in the order they were first added. Reading or changing a value leaves the key in place, so tea still looks oldest.",
+    "body": "A plain dict gets a price in O(1), but it can't tell which dish was used longest ago: dal is, yet tea sits at the front. Searching for the oldest use each time would be O(n). What's missing is an order that changes on every use."
+  },
+  {
+    "id": "dsa-design-012",
+    "type": "syntax",
+    "topic": "design",
+    "series": "lru",
+    "level": 2,
+    "hook": "One extra line, and tea moves to the back.",
+    "code": "import collections\ncache = collections.OrderedDict()\ncache[\"tea\"] = 8\ncache[\"dal\"] = 30\ncache.move_to_end(\"tea\")\nprint(list(cache))",
+    "added": [
+      1,
+      2,
+      5
+    ],
+    "output": "['dal', 'tea']",
+    "body": "`collections.OrderedDict` is a dict that can reorder its keys. `move_to_end(key)` sends a key to the back in O(1). Call it on every get and every put, and the front always holds the least recently used key: here dal."
+  },
+  {
+    "id": "dsa-design-013",
+    "type": "bug",
+    "topic": "design",
+    "series": "lru",
+    "level": 2,
+    "hook": "Roti was just added, and roti is the one thrown out.",
+    "code": "import collections\ncache = collections.OrderedDict()\ncache[\"tea\"] = 8\ncache[\"dal\"] = 30\ncache[\"roti\"] = 15\ncache.popitem()\nprint(list(cache))",
+    "fix": "import collections\ncache = collections.OrderedDict()\ncache[\"tea\"] = 8\ncache[\"dal\"] = 30\ncache[\"roti\"] = 15\ncache.popitem(last=False)\nprint(list(cache))",
+    "output": "['tea', 'dal']",
+    "explanation": "popitem() takes from the back, where the newest key just landed. popitem(last=False) takes from the front, the least recently used: tea. Both are O(1).",
+    "body": "An LRU cache that drops its newest item keeps the old dishes forever and forgets each new one at once. In an OrderedDict the back is the newest and the front the oldest, so evict with `last=False`."
+  },
+  {
+    "id": "dsa-design-014",
+    "type": "syntax",
+    "topic": "design",
+    "series": "lru",
+    "level": 2,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: the whole LRU cache, as one small class.",
+    "files": {
+      "test_lru.py": "from main import LRU\ndef test_get_counts_as_a_use():\n    cache = LRU(tea=10, dal=30)\n    cache.get(\"tea\")\n    cache.put(\"roti\", 15)\n    want = [\"tea\", \"roti\"]\n    assert list(cache) == want\n"
+    },
+    "code": "from collections import (\n    OrderedDict)\nclass LRU(OrderedDict):\n    size = 2\n    def get(self, key):\n        self.move_to_end(key)\n        return self[key]\n    def put(self, key, value):\n        self[key] = value\n        self.move_to_end(key)\n        if len(self) > self.size:\n            self.popitem(False)",
+    "pytest": "1 passed",
+    "body": "Now write it in a real file, with the test beside it. `class LRU(OrderedDict)` makes the cache an OrderedDict with two new methods, so `self` is the cache. `popitem(False)` is `last=False`. get and put are both O(1). Interviewers often want -1 for a missing key: add that check to get."
+  },
+  {
+    "id": "dsa-design-015",
+    "type": "bug",
+    "topic": "design",
+    "level": 3,
+    "hook": "Tea was just asked for. So why is tea dropped?",
+    "files": {
+      "stall.py": "import collections\ncache = collections.OrderedDict()\ncache[\"tea\"] = 8\ncache[\"dal\"] = 30\n"
+    },
+    "code": "from stall import cache\ndef get(dish):\n    cache[dish] = cache[dish]\n    return cache[dish]\nget(\"tea\")\nprint(cache.popitem(last=False))",
+    "fix": "from stall import cache\ndef get(dish):\n    cache.move_to_end(dish)\n    return cache[dish]\nget(\"tea\")\nprint(cache.popitem(last=False))",
+    "output": "('tea', 8)",
+    "explanation": "Writing a key that's already there keeps its place, so tea still looked oldest. move_to_end marks the use, in O(1), so dal goes instead.",
+    "body": "A get is a use too, not just a put. Forget that, and a dish asked for every minute can still be thrown out."
+  },
+  {
+    "id": "dsa-design-016",
+    "type": "order",
+    "topic": "design",
+    "level": 3,
+    "hook": "Tea was just used, roti is new. Rebuild it so dal goes.",
+    "files": {
+      "stall.py": "import collections\ncache = collections.OrderedDict()\ncache[\"tea\"] = 8\ncache[\"dal\"] = 30\n"
+    },
+    "code": "from stall import cache\ncache.move_to_end(\"tea\")\ncache[\"roti\"] = 15\nif len(cache) > 2:\n    cache.popitem(last=False)\nprint(list(cache))",
+    "output": "['tea', 'roti']",
+    "explanation": "Mark tea's use first, add roti, then evict from the front once the cache is over its size of 2. Each step is O(1)."
+  },
+  {
+    "id": "dsa-design-017",
+    "type": "quiz",
+    "topic": "design",
+    "level": 3,
+    "hook": "No OrderedDict allowed. What do you build the cache from?",
+    "options": [
+      "A dict plus a doubly linked list",
+      "A dict plus a sorted list",
+      "Two dicts, one for each order",
+      "One list, searched on every call"
+    ],
+    "answer": "A dict plus a doubly linked list",
+    "explanation": "The dict finds a key's node in O(1); the node's two arrows let you unhook it and move it to the back in O(1).",
+    "body": "A **doubly linked list** is topic 7's chain with arrows both ways. Each node holds a key, a value, `prev` and `next`; the dict maps keys to nodes. A get unhooks its node and relinks it at the back. A put adds at the back; when full, it unhooks the front node and deletes its key."
+  },
+  {
+    "id": "dsa-design-018",
+    "type": "syntax",
+    "topic": "design",
+    "level": 2,
+    "hook": "Python has this cache built in. It's one line on top.",
+    "code": "from functools import lru_cache\n@lru_cache(maxsize=2)\ndef fare(km):\n    print(\"work out\", km)\n    return 10 + 5 * km\nfor km in [3, 8, 3, 12, 8]:\n    fare(km)",
+    "output": "work out 3\nwork out 8\nwork out 12\nwork out 8",
+    "body": "`@lru_cache(maxsize=2)` from `functools` wraps a function in the LRU cache from the series: it keeps the answers for the last 2 inputs. The second 3 came straight from the cache. Then 12 pushed out 8, the least recently used, so 8 was worked out again. Use it in real code; write the class in interviews."
+  },
+  {
+    "id": "dsa-design-019",
+    "type": "truefalse",
+    "topic": "design",
+    "level": 2,
+    "hook": "@cache is just @lru_cache that never forgets anything.",
+    "answer": "True",
+    "explanation": "@cache is lru_cache(maxsize=None): no limit, so nothing is evicted. Fine for a memo; on a long-running server, a size limit stops memory growing forever.",
+    "proof": "from functools import cache\n@cache\ndef fare(km):\n    return 10 + 5 * km\nsize = fare.cache_parameters()[\"maxsize\"]\nprint(size is None)"
+  },
+  {
+    "id": "dsa-design-020",
+    "type": "trace",
+    "topic": "design",
+    "level": 3,
+    "mood": "arcade",
+    "hook": "Boss level: two slots, five calls. Which page gets pushed out?",
+    "note": "1 was used again",
+    "files": {
+      "lru.py": "import collections\ncache = collections.OrderedDict()\ndef use(page):\n    cache[page] = True\n    cache.move_to_end(page)\n    if len(cache) > 2:\n        cache.popitem(last=False)\n"
+    },
+    "code": "from lru import cache, use\nfor page in [1, 2, 1, 3, 2]:\n    use(page)\n    kept = list(cache)",
+    "watch": [
+      "page",
+      "kept"
+    ],
+    "rows": [
+      [
+        "–",
+        "–"
+      ],
+      [
+        "1",
+        "[1]"
+      ],
+      [
+        "2",
+        "[1, 2]"
+      ],
+      [
+        "1",
+        "[2, 1]"
+      ],
+      [
+        "3",
+        "[1, 3]"
+      ],
+      [
+        "2",
+        "[3, 2]"
+      ]
+    ],
+    "blank": [
+      4,
+      1
+    ],
+    "options": [
+      "[1, 3]",
+      "[2, 3]",
+      "[3, 1]",
+      "[1, 2]"
+    ],
+    "answer": "[1, 3]",
+    "explanation": "Using 1 again moved it to the back, so 2 became the least recently used. Page 3 pushes out 2, not 1. Every call is O(1)."
+  }
+]

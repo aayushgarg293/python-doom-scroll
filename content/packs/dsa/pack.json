@@ -387,6 +387,10 @@
     {
       "id": "stairs",
       "title": "Climbing stairs"
+    },
+    {
+      "id": "lru",
+      "title": "LRU cache"
     }
   ]
 }
