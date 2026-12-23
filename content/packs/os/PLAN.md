@@ -3,13 +3,13 @@
 The map for the OS pack, a pack of its own in the same app. The writers work
 from this file, so change it here first.
 
-**Status:** all six waves are written and the pack is in the app (it's in
-`content/packs/index.ts`, so the pack picker shows it). A polish pass followed:
-four reviewers read the whole pack for wrong claims, terms used before they're
+**Status:** seven waves are written (431 cards) and the pack is in the app (it's in
+`content/packs/index.ts`, so the pack picker shows it). After wave 6 a polish pass
+had four reviewers read the whole pack for wrong claims, terms used before they're
 taught, repeats and giveaways; their fixes are in, and five repeated cards were
-dropped. Options were also spread so the right answer sits evenly in each slot
-(the app shows options in stored order; 152 of 166 had it first). Pictures now
-shrink to fit their box on narrow phones.
+dropped. The app now mixes the order options are shown in (`shownOptions`), and
+pictures shrink to fit their box on narrow phones. Wave 7 added Files on disk,
+Devices & I/O, the Save series and Virtual machines & containers.
 
 ## Who it's for
 
@@ -437,16 +437,18 @@ About 270 topic cards + about 55 facts ≈ 325 cards.
 | 4 | 7 Memory | 36 + 7 facts | |
 | 5 | 8 Concurrency, 9 System calls | 48 + 10 facts | |
 | 6 | 10 Boot, 11 Environment, 12 Series | 46 + 10 facts | add the pack to `content/packs/index.ts` |
-| 7 (proposed) | Files on disk, Devices, Save series, VMs & containers | 54 + 6 facts | `sim/disk.py`, refuse inode numbers |
+| 7 | 12 Files on disk, 13 Devices, 14 Save series, 15 VMs & containers (runpy moves to 16) | 59 + 7 facts | `sim/disk.py`; oscheck allows `stat -c %h` and /dev/zero, /dev/urandom, refuses inode numbers |
 
 Each wave: one writer per topic, each editing only its own card file
 (`cards/NN-topic.json`, ids `os-<topic>-NNN`); every card reviewed; one commit
 per topic; `python3 scripts/verify_cards.py --pack os` and the whole checker
 green before every push.
 
-## Wave 7 (proposed): files on disk, devices, virtual machines
+## Wave 7: files on disk, devices, virtual machines
 
-Status: **plan, waiting for Aayush's OK.** About 60 cards. Networking stays out:
+Status: **written** (24 + 16 + 6 + 13 cards, 7 facts). The outline below is the
+approved plan; the cards follow it, with `stat -c %N` in place of `readlink`
+(the checker refuses readlink's machine-dependent paths). Networking stays out:
 the Networking pack (another branch) has it, "Type a URL, press Enter" included.
 
 New topics go before the `runpy` series, so it stays the pack's finale. Topic
