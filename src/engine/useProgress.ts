@@ -2,7 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState } from 'react-native';
 
-import { dayKey, emptyProgress, markSeen, parseProgress, recordAnswer, touchStreak, type PackProgress } from './progress';
+import { dayKey, emptyProgress, markSeen, parseProgress, recordAnswer, recordRoundAnswer, touchStreak, type PackProgress } from './progress';
 import type { Card } from './types';
 
 const SAVE_DELAY_MS = 400;
@@ -77,8 +77,10 @@ export function useProgress(packId: string) {
     [update],
   );
   const answer = useCallback((card: Card, chosen: string) => update((p) => recordAnswer(p, card, chosen)), [update]);
+  // In a round: a right answer to a card once answered wrong marks it as fixed.
+  const roundAnswer = useCallback((card: Card, chosen: string) => update((p) => recordRoundAnswer(p, card, chosen)), [update]);
   // A reset wipes answers but keeps the streak: it counts days of use, not scores.
   const reset = useCallback(() => update((p) => ({ ...emptyProgress(), streak: p.streak })), [update]);
 
-  return { progress, loaded, resumeCardId, seen, answer, reset };
+  return { progress, loaded, resumeCardId, seen, answer, roundAnswer, reset };
 }

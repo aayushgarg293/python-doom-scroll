@@ -1,5 +1,5 @@
 import { buildFeed } from './feed';
-import { bestRound, type RoundRecord } from './mock';
+import { bestRound, mistakeCards, type RoundRecord } from './mock';
 import { stats, type PackProgress } from './progress';
 import type { Pack } from './types';
 
@@ -15,6 +15,8 @@ export interface PackSummary {
   correct: number;
   /** The best mock round so far, if the pack has rounds and one was played. */
   bestRound?: RoundRecord;
+  /** Cards answered wrong and not yet put right. */
+  mistakes: number;
 }
 
 export function summarize(pack: Pack, progress: PackProgress, rounds: RoundRecord[] = []): PackSummary {
@@ -34,6 +36,7 @@ export function summarize(pack: Pack, progress: PackProgress, rounds: RoundRecor
     answered: counts.answered,
     correct: counts.correct,
     bestRound: bestRound(rounds),
+    mistakes: mistakeCards(pack, progress).length,
   };
 }
 

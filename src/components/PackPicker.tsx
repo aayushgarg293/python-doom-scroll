@@ -4,10 +4,11 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { buildFeed } from '../engine/feed';
-import { mockSettings } from '../engine/mock';
+import { MISTAKES_MIN, mockSettings } from '../engine/mock';
 import { tokenizeLine } from '../engine/highlight';
 import { packColors, type PackSummary } from '../engine/summary';
 import type { Pack } from '../engine/types';
+import type { RoundMode } from './MockRound';
 import { usePackSummaries } from '../engine/usePackSummaries';
 import palette from '../palette.json';
 import { cream, FALLBACK_COLORS, fonts, ink, paletteHex, skinFor } from '../theme';
@@ -20,7 +21,14 @@ const TILT = ['-1.2deg', '1deg', '-0.8deg', '1.2deg'];
 const textOn = (key: string) => ((palette as Record<string, { text: string }>)[key]?.text === 'dark' ? ink : cream);
 
 /** The first screen when the app has more than one pack: one big poster per pack, in its own colours. */
-export function PackPicker({ packs, onPick, onMock }: { packs: Pack[]; onPick: (pack: Pack) => void; onMock?: (pack: Pack) => void }) {
+interface PickerProps {
+  packs: Pack[];
+  onPick: (pack: Pack) => void;
+  /** Opens a mock round or a mistakes round, for a pack that has rounds. */
+  onRound?: (pack: Pack, mode: RoundMode) => void;
+}
+
+export function PackPicker({ packs, onPick, onRound }: PickerProps) {
   const insets = useSafeAreaInsets();
   const summaries = usePackSummaries(packs);
   return (
@@ -37,7 +45,7 @@ export function PackPicker({ packs, onPick, onMock }: { packs: Pack[]; onPick: (
             index={i}
             summary={summaries[pack.manifest.id]}
             onPress={() => onPick(pack)}
-            onMock={onMock && mockSettings(pack) ? () => onMock(pack) : undefined}
+            onRound={onRound && mockSettings(pack) ? (mode) => onRound(pack, mode) : undefined}
           />
         ))}
       </ScrollView>
@@ -50,11 +58,11 @@ interface PosterProps {
   index: number;
   summary?: PackSummary;
   onPress: () => void;
-  /** Starts a mock round, for a pack that has them. */
-  onMock?: () => void;
+  /** Starts a mock round or a mistakes round, for a pack that has rounds. */
+  onRound?: (mode: RoundMode) => void;
 }
 
-function PackPoster({ pack, index, summary, onPress, onMock }: PosterProps) {
+function PackPoster({ pack, index, summary, onPress, onRound }: PosterProps) {
   const [main, second = main, third = second] = packColors(pack, FALLBACK_COLORS);
   const fg = textOn(main!);
   const skin = skinFor(undefined, main!);
@@ -65,6 +73,7 @@ function PackPoster({ pack, index, summary, onPress, onMock }: PosterProps) {
   const { name, tagline, runner } = pack.manifest;
   const mock = mockSettings(pack);
   const best = summary?.bestRound;
+  const mistakes = summary?.mistakes ?? 0;
 
   return (
     <Pressable
@@ -119,9 +128,9 @@ function PackPoster({ pack, index, summary, onPress, onMock }: PosterProps) {
           <Text style={[styles.goText, { color: textOn(third!) }]}>{started ? 'Continue →' : 'Start →'}</Text>
         </View>
       </View>
-      {onMock ? (
+      {onRound ? (
         <Pressable
-          onPress={onMock}
+          onPress={() => onRound('mock')}
           hitSlop={6}
           accessibilityRole="button"
           accessibilityLabel={`Mock round: ${mock!.cards} cards in ${mock!.minutes} minutes${best ? `, best ${best.correct} of ${best.total}` : ''}`}
@@ -131,6 +140,18 @@ function PackPoster({ pack, index, summary, onPress, onMock }: PosterProps) {
           <Text style={[styles.mockBest, { color: fg }]}>
             {best ? `best ${best.correct} of ${best.total}` : `${mock!.cards} cards, ${mock!.minutes} min`}
           </Text>
+        </Pressable>
+      ) : null}
+      {onRound && mistakes >= MISTAKES_MIN ? (
+        <Pressable
+          onPress={() => onRound('mistakes')}
+          hitSlop={6}
+          accessibilityRole="button"
+          accessibilityLabel={`Redo my mistakes: ${mistakes} cards answered wrong`}
+          style={({ pressed }) => [styles.mock, styles.mistakes, { borderColor: fg }, pressed && styles.mockPressed]}
+        >
+          <Text style={[styles.mockText, { color: fg }]}>Redo my mistakes →</Text>
+          <Text style={[styles.mockBest, { color: fg }]}>{`${mistakes} to fix`}</Text>
         </Pressable>
       ) : null}
     </Pressable>
@@ -178,6 +199,7 @@ const styles = StyleSheet.create({
     minHeight: 46,
   },
   mockPressed: { opacity: 0.7 },
+  mistakes: { marginTop: 10 },
   mockText: { flexShrink: 1, fontFamily: fonts.display, fontSize: 16 },
   mockBest: { fontFamily: fonts.hand, fontSize: 17 },
 });

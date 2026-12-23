@@ -8,6 +8,8 @@ export interface CardProgress {
   chosen?: string;
   correct?: boolean;
   answeredAt?: number;
+  /** When a wrong first answer was put right in a round; the card then leaves the mistakes list. */
+  fixedAt?: number;
 }
 
 export interface PackProgress {
@@ -67,6 +69,19 @@ export function recordAnswer(progress: PackProgress, card: Card, chosen: string,
       [card.id]: { ...current, seen: true, chosen, correct: chosen === answerOf(card), answeredAt: now },
     },
   };
+}
+
+/**
+ * An answer given in a round: recorded like any first answer, and if the card
+ * was answered wrong before and is right now, marked as fixed. The first
+ * answer stays as it was.
+ */
+export function recordRoundAnswer(progress: PackProgress, card: Card, chosen: string, now = Date.now()): PackProgress {
+  const after = recordAnswer(progress, card, chosen, now);
+  const current = after.cards[card.id];
+  if (after !== progress || !current || current.correct !== false || current.fixedAt !== undefined) return after;
+  if (chosen !== answerOf(card)) return after;
+  return { ...after, cards: { ...after.cards, [card.id]: { ...current, fixedAt: now } } };
 }
 
 export interface ProgressStats {

@@ -10,7 +10,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { packs } from './content/packs';
 import { FeedScreen } from './src/components/FeedScreen';
-import { MockRound } from './src/components/MockRound';
+import { MockRound, type RoundMode } from './src/components/MockRound';
 import { PackPicker } from './src/components/PackPicker';
 import type { Pack } from './src/engine/types';
 import { colors } from './src/theme';
@@ -34,8 +34,9 @@ export default function App() {
   // The app opens on the pack picker; with a single pack, straight on its feed.
   const single = packs.length === 1 ? packs[0] : undefined;
   const [open, setOpen] = useState<Pack | undefined>(single);
-  // A mock round of a pack, opened from its poster on the picker.
-  const [round, setRound] = useState<Pack | undefined>(undefined);
+  // A mock round or a mistakes round of a pack, opened from its poster on the picker.
+  const [round, setRound] = useState<{ pack: Pack; mode: RoundMode } | undefined>(undefined);
+  const openRound = useCallback((pack: Pack, mode: RoundMode) => setRound({ pack, mode }), []);
   const backToPicker = useCallback(() => {
     setOpen(undefined);
     setRound(undefined);
@@ -45,12 +46,12 @@ export default function App() {
     <SafeAreaProvider>
       <View style={{ flex: 1, backgroundColor: colors.background }}>
         {!fontsLoaded ? null : round ? (
-          <MockRound key={round.manifest.id} pack={round} onExit={backToPicker} />
+          <MockRound key={round.pack.manifest.id} pack={round.pack} mode={round.mode} onExit={backToPicker} />
         ) : open ? (
           // Keyed by pack, so each pack loads its own progress and resume point.
           <FeedScreen key={open.manifest.id} pack={open} onExit={single ? undefined : backToPicker} />
         ) : (
-          <PackPicker packs={packs} onPick={setOpen} onMock={setRound} />
+          <PackPicker packs={packs} onPick={setOpen} onRound={openRound} />
         )}
       </View>
     </SafeAreaProvider>

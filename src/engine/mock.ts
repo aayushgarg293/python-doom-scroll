@@ -14,6 +14,12 @@ export const ROUND_TYPES: ReadonlySet<CardType> = new Set<CardType>(['predict', 
 /** Cards from one topic in a round, unless the reachable topics run short. */
 const PER_TOPIC = 2;
 
+/** Wrong answers a pack needs before its poster offers a mistakes round. */
+export const MISTAKES_MIN = 3;
+
+/** Cards in one mistakes round. */
+export const MISTAKES_MAX = 10;
+
 /** Rounds kept on the phone per pack. */
 export const ROUNDS_KEPT = 10;
 
@@ -71,7 +77,7 @@ export function drawRound(pack: Pack, progress: PackProgress, count: number, ran
     .map((card) => ({ card, key: random() }))
     .sort((a, b) => a.key - b.key)
     .map((x) => x.card);
-  const needsWork = (c: Card) => progress.cards[c.id]?.correct !== true;
+  const needsWork = (c: Card) => progress.cards[c.id]?.correct !== true && progress.cards[c.id]?.fixedAt === undefined;
   const ordered = [...shuffled.filter(needsWork), ...shuffled.filter((c) => !needsWork(c))];
 
   const picked: Card[] = [];
@@ -88,6 +94,18 @@ export function drawRound(pack: Pack, progress: PackProgress, count: number, ran
     if (!picked.includes(card)) picked.push(card);
   }
   return picked.sort((a, b) => a.level - b.level || (feedPlace.get(a.id) ?? 0) - (feedPlace.get(b.id) ?? 0));
+}
+
+/**
+ * The cards answered wrong and not yet put right, oldest mistake first: what
+ * a mistakes round asks. Series parts count too, since a mistake is a mistake.
+ */
+export function mistakeCards(pack: Pack, progress: PackProgress): Card[] {
+  const feedPlace = new Map(buildFeed(pack).map((c, i) => [c.id, i]));
+  const at = (c: Card) => progress.cards[c.id]?.answeredAt ?? 0;
+  return pack.cards
+    .filter((c) => ROUND_TYPES.has(c.type) && progress.cards[c.id]?.correct === false && progress.cards[c.id]?.fixedAt === undefined)
+    .sort((a, b) => at(a) - at(b) || (feedPlace.get(a.id) ?? 0) - (feedPlace.get(b.id) ?? 0));
 }
 
 export type RoundResult = 'right' | 'wrong' | 'skipped';

@@ -5,6 +5,7 @@ import {
   clockText,
   drawRound,
   durationText,
+  mistakeCards,
   mockSettings,
   parseRounds,
   reachedTopics,
@@ -13,7 +14,7 @@ import {
   ROUNDS_KEPT,
   type RoundRecord,
 } from '../mock';
-import { emptyProgress, type PackProgress } from '../progress';
+import { emptyProgress, recordRoundAnswer, type PackProgress } from '../progress';
 import type { Card, Pack } from '../types';
 
 const quiz = (id: string, topic: string, level = 1, extra: Partial<Card> = {}): Card => ({
@@ -187,6 +188,53 @@ describe('packs with rounds', () => {
       const settings = mockSettings(p);
       if (!settings) continue;
       expect(drawRound(p, emptyProgress(), settings.cards, seeded(5))).toHaveLength(settings.cards);
+    }
+  });
+});
+
+describe('mistakes', () => {
+  const wrong = (at: number) => ({ seen: true, chosen: 'b', correct: false, answeredAt: at });
+
+  it('lists cards answered wrong and not yet fixed, oldest mistake first', () => {
+    const progress = seenAll([], {
+      '2a': wrong(30),
+      '1a': wrong(20),
+      '1b': { seen: true, chosen: 'a', correct: true, answeredAt: 10 },
+      '3a': { ...wrong(5), fixedAt: 40 },
+      '3b': wrong(25),
+    });
+    expect(mistakeCards(pack(many), progress).map((c) => c.id)).toEqual(['1a', '3b', '2a']);
+  });
+
+  it('counts series parts too, but not cards you only read', () => {
+    const cards = [quiz('part', 'one', 1, { series: 'game' }), { id: 'f', type: 'fact', topic: 'one', level: 1, hook: 'f', body: 'b' } as Card];
+    const progress = seenAll([], { part: wrong(1), f: wrong(2) });
+    expect(mistakeCards(pack(cards), progress).map((c) => c.id)).toEqual(['part']);
+  });
+
+  it('are fixed by a right answer in a round, keeping the first answer', () => {
+    const card = quiz('1a', 'one');
+    const before = seenAll([], { '1a': wrong(5) });
+    const missed = recordRoundAnswer(before, card, 'b', 50);
+    expect(missed.cards['1a']!.fixedAt).toBeUndefined();
+    const fixed = recordRoundAnswer(before, card, 'a', 60);
+    expect(fixed.cards['1a']).toEqual({ ...wrong(5), fixedAt: 60 });
+    expect(mistakeCards(pack(many), fixed)).toEqual([]);
+    // Fixed once, it stays fixed.
+    expect(recordRoundAnswer(fixed, card, 'a', 90)).toBe(fixed);
+  });
+
+  it('record a first answer like the feed does when the card is new', () => {
+    const card = quiz('1a', 'one');
+    expect(recordRoundAnswer(emptyProgress(), card, 'b', 7).cards['1a']).toEqual(wrong(7));
+    expect(recordRoundAnswer(emptyProgress(), card, 'a', 7).cards['1a']!.correct).toBe(true);
+  });
+
+  it('drop out of the mock round once fixed', () => {
+    const progress = seenAll(['1a'], { '1a': { ...wrong(1), fixedAt: 2 }, '1b': wrong(3) });
+    for (let seed = 1; seed < 20; seed++) {
+      const ids = drawRound(pack(many.slice(0, 4)), progress, 3, seeded(seed)).map((c) => c.id);
+      expect(ids).not.toContain('1a');
     }
   });
 });
