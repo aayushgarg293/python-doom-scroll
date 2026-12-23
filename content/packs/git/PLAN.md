@@ -21,14 +21,16 @@ remote branches, rebase) and 6 facts; wave 9 is written: topics 42–44
 (33 cards: good habits, GitHub around Git, and the 8-part fork series)
 and 6 facts. **Stage 2 is done: the pack has 645 cards.** Stage 3
 (topics 45–60: scripts that think, then Git rescue and power tools) is
-under way: wave 10 is written (topics 45–49, 68 cards: for, if and tests,
-while and counting, cut/tr/sed, diff and tar) and 6 facts, so the pack has
-719 cards. Wave 11 is next: environment, permissions, processes, the
-tidy-up series. The pack is in the app: the picker shows it, cards draw the `$ `
+under way. Wave 10 (topics 45–49, 68 cards: for, if and tests, while and
+counting, cut/tr/sed, diff and tar) and wave 11 (topics 50–53, 44 cards:
+the environment, permissions, programs that run, the "Close up the shop"
+series) are written, each with 6 facts, so the pack has 775 cards and part
+5 is done. Wave 12 is next: Git rescue (reflog, cherry-pick, tidying
+commits, bisect). The pack is in the app: the picker shows it, cards draw the `$ `
 prompt, the starting point ("STARTING POINT" above the code) and, where a
 card shows ●●●●●●●, the pack's `maskNote`.
 
-Lessons from waves 1–10, for the next writers:
+Lessons from waves 1–11, for the next writers:
 - Check with the Git CI uses (2.56.1 in December 2026). Messages and date
   formats change between versions: 2.43 and 2.56 already differ. The checker
   prints the version it ran with.
@@ -164,6 +166,12 @@ Lessons from waves 1–10, for the next writers:
 - The checker refuses an unfinished if/for/while (a terminal waits at
   `>`) and a syntax error that isn't the last line. `sed 's/ /-/'` trips
   the absolute-path rule (a `/` after a space): use `tr ' ' -`.
+- `files` names are plain (no `.env`): make dotfiles in a hidden `setup`
+  with a `scene`. A `files` note holds at most 6 lines; a longer script
+  goes in the setup, shown with `head`.
+- Background jobs: typed `&` prints a process number that changes every
+  run, so job cards run their `&` lines inside a script (`bash x.sh`),
+  which prints no job line, and end it with a `kill`.
 - A topic id can be a TypeScript reserved word (`while`); its import in
   index.ts then needs another name (`whileLoops`).
 - Keys (Tab, arrows, Ctrl+C, q in `man`) can't run on a card: teach them
@@ -1192,7 +1200,7 @@ grows to about **825 cards**.
 | 8 | Git 37–41: stash, looking back, tags, fetch, rebase | ~54 + 6 facts |
 | 9 | Git 42–44: good habits, GitHub, the first contribution | ~28 + 6 facts |
 | 10 | Checker lints for stage 3; setup `shop-week`; terminal 45–49: for, if, while, cut/tr/sed, diff/tar (written: 68 + 6 facts) | ~58 + 6 facts |
-| 11 | Terminal 50–53: environment, permissions, processes, the tidy-up series | ~36 + 6 facts |
+| 11 | Terminal 50–53: environment, permissions, processes, the tidy-up series (written: 44 + 6 facts) | ~36 + 6 facts |
 | 12 | Setup `shop-history`; Git 54–57: reflog, cherry-pick, tidying commits, bisect | ~38 + 6 facts |
 | 13 | Git 58–60: hooks, config and aliases, the broken-prices series | ~22 + 6 facts |
 
