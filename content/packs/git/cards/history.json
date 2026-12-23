@@ -393,5 +393,45 @@
     "doodle": "squiggle",
     "hook": "Unix's clock first started counting on New Year's Day 1971.",
     "body": "Computers keep time by counting up from a starting moment. Unix's first manual, from November 1971, counted sixtieths of a second from 1 January 1971, and admitted the count would fill up in about two and a half years. So Unix soon switched to seconds from 1 January 1970, the **Unix epoch**. Most computers still count from there."
+  },
+  {
+    "id": "git-history-043",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "note": "four commands became one",
+    "doodle": "bug",
+    "hook": "Git's bug-hunting command is almost as old as Git itself.",
+    "body": "On 30 July 2005, less than four months after Git's first commit, Linus Torvalds posted a patch titled \"Making it easier to find which change introduced a bug\". It became `git bisect`. His version came as four separate commands. Junio Hamano reworked it into one command with parts, like `start`, `good`, `bad` and `reset`, the ones you type today."
+  },
+  {
+    "id": "git-history-044",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "note": "exit 0 means good",
+    "doodle": "rocket",
+    "hook": "One developer's bisect script started computers, then beeped for help.",
+    "body": "`git bisect run` hands each test to a script: exit status 0 means good, most other numbers mean bad. Bill Lear suggested it in 2007, and Christian Couder built it for Git 1.5.1. Linux developer Ingo Molnar's script built Linux and started a test machine with each version. No start within 10 minutes meant bad, and a beep called him."
+  },
+  {
+    "id": "git-history-045",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "note": "check the middle",
+    "doodle": "question",
+    "hook": "Halving a list sounds easy. Most expert programmers got it wrong.",
+    "body": "`git bisect` uses **binary search**: check the middle, throw half away, repeat. In *Programming Pearls*, Jon Bentley wrote that only about one in ten professional programmers he asked got it right. In 2006, Joshua Bloch showed that the book's version, and one he wrote for Java, broke on huge lists: `(low + high) / 2` could grow too big."
+  },
+  {
+    "id": "git-history-046",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "note": "squish didn't make it",
+    "doodle": "squiggle",
+    "hook": "Fold, squish or rollup? How fixup got its name.",
+    "body": "In `git rebase -i`, **squash** melts a commit into the one before and asks you to edit both messages into one. In June 2009, someone on Git's mailing list asked for a version that keeps the first message. Ideas included fold, squish and rollup. Junio Hamano, Git's maintainer, suggested **fixup**, which arrived in Git 1.7.0 in February 2010."
   }
 ]

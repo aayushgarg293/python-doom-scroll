@@ -308,5 +308,25 @@
     "doodle": "bug",
     "hook": "On 19 January 2038, some older computers' clocks run out.",
     "body": "Unix time counts seconds since 1 January 1970. Many older systems keep that count in a number 32 binary digits (**bits**) long, with room for about 2.1 billion seconds. It fills up at 03:14:07 UTC on 19 January 2038, and one second later wraps round to 1901. Newer systems use 64 bits, but old devices linger."
+  },
+  {
+    "id": "git-world-034",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "note": "only the best ones",
+    "doodle": "heart",
+    "hook": "Cherry-picking meant choosing the best long before Git borrowed it.",
+    "body": "To **cherry-pick** is to take only the bits you want, like picking just the best cherries off a tree. Dictionaries find the phrase in print from around the 1960s. Git has had `git cherry-pick` since its first summer, 2005: it copies one commit you choose onto your branch and leaves the rest of that commit's branch behind."
+  },
+  {
+    "id": "git-world-035",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "note": "it knows the time",
+    "doodle": "squiggle",
+    "hook": "Ask Git where your branch was yesterday. It remembers.",
+    "body": "Besides `HEAD@{2}`, the reflog understands time: `git show main@{yesterday}` shows where `main` pointed a day ago, and `HEAD@{5.minutes.ago}` works too. The reflog arrived in Git 1.4.0, in June 2006, building on patches by Shawn Pearce. It only remembers your own computer: a fresh clone's reflog starts with one line, the clone itself."
   }
 ]
