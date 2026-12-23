@@ -4,7 +4,7 @@ The map for the DSA pack (data structures and algorithms, in Python), pack #3
 in the same app, beside Python and SQL. The writers work from this file, so
 change it here first.
 
-**Status:** plan and the `trace` card approved by Aayush (open questions: defaults kept, 5 waves, picker name "DSA"). All 7 waves are written: topics 1–24, 615 path cards (62 of them trace cards, 48 in the eight topic 17 series) and 118 facts, 733 cards, plus the mock round. Waves 6 (topics 18–21) and 7 (topics 22–24 and the mock round) were approved by Aayush and written. Wave 8 (topics 25–28 and the mistakes round) is planned below, waiting for Aayush's yes.
+**Status:** plan and the `trace` card approved by Aayush (open questions: defaults kept, 5 waves, picker name "DSA"). All 7 waves are written: topics 1–24, 615 path cards (62 of them trace cards, 48 in the eight topic 17 series) and 118 facts, 733 cards, plus the mock round. Waves 6 (topics 18–21) and 7 (topics 22–24 and the mock round) were approved by Aayush and written. Wave 8 (topics 25–28 and the mistakes round) was approved by Aayush and is being written.
 
 ## Who it's for
 
@@ -790,7 +790,7 @@ switch it on too; only the DSA pack does for now.
 - **Mock round feedback:** only at the end (the default above), or a verdict after each card.
 - **Order of work:** the three topics' writers work while I build the mock round; each lands as its own commits, and the APK gets the round once its tests and checks pass.
 
-## Wave 8: placement-test maths, grids, string search, design questions, and a mistakes round (proposed)
+## Wave 8: placement-test maths, grids, string search, design questions, and a mistakes round (approved)
 
 Waves 1–7 cover the patterns interviews name. Wave 8 fills the gaps that
 placement tests and real rounds keep hitting: the maths questions in online

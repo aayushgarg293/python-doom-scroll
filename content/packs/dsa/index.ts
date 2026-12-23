@@ -34,12 +34,16 @@ import tries from './cards/21-tries.json';
 import intervals from './cards/22-intervals.json';
 import unionfind from './cards/23-unionfind.json';
 import ranges from './cards/24-ranges.json';
+import maths from './cards/25-maths.json';
+import grids from './cards/26-grids.json';
+import textsearch from './cards/27-textsearch.json';
+import design from './cards/28-design.json';
 import history from './cards/history.json';
 import world from './cards/world.json';
 
 const dsaPack: Pack = {
   manifest: manifest as PackManifest,
-  cards: [...bigo, ...arrays, ...strings, ...hashing, ...stacks, ...queues, ...linkedlists, ...recursion, ...sorting, ...binarysearch, ...trees, ...bfsdfs, ...heaps, ...greedy, ...dp, ...graphs, ...twosum, ...brackets, ...reverselist, ...mergelists, ...stock, ...kadane, ...islands, ...stairs, ...backtracking, ...dp2, ...bits, ...tries, ...intervals, ...unionfind, ...ranges, ...history, ...world] as Card[],
+  cards: [...bigo, ...arrays, ...strings, ...hashing, ...stacks, ...queues, ...linkedlists, ...recursion, ...sorting, ...binarysearch, ...trees, ...bfsdfs, ...heaps, ...greedy, ...dp, ...graphs, ...twosum, ...brackets, ...reverselist, ...mergelists, ...stock, ...kadane, ...islands, ...stairs, ...backtracking, ...dp2, ...bits, ...tries, ...intervals, ...unionfind, ...ranges, ...maths, ...grids, ...textsearch, ...design, ...history, ...world] as Card[],
 };
 
 export default dsaPack;

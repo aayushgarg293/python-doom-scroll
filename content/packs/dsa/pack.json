@@ -250,6 +250,46 @@
         "neel",
         "gulabi"
       ]
+    },
+    {
+      "id": "maths",
+      "title": "Maths for coding tests",
+      "order": 25,
+      "colors": [
+        "sindoor",
+        "mint",
+        "cobalt"
+      ]
+    },
+    {
+      "id": "grids",
+      "title": "Grids",
+      "order": 26,
+      "colors": [
+        "peacock",
+        "haldi",
+        "neel"
+      ]
+    },
+    {
+      "id": "textsearch",
+      "title": "Finding text",
+      "order": 27,
+      "colors": [
+        "gulabi",
+        "cobalt",
+        "haldi"
+      ]
+    },
+    {
+      "id": "design",
+      "title": "Design questions",
+      "order": 28,
+      "colors": [
+        "neel",
+        "sindoor",
+        "mint"
+      ]
     }
   ],
   "sprinkleTopics": [
@@ -308,6 +348,10 @@
     "cards/22-intervals.json",
     "cards/23-unionfind.json",
     "cards/24-ranges.json",
+    "cards/25-maths.json",
+    "cards/26-grids.json",
+    "cards/27-textsearch.json",
+    "cards/28-design.json",
     "cards/history.json",
     "cards/world.json"
   ],
