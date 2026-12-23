@@ -1,0 +1,180 @@
+[
+  {
+    "id": "git-procs-001",
+    "type": "quiz",
+    "topic": "procs",
+    "level": 1,
+    "hook": "A program that's running right now has its own name. Which?",
+    "options": [
+      "A process",
+      "A script",
+      "A branch",
+      "A folder"
+    ],
+    "answer": "A process",
+    "explanation": "A program is a file on the disk. A process is that program running. Open two terminal windows and the same bash program runs as two processes, side by side.",
+    "body": "Ctrl+C, from your very first day, works on processes: it asks the process in front, the one holding the prompt, to stop. Every other process keeps going, and the program's file stays on the disk, ready to run again next time.",
+    "note": "running program = process",
+    "doodle": "idea"
+  },
+  {
+    "id": "git-procs-002",
+    "type": "syntax",
+    "topic": "procs",
+    "level": 1,
+    "hook": "sleep does nothing at all, on purpose. Perfect for practice.",
+    "code": "sleep 2\necho \"tea is ready\"",
+    "output": "tea is ready",
+    "body": "`sleep 2` waits two seconds, prints nothing, and ends. While it runs, it's the process in front: the prompt doesn't come back, and anything you type waits its turn. That makes it a safe program to practise on. `sleep 600` holds the terminal for ten minutes, unless Ctrl+C asks it to stop sooner.",
+    "note": "a program that just waits",
+    "doodle": "chai"
+  },
+  {
+    "id": "git-procs-003",
+    "type": "quiz",
+    "topic": "procs",
+    "level": 1,
+    "hook": "One extra & after sleep 30. When does the prompt return?",
+    "options": [
+      "Straight away: sleep runs in the background",
+      "After 30 seconds, as usual",
+      "Never: & means keep running for ever",
+      "Never: & only goes between two commands"
+    ],
+    "answer": "Straight away: sleep runs in the background",
+    "explanation": "An & at the end starts the command in the background. It keeps running, but the prompt comes straight back, so you can type other commands meanwhile.",
+    "body": "First the terminal prints a line like `[1] 4821`. `[1]` is the **job** number: this terminal's own count of its background commands. 4821 is the **process number**, the computer's id for it, and it's different every time. Careful: one `&` means background; two (`&&`) mean \"and then, if it worked\".",
+    "note": "one &, not two",
+    "doodle": "arrow"
+  },
+  {
+    "id": "git-procs-004",
+    "type": "syntax",
+    "topic": "procs",
+    "level": 1,
+    "files": {
+      "brew.sh": "sleep 30 &\nsleep 60 &\njobs\nkill %1 %2\n"
+    },
+    "hook": "Two sleeps in the background. jobs lists them both.",
+    "code": "bash brew.sh",
+    "output": "[1]-  Running                 sleep 30 &\n[2]+  Running                 sleep 60 &",
+    "body": "`jobs` lists this terminal's background commands: job number, state, command. The `+` marks the newest, the one `fg` picks unless you name another; `-` marks the one before. The script's last line stops both (more on `kill` soon). Typed at the prompt, each `&` line would also print its `[1] 4821` line.",
+    "note": "+ is the newest",
+    "doodle": "star"
+  },
+  {
+    "id": "git-procs-005",
+    "type": "quiz",
+    "topic": "procs",
+    "level": 1,
+    "hook": "Job 1 sleeps in the background. Which command brings it back?",
+    "options": [
+      "fg %1",
+      "jobs %1",
+      "bg %1",
+      "cd %1"
+    ],
+    "answer": "fg %1",
+    "explanation": "fg means foreground, the front. The job holds the prompt again, as if you'd typed it without the &. Plain fg picks the job marked +. bg does the opposite: it keeps a job in the background.",
+    "body": "Once it's in front, Ctrl+C can stop it, since Ctrl+C only reaches the process in front. The trip works the other way too: Ctrl+Z pauses the process in front and gives you the prompt back, and `bg` lets that paused job carry on in the background.",
+    "note": "fg = front",
+    "doodle": "circle"
+  },
+  {
+    "id": "git-procs-006",
+    "type": "syntax",
+    "topic": "procs",
+    "level": 1,
+    "files": {
+      "stop.sh": "sleep 30 &\nkill %1\nwait\necho \"no jobs left\"\n"
+    },
+    "hook": "kill %1 stops job 1 without bringing it to the front.",
+    "code": "bash stop.sh",
+    "output": "no jobs left",
+    "body": "`kill %1` asks job 1 to stop, straight from the prompt: no `fg`, no Ctrl+C. The `%` means \"job number\". `wait` waits until every background job has ended. Here that's at once, so `no jobs left` shows up right away. Without the kill line, the script would sit there for 30 seconds.",
+    "note": "% means job",
+    "doodle": "tick"
+  },
+  {
+    "id": "git-procs-007",
+    "type": "quiz",
+    "topic": "procs",
+    "level": 2,
+    "hook": "ps says the stuck program is number 4821. Now what?",
+    "options": [
+      "kill 4821",
+      "kill %4821",
+      "rm 4821",
+      "fg 4821"
+    ],
+    "answer": "kill 4821",
+    "explanation": "A plain number is a process number, the kind ps lists. %4821 would mean job 4821, and this terminal has no such job. rm deletes files, not running programs.",
+    "body": "`ps` lists the processes started from this terminal, each with its process number (its **PID**, process id). `ps -e` lists every process on the computer. Job numbers only exist inside one terminal, but `kill` with a process number can stop any process you started, even one running in another window.",
+    "quirk": "In Git Bash, ps lists only programs Git Bash started; ps -W adds the Windows ones.",
+    "doodle": "question"
+  },
+  {
+    "id": "git-procs-008",
+    "type": "truefalse",
+    "topic": "procs",
+    "level": 1,
+    "hook": "Stuck program? Reach for kill -9 first, just to be sure.",
+    "answer": "False",
+    "explanation": "Plain kill asks politely, so the program can save its work and tidy up before it quits. kill -9 ends it on the spot, with no chance to do either. Save -9 for one that ignores the polite ask.",
+    "body": "The order to try: Ctrl+C if it's in front; plain `kill` (with `%1` or a process number) if not; give it a few seconds; only then `kill -9`. A program forced to stop can leave half-written files behind. Git does: a leftover `index.lock` file then blocks your next Git command until you delete it.",
+    "note": "polite first",
+    "doodle": "heart"
+  },
+  {
+    "id": "git-procs-009",
+    "type": "quiz",
+    "topic": "procs",
+    "level": 1,
+    "hook": "The laptop fan is roaring. How do you see what's so busy?",
+    "options": [
+      "Run top: it lists the busiest programs, live",
+      "Run jobs: it lists every program on the computer",
+      "Run ls: running programs show up as files",
+      "Run git status: it checks the whole computer"
+    ],
+    "answer": "Run top: it lists the busiest programs, live",
+    "explanation": "top fills the screen with running processes and how much of the processor (CPU) and memory each uses, busiest first, updating every few seconds. jobs only knows this terminal's background commands. Press q to quit top.",
+    "body": "No terminal needed for this one: a Mac has **Activity Monitor** (in Applications, then Utilities) and Windows has **Task Manager** (Ctrl+Shift+Esc). Both show the same kind of live list, with a button to quit a stuck program. Spot one eating all the CPU? Now you know three ways to stop it.",
+    "quirk": "Git Bash may not have top. On Windows, Task Manager shows the same list.",
+    "doodle": "squiggle"
+  },
+  {
+    "id": "git-procs-010",
+    "type": "predict",
+    "topic": "procs",
+    "level": 2,
+    "mood": "arcade",
+    "files": {
+      "jobs.sh": "sleep 30 &\nsleep 60 &\nkill %1\nwait %1\njobs\nkill %2\n"
+    },
+    "hook": "Boss round: two jobs, one kill. What does jobs still list?",
+    "code": "bash jobs.sh",
+    "options": [
+      "[2]+  Running                 sleep 60 &",
+      "[1]+  Running                 sleep 60 &",
+      "[1]+  Running                 sleep 30 &",
+      "bash: kill: %1: no such job"
+    ],
+    "answer": "[2]+  Running                 sleep 60 &",
+    "explanation": "kill %1 stops the 30-second sleep, and wait %1 waits until it's gone. Job 2 keeps running and keeps its number: jobs are never renumbered. The last line stops it too."
+  },
+  {
+    "id": "git-procs-011",
+    "type": "syntax",
+    "topic": "procs",
+    "level": 1,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: start, list, bring back and stop a sleep.",
+    "code": "sleep 2\necho \"the prompt is back\"\njobs\nkill %1",
+    "output": "the prompt is back\nbash: kill: %1: no such job",
+    "body": "Open a terminal (Terminal on a Mac, Git Bash on Windows) and type these. Nothing is in the background yet, so `jobs` is silent and `kill` finds no job 1. Now type `sleep 30 &` and see its `[1]` line. Type `jobs`, then `fg`: sleep holds the prompt again. Press Ctrl+C, and `jobs` is empty once more.",
+    "doodle": "rocket"
+  }
+]

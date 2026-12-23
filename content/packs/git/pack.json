@@ -524,6 +524,16 @@
         "haldi",
         "sindoor"
       ]
+    },
+    {
+      "id": "procs",
+      "title": "Programs that run",
+      "order": 52,
+      "colors": [
+        "ink",
+        "peacock",
+        "haldi"
+      ]
     }
   ],
   "sprinkleTopics": [
@@ -666,6 +676,7 @@
     "cards/49-difftar.json",
     "cards/50-env.json",
     "cards/51-perms.json",
+    "cards/52-procs.json",
     "cards/history.json",
     "cards/world.json"
   ]
