@@ -544,6 +544,16 @@
         "cobalt",
         "mint"
       ]
+    },
+    {
+      "id": "reflog",
+      "title": "git reflog",
+      "order": 54,
+      "colors": [
+        "cobalt",
+        "sindoor",
+        "mint"
+      ]
     }
   ],
   "sprinkleTopics": [
@@ -636,6 +646,10 @@
     {
       "id": "shop-week",
       "says": "In chai-shop: mon.txt, tue.txt, wed.txt (each a day's orders), menu.txt, prices.txt."
+    },
+    {
+      "id": "shop-history",
+      "says": "A repo with eight commits on main, from \"Add menu\" to \"Close on Thursdays\"."
     }
   ],
   "cardFiles": [
@@ -692,6 +706,7 @@
     "cards/51-perms.json",
     "cards/52-procs.json",
     "cards/53-closeup.json",
+    "cards/54-reflog.json",
     "cards/history.json",
     "cards/world.json"
   ]

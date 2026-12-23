@@ -1,0 +1,220 @@
+[
+  {
+    "id": "git-reflog-001",
+    "type": "syntax",
+    "topic": "reflog",
+    "level": 1,
+    "hook": "git reflog: a list of every place HEAD has been.",
+    "start": "shop-history",
+    "code": "git reflog -3",
+    "output": "●●●●●●● (HEAD -> main) HEAD@{0}: commit: Close on Thursdays\n●●●●●●● HEAD@{1}: commit: Add masala chai\n●●●●●●● HEAD@{2}: commit: Add opening hours",
+    "body": "**HEAD** is Git's *you are here* marker: the commit your files come from. Each time it moves (a commit, a switch, an undo), Git writes a line in the **reflog**, newest first. `HEAD@{0}` is where HEAD is now, `HEAD@{1}` where it was one move ago, and so on. `-3` shows just the newest three.",
+    "note": "a diary of moves",
+    "doodle": "book"
+  },
+  {
+    "id": "git-reflog-002",
+    "type": "quiz",
+    "topic": "reflog",
+    "level": 1,
+    "hook": "Switch to a new branch, switch back. What is HEAD@{1}?",
+    "options": [
+      "The switch onto the new branch",
+      "The commit before the newest one",
+      "Nothing: switches aren't in the reflog",
+      "The very first commit"
+    ],
+    "answer": "The switch onto the new branch",
+    "explanation": "Every move counts, switches too. HEAD@{0} is the switch back to main, so one move earlier, HEAD@{1}, is the switch onto the new branch.",
+    "body": "After `git switch -c drinks` and `git switch main`, the reflog's top lines read `checkout: moving from drinks to main`, then `checkout: moving from main to drinks`. Don't mix it up with `HEAD~1`, one *commit* back along the branch. `HEAD@{1}` is one *move* back in time.",
+    "note": "moves, not commits",
+    "doodle": "question"
+  },
+  {
+    "id": "git-reflog-003",
+    "type": "syntax",
+    "topic": "reflog",
+    "level": 1,
+    "hook": "reset --hard HEAD~1: the newest commit drops out of the log.",
+    "start": "shop-history",
+    "code": "git reset --hard HEAD~1\ngit log -1 --format=%s\ngit reflog -2",
+    "output": "HEAD is now at ●●●●●●● Add masala chai\nAdd masala chai\n●●●●●●● (HEAD -> main) HEAD@{0}: reset: moving to HEAD~1\n●●●●●●● HEAD@{1}: commit: Close on Thursdays",
+    "body": "`--hard` moves `main` back one commit **and** makes your files match, so Close on Thursdays leaves the log, and its line leaves `hours.txt`. Gone for good? No. The reflog still lists it as `HEAD@{1}`. Git kept the commit; it's just that no branch leads to it any more.",
+    "note": "hidden, not deleted",
+    "doodle": "arrow"
+  },
+  {
+    "id": "git-reflog-004",
+    "type": "order",
+    "topic": "reflog",
+    "level": 1,
+    "hook": "Undo by mistake, read the reflog, jump back, then check.",
+    "start": "shop-history",
+    "code": "git reset --hard HEAD~1\ngit reflog -2\ngit reset --hard HEAD@{1}\ncat hours.txt",
+    "output": "HEAD is now at ●●●●●●● Add masala chai\n●●●●●●● (HEAD -> main) HEAD@{0}: reset: moving to HEAD~1\n●●●●●●● HEAD@{1}: commit: Close on Thursdays\nHEAD is now at ●●●●●●● Close on Thursdays\nOpen 8 to 8\nClosed on Thursdays",
+    "explanation": "The reflog shows the lost commit as HEAD@{1}, so git reset --hard HEAD@{1} moves main back onto it. Close on Thursdays and its line in hours.txt are back.",
+    "quirk": "In PowerShell, @{ means something else: type \"HEAD@{1}\" in quotes. Git Bash and a Mac take it as is.",
+    "doodle": "tick"
+  },
+  {
+    "id": "git-reflog-005",
+    "type": "predict",
+    "topic": "reflog",
+    "level": 2,
+    "hook": "Three commits back by mistake. Where does HEAD@{1} lead?",
+    "start": "shop-history",
+    "setup": "git reset -q --hard HEAD~3",
+    "scene": "Riya ran git reset --hard HEAD~3 by mistake: main is on Add lassi.",
+    "code": "git reset --hard HEAD@{1}",
+    "options": [
+      "HEAD is now at ●●●●●●● Close on Thursdays",
+      "HEAD is now at ●●●●●●● Add vada pav",
+      "HEAD is now at ●●●●●●● Add lassi",
+      "HEAD is now at ●●●●●●● Add opening hours"
+    ],
+    "answer": "HEAD is now at ●●●●●●● Close on Thursdays",
+    "explanation": "HEAD@{1} is where HEAD was one move ago: before the reset, at Close on Thursdays. One commit back from Add lassi would be HEAD~1, Add vada pav.",
+    "body": "However many commits a reset skipped, the move itself is one line in the reflog. So straight after any mistake, `HEAD@{1}` is where you were just before it.",
+    "note": "@{1} = one move ago",
+    "doodle": "circle"
+  },
+  {
+    "id": "git-reflog-006",
+    "type": "syntax",
+    "topic": "reflog",
+    "level": 1,
+    "hook": "Deleted a branch with -D? The reflog knows its last commit.",
+    "start": "shop-history",
+    "setup": "git switch -q -c menu\necho kulfi >> menu.txt\ngit commit -q -am \"Add kulfi\"\ngit switch -q main",
+    "scene": "Riya's branch menu has one commit, Add kulfi, never merged. She's on main.",
+    "code": "git branch -D menu\ngit reflog -2\ngit branch menu HEAD@{1}\ngit log menu -1 --format=%s",
+    "output": "Deleted branch menu (was ●●●●●●●).\n●●●●●●● (HEAD -> main) HEAD@{0}: checkout: moving from menu to main\n●●●●●●● HEAD@{1}: commit: Add kulfi\nAdd kulfi",
+    "body": "`-D` deletes a branch even when it was never merged. But Riya was **on** `menu` when she made Add kulfi, so the reflog still has that move as `HEAD@{1}`. `git branch menu HEAD@{1}` makes a new branch called `menu` right there, and her work has a name again.",
+    "note": "name it, keep it",
+    "doodle": "heart"
+  },
+  {
+    "id": "git-reflog-007",
+    "type": "bug",
+    "topic": "reflog",
+    "level": 2,
+    "hook": "Menu is back, but the kulfi commit isn't on it. Which line?",
+    "start": "shop-history",
+    "setup": "git switch -q -c menu\necho kulfi >> menu.txt\ngit commit -q -am \"Add kulfi\"\ngit switch -q main\ngit branch -q -D menu",
+    "scene": "Riya deleted branch menu. Its Add kulfi commit is HEAD@{1} in the reflog.",
+    "code": "git branch menu HEAD@{0}\ngit switch menu\ntail -1 menu.txt",
+    "fix": "git branch menu HEAD@{1}\ngit switch menu\ntail -1 menu.txt",
+    "output": "Switched to branch 'menu'\nmasala chai",
+    "explanation": "HEAD@{0} is where HEAD is now: main's newest commit. So the new menu is a copy of main. Add kulfi was one move ago, HEAD@{1}.",
+    "body": "Read the reflog just before you rescue. Every switch adds a line, so after `git switch menu` and back, Add kulfi would be further down the list, at `HEAD@{3}`.",
+    "doodle": "bug"
+  },
+  {
+    "id": "git-reflog-008",
+    "type": "predict",
+    "topic": "reflog",
+    "level": 1,
+    "hook": "An edit never committed, then reset --hard. What's left?",
+    "start": "shop-history",
+    "code": "echo kulfi >> menu.txt\ngit reset --hard\ntail -1 menu.txt",
+    "options": [
+      "HEAD is now at ●●●●●●● Close on Thursdays\nmasala chai",
+      "HEAD is now at ●●●●●●● Close on Thursdays\nkulfi",
+      "HEAD is now at ●●●●●●● Add masala chai\nmasala chai"
+    ],
+    "answer": "HEAD is now at ●●●●●●● Close on Thursdays\nmasala chai",
+    "explanation": "With no commit named, reset --hard stays on the newest commit and wipes every edit since. The kulfi line was never committed, so no reflog line can bring it back.",
+    "body": "This is the one real loss: **edits you never committed**. The reflog only lists where HEAD has been, and HEAD only ever points at commits. Before a risky reset, `git stash` your edits or commit them.",
+    "note": "the one real loss",
+    "doodle": "squiggle"
+  },
+  {
+    "id": "git-reflog-009",
+    "type": "quiz",
+    "topic": "reflog",
+    "level": 1,
+    "hook": "Risky reset ahead, half-done edits. What keeps them safe?",
+    "options": [
+      "Stash or commit them first",
+      "Nothing: the reflog keeps them",
+      "Run git reflog before the reset",
+      "Add -q to the reset"
+    ],
+    "answer": "Stash or commit them first",
+    "explanation": "The reflog records the commits HEAD has visited, never loose edits. A stash or a commit hands your edits to Git, so you can bring them back later.",
+    "body": "The rule from the undo cards, one level up: **commits are hard to lose, edits are easy to lose.** With your work in a commit, even a wrong `reset --hard` is a two-line fix with the reflog.",
+    "doodle": "idea"
+  },
+  {
+    "id": "git-reflog-010",
+    "type": "predict",
+    "topic": "reflog",
+    "level": 1,
+    "hook": "Riya's reflog has two lines. How many in Arjun's fresh clone?",
+    "start": "shop-team",
+    "code": "cd ~/arjun/chai-shop\ngit reflog | wc -l",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "0"
+    ],
+    "answer": "1",
+    "explanation": "A clone copies commits, not anyone's reflog. Arjun's starts fresh, with one line of his own: the clone itself.",
+    "body": "Each copy of a repo keeps its own reflog, on that computer only, and `git push` never sends it. So the reflog rescues *your* moves on *your* machine. Arjun's one line reads `clone: from /home/riya/server.git`.",
+    "note": "yours alone",
+    "doodle": "speech"
+  },
+  {
+    "id": "git-reflog-011",
+    "type": "quiz",
+    "topic": "reflog",
+    "level": 1,
+    "hook": "How long does Git keep a reflog line, by default?",
+    "options": [
+      "About 90 days; 30 if no branch reaches it",
+      "Forever, until you delete the repo",
+      "Until your next git push",
+      "Until you close the terminal"
+    ],
+    "answer": "About 90 days; 30 if no branch reaches it",
+    "explanation": "By default Git tidies old lines away: after 90 days, or 30 for commits no branch leads to any more. So rescue a lost commit soon.",
+    "body": "Those are defaults, and settings can change them. The tidying happens in Git's own clean-up, `git gc`, which runs by itself now and then. Once a lost commit's last line is gone, Git may delete the commit too. Found it? Give it a branch name at once.",
+    "note": "rescue it soon",
+    "doodle": "train"
+  },
+  {
+    "id": "git-reflog-012",
+    "type": "predict",
+    "topic": "reflog",
+    "level": 2,
+    "mood": "arcade",
+    "hook": "Boss round: two resets back, then HEAD@{2}. Which commit?",
+    "start": "shop-history",
+    "code": "git reset -q --hard HEAD~2\ngit reset -q --hard HEAD~1\ngit reset -q --hard HEAD@{2}\ngit log -1 --format=%s",
+    "options": [
+      "Close on Thursdays",
+      "Add opening hours",
+      "Add samosa",
+      "Add lassi"
+    ],
+    "answer": "Close on Thursdays",
+    "explanation": "The first reset lands on Add opening hours, the second on Add lassi. Counting moves back from there, HEAD@{1} is Add opening hours and HEAD@{2} is the start: Close on Thursdays.",
+    "body": "`-q` keeps each reset quiet. `HEAD~2` counts commits back along the branch; `HEAD@{2}` counts moves back in time. After a run of mistakes, `git reflog` shows them all, so you can pick the line from before the first one.",
+    "note": "count moves, not commits"
+  },
+  {
+    "id": "git-reflog-013",
+    "type": "syntax",
+    "topic": "reflog",
+    "level": 1,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: lose a commit on purpose, then get it back.",
+    "code": "mkdir reflog-test\ncd reflog-test\ngit init -q\necho chai > menu.txt\ngit add menu.txt\ngit commit -m \"Add menu\"\necho samosa >> menu.txt\ngit commit -am \"Add samosa\"\ngit reset --hard HEAD~1\ngit reflog\ngit reset --hard HEAD@{1}\ncat menu.txt",
+    "output": "[main (root-commit) ●●●●●●●] Add menu\n 1 file changed, 1 insertion(+)\n create mode 100644 menu.txt\n[main ●●●●●●●] Add samosa\n 1 file changed, 1 insertion(+)\nHEAD is now at ●●●●●●● Add menu\n●●●●●●● (HEAD -> main) HEAD@{0}: reset: moving to HEAD~1\n●●●●●●● HEAD@{1}: commit: Add samosa\n●●●●●●● (HEAD -> main) HEAD@{2}: commit (initial): Add menu\nHEAD is now at ●●●●●●● Add samosa\nchai\nsamosa",
+    "body": "Open a terminal (Terminal on a Mac, Git Bash on Windows) and type these. The reset takes Add samosa away; the reflog shows it as `HEAD@{1}`; the second reset brings it back, samosa and all. If your first branch is called `master`, the reflog says so instead of `main`.",
+    "doodle": "rocket"
+  }
+]
