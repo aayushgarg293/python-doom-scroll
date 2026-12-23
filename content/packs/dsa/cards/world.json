@@ -557,5 +557,57 @@
     "note": "(1, 3) and (3, 5) merge",
     "hook": "Gene scientists merge overlapping intervals every day.",
     "body": "A stretch of a chromosome is written as an interval: where it starts and ends. Labs list thousands in BED files, and a tool called `bedtools merge` joins the overlapping ones into single regions. It asks for the file sorted by start first, then grows each region, just like merging meetings. Regions that only touch get merged too."
+  },
+  {
+    "id": "dsa-world-058",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "question",
+    "hook": "Why do coding tests love the number 1,000,000,007?",
+    "body": "Online tests often say \"print the answer modulo 10**9 + 7\". Why that number? It's prime, which keeps tricks like dividing working. Two answers below it add up to less than 2**31, the limit of a 32-bit int in C++ or Java, and multiply within 64 bits. Python's ints never overflow, but tests are set for every language.",
+    "code": "M = 10**9 + 7\nodd = range(3, 31623, 2)\nprint(all(M % d for d in odd))\nprint(M + M < 2**31)\nprint(M * M < 2**63)",
+    "output": "True\nTrue\nTrue"
+  },
+  {
+    "id": "dsa-world-059",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "sparkle",
+    "hook": "Your phone's photo is a grid of 36 million numbers.",
+    "body": "A 12-megapixel photo is a grid 4000 pixels wide and 3000 tall. Each pixel holds three numbers from 0 to 255: red, green and blue. Yet most camera sensors measure one colour per pixel, through a checkerboard of filters Bryce Bayer patented at Kodak in 1976, twice as many green as red or blue. The camera fills in the rest.",
+    "code": "pixels = 4000 * 3000\nprint(pixels * 3)",
+    "output": "36000000"
+  },
+  {
+    "id": "dsa-world-060",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "speech",
+    "note": "g / re / p",
+    "hook": "Coders say \"grep\". It's an old editor command in disguise.",
+    "body": "Early Unix text was edited in **ed**, an editor that works one line at a time. Its command `g/re/p` means: globally, find a regular expression (a search pattern), and print each line that matches. Ken Thompson, at Bell Labs, turned that one command into its own program, which came with Unix in 1973. He named it grep."
+  },
+  {
+    "id": "dsa-world-061",
+    "type": "fact",
+    "topic": "world",
+    "level": 2,
+    "doodle": "bug",
+    "note": "in and find both use it",
+    "hook": "In 2020, one search in Python seemed to run forever.",
+    "body": "A user reported that `find` on a 32 MB file hung. It was hunting for a long run of one byte: the plain method's worst case, about n × m steps. Python 3.10 (2021) fixed it. Long searches can now switch to the **Two-Way** algorithm, from a 1991 paper by Maxime Crochemore and Dominique Perrin, never worse than O(n)."
+  },
+  {
+    "id": "dsa-world-062",
+    "type": "fact",
+    "topic": "world",
+    "level": 2,
+    "doodle": "squiggle",
+    "note": "close enough, and cheap",
+    "hook": "A famous cache finds its stalest key by picking five at random.",
+    "body": "Redis is an in-memory store that many websites use as a cache. When memory fills, it can evict the least recently used key. But keeping every key in order of use costs memory, so Redis samples a few keys at random, 5 by default, and evicts whichever has sat unused longest. Sample 10 and it's very close to true LRU."
   }
 ]

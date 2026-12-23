@@ -580,5 +580,78 @@
     "doodle": "train",
     "hook": "Every project plan's bar chart is over a hundred years old.",
     "body": "Around 1910 to 1915 the engineer Henry Gantt drew work as a chart: one row per task, a bar from its start to its end along a timeline. Each bar is an interval, so overlaps jump out. In Poland, Karol Adamiecki drew a similar chart, his harmonogram, but he wrote about it in Polish and Russian, so Gantt's name stuck."
+  },
+  {
+    "id": "dsa-history-062",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "circle",
+    "note": "two shadows, one planet",
+    "hook": "The man behind the prime sieve also measured the whole Earth.",
+    "body": "Eratosthenes was chief librarian at Alexandria. Around 240 BCE he compared the Sun's noon angle in two Egyptian cities and worked out how big the Earth is. His name is also on the **sieve**: write out the numbers, then cross out every multiple of each prime. Whatever is never crossed out is prime."
+  },
+  {
+    "id": "dsa-history-063",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "book",
+    "hook": "One of the oldest algorithms still running is over 2,000 years old.",
+    "body": "Euclid's *Elements*, a Greek maths book from around 300 BCE, finds the biggest number that divides two others: keep taking the smaller away from the bigger. Today we jump ahead with remainders. Donald Knuth called it the oldest nontrivial algorithm that has survived to the present day.",
+    "code": "a, b = 1071, 462\nwhile b:\n    a, b = b, a % b\nprint(a)",
+    "output": "21"
+  },
+  {
+    "id": "dsa-history-064",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "star",
+    "hook": "In 499 CE, an Indian astronomer cracked remainder puzzles by pulverising them.",
+    "body": "Aryabhata's *Aryabhatiya* gave, in two verses, a method for puzzles like this one: which number leaves 1 when divided by 3, and 2 when divided by 5? It's the **kuttaka**, \"the pulveriser\": dividing again and again, keeping remainders, breaks big numbers into small ones. Astronomers used it to count days and planet orbits. Unlike this loop, it needs no guessing.",
+    "code": "for n in range(100):\n    if n % 3 == 1 and n % 5 == 2:\n        print(n)\n        break",
+    "output": "7"
+  },
+  {
+    "id": "dsa-history-065",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "question",
+    "note": "real RSA: 300+ digits",
+    "hook": "A secret message from 1977 stayed locked for almost 17 years.",
+    "body": "In August 1977 Martin Gardner's column printed a message locked with RSA, a new code from three MIT researchers. Locking is a fast power with `%`. Unlocking needs the two primes that multiply to n, and n had 129 digits. In April 1994, over 600 volunteers' computers found them. The message: \"The magic words are squeamish ossifrage\".",
+    "code": "n, e, d = 3233, 17, 2753\nlocked = pow(65, e, n)\nprint(locked)\nprint(pow(locked, d, n))",
+    "output": "2790\n65"
+  },
+  {
+    "id": "dsa-history-066",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "game",
+    "note": "8 neighbours, every turn",
+    "hook": "This famous 1970 game plays itself on a grid of squares.",
+    "body": "In October 1970 Martin Gardner's column shared John Conway's **Game of Life**. Each square is alive or dead. Every turn, count its eight neighbours: a live square with 2 or 3 live ones survives, and a dead square with exactly 3 comes alive. Conway offered $50 for a pattern that grows forever. Bill Gosper's team at MIT won that November."
+  },
+  {
+    "id": "dsa-history-067",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "arrow",
+    "hook": "Three people, one idea: a search that never steps back.",
+    "body": "Around 1970 James Morris, building a text editor, found a search that never moves back in the text. Weeks later Donald Knuth reached the same idea from the theory of simple machines. With Vaughan Pratt, they published it together in 1977: **KMP**. One textbook says a programmer swapped Morris's code for the slow way, finding it too hard to follow."
+  },
+  {
+    "id": "dsa-history-068",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "sparkle",
+    "note": "no one can see the future",
+    "hook": "The perfect cache rule exists. It just needs to see the future.",
+    "body": "When memory is full, what do you throw out? In 1966 László Bélády, at IBM, showed the best answer: the item needed furthest in the future. No real computer knows the future, so his rule became the yardstick other rules are scored against. LRU guesses the future from the past: what you haven't used lately, you probably won't soon."
   }
 ]
