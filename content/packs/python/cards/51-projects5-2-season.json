@@ -1,0 +1,184 @@
+[
+  {
+    "id": "py-projects5-season-01",
+    "type": "syntax",
+    "topic": "projects5",
+    "series": "season",
+    "level": 2,
+    "doodle": "cricket",
+    "hook": "New project: Virat's season, six matches, two arrays.",
+    "files": {
+      "season.py": "import numpy as np\nruns = np.array([45, 12, 82,\n                 64, 7, 101])\nballs = np.array([38, 15, 60,\n                  51, 10, 70])\n"
+    },
+    "code": "from season import runs, balls\nprint(len(runs), len(balls))\nprint(runs.mean().round(1))\nprint(runs.max())",
+    "output": "6 6\n51.8\n101",
+    "body": "`season.py` holds the season: `runs` scored and `balls` faced, one number per match, in match order, so `runs[0]` and `balls[0]` are both match 1. Every part imports them. `mean()` gives his runs per match (rounded to one place), `max()` his best score."
+  },
+  {
+    "id": "py-projects5-season-02",
+    "type": "bug",
+    "topic": "projects5",
+    "series": "season",
+    "level": 2,
+    "hook": "His 101 came in the last match. The report says 5.",
+    "files": {
+      "season.py": "import numpy as np\nruns = np.array([45, 12, 82,\n                 64, 7, 101])\nballs = np.array([38, 15, 60,\n                  51, 10, 70])\n"
+    },
+    "code": "from season import runs\nprint(\"Best score:\", runs.max())\nprint(\"Match\", runs.argmax())",
+    "fix": "from season import runs\nprint(\"Best score:\", runs.max())\nprint(\"Match\", runs.argmax() + 1)",
+    "output": "Best score: 101\nMatch 5",
+    "explanation": "argmax gives a position, and positions count from 0. The 101 sits at position 5, which is match 6. Add 1 to turn a position into a match number."
+  },
+  {
+    "id": "py-projects5-season-03",
+    "type": "predict",
+    "topic": "projects5",
+    "series": "season",
+    "level": 2,
+    "hook": "A mask made from runs, handed to balls. What prints?",
+    "files": {
+      "season.py": "import numpy as np\nruns = np.array([45, 12, 82,\n                 64, 7, 101])\nballs = np.array([38, 15, 60,\n                  51, 10, 70])\n"
+    },
+    "code": "from season import runs, balls\nbig = runs >= 50\nprint(balls[big])",
+    "options": [
+      "[60 51 70]",
+      "[ 82  64 101]",
+      "[38 15 10]"
+    ],
+    "answer": "[60 51 70]",
+    "explanation": "The mask is just True or False for each match. balls lines up with runs match by match, so it keeps the balls he faced in his three 50+ innings."
+  },
+  {
+    "id": "py-projects5-season-04",
+    "type": "bug",
+    "topic": "projects5",
+    "series": "season",
+    "level": 2,
+    "note": "True counts as 1",
+    "hook": "Three big knocks this season. The report counts six.",
+    "files": {
+      "season.py": "import numpy as np\nruns = np.array([45, 12, 82,\n                 64, 7, 101])\nballs = np.array([38, 15, 60,\n                  51, 10, 70])\n"
+    },
+    "code": "from season import runs\nprint(\"Matches:\", len(runs))\nprint(\"50+:\", len(runs >= 50))",
+    "fix": "from season import runs\nprint(\"Matches:\", len(runs))\nprint(\"50+:\", (runs >= 50).sum())",
+    "explanation": "A mask holds one True or False for every match, so len() counts all six. .sum() adds them up, and each True counts as 1.",
+    "body": "`len()` asks how long something is, and a mask is as long as the array it came from: six matches, six answers. To count only the Trues, `.sum()` the mask, or filter first and count what's left: `len(runs[runs >= 50])`.",
+    "output": "Matches: 6\n50+: 6"
+  },
+  {
+    "id": "py-projects5-season-05",
+    "type": "syntax",
+    "topic": "projects5",
+    "series": "season",
+    "level": 2,
+    "hook": "Runs per 100 balls, for every match in one line.",
+    "files": {
+      "season.py": "import numpy as np\nruns = np.array([45, 12, 82,\n                 64, 7, 101])\nballs = np.array([38, 15, 60,\n                  51, 10, 70])\n"
+    },
+    "code": "from season import runs, balls\nsr = runs / balls * 100\nprint(sr.round().astype(int))\nprint(sr.max().round(1))",
+    "output": "[118  80 137 125  70 144]\n144.3",
+    "body": "A batter's **strike rate** is runs per 100 balls: how fast he scores. `runs / balls` divides match by match, since the two arrays line up, and `* 100` scales every one. `.round().astype(int)` rounds them to whole numbers so the row fits. His fastest knock went at 144.3."
+  },
+  {
+    "id": "py-projects5-season-06",
+    "type": "predict",
+    "topic": "projects5",
+    "series": "season",
+    "level": 3,
+    "note": "not the same thing!",
+    "hook": "Average the six strike rates, or divide the totals?",
+    "files": {
+      "season.py": "import numpy as np\nruns = np.array([45, 12, 82,\n                 64, 7, 101])\nballs = np.array([38, 15, 60,\n                  51, 10, 70])\n"
+    },
+    "code": "from season import runs, balls\nsr = runs / balls * 100\navg = round(sr.mean())\nwhole = runs.sum() / balls.sum()\nprint(avg, round(whole * 100))",
+    "options": [
+      "112 127",
+      "127 127",
+      "112 112",
+      "127 112"
+    ],
+    "answer": "112 127",
+    "explanation": "The mean treats his 10-ball 7 like his 70-ball 101. The season's rate counts every ball once: 311 runs off 244 balls. Slow short knocks drag the average down."
+  },
+  {
+    "id": "py-projects5-season-07",
+    "type": "syntax",
+    "topic": "projects5",
+    "series": "season",
+    "level": 2,
+    "hook": "Six matches, one line. Watch the season rise and dip.",
+    "files": {
+      "season.py": "import numpy as np\nruns = np.array([45, 12, 82,\n                 64, 7, 101])\nballs = np.array([38, 15, 60,\n                  51, 10, 70])\n"
+    },
+    "code": "import matplotlib.pyplot as plt\nfrom season import runs\nmatch = range(1, 7)\nplt.plot(match, runs)\nplt.title(\"Runs, match by match\")\nplt.xlabel(\"match\")\nplt.ylabel(\"runs\")",
+    "chart": {
+      "title": "Runs, match by match",
+      "x": "match",
+      "y": "runs",
+      "marks": [
+        {
+          "kind": "line",
+          "x": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "y": [
+            45,
+            12,
+            82,
+            64,
+            7,
+            101
+          ]
+        }
+      ]
+    },
+    "body": "`range(1, 7)` gives the match numbers 1 to 6 for the bottom. With only `plt.plot(runs)`, Matplotlib would number the points from 0, the same slip as argmax. A line suits this question: runs in order over time, so you can see the dip in match 5 and the climb to the 101."
+  },
+  {
+    "id": "py-projects5-season-08",
+    "type": "syntax",
+    "topic": "projects5",
+    "series": "season",
+    "level": 2,
+    "doodle": "rocket",
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: Virat's whole season, summed up and drawn.",
+    "files": {
+      "season.py": "import numpy as np\nruns = np.array([45, 12, 82,\n                 64, 7, 101])\nballs = np.array([38, 15, 60,\n                  51, 10, 70])\n"
+    },
+    "code": "import matplotlib.pyplot as plt\nfrom season import runs, balls\navg = runs.mean().round(1)\nbest = runs.argmax() + 1\nsr = runs.sum() / balls.sum()\nsr = (sr * 100).round(1)\nprint(\"Per match:\", avg)\nprint(\"50+:\", (runs >= 50).sum())\nprint(\"Strike rate:\", sr)\nplt.plot(range(1, 7), runs)\nplt.title(f\"Best: match {best}\")\nplt.show()",
+    "output": "Per match: 51.8\n50+: 3\nStrike rate: 127.5",
+    "chart": {
+      "title": "Best: match 6",
+      "marks": [
+        {
+          "kind": "line",
+          "x": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "y": [
+            45,
+            12,
+            82,
+            64,
+            7,
+            101
+          ]
+        }
+      ]
+    },
+    "body": "Save `season.py`, then this as `main.py` beside it, and run it. The title states the answer, worked out by the code. Add axis labels, or swap in a real player's last six innings. A seventh match? Add a number to both lists in `season.py` and change `range(1, 7)` to `range(1, 8)`. Bonus: plot `balls` too, with `label=` and a legend."
+  }
+]

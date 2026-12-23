@@ -5,7 +5,7 @@ never coded and has just finished topics 1–7 (print, variables, numbers,
 strings, input, comparisons, if/else). Each idea builds only on what came
 before it. The writers work from this file, so change it here first.
 
-**Status:** the beginner path (topics 1–17) is done: waves 1–4 shipped, 564 cards including facts. Stage 2, thinking like a programmer, is done too (see [STAGE2.md](STAGE2.md)): waves 5–8 (topics 18–25) bring the pack to 848 cards. Stage 3, good habits, is done too (see [STAGE3.md](STAGE3.md)): waves 9–12 (topics 26–33) bring the pack to 1,101 cards. Stage 4, how Python works inside, is done too (see [STAGE4.md](STAGE4.md)): waves 13–17 (topics 34–42) bring the pack to 1,367 cards. Stage 5, Python's famous libraries, is planned in [STAGE5.md](STAGE5.md): topics 43–51, waves 18–22.
+**Status:** the beginner path (topics 1–17) is done: waves 1–4 shipped, 564 cards including facts. Stage 2, thinking like a programmer, is done too (see [STAGE2.md](STAGE2.md)): waves 5–8 (topics 18–25) bring the pack to 848 cards. Stage 3, good habits, is done too (see [STAGE3.md](STAGE3.md)): waves 9–12 (topics 26–33) bring the pack to 1,101 cards. Stage 4, how Python works inside, is done too (see [STAGE4.md](STAGE4.md)): waves 13–17 (topics 34–42) bring the pack to 1,367 cards. Stage 5, Python's famous libraries, is done too (see [STAGE5.md](STAGE5.md)): waves 18–22 (topics 43–51) bring the pack to 1,644 cards.
 
 ## How each topic is built
 
@@ -251,7 +251,7 @@ so the earlier topics can set them up.
   the GIL in plain words
 - Why `0.1 + 0.2` isn't `0.3` (set up in topic 3)
 
-**Stage 5: Python's famous libraries** (detailed map: [STAGE5.md](STAGE5.md), planned)
+**Stage 5: Python's famous libraries** (detailed map: [STAGE5.md](STAGE5.md), done)
 - **NumPy:** arrays, maths on whole arrays at once, shapes, masks
 - **pandas:** tables of data, reading a CSV file, cleaning, filtering, grouping
 - **JSON:** the shape data arrives in from apps and the web

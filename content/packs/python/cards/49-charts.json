@@ -1,0 +1,676 @@
+[
+  {
+    "id": "py-charts-001",
+    "type": "syntax",
+    "topic": "charts",
+    "level": 2,
+    "note": "a list becomes a picture",
+    "hook": "Five numbers in a list. One line turns them into a picture.",
+    "code": "import matplotlib.pyplot as plt\ndays = [\"Mon\", \"Tue\", \"Wed\",\n        \"Thu\", \"Fri\"]\ncups = [20, 35, 15, 40, 30]\nplt.plot(days, cups)\nplt.show()",
+    "chart": {
+      "marks": [
+        {
+          "kind": "line",
+          "x": [
+            "Mon",
+            "Tue",
+            "Wed",
+            "Thu",
+            "Fri"
+          ],
+          "y": [
+            20,
+            35,
+            15,
+            40,
+            30
+          ]
+        }
+      ]
+    },
+    "body": "**Matplotlib** is Python's best-known chart library (install it with `pip install matplotlib`), and `plt` is its usual nickname. `plt.plot(days, cups)` puts one point per day, as high as its cups, and joins them with a line. `plt.show()` opens a window with the chart. Thursday's peak jumps out at once."
+  },
+  {
+    "id": "py-charts-002",
+    "type": "syntax",
+    "topic": "charts",
+    "level": 2,
+    "hook": "Give plot only one list and it counts along the bottom.",
+    "code": "import matplotlib.pyplot as plt\nruns = [45, 12, 82, 64]\nplt.plot(runs)\nplt.show()",
+    "chart": {
+      "marks": [
+        {
+          "kind": "line",
+          "x": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "y": [
+            45,
+            12,
+            82,
+            64
+          ]
+        }
+      ]
+    },
+    "body": "With one list, Matplotlib uses it for the heights and numbers the points itself: 0, 1, 2, 3, the list's positions. Handy for a quick look at Virat's matches, but the count starts at 0, not match 1. To show days or names along the bottom, pass two lists: the bottom first, then the heights."
+  },
+  {
+    "id": "py-charts-003",
+    "type": "predict",
+    "topic": "charts",
+    "level": 2,
+    "hook": "Four cups, one call. How many lines come back?",
+    "code": "import matplotlib.pyplot as plt\ncups = [20, 35, 15, 40]\nlines = plt.plot(cups)\nprint(len(lines))",
+    "options": [
+      "1",
+      "4",
+      "3",
+      "0"
+    ],
+    "answer": "1",
+    "chart": {
+      "marks": [
+        {
+          "kind": "line",
+          "x": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "y": [
+            20,
+            35,
+            15,
+            40
+          ]
+        }
+      ]
+    },
+    "explanation": "plt.plot hands back a list of the lines it drew. One list of numbers makes one line through 4 points, so the list holds 1 line."
+  },
+  {
+    "id": "py-charts-004",
+    "type": "bug",
+    "topic": "charts",
+    "level": 2,
+    "hook": "Vada sales rose all week. This chart says otherwise.",
+    "code": "import matplotlib.pyplot as plt\ndays = [\"Mon\", \"Tue\", \"Wed\"]\nchai = [20, 35, 15]\nvada = [10, 12, 25]\nplt.plot(days, chai)\nplt.title(\"Vada cups\")\nplt.show()",
+    "fix": "import matplotlib.pyplot as plt\ndays = [\"Mon\", \"Tue\", \"Wed\"]\nchai = [20, 35, 15]\nvada = [10, 12, 25]\nplt.plot(days, vada)\nplt.title(\"Vada cups\")\nplt.show()",
+    "chart": {
+      "title": "Vada cups",
+      "marks": [
+        {
+          "kind": "line",
+          "x": [
+            "Mon",
+            "Tue",
+            "Wed"
+          ],
+          "y": [
+            20,
+            35,
+            15
+          ]
+        }
+      ]
+    },
+    "explanation": "The title can say anything; the line is drawn from whichever list you pass. plot got chai's numbers, which jump on Tuesday. plt.plot(days, vada) draws the climb."
+  },
+  {
+    "id": "py-charts-005",
+    "type": "syntax",
+    "topic": "charts",
+    "level": 2,
+    "hook": "Which dish sold most? Bars make it a one-glance answer.",
+    "code": "import matplotlib.pyplot as plt\nitems = [\"chai\", \"vada\", \"dosa\"]\nsold = [40, 25, 30]\nplt.bar(items, sold)\nplt.show()",
+    "chart": {
+      "marks": [
+        {
+          "kind": "bar",
+          "x": [
+            "chai",
+            "vada",
+            "dosa"
+          ],
+          "y": [
+            40,
+            25,
+            30
+          ]
+        }
+      ]
+    },
+    "body": "`plt.bar` draws one bar per item, as tall as its number, with the names along the bottom in the order you gave them. Bars are for comparing separate things: chai against vada against dosa. Your eye compares heights far faster than it compares numbers in a list."
+  },
+  {
+    "id": "py-charts-006",
+    "type": "predict",
+    "topic": "charts",
+    "level": 2,
+    "hook": "plot gave back one line. What does bar give back?",
+    "code": "import matplotlib.pyplot as plt\nitems = [\"chai\", \"vada\", \"dosa\"]\nsold = [40, 25, 30]\nbars = plt.bar(items, sold)\nprint(len(bars))",
+    "options": [
+      "1",
+      "3",
+      "6",
+      "0"
+    ],
+    "answer": "3",
+    "chart": {
+      "marks": [
+        {
+          "kind": "bar",
+          "x": [
+            "chai",
+            "vada",
+            "dosa"
+          ],
+          "y": [
+            40,
+            25,
+            30
+          ]
+        }
+      ]
+    },
+    "explanation": "A line is one thing through many points, but a bar chart is made of separate bars. plt.bar hands back all of them together: 3 items, 3 bars."
+  },
+  {
+    "id": "py-charts-007",
+    "type": "syntax",
+    "topic": "charts",
+    "level": 2,
+    "note": "one dot per player",
+    "hook": "Do taller players hit more runs? Dots can tell you.",
+    "code": "import matplotlib.pyplot as plt\nheight = [165, 172, 178, 183]\nruns = [30, 45, 52, 70]\nplt.scatter(height, runs)\nplt.show()",
+    "chart": {
+      "marks": [
+        {
+          "kind": "scatter",
+          "x": [
+            165,
+            172,
+            178,
+            183
+          ],
+          "y": [
+            30,
+            45,
+            52,
+            70
+          ]
+        }
+      ]
+    },
+    "body": "A **scatter** chart is for things with two numbers each. Every player becomes one dot: across for height (cm), up for runs. If the dots climb to the right, the two numbers go together, as they do in this made-up team. If they're sprinkled everywhere, they don't."
+  },
+  {
+    "id": "py-charts-008",
+    "type": "truefalse",
+    "topic": "charts",
+    "level": 2,
+    "hook": "A scatter chart joins its dots up with a line.",
+    "answer": "False",
+    "proof": "import matplotlib.pyplot as plt\nplt.scatter([165, 172], [30, 45])\nax = plt.gca()\nprint(len(ax.lines) > 0)",
+    "explanation": "plt.scatter draws dots only. Each dot is one separate player, so a line between them would mean nothing. plt.plot is the one that joins points."
+  },
+  {
+    "id": "py-charts-009",
+    "type": "syntax",
+    "topic": "charts",
+    "level": 2,
+    "hook": "A chart with no labels is a puzzle. Three lines fix it.",
+    "code": "import matplotlib.pyplot as plt\nmonths = [\"Jun\", \"Jul\", \"Aug\"]\nrain = [160, 300, 260]\nplt.bar(months, rain)\nplt.title(\"Monsoon rain\")\nplt.xlabel(\"month\")\nplt.ylabel(\"rain (mm)\")",
+    "chart": {
+      "title": "Monsoon rain",
+      "x": "month",
+      "y": "rain (mm)",
+      "marks": [
+        {
+          "kind": "bar",
+          "x": [
+            "Jun",
+            "Jul",
+            "Aug"
+          ],
+          "y": [
+            160,
+            300,
+            260
+          ]
+        }
+      ]
+    },
+    "body": "Without labels, 300 of what? `plt.title` names the whole chart, `plt.xlabel` the bottom (the x axis) and `plt.ylabel` the side (the y axis), units included. Anyone who sees it later, including you next month, should understand it without your code."
+  },
+  {
+    "id": "py-charts-010",
+    "type": "bug",
+    "topic": "charts",
+    "level": 2,
+    "hook": "The day label vanished, and cups landed under the bars.",
+    "code": "import matplotlib.pyplot as plt\ndays = [\"Mon\", \"Tue\", \"Wed\"]\ncups = [20, 35, 15]\nplt.bar(days, cups)\nplt.xlabel(\"day\")\nplt.xlabel(\"cups\")\nplt.show()",
+    "fix": "import matplotlib.pyplot as plt\ndays = [\"Mon\", \"Tue\", \"Wed\"]\ncups = [20, 35, 15]\nplt.bar(days, cups)\nplt.xlabel(\"day\")\nplt.ylabel(\"cups\")\nplt.show()",
+    "chart": {
+      "x": "cups",
+      "marks": [
+        {
+          "kind": "bar",
+          "x": [
+            "Mon",
+            "Tue",
+            "Wed"
+          ],
+          "y": [
+            20,
+            35,
+            15
+          ]
+        }
+      ]
+    },
+    "explanation": "A chart has one x label, so the second xlabel replaced \"day\" with \"cups\". The side of the chart is the y axis: plt.ylabel(\"cups\")."
+  },
+  {
+    "id": "py-charts-011",
+    "type": "truefalse",
+    "topic": "charts",
+    "level": 2,
+    "hook": "You can still add a title after the bars are drawn.",
+    "answer": "True",
+    "proof": "import matplotlib.pyplot as plt\nplt.bar([\"Mon\", \"Tue\"], [20, 35])\nplt.title(\"Cups\")\nax = plt.gca()\nprint(ax.get_title() == \"Cups\")",
+    "explanation": "Every plt call changes the same chart until plt.show() opens it. Title, labels and bars can come in any order before that."
+  },
+  {
+    "id": "py-charts-012",
+    "type": "syntax",
+    "topic": "charts",
+    "level": 2,
+    "note": "label= names each line",
+    "hook": "Two lines on one chart. Which one is chai?",
+    "code": "import matplotlib.pyplot as plt\ndays = [\"Mon\", \"Tue\", \"Wed\"]\nchai = [20, 35, 15]\nvada = [10, 12, 25]\nplt.plot(days, chai, label=\"chai\")\nplt.plot(days, vada, label=\"vada\")\nplt.legend()",
+    "chart": {
+      "marks": [
+        {
+          "kind": "line",
+          "x": [
+            "Mon",
+            "Tue",
+            "Wed"
+          ],
+          "y": [
+            20,
+            35,
+            15
+          ],
+          "label": "chai"
+        },
+        {
+          "kind": "line",
+          "x": [
+            "Mon",
+            "Tue",
+            "Wed"
+          ],
+          "y": [
+            10,
+            12,
+            25
+          ],
+          "label": "vada"
+        }
+      ]
+    },
+    "body": "Call `plt.plot` twice and both lines share one chart, each in its own colour. `label=` gives a line a name, and `plt.legend()` draws the little key (the **legend**) that matches colours to names. Here it shows vada overtaking chai on Wednesday."
+  },
+  {
+    "id": "py-charts-013",
+    "type": "bug",
+    "topic": "charts",
+    "level": 2,
+    "hook": "plt.legend() is right there. So where's the legend?",
+    "code": "import matplotlib.pyplot as plt\ndays = [\"Mon\", \"Tue\", \"Wed\"]\nchai = [20, 35, 15]\nplt.plot(days, chai)\nplt.title(\"Cups sold\")\nplt.legend()\nplt.show()",
+    "fix": "import matplotlib.pyplot as plt\ndays = [\"Mon\", \"Tue\", \"Wed\"]\nchai = [20, 35, 15]\nplt.plot(days, chai, label=\"chai\")\nplt.title(\"Cups sold\")\nplt.legend()\nplt.show()",
+    "chart": {
+      "title": "Cups sold",
+      "marks": [
+        {
+          "kind": "line",
+          "x": [
+            "Mon",
+            "Tue",
+            "Wed"
+          ],
+          "y": [
+            20,
+            35,
+            15
+          ]
+        }
+      ]
+    },
+    "explanation": "A legend lists the lines that have a label=. This one had none, so there was nothing to list: no legend, and no error either, just a quiet warning."
+  },
+  {
+    "id": "py-charts-014",
+    "type": "syntax",
+    "topic": "charts",
+    "level": 2,
+    "note": "the bars touch: ranges meet",
+    "hook": "Ten students' marks, sorted into three piles.",
+    "code": "import matplotlib.pyplot as plt\nmarks = [30, 42, 48, 55, 61,\n         66, 72, 75, 81, 90]\nplt.hist(marks, bins=3)\nplt.xlabel(\"marks\")\nplt.ylabel(\"students\")\nplt.show()",
+    "chart": {
+      "x": "marks",
+      "y": "students",
+      "marks": [
+        {
+          "kind": "hist",
+          "x": [
+            30,
+            50,
+            70,
+            90
+          ],
+          "y": [
+            3,
+            3,
+            4
+          ]
+        }
+      ]
+    },
+    "body": "A **histogram** takes raw values and sorts them into ranges, called **bins**: here 30–50, 50–70 and 70–90. Each bar shows how many values landed in its range. The bars touch, since the ranges meet. `bins=3` asks for three ranges; more bins means thinner slices."
+  },
+  {
+    "id": "py-charts-015",
+    "type": "predict",
+    "topic": "charts",
+    "level": 3,
+    "hook": "plt.hist hands back its counts. What do they look like?",
+    "code": "import matplotlib.pyplot as plt\nmarks = [12, 45, 82, 64,\n         7, 55, 30]\nout = plt.hist(marks, bins=3)\ncounts, edges, bars = out\nprint(counts)",
+    "options": [
+      "[3. 2. 2.]",
+      "[3, 2, 2]",
+      "[ 7. 32. 57. 82.]",
+      "3"
+    ],
+    "answer": "[3. 2. 2.]",
+    "chart": {
+      "marks": [
+        {
+          "kind": "hist",
+          "x": [
+            7,
+            32,
+            57,
+            82
+          ],
+          "y": [
+            3,
+            2,
+            2
+          ]
+        }
+      ]
+    },
+    "explanation": "hist returns three things: counts, bin edges and bars. The counts are a NumPy array of floats, printed without commas: 3 marks from 7 to 32, then 2 and 2."
+  },
+  {
+    "id": "py-charts-016",
+    "type": "quiz",
+    "topic": "charts",
+    "level": 2,
+    "hook": "40 students' marks. Which chart shows how many scored in the 60s?",
+    "options": [
+      "plt.hist(marks), sorting them into ranges",
+      "plt.bar with one bar per student",
+      "plt.plot(marks), a line through all 40",
+      "plt.scatter(marks, marks)"
+    ],
+    "answer": "plt.hist(marks), sorting them into ranges",
+    "explanation": "40 bars, one per student, just show 40 heights to count by eye. A histogram does the counting: one bar per range of marks, as tall as how many landed there."
+  },
+  {
+    "id": "py-charts-017",
+    "type": "quiz",
+    "topic": "charts",
+    "level": 2,
+    "hook": "Three dishes drawn as a line. Why is that a poor fit?",
+    "code": "import matplotlib.pyplot as plt\nitems = [\"chai\", \"vada\", \"dosa\"]\nsold = [40, 25, 30]\nplt.plot(items, sold)",
+    "chart": {
+      "marks": [
+        {
+          "kind": "line",
+          "x": [
+            "chai",
+            "vada",
+            "dosa"
+          ],
+          "y": [
+            40,
+            25,
+            30
+          ]
+        }
+      ]
+    },
+    "options": [
+      "The line hints chai turns into vada: bars fit",
+      "A line can't show text along the bottom",
+      "Nothing: a line fits any data"
+    ],
+    "answer": "The line hints chai turns into vada: bars fit",
+    "explanation": "A line joins steps of one thing changing, like days of a week. Dishes are separate things with nothing in between, so bars compare them honestly."
+  },
+  {
+    "id": "py-charts-018",
+    "type": "predict",
+    "topic": "charts",
+    "level": 2,
+    "hook": "Three days, but only two numbers. What does the chart do?",
+    "code": "import matplotlib.pyplot as plt\ndays = [\"Mon\", \"Tue\", \"Wed\"]\ncups = [20, 35]\nplt.plot(days, cups)\nplt.show()",
+    "options": [
+      "Error",
+      "Draws Mon and Tue, leaves Wed out",
+      "Puts Wed at 0",
+      "Repeats 35 for Wed"
+    ],
+    "answer": "Error",
+    "error": "ValueError",
+    "explanation": "Every x needs a y. Matplotlib won't guess the missing one: ValueError: x and y must have same first dimension, but have shapes (3,) and (2,)."
+  },
+  {
+    "id": "py-charts-019",
+    "type": "syntax",
+    "topic": "charts",
+    "level": 2,
+    "note": "fig = window, ax = chart",
+    "hook": "The same chart, written the way bigger programs write it.",
+    "code": "import matplotlib.pyplot as plt\nfig, ax = plt.subplots()\nax.bar([\"chai\", \"vada\"], [40, 25])\nax.set_title(\"Sold today\")\nax.set_ylabel(\"cups\")\nplt.show()",
+    "chart": {
+      "title": "Sold today",
+      "y": "cups",
+      "marks": [
+        {
+          "kind": "bar",
+          "x": [
+            "chai",
+            "vada"
+          ],
+          "y": [
+            40,
+            25
+          ]
+        }
+      ]
+    },
+    "body": "`plt.subplots()` hands back two things: the **Figure** (the whole picture, the window) and the **Axes** (one chart inside it). `ax.bar` works like `plt.bar`; the labels become `ax.set_title`, `ax.set_xlabel`, `ax.set_ylabel`. Naming the chart makes it clear which one each line changes, once a program has several."
+  },
+  {
+    "id": "py-charts-020",
+    "type": "predict",
+    "topic": "charts",
+    "level": 2,
+    "hook": "subplots hands back two things. What are they called?",
+    "code": "import matplotlib.pyplot as plt\nfig, ax = plt.subplots()\nax.plot([20, 35, 15])\nprint(type(fig).__name__)\nprint(type(ax).__name__)",
+    "options": [
+      "Figure\nAxes",
+      "Axes\nFigure",
+      "tuple\ntuple",
+      "Figure\nFigure"
+    ],
+    "answer": "Figure\nAxes",
+    "chart": {
+      "marks": [
+        {
+          "kind": "line",
+          "x": [
+            0,
+            1,
+            2
+          ],
+          "y": [
+            20,
+            35,
+            15
+          ]
+        }
+      ]
+    },
+    "explanation": "subplots returns a pair, unpacked into two names: first the Figure (the whole picture), then the Axes (the chart you draw on)."
+  },
+  {
+    "id": "py-charts-021",
+    "type": "pick",
+    "topic": "charts",
+    "level": 2,
+    "hook": "Both draw the same bars. Which chart would you rather get?",
+    "code": "import matplotlib.pyplot as plt\ncups = [20, 35]\nplt.bar([\"Mon\", \"Tue\"], cups)",
+    "alt": "import matplotlib.pyplot as plt\ncups = [20, 35]\nplt.bar([\"Mon\", \"Tue\"], cups)\nplt.title(\"Chai cups sold\")",
+    "answer": "B",
+    "judgement": true,
+    "explanation": "B says what the bars count. A leaves the reader guessing: cups, rupees or customers?"
+  },
+  {
+    "id": "py-charts-022",
+    "type": "syntax",
+    "topic": "charts",
+    "level": 2,
+    "hook": "Keep the chart: save it as a picture file.",
+    "code": "import os\nimport matplotlib.pyplot as plt\nmonths = [\"Jun\", \"Jul\", \"Aug\"]\nplt.bar(months, [160, 300, 260])\nplt.savefig(\"rain.png\")\nplt.show()\nprint(os.path.exists(\"rain.png\"))",
+    "output": "True",
+    "chart": {
+      "marks": [
+        {
+          "kind": "bar",
+          "x": [
+            "Jun",
+            "Jul",
+            "Aug"
+          ],
+          "y": [
+            160,
+            300,
+            260
+          ]
+        }
+      ]
+    },
+    "body": "`plt.savefig(\"rain.png\")` writes the chart to a picture file beside your program, ready to send or put in a report. The name's ending picks the format: `.png`, `.jpg`, `.pdf`. Call it **before** `plt.show()`: once you close the window, the chart is gone."
+  },
+  {
+    "id": "py-charts-023",
+    "type": "quiz",
+    "topic": "charts",
+    "level": 2,
+    "hook": "On a real screen, this saves a blank picture. Why?",
+    "code": "import matplotlib.pyplot as plt\nplt.bar([\"Mon\", \"Tue\"], [40, 25])\nplt.show()\nplt.savefig(\"sold.png\")",
+    "options": [
+      "Closing the window ends the chart first",
+      "savefig only saves .jpg files",
+      "Bar charts can't be saved",
+      "The file name needs a folder"
+    ],
+    "answer": "Closing the window ends the chart first",
+    "explanation": "plt.show() waits until you close the window, and closing it throws the chart away. savefig then saves a fresh, empty one. Save first, then show."
+  },
+  {
+    "id": "py-charts-024",
+    "type": "predict",
+    "topic": "charts",
+    "level": 3,
+    "mood": "arcade",
+    "hook": "Boss: ten marks, four bins. Add the counts, count the edges.",
+    "code": "import matplotlib.pyplot as plt\nmarks = [20, 35, 48, 52, 57,\n         63, 71, 88, 95, 100]\nout = plt.hist(marks, bins=4)\ncounts, edges, bars = out\nprint(counts.sum(), len(edges))",
+    "options": [
+      "10.0 5",
+      "10 4",
+      "4.0 4",
+      "10.0 4"
+    ],
+    "answer": "10.0 5",
+    "chart": {
+      "marks": [
+        {
+          "kind": "hist",
+          "x": [
+            20,
+            40,
+            60,
+            80,
+            100
+          ],
+          "y": [
+            2,
+            3,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    "explanation": "Every mark lands in one bin, so the counts add up to all 10, as a float. Four bins need five edges: 20, 40, 60, 80, 100."
+  },
+  {
+    "id": "py-charts-025",
+    "type": "syntax",
+    "topic": "charts",
+    "level": 2,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: chart a week at the chai stall.",
+    "code": "import matplotlib.pyplot as plt\ndays = [\"Mon\", \"Tue\", \"Wed\",\n        \"Thu\", \"Fri\"]\ncups = [20, 35, 15, 40, 30]\nplt.bar(days, cups)\nplt.title(\"Chai sold this week\")\nplt.xlabel(\"day\")\nplt.ylabel(\"cups\")\nplt.savefig(\"week.png\")\nplt.show()\ntop = days[cups.index(max(cups))]\nprint(\"Best day:\", top)",
+    "output": "Best day: Thu",
+    "chart": {
+      "title": "Chai sold this week",
+      "x": "day",
+      "y": "cups",
+      "marks": [
+        {
+          "kind": "bar",
+          "x": [
+            "Mon",
+            "Tue",
+            "Wed",
+            "Thu",
+            "Fri"
+          ],
+          "y": [
+            20,
+            35,
+            15,
+            40,
+            30
+          ]
+        }
+      ]
+    },
+    "body": "Type this into `week.py` and run it: a window opens with your chart, and `week.png` appears beside the file. Then put in your own numbers, add Sat and Sun, or try `plt.plot` for the same week. Which chart makes the best day easier to spot?"
+  }
+]

@@ -805,5 +805,44 @@
     "doodle": "squiggle",
     "hook": "The language for asking databases questions had to change its name.",
     "body": "A database is a program that stores lots of data in tables. SQL is the language for asking it questions, with GROUP BY and JOIN, like pandas' `groupby` and `merge`. It began at IBM in 1974 as SEQUEL, by Donald Chamberlin and Raymond Boyce. It was renamed because \"SEQUEL\" was already another company's trademark."
+  },
+  {
+    "id": "py-stories-088",
+    "type": "fact",
+    "topic": "stories",
+    "level": 2,
+    "doodle": "question",
+    "hook": "Same averages, same line, four totally different pictures.",
+    "body": "In 1973, statistician Francis Anscombe, who studied data with maths, made four small data sets: lists of numbers. They share nearly the same averages and the same line of best fit, the straight line nearest the points. Plotted, they look completely different. One is a curve. One has a single far-off point. His lesson: draw data before trusting numbers.",
+    "note": "always plot first"
+  },
+  {
+    "id": "py-stories-089",
+    "type": "fact",
+    "topic": "stories",
+    "level": 2,
+    "doodle": "squiggle",
+    "hook": "One line makes Matplotlib draw like a wobbly cartoonist.",
+    "body": "Matplotlib has a joke mode. Call `plt.xkcd()` before drawing, and every chart comes out wobbly and hand-drawn. It copies the style of xkcd, a webcomic: a comic published online."
+  },
+  {
+    "id": "py-stories-090",
+    "type": "fact",
+    "topic": "stories",
+    "level": 2,
+    "doodle": "idea",
+    "mood": "zine",
+    "hook": "Scientists renamed human genes so a spreadsheet would stop mangling them.",
+    "body": "A gene is a tiny instruction inside our cells, and each one has a short name. When people opened data files in Excel, it kept turning names like SEPT1 and MARCH1 into dates (1 September, 1 March). So in 2020, scientists renamed some genes: SEPT1 became SEPTIN1, and MARCH1 became MARCHF1.",
+    "note": "not a date!"
+  },
+  {
+    "id": "py-stories-091",
+    "type": "fact",
+    "topic": "stories",
+    "level": 2,
+    "doodle": "circle",
+    "hook": "A spreadsheet ran out of rows, and nearly 16,000 results went missing.",
+    "body": "In October 2020, Public Health England, England's health agency, lost track of nearly 16,000 positive COVID-19 test results for days. Why? They were stored in Excel's old .xls format, and an .xls sheet holds at most 65,536 rows."
   }
 ]

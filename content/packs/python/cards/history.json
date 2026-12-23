@@ -780,5 +780,65 @@
     "doodle": "arrow",
     "hook": "Joining two tables is an idea from 1970.",
     "body": "In 1970, Edgar F. Codd, at IBM, described the \"relational model\". Data lives in tables: rows and columns, like a spreadsheet. Tables link to each other through shared values, like the same customer name in both. When pandas' `merge` joins two tables on a shared column, it's using Codd's idea."
+  },
+  {
+    "id": "py-history-086",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "idea",
+    "hook": "The bar chart and line chart were invented in the same book.",
+    "body": "William Playfair, a Scottish engineer, invented the line chart and the bar chart in 1786. He drew them for a book about England's trade. In 1801, he added one more: the pie chart. The bar and line charts you'll soon draw with Matplotlib began with him."
+  },
+  {
+    "id": "py-history-087",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "heart",
+    "mood": "zine",
+    "hook": "A nurse drew a chart that cleaned up army hospitals.",
+    "body": "In 1858, Florence Nightingale, the nurse, drew a \"rose\" diagram about the Crimean War. It showed that most soldiers died of diseases that could have been prevented, not of battle wounds. The chart helped persuade the government to clean up army hospitals.",
+    "note": "drawn by a nurse"
+  },
+  {
+    "id": "py-history-088",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "circle",
+    "hook": "A doctor tracked down a deadly disease with dots on a map.",
+    "body": "In 1854, the doctor John Snow marked cholera deaths on a map of a London neighbourhood. Cholera is a deadly disease. The deaths clustered around one water pump, on Broad Street. He got the pump's handle removed. His map became famous as an early proof that cholera spreads through water.",
+    "note": "look at the pump!"
+  },
+  {
+    "id": "py-history-089",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "book",
+    "mood": "zine",
+    "hook": "In 1900, colourful charts told Paris how Black Americans lived.",
+    "body": "A sociologist studies how people live together. For the 1900 Paris Exposition, a world's fair, the sociologist W. E. B. Du Bois and his students at Atlanta University made dozens of hand-drawn, colourful charts. They showed the lives of Black Americans: their jobs, homes, schooling and wealth.",
+    "note": "every one drawn by hand"
+  },
+  {
+    "id": "py-history-090",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "bug",
+    "hook": "A student re-checked a famous paper and found a spreadsheet slip.",
+    "body": "An economist studies how countries earn, spend and owe money. In 2010, Harvard economists Carmen Reinhart and Kenneth Rogoff published a famous paper on government debt. In 2013, Thomas Herndon, a graduate student, tried to repeat their results. In their spreadsheet, a grid of rows and columns, he found a mistake: an average that left out several countries' rows."
+  },
+  {
+    "id": "py-history-091",
+    "type": "fact",
+    "topic": "history",
+    "level": 2,
+    "doodle": "question",
+    "hook": "Excel believes in a day that never happened.",
+    "body": "A leap year gets an extra day: 29 February. Microsoft Excel, a spreadsheet program, treats 1900 as a leap year. So it believes in a 29 February 1900 that never happened. Microsoft keeps the mistake on purpose: Lotus 1-2-3, an older spreadsheet program, had it, and files had to match.",
+    "note": "29 February 1900?"
   }
 ]
