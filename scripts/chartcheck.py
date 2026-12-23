@@ -78,7 +78,7 @@ def _names(ax):
         return {round(float(t), 6): l.get_text() for t, l in zip(ax.get_xticks(), ax.get_xticklabels()) if l.get_text()}
     return None
 
-def _xs(values, names):
+def _xs(values, names, snap=False):
     values = list(values)
     if values and all(isinstance(v, str) for v in values):
         return [str(v) for v in values]
@@ -87,6 +87,11 @@ def _xs(values, names):
             keys = [round(float(v), 6) for v in values]
         except (TypeError, ValueError):
             keys = []
+        if snap and names:
+            # Side-by-side bars sit a little left and right of their label: each takes the nearest one.
+            near = [min(names, key=lambda n: abs(n - k)) for k in keys]
+            if keys and all(abs(n - k) < 0.5 for n, k in zip(near, keys)):
+                keys = near
         if keys and all(k in names for k in keys):
             return [names[k] for k in keys]
     return [_num(v) for v in values]
@@ -115,7 +120,7 @@ def _chart(ax):
                 edges = [p.get_x() for p in patches] + ([patches[-1].get_x() + patches[-1].get_width()] if patches else [])
                 mark = {'kind': 'hist', 'x': [_num(e) for e in edges], 'y': heights}
             else:
-                mark = {'kind': 'bar', 'x': _xs([p.get_x() + p.get_width() / 2 for p in patches], names), 'y': heights}
+                mark = {'kind': 'bar', 'x': _xs([p.get_x() + p.get_width() / 2 for p in patches], names, snap=True), 'y': heights}
             label = bars.get_label()
         elif isinstance(child, _Dots):
             offsets = child.get_offsets()

@@ -50,6 +50,9 @@ class ReadBack(unittest.TestCase):
         bars = drawn(df + 'df.groupby("day")["cups"].sum().plot(kind="bar")')[0]["marks"][0]
         self.assertEqual((bars["kind"], bars["x"]), ("bar", ["Mon", "Tue", "Wed"]))
         self.assertEqual(drawn(df + 'df["cups"].plot(kind="hist", bins=2)')[0]["marks"][0]["kind"], "hist")
+        two = 'import pandas as pd\ndf = pd.DataFrame({"day": ["Mon", "Tue"], "chai": [20, 35], "vada": [5, 8]})\n'
+        grouped = drawn(two + 'df.plot(x="day", y=["chai", "vada"], kind="bar")')[0]["marks"]
+        self.assertEqual([(m["x"], m["label"]) for m in grouped], [(["Mon", "Tue"], "chai"), (["Mon", "Tue"], "vada")])
 
 
     def test_show_ends_a_chart_as_on_screen(self):
