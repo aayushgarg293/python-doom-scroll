@@ -1,0 +1,198 @@
+[
+  {
+    "id": "os-vms-001",
+    "type": "fact",
+    "topic": "vms",
+    "level": 1,
+    "hook": "One laptop can pretend to be three computers at once.",
+    "picture": " +----------+ +----------+\n |   apps   | |   apps   |\n | Windows  | |  Linux   |\n +----------+ +----------+\n |      hypervisor       |\n +-----------------------+\n |   the real hardware   |",
+    "body": "A **virtual machine** (VM) is a pretend computer made of software, running a whole OS of its own: the **guest**. Under the VMs sits the **hypervisor**, also called a **virtual machine monitor**. It really controls the hardware and shares it out, while each guest thinks it owns the machine. An OS for operating systems.",
+    "source": "OSTEP appendix B, Virtual Machine Monitors",
+    "doodle": "sparkle",
+    "note": "an OS for OSes"
+  },
+  {
+    "id": "os-vms-002",
+    "type": "quiz",
+    "topic": "vms",
+    "level": 1,
+    "hook": "The hypervisor keeps kernel mode. Where does the guest OS run?",
+    "picture": " the hypervisor:   kernel mode\n the guest's apps: user mode\n the guest OS:     ?",
+    "options": [
+      "In a mode with less power than kernel mode",
+      "In kernel mode, as on a real machine",
+      "In kernel mode, taking turns with the hypervisor"
+    ],
+    "answer": "In a mode with less power than kernel mode",
+    "explanation": "In kernel mode it could do anything, even take the machine away from the hypervisor. So the guest OS runs with less privilege, and kernel mode stays with the hypervisor.",
+    "body": "Chips differ here. The Disco hypervisor used a middle **supervisor mode** that one chip family offered. On chips without one, the guest OS runs in user mode, and page tables guard its memory from its own apps.",
+    "source": "OSTEP appendix B, Virtual Machine Monitors",
+    "doodle": "question"
+  },
+  {
+    "id": "os-vms-003",
+    "type": "quiz",
+    "topic": "vms",
+    "level": 1,
+    "hook": "A booting guest OS tries to set its trap table. Then?",
+    "picture": " guest OS, at boot:\n   \"set my trap table!\"\n   (a privileged step)\n          |\n          v\n          ?",
+    "options": [
+      "It traps to the hypervisor, which notes the spot",
+      "The CPU sets it, just as on a real machine",
+      "The guest OS is ended on the spot",
+      "The CPU quietly skips that instruction"
+    ],
+    "answer": "It traps to the hypervisor, which notes the spot",
+    "explanation": "The guest has less privilege, so the attempt traps into the hypervisor. It records where the guest's handlers are, so it can pass the guest's traps along to them later.",
+    "body": "This is how the hypervisor stays in charge: whatever privileged step a guest tries lands in the hypervisor first. You met the trap table in the system-call cards. In a VM the real one belongs to the hypervisor; the guest's is only noted down.",
+    "source": "OSTEP appendix B, Virtual Machine Monitors",
+    "doodle": "arrow"
+  },
+  {
+    "id": "os-vms-004",
+    "type": "truefalse",
+    "topic": "vms",
+    "level": 1,
+    "hook": "Inside a VM, the hypervisor runs every instruction itself, in software.",
+    "picture": " the guest OS's code:\n   add two numbers\n   load from memory\n   set the trap table\n   add two numbers",
+    "answer": "False",
+    "explanation": "To start a guest, the hypervisor jumps to its first instruction and lets it run on the real CPU, as an OS runs an app. Only privileged steps, like setting the trap table, trap to the hypervisor.",
+    "source": "OSTEP appendix B, Virtual Machine Monitors",
+    "doodle": "squiggle"
+  },
+  {
+    "id": "os-vms-005",
+    "type": "truefalse",
+    "topic": "vms",
+    "level": 1,
+    "hook": "A container is a mini VM with a kernel of its own.",
+    "picture": " a container: one app packed\n with its files, kept apart\n +----------------------+\n | web app              |\n | its own files        |\n | its own process IDs  |\n +----------------------+",
+    "answer": "False",
+    "explanation": "No second kernel boots. A container is a group of ordinary processes on the host's own kernel, which gives them their own view of the system and limits on what they use.",
+    "body": "The view comes from **namespaces**, the limits from **cgroups**. The next cards open both up.",
+    "source": "man 7 namespaces; man 7 cgroups; Wikipedia OS-level virtualization",
+    "doodle": "star"
+  },
+  {
+    "id": "os-vms-006",
+    "type": "fact",
+    "topic": "vms",
+    "level": 1,
+    "hook": "A namespace makes one shared list look like your own.",
+    "picture": " namespace  its own copy of\n PID        process IDs\n mount      the tree of disks\n            and folders\n network    network devices\n UTS        the machine's name\n user       user numbers",
+    "body": "The kernel keeps one list of processes, one set of network devices, and so on. A **namespace** wraps one of these so the processes inside seem to have their own copy. Changes made inside are seen only inside. A container can sit in several namespaces at once.",
+    "source": "man 7 namespaces",
+    "doodle": "book"
+  },
+  {
+    "id": "os-vms-007",
+    "type": "truefalse",
+    "topic": "vms",
+    "level": 2,
+    "hook": "A program locked in a chroot folder can never get out.",
+    "picture": " chroot box   (only root may)\n the program's / is now box:\n box/\n |-- bin/\n `-- home/",
+    "answer": "False",
+    "explanation": "Its manual says chroot only changes where paths starting with / begin, and isn't meant for security. Root can climb back out, and files it already had open can still reach outside.",
+    "body": "Containers use namespaces for this instead: a **mount namespace** gives each one its own tree of disks and folders.",
+    "source": "man 2 chroot; man 7 namespaces",
+    "doodle": "bug",
+    "note": "a fence, not a jail"
+  },
+  {
+    "id": "os-vms-008",
+    "type": "quiz",
+    "topic": "vms",
+    "level": 2,
+    "hook": "Inside its container, the web server asks for its PID. Answer?",
+    "picture": " the host's list:\n PID 1     systemd\n PID 4122  web server\n           (the first process\n           in a new PID\n           namespace)",
+    "options": [
+      "1",
+      "4122",
+      "0",
+      "2"
+    ],
+    "answer": "1",
+    "explanation": "PIDs in a new PID namespace start at 1, so the first process there is PID 1, the namespace's init. The host still calls it 4122: one process, with a PID in each namespace that can see it.",
+    "body": "It works one way only: the host can see the container's processes, but they can't see the host's. And if the container's PID 1 ends, the kernel ends every process in its namespace.",
+    "source": "man 7 pid_namespaces",
+    "doodle": "circle",
+    "note": "two PIDs, one process"
+  },
+  {
+    "id": "os-vms-009",
+    "type": "truefalse",
+    "topic": "vms",
+    "level": 1,
+    "hook": "Root inside a container is always root on the host too.",
+    "picture": " inside the container:\n   user number 0 (root)\n outside, on the host:\n   user number ?",
+    "answer": "False",
+    "explanation": "A user namespace can map them apart: user number 0 inside, an ordinary user outside. Its root powers then work only on things inside its namespace, not on the rest of the machine.",
+    "body": "Whether a container gets a user namespace depends on how it was started, so don't assume either way.",
+    "source": "man 7 user_namespaces",
+    "doodle": "heart"
+  },
+  {
+    "id": "os-vms-010",
+    "type": "fact",
+    "topic": "vms",
+    "level": 1,
+    "hook": "A cgroup puts a cap on a group's CPU and memory.",
+    "picture": " cgroup shop      cgroup db\n +-----------+    +-----------+\n | web app   |    | database  |\n | worker    |    |           |\n +-----------+    +-----------+\n memory: capped   CPU: capped",
+    "body": "A **control group** (cgroup) is a set of processes bound to shared limits. The kernel can cap the CPU time and memory the group gets, and count what it used. Put each container's processes in a cgroup, and a greedy one hits its own cap. Groups are set up as folders in a special file system.",
+    "source": "man 7 cgroups",
+    "doodle": "chai"
+  },
+  {
+    "id": "os-vms-011",
+    "type": "quiz",
+    "topic": "vms",
+    "level": 1,
+    "hook": "Riya's Linux laptop needs a Windows-only app. Which helps?",
+    "picture": " Riya's laptop:\n   kernel: Linux\n the app:\n   needs: Windows",
+    "options": [
+      "A VM running Windows",
+      "A Linux container holding the app",
+      "Either: they work the same way",
+      "Neither: it can't be done"
+    ],
+    "answer": "A VM running Windows",
+    "explanation": "A container shares the laptop's Linux kernel, and the app needs Windows. A VM boots a whole Windows of its own on top of the hypervisor.",
+    "body": "Wanting apps from another OS is one reason people run VMs. Others: testing code on many OS versions on one machine, and packing lightly used servers onto fewer machines.",
+    "source": "OSTEP appendix B, Virtual Machine Monitors; man 7 namespaces; Wikipedia OS-level virtualization",
+    "doodle": "idea"
+  },
+  {
+    "id": "os-vms-012",
+    "type": "quiz",
+    "topic": "vms",
+    "level": 2,
+    "mood": "arcade",
+    "hook": "Boss round: a VM's app calls read(). Who runs, in order?",
+    "picture": " inside a VM, an app calls\n read(), a system call\n\n   app         user mode\n   guest OS    less power\n   hypervisor  kernel mode",
+    "options": [
+      "app, hypervisor, guest OS, hypervisor, app",
+      "app, guest OS, app",
+      "app, guest OS, hypervisor, app",
+      "app, hypervisor, guest OS, app"
+    ],
+    "answer": "app, hypervisor, guest OS, hypervisor, app",
+    "explanation": "The trap lands in the hypervisor, which passes it to the guest OS's handler. When the guest runs return-from-trap, a privileged step, that bounces to the hypervisor, which does the real return.",
+    "body": "All that extra jumping is why system calls can run slower inside a VM.",
+    "source": "OSTEP appendix B, Virtual Machine Monitors",
+    "doodle": "game"
+  },
+  {
+    "id": "os-vms-013",
+    "type": "syntax",
+    "topic": "vms",
+    "level": 1,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Now try it in your own terminal: a pretend root folder.",
+    "code": "mkdir -p box/bin box/home\necho chai > box/home/menu.txt\nls box\ncat box/home/menu.txt",
+    "output": "bin  home\nchai",
+    "body": "`box` is laid out like a tiny `/`, the kind of folder a container sees as its root. If you have Docker, try `docker run --rm alpine ls /` to peek at one. Then try `docker run --rm alpine ps`: which PID does the container's first process get? VirtualBox can boot a whole guest OS.",
+    "doodle": "rocket"
+  }
+]
