@@ -503,6 +503,16 @@
         "gulabi",
         "sindoor"
       ]
+    },
+    {
+      "id": "projects5",
+      "title": "Stage 5 projects",
+      "order": 51,
+      "colors": [
+        "mint",
+        "sindoor",
+        "cobalt"
+      ]
     }
   ],
   "sprinkleTopics": [
@@ -606,6 +616,22 @@
     {
       "id": "logreader",
       "title": "A lazy log reader"
+    },
+    {
+      "id": "salesreport",
+      "title": "The chai stall's sales report"
+    },
+    {
+      "id": "season",
+      "title": "Virat's season in numbers"
+    },
+    {
+      "id": "monsoon",
+      "title": "Monsoon diary"
+    },
+    {
+      "id": "markssheet",
+      "title": "The class marks sheet"
     }
   ],
   "cardFiles": [
@@ -673,6 +699,10 @@
     "cards/48-json.json",
     "cards/49-charts.json",
     "cards/50-plots.json",
+    "cards/51-projects5-1-salesreport.json",
+    "cards/51-projects5-2-season.json",
+    "cards/51-projects5-3-monsoon.json",
+    "cards/51-projects5-4-markssheet.json",
     "cards/history.json",
     "cards/world.json",
     "cards/stories.json"

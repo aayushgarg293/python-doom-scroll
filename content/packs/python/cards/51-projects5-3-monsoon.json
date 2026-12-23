@@ -1,0 +1,206 @@
+[
+  {
+    "id": "py-projects5-monsoon-01",
+    "type": "syntax",
+    "topic": "projects5",
+    "series": "monsoon",
+    "level": 2,
+    "doodle": "book",
+    "hook": "New project: a monsoon diary that lives in a JSON file.",
+    "files": {
+      "rain.json": "{\"Jun\": 160, \"Jul\": 290,\n \"Aug\": 250, \"Sep\": 170}\n"
+    },
+    "code": "import json\nwith open(\"rain.json\") as f:\n    rain = json.load(f)\nprint(rain)\nprint(rain[\"Jul\"], \"mm in July\")",
+    "output": "{'Jun': 160, 'Jul': 290, 'Aug': 250, 'Sep': 170}\n290 mm in July",
+    "body": "This series keeps a diary of the monsoon: how much rain fell each month, in millimetres (mm), saved as JSON, the text format apps use to send data. `json.load` reads the file and hands back plain Python. By the end, the diary compares itself with a normal year and draws both as lines."
+  },
+  {
+    "id": "py-projects5-monsoon-02",
+    "type": "predict",
+    "topic": "projects5",
+    "series": "monsoon",
+    "level": 2,
+    "hook": "Can the diary add July and August straight from the file?",
+    "files": {
+      "rain.json": "{\"Jun\": 160, \"Jul\": 290,\n \"Aug\": 250, \"Sep\": 170}\n"
+    },
+    "code": "import json\nwith open(\"rain.json\") as f:\n    rain = json.load(f)\nprint(type(rain).__name__)\nprint(rain[\"Jul\"] + rain[\"Aug\"])",
+    "options": [
+      "dict\n540",
+      "str\n290250",
+      "dict\n290250"
+    ],
+    "answer": "dict\n540",
+    "explanation": "json.load turned the text into a dict: month names became text keys, and the numbers came back as real ints, so + adds them: 290 + 250 = 540."
+  },
+  {
+    "id": "py-projects5-monsoon-03",
+    "type": "predict",
+    "topic": "projects5",
+    "series": "monsoon",
+    "level": 2,
+    "hook": "The diary goes into pandas. Which month comes out on top?",
+    "files": {
+      "rain.json": "{\"Jun\": 160, \"Jul\": 290,\n \"Aug\": 250, \"Sep\": 170}\n"
+    },
+    "code": "import json\nimport pandas as pd\nwith open(\"rain.json\") as f:\n    rain = json.load(f)\ns = pd.Series(rain)\ns.plot(kind=\"bar\")\nprint(s.idxmax(), s.max())",
+    "options": [
+      "Jul 290",
+      "1 290",
+      "2 290",
+      "290 290"
+    ],
+    "answer": "Jul 290",
+    "chart": {
+      "marks": [
+        {
+          "kind": "bar",
+          "x": [
+            "Jun",
+            "Jul",
+            "Aug",
+            "Sep"
+          ],
+          "y": [
+            160,
+            290,
+            250,
+            170
+          ]
+        }
+      ]
+    },
+    "explanation": "pd.Series(rain) makes the dict's keys its labels (its index), so idxmax() gives the label of the biggest value: the month, not a position like 1. max() gives the value itself."
+  },
+  {
+    "id": "py-projects5-monsoon-04",
+    "type": "syntax",
+    "topic": "projects5",
+    "series": "monsoon",
+    "level": 2,
+    "hook": "Was this monsoon wetter than usual? Line it up with normal.",
+    "code": "import pandas as pd\nrain = {\"Jun\": 160, \"Jul\": 290,\n        \"Aug\": 250, \"Sep\": 170}\nd = pd.DataFrame({\"rain\": rain})\nd[\"normal\"] = [165, 280, 260, 170]\nd[\"+/-\"] = d[\"rain\"] - d[\"normal\"]\nprint(d)",
+    "output": "     rain  normal  +/-\nJun   160     165   -5\nJul   290     280   10\nAug   250     260  -10\nSep   170     170    0",
+    "body": "The **normal** is a month's usual rain, averaged over many years. A dict of months makes a table with the months as its index. A plain list for `normal` fills the rows in order, Jun to Sep. Then column maths takes the difference, month by month, in a `+/-` column: above 0 is wetter than usual."
+  },
+  {
+    "id": "py-projects5-monsoon-05",
+    "type": "predict",
+    "topic": "projects5",
+    "series": "monsoon",
+    "level": 3,
+    "hook": "Which months beat their normal this year?",
+    "code": "import pandas as pd\nrain = {\"Jun\": 160, \"Jul\": 290,\n        \"Aug\": 250, \"Sep\": 170}\nd = pd.DataFrame({\"rain\": rain})\nd[\"normal\"] = [165, 280, 260, 170]\nup = d[d[\"rain\"] > d[\"normal\"]]\nprint(list(up.index))",
+    "options": [
+      "['Jul']",
+      "['Jul', 'Sep']",
+      "['Jun', 'Aug']",
+      "[1]"
+    ],
+    "answer": "['Jul']",
+    "explanation": "The mask keeps rows where rain is more than normal. Is 170 more than 170? No: September got exactly its normal, and 170 > 170 is False. Only July, 10 mm over, passes. The filter keeps month labels."
+  },
+  {
+    "id": "py-projects5-monsoon-06",
+    "type": "bug",
+    "topic": "projects5",
+    "series": "monsoon",
+    "level": 2,
+    "hook": "October isn't in the diary yet. The report crashes.",
+    "files": {
+      "rain.json": "{\"Jun\": 160, \"Jul\": 290,\n \"Aug\": 250, \"Sep\": 170}\n"
+    },
+    "code": "import json\nwith open(\"rain.json\") as f:\n    rain = json.load(f)\nfor month in [\"Sep\", \"Oct\"]:\n    mm = rain[month]\n    print(month, mm)",
+    "fix": "import json\nwith open(\"rain.json\") as f:\n    rain = json.load(f)\nfor month in [\"Sep\", \"Oct\"]:\n    mm = rain.get(month, \"-\")\n    print(month, mm)",
+    "error": "KeyError",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 5, in <module>\n    mm = rain[month]\nKeyError: 'Oct'",
+    "explanation": "Square brackets crash on a key that isn't there. .get(month, \"-\") hands back the stand-in instead. Not 0: that would claim October was bone dry, when nobody wrote it down yet."
+  },
+  {
+    "id": "py-projects5-monsoon-07",
+    "type": "bug",
+    "topic": "projects5",
+    "series": "monsoon",
+    "level": 2,
+    "hook": "The title promises two lines. The chart draws one.",
+    "code": "import pandas as pd\nrain = {\"Jun\": 160, \"Jul\": 290,\n        \"Aug\": 250, \"Sep\": 170}\nd = pd.DataFrame({\"rain\": rain})\nd[\"normal\"] = [165, 280, 260, 170]\nax = d.plot(y=\"rain\")\nax.set_title(\"Rain vs normal\")",
+    "fix": "import pandas as pd\nrain = {\"Jun\": 160, \"Jul\": 290,\n        \"Aug\": 250, \"Sep\": 170}\nd = pd.DataFrame({\"rain\": rain})\nd[\"normal\"] = [165, 280, 260, 170]\nax = d.plot()\nax.set_title(\"Rain vs normal\")",
+    "chart": {
+      "title": "Rain vs normal",
+      "marks": [
+        {
+          "kind": "line",
+          "x": [
+            "Jun",
+            "Jul",
+            "Aug",
+            "Sep"
+          ],
+          "y": [
+            160,
+            290,
+            250,
+            170
+          ],
+          "label": "rain"
+        }
+      ]
+    },
+    "explanation": "y=\"rain\" asks for one column only. Leave y out and pandas draws every column as its own line, months along the bottom, and names each line in the legend after its column."
+  },
+  {
+    "id": "py-projects5-monsoon-08",
+    "type": "syntax",
+    "topic": "projects5",
+    "series": "monsoon",
+    "level": 2,
+    "doodle": "rocket",
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your monsoon diary: load it, compare it, chart it.",
+    "files": {
+      "rain.json": "{\"Jun\": 160, \"Jul\": 290,\n \"Aug\": 250, \"Sep\": 170}\n"
+    },
+    "code": "import json\nimport pandas as pd\nimport matplotlib.pyplot as plt\nwith open(\"rain.json\") as f:\n    rain = pd.Series(json.load(f))\nd = pd.DataFrame({\"rain\": rain})\nd[\"normal\"] = [165, 280, 260, 170]\nup = d[d[\"rain\"] > d[\"normal\"]]\nprint(\"Wettest:\", rain.idxmax())\nprint(\"Above:\", list(up.index))\nd.plot(title=\"Rain vs normal\")\nplt.show()",
+    "output": "Wettest: Jul\nAbove: ['Jul']",
+    "chart": {
+      "title": "Rain vs normal",
+      "marks": [
+        {
+          "kind": "line",
+          "x": [
+            "Jun",
+            "Jul",
+            "Aug",
+            "Sep"
+          ],
+          "y": [
+            160,
+            290,
+            250,
+            170
+          ],
+          "label": "rain"
+        },
+        {
+          "kind": "line",
+          "x": [
+            "Jun",
+            "Jul",
+            "Aug",
+            "Sep"
+          ],
+          "y": [
+            165,
+            280,
+            260,
+            170
+          ],
+          "label": "normal"
+        }
+      ]
+    },
+    "body": "Save it as `monsoon.py` beside your own `rain.json`, then try your own city's real rainfall. The `normal` list fills the rows in the file's month order, so keep both in the same order (adding October? give it a fifth number). Or swap the lines for bars with `kind=\"bar\"`."
+  }
+]
