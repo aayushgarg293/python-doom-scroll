@@ -142,6 +142,46 @@
         "cobalt",
         "haldi"
       ]
+    },
+    {
+      "id": "speed",
+      "title": "Speed: bandwidth and latency",
+      "order": 14,
+      "colors": [
+        "neel",
+        "haldi",
+        "mint"
+      ]
+    },
+    {
+      "id": "api",
+      "title": "APIs and JSON",
+      "order": 15,
+      "colors": [
+        "gulabi",
+        "cobalt",
+        "haldi"
+      ]
+    },
+    {
+      "id": "email",
+      "title": "Email",
+      "order": 16,
+      "colors": [
+        "sindoor",
+        "peacock",
+        "mint"
+      ]
+    },
+    {
+      "id": "safety",
+      "title": "Firewalls, VPNs and staying safe",
+      "order": 17,
+      "colors": [
+        "ink",
+        "gulabi",
+        "cobalt"
+      ]
     }
   ],
   "sprinkleTopics": [
@@ -175,6 +215,10 @@
     "cards/11-wifi.json",
     "cards/12-tools.json",
     "cards/13-url.json",
+    "cards/14-speed.json",
+    "cards/15-api.json",
+    "cards/16-email.json",
+    "cards/17-safety.json",
     "cards/history.json"
   ]
 }

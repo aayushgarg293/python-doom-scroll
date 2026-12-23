@@ -271,5 +271,41 @@
     "hook": "curl turned 1 in 1998 and now runs in billions of devices.",
     "body": "Daniel Stenberg, a Swedish developer, released curl in March 1998 to fetch currency rates for a chat bot. It's now built into phones, cars, TVs and game consoles, and he still leads it.",
     "source": "Daniel Stenberg, \"curl history\" (curl.se/docs/history.html)"
+  },
+  {
+    "id": "net-history-031",
+    "type": "fact",
+    "topic": "history",
+    "level": 3,
+    "hook": "The first webcam watched a coffee pot.",
+    "body": "At Cambridge University in 1991, researchers pointed a camera at the coffee pot down the corridor, so nobody walked over to an empty pot. In 1993 it went on the web, and people around the world watched it.",
+    "source": "Quentin Stafford-Fraser, \"The Trojan Room Coffee Pot\" (his own account, 1995)"
+  },
+  {
+    "id": "net-history-032",
+    "type": "fact",
+    "topic": "history",
+    "level": 3,
+    "hook": "The first spam email went out in 1978.",
+    "body": "On 3 May 1978, Gary Thuerk of Digital Equipment Corporation sent one advert for new computers to about 400 ARPANET users at once. Many complained, and it did sell some computers.",
+    "source": "Brad Templeton, \"Reaction to the DEC Spam of 1978\" (his collected history of spam)"
+  },
+  {
+    "id": "net-history-033",
+    "type": "fact",
+    "topic": "history",
+    "level": 3,
+    "hook": "Junk email is called spam because of Monty Python.",
+    "body": "In a Monty Python sketch, a café menu has spam in almost everything, and Vikings drown out the talk by singing \"Spam\". Early internet users borrowed it for junk that drowns out everything else. Python itself is named after Monty Python too.",
+    "source": "Brad Templeton, \"Origin of the term spam\"; the Python FAQ, \"Why is it called Python?\""
+  },
+  {
+    "id": "net-history-034",
+    "type": "fact",
+    "topic": "history",
+    "level": 3,
+    "hook": "JSON was found, not invented, says the man who named it.",
+    "body": "Douglas Crockford named and described JSON in the early 2000s. He says he discovered it: it's simply how JavaScript already wrote data. It became a standard in 2006 and now carries most of the web's API data.",
+    "source": "json.org (Douglas Crockford); RFC 4627 (2006) and RFC 8259 (2017)"
   }
 ]

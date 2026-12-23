@@ -1,0 +1,140 @@
+[
+  {
+    "id": "net-safety-001",
+    "type": "quiz",
+    "topic": "safety",
+    "level": 3,
+    "hook": "A firewall's main job is to...",
+    "options": [
+      "Allow or block traffic by rules",
+      "Make the internet faster",
+      "Store your passwords"
+    ],
+    "answer": "Allow or block traffic by rules",
+    "explanation": "A firewall checks each connection against rules (which addresses, which ports) and lets it through or stops it.",
+    "source": "NIST SP 800-41 Rev. 1, \"Guidelines on Firewalls and Firewall Policy\", section 2"
+  },
+  {
+    "id": "net-safety-002",
+    "type": "predict",
+    "topic": "safety",
+    "level": 3,
+    "hook": "A firewall rule, in plain Python. Someone knocks on port 22.",
+    "code": "allowed = [80, 443]\nknock = 22\nif knock in allowed:\n    print(\"let in\")\nelse:\n    print(\"blocked\")",
+    "options": [
+      "let in",
+      "blocked",
+      "Error"
+    ],
+    "answer": "blocked",
+    "explanation": "Only the web ports 80 and 443 are on the list, so 22 (remote logins) is blocked. Real firewalls are long lists like this one."
+  },
+  {
+    "id": "net-safety-003",
+    "type": "quiz",
+    "topic": "safety",
+    "level": 3,
+    "hook": "A firewall silently drops your knock. What do you see?",
+    "options": [
+      "A long wait, then a timeout",
+      "An instant \"refused\"",
+      "The page loads anyway"
+    ],
+    "answer": "A long wait, then a timeout",
+    "explanation": "No answer comes at all, so your computer waits and gives up. A closed port with nothing in the way says \"refused\" at once.",
+    "source": "NIST SP 800-41 Rev. 1, section 2 (deny by dropping); RFC 9293, section 3.10.7.1 (a reset for a closed port)"
+  },
+  {
+    "id": "net-safety-004",
+    "type": "predict",
+    "topic": "safety",
+    "level": 3,
+    "hook": "This link mentions your bank. Where does it really go?",
+    "code": "from urllib.parse import urlsplit\nfake = \"https://bank.example\"\nlink = fake + \"@bad.example/\"\nprint(urlsplit(link).hostname)",
+    "options": [
+      "bank.example",
+      "bad.example",
+      "https"
+    ],
+    "answer": "bad.example",
+    "explanation": "Anything before an @ in that spot is just a user name. The real host comes after it, so this link goes to bad.example.",
+    "source": "RFC 3986, section 3.2 (userinfo@host)"
+  },
+  {
+    "id": "net-safety-005",
+    "type": "bug",
+    "topic": "safety",
+    "level": 3,
+    "hook": "This safety check waves a fake site through.",
+    "code": "host = \"chai.example.bad.example\"\nif \"chai.example\" in host:\n    print(\"safe\")\nelse:\n    print(\"careful\")",
+    "fix": "host = \"chai.example.bad.example\"\nif host == \"chai.example\":\n    print(\"safe\")\nelse:\n    print(\"careful\")",
+    "output": "safe",
+    "explanation": "\"in\" only asks whether the text appears anywhere, and bad.example put it at the front of its own name. Compare the whole host name."
+  },
+  {
+    "id": "net-safety-006",
+    "type": "quiz",
+    "topic": "safety",
+    "level": 3,
+    "hook": "A VPN wraps your traffic in...",
+    "options": [
+      "An encrypted tunnel to the VPN's server",
+      "A faster cable",
+      "A new phone number"
+    ],
+    "answer": "An encrypted tunnel to the VPN's server",
+    "explanation": "Your device encrypts everything and sends it to the VPN server, which passes it on. The network in between sees only scrambled packets to one place.",
+    "source": "RFC 4301 (IPsec: protecting IP traffic); WireGuard whitepaper (Donenfeld, 2017)"
+  },
+  {
+    "id": "net-safety-007",
+    "type": "truefalse",
+    "topic": "safety",
+    "level": 3,
+    "hook": "A VPN makes you invisible online.",
+    "answer": "False",
+    "explanation": "The VPN company can see where your traffic goes, and sites still know you by your logins and cookies. It moves trust, it doesn't remove it.",
+    "source": "RFC 4301, section 1 (IPsec protects traffic between two points, not beyond them)"
+  },
+  {
+    "id": "net-safety-008",
+    "type": "quiz",
+    "topic": "safety",
+    "level": 3,
+    "hook": "On café Wi-Fi with HTTPS, what can others still see?",
+    "options": [
+      "Which sites you visit, not what's on them",
+      "Everything you type",
+      "Nothing at all"
+    ],
+    "answer": "Which sites you visit, not what's on them",
+    "explanation": "TLS hides the pages, forms and passwords. The site's name usually still shows, in the DNS lookup and the start of the TLS handshake.",
+    "source": "RFC 8446 (TLS 1.3 encrypts the content); RFC 6066, section 3 (the server name is sent in the clear)"
+  },
+  {
+    "id": "net-safety-009",
+    "type": "quiz",
+    "topic": "safety",
+    "level": 3,
+    "hook": "Thousands of computers flood one site at once. That's...",
+    "options": [
+      "A DDoS attack",
+      "A DNS lookup",
+      "A traceroute",
+      "A firewall"
+    ],
+    "answer": "A DDoS attack",
+    "explanation": "A distributed denial of service: so many requests that real visitors can't get in. Often the computers are hijacked ones.",
+    "source": "RFC 4732 (Internet Denial-of-Service Considerations)"
+  },
+  {
+    "id": "net-safety-010",
+    "type": "truefalse",
+    "topic": "safety",
+    "level": 3,
+    "hook": "Remote logins with SSH usually knock on port 22.",
+    "answer": "True",
+    "explanation": "Port 22 is SSH's registered port, which is why it's the one firewalls watch most closely.",
+    "source": "RFC 4253, section 4.1 (SSH listens on port 22); IANA Service Name and Port Number Registry"
+  }
+]

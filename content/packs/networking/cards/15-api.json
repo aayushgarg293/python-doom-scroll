@@ -1,0 +1,197 @@
+[
+  {
+    "id": "net-api-001",
+    "type": "quiz",
+    "topic": "api",
+    "level": 3,
+    "hook": "An app asks a server for data, not a page. That's an...",
+    "options": [
+      "API",
+      "IP address",
+      "Router",
+      "Cookie"
+    ],
+    "answer": "API",
+    "explanation": "An API (application programming interface) is a door made for programs: they ask with HTTP and get plain data back, with no page to draw.",
+    "source": "RFC 9110, section 3.1 (HTTP resources need not be documents); MDN Web Docs, \"Introduction to web APIs\""
+  },
+  {
+    "id": "net-api-002",
+    "type": "quiz",
+    "topic": "api",
+    "level": 3,
+    "hook": "The shop's app asks for the menu. What kind of reply?",
+    "files": {
+      "request.txt": "GET /api/menu HTTP/1.1\nHost: chai.example\n\n",
+      "response.txt": "HTTP/1.1 200 OK\nContent-Type: application/json\nContent-Length: 27\n\n{\"chai\": 15, \"samosa\": 20}\n"
+    },
+    "options": [
+      "text/plain",
+      "application/json",
+      "text/html"
+    ],
+    "answer": "application/json",
+    "explanation": "Content-Type says what the body is. application/json means data in JSON, a text format that programs read easily.",
+    "body": "**JSON** (JavaScript Object Notation) writes data as text: `{}` for named values, `[]` for lists. It looks a lot like a Python dictionary.",
+    "proof": "from netlab import replay\nreply = replay(hide=[\"Server\"])\nfor line in reply.splitlines():\n    if line.startswith(\"Content-Type:\"):\n        print(line.split(\": \")[1])"
+  },
+  {
+    "id": "net-api-003",
+    "type": "predict",
+    "topic": "api",
+    "level": 3,
+    "hook": "The reply is text. Python turns it into a dictionary.",
+    "code": "import json\nreply = '{\"chai\": 15, \"bun\": 20}'\nmenu = json.loads(reply)\nprint(menu[\"bun\"])",
+    "options": [
+      "15",
+      "20",
+      "bun",
+      "Error"
+    ],
+    "answer": "20",
+    "explanation": "json.loads reads JSON text and builds the matching dictionary. Then it's an ordinary dict lookup."
+  },
+  {
+    "id": "net-api-004",
+    "type": "bug",
+    "topic": "api",
+    "level": 3,
+    "hook": "This app crashes reading a perfectly good reply.",
+    "code": "import json\nreply = '{\"chai\": 15}'\nmenu = reply\nprint(menu[\"chai\"])",
+    "fix": "import json\nreply = '{\"chai\": 15}'\nmenu = json.loads(reply)\nprint(menu[\"chai\"])",
+    "error": "TypeError",
+    "explanation": "The reply only looks like a dictionary: it's still a string, and a string can't be indexed by \"chai\". json.loads turns it into a real dict."
+  },
+  {
+    "id": "net-api-005",
+    "type": "predict",
+    "topic": "api",
+    "level": 3,
+    "hook": "Python sends data back as JSON. Spot the difference.",
+    "code": "import json\norder = {\"chai\": 2, \"samosa\": 1}\nprint(json.dumps(order))",
+    "options": [
+      "{\"chai\": 2, \"samosa\": 1}",
+      "{'chai': 2, 'samosa': 1}",
+      "chai 2 samosa 1"
+    ],
+    "answer": "{\"chai\": 2, \"samosa\": 1}",
+    "explanation": "json.dumps writes JSON text. JSON always uses double quotes, where printing a Python dict shows single ones."
+  },
+  {
+    "id": "net-api-006",
+    "type": "truefalse",
+    "topic": "api",
+    "level": 3,
+    "hook": "JSON allows single quotes around text, like Python does.",
+    "answer": "False",
+    "explanation": "JSON strings take double quotes only. A reply with single quotes isn't valid JSON, and json.loads refuses it.",
+    "proof": "import json\ntry:\n    json.loads(\"{'chai': 15}\")\n    print(True)\nexcept json.JSONDecodeError:\n    print(False)",
+    "source": "RFC 8259, section 7 (strings begin and end with quotation marks)"
+  },
+  {
+    "id": "net-api-007",
+    "type": "predict",
+    "topic": "api",
+    "level": 3,
+    "hook": "Python's True, written as JSON. What prints?",
+    "code": "import json\nprint(json.dumps({\"hot\": True}))",
+    "options": [
+      "{\"hot\": true}",
+      "{\"hot\": True}",
+      "{'hot': True}"
+    ],
+    "answer": "{\"hot\": true}",
+    "explanation": "JSON writes true, false and null in lower case. Python's True, False and None turn into them, and back again with json.loads."
+  },
+  {
+    "id": "net-api-008",
+    "type": "quiz",
+    "topic": "api",
+    "level": 3,
+    "hook": "The app asks what chai costs. What's the answer?",
+    "files": {
+      "request.txt": "GET /api/price?item=chai HTTP/1.1\nHost: chai.example\n\n",
+      "response.txt": "HTTP/1.1 200 OK\nContent-Type: application/json\nContent-Length: 30\n\n{\"item\": \"chai\", \"price\": 15}\n"
+    },
+    "options": [
+      "15",
+      "20",
+      "chai",
+      "200"
+    ],
+    "answer": "15",
+    "explanation": "The query string ?item=chai says what to look up, and the JSON body answers: price 15. (200 is the status code, not the price.)",
+    "proof": "import json\nfrom netlab import replay\nreply = replay(hide=[\"Server\"])\nbody = reply.split(\"\\n\\n\", 1)[1]\nprint(json.loads(body)[\"price\"])"
+  },
+  {
+    "id": "net-api-009",
+    "type": "quiz",
+    "topic": "api",
+    "level": 3,
+    "hook": "Now ask for vada. What status comes back?",
+    "files": {
+      "request.txt": "GET /api/price?item=vada HTTP/1.1\nHost: chai.example\n\n",
+      "response.txt": "HTTP/1.1 404 Not Found\nContent-Type: application/json\nContent-Length: 26\n\n{\"error\": \"no such item\"}\n"
+    },
+    "options": [
+      "200",
+      "404",
+      "500"
+    ],
+    "answer": "404",
+    "explanation": "The shop has no vada, so it answers 404 Not Found, plus a little JSON saying why. Apps read both.",
+    "proof": "from netlab import replay\nreply = replay(hide=[\"Server\"])\nprint(reply.split()[1])"
+  },
+  {
+    "id": "net-api-010",
+    "type": "truefalse",
+    "topic": "api",
+    "level": 3,
+    "hook": "An API answer always comes with status 200.",
+    "answer": "False",
+    "explanation": "APIs use the same status codes as web pages: 404 when there's no such thing, 401 when you're not logged in, 500 when the server breaks.",
+    "proof": "from netlab import exchange\nask = \"GET /api/price?item=vada HTTP/1.1\\nHost: chai.example\\n\\n\"\nprint(exchange(ask).startswith(\"HTTP/1.1 200\"))",
+    "source": "RFC 9110, section 15 (status codes)"
+  },
+  {
+    "id": "net-api-011",
+    "type": "predict",
+    "topic": "api",
+    "level": 3,
+    "hook": "Data inside data. What does this print?",
+    "code": "import json\ntext = '{\"shop\": {\"open\": true}}'\ndata = json.loads(text)\nprint(data[\"shop\"][\"open\"])",
+    "options": [
+      "True",
+      "true",
+      "open",
+      "Error"
+    ],
+    "answer": "True",
+    "explanation": "JSON's true became Python's True, and a box inside a box became a dict inside a dict. Two lookups reach it."
+  },
+  {
+    "id": "net-api-012",
+    "type": "syntax",
+    "topic": "api",
+    "level": 3,
+    "hook": "Spaces can't go in a URL. Python fixes the question.",
+    "code": "import urllib.parse\nask = {\"item\": \"masala chai\"}\nqs = urllib.parse.urlencode(ask)\nprint(\"/api/price?\" + qs)",
+    "output": "/api/price?item=masala+chai",
+    "body": "`urlencode` builds a query string from a dictionary and makes it safe to send: a space becomes `+`, and odd characters become `%` codes."
+  },
+  {
+    "id": "net-api-013",
+    "type": "quiz",
+    "topic": "api",
+    "level": 3,
+    "hook": "Why do APIs send JSON instead of a web page?",
+    "options": [
+      "Programs can read it without picking through layout",
+      "It looks nicer to people",
+      "Web pages can't hold numbers"
+    ],
+    "answer": "Programs can read it without picking through layout",
+    "explanation": "A page mixes data with menus, colours and adverts. JSON is just the data, in a shape almost every language can load.",
+    "source": "RFC 8259, section 1 (a lightweight, language-independent data format)"
+  }
+]

@@ -6,10 +6,11 @@ explains how the internet actually works, from "what is an IP address" to
 looked inside. One idea per card. The writers work from this file, so change
 it here first.
 
-**Status:** plan approved by Aayush. All five waves are written: topics
-1–13 (the URL series included) and 30 facts, 252 cards, on the pack picker. Built with it: the checker's
-`proof` on any card type, `source` on concept cards, the offline guard, and
-the pack's proof helper (`proofs/netlab.py`).
+**Status:** plan approved by Aayush. Waves 1–5 cover topics 1–13 (the URL
+series included); wave 6 adds topics 14–17 (speed, APIs & JSON, email,
+staying safe). 34 facts, 301 cards, on the pack picker. Built with it: the
+checker's `proof` on any card type, `source` on concept cards, the offline
+guard, and the pack's proof helper (`proofs/netlab.py`).
 
 **Sources still to confirm (wave 1).** This container can't open any source
 page (rfc-editor.org, CERN, Wikipedia and the rest fail at the network), so
@@ -17,7 +18,7 @@ wave 1's `source` fields are cited from memory of the RFCs and histories. The
 facts written are only well-documented ones; details that are often disputed
 (the time of the "LO" message, exact traffic shares) were left out. To confirm
 before a public launch: every `net-history-*` card, and the RFC section numbers
-in topics 1 and 3–13 (waves 2–5 were cited the same way). Allowing rfc-editor.org (and home.cern, wikipedia.org) for
+in topics 1, 3–17 (waves 2–6 were cited the same way). Allowing rfc-editor.org (and home.cern, wikipedia.org) for
 this environment would let a later wave check them for real.
 
 ## Who it's for
@@ -289,6 +290,31 @@ the whole trip against itself on 127.0.0.1.
 
 Plus an order card: "DNS, TCP, TLS, HTTP: put the trip in order".
 
+### 14. Speed: bandwidth and latency (≈12 cards; maths)
+Bandwidth (how much a second) vs latency (how long one trip takes): download
+times (bytes × 8 ÷ Mbps), round trips adding up, a geostationary satellite's
+round trip, why calls care about delay, packets of at most 1,500 bytes
+(`math.ceil`). Sources: RFC 2330, ITU-T G.114, RFC 894.
+
+### 15. APIs and JSON (≈13 cards; watch + maths)
+The chai shop grows an API: `/api/menu` and `/api/price?item=chai` answer in
+JSON (`proofs/netlab.py`), so exchange cards replay it like topic 8's.
+`json.loads`/`json.dumps`, double quotes only, `true`/`null`, a dict in a
+dict, `urlencode`, 404s with a JSON reason. Source: RFC 8259.
+
+### 16. Email (≈10 cards; concepts)
+SMTP sends, IMAP reads, MX records, the SMTP conversation as an order card,
+header names ignore case (`email.message`), why From is easy to fake, SPF,
+DKIM and DMARC, port 587. Sources: RFC 5321, 5322, 9051, 6409, 7208, 6376,
+7489.
+
+### 17. Firewalls, VPNs and staying safe (≈10 cards; concepts + maths)
+Firewall rules (a list check in Python), dropped vs refused, a link whose
+real host hides after an `@` (`urlsplit`), a substring check that lets a fake
+host through (bug card), what a VPN does and doesn't hide, what café Wi-Fi
+sees under HTTPS, DDoS, SSH's port 22. Sources: NIST SP 800-41, RFC 3986,
+4301, 8446, 6066, 4732, 4253.
+
 ## History and fun facts (sprinkled, zine mood, each with a source)
 
 About 30 across the waves, one every 5 path cards. First ones:
@@ -323,8 +349,9 @@ be pinned to a source isn't written.
 | 3 | 6 TCP vs UDP, 7 DNS + 6 facts | ≈ 44 | |
 | 4 | 8 HTTP, 9 HTTPS & TLS + 6 facts | ≈ 50 | |
 | 5 | 10 routing & NAT, 11 Wi-Fi, 12 tools, 13 URL series + 4 facts | ≈ 50 | |
+| 6 | 14 speed, 15 APIs & JSON, 16 email, 17 staying safe + 4 facts | ≈ 49 | the chai shop gets a JSON API |
 
-About 250 cards in all. Levels: 1 for waves 1–2, 2 for waves 3–5.
+About 300 cards in all. Levels: 1 for waves 1–2, 2 for waves 3–5, 3 for wave 6.
 
 ## Decisions so far
 

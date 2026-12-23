@@ -1,0 +1,141 @@
+[
+  {
+    "id": "net-email-001",
+    "type": "quiz",
+    "topic": "email",
+    "level": 3,
+    "hook": "You press Send. Which protocol carries your email onward?",
+    "options": [
+      "SMTP",
+      "HTTP",
+      "DNS",
+      "DHCP"
+    ],
+    "answer": "SMTP",
+    "explanation": "SMTP, the Simple Mail Transfer Protocol, moves mail from your app to your mail server and on, server to server.",
+    "source": "RFC 5321 (Simple Mail Transfer Protocol)"
+  },
+  {
+    "id": "net-email-002",
+    "type": "predict",
+    "topic": "email",
+    "level": 3,
+    "hook": "Which half of an address tells servers where to deliver?",
+    "code": "address = \"ravi@tea.example\"\nuser, domain = address.split(\"@\")\nprint(domain)",
+    "options": [
+      "tea.example",
+      "ravi",
+      "ravi@tea.example"
+    ],
+    "answer": "tea.example",
+    "explanation": "The part after @ is the domain. Mail servers look it up to find where Ravi's mailbox lives; the part before @ only matters there."
+  },
+  {
+    "id": "net-email-003",
+    "type": "quiz",
+    "topic": "email",
+    "level": 3,
+    "hook": "How does a mail server find tea.example's mail server?",
+    "options": [
+      "It asks DNS for an MX record",
+      "It tries every server",
+      "It asks Ravi's phone"
+    ],
+    "answer": "It asks DNS for an MX record",
+    "explanation": "An MX (mail exchange) record names the server that takes the domain's mail. Same DNS as websites, different record.",
+    "source": "RFC 5321, section 5.1 (locating the target host with MX records)"
+  },
+  {
+    "id": "net-email-004",
+    "type": "order",
+    "topic": "email",
+    "level": 3,
+    "hook": "Sending an email is a little conversation. Tap it in order.",
+    "code": "steps = [\"EHLO\"]\nsteps.append(\"MAIL FROM\")\nsteps.append(\"RCPT TO\")\nsteps.append(\"DATA\")\nsteps.append(\"QUIT\")\nprint(\" > \".join(steps))",
+    "output": "EHLO > MAIL FROM > RCPT TO > DATA > QUIT",
+    "explanation": "Say hello, say who it's from, say who it's to, send the message itself, say goodbye. SMTP really is typed words like these.",
+    "source": "RFC 5321, section 3.3 (a mail transaction: MAIL, RCPT, DATA)"
+  },
+  {
+    "id": "net-email-005",
+    "type": "quiz",
+    "topic": "email",
+    "level": 3,
+    "hook": "Your phone reads mail that's waiting on the server. With what?",
+    "options": [
+      "IMAP",
+      "SMTP",
+      "ARP",
+      "BGP"
+    ],
+    "answer": "IMAP",
+    "explanation": "SMTP sends; IMAP reads. It keeps your mail on the server, so phone and laptop see the same inbox.",
+    "source": "RFC 9051 (Internet Message Access Protocol, version 4rev2)"
+  },
+  {
+    "id": "net-email-006",
+    "type": "predict",
+    "topic": "email",
+    "level": 3,
+    "hook": "Email headers don't mind capitals. What prints?",
+    "code": "from email.message import Message\nmsg = Message()\nmsg[\"Subject\"] = \"Chai at 5?\"\nprint(msg[\"subject\"])",
+    "options": [
+      "Chai at 5?",
+      "None",
+      "Error"
+    ],
+    "answer": "Chai at 5?",
+    "explanation": "Header names in email ignore case, so Subject and subject are the same header. Python's email module follows that rule.",
+    "source": "RFC 5322, section 1.2.2 (header field names are case-insensitive)"
+  },
+  {
+    "id": "net-email-007",
+    "type": "truefalse",
+    "topic": "email",
+    "level": 3,
+    "hook": "The From line on an email is easy to fake.",
+    "answer": "True",
+    "explanation": "SMTP itself never checks it, so a sender can type any From. That's why spam and scam mail can look like your bank.",
+    "source": "RFC 5321, section 7.1 (SMTP does not verify the sender)"
+  },
+  {
+    "id": "net-email-008",
+    "type": "quiz",
+    "topic": "email",
+    "level": 3,
+    "hook": "Which checks help prove a mail really came from its domain?",
+    "options": [
+      "SPF, DKIM and DMARC",
+      "HTTP and HTML",
+      "TCP and UDP"
+    ],
+    "answer": "SPF, DKIM and DMARC",
+    "explanation": "SPF lists which servers may send for a domain, DKIM signs each message, and DMARC says what to do when they fail.",
+    "source": "RFC 7208 (SPF), RFC 6376 (DKIM), RFC 7489 (DMARC)"
+  },
+  {
+    "id": "net-email-009",
+    "type": "quiz",
+    "topic": "email",
+    "level": 3,
+    "hook": "Your mail app sends through port 587, with a login. Why?",
+    "options": [
+      "587 is for people's apps handing in mail",
+      "587 is the fast lane",
+      "587 skips DNS"
+    ],
+    "answer": "587 is for people's apps handing in mail",
+    "explanation": "Port 25 is for servers passing mail along. Port 587 is \"submission\": your app logs in there first, which keeps out spammers.",
+    "source": "RFC 6409 (message submission on port 587)"
+  },
+  {
+    "id": "net-email-010",
+    "type": "truefalse",
+    "topic": "email",
+    "level": 3,
+    "hook": "Email came before the World Wide Web.",
+    "answer": "True",
+    "explanation": "Email crossed ARPANET in 1971, twenty years before the first website in 1991.",
+    "source": "Ray Tomlinson's account of the first network email (BBN, 1971); CERN, \"The birth of the Web\" (1991)"
+  }
+]

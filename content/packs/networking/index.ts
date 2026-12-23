@@ -17,11 +17,15 @@ import routing from './cards/10-routing.json';
 import wifi from './cards/11-wifi.json';
 import tools from './cards/12-tools.json';
 import url from './cards/13-url.json';
+import speed from './cards/14-speed.json';
+import api from './cards/15-api.json';
+import email from './cards/16-email.json';
+import safety from './cards/17-safety.json';
 import history from './cards/history.json';
 
 const networkingPack: Pack = {
   manifest: manifest as PackManifest,
-  cards: [...network, ...binary, ...ip, ...subnets, ...ports, ...tcpudp, ...dns, ...http, ...https, ...routing, ...wifi, ...tools, ...url, ...history] as Card[],
+  cards: [...network, ...binary, ...ip, ...subnets, ...ports, ...tcpudp, ...dns, ...http, ...https, ...routing, ...wifi, ...tools, ...url, ...speed, ...api, ...email, ...safety, ...history] as Card[],
 };
 
 export default networkingPack;
