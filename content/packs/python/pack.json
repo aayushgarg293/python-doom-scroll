@@ -483,6 +483,26 @@
         "gulabi",
         "peacock"
       ]
+    },
+    {
+      "id": "charts",
+      "title": "First charts",
+      "order": 49,
+      "colors": [
+        "cobalt",
+        "haldi",
+        "mint"
+      ]
+    },
+    {
+      "id": "plots",
+      "title": "Charts from data",
+      "order": 50,
+      "colors": [
+        "peacock",
+        "gulabi",
+        "sindoor"
+      ]
     }
   ],
   "sprinkleTopics": [
@@ -651,6 +671,8 @@
     "cards/46-cleaning.json",
     "cards/47-questions.json",
     "cards/48-json.json",
+    "cards/49-charts.json",
+    "cards/50-plots.json",
     "cards/history.json",
     "cards/world.json",
     "cards/stories.json"

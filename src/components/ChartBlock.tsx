@@ -6,6 +6,7 @@ import {
   along,
   CHART_PLOT_HEIGHT,
   CHART_PLOT_HEIGHT_COMPACT,
+  CHART_PLOT_HEIGHT_SMALL,
   legendOf,
   tickText,
   xLayout,
@@ -23,6 +24,8 @@ interface Props {
   play?: boolean;
   /** Shown in place of "CHART", e.g. "WHAT IT DRAWS" on a bug card. */
   label?: string;
+  /** Smaller, with no label: on cards whose answers sit below the chart. */
+  small?: boolean;
 }
 
 const AnimatedPath = Animated.createAnimatedComponent(Path);
@@ -79,10 +82,10 @@ const PAD_LEFT_CHAR = 7; // tick labels: JetBrains Mono at 11px
  * The chart a card's code draws, drawn by the app from the numbers Matplotlib really built (read back by
  * scripts/chartcheck.py): hard-shadow bars, a line that draws itself in, dots, histogram blocks.
  */
-export function ChartBlock({ chart, skin, compact, play = true, label }: Props) {
+export function ChartBlock({ chart, skin, compact, play = true, label, small }: Props) {
   const look = lookFor(skin);
   const [width, setWidth] = useState(0);
-  const plotH = compact ? CHART_PLOT_HEIGHT_COMPACT : CHART_PLOT_HEIGHT;
+  const plotH = small ? CHART_PLOT_HEIGHT_SMALL : compact ? CHART_PLOT_HEIGHT_COMPACT : CHART_PLOT_HEIGHT;
   const y = yScale(chart);
   const x = xLayout(chart);
   const yTicks = y.ticks.map(tickText);
@@ -176,14 +179,14 @@ export function ChartBlock({ chart, skin, compact, play = true, label }: Props) 
     <View
       style={[
         styles.wrap,
-        compact && styles.wrapCompact,
+        (compact || small) && styles.wrapCompact,
         { backgroundColor: look.panel, borderColor: look.border },
         look.shadow ? { boxShadow: `4px 4px 0px ${look.shadow}` } : null,
       ]}
       accessible
       accessibilityLabel={describeChart(chart)}
     >
-      <Text style={[styles.label, { color: look.soft }, skin.name === 'arcade' && styles.labelPixel]}>{label ?? look.label}</Text>
+      {small ? null : <Text style={[styles.label, { color: look.soft }, skin.name === 'arcade' && styles.labelPixel]}>{label ?? look.label}</Text>}
       {chart.title ? <Text style={[styles.title, { color: look.text }, compact && styles.titleCompact]}>{chart.title}</Text> : null}
       {legend.length ? (
         <View style={styles.legend}>

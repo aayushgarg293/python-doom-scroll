@@ -342,7 +342,7 @@ function CardViewInner(props: CardViewProps) {
                   <MemoryBlock picture={card.memory} skin={skin} language={language} compact={compact} />
                 ) : null}
                 {card.chart && (card.type === 'syntax' || card.type === 'quiz' || card.type === 'truefalse') ? (
-                  <ChartBlock chart={card.chart} skin={skin} compact={compact} play={active} />
+                  <ChartBlock chart={card.chart} skin={skin} compact={compact} play={active} small={card.type !== 'syntax'} />
                 ) : null}
               </View>
             ) : null}

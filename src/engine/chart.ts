@@ -86,7 +86,12 @@ export function xLayout(chart: Chart): XLayout {
   const lo = xs.length ? Math.min(...xs) : 0;
   const hi = xs.length ? Math.max(...xs) : 1;
   const hist = chart.marks.every((m) => m.kind === 'hist');
-  if (hist) return { kind: 'linear', ...niceScale(lo, hi, 5, false) };
+  if (hist) {
+    // A few bins read best with their own edges as the ticks: 30, 50, 70, 90.
+    const edges = chart.marks.length === 1 ? chart.marks[0]!.x.filter((v): v is number => typeof v === 'number') : [];
+    if (edges.length >= 2 && edges.length <= 7) return { kind: 'linear', lo, hi, ticks: edges };
+    return { kind: 'linear', ...niceScale(lo, hi, 5, false) };
+  }
   const pad = (hi - lo || 1) * 0.06;
   return { kind: 'linear', ...niceScale(lo - pad, hi + pad, 5, false) };
 }
@@ -109,6 +114,8 @@ export function legendOf(chart: Chart): { label: string; index: number; kind: Ch
 
 export const CHART_PLOT_HEIGHT = 170;
 export const CHART_PLOT_HEIGHT_COMPACT = 140;
+/** On quiz and true/false cards the chart sits above the answers, so it's drawn smaller. */
+export const CHART_PLOT_HEIGHT_SMALL = 105;
 
 /** Roughly how tall the chart block is, so a card can leave room for one that shows after an answer. */
 export function chartHeight(chart: Chart, compact: boolean): number {

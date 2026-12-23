@@ -44,7 +44,7 @@ describe('chart maths', () => {
     const hist: Chart = { marks: [{ kind: 'hist', x: [7, 32, 57, 82], y: [3, 2, 2] }] };
     const layout = xLayout(hist);
     expect(layout.kind).toBe('linear');
-    if (layout.kind === 'linear') expect([layout.lo, layout.hi]).toEqual([7, 82]);
+    if (layout.kind === 'linear') expect([layout.lo, layout.hi, layout.ticks]).toEqual([7, 82, [7, 32, 57, 82]]);
   });
 
   it('writes ticks plainly', () => {

@@ -1,0 +1,809 @@
+[
+  {
+    "id": "py-plots-001",
+    "type": "syntax",
+    "topic": "plots",
+    "level": 2,
+    "note": "pandas named the axis itself",
+    "hook": "Your table can draw itself. One line, one chart.",
+    "files": {
+      "week.csv": "day,chai,vada\nMon,20,12\nTue,35,10\nWed,15,18\nThu,25,14\nFri,30,16\n"
+    },
+    "code": "import pandas as pd\nimport matplotlib.pyplot as plt\ndf = pd.read_csv(\"week.csv\")\ndf.plot(x=\"day\", y=\"chai\")\nplt.show()",
+    "chart": {
+      "x": "day",
+      "marks": [
+        {
+          "kind": "line",
+          "x": [
+            "Mon",
+            "Tue",
+            "Wed",
+            "Thu",
+            "Fri"
+          ],
+          "y": [
+            20,
+            35,
+            15,
+            25,
+            30
+          ],
+          "label": "chai"
+        }
+      ]
+    },
+    "body": "A week of sales at the chai stall. `df.plot` takes the x and y **columns by name**: no lists to copy out. pandas draws with Matplotlib, so `plt.show()` still opens the window. It also named the x axis `day` and added a legend saying `chai`, all by itself."
+  },
+  {
+    "id": "py-plots-002",
+    "type": "predict",
+    "topic": "plots",
+    "level": 2,
+    "hook": "Nobody typed an axis label. What does pandas call it?",
+    "files": {
+      "week.csv": "day,chai,vada\nMon,20,12\nTue,35,10\nWed,15,18\nThu,25,14\nFri,30,16\n"
+    },
+    "code": "import pandas as pd\ndf = pd.read_csv(\"week.csv\")\nax = df.plot(x=\"day\", y=\"chai\")\nprint(ax.get_xlabel())",
+    "options": [
+      "day",
+      "chai",
+      "x",
+      "Mon"
+    ],
+    "answer": "day",
+    "chart": {
+      "x": "day",
+      "marks": [
+        {
+          "kind": "line",
+          "x": [
+            "Mon",
+            "Tue",
+            "Wed",
+            "Thu",
+            "Fri"
+          ],
+          "y": [
+            20,
+            35,
+            15,
+            25,
+            30
+          ],
+          "label": "chai"
+        }
+      ]
+    },
+    "explanation": "df.plot hands back the chart's Axes, the same ax as plt.subplots() gives. pandas named its x axis after the column you passed as x=, and get_xlabel() reads it back."
+  },
+  {
+    "id": "py-plots-003",
+    "type": "truefalse",
+    "topic": "plots",
+    "level": 2,
+    "hook": "pandas draws its charts with Matplotlib behind the scenes.",
+    "files": {
+      "week.csv": "day,chai,vada\nMon,20,12\nTue,35,10\nWed,15,18\nThu,25,14\nFri,30,16\n"
+    },
+    "answer": "True",
+    "proof": "import pandas as pd\ndf = pd.read_csv(\"week.csv\")\nax = df.plot(x=\"day\", y=\"chai\")\nname = type(ax).__module__\nprint(name.startswith(\"matplotlib\"))",
+    "explanation": "df.plot builds a Matplotlib chart and returns its Axes. pandas only saves you the typing, so every plt and ax trick you know still works on it."
+  },
+  {
+    "id": "py-plots-004",
+    "type": "syntax",
+    "topic": "plots",
+    "level": 2,
+    "hook": "Keep the Axes pandas hands you, then label the chart.",
+    "files": {
+      "week.csv": "day,chai,vada\nMon,20,12\nTue,35,10\nWed,15,18\nThu,25,14\nFri,30,16\n"
+    },
+    "code": "import pandas as pd\nimport matplotlib.pyplot as plt\ndf = pd.read_csv(\"week.csv\")\nax = df.plot(x=\"day\", y=\"chai\")\nax.set_ylabel(\"cups\")\nax.set_title(\"Chai this week\")\nplt.show()",
+    "chart": {
+      "title": "Chai this week",
+      "x": "day",
+      "y": "cups",
+      "marks": [
+        {
+          "kind": "line",
+          "x": [
+            "Mon",
+            "Tue",
+            "Wed",
+            "Thu",
+            "Fri"
+          ],
+          "y": [
+            20,
+            35,
+            15,
+            25,
+            30
+          ],
+          "label": "chai"
+        }
+      ]
+    },
+    "body": "`ax = df.plot(...)` keeps the chart's **Axes**, so the `ax.set_...` calls from `fig, ax = plt.subplots()` work next. pandas filled in the x axis name; you add what it can't know: what the numbers count, and a title."
+  },
+  {
+    "id": "py-plots-005",
+    "type": "syntax",
+    "topic": "plots",
+    "level": 2,
+    "hook": "Same table, now as bars. Just add one word.",
+    "files": {
+      "week.csv": "day,chai,vada\nMon,20,12\nTue,35,10\nWed,15,18\nThu,25,14\nFri,30,16\n"
+    },
+    "code": "import pandas as pd\nimport matplotlib.pyplot as plt\ndf = pd.read_csv(\"week.csv\")\ndf.plot(x=\"day\", y=\"vada\",\n        kind=\"bar\")\nplt.show()",
+    "chart": {
+      "x": "day",
+      "marks": [
+        {
+          "kind": "bar",
+          "x": [
+            "Mon",
+            "Tue",
+            "Wed",
+            "Thu",
+            "Fri"
+          ],
+          "y": [
+            12,
+            10,
+            18,
+            14,
+            16
+          ],
+          "label": "vada"
+        }
+      ]
+    },
+    "body": "`kind=` picks the chart: `\"line\"` is the default, `\"bar\"` gives bars, and `\"hist\"` and `\"scatter\"` work too. Bars suit this table better than a line: the days are separate, and you want to compare them. Monday is not halfway to Tuesday."
+  },
+  {
+    "id": "py-plots-006",
+    "type": "syntax",
+    "topic": "plots",
+    "level": 2,
+    "note": "the key names the axis",
+    "hook": "Total each dish, then plot the answer straight away.",
+    "files": {
+      "sales.csv": "item,qty\nchai,3\nvada,5\nchai,4\ndosa,2\nvada,1\n"
+    },
+    "code": "import pandas as pd\ndf = pd.read_csv(\"sales.csv\")\ng = df.groupby(\"item\")\nqty = g[\"qty\"].sum()\nqty.plot(kind=\"bar\")",
+    "chart": {
+      "x": "item",
+      "marks": [
+        {
+          "kind": "bar",
+          "x": [
+            "chai",
+            "dosa",
+            "vada"
+          ],
+          "y": [
+            7,
+            2,
+            6
+          ]
+        }
+      ]
+    },
+    "body": "`groupby` **groups** the rows by dish and `sum` totals each group: a Series with a label per dish. A Series can plot too: one bar per label. pandas names the x axis after the key, `item`. There's no legend this time, since one Series is one set of bars."
+  },
+  {
+    "id": "py-plots-007",
+    "type": "predict",
+    "topic": "plots",
+    "level": 2,
+    "hook": "Virat bats first in the file. Whose bar comes first?",
+    "files": {
+      "scores.csv": "player,runs\nVirat,82\nRohit,12\nGill,55\nVirat,64\nRohit,61\n"
+    },
+    "code": "import pandas as pd\ndf = pd.read_csv(\"scores.csv\")\ng = df.groupby(\"player\")\nruns = g[\"runs\"].sum()\nruns.plot(kind=\"bar\")\nprint(runs.index[0])",
+    "options": [
+      "Gill",
+      "Virat",
+      "Rohit"
+    ],
+    "answer": "Gill",
+    "chart": {
+      "x": "player",
+      "marks": [
+        {
+          "kind": "bar",
+          "x": [
+            "Gill",
+            "Rohit",
+            "Virat"
+          ],
+          "y": [
+            55,
+            73,
+            146
+          ]
+        }
+      ]
+    },
+    "explanation": "groupby sorts its groups by the key, A to Z: Gill, Rohit, Virat. Not the file's order, and not by size. Gill has the fewest runs, yet his bar leads."
+  },
+  {
+    "id": "py-plots-008",
+    "type": "syntax",
+    "topic": "plots",
+    "level": 2,
+    "note": "biggest first",
+    "hook": "Bars in A to Z order hide the winner. Sort them.",
+    "files": {
+      "sales.csv": "item,qty\nchai,3\nvada,5\nchai,4\ndosa,2\nvada,1\n"
+    },
+    "code": "import pandas as pd\ndf = pd.read_csv(\"sales.csv\")\ng = df.groupby(\"item\")\nqty = g[\"qty\"].sum()\ntop = qty.sort_values(\n    ascending=False)\ntop.plot(kind=\"bar\")",
+    "chart": {
+      "x": "item",
+      "marks": [
+        {
+          "kind": "bar",
+          "x": [
+            "chai",
+            "vada",
+            "dosa"
+          ],
+          "y": [
+            7,
+            6,
+            2
+          ]
+        }
+      ]
+    },
+    "body": "Sort **before** plotting. `sort_values(ascending=False)` puts the biggest total first, so the bars step down from left to right: the winner, the runner-up, the last. Now the eye answers \"what sold most?\" at a glance, instead of hunting across A to Z."
+  },
+  {
+    "id": "py-plots-009",
+    "type": "predict",
+    "topic": "plots",
+    "level": 2,
+    "hook": "Sorted, then plotted. Which dish gets the first bar?",
+    "files": {
+      "sales.csv": "item,qty\nchai,3\nvada,5\nchai,4\ndosa,2\nvada,1\n"
+    },
+    "code": "import pandas as pd\ndf = pd.read_csv(\"sales.csv\")\ng = df.groupby(\"item\")\nqty = g[\"qty\"].sum()\ntop = qty.sort_values()\ntop.plot(kind=\"bar\")\nprint(top.index[0])",
+    "options": [
+      "dosa",
+      "chai",
+      "vada"
+    ],
+    "answer": "dosa",
+    "chart": {
+      "x": "item",
+      "marks": [
+        {
+          "kind": "bar",
+          "x": [
+            "dosa",
+            "vada",
+            "chai"
+          ],
+          "y": [
+            2,
+            6,
+            7
+          ]
+        }
+      ]
+    },
+    "explanation": "sort_values goes smallest first unless you say ascending=False. Dosa's 2 cups lead and chai's 7 come last: sorted, but the wrong way round for a winner."
+  },
+  {
+    "id": "py-plots-010",
+    "type": "bug",
+    "topic": "plots",
+    "level": 2,
+    "hook": "Sorted biggest first, yet the bars still read A to Z.",
+    "files": {
+      "sales.csv": "item,qty\nchai,3\nvada,5\nchai,4\ndosa,2\nvada,1\n"
+    },
+    "code": "import pandas as pd\ndf = pd.read_csv(\"sales.csv\")\ng = df.groupby(\"item\")\nqty = g[\"qty\"].sum()\ntop = qty.sort_values(\n    ascending=False)\nqty.plot(kind=\"bar\")",
+    "fix": "import pandas as pd\ndf = pd.read_csv(\"sales.csv\")\ng = df.groupby(\"item\")\nqty = g[\"qty\"].sum()\ntop = qty.sort_values(\n    ascending=False)\ntop.plot(kind=\"bar\")",
+    "chart": {
+      "x": "item",
+      "marks": [
+        {
+          "kind": "bar",
+          "x": [
+            "chai",
+            "dosa",
+            "vada"
+          ],
+          "y": [
+            7,
+            2,
+            6
+          ]
+        }
+      ]
+    },
+    "explanation": "sort_values hands back a new, sorted Series, stored in top. qty itself is still A to Z, and that's the one plotted. Plot top."
+  },
+  {
+    "id": "py-plots-011",
+    "type": "syntax",
+    "topic": "plots",
+    "level": 2,
+    "note": "look where the axis starts",
+    "hook": "Tuesday's bar looks huge. It sold 3 more cups.",
+    "code": "import pandas as pd\nimport matplotlib.pyplot as plt\nsold = {\"Mon\": 100, \"Tue\": 103}\ncups = pd.Series(sold)\ncups.plot(kind=\"bar\")\nplt.ylim(98, 104)\nplt.show()",
+    "chart": {
+      "ylim": [
+        98,
+        104
+      ],
+      "marks": [
+        {
+          "kind": "bar",
+          "x": [
+            "Mon",
+            "Tue"
+          ],
+          "y": [
+            100,
+            103
+          ]
+        }
+      ]
+    },
+    "body": "`pd.Series(sold)` turns a dict into a Series: keys become labels. `plt.ylim(98, 104)` starts the axis at 98, so only the tips show: 2 against 5, and Tuesday looks 2.5 times as big. Bars are read by height, so an honest bar axis starts at 0. Check where it starts before you believe a chart."
+  },
+  {
+    "id": "py-plots-012",
+    "type": "quiz",
+    "topic": "plots",
+    "level": 2,
+    "hook": "Virat's bar is three times Rohit's. Three times the runs?",
+    "code": "import pandas as pd\nimport matplotlib.pyplot as plt\nruns = {\"Virat\": 52, \"Rohit\": 50}\ns = pd.Series(runs)\ns.plot(kind=\"bar\")\nplt.ylim(49, 53)",
+    "chart": {
+      "ylim": [
+        49,
+        53
+      ],
+      "marks": [
+        {
+          "kind": "bar",
+          "x": [
+            "Virat",
+            "Rohit"
+          ],
+          "y": [
+            52,
+            50
+          ]
+        }
+      ]
+    },
+    "options": [
+      "No: 52 against 50, just 2 more",
+      "Yes, three times as many",
+      "About twice as many"
+    ],
+    "answer": "No: 52 against 50, just 2 more",
+    "explanation": "The axis starts at 49, so the bars show 3 and 1 above it. Read the numbers, or the axis, not just the heights: 52 is only 4% more than 50."
+  },
+  {
+    "id": "py-plots-013",
+    "type": "truefalse",
+    "topic": "plots",
+    "level": 2,
+    "hook": "Left alone, a pandas bar chart's axis starts at 0.",
+    "answer": "True",
+    "proof": "import pandas as pd\nsold = {\"Mon\": 100, \"Tue\": 103}\nax = pd.Series(sold).plot(kind=\"bar\")\nprint(ax.get_ylim()[0] == 0)",
+    "explanation": "Matplotlib pins bars to 0 by itself, so their heights compare fairly. Only your own ylim or set_ylim moves the bottom, which is why to check for one."
+  },
+  {
+    "id": "py-plots-014",
+    "type": "syntax",
+    "topic": "plots",
+    "level": 2,
+    "hook": "How are a class's marks spread? Ask for a histogram.",
+    "code": "import pandas as pd\nmarks = [30, 62, 48, 90, 71,\n         55, 66, 82, 41, 58]\ndf = pd.DataFrame({\"mark\": marks})\ncol = df[\"mark\"]\ncol.plot(kind=\"hist\", bins=3)",
+    "chart": {
+      "y": "Frequency",
+      "marks": [
+        {
+          "kind": "hist",
+          "x": [
+            30,
+            50,
+            70,
+            90
+          ],
+          "y": [
+            3,
+            4,
+            3
+          ]
+        }
+      ]
+    },
+    "body": "A **histogram** cuts the range into `bins`, here three (30 to 50, 50 to 70, 70 to 90), and draws one bar per bin: how many marks land in it. pandas names the y axis `Frequency`, which means \"how many\". Most of the class sits in the middle."
+  },
+  {
+    "id": "py-plots-015",
+    "type": "predict",
+    "topic": "plots",
+    "level": 2,
+    "hook": "Nine scores, bins=4. How many bars get drawn?",
+    "code": "import pandas as pd\nruns = [12, 45, 82, 64, 7,\n        55, 30, 91, 70]\ndf = pd.DataFrame({\"runs\": runs})\ncol = df[\"runs\"]\nax = col.plot(kind=\"hist\", bins=4)\nprint(len(ax.patches))",
+    "options": [
+      "4",
+      "9",
+      "5",
+      "91"
+    ],
+    "answer": "4",
+    "chart": {
+      "y": "Frequency",
+      "marks": [
+        {
+          "kind": "hist",
+          "x": [
+            7,
+            28,
+            49,
+            70,
+            91
+          ],
+          "y": [
+            2,
+            2,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    "explanation": "ax.patches holds the bars drawn. bins=4 cuts 7 to 91 into 4 equal slices, one bar each, however many scores land in it. 9 is the scores, 5 the edges."
+  },
+  {
+    "id": "py-plots-016",
+    "type": "syntax",
+    "topic": "plots",
+    "level": 2,
+    "note": "the legend came free",
+    "hook": "Two columns, two lines, and the legend writes itself.",
+    "files": {
+      "week.csv": "day,chai,vada\nMon,20,12\nTue,35,10\nWed,15,18\nThu,25,14\nFri,30,16\n"
+    },
+    "code": "import pandas as pd\nimport matplotlib.pyplot as plt\ndf = pd.read_csv(\"week.csv\")\ndf.plot(x=\"day\",\n        y=[\"chai\", \"vada\"])\nplt.show()",
+    "chart": {
+      "x": "day",
+      "marks": [
+        {
+          "kind": "line",
+          "x": [
+            "Mon",
+            "Tue",
+            "Wed",
+            "Thu",
+            "Fri"
+          ],
+          "y": [
+            20,
+            35,
+            15,
+            25,
+            30
+          ],
+          "label": "chai"
+        },
+        {
+          "kind": "line",
+          "x": [
+            "Mon",
+            "Tue",
+            "Wed",
+            "Thu",
+            "Fri"
+          ],
+          "y": [
+            12,
+            10,
+            18,
+            14,
+            16
+          ],
+          "label": "vada"
+        }
+      ]
+    },
+    "body": "Give `y=` a list of columns and pandas draws a line for each. The legend uses the **column names**, `chai` and `vada`: no `label=` and no `plt.legend()` needed. So good column names pay off twice, in your code and on your chart."
+  },
+  {
+    "id": "py-plots-017",
+    "type": "predict",
+    "topic": "plots",
+    "level": 2,
+    "hook": "No y= at all. How many lines does pandas draw?",
+    "files": {
+      "week.csv": "day,chai,vada\nMon,20,12\nTue,35,10\nWed,15,18\nThu,25,14\nFri,30,16\n"
+    },
+    "code": "import pandas as pd\ndf = pd.read_csv(\"week.csv\")\nax = df.plot(x=\"day\")\nprint(len(ax.get_lines()))",
+    "options": [
+      "2",
+      "1",
+      "3",
+      "Error"
+    ],
+    "answer": "2",
+    "chart": {
+      "x": "day",
+      "marks": [
+        {
+          "kind": "line",
+          "x": [
+            "Mon",
+            "Tue",
+            "Wed",
+            "Thu",
+            "Fri"
+          ],
+          "y": [
+            20,
+            35,
+            15,
+            25,
+            30
+          ],
+          "label": "chai"
+        },
+        {
+          "kind": "line",
+          "x": [
+            "Mon",
+            "Tue",
+            "Wed",
+            "Thu",
+            "Fri"
+          ],
+          "y": [
+            12,
+            10,
+            18,
+            14,
+            16
+          ],
+          "label": "vada"
+        }
+      ]
+    },
+    "explanation": "With no y=, pandas draws every number column left over: chai and vada, one line each. day is already the x, so it doesn't get a line."
+  },
+  {
+    "id": "py-plots-018",
+    "type": "quiz",
+    "topic": "plots",
+    "level": 2,
+    "hook": "No label= anywhere, yet a legend appeared. Where's its word from?",
+    "code": "import pandas as pd\ndf = pd.DataFrame({\n  \"day\": [\"Mon\", \"Tue\", \"Wed\"],\n  \"chai\": [20, 35, 15]})\ndf.plot(x=\"day\", y=\"chai\")",
+    "chart": {
+      "x": "day",
+      "marks": [
+        {
+          "kind": "line",
+          "x": [
+            "Mon",
+            "Tue",
+            "Wed"
+          ],
+          "y": [
+            20,
+            35,
+            15
+          ],
+          "label": "chai"
+        }
+      ]
+    },
+    "options": [
+      "The column's name",
+      "The x= column",
+      "Matplotlib's default text"
+    ],
+    "answer": "The column's name",
+    "explanation": "pandas labels each line with the name of the column it drew. Rename the column and the legend changes with it."
+  },
+  {
+    "id": "py-plots-019",
+    "type": "bug",
+    "topic": "plots",
+    "level": 2,
+    "hook": "A chart of chai sales. Now read its legend.",
+    "files": {
+      "week.csv": "day,chai,vada\nMon,20,12\nTue,35,10\nWed,15,18\nThu,25,14\nFri,30,16\n"
+    },
+    "code": "import pandas as pd\nimport matplotlib.pyplot as plt\ndf = pd.read_csv(\"week.csv\")\nax = df.plot(x=\"day\", y=\"vada\")\nax.set_title(\"Chai this week\")\nplt.show()",
+    "fix": "import pandas as pd\nimport matplotlib.pyplot as plt\ndf = pd.read_csv(\"week.csv\")\nax = df.plot(x=\"day\", y=\"chai\")\nax.set_title(\"Chai this week\")\nplt.show()",
+    "chart": {
+      "title": "Chai this week",
+      "x": "day",
+      "marks": [
+        {
+          "kind": "line",
+          "x": [
+            "Mon",
+            "Tue",
+            "Wed",
+            "Thu",
+            "Fri"
+          ],
+          "y": [
+            12,
+            10,
+            18,
+            14,
+            16
+          ],
+          "label": "vada"
+        }
+      ]
+    },
+    "explanation": "The legend names the column really drawn: vada. Column names become the legend, so it's a free check that the chart shows what its title promises."
+  },
+  {
+    "id": "py-plots-020",
+    "type": "syntax",
+    "topic": "plots",
+    "level": 2,
+    "hook": "Don't title it Sales. Title it with the answer.",
+    "files": {
+      "week.csv": "day,chai,vada\nMon,20,12\nTue,35,10\nWed,15,18\nThu,25,14\nFri,30,16\n"
+    },
+    "code": "import pandas as pd\ndf = pd.read_csv(\"week.csv\")\ni = df[\"chai\"].idxmax()\nbest = df.loc[i, \"day\"]\nax = df.plot(x=\"day\", y=\"chai\",\n             kind=\"bar\")\nax.set_title(f\"{best} sold most\")",
+    "chart": {
+      "title": "Tue sold most",
+      "x": "day",
+      "marks": [
+        {
+          "kind": "bar",
+          "x": [
+            "Mon",
+            "Tue",
+            "Wed",
+            "Thu",
+            "Fri"
+          ],
+          "y": [
+            20,
+            35,
+            15,
+            25,
+            30
+          ],
+          "label": "chai"
+        }
+      ]
+    },
+    "body": "A chart should answer **one question**. Here: which day sold most chai? `idxmax` finds the row, `.loc` reads its day, and an f-string puts the answer in the title. The reader knows what to look for before reading a single bar, and the bars prove it."
+  },
+  {
+    "id": "py-plots-021",
+    "type": "quiz",
+    "topic": "plots",
+    "level": 2,
+    "hook": "This chart answers one question. Which title says it best?",
+    "code": "import pandas as pd\nrain = {\"Jun\": 160, \"Jul\": 290,\n        \"Aug\": 250}\npd.Series(rain).plot(kind=\"bar\")",
+    "chart": {
+      "marks": [
+        {
+          "kind": "bar",
+          "x": [
+            "Jun",
+            "Jul",
+            "Aug"
+          ],
+          "y": [
+            160,
+            290,
+            250
+          ]
+        }
+      ]
+    },
+    "options": [
+      "July rained most",
+      "Rainfall data",
+      "Monsoon months"
+    ],
+    "answer": "July rained most",
+    "explanation": "A title that states the answer tells the reader what to see. The other two only say what the chart is about, leaving the reader to hunt."
+  },
+  {
+    "id": "py-plots-022",
+    "type": "pick",
+    "topic": "plots",
+    "level": 2,
+    "hook": "The boss asks how chai sold. Which chart answers?",
+    "files": {
+      "week.csv": "day,chai,vada\nMon,20,12\nTue,35,10\nWed,15,18\nThu,25,14\nFri,30,16\n"
+    },
+    "code": "import pandas as pd\ndf = pd.read_csv(\"week.csv\")\nax = df.plot(x=\"day\", y=\"chai\")\nax.set_title(\"Chai peaked Tue\")",
+    "alt": "import pandas as pd\ndf = pd.read_csv(\"week.csv\")\nax = df.plot(x=\"day\")\nax.set_title(\"This week\")",
+    "answer": "A",
+    "judgement": true,
+    "explanation": "A draws only the column the question is about and titles it with the answer. B plots everything, so the reader must find chai among the lines and work out the answer alone."
+  },
+  {
+    "id": "py-plots-023",
+    "type": "predict",
+    "topic": "plots",
+    "level": 3,
+    "mood": "arcade",
+    "hook": "Boss: money per dish, sorted, plotted. Which bar leads?",
+    "files": {
+      "orders.csv": "item,price,qty\nchai,20,3\nvada,15,5\nchai,20,2\ndosa,40,4\nvada,15,1\n"
+    },
+    "code": "import pandas as pd\ndf = pd.read_csv(\"orders.csv\")\ndf[\"rs\"] = df[\"price\"] * df[\"qty\"]\nt = df.groupby(\"item\")[\"rs\"].sum()\nt = t.sort_values(ascending=False)\nt.plot(kind=\"bar\")\nprint(t.index[0], t.iloc[0])",
+    "options": [
+      "dosa 160",
+      "vada 90",
+      "chai 100",
+      "vada 6"
+    ],
+    "answer": "dosa 160",
+    "chart": {
+      "x": "item",
+      "marks": [
+        {
+          "kind": "bar",
+          "x": [
+            "dosa",
+            "chai",
+            "vada"
+          ],
+          "y": [
+            160,
+            100,
+            90
+          ]
+        }
+      ]
+    },
+    "explanation": "Money, not cups: chai makes 60 + 40 = 100, vada 75 + 15 = 90, dosa 40 x 4 = 160. Sorted biggest first, dosa leads, though vada sold the most plates."
+  },
+  {
+    "id": "py-plots-024",
+    "type": "syntax",
+    "topic": "plots",
+    "level": 2,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: chart the stall's best seller from a real file.",
+    "files": {
+      "sales.csv": "item,qty\nchai,3\nvada,5\nchai,4\ndosa,2\nvada,1\n"
+    },
+    "code": "import pandas as pd\nimport matplotlib.pyplot as plt\ndf = pd.read_csv(\"sales.csv\")\ng = df.groupby(\"item\")\nqty = g[\"qty\"].sum()\ntop = qty.sort_values(\n    ascending=False)\nbest = top.index[0]\nax = top.plot(kind=\"bar\")\nax.set_title(f\"{best} sold most\")\nax.set_ylabel(\"cups\")\nplt.show()",
+    "chart": {
+      "title": "chai sold most",
+      "x": "item",
+      "y": "cups",
+      "marks": [
+        {
+          "kind": "bar",
+          "x": [
+            "chai",
+            "vada",
+            "dosa"
+          ],
+          "y": [
+            7,
+            6,
+            2
+          ]
+        }
+      ]
+    },
+    "body": "Make `sales.csv` with these six lines, then type this into `chart.py` beside it and run it: a window opens with your chart. Add rows to the file and watch the winner change. Then try `plt.savefig(\"best.png\")` just before `plt.show()` to keep a picture you can share."
+  }
+]
