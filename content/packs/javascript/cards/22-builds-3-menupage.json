@@ -1,1 +1,135 @@
-[]
+[
+  {
+    "id": "js-builds-menupage-01",
+    "type": "syntax",
+    "topic": "builds",
+    "series": "menupage",
+    "level": 1,
+    "doodle": "chai",
+    "hook": "New project: a chai stall menu that builds itself.",
+    "files": {
+      "index.html": "<h1>Corner Chai</h1>\n<ul id=\"menu\"></ul>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const menu = [\n  { name: 'Chai', price: 15 },\n  { name: 'Dosa', price: 40 },\n];\nconst rows = menu.map((dish) =>\n  `${dish.name}: ${dish.price}`);\nconsole.log(rows);",
+    "output": "[ 'Chai: 15', 'Dosa: 40' ]",
+    "body": "Over the next parts this menu moves into a file of its own, loads onto the page, and copes when that file goes missing. It starts as data: an array of objects, one per dish, each with a `name` and a `price`. `map` turns every dish into one line of text, ready for the page."
+  },
+  {
+    "id": "js-builds-menupage-02",
+    "type": "predict",
+    "topic": "builds",
+    "series": "menupage",
+    "level": 1,
+    "doodle": "question",
+    "note": "the array isn't a dish",
+    "hook": "The dishes moved into menu.json. Ask the menu its name.",
+    "files": {
+      "index.html": "<h1>Corner Chai</h1>\n<ul id=\"menu\"></ul>\n<script src=\"main.js\"></script>",
+      "menu.json": "[\n  {\"name\": \"Chai\", \"price\": 15},\n  {\"name\": \"Samosa\", \"price\": 20},\n  {\"name\": \"Dosa\", \"price\": 40}\n]"
+    },
+    "code": "async function load(file) {\n  const res = await fetch(file);\n  const menu = await res.json();\n  console.log(menu.name);\n  console.log(menu[0].name);\n}\nload('menu.json');",
+    "options": [
+      "Chai\nChai",
+      "undefined\nChai",
+      "[ 'Chai', 'Samosa', 'Dosa' ]\nChai",
+      "Error"
+    ],
+    "answer": "undefined\nChai",
+    "explanation": "menu is the whole array, the list of dishes. An array has no name key, so you get undefined, with no crash. Each dish inside has one: menu[0] is the first dish, so menu[0].name is Chai.",
+    "body": "The same data now sits in `menu.json`, the way real sites get theirs from a server. The square brackets around the file make it an array, and each `{…}` inside is one dish. Two awaits, as in the fetch cards: one for the reply, one to open it."
+  },
+  {
+    "id": "js-builds-menupage-03",
+    "type": "truefalse",
+    "topic": "builds",
+    "series": "menupage",
+    "level": 1,
+    "note": "JSON wants double quotes",
+    "hook": "menu.json can use single quotes, just like main.js does.",
+    "files": {
+      "index.html": "<h1>Corner Chai</h1>\n<ul id=\"menu\"></ul>\n<script src=\"main.js\"></script>",
+      "menu.json": "[\n  {'name': 'Chai', 'price': 15},\n  {'name': 'Dosa', 'price': 40}\n]"
+    },
+    "answer": "False",
+    "explanation": "JSON is stricter than JavaScript: every key and every piece of text needs double quotes. With 'Chai' in the file, res.json() can't read it and crashes with a SyntaxError. main.js keeps its single quotes.",
+    "proof": "async function load(file) {\n  try {\n    const res = await fetch(file);\n    await res.json();\n    console.log(true);\n  } catch (error) {\n    console.log(false);\n  }\n}\nload('menu.json');",
+    "body": "Typing JSON by hand? Two more rules your code doesn't have: no comma after the last item, and no comments. Break any of them and `res.json()` can't read the file at all, not even the good parts."
+  },
+  {
+    "id": "js-builds-menupage-04",
+    "type": "bug",
+    "topic": "builds",
+    "series": "menupage",
+    "level": 1,
+    "doodle": "bug",
+    "hook": "Two dishes on the menu, and a stray comma between them.",
+    "files": {
+      "index.html": "<h1>Corner Chai</h1>\n<ul id=\"menu\"></ul>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const names = ['Chai', 'Dosa'];\nconst items = names.map((name) =>\n  `<li>${name}</li>`);\nconst list =\n  document.querySelector('#menu');\nlist.innerHTML = items.join();\nconsole.log(list.textContent);",
+    "fix": "const names = ['Chai', 'Dosa'];\nconst items = names.map((name) =>\n  `<li>${name}</li>`);\nconst list =\n  document.querySelector('#menu');\nlist.innerHTML = items.join('');\nconsole.log(list.textContent);",
+    "output": "Chai,Dosa",
+    "page": "<h1>Corner Chai</h1>\n<ul id=\"menu\">\n  <li>Chai</li>\n  <li>Dosa</li>\n</ul>",
+    "explanation": "join() with nothing inside glues the items with a comma, so a comma lands on the page between the two <li>s. join('') glues them with nothing at all.",
+    "body": "Now the lines become list items: `map` wraps each name in `<li>` tags, and `join` makes one piece of HTML for `innerHTML`. The last line checks the list's text: with the fix it's ChaiDosa, two items side by side, no comma."
+  },
+  {
+    "id": "js-builds-menupage-05",
+    "type": "predict",
+    "topic": "builds",
+    "series": "menupage",
+    "level": 2,
+    "note": "+= keeps what's there",
+    "hook": "The dishes arrive. Does Loading... leave the list?",
+    "files": {
+      "index.html": "<h1>Corner Chai</h1>\n<ul id=\"menu\">\n  <li>Loading...</li>\n</ul>\n<script src=\"main.js\"></script>"
+    },
+    "code": "const list =\n  document.querySelector('#menu');\nlist.innerHTML +=\n  '<li>Chai</li><li>Dosa</li>';\nconst items =\n  document.querySelectorAll('li');\nconsole.log(items.length);",
+    "options": [
+      "2",
+      "3",
+      "1",
+      "Error"
+    ],
+    "answer": "3",
+    "page": "<h1>Corner Chai</h1>\n<ul id=\"menu\">\n  <li>Loading...</li>\n  <li>Chai</li>\n  <li>Dosa</li>\n</ul>",
+    "explanation": "+= adds after what's already there, and Loading... was there first. So the list holds three items, with Loading... still on top. A plain = replaces it: Loading... goes, the dishes stay.",
+    "body": "The HTML says Loading... from the start, so the page isn't blank while `menu.json` travels. Here the two dishes are written straight in, standing in for the file. Next: what if the file never comes?"
+  },
+  {
+    "id": "js-builds-menupage-06",
+    "type": "quiz",
+    "topic": "builds",
+    "series": "menupage",
+    "level": 2,
+    "doodle": "question",
+    "hook": "Someone renames menu.json. Now the page says Loading... forever. Why?",
+    "options": [
+      "res.json() crashed on the 404, so the list never changed",
+      "fetch is still waiting for the missing file",
+      "Loading... is in the HTML, so code can't change it",
+      "A missing file stops main.js before it starts"
+    ],
+    "answer": "res.json() crashed on the 404, so the list never changed",
+    "explanation": "A missing file still gets a reply: a 404, whose text isn't JSON. res.json() crashes on it, so the line that fills the list never runs. Check res.ok first, and show No menu instead."
+  },
+  {
+    "id": "js-builds-menupage-07",
+    "type": "syntax",
+    "topic": "builds",
+    "series": "menupage",
+    "level": 1,
+    "doodle": "rocket",
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: the whole menu page, loaded from menu.json.",
+    "files": {
+      "index.html": "<h1>Corner Chai</h1>\n<ul id=\"menu\">\n  <li>Loading...</li>\n</ul>\n<script src=\"main.js\"></script>",
+      "menu.json": "[\n  {\"name\": \"Chai\", \"price\": 15},\n  {\"name\": \"Samosa\", \"price\": 20},\n  {\"name\": \"Dosa\", \"price\": 40}\n]"
+    },
+    "code": "const list =\n  document.querySelector('#menu');\nasync function load(file) {\n  const res = await fetch(file);\n  const menu = await res.json();\n  const rows = menu.map((dish) =>\n    `<li>${dish.name}: ` +\n    `${dish.price}</li>`);\n  list.innerHTML = rows.join('');\n}\nload('menu.json');",
+    "page": "<h1>Corner Chai</h1>\n<ul id=\"menu\">\n  <li>Chai: 15</li>\n  <li>Samosa: 20</li>\n  <li>Dosa: 40</li>\n</ul>",
+    "body": "Make a folder `menu-page/` with these three files. It uses fetch, so double-clicking won't do: run `npx serve` in that folder (say yes if it asks to install) and open the address it prints. Lines 7–8 are one text, cut in two with + to fit. Then add a dish to `menu.json`, and part 6's `res.ok` check."
+  }
+]
