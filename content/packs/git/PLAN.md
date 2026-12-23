@@ -24,13 +24,14 @@ and 6 facts. **Stage 2 is done: the pack has 645 cards.** Stage 3
 under way. Wave 10 (topics 45–49, 68 cards: for, if and tests, while and
 counting, cut/tr/sed, diff and tar) and wave 11 (topics 50–53, 44 cards:
 the environment, permissions, programs that run, the "Close up the shop"
-series) are written, each with 6 facts, so the pack has 775 cards and part
-5 is done. Wave 12 is next: Git rescue (reflog, cherry-pick, tidying
-commits, bisect). The pack is in the app: the picker shows it, cards draw the `$ `
+series) are written, each with 6 facts, so part 5 is done. Wave 12
+(topics 54–57, 49 cards: reflog, cherry-pick, tidying commits, bisect) and
+6 facts begin part 6, so the pack has 824 cards. Wave 13 is last: hooks,
+config and aliases, and the "Who broke the prices?" series. The pack is in the app: the picker shows it, cards draw the `$ `
 prompt, the starting point ("STARTING POINT" above the code) and, where a
 card shows ●●●●●●●, the pack's `maskNote`.
 
-Lessons from waves 1–11, for the next writers:
+Lessons from waves 1–12, for the next writers:
 - Check with the Git CI uses (2.56.1 in December 2026). Messages and date
   formats change between versions: 2.43 and 2.56 already differ. The checker
   prints the version it ran with.
@@ -172,6 +173,13 @@ Lessons from waves 1–11, for the next writers:
 - Background jobs: typed `&` prints a process number that changes every
   run, so job cards run their `&` lines inside a script (`bash x.sh`),
   which prints no job line, and end it with a `kill`.
+- Editors: `git commit --fixup` opens none, so it can be typed; `rebase -i`
+  can be driven in a hidden proof with `GIT_SEQUENCE_EDITOR="sed -i …"`.
+- Plain `git commit` finishes a one-commit cherry-pick (unlike rebase).
+- bisect: a finished bisect leaves HEAD on the last commit tested, not the
+  culprit; `git bisect view --format=%s` names it. A script that can't run
+  gives exit 126 ("bogus exit code"). `files` with no start land in `~`,
+  so check scripts are run as `bash ~/check.sh`.
 - A topic id can be a TypeScript reserved word (`while`); its import in
   index.ts then needs another name (`whileLoops`).
 - Keys (Tab, arrows, Ctrl+C, q in `man`) can't run on a card: teach them
@@ -1201,7 +1209,7 @@ grows to about **825 cards**.
 | 9 | Git 42–44: good habits, GitHub, the first contribution | ~28 + 6 facts |
 | 10 | Checker lints for stage 3; setup `shop-week`; terminal 45–49: for, if, while, cut/tr/sed, diff/tar (written: 68 + 6 facts) | ~58 + 6 facts |
 | 11 | Terminal 50–53: environment, permissions, processes, the tidy-up series (written: 44 + 6 facts) | ~36 + 6 facts |
-| 12 | Setup `shop-history`; Git 54–57: reflog, cherry-pick, tidying commits, bisect | ~38 + 6 facts |
+| 12 | Setup `shop-history`; Git 54–57: reflog, cherry-pick, tidying commits, bisect (written: 49 + 6 facts) | ~38 + 6 facts |
 | 13 | Git 58–60: hooks, config and aliases, the broken-prices series | ~22 + 6 facts |
 
 Each wave, as in the other packs: one writer per topic, each editing only its
