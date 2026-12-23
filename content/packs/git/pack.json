@@ -514,6 +514,16 @@
         "gulabi",
         "cobalt"
       ]
+    },
+    {
+      "id": "perms",
+      "title": "Permissions",
+      "order": 51,
+      "colors": [
+        "neel",
+        "haldi",
+        "sindoor"
+      ]
     }
   ],
   "sprinkleTopics": [
@@ -655,6 +665,7 @@
     "cards/48-text.json",
     "cards/49-difftar.json",
     "cards/50-env.json",
+    "cards/51-perms.json",
     "cards/history.json",
     "cards/world.json"
   ]

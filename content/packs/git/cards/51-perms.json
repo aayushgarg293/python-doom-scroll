@@ -1,0 +1,217 @@
+[
+  {
+    "id": "git-perms-001",
+    "type": "syntax",
+    "topic": "perms",
+    "level": 1,
+    "start": "shop-week",
+    "hook": "Ten little letters decide who may touch a file.",
+    "code": "ls -l menu.txt | cut -c1-10",
+    "output": "-rw-r--r--",
+    "body": "The file's **permissions**. First: `-` for a file, `d` for a folder. Then three groups of three: the **owner** (you), the **group** (users who share it), **others** (everyone else). In each, `r` = read, `w` = write (change), `x` = run, `-` = not allowed. Plain `ls -l` also shows owner, size and date; `cut -c1-10` keeps the letters.",
+    "note": "owner, group, others",
+    "doodle": "book"
+  },
+  {
+    "id": "git-perms-002",
+    "type": "predict",
+    "topic": "perms",
+    "level": 1,
+    "start": "shop-week",
+    "hook": "A brand-new folder. What do its ten letters say?",
+    "code": "mkdir box\nls -ld box | cut -c1-10",
+    "options": [
+      "drwxr-xr-x",
+      "-rwxr-xr-x",
+      "-rw-r--r--",
+      "drw-r--r--"
+    ],
+    "answer": "drwxr-xr-x",
+    "explanation": "The d says folder. And new folders usually get x for all three groups: for a folder, x means allowed to go inside.",
+    "body": "`-d` makes `ls` describe the folder itself instead of listing what's in it. Without it, `ls -l box` would show box's files (none yet).",
+    "note": "d for directory",
+    "doodle": "question"
+  },
+  {
+    "id": "git-perms-003",
+    "type": "syntax",
+    "topic": "perms",
+    "level": 1,
+    "files": {
+      "open.sh": "echo \"Shop open\"\n"
+    },
+    "hook": "u, g and o: hand out permissions one group at a time.",
+    "code": "chmod u+x open.sh\nls -l open.sh | cut -c1-10\nchmod go-r open.sh\nls -l open.sh | cut -c1-10",
+    "output": "-rwxr--r--\n-rwx------",
+    "body": "Before the `+` or `-` goes who: `u` the owner (user), `g` the group, `o` others. `+` adds letters, `-` takes them away. So `u+x` lets only you run the script, and `go-r` stops everyone else reading it. Plain `chmod +x`, with no letter in front, gives x to all three: `-rwxr-xr-x`.",
+    "quirk": "Git Bash on Windows fakes most of this: chmod barely changes anything, and x comes from the file's name or its first line.",
+    "note": "u = you",
+    "doodle": "arrow"
+  },
+  {
+    "id": "git-perms-004",
+    "type": "predict",
+    "topic": "perms",
+    "level": 1,
+    "start": "shop-week",
+    "hook": "Riya takes r away from her own menu, then reads it.",
+    "code": "chmod -r menu.txt\ncat menu.txt",
+    "options": [
+      "cat: menu.txt: Permission denied",
+      "chai\nsamosa\nvada pav\nlassi",
+      "chmod: menu.txt: Permission denied"
+    ],
+    "answer": "cat: menu.txt: Permission denied",
+    "explanation": "chmod -r took read from all three groups, the owner included. Owning a file doesn't skip its letters; it only lets you change them.",
+    "body": "So the way back is one more `chmod`: `chmod u+r menu.txt` hands you read again, and `cat` works. Only the owner may change a file's permissions (plus the computer's administrator).",
+    "note": "even you",
+    "doodle": "bug"
+  },
+  {
+    "id": "git-perms-005",
+    "type": "syntax",
+    "topic": "perms",
+    "level": 1,
+    "setup": "echo \"TOKEN=not-a-real-token\" > .env",
+    "scene": "A .env file here holds a (fake) token.",
+    "hook": "Three digits that lock a secret so only you can read it.",
+    "code": "ls -l .env | cut -c1-10\nchmod 600 .env\nls -l .env | cut -c1-10",
+    "output": "-rw-r--r--\n-rw-------",
+    "body": "Each digit is a group: owner, group, others. Add up r = 4, w = 2, x = 1. So 6 = 4 + 2 = `rw`, 4 = `r`, 7 = `rwx`, 0 = nothing. `600`: you read and write, nobody else anything. `.gitignore` keeps a token out of Git; `600` keeps it from other users on your computer.",
+    "quirk": "Git Bash on Windows ignores chmod 600: Windows keeps its own file permissions, set in the file's Properties.",
+    "note": "4 + 2 = 6",
+    "doodle": "star"
+  },
+  {
+    "id": "git-perms-006",
+    "type": "quiz",
+    "topic": "perms",
+    "level": 1,
+    "hook": "Which number turns a script into -rwxr-xr-x?",
+    "options": [
+      "chmod 755 open.sh",
+      "chmod 644 open.sh",
+      "chmod 777 open.sh",
+      "chmod 700 open.sh"
+    ],
+    "answer": "chmod 755 open.sh",
+    "explanation": "7 = 4 + 2 + 1, rwx for you. 5 = 4 + 1, r-x for the group and others. 644 has no x at all, 700 shuts everyone else out, and 777 lets anyone change it.",
+    "body": "`755` is the usual setting for a script other people may run, and `644` (`-rw-r--r--`) is what a new file usually starts as. Letters (`u+x`) change one thing; numbers set all nine at once."
+  },
+  {
+    "id": "git-perms-007",
+    "type": "quiz",
+    "topic": "perms",
+    "level": 1,
+    "hook": "Permission denied on ./open.sh. A forum says: chmod 777.",
+    "options": [
+      "chmod u+x open.sh",
+      "chmod 777 open.sh",
+      "chmod 666 open.sh"
+    ],
+    "answer": "chmod u+x open.sh",
+    "explanation": "The script only lacks x for you, so add just that. 777 lets every user and program on the computer rewrite it, and next time you'd run their version. 666 adds no x at all.",
+    "body": "777 is never the fix: it makes the error go away by opening every door. Ask who needs what, and add only that letter. Some tools refuse files that are too open: `ssh` won't use a private key that other users can read.",
+    "note": "777 = open to all",
+    "doodle": "circle"
+  },
+  {
+    "id": "git-perms-008",
+    "type": "predict",
+    "topic": "perms",
+    "level": 1,
+    "start": "shop-week",
+    "hook": "Riya takes x away from a folder, then tries to walk in.",
+    "code": "mkdir box\nchmod -x box\ncd box",
+    "options": [
+      "bash: cd: box: Permission denied",
+      "bash: cd: box: Not a directory",
+      "bash: cd: box: No such file or directory"
+    ],
+    "answer": "bash: cd: box: Permission denied",
+    "explanation": "For a folder, x means allowed to go in. chmod -x took it from everyone, the owner too, so cd is refused. chmod u+x box opens the door again.",
+    "body": "A folder's letters mean slightly different things: `r` lets you list its names, `w` lets you add or remove files in it, and `x` lets you enter it and reach the files inside. Without `x`, even `cat box/menu.txt` is refused.",
+    "quirk": "A Mac's zsh words it differently: cd: permission denied: box.",
+    "note": "x = enter, for folders",
+    "doodle": "train"
+  },
+  {
+    "id": "git-perms-009",
+    "type": "bug",
+    "topic": "perms",
+    "level": 1,
+    "start": "shop-week",
+    "hook": "The check said the menu exists. cat still hit a locked door.",
+    "code": "chmod -r menu.txt\n[ -f menu.txt ] && cat menu.txt",
+    "fix": "chmod -r menu.txt\n[ -r menu.txt ] && cat menu.txt",
+    "output": "cat: menu.txt: Permission denied",
+    "explanation": "-f only asks whether the file is there. -r asks whether you may read it, so with -r the test fails and cat is quietly skipped.",
+    "body": "Tests for permissions: `-r` may I read it, `-w` may I change it, `-x` may I run it (or, for a folder, go in). Pick the one that matches what the next command will do.",
+    "note": "exists is not readable",
+    "doodle": "bug"
+  },
+  {
+    "id": "git-perms-010",
+    "type": "order",
+    "topic": "perms",
+    "level": 1,
+    "files": {
+      "open.sh": "echo \"Shop open\"\n"
+    },
+    "hook": "Not runnable yet, then the permission, then runnable.",
+    "code": "[ -x open.sh ] || echo \"not yet\"\nchmod u+x open.sh\n[ -x open.sh ] && echo runnable",
+    "output": "not yet\nrunnable",
+    "explanation": "-x passes only when you may run the file. Before chmod it fails, so || speaks; after chmod it passes, so && speaks.",
+    "body": "A script can check before it runs another one: `[ -x close.sh ] || echo \"Run chmod u+x close.sh first\"` is friendlier than a bare Permission denied.",
+    "doodle": "tick"
+  },
+  {
+    "id": "git-perms-011",
+    "type": "syntax",
+    "topic": "perms",
+    "level": 1,
+    "setup": "git init -q chai-shop\ncd chai-shop\necho 'echo \"Shop open\"' > open.sh\ngit add open.sh\ngit commit -q -m \"Add open.sh\"",
+    "scene": "A repo, chai-shop, with one commit holding a script, open.sh.",
+    "hook": "Git ignores most permissions, but it notices this one.",
+    "code": "chmod u+x open.sh\ngit status --short\ngit diff",
+    "output": " M open.sh\ndiff --git a/open.sh b/open.sh\nold mode 100644\nnew mode 100755",
+    "body": "Git keeps one permission per file: may it run or not. `100644` is a plain file, `100755` a runnable one. Commit this change and everyone who clones the repo gets a script that runs. A `chmod 600` wouldn't show at all: who may read a file stays on your computer.",
+    "quirk": "On Windows, Git can't see chmod: git update-index --chmod=+x open.sh marks the file runnable instead.",
+    "note": "only x travels",
+    "doodle": "sparkle"
+  },
+  {
+    "id": "git-perms-012",
+    "type": "predict",
+    "topic": "perms",
+    "level": 2,
+    "mood": "arcade",
+    "start": "shop-week",
+    "hook": "Boss round: 400 on the prices, then Riya adds tea.",
+    "code": "chmod 400 prices.txt\nls -l prices.txt | cut -c1-10\necho \"tea 10\" >> prices.txt\n[ -r prices.txt ] && echo readable",
+    "options": [
+      "-r--------\nbash: prices.txt: Permission denied\nreadable",
+      "-r--------\nreadable",
+      "--w-------\nbash: prices.txt: Permission denied",
+      "-r--r--r--\nbash: prices.txt: Permission denied\nreadable"
+    ],
+    "answer": "-r--------\nbash: prices.txt: Permission denied\nreadable",
+    "explanation": "4 is r alone, and the two 0s give nothing to the group and others. With no w, bash can't open the file to add a line. Reading is still allowed, so -r passes.",
+    "body": "The message starts with `bash:` because bash, not `echo`, opens the file for `>>`. `400` is how people make a file read-only, even for themselves; `chmod 600 prices.txt` gives write back.",
+    "doodle": "game"
+  },
+  {
+    "id": "git-perms-013",
+    "type": "syntax",
+    "topic": "perms",
+    "level": 1,
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Your turn: lock, unlock and test your own files.",
+    "code": "mkdir perm-test\ncd perm-test\necho 'echo \"Shop open\"' > open.sh\n./open.sh\nchmod u+x open.sh\n./open.sh\nchmod 700 open.sh\nls -l open.sh | cut -c1-10\n[ -x open.sh ] && echo runnable\nmkdir box\nchmod -x box\ncd box",
+    "output": "bash: ./open.sh: Permission denied\nShop open\n-rwx------\nrunnable\nbash: cd: box: Permission denied",
+    "body": "Open a terminal (Terminal on a Mac, Git Bash on Windows) and type these. On a Mac the two refusals are worded differently. In Git Bash, chmod is mostly pretend, so expect surprises: Windows keeps its own permissions. Finish with `chmod u+x box` to open the folder again.",
+    "doodle": "rocket"
+  }
+]
