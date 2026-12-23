@@ -618,5 +618,34 @@
     "hook": "A statistician named the three steps behind every groupby.",
     "body": "In 2011, Hadley Wickham, a statistician (someone who studies data with maths), published a paper: \"The Split-Apply-Combine Strategy for Data Analysis\". Split the rows into groups. Apply a sum or average to each group. Combine the answers. That's exactly what pandas' `groupby` does.",
     "note": "split, apply, combine"
+  },
+  {
+    "id": "py-world-069",
+    "type": "fact",
+    "topic": "world",
+    "level": 2,
+    "doodle": "arrow",
+    "mood": "zine",
+    "hook": "One drawing tells the whole story of an army melting away.",
+    "body": "In 1869, Charles Minard, a French engineer, drew Napoleon's 1812 march on Moscow as one chart. A band's width is the army's size, shrinking from about 422,000 men to about 10,000. Below, he drew the freezing temperatures of the retreat. The designer Edward Tufte said it may be the best statistical graphic (a picture of numbers) ever drawn."
+  },
+  {
+    "id": "py-world-070",
+    "type": "fact",
+    "topic": "world",
+    "level": 2,
+    "doodle": "speech",
+    "hook": "A doctor commentated a chart like a live sports match.",
+    "body": "Hans Rosling was a Swedish doctor and statistician: someone who studies data with maths. In a 2006 TED talk, he played an animated bubble chart of countries' health and wealth over the years. He commentated on it like a sports match. It became one of TED's most watched talks."
+  },
+  {
+    "id": "py-world-071",
+    "type": "fact",
+    "topic": "world",
+    "level": 2,
+    "doodle": "sparkle",
+    "hook": "Matplotlib once changed its colours so more people could read charts.",
+    "body": "A colour map is a range of colours that stands for a range of numbers. Matplotlib 2.0, in 2017, changed its default one, the one you get without asking, to \"viridis\". Its colours were chosen so their order still reads correctly for people with colour blindness, and even when printed in black and white.",
+    "note": "kind to every eye"
   }
 ]
