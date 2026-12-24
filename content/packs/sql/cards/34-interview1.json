@@ -1,1 +1,368 @@
-[]
+[
+  {
+    "id": "sql-interview1-001",
+    "type": "syntax",
+    "topic": "interview1",
+    "level": 4,
+    "note": "biggest of the rest",
+    "doodle": "star",
+    "hook": "The second highest salary: a question interviewers love.",
+    "code": "SELECT MAX(salary) AS second\nFROM pay\nWHERE salary < (\n  SELECT MAX(salary) FROM pay);",
+    "output": "second\n95000",
+    "body": "Find the top salary first: the inner query says 120,000 (Mrs Iyer). Then keep only the salaries below it and take the biggest of those: Ms Pillai's 95,000. **MAX below the MAX** needs no sorting and no row numbers. It's a favourite opening question in job interviews."
+  },
+  {
+    "id": "sql-interview1-002",
+    "type": "bug",
+    "topic": "interview1",
+    "level": 4,
+    "hook": "Second highest salary, please. Out comes the principal's pay.",
+    "code": "SELECT salary\nFROM pay\nORDER BY salary DESC\nLIMIT 1;",
+    "fix": "SELECT salary\nFROM pay\nORDER BY salary DESC\nLIMIT 1 OFFSET 1;",
+    "output": "salary\n120000",
+    "explanation": "Sorted biggest first, LIMIT 1 keeps the very top row: Mrs Iyer's 120,000. OFFSET 1 skips that row first, so the one kept is 95,000, the second highest."
+  },
+  {
+    "id": "sql-interview1-003",
+    "type": "predict",
+    "topic": "interview1",
+    "level": 5,
+    "note": "read it inside out",
+    "hook": "Use the trick twice over. Which salary comes out?",
+    "code": "SELECT MAX(salary) AS third\nFROM pay WHERE salary < (\n  SELECT MAX(salary) FROM pay\n  WHERE salary < (\n  SELECT MAX(salary) FROM pay));",
+    "options": [
+      "third\n90000",
+      "third\n95000",
+      "third\n85000",
+      "third\n120000"
+    ],
+    "answer": "third\n90000",
+    "explanation": "The innermost query finds 120,000. The middle one takes the biggest below that, 95,000. The outer one takes the biggest below 95,000: Mr Khan's 90,000, the third highest."
+  },
+  {
+    "id": "sql-interview1-004",
+    "type": "truefalse",
+    "topic": "interview1",
+    "level": 4,
+    "hook": "Two tie for top pay. MAX below MAX still finds the second.",
+    "answer": "True",
+    "explanation": "Both top salaries equal the MAX, so `salary <` the MAX drops them both. The biggest of what's left is the next different salary: the real second highest.",
+    "proof": "WITH p (s) AS (SELECT 120000 UNION ALL SELECT 120000 UNION ALL SELECT 95000) SELECT MAX(s) = 95000 FROM p WHERE s < (SELECT MAX(s) FROM p);"
+  },
+  {
+    "id": "sql-interview1-005",
+    "type": "syntax",
+    "topic": "interview1",
+    "level": 4,
+    "hook": "The Nth highest salary, for any N: number them, keep one.",
+    "code": "WITH r AS (\n  SELECT staff_id, salary,\n  DENSE_RANK() OVER (\n  ORDER BY salary DESC) AS dr\n  FROM pay)\nSELECT staff_id, salary FROM r\nWHERE dr = 3;",
+    "output": "staff_id | salary\n2 | 90000",
+    "body": "The **Nth highest** means any place you like: 3rd, 5th, 10th. MAX below MAX gets messy past the second, so number the salaries instead. DENSE_RANK counts 1, 2, 3... from the top, and ties share a number. The WITH step numbers; WHERE keeps place 3: Mr Khan's 90,000. Change the 3 for any N."
+  },
+  {
+    "id": "sql-interview1-006",
+    "type": "predict",
+    "topic": "interview1",
+    "level": 4,
+    "doodle": "question",
+    "hook": "Mr Khan's pay rises to match Ms Pillai's. Who's second now?",
+    "setup": "UPDATE pay SET salary = 95000 WHERE staff_id = 2;",
+    "tables": {
+      "pay": "staff_id | salary\n1 | 120000\n2 | 95000\n3 | 85000\n4 | 70000\n5 | 95000\n6 | 40000\n7 | 60000"
+    },
+    "code": "WITH r AS (\n  SELECT staff_id, salary,\n  DENSE_RANK() OVER (\n  ORDER BY salary DESC) AS dr\n  FROM pay)\nSELECT staff_id, salary FROM r\nWHERE dr = 2 ORDER BY staff_id;",
+    "options": [
+      "staff_id | salary\n2 | 95000\n5 | 95000",
+      "staff_id | salary\n5 | 95000",
+      "staff_id | salary\n2 | 95000",
+      "staff_id | salary\n3 | 85000"
+    ],
+    "answer": "staff_id | salary\n2 | 95000\n5 | 95000",
+    "explanation": "A tie shares its number: Mr Khan (2) and Ms Pillai (5) both get 2. So the second highest salary, 95,000, comes back twice, once for each of them."
+  },
+  {
+    "id": "sql-interview1-007",
+    "type": "bug",
+    "topic": "interview1",
+    "level": 5,
+    "hook": "Third highest pay after the tie. Why is it 95,000 again?",
+    "setup": "UPDATE pay SET salary = 95000 WHERE staff_id = 2;",
+    "tables": {
+      "pay": "staff_id | salary\n1 | 120000\n2 | 95000\n3 | 85000\n4 | 70000\n5 | 95000\n6 | 40000\n7 | 60000"
+    },
+    "code": "WITH r AS (\n  SELECT salary, ROW_NUMBER()\n  OVER (ORDER BY salary DESC)\n  AS n FROM pay)\nSELECT salary FROM r\nWHERE n = 3;",
+    "fix": "WITH r AS (\n  SELECT salary, DENSE_RANK()\n  OVER (ORDER BY salary DESC)\n  AS n FROM pay)\nSELECT salary FROM r\nWHERE n = 3;",
+    "output": "salary\n95000",
+    "explanation": "ROW_NUMBER gives every row its own number, so the two 95,000s take places 2 and 3. DENSE_RANK lets them share place 2, and place 3 goes to Ms Rao's 85,000."
+  },
+  {
+    "id": "sql-interview1-008",
+    "type": "quiz",
+    "topic": "interview1",
+    "level": 4,
+    "hook": "The 4th highest salary, ties counted once. Which function numbers it?",
+    "options": [
+      "DENSE_RANK()",
+      "RANK()",
+      "ROW_NUMBER()",
+      "NTILE(4)"
+    ],
+    "answer": "DENSE_RANK()",
+    "explanation": "DENSE_RANK gives tied salaries one number and goes on with the next: 1, 2, 2, 3, 4. RANK leaves a gap after a tie (1, 2, 2, 4), and ROW_NUMBER splits the tie."
+  },
+  {
+    "id": "sql-interview1-009",
+    "type": "predict",
+    "topic": "interview1",
+    "level": 4,
+    "note": "OFFSET = N minus 1",
+    "hook": "Skip three salaries from the top, keep one. Whose pay?",
+    "code": "SELECT staff_id, salary\nFROM pay\nORDER BY salary DESC\nLIMIT 1 OFFSET 3;",
+    "options": [
+      "staff_id | salary\n3 | 85000",
+      "staff_id | salary\n2 | 90000",
+      "staff_id | salary\n4 | 70000",
+      "staff_id | salary\n1 | 120000"
+    ],
+    "answer": "staff_id | salary\n3 | 85000",
+    "explanation": "OFFSET 3 skips 120,000, 95,000 and 90,000. LIMIT 1 keeps the next row: Ms Rao's 85,000, the 4th highest. For the Nth highest, skip N minus 1 rows."
+  },
+  {
+    "id": "sql-interview1-010",
+    "type": "predict",
+    "topic": "interview1",
+    "level": 5,
+    "hook": "The same tie, now with OFFSET. What's the third highest?",
+    "setup": "UPDATE pay SET salary = 95000 WHERE staff_id = 2;",
+    "tables": {
+      "pay": "staff_id | salary\n1 | 120000\n2 | 95000\n3 | 85000\n4 | 70000\n5 | 95000\n6 | 40000\n7 | 60000"
+    },
+    "code": "SELECT salary\nFROM pay\nORDER BY salary DESC\nLIMIT 1 OFFSET 2;",
+    "options": [
+      "salary\n95000",
+      "salary\n85000",
+      "salary\n70000",
+      "Error"
+    ],
+    "answer": "salary\n95000",
+    "explanation": "OFFSET counts rows, not salaries. The two 95,000s fill places 2 and 3, so skipping two rows lands on the second of them. Ties trip up LIMIT and OFFSET."
+  },
+  {
+    "id": "sql-interview1-011",
+    "type": "truefalse",
+    "topic": "interview1",
+    "level": 4,
+    "hook": "With SELECT DISTINCT salary, OFFSET skips a tied salary only once.",
+    "answer": "True",
+    "explanation": "DISTINCT squashes the two 95,000s into one row before OFFSET counts. Then OFFSET 2 skips 120,000 and 95,000, and LIMIT 1 lands on 85,000.",
+    "proof": "WITH p (s) AS (SELECT 120000 UNION ALL SELECT 95000 UNION ALL SELECT 95000 UNION ALL SELECT 85000) SELECT (SELECT DISTINCT s FROM p ORDER BY s DESC LIMIT 1 OFFSET 2) = 85000;"
+  },
+  {
+    "id": "sql-interview1-012",
+    "type": "syntax",
+    "topic": "interview1",
+    "level": 4,
+    "hook": "Who earns more than their own boss? Join pay twice.",
+    "code": "SELECT s.name\nFROM staff AS s\nJOIN pay AS p\n  ON p.staff_id = s.id\nJOIN pay AS b\n  ON b.staff_id = s.boss_id\nWHERE p.salary > b.salary;",
+    "output": "name\nMs Pillai",
+    "body": "Another favourite. Each staff row holds a person's id and their boss's id. So join `pay` twice: as `p` for the person (`s.id`), and as `b` for the boss (`s.boss_id`). Now each row has both salaries side by side, ready to compare. Ms Pillai's 95,000 beats Mr Khan's 90,000, and nobody else's does."
+  },
+  {
+    "id": "sql-interview1-013",
+    "type": "quiz",
+    "topic": "interview1",
+    "level": 4,
+    "doodle": "question",
+    "hook": "Mrs Iyer never shows up in that boss query. Why not?",
+    "options": [
+      "Her boss_id is NULL, so no boss's pay joins",
+      "She earns the most, so WHERE drops her",
+      "JOIN always skips a table's first row",
+      "pay has no row for her"
+    ],
+    "answer": "Her boss_id is NULL, so no boss's pay joins",
+    "explanation": "The second JOIN looks for a pay row with staff_id = NULL. Nothing ever equals NULL, so the plain JOIN drops her row before WHERE even looks at it."
+  },
+  {
+    "id": "sql-interview1-014",
+    "type": "syntax",
+    "topic": "interview1",
+    "level": 4,
+    "hook": "Claims sent in twice, even three times. Find the repeats.",
+    "setup": "CREATE TABLE claims (id INTEGER PRIMARY KEY, staff_id INTEGER NOT NULL, amount INTEGER NOT NULL);\nINSERT INTO claims (id, staff_id, amount) VALUES (1, 4, 500), (2, 5, 300), (3, 4, 500), (4, 7, 200), (5, 5, 300), (6, 4, 500);",
+    "tables": {
+      "claims": "id | staff_id | amount\n1 | 4 | 500\n2 | 5 | 300\n3 | 4 | 500\n4 | 7 | 200\n5 | 5 | 300\n6 | 4 | 500"
+    },
+    "code": "SELECT staff_id, amount,\n  COUNT(*) AS copies\nFROM claims\nGROUP BY staff_id, amount\nHAVING COUNT(*) > 1\nORDER BY staff_id;",
+    "output": "staff_id | amount | copies\n4 | 500 | 3\n5 | 300 | 2",
+    "body": "Staff claim back money they spent, and some clicked Send twice. Finding **duplicates** (repeated rows) is a classic: group by the columns that should never repeat together, then HAVING keeps groups with more than one row. Mr Bose's 500 came in three times. Leave `id` out of the group: each copy got its own."
+  },
+  {
+    "id": "sql-interview1-015",
+    "type": "predict",
+    "topic": "interview1",
+    "level": 5,
+    "note": "originals counted too!",
+    "hook": "Before deleting the repeats, count what this would delete.",
+    "setup": "CREATE TABLE claims (id INTEGER PRIMARY KEY, staff_id INTEGER NOT NULL, amount INTEGER NOT NULL);\nINSERT INTO claims (id, staff_id, amount) VALUES (1, 4, 500), (2, 5, 300), (3, 4, 500), (4, 7, 200), (5, 5, 300), (6, 4, 500);",
+    "tables": {
+      "claims": "id | staff_id | amount\n1 | 4 | 500\n2 | 5 | 300\n3 | 4 | 500\n4 | 7 | 200\n5 | 5 | 300\n6 | 4 | 500"
+    },
+    "code": "SELECT COUNT(*) AS doomed\nFROM claims\nWHERE staff_id IN (\n  SELECT staff_id FROM claims\n  GROUP BY staff_id, amount\n  HAVING COUNT(*) > 1);",
+    "options": [
+      "doomed\n5",
+      "doomed\n3",
+      "doomed\n2",
+      "doomed\n6"
+    ],
+    "answer": "doomed\n5",
+    "explanation": "HAVING names the repeated groups, not the extra copies. So all of staff 4's and 5's claims match, first copies too: 5 rows, when only 3 are extra. Delete these and no copy survives."
+  },
+  {
+    "id": "sql-interview1-016",
+    "type": "syntax",
+    "topic": "interview1",
+    "level": 4,
+    "hook": "Delete the extra copies but keep the first: ROW_NUMBER returns.",
+    "setup": "CREATE TABLE claims (id INTEGER PRIMARY KEY, staff_id INTEGER NOT NULL, amount INTEGER NOT NULL);\nINSERT INTO claims (id, staff_id, amount) VALUES (1, 4, 500), (2, 5, 300), (3, 4, 500), (4, 7, 200), (5, 5, 300), (6, 4, 500);",
+    "tables": {
+      "claims": "id | staff_id | amount\n1 | 4 | 500\n2 | 5 | 300\n3 | 4 | 500\n4 | 7 | 200\n5 | 5 | 300\n6 | 4 | 500"
+    },
+    "code": "DELETE FROM claims WHERE id IN (\n  SELECT id FROM (SELECT id,\n  ROW_NUMBER() OVER (PARTITION BY\n  staff_id, amount ORDER BY id)\n  AS rn FROM claims) AS n\n  WHERE rn > 1);\nSELECT * FROM claims ORDER BY id;",
+    "output": "id | staff_id | amount\n1 | 4 | 500\n2 | 5 | 300\n4 | 7 | 200",
+    "quirk": "MySQL won't let a DELETE read its own table in a subquery, unless the read is wrapped in a named inner query, like n.",
+    "body": "Review from the clean-up project: number the copies inside each group, oldest first. The first copy gets 1, the repeats 2, 3... Then delete only rows numbered above 1. Claims 3, 5 and 6 go, and each group keeps its first. A claim with no twin is a 1 on its own, so it stays."
+  },
+  {
+    "id": "sql-interview1-017",
+    "type": "bug",
+    "topic": "interview1",
+    "level": 4,
+    "hook": "Mr Bose sent his claim three times. Why did two copies stay?",
+    "setup": "CREATE TABLE claims (id INTEGER PRIMARY KEY, staff_id INTEGER NOT NULL, amount INTEGER NOT NULL);\nINSERT INTO claims (id, staff_id, amount) VALUES (1, 4, 500), (2, 5, 300), (3, 4, 500), (4, 7, 200), (5, 5, 300), (6, 4, 500);",
+    "tables": {
+      "claims": "id | staff_id | amount\n1 | 4 | 500\n2 | 5 | 300\n3 | 4 | 500\n4 | 7 | 200\n5 | 5 | 300\n6 | 4 | 500"
+    },
+    "code": "DELETE FROM claims WHERE id IN (\n  SELECT id FROM (SELECT id,\n  ROW_NUMBER() OVER (PARTITION BY\n  staff_id, amount ORDER BY id)\n  AS rn FROM claims) AS n\n  WHERE rn = 2);\nSELECT id FROM claims ORDER BY id;",
+    "fix": "DELETE FROM claims WHERE id IN (\n  SELECT id FROM (SELECT id,\n  ROW_NUMBER() OVER (PARTITION BY\n  staff_id, amount ORDER BY id)\n  AS rn FROM claims) AS n\n  WHERE rn > 1);\nSELECT id FROM claims ORDER BY id;",
+    "output": "id\n1\n2\n4\n6",
+    "quirk": "MySQL won't let a DELETE read its own table in a subquery, unless the read is wrapped in a named inner query, like n.",
+    "explanation": "rn = 2 deletes only each group's second copy. Mr Bose's third copy, claim 6, is numbered 3, so it stays. rn > 1 deletes every copy after the first."
+  },
+  {
+    "id": "sql-interview1-018",
+    "type": "predict",
+    "topic": "interview1",
+    "level": 4,
+    "hook": "Top two scores in each subject, done with plain LIMIT 2.",
+    "code": "SELECT subject, score\nFROM exams\nORDER BY score DESC\nLIMIT 2;",
+    "options": [
+      "subject | score\nMaths | 92\nMaths | 92",
+      "subject | score\nMaths | 92\nScience | 88",
+      "subject | score\nScience | 88\nScience | 81"
+    ],
+    "answer": "subject | score\nMaths | 92\nMaths | 92",
+    "explanation": "LIMIT counts rows across the whole table, not per subject. The two highest rows are Meera's and Dev's 92s in Maths, so Science never gets a look in."
+  },
+  {
+    "id": "sql-interview1-019",
+    "type": "syntax",
+    "topic": "interview1",
+    "level": 4,
+    "doodle": "cricket",
+    "hook": "Top two in every subject: number each subject on its own.",
+    "code": "WITH r AS (SELECT subject, score,\n  student_id AS sid, ROW_NUMBER()\n  OVER (PARTITION BY subject\n  ORDER BY score DESC, student_id)\n  AS n FROM exams)\nSELECT subject, sid, score FROM r\nWHERE n <= 2 ORDER BY subject, n;",
+    "output": "subject | sid | score\nMaths | 3 | 92\nMaths | 6 | 92\nScience | 1 | 88\nScience | 2 | 81",
+    "body": "**Top N per group** is ranking review: PARTITION BY restarts the count for each subject, so each one gets its own 1 and 2. Then keep numbers up to 2. Arjun (2) and Meera (3) tie at 81 in Science. `student_id` in the ORDER BY breaks the tie, so Meera misses out."
+  },
+  {
+    "id": "sql-interview1-020",
+    "type": "predict",
+    "topic": "interview1",
+    "level": 5,
+    "hook": "Swap in RANK for the top two. How many rows now?",
+    "code": "WITH r AS (SELECT RANK() OVER (\n  PARTITION BY subject\n  ORDER BY score DESC) AS rnk\n  FROM exams)\nSELECT COUNT(*) AS kept\nFROM r WHERE rnk <= 2;",
+    "options": [
+      "kept\n5",
+      "kept\n4",
+      "kept\n6",
+      "kept\n3"
+    ],
+    "answer": "kept\n5",
+    "explanation": "RANK lets ties share. Maths gives its two 92s a 1 each; Science gives 88 a 1, and both 81s a 2. That's 2 + 3 = 5 rows. ROW_NUMBER kept 4."
+  },
+  {
+    "id": "sql-interview1-021",
+    "type": "syntax",
+    "topic": "interview1",
+    "level": 5,
+    "doodle": "arrow",
+    "hook": "Highest pay anywhere under Mr Khan, however deep it goes.",
+    "code": "WITH RECURSIVE b (id) AS (\n  SELECT 2 UNION ALL\n  SELECT s.id FROM staff AS s\n  JOIN b ON s.boss_id = b.id)\nSELECT MAX(salary) AS top\nFROM pay WHERE staff_id IN\n  (SELECT id FROM b);",
+    "output": "top\n95000",
+    "body": "The tree walk is review: start at Mr Khan (id 2), then keep adding anyone whose boss is already in the list. That's his **branch**: him, Mr Bose, Ms Pillai, and Mr Das two levels down. Then a plain MAX over their pay. Ms Pillai's 95,000 tops Science, above its head. Start at 3 for Arts."
+  },
+  {
+    "id": "sql-interview1-022",
+    "type": "order",
+    "topic": "interview1",
+    "level": 4,
+    "hook": "The pay of staff with nobody under them. Build the query.",
+    "code": "SELECT SUM(p.salary) AS total\nFROM pay AS p\nWHERE NOT EXISTS (\n  SELECT 1 FROM staff AS s\n  WHERE s.boss_id = p.staff_id)",
+    "output": "total\n195000",
+    "explanation": "NOT EXISTS keeps a salary when no staff row names its owner as boss: Ms Pillai, Mr Das and Ms Gill. 95,000 + 40,000 + 60,000 = 195,000."
+  },
+  {
+    "id": "sql-interview1-023",
+    "type": "predict",
+    "topic": "interview1",
+    "level": 4,
+    "note": "the NULL trap again",
+    "hook": "Same question with NOT IN. What total comes back?",
+    "code": "SELECT SUM(salary) AS total\nFROM pay\nWHERE staff_id NOT IN (\n  SELECT boss_id FROM staff);",
+    "options": [
+      "total\nNULL",
+      "total\n195000",
+      "total\n0",
+      "Error"
+    ],
+    "answer": "total\nNULL",
+    "explanation": "Mrs Iyer's boss_id is NULL, so the list holds a NULL and NOT IN can never be sure: no salary passes. SUM of no rows is NULL, not 0. NOT EXISTS dodges this."
+  },
+  {
+    "id": "sql-interview1-024",
+    "type": "predict",
+    "topic": "interview1",
+    "level": 5,
+    "mood": "arcade",
+    "doodle": "game",
+    "hook": "Boss round: the 5th highest salary, with a tie in the way.",
+    "setup": "UPDATE pay SET salary = 85000 WHERE staff_id = 4;",
+    "tables": {
+      "pay": "staff_id | salary\n1 | 120000\n2 | 90000\n3 | 85000\n4 | 85000\n5 | 95000\n6 | 40000\n7 | 60000"
+    },
+    "code": "WITH r AS (SELECT salary,\n  ROW_NUMBER() OVER (ORDER BY\n  salary DESC, staff_id) AS rn,\n  DENSE_RANK() OVER (ORDER BY\n  salary DESC) AS dr FROM pay)\nSELECT rn, dr, salary FROM r\nWHERE 5 IN (rn, dr) ORDER BY rn;",
+    "options": [
+      "rn | dr | salary\n5 | 4 | 85000\n6 | 5 | 60000",
+      "rn | dr | salary\n5 | 5 | 85000",
+      "rn | dr | salary\n5 | 4 | 70000\n6 | 5 | 60000",
+      "rn | dr | salary\n5 | 4 | 85000\n6 | 5 | 70000"
+    ],
+    "answer": "rn | dr | salary\n5 | 4 | 85000\n6 | 5 | 60000",
+    "explanation": "Mr Bose's raise ties him with Ms Rao at 85,000. ROW_NUMBER still counts them 4th and 5th, so its 5th is 85,000. DENSE_RANK gives both a 4, so its 5th is 60,000."
+  },
+  {
+    "id": "sql-interview1-025",
+    "type": "syntax",
+    "topic": "interview1",
+    "level": 4,
+    "tags": [
+      "try-it"
+    ],
+    "doodle": "rocket",
+    "hook": "Run the three salary classics on a table of your own.",
+    "code": "CREATE TABLE wages (\n  name VARCHAR(30), wage INTEGER,\n  team VARCHAR(30));\nINSERT INTO wages VALUES\n('Asha', 500, 'Red'),\n('Ravi', 400, 'Red'),\n('Neha', 450, 'Blue'),\n('Om', 300, 'Blue'),\n('Om', 300, 'Blue');\nSELECT MAX(wage) AS second\nFROM wages WHERE wage <\n  (SELECT MAX(wage) FROM wages);",
+    "output": "second\n450",
+    "body": "Paste this into the free `sqlite3` program on a computer, or any online SQL playground. It finds the second highest wage. Om was typed in twice: catch him with `GROUP BY name, wage HAVING COUNT(*) > 1`. Then find each team's best paid with ROW_NUMBER and `PARTITION BY team`, keeping the 1s."
+  }
+]
