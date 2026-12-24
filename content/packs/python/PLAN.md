@@ -5,7 +5,7 @@ never coded and has just finished topics 1–7 (print, variables, numbers,
 strings, input, comparisons, if/else). Each idea builds only on what came
 before it. The writers work from this file, so change it here first.
 
-**Status:** the beginner path (topics 1–17) is done: waves 1–4 shipped, 564 cards including facts. Stage 2, thinking like a programmer, is done too (see [STAGE2.md](STAGE2.md)): waves 5–8 (topics 18–25) bring the pack to 848 cards. Stage 3, good habits, is done too (see [STAGE3.md](STAGE3.md)): waves 9–12 (topics 26–33) bring the pack to 1,101 cards. Stage 4, how Python works inside, is done too (see [STAGE4.md](STAGE4.md)): waves 13–17 (topics 34–42) bring the pack to 1,367 cards. Stage 5, Python's famous libraries, is done too (see [STAGE5.md](STAGE5.md)): waves 18–22 (topics 43–51) bring the pack to 1,644 cards.
+**Status:** the beginner path (topics 1–17) is done: waves 1–4 shipped, 564 cards including facts. Stage 2, thinking like a programmer, is done too (see [STAGE2.md](STAGE2.md)): waves 5–8 (topics 18–25) bring the pack to 848 cards. Stage 3, good habits, is done too (see [STAGE3.md](STAGE3.md)): waves 9–12 (topics 26–33) bring the pack to 1,101 cards. Stage 4, how Python works inside, is done too (see [STAGE4.md](STAGE4.md)): waves 13–17 (topics 34–42) bring the pack to 1,367 cards. Stage 5, Python's famous libraries, is done too (see [STAGE5.md](STAGE5.md)): waves 18–22 (topics 43–51) bring the pack to 1,644 cards. Stage 6, automate the boring stuff, is proposed in [STAGE6.md](STAGE6.md): topics 52–60, waves 23–27.
 
 ## How each topic is built
 
@@ -258,6 +258,46 @@ so the earlier topics can set them up.
 - **Matplotlib:** line, bar, scatter and histogram charts, drawn from real runs
 - `requests` (the web) and `pygame` (games) can't be run by the checker (no
   network, no window): see question 3 in STAGE5.md
+
+**Stage 6: Automate the boring stuff** (detailed map: [STAGE6.md](STAGE6.md), proposed)
+- Paths and tidying folders (`pathlib`, `shutil`), with before-and-after folder pictures
+- Spreadsheets as text (`csv`), counting and grouping (`collections`)
+- Finding patterns in text (`re`), dates, times and neat numbers (`datetime`, format specs)
+- Logs and reports (`logging`), command-line tools (`sys.argv`, `argparse`, a first `match`)
+- Projects: tidy my Downloads, a bill reminder, a log detective, a pocket spend tracker, the world's smallest autocomplete
+
+**Stage 7: Python like the pros (reading real code)**
+- **Closures:** a function made inside a function remembers its surroundings; `nonlocal` (without it, `count += 1` raises UnboundLocalError); the late-binding lambda trap at level 3.
+- **Decorators:** `@shout` is just `greet = shout(greet)`; a decorator runs when `def` runs; a wrapper that forgets `return`; `functools.wraps`; `*args, **kwargs` wrappers; `@cache` with `cache_info()`; a call-counting decorator (counting steps, never timing). Decorator factories like `@repeat(3)` live in a `tools.py` module in `files`, so `main.py` stays short.
+- **Decorators you already use:** `@property` with a setter that refuses bad values, `@classmethod` (`Order.from_text("chai x 3")`), `@contextmanager` (topic 38's `yield` meets `with`; topic 39 already built a context manager by hand with `__enter__` and `__exit__`, so this is the short way to the same thing), and `@dataclass` again from topic 21.
+- **itertools and functools, the useful ones:** `chain`, `groupby` after sorting, `accumulate`, `pairwise`, `batched`, `partial`. Topic 38 already uses `count` and `islice`, and pandas' `groupby` (topic 47) is a different tool with the same name, so say so.
+- **`match` in depth plus `enum`:** sequence, dict and class patterns, guards, the name-capture SyntaxError, `match` as a soft keyword. Stage 6 only teaches matching text and word lists.
+- **Bigger programs:** abstract classes and `Protocol`, `__slots__`, packages of your own.
+- **Engine:** almost none. Pick rules B023 (late binding) and the like; a pick's two snippets must print the same, so call each lambda inside the loop (ruff 0.17.8 still flags B023 there, checked).
+- **Projects:** a cricket commentary bot (arcade: `match` on each ball, `batched` overs, a `@commentator` registry decorator), a streak tracker.
+
+**Stage 8: Python talks to the world** It needs stage 7's decorators (`@app.get`, `@retry`) and stage 6's logging and command lines.
+- **How the web talks:** client and server, `urllib.parse`, `http.HTTPStatus` (`HTTPStatus(418).phrase` is `I'm a Teapot`), 429 and rate limits, with no new library.
+- **Asking an API with `requests`:** a `web` field of recorded pretend replies on reserved `.example` addresses (RFC 2606). Every listed reply must be used, and a call after the list runs out is an error (the `responses` library quietly repeats the last reply). The app shows them as "the website answers (pretend)". Polite code: retries with a stand-in `wait()`, backoff, keys from an `env` field whose values must start `demo-`.
+- **A Flask app through its test client** (no server, no socket), tested with pytest; `app.run(` is refused. FastAPI only once it reaches 1.0.
+- **Threads and async, light and late:** "threads return, the main thread prints"; a race forced with a `Barrier`; `gather` order; minimum gaps between sleeps. Deadlocks and frozen event loops are explained in words.
+- **Engine:** pins (requests, responses, flask, werkzeug), a hidden `conftest.py` for faked web calls in pytest, concurrency code added to the 12-run check. Stage 6's network guard and clean environment are already in place.
+- **The honest limit:** recorded replies check how code handles a reply, never what a real service sends today. Cards say "pretend" on the chit.
+
+**Stage 9: First steps in machine learning** It builds straight on stage 5's pandas and charts.
+- **A model by hand first,** in plain Python: the nearest past day, a k=3 vote as a trace card, a baseline that always guesses the average, a dict lookup that crashes on "dosa" (memorising isn't learning).
+- **scikit-learn:** make, fit, predict; straight lines; neighbours and trees; training and testing; "when accuracy lies" (95% from always saying "ok", a DummyClassifier baseline); overfitting as a chart; getting data ready.
+- **Today's AI in miniature,** in pure Python: tokens, next-word lists, softmax and temperature. Stage 6's autocomplete series is a first taste.
+- **Engine (the heaviest yet, so settle it before writing):** pins for scikit-learn and scipy (about 150 MB on disk), a warm-up import, single-threaded BLAS (`OMP_NUM_THREADS=1`), a rule that rounds floats past 6 decimals (they differ by CPU), refusing runs that warn, refusing `fetch_*` datasets, a NumPy random-state check before and after the code (today's pattern misses `random_state`), and error_name for multi-line messages. The pack check would grow from about 15 s to about 95 s.
+- **A decision for Aayush first:** scikit-learn imports run 38–52 characters (`from sklearn.model_selection import train_test_split`). That needs a layout rule (a dimmed import strip?) before any card is written.
+
+**Order and swaps.** Stage 7, then 8, then 9. Stage 9 doesn't need stages 7 or 8, so it can swap with stage 8 if an AI hook matters more for the public launch, once its width rule and checker budget are settled.
+
+**Other packs, not the Python path**
+- **SQL pack (planned, not started: `content/packs/` holds only `python` today):** `sqlite3` from Python (`connect`, `?` placeholders, `commit`, `Row`, CSV into a table) fits there as a bridge topic, so stage 6 leaves it out. Injection, transactions and SQLite's history belong in that pack too.
+- **DSA pack:** deep data structures and algorithms (planned; the trace card type was built to be shared with it).
+- **Git pack:** possible later.
+- **Still open for some stage:** Excel, PDF and Word files (openpyxl and friends; a card can't hold a binary file, so the code would build the workbook first), sending email (an `EmailMessage` can be built and printed, never sent), web scraping, GUI automation.
 
 **Engine work these stages will need**
 - CI installs NumPy, pandas and Matplotlib so the checker can run those cards.
