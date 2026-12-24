@@ -9,7 +9,7 @@ real work and for job interviews: **totals and subtotals** in one report,
 and **reading and tidying other people's SQL**. It ends with mini projects.
 The writers work from this file, so change it here first.
 
-**Status:** approved (open questions answered with the defaults below). Wave 15 is written: topics 31–32 (47 cards) and 8 facts, 931 cards in the pack. Wave 16 (topics 33–34) is being written.
+**Status:** approved (open questions answered with the defaults below). Wave 15 is written: topics 31–32 (47 cards) and 8 facts, 931 cards in the pack. Wave 16 is written too: topics 33–34 (48 cards) and 8 facts, 987 cards in the pack. Next: wave 17.
 
 ## What stays the same
 
