@@ -281,6 +281,11 @@ average airmen (071), Benford's law (072), Gray's data cube (073), the Bill
 Gates joke and median income (world-069), JEE Main percentiles (070),
 Bradman's 99.94 (071), Excel's SUBTOTAL (072).
 
+Told in wave 16: the Netflix Prize (history-074), Amazon's item-to-item
+recommendations (075), the Erdős number (076), Codd's division (077),
+Six Degrees of Kevin Bacon (world-073), LeetCode 176 (074), Dhoni and the
+IPL (075), Facebook's TAO (076).
+
 ## Not in stage 4
 
 Stored procedures, triggers, user accounts and permissions (GRANT), JSON

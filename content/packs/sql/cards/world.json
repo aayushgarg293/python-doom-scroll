@@ -694,5 +694,45 @@
     "note": "count each amount once",
     "hook": "Excel's SUBTOTAL quietly skips other subtotals, so nothing counts twice.",
     "body": "Put subtotal rows inside a column, then SUM the whole column, and each amount counts twice: once on its own, once in its subtotal. Excel's SUBTOTAL function guards against this: other SUBTOTAL cells in its range are ignored. SQL tables have no such guard. Keep total rows out of stored tables, and add them to a report with UNION ALL."
+  },
+  {
+    "id": "sql-world-073",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "star",
+    "note": "co-stars: a self join",
+    "hook": "Three students turned Kevin Bacon into a party game in 1994.",
+    "body": "In 1994 Kevin Bacon said he'd worked with everyone in Hollywood, or with someone who had. Three students at Albright College, in Pennsylvania, made it a game: link any actor to Bacon through shared films, in six steps or fewer. An actor's **Bacon number** counts the steps. In SQL, co-stars come from a self join on an actor–film link table."
+  },
+  {
+    "id": "sql-world-074",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "question",
+    "note": "MAX below the MAX",
+    "hook": "The classic SQL interview question has a number: 176.",
+    "body": "LeetCode, a site where people practise for coding interviews, has a set of database problems. Number 176 is Second Highest Salary, with a catch: if there's no second salary, answer NULL. Then come 177, the Nth highest; 181, staff who earn more than their managers; and 182, duplicate emails. Each has a short answer and a well-known trap."
+  },
+  {
+    "id": "sql-world-075",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "cricket",
+    "note": "one row per player per season",
+    "hook": "Dhoni has played for one IPL team, except for two seasons.",
+    "body": "At the first IPL auction, in Mumbai in February 2008, Chennai Super Kings bought MS Dhoni for US$1.5 million, the top price. In 2016 and 2017 Chennai was suspended, so he played for a new Pune team, then returned in 2018. One `team` column in a players table can't tell that story. A player–team–season link table can."
+  },
+  {
+    "id": "sql-world-076",
+    "type": "fact",
+    "topic": "world",
+    "level": 1,
+    "doodle": "heart",
+    "note": "a friendship is a row",
+    "hook": "Every Facebook friendship and like is a stored link.",
+    "body": "In 2013 Facebook's engineers described TAO, the system that serves its social graph. People, posts and pages are **objects**. Each link, like a friendship or a like, is an **association**: two object IDs, a type and a time, stored in MySQL underneath. TAO handled a billion reads a second. Friends of friends? Join the friendships to themselves."
   }
 ]

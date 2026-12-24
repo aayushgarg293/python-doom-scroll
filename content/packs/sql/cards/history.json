@@ -699,5 +699,45 @@
     "note": "every subtotal in one go",
     "hook": "Jim Gray's team turned report subtotals into one SQL word: CUBE.",
     "body": "Reports want detail rows, subtotals and a grand total. In SQL that meant several GROUP BY queries glued together with UNION. In 1996 Jim Gray and colleagues from Microsoft and IBM proposed the **data cube**: one GROUP BY that adds every subtotal at once. SQL's 1999 rulebook took in CUBE and ROLLUP. PostgreSQL has both; SQLite still has neither."
+  },
+  {
+    "id": "sql-history-074",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "star",
+    "note": "customer, film, stars: a link table",
+    "hook": "Netflix offered $1 million to anyone who beat its film picker.",
+    "body": "In 2006 Netflix shared over 100 million ratings, each a row of customer, film, date and stars from 1 to 5. Predict ratings 10% more accurately than our own system, it said, and win $1 million. In 2009 the team BellKor's Pragmatic Chaos did it, handing in its answer 20 minutes before a rival with the same score."
+  },
+  {
+    "id": "sql-history-075",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "idea",
+    "note": "count the pairs bought together",
+    "hook": "\"Customers who bought this also bought\": Amazon's 2003 recipe.",
+    "body": "In 2003 Greg Linden, Brent Smith and Jeremy York of Amazon described its recommendations. Instead of hunting for customers like you, it links items: two books are similar when many of the same customers bought both. The lists are worked out ahead of time, so pages load fast. In SQL: a self join on orders, then COUNT each pair."
+  },
+  {
+    "id": "sql-history-076",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "question",
+    "note": "co-authors of co-authors",
+    "hook": "What's your Erdős number? Mathematicians really do ask.",
+    "body": "Paul Erdős, a Hungarian mathematician who died in 1996, wrote papers with over 500 co-authors. So mathematicians count their **Erdős number**: Erdős is 0, his co-authors are 1, their co-authors 2, and so on. The name was in print by 1969. Keep papers and authors in a link table, and a self join on it finds who wrote together."
+  },
+  {
+    "id": "sql-history-077",
+    "type": "fact",
+    "topic": "history",
+    "level": 1,
+    "doodle": "book",
+    "note": "every course, not just one",
+    "hook": "Codd's table maths has a divide. SQL never got the keyword.",
+    "body": "In 1972 Edgar Codd set out the operations of his **relational algebra**, the maths behind SQL. Most got SQL words: WHERE, JOIN, UNION, EXCEPT. One didn't: **division**, which answers \"who takes every course?\". SQL writes it longhand, often as a double NOT EXISTS: pick each student for whom no course exists that they don't take."
   }
 ]
