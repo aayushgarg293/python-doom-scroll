@@ -1,1 +1,311 @@
-[]
+[
+  {
+    "id": "sql-manytomany-001",
+    "type": "syntax",
+    "topic": "manytomany",
+    "level": 4,
+    "doodle": "book",
+    "hook": "Riya's three courses live in three separate rows.",
+    "code": "SELECT student_id, course_id\nFROM enrolments\nWHERE student_id = 1\nORDER BY course_id;",
+    "output": "student_id | course_id\n1 | 1\n1 | 2\n1 | 3",
+    "body": "`enrolments` is a link table: one row per student-course pair, and nothing else. Riya (student 1) takes courses 1, 2 and 3: Python, SQL and Chess. So she gets three rows. The key is both columns together: a pair can appear only once, but each number can repeat."
+  },
+  {
+    "id": "sql-manytomany-002",
+    "type": "quiz",
+    "topic": "manytomany",
+    "level": 4,
+    "doodle": "question",
+    "hook": "One row of enrolments reads 6 | 3. What does it say?",
+    "options": [
+      "Student 6 (Dev) takes course 3 (Chess)",
+      "Dev takes 3 courses",
+      "Course 6 has 3 students",
+      "Dev scored 3 in Chess"
+    ],
+    "answer": "Student 6 (Dev) takes course 3 (Chess)",
+    "explanation": "Each row is one pair: the first number points at students, the second at courses. Dev's other row, 6 | 1, says he takes Python too."
+  },
+  {
+    "id": "sql-manytomany-003",
+    "type": "predict",
+    "topic": "manytomany",
+    "level": 4,
+    "doodle": "circle",
+    "note": "the key says no",
+    "hook": "Sign Riya up for Python a second time. What happens?",
+    "code": "INSERT INTO enrolments\n  (student_id, course_id)\nVALUES (1, 1);\nSELECT COUNT(*) AS places\nFROM enrolments;",
+    "options": [
+      "places\n9",
+      "places\n8",
+      "Error"
+    ],
+    "answer": "Error",
+    "error": "UNIQUE constraint",
+    "explanation": "The key is the pair (student_id, course_id), and (1, 1) is already there. The database refuses the copy, so Riya can't be counted twice in Python."
+  },
+  {
+    "id": "sql-manytomany-004",
+    "type": "syntax",
+    "topic": "manytomany",
+    "level": 4,
+    "doodle": "arrow",
+    "hook": "Names on one side, titles on the other: two joins.",
+    "code": "SELECT s.name, c.title\nFROM enrolments AS e\nJOIN students AS s\n  ON s.id = e.student_id\nJOIN courses AS c\n  ON c.id = e.course_id\nORDER BY s.name, c.title;",
+    "output": "name | title\nArjun | SQL\nDev | Chess\nDev | Python\nMeera | Python\nMeera | SQL\nRiya | Chess\nRiya | Python\nRiya | SQL",
+    "body": "The link table holds only numbers. Start `FROM enrolments`, then join each side: students turns `student_id` into a name, and courses turns `course_id` into a title. One join for each number. Eight pairs go in, eight rows come out."
+  },
+  {
+    "id": "sql-manytomany-005",
+    "type": "bug",
+    "topic": "manytomany",
+    "level": 4,
+    "doodle": "bug",
+    "hook": "Copy, paste, and the second join grabs the wrong table.",
+    "code": "SELECT s.name, c.title\nFROM enrolments AS e\nJOIN students AS s\n  ON s.id = e.student_id\nJOIN students AS c\n  ON c.id = e.course_id\nORDER BY s.name, c.title;",
+    "fix": "SELECT s.name, c.title\nFROM enrolments AS e\nJOIN students AS s\n  ON s.id = e.student_id\nJOIN courses AS c\n  ON c.id = e.course_id\nORDER BY s.name, c.title;",
+    "error": "unknown column",
+    "explanation": "Line 5 joins students a second time and calls it c. Students have names, not titles, so c.title doesn't exist. course_id points at courses: join that."
+  },
+  {
+    "id": "sql-manytomany-006",
+    "type": "predict",
+    "topic": "manytomany",
+    "level": 4,
+    "doodle": "question",
+    "hook": "Meera's courses, but the ON matches the wrong ids.",
+    "code": "SELECT c.title\nFROM enrolments AS e\nJOIN courses AS c\n  ON c.id = e.student_id\nWHERE e.student_id = 3\nORDER BY c.title;",
+    "options": [
+      "title\nPython\nSQL",
+      "title\nChess\nChess",
+      "title\nChess",
+      "Error"
+    ],
+    "answer": "title\nChess\nChess",
+    "explanation": "ON compares each course's id with Meera's student id, 3, and course 3 is Chess. Both her rows match it. Join on e.course_id to get Python and SQL."
+  },
+  {
+    "id": "sql-manytomany-007",
+    "type": "predict",
+    "topic": "manytomany",
+    "level": 4,
+    "doodle": "question",
+    "hook": "Four courses on the notice board. How many rows come back?",
+    "code": "SELECT c.title,\n  COUNT(*) AS students\nFROM courses AS c\nJOIN enrolments AS e\n  ON e.course_id = c.id\nGROUP BY c.title\nORDER BY c.title;",
+    "options": [
+      "title | students\nChess | 2\nPython | 3\nSQL | 3",
+      "title | students\nChess | 2\nDrawing | 0\nPython | 3\nSQL | 3",
+      "title | students\nChess | 2\nDrawing | 1\nPython | 3\nSQL | 3",
+      "Error"
+    ],
+    "answer": "title | students\nChess | 2\nPython | 3\nSQL | 3",
+    "explanation": "A plain JOIN keeps only courses with a match in enrolments. Nobody takes Drawing, so it has no rows to count and quietly disappears."
+  },
+  {
+    "id": "sql-manytomany-008",
+    "type": "syntax",
+    "topic": "manytomany",
+    "level": 4,
+    "doodle": "sparkle",
+    "note": "count the right side",
+    "hook": "Drawing's zero shows up once you start from courses.",
+    "code": "SELECT c.title,\n  COUNT(e.student_id) AS students\nFROM courses AS c\nLEFT JOIN enrolments AS e\n  ON e.course_id = c.id\nGROUP BY c.title\nORDER BY c.title;",
+    "output": "title | students\nChess | 2\nDrawing | 0\nPython | 3\nSQL | 3",
+    "body": "`LEFT JOIN` keeps every course, even one with no match: Drawing gets one row, with NULL in the enrolment columns. `COUNT(e.student_id)` counts only real students and skips that NULL, so Drawing says 0. `COUNT(*)` would count the row itself and say 1."
+  },
+  {
+    "id": "sql-manytomany-009",
+    "type": "bug",
+    "topic": "manytomany",
+    "level": 4,
+    "doodle": "bug",
+    "hook": "Kabir and Zoya take nothing, yet each shows one course.",
+    "code": "SELECT s.name,\n  COUNT(*) AS courses\nFROM students AS s\nLEFT JOIN enrolments AS e\n  ON e.student_id = s.id\nGROUP BY s.name\nORDER BY s.name;",
+    "fix": "SELECT s.name,\n  COUNT(e.course_id) AS courses\nFROM students AS s\nLEFT JOIN enrolments AS e\n  ON e.student_id = s.id\nGROUP BY s.name\nORDER BY s.name;",
+    "output": "name | courses\nArjun | 1\nDev | 2\nKabir | 1\nMeera | 2\nRiya | 3\nZoya | 1",
+    "explanation": "LEFT JOIN gives Kabir and Zoya one row each, with NULL on the enrolments side. COUNT(*) counts that row; COUNT(e.course_id) skips the NULL and says 0."
+  },
+  {
+    "id": "sql-manytomany-010",
+    "type": "order",
+    "topic": "manytomany",
+    "level": 4,
+    "hook": "Who signed up for nothing? Put the NOT EXISTS in order.",
+    "code": "SELECT s.name\nFROM students AS s\nWHERE NOT EXISTS (\n  SELECT 1 FROM enrolments AS e\n  WHERE e.student_id = s.id)\nORDER BY s.name",
+    "output": "name\nKabir\nZoya",
+    "explanation": "For each student, the inner query looks for an enrolment row with their id. NOT EXISTS keeps the students where it finds none: Kabir and Zoya."
+  },
+  {
+    "id": "sql-manytomany-011",
+    "type": "truefalse",
+    "topic": "manytomany",
+    "level": 4,
+    "doodle": "tick",
+    "hook": "NOT IN (SELECT student_id FROM enrolments) finds Kabir and Zoya too.",
+    "answer": "True",
+    "explanation": "NOT IN only breaks when its list holds a NULL. In enrolments, student_id is part of the key and NOT NULL, so the list never has one.",
+    "proof": "SELECT COUNT(*) = 2 AND MIN(name) = 'Kabir' AND MAX(name) = 'Zoya' FROM students WHERE id NOT IN (SELECT student_id FROM enrolments);"
+  },
+  {
+    "id": "sql-manytomany-012",
+    "type": "predict",
+    "topic": "manytomany",
+    "level": 4,
+    "doodle": "circle",
+    "note": "one row, one value",
+    "hook": "Course 1 AND course 2 in one WHERE. Who comes back?",
+    "code": "SELECT student_id\nFROM enrolments\nWHERE course_id = 1\n  AND course_id = 2;",
+    "options": [
+      "student_id",
+      "student_id\n1\n3",
+      "student_id\n1\n2\n3\n6",
+      "Error"
+    ],
+    "answer": "student_id",
+    "explanation": "WHERE looks at one row at a time, and a row holds one course_id. It can't be 1 and 2 at once, so no row passes. \"Both\" lives across two rows."
+  },
+  {
+    "id": "sql-manytomany-013",
+    "type": "syntax",
+    "topic": "manytomany",
+    "level": 4,
+    "doodle": "heart",
+    "hook": "Both Python and SQL? Make two lists, keep the overlap.",
+    "code": "SELECT student_id FROM enrolments\nWHERE course_id = 1\nINTERSECT\nSELECT student_id FROM enrolments\nWHERE course_id = 2\nORDER BY student_id;",
+    "output": "student_id\n1\n3",
+    "body": "The top query lists Python's students (1, 3, 6), the bottom one SQL's (1, 2, 3). `INTERSECT` keeps only the ids on both lists: Riya (1) and Meera (3). Each half asks about one row at a time, and INTERSECT does the \"and\" across rows."
+  },
+  {
+    "id": "sql-manytomany-014",
+    "type": "predict",
+    "topic": "manytomany",
+    "level": 5,
+    "doodle": "star",
+    "hook": "Keep the Python and SQL rows, then count to two.",
+    "code": "SELECT student_id\nFROM enrolments\nWHERE course_id IN (1, 2)\nGROUP BY student_id\nHAVING COUNT(DISTINCT\n  course_id) = 2\nORDER BY student_id;",
+    "options": [
+      "student_id\n1\n3",
+      "student_id\n1\n2\n3\n6",
+      "student_id\n1\n3\n6",
+      "student_id\n1"
+    ],
+    "answer": "student_id\n1\n3",
+    "explanation": "WHERE keeps only Python (1) and SQL (2) rows. Riya and Meera keep two each, Arjun and Dev one. HAVING keeps whoever has both: 1 and 3, as INTERSECT found."
+  },
+  {
+    "id": "sql-manytomany-015",
+    "type": "syntax",
+    "topic": "manytomany",
+    "level": 5,
+    "doodle": "idea",
+    "note": "count, then compare",
+    "hook": "Who takes every course anyone takes? Compare two counts.",
+    "code": "SELECT student_id\nFROM enrolments\nGROUP BY student_id\nHAVING COUNT(*) = (\n  SELECT COUNT(DISTINCT course_id)\n  FROM enrolments);",
+    "output": "student_id\n1",
+    "body": "The subquery counts the courses anyone takes: 3 (Python, SQL, Chess). The outer query counts each student's courses and keeps those who reach 3: only Riya. \"Who has *all* of these?\" has a grand name, **relational division**, but it's just this: count what each one has, then compare with the whole list."
+  },
+  {
+    "id": "sql-manytomany-016",
+    "type": "truefalse",
+    "topic": "manytomany",
+    "level": 5,
+    "doodle": "question",
+    "hook": "Count Drawing too, and someone still takes every course.",
+    "answer": "False",
+    "explanation": "The courses table lists 4, Drawing included, and nobody takes Drawing. Riya's 3 fall short, so nobody passes. Which list you compare with changes the answer.",
+    "proof": "SELECT COUNT(*) > 0 FROM (SELECT student_id FROM enrolments GROUP BY student_id HAVING COUNT(*) = (SELECT COUNT(*) FROM courses)) AS t;"
+  },
+  {
+    "id": "sql-manytomany-017",
+    "type": "syntax",
+    "topic": "manytomany",
+    "level": 4,
+    "doodle": "speech",
+    "hook": "Match the link table with itself to find classmates.",
+    "code": "SELECT a.student_id AS one,\n  b.student_id AS two\nFROM enrolments AS a\nJOIN enrolments AS b\n  ON b.course_id = a.course_id\nWHERE a.student_id < b.student_id\nORDER BY one, two;",
+    "output": "one | two\n1 | 2\n1 | 3\n1 | 3\n1 | 6\n1 | 6\n2 | 3\n3 | 6",
+    "body": "Join enrolments to itself: `a` and `b` are two copies, and ON pairs rows of the same course. `a.student_id < b.student_id` drops each student meeting themself and keeps each pair one way round. 1 | 3 shows twice: Riya and Meera share Python *and* SQL."
+  },
+  {
+    "id": "sql-manytomany-018",
+    "type": "predict",
+    "topic": "manytomany",
+    "level": 5,
+    "doodle": "question",
+    "hook": "Swap the < for <>. How many pairs come back?",
+    "code": "SELECT COUNT(*) AS pairs\nFROM enrolments AS a\nJOIN enrolments AS b\n  ON b.course_id = a.course_id\nWHERE a.student_id\n  <> b.student_id;",
+    "options": [
+      "pairs\n7",
+      "pairs\n14",
+      "pairs\n22",
+      "pairs\n64"
+    ],
+    "answer": "pairs\n14",
+    "explanation": "<> still drops the self-pairs, but keeps both ways round: Riya with Meera, and Meera with Riya. Each of the 7 rows the < version kept comes twice: 14."
+  },
+  {
+    "id": "sql-manytomany-019",
+    "type": "order",
+    "topic": "manytomany",
+    "level": 4,
+    "hook": "Which teacher has the most students? Order the three-table join.",
+    "code": "SELECT t.name, COUNT(*) AS pupils\nFROM courses AS c JOIN staff AS t\n  ON t.id = c.staff_id\nJOIN enrolments AS e\n  ON e.course_id = c.id\nGROUP BY t.name\nORDER BY pupils DESC, t.name",
+    "output": "name | pupils\nMr Bose | 3\nMs Pillai | 3\nMs Gill | 2",
+    "explanation": "Each course joins its teacher and its enrolments, then rows are counted per teacher. Mr Bose and Ms Pillai tie on 3, so name breaks the tie. Ms Rao's Drawing has no rows."
+  },
+  {
+    "id": "sql-manytomany-020",
+    "type": "syntax",
+    "topic": "manytomany",
+    "level": 4,
+    "doodle": "star",
+    "hook": "Each student's courses squeezed into one tidy line.",
+    "code": "SELECT student_id,\n  STRING_AGG(title, ', '\n    ORDER BY title) AS titles\nFROM enrolments JOIN courses\n  ON id = course_id\nGROUP BY student_id\nORDER BY student_id;",
+    "output": "student_id | titles\n1 | Chess, Python, SQL\n2 | SQL\n3 | Python, SQL\n6 | Chess, Python",
+    "quirk": "MySQL has no STRING_AGG: it writes GROUP_CONCAT(title ORDER BY title SEPARATOR ', ') instead.",
+    "body": "`STRING_AGG` is an aggregate like SUM, but for text: it glues a group's values into one, with `', '` between them. The `ORDER BY` inside the brackets sorts each list A to Z. One row per student instead of one per course: handy for a report."
+  },
+  {
+    "id": "sql-manytomany-021",
+    "type": "truefalse",
+    "topic": "manytomany",
+    "level": 4,
+    "doodle": "question",
+    "hook": "Without its ORDER BY, STRING_AGG always lists titles A to Z.",
+    "answer": "False",
+    "explanation": "Without ORDER BY inside the brackets, titles come in whatever order the database meets the rows, which can change. Only that ORDER BY fixes the list's order."
+  },
+  {
+    "id": "sql-manytomany-022",
+    "type": "predict",
+    "topic": "manytomany",
+    "level": 5,
+    "mood": "arcade",
+    "doodle": "game",
+    "note": "Riya meets herself!",
+    "hook": "Boss round: who shares the most courses with Riya?",
+    "code": "SELECT b.student_id, COUNT(*) AS n\nFROM enrolments AS a\nJOIN enrolments AS b\n  ON b.course_id = a.course_id\nWHERE a.student_id = 1\nGROUP BY b.student_id\nORDER BY n DESC, b.student_id;",
+    "options": [
+      "student_id | n\n1 | 3\n3 | 2\n6 | 2\n2 | 1",
+      "student_id | n\n3 | 2\n6 | 2\n2 | 1",
+      "student_id | n\n1 | 3\n3 | 2",
+      "student_id | n\n3 | 2"
+    ],
+    "answer": "student_id | n\n1 | 3\n3 | 2\n6 | 2\n2 | 1",
+    "explanation": "b holds Riya's own rows too, so she shares all 3 with herself: add AND b.student_id <> 1. Then Meera (3) and Dev (6) tie on 2, and LIMIT 1 would quietly drop one."
+  },
+  {
+    "id": "sql-manytomany-023",
+    "type": "syntax",
+    "topic": "manytomany",
+    "level": 4,
+    "doodle": "rocket",
+    "tags": [
+      "try-it"
+    ],
+    "hook": "Build your own who-likes-which-film table, then find shared favourites.",
+    "code": "CREATE TABLE likes (\n  fan VARCHAR(30),\n  film VARCHAR(30));\nINSERT INTO likes VALUES\n  ('Asha', 'Sholay'),\n  ('Asha', 'Lagaan'),\n  ('Ravi', 'Sholay'),\n  ('Neha', 'Lagaan');\nSELECT film FROM likes\nWHERE fan IN ('Asha', 'Ravi')\nGROUP BY film\nHAVING COUNT(*) = 2;",
+    "output": "film\nSholay",
+    "body": "Paste this into the free `sqlite3` program on a computer, or any online SQL playground. `likes` is a link table: one row per fan-film pair. The query finds the films both Asha and Ravi like. Then play: add your friends and your favourite films, or find who shares the most films with you."
+  }
+]
