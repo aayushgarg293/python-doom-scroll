@@ -188,6 +188,12 @@ class Rules(unittest.TestCase):
                 "SELECT MAX(depth) AS deepest FROM up;")
         self.assertEqual(syntax(code, "deepest\n4"), [])
 
+    def test_string_agg_needs_a_quirk(self):
+        code = "SELECT STRING_AGG(title, ', ' ORDER BY title) AS all_courses\nFROM courses;"
+        out = "all_courses\nChess, Drawing, Python, SQL"
+        self.assertTrue(has(syntax(code, out), "GROUP_CONCAT"))
+        self.assertEqual(syntax(code, out, quirk="MySQL writes GROUP_CONCAT."), [])
+
     def test_median_needs_a_quirk(self):
         code = "SELECT MEDIAN(marks) AS mid\nFROM students;"
         self.assertTrue(has(syntax(code, "mid\n78"), "PERCENTILE_CONT"))

@@ -347,6 +347,26 @@
         "gulabi",
         "neel"
       ]
+    },
+    {
+      "id": "manytomany",
+      "title": "Many-to-many in practice",
+      "order": 33,
+      "colors": [
+        "peacock",
+        "haldi",
+        "sindoor"
+      ]
+    },
+    {
+      "id": "interview1",
+      "title": "Interview classics I",
+      "order": 34,
+      "colors": [
+        "cobalt",
+        "mint",
+        "gulabi"
+      ]
     }
   ],
   "sprinkleTopics": [
@@ -408,6 +428,8 @@
     "cards/30-projects-4-cleanup.json",
     "cards/31-totals.json",
     "cards/32-percentiles.json",
+    "cards/33-manytomany.json",
+    "cards/34-interview1.json",
     "cards/history.json",
     "cards/world.json"
   ],

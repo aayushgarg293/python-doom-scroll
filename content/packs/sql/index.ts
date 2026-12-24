@@ -45,12 +45,14 @@ import orgchart from './cards/30-projects-3-orgchart.json';
 import cleanup from './cards/30-projects-4-cleanup.json';
 import totals from './cards/31-totals.json';
 import percentiles from './cards/32-percentiles.json';
+import manytomany from './cards/33-manytomany.json';
+import interview1 from './cards/34-interview1.json';
 import history from './cards/history.json';
 import world from './cards/world.json';
 
 const sqlPack: Pack = {
   manifest: manifest as PackManifest,
-  cards: [...meet, ...select, ...where, ...orderby, ...aggregates, ...groupby, ...nullCards, ...joins, ...changing, ...create, ...subqueries, ...caseCards, ...combining, ...morejoins, ...withCards, ...ranking, ...running, ...text, ...design, ...transactions, ...results, ...bill, ...league, ...health, ...pivot, ...dates, ...moving, ...streaks, ...trees, ...bulk, ...corners, ...inside, ...camp, ...wallet, ...orgchart, ...cleanup, ...totals, ...percentiles, ...history, ...world] as Card[],
+  cards: [...meet, ...select, ...where, ...orderby, ...aggregates, ...groupby, ...nullCards, ...joins, ...changing, ...create, ...subqueries, ...caseCards, ...combining, ...morejoins, ...withCards, ...ranking, ...running, ...text, ...design, ...transactions, ...results, ...bill, ...league, ...health, ...pivot, ...dates, ...moving, ...streaks, ...trees, ...bulk, ...corners, ...inside, ...camp, ...wallet, ...orgchart, ...cleanup, ...totals, ...percentiles, ...manytomany, ...interview1, ...history, ...world] as Card[],
   tables,
 };
 

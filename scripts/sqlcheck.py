@@ -99,6 +99,8 @@ LINTS: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"\bON\s+DUPLICATE\s+KEY\b", re.I), "ON DUPLICATE KEY UPDATE is MySQL-only (PostgreSQL and SQLite write ON CONFLICT)"),
     (re.compile(r"\bRETURNING\b", re.I), "RETURNING works in PostgreSQL and SQLite but not MySQL: end with a SELECT, or explain it in a quirk"),
     (re.compile(r"\bMERGE\s+INTO\b", re.I), "MERGE isn't in SQLite or MySQL: use an upsert (ON CONFLICT, with a quirk) or an UPDATE and an INSERT"),
+    (re.compile(r"\b(STRING_AGG|LISTAGG)\s*\(", re.I),
+     "STRING_AGG isn't in MySQL (it writes GROUP_CONCAT(x ORDER BY x SEPARATOR ', ')): explain it in a quirk"),
     (re.compile(r"\b(MEDIAN|PERCENTILE_CONT|PERCENTILE_DISC|PERCENTILE|QUANTILE\w*)\s*\(", re.I),
      "MEDIAN and PERCENTILE_CONT aren't in every database (PostgreSQL writes PERCENTILE_CONT(0.5) WITHIN GROUP "
      "(ORDER BY x), MySQL has neither): find the middle with ROW_NUMBER and COUNT, or explain it in a quirk"),
